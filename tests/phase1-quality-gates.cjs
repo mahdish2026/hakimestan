@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
-const { existsSync, readFileSync, statSync } = require('node:fs');
+const { existsSync, readdirSync, readFileSync, statSync } = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
 
@@ -79,10 +79,25 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   }
   const lab2d = read('games/lab2d.html');
   assert(!lab2d.includes('iframe.srcdoc'), 'lab2d.html must use external iframe.src instead of iframe.srcdoc');
-  // The four former iframe games now run natively on the lab bench (no sub-app pages or frames).
-  assert(!existsSync(path.join(root, 'games/lab2d-apps')), 'lab2d sub-app pages must not come back; every station is a native bench');
+  // The four former iframe games now run natively on the lab bench (no frames). Their old
+  // addresses survive only as tiny redirect pages so old links/bookmarks never hit a 404.
+  const STUBS = {'hakim-gosh': 'hakim-gosh', 'hakim-goosh': 'hakim-goosh', 'hakim-pulley': 'pulley', 'hakim-incline': 'incline'};
+  const appsDir = path.join(root, 'games/lab2d-apps');
+  if (existsSync(appsDir)) {
+    const files = readdirSync(appsDir).sort();
+    assert(JSON.stringify(files) === JSON.stringify(Object.keys(STUBS).map((n) => n + '.html').sort()), `games/lab2d-apps may only hold the redirect pages, found: ${files.join(', ')}`);
+  }
+  for (const [name, id] of Object.entries(STUBS)) {
+    const rel = `games/lab2d-apps/${name}.html`;
+    assert(existsSync(path.join(root, rel)), `${rel}: old address must redirect instead of 404`);
+    const stub = read(rel);
+    assert(statSync(path.join(root, rel)).size < 4096, `${rel} must stay a tiny redirect page, not a game`);
+    assert(stub.includes(`../lab2d.html?exp=${id}`), `${rel} must redirect to the native bench ?exp=${id}`);
+    assert(!/<iframe\b/i.test(stub), `${rel} must not frame anything`);
+  }
+  assert(/DEEP_EXP/.test(lab2d), 'lab2d.html must open ?exp=<id> deep links straight on the bench');
   assert(!/<iframe\b/i.test(lab2d), 'lab2d.html must not embed experiments in an iframe');
-  for (const id of ['hakim-gosh', 'hakim-goosh', 'pulley', 'incline']) {
+  for (const id of ['hakim-gosh', 'hakim-goosh', 'pulley', 'incline', 'change', 'rainbow', 'senses', 'plant']) {
     assert(lab2d.includes(`BENCH['${id}'] = function(K)`), `lab2d.html is missing the native bench for ${id}`);
   }
 }
@@ -101,10 +116,10 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   }
 }
 
-// 5. Mission 5: Semantic <h1> Across All 42 Pages, Sitemap & SW Offline Coverage
+// 5. Mission 5: Semantic <h1> Across All 46 Pages, Sitemap & SW Offline Coverage
 {
   const htmlFiles = execFileSync('git', ['ls-files', '*.html'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
-  assert.equal(htmlFiles.length, 42, 'expected 42 tracked HTML files (incl. privacy.html; the four lab2d sub-apps are now native benches)');
+  assert.equal(htmlFiles.length, 46, 'expected 46 tracked HTML files (incl. privacy.html and the four tiny lab2d-apps redirect pages)');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;
@@ -132,5 +147,5 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   assert.equal(after, before, 'tools/* --dry must not mutate working tree files');
 }
 
-console.log('PASS: Phase 1 quality gates (PWA/a11y, offline fonts, heavy-page DOM & extraction, teacher panel, 42/42 h1, sitemap/SW, dry-run tools)');
+console.log('PASS: Phase 1 quality gates (PWA/a11y, offline fonts, heavy-page DOM & extraction, teacher panel, 46/46 h1, sitemap/SW, dry-run tools)');
 })().catch((err) => { console.error(err); process.exit(1); });
