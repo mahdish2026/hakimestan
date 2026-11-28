@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-// All thirteen stations (including the former eye, ear, pulley and incline apps) share the lab guide,
+// All fourteen stations (including the former eye, ear, pulley and incline apps) share the lab guide,
 // so one user-initiated read-aloud control on Hakim's guide message covers every station.
 const html = fs.readFileSync(path.join(root, 'games/lab2d.html'), 'utf8');
 const controls = html.match(/<button\b[^>]*data-hk-read-aloud="#[^"]+"[^>]*>[\s\S]*?<\/button>/g) || [];

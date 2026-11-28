@@ -1,5 +1,5 @@
 // Phase 3 quality, accessibility, offline-first, and pedagogical verification suite for:
-// - Group A: games/lab2d.html (all thirteen stations, including eye, ear, pulley and incline, are native benches)
+// - Group A: games/lab2d.html (all fourteen stations, including eye, ear, pulley and incline, are native benches)
 // - Group B: games/farsi5-vocab.html, games/kohan-diyar.html
 // - Group C: games/hakim-quest.html, games/hakim-cards.html, games/hakim-treasure.html, games/jadval-hekmat.html
 // - Group D: games/snake-ladder.html, games/snake-ladder-online.html, games/mancheh-online.html

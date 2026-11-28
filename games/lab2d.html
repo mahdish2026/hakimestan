@@ -899,11 +899,11 @@ body[data-theme="dark"] .ls-table td.ls-no{color:#fca5a5}
   <div class="wrap entry">
     <div class="entry-card">
       <div class="entry-copy">
-        <span class="kicker">علوم پنجم دبستان — ۱۳ آزمایش از روی کتاب</span>
+        <span class="kicker">علوم پنجم دبستان — ۱۴ آزمایش از روی کتاب</span>
         <h2 class="entry-title">آزمایشگاه <span>حکیمستان</span></h2>
         <p class="entry-hello">سلام <b id="entry-name">دانشمند</b>! میز آزمایش آماده است؛ چراغک روی چراغ آزمایشگاه منتظر توست تا با هم رازهای طبیعت را کشف کنیم.</p>
         <ul class="entry-feats">
-          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21c3 0 5-1.5 5-4a3 3 0 0 0-3-3c-2 0-2 3-2 7z"/><path d="m8 14 11-11 2 2-11 11"/></svg> ۱۳ آزمایش تعاملی روی میز</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21c3 0 5-1.5 5-4a3 3 0 0 0-3-3c-2 0-2 3-2 7z"/><path d="m8 14 11-11 2 2-11 11"/></svg> ۱۴ آزمایش تعاملی روی میز</li>
           <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg> همه از روی کتاب علوم پنجم</li>
           <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg> آزمون کوتاه و ستاره برای هر ایستگاه</li>
           <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg> گواهی پایان دوره</li>
@@ -1060,7 +1060,7 @@ body[data-theme="dark"] .ls-table td.ls-no{color:#fca5a5}
   <div class="wrap">
     <header class="lab-hero">
       <div class="brand">
-        <span class="kicker">علوم پنجم دبستان — ۱۳ آزمایش از روی کتاب</span>
+        <span class="kicker">علوم پنجم دبستان — ۱۴ آزمایش از روی کتاب</span>
         <h1>آزمایشگاه <span>حکیمستان</span></h1>
         <p class="hello">به آزمایشگاه خوش اومدی، <b id="lobby-name">دانشمند</b>! یک ایستگاه رو انتخاب کن تا چراغک از لوله‌های شیشه‌ای ببردت اون‌جا.</p>
         <div class="designer">طراح: <b>مهدی شریفیان</b></div>
@@ -1470,6 +1470,7 @@ function typeLines(el, lines, done){
    دادهٔ آزمایش‌ها
    ============================================================ */
 const ICONS = {
+  helicopter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v10"/><path d="M12 9 3.5 5.5M12 9l8.5-3.5"/><path d="M10 19h4"/><path d="M10.5 16h3"/></svg>',
   fossil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8c3-1 6 1 9 0s6 1 9 0M3 13c3-1 6 1 9 0s6 1 9 0M3 18c3-1 6 1 9 0s6 1 9 0"/><circle cx="12" cy="13" r="2.2" fill="currentColor" stroke="none"/></svg>',
   lever:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 9h20M12 9v9"/><path d="M8 18h8l-4-5z" fill="currentColor" stroke="none"/><circle cx="5" cy="6" r="2.2" fill="currentColor" stroke="none"/><circle cx="19" cy="6" r="1.6" fill="currentColor" stroke="none"/></svg>',
   water:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21c4-1 6-4 6-8s-4-9-6-11c-2 2-6 7-6 11s2 7 6 8z"/><path d="M9 16c1 1.5 2 2 3 2"/></svg>',
@@ -1487,35 +1488,43 @@ const ICONS = {
 };
 
 const EXPS = [
-  {id:'fossil', title:'فسیل و لایه‌های رسوبی', lesson:'درس ۴', color:'#e6c07b',
-   hint:'با قلم‌مو چهار فسیل را از لایه‌های رسوبی بیرون بیاور، قدیمی‌ترین را پیدا کن و کشف کن این‌جا روزی دریا بوده یا نه.'},
-  {id:'lever', title:'اهرم و تعادل', lesson:'درس ۸', color:'#ffb547',
-   hint:'مثل کتاب، خط‌کش ۵۰ سانتی‌متری را روی پاک‌کن بگذار، با گیره‌های کاغذ متعادلش کن، جرم مدادتراش را پیدا کن و ابزارها را دسته‌بندی کن.'},
-  {id:'water-transfer', title:'از ریشه تا برگ', lesson:'درس ۱۲', color:'#5cc8ff',
-   hint:'گل سفید را در آب رنگی بگذار، آوندها و رگ‌برگ‌ها را ببین، روزنه‌های برگ تره را زیر میکروسکوپ پیدا کن و آزمایش وازلین را انجام بده.'},
-  {id:'arm', title:'مدل بازو و مفصل', lesson:'درس ۵', color:'#ff7a9c',
-   hint:'لیوان را بالا بیاور، ببین کدام ماهیچه کوتاه می‌شود، مفصل‌های دست را پیدا کن و ببین اگر جای مفصل چسب بزنیم چه می‌شود.'},
-  {id:'erosion', title:'فرسایش خاک', lesson:'درس ۱۰', color:'#6ad06a',
-   hint:'باران تند را روی زمین بی‌گیاه ببار، با نهال‌ها از خاک محافظت کن و ببین یخ و ریشهٔ گیاه چطور سنگ را می‌شکنند.'},
-  {id:'hakim-gosh', title:'چشم و دیدن', lesson:'درس ۶', color:'#8b5cf6',
-   hint:'بخش‌های چشم را بشناس، تنگ و گشاد شدن مردمک را در نورهای مختلف ببین، مسیر نور تا مغز را بچین و راه‌های سالم نگه داشتن چشم را یاد بگیر.'},
-  {id:'hakim-goosh', title:'گوش و شنیدن', lesson:'درس ۶', color:'#5eead4',
-   hint:'مثل کتاب، دست یا لیوان کاغذی را پشت گوش بگذار، بخش‌های گوش را بشناس، مسیر صدا تا مغز را بچین و مراقبت از گوش را یاد بگیر.'},
-  {id:'pulley', title:'قرقره و چرخ و محور', lesson:'درس ۹', color:'#f59e0b',
-   hint:'قرقره را بالای ساختمان ببند و مصالح را به طبقه‌ها برسان، پرچم و تور ماهیگیری را بالا بکش و با چرخ و محور و ماشین‌های ساده آشنا شو.'},
-  {id:'incline', title:'سطح شیب‌دار، گوه و پیچ', lesson:'درس ۹', color:'#38bdf8',
-   hint:'مثل کتاب، کیسهٔ کتاب‌ها را با کش یک بار عمودی و یک بار روی سطح شیب‌دار بالا ببر، طول کش را مقایسه کن و با گوه و پیچ آشنا شو.'},
+  {id:'helicopter', title:'فرفرهٔ چرخان', lesson:'درس ۱', color:'#fb7185',
+   hint:'مثل دانشمندان کاوش کن: پیش‌بینی کن، فرفره بساز، آن را از ارتفاع ۲ متری رها کن، زمان رسیدن به زمین را اندازه بگیر و اثر پهنا و طول بال را پیدا کن.'},
   {id:'change', title:'تغییر مواد', lesson:'درس ۲', color:'#f472b6',
    hint:'حبهٔ قند را خرد کن، در آب حل کن و روی شعله بگذار؛ تخم‌مرغ را بپز، تغییرهای فیزیکی و شیمیایی را جدا کن و ببین چه چیزی تغییرها را تند یا کند می‌کند.'},
   {id:'rainbow', title:'رنگین‌کمان و ذره‌بین', lesson:'درس ۳', color:'#a78bfa',
    hint:'با آب‌فشان رنگین‌کمان بساز، نور را با منشور تجزیه کن، نوشته‌ها را با لیوان آب بزرگ ببین و کانون ذره‌بین را پیدا کن.'},
-  {id:'senses', title:'چشایی، بویایی و لامسه', lesson:'درس ۶', color:'#fb923c',
+  {id:'fossil', title:'فسیل و لایه‌های رسوبی', lesson:'درس ۴', color:'#e6c07b',
+   hint:'با قلم‌مو چهار فسیل را از لایه‌های رسوبی بیرون بیاور، قدیمی‌ترین را پیدا کن و کشف کن این‌جا روزی دریا بوده یا نه.'},
+  {id:'arm', title:'مدل بازو و مفصل', lesson:'درس ۵', color:'#ff7a9c',
+   hint:'لیوان را بالا بیاور، ببین کدام ماهیچه کوتاه می‌شود، مفصل‌های دست را پیدا کن و ببین اگر جای مفصل چسب بزنیم چه می‌شود.'},
+  {id:'hakim-gosh', title:'چشم و دیدن', lesson:'درس ۶', color:'#8b5cf6',
+   hint:'بخش‌های چشم را بشناس، تنگ و گشاد شدن مردمک را در نورهای مختلف ببین، مسیر نور تا مغز را بچین و راه‌های سالم نگه داشتن چشم را یاد بگیر.'},
+  {id:'hakim-goosh', title:'گوش و شنیدن', lesson:'درس ۶', color:'#5eead4',
+   hint:'مثل کتاب، دست یا لیوان کاغذی را پشت گوش بگذار، بخش‌های گوش را بشناس، مسیر صدا تا مغز را بچین و مراقبت از گوش را یاد بگیر.'},
+  {id:'senses', title:'چشایی، بویایی و لامسه', lesson:'درس ۷', color:'#fb923c',
    hint:'برجستگی‌های زبان را ببین، آزمایش چشم‌بسته با بینی بسته و باز را انجام بده، مسیر بو را بچین و با گیرهٔ کاغذ حساس‌ترین جای پوست را پیدا کن.'},
+  {id:'lever', title:'اهرم و تعادل', lesson:'درس ۸', color:'#ffb547',
+   hint:'مثل کتاب، خط‌کش ۵۰ سانتی‌متری را روی پاک‌کن بگذار، با گیره‌های کاغذ متعادلش کن، جرم مدادتراش را پیدا کن و ابزارها را دسته‌بندی کن.'},
+  {id:'pulley', title:'قرقره و چرخ و محور', lesson:'درس ۹', color:'#f59e0b',
+   hint:'قرقره را بالای ساختمان ببند و مصالح را به طبقه‌ها برسان، پرچم و تور ماهیگیری را بالا بکش و با چرخ و محور و ماشین‌های ساده آشنا شو.'},
+  {id:'incline', title:'سطح شیب‌دار، گوه و پیچ', lesson:'درس ۹', color:'#38bdf8',
+   hint:'مثل کتاب، کیسهٔ کتاب‌ها را با کش یک بار عمودی و یک بار روی سطح شیب‌دار بالا ببر، طول کش را مقایسه کن و با گوه و پیچ آشنا شو.'},
+  {id:'erosion', title:'فرسایش خاک', lesson:'درس ۱۰', color:'#6ad06a',
+   hint:'باران تند را روی زمین بی‌گیاه ببار، با نهال‌ها از خاک محافظت کن و ببین یخ و ریشهٔ گیاه چطور سنگ را می‌شکنند.'},
   {id:'plant', title:'گیاه چه می‌خواهد؟', lesson:'درس ۱۱', color:'#4ade80',
-   hint:'عدس‌ها را با آب و بی‌آب، در خاک‌های رس و ماسه و باغچه، در ظرف باز و بسته و در نور و تاریکی بکار و رشدشان را روز به روز ببین.'}
+   hint:'عدس‌ها را با آب و بی‌آب، در خاک‌های رس و ماسه و باغچه، در ظرف باز و بسته و در نور و تاریکی بکار و رشدشان را روز به روز ببین.'},
+  {id:'water-transfer', title:'از ریشه تا برگ', lesson:'درس ۱۲', color:'#5cc8ff',
+   hint:'گل سفید را در آب رنگی بگذار، آوندها و رگ‌برگ‌ها را ببین، روزنه‌های برگ تره را زیر میکروسکوپ پیدا کن و آزمایش وازلین را انجام بده.'}
 ];
 
 const QUESTIONS = {
+  'helicopter':[
+    {q:'در کاوش فرفرهٔ چرخان، برای بررسی اثر پهنای بال، چه چیزی را تغییر دادیم؟', opts:['پهنای بال فرفره','ارتفاع رها کردن','جنس کاغذ','طول دم فرفره'], a:0, expl:'فقط پهنای بال را تغییر دادیم و بقیهٔ چیزها مثل جرم، ارتفاع رها کردن و طول دم را یکسان نگه داشتیم.'},
+    {q:'در این کاوش چه چیزی را اندازه گرفتیم؟', opts:['زمان رسیدن فرفره به زمین','جرم فرفره','رنگ فرفره','طول کاغذ'], a:0, expl:'با زمان‌سنج، مدت زمانی را که طول می‌کشد تا فرفره به زمین برسد اندازه گرفتیم.'},
+    {q:'دو فرفره با جرم یکسان را از یک ارتفاع رها می‌کنیم. کدام دیرتر به زمین می‌رسد؟', opts:['فرفره‌ای که بال پهن‌تری دارد','فرفره‌ای که بال باریک‌تری دارد','هر دو با هم می‌رسند','هیچ‌کدام به زمین نمی‌رسد'], a:0, expl:'هر چه پهنای بال فرفرهٔ چرخان بیشتر باشد، زمان رسیدن آن به سطح زمین بیشتر می‌شود.'},
+    {q:'چرا هنگام ساختن فرفرهٔ بال‌باریک، تکه‌های بریده را با گیره به آن چسباندیم؟', opts:['تا جرم دو فرفره یکسان بماند','تا فرفره قشنگ‌تر شود','تا بال‌ها بلندتر شوند','دلیلی نداشت'], a:0, expl:'جرم دو فرفره باید یکسان باشد تا فقط پهنای بال با هم فرق داشته باشد.'}
+  ],
   'fossil':[
     {q:'فسیل چیست؟', opts:['آثار و بقایای گیاهان و جانورانی که پس از سال‌ها به جا مانده است','سنگی که از گدازهٔ آتشفشان درست شده','نوعی کانی درخشان که در معدن پیدا می‌شود','استخوان جانوری که همین امسال مرده است'], a:0, expl:'به آثار و بقایای جانداران قدیمی که پس از سال‌ها به جا مانده‌اند، فسیل می‌گویند؛ مانند فسیل ماهی که در تبریز پیدا شده است.'},
     {q:'در کاوشگاه، صدف در پایین‌ترین لایه و سرخس در لایه‌ای بالاتر بود. کدام قدیمی‌تر است؟', opts:['صدف، چون لایهٔ پایین‌تر زودتر ته‌نشین شده','سرخس، چون به سطح زمین نزدیک‌تر است','هر دو هم‌سن‌اند','از روی لایه‌ها نمی‌شود فهمید'], a:0, expl:'لایه‌های رسوبی روی هم ته‌نشین می‌شوند؛ پس فسیل لایهٔ پایین‌تر قدیمی‌تر است.'},
@@ -3742,21 +3751,21 @@ BENCH['hakim-gosh'] = function(K){
   ['دانش‌آموزان مدرسه', 'امروز درختان را', 'در حیاط کاشتند و', 'از آنها مراقبت', 'خواهند کرد.'].forEach(function(t, i){ zoomTxt += '<text y="' + (-18 + i * 24) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">' + t + '</text>'; });
   zoomTxt += '</g>';
   K.add(cls, '<g transform="translate(600 112)"><circle r="104" fill="#fff" filter="url(#lf-sh2)"/><g clip-path="url(#ey-zoomclip)">' + zoomTxt + '</g>' +
-    '<circle r="96" fill="none" stroke="#7c3aed" stroke-width="8"/><text id="ey-zl" y="124" text-anchor="middle" font-size="14" font-weight="900" fill="#4c1d95">آنچه سارا می‌بیند</text></g>');
+    '<circle r="96" fill="none" stroke="#7c3aed" stroke-width="8"/><text id="ey-zl" y="124" text-anchor="middle" font-size="14" font-weight="900" fill="#4c1d95">آنچه امیر می‌بیند</text></g>');
   const kidG = K.g({id:'ey-kid'}, cls);
   const glassesG = K.g({id:'ey-glasses'}, cls);
   glassesG.innerHTML = '<g><rect x="-34" y="-12" width="30" height="22" rx="9" fill="rgba(186,230,253,.55)" stroke="#1e293b" stroke-width="4"/><rect x="4" y="-12" width="30" height="22" rx="9" fill="rgba(186,230,253,.55)" stroke="#1e293b" stroke-width="4"/><path d="M-4 -4 h8" stroke="#1e293b" stroke-width="4"/>' +
-    '<text y="34" text-anchor="middle" font-size="12" font-weight="900" fill="#1e293b">عینک زهرا</text></g>';
+    '<text y="34" text-anchor="middle" font-size="12" font-weight="900" fill="#1e293b">عینک رضا</text></g>';
   glassesG.style.display = 'none';
   const KIDS = [
-    {n:'سارا', lim:150, girl:true, shirt:'#7c5cff', scarf:'#1f3b73'},
-    {n:'زهرا', lim:40, girl:true, shirt:'#f97316', scarf:'#0f766e'},
-    {n:'زهرا با عینک', lim:150, girl:true, shirt:'#f97316', scarf:'#0f766e', gl:true}
+    {n:'امیر', lim:150, shirt:'#7c5cff'},
+    {n:'رضا', lim:40, shirt:'#f97316'},
+    {n:'رضا با عینک', lim:150, shirt:'#f97316', gl:true}
   ];
   let kidI = 0, kidCm = 20, kidMv = null, lCard = null;
   const res = [null, null, null];
   function kidSvg(k){
-    return '<g transform="scale(.8)">' + labKid({girl:true, shirt:k.shirt, scarf:k.scarf, flip:true, face: k.gl ? '<g transform="translate(0 -192)"><rect x="-26" y="-9" width="22" height="17" rx="7" fill="rgba(186,230,253,.45)" stroke="#1e293b" stroke-width="3.4"/><rect x="4" y="-9" width="22" height="17" rx="7" fill="rgba(186,230,253,.45)" stroke="#1e293b" stroke-width="3.4"/><path d="M-4 -2 h8" stroke="#1e293b" stroke-width="3"/></g>' : ''}) + '</g>' +
+    return '<g transform="scale(.8)">' + labKid({shirt:k.shirt, flip:true, face: k.gl ? '<g transform="translate(0 -192)"><rect x="-26" y="-9" width="22" height="17" rx="7" fill="rgba(186,230,253,.45)" stroke="#1e293b" stroke-width="3.4"/><rect x="4" y="-9" width="22" height="17" rx="7" fill="rgba(186,230,253,.45)" stroke="#1e293b" stroke-width="3.4"/><path d="M-4 -2 h8" stroke="#1e293b" stroke-width="3"/></g>' : ''}) + '</g>' +
       '<text y="26" text-anchor="middle" font-size="13" font-weight="900" fill="#3b2516" class="ls-label">' + k.n + '</text>';
   }
   function blurFor(cm, lim){ return cm <= lim ? 0 : Math.min(6, (cm - lim) / 9); }
@@ -3800,14 +3809,14 @@ BENCH['hakim-gosh'] = function(K){
     if(b < .9){ lCard.fb('هنوز ' + k.n + ' نوشته‌ها را راحت می‌خواند. کمی عقب‌تر برو.', 'no'); return; }
     if(b > 3.4){ lCard.fb('خیلی دور شدی؛ نوشته‌ها کاملاً ناخوانا شده‌اند. کمی جلوتر بیا تا جایی که خواندن تازه دشوار می‌شود.', 'no'); return; }
     const cm = Math.round(kidCm / 5) * 5; res[kidI] = cm; labCell(lCard.box, kidI, 0, fa(cm)); SND.correct();
-    if(kidI === 0){ lCard.fb('✔ ثبت شد. حالا نوبت زهراست؛ او بدون عینک آزمایش می‌کند.', 'ok'); K.later(function(){ setKid(1); }, 900); K.say('حالا زهرا بدون عینک آزمایش را انجام می‌دهد.'); }
+    if(kidI === 0){ lCard.fb('✔ ثبت شد. حالا نوبت رضاست؛ او بدون عینک آزمایش می‌کند.', 'ok'); K.later(function(){ setKid(1); }, 900); K.say('حالا رضا بدون عینک آزمایش را انجام می‌دهد.'); }
     else if(kidI === 1){
       K.later(function(){ if(lCard) K.dockHide(lCard.box); lCard = null;
-        labAsk(K, 'عدسی کمکی', 'زهرا نوشته‌ها را فقط از <b>نزدیک</b> خوب می‌خواند و از دور، تار می‌بیند. چشم زهرا چگونه است؟', ['نزدیک‌بین', 'دوربین'], 0,
-          'زهرا نزدیک‌بین است: تصویر اجسام دور به‌طور واضح روی شبکیهٔ او تشکیل نمی‌شود. او باید از عدسی کمکی (عینک) استفاده کند.', wearGlasses, 'زهرا اجسام <b>نزدیک</b> را خوب می‌بیند.');
+        labAsk(K, 'عدسی کمکی', 'رضا نوشته‌ها را فقط از <b>نزدیک</b> خوب می‌خواند و از دور، تار می‌بیند. چشم رضا چگونه است؟', ['نزدیک‌بین', 'دوربین'], 0,
+          'رضا نزدیک‌بین است: تصویر اجسام دور به‌طور واضح روی شبکیهٔ او تشکیل نمی‌شود. او باید از عدسی کمکی (عینک) استفاده کند.', wearGlasses, 'رضا اجسام <b>نزدیک</b> را خوب می‌بیند.');
       }, 700);
     } else {
-      lCard.fb('✔ با عینک، زهرا از فاصلهٔ دور هم نوشته‌ها را می‌خواند.', 'ok');
+      lCard.fb('✔ با عینک، رضا از فاصلهٔ دور هم نوشته‌ها را می‌خواند.', 'ok');
       K.later(function(){ if(lCard) K.dockHide(lCard.box); lCard = null;
         labAsk(K, 'عدسی کمکی', 'علی اجسام دور را خوب می‌بیند ولی نوشته‌های کتاب را از نزدیک واضح نمی‌بیند. چشم علی چگونه است؟', ['دوربین', 'نزدیک‌بین'], 0,
           'افراد دوربین اجسام نزدیک را واضح نمی‌بینند. آنها هم با عدسی کمکی بهتر می‌بینند. چشم ما جسم را زمانی واضح می‌بیند که تصویرش روی شبکیه تشکیل شود.', function(){ M.complete('lens', 600, 112); }, 'علی اجسام <b>نزدیک</b> را واضح نمی‌بیند.');
@@ -3817,9 +3826,9 @@ BENCH['hakim-gosh'] = function(K){
   function wearGlasses(){
     kidMv.place(X0 + 20 * PXCM, 440); kidCm = 20; updView();
     glassesG.style.display = '';
-    const C = labCard(K, 'عینک', 'عینک زهرا روی میز است. آن را <b>بکش و روی چشم‌های زهرا بگذار</b> (یا دکمه را بزن).', '<div class="ls-row">' + lsBtn('ey-gl', 'گذاشتن عینک', 'check', 'teal') + '</div>');
-    function wear(){ glMv.lock(); glassesG.style.display = 'none'; K.dockHide(C.box); SND.correct(); setKid(2); lensCard(); lCard.fb('زهرا عینک زد. دوباره او را از روزنامه دور کن.', 'ok'); K.say('عدسی عینک به زهرا کمک می‌کند. ببین حالا تا کجا می‌تواند بخواند.'); }
-    const glMv = labMover(K, glassesG, {x:330, y:330, bounds:[40, 60, 760, 420], label:'عینک زهرا: روی چشم زهرا بگذار',
+    const C = labCard(K, 'عینک', 'عینک رضا روی میز است. آن را <b>بکش و روی چشم‌های رضا بگذار</b> (یا دکمه را بزن).', '<div class="ls-row">' + lsBtn('ey-gl', 'گذاشتن عینک', 'check', 'teal') + '</div>');
+    function wear(){ glMv.lock(); glassesG.style.display = 'none'; K.dockHide(C.box); SND.correct(); setKid(2); lensCard(); lCard.fb('رضا عینک زد. دوباره او را از روزنامه دور کن.', 'ok'); K.say('عدسی عینک به رضا کمک می‌کند. ببین حالا تا کجا می‌تواند بخواند.'); }
+    const glMv = labMover(K, glassesG, {x:330, y:330, bounds:[40, 60, 760, 420], label:'عینک رضا: روی چشم رضا بگذار',
       drop:function(x, y){ const kx = kidMv.pos()[0]; if(Math.abs(x - kx) < 60 && Math.abs(y - (440 - 154)) < 60){ wear(); return true; } return false; }, auto:wear});
     C.on('#ey-gl', wear);
   }
@@ -3834,11 +3843,11 @@ BENCH['hakim-gosh'] = function(K){
       '<rect class="ey-lidA" x="-70" y="-40" width="140" height="80" fill="url(#lg-skin)"/></g><path d="M-64 0 C-36 -40 36 -40 64 0" fill="none" stroke="#3b2516" stroke-width="4"/></g>' +
       '<g fill="#7dd3fc"><path d="M120 50 q9 15 0 24 q-9 -9 0 -24z"/><path d="M-110 56 q8 13 0 21 q-8 -8 0 -21z"/></g><g fill="#a8a29e"><circle cx="-190" cy="-90" r="5"/><circle cx="-160" cy="-120" r="4"/><circle cx="190" cy="-100" r="5"/><circle cx="210" cy="-60" r="3"/></g></g>' +
       '<text x="400" y="400" text-anchor="middle" font-size="18" font-weight="900" fill="#5b3a1e">پلک می‌زند… گرد و خاک بیرون می‌ماند و اشک روی چشم پخش می‌شود.</text>'; },
-    goggles:function(){ return '<g transform="translate(330 440)">' + labKid({girl:true, shirt:'#e2e8f0', face:'<g transform="translate(0 -192)"><rect x="-30" y="-12" width="60" height="22" rx="10" fill="rgba(125,211,252,.5)" stroke="#334155" stroke-width="3.5"/></g>'}) + '</g>' +
+    goggles:function(){ return '<g transform="translate(330 440)">' + labKid({shirt:'#e2e8f0', face:'<g transform="translate(0 -192)"><rect x="-30" y="-12" width="60" height="22" rx="10" fill="rgba(125,211,252,.5)" stroke="#334155" stroke-width="3.5"/></g>'}) + '</g>' +
       '<g transform="translate(470 330)"><path d="M-14 0 V34 L-38 82 H38 L14 34 V0Z" fill="rgba(186,230,253,.7)" stroke="#475569" stroke-width="3"/><path d="M-30 66 H30 L38 82 H-38Z" fill="#86efac"/><circle cx="-6" cy="58" r="4" fill="#fff" class="ls-blink"/></g>' +
       '<rect x="380" y="412" width="200" height="16" rx="4" fill="url(#lg-wood)"/><text x="400" y="510" text-anchor="middle" font-size="18" font-weight="900" fill="#5b3a1e">هنگام کار با مواد در آزمایشگاه</text>'; },
     desk:function(){ return '<rect x="210" y="320" width="380" height="20" rx="5" fill="url(#lg-wood)"/><path d="M250 340 V440 M550 340 V440" stroke="#7c4a1e" stroke-width="9"/>' +
-      '<g transform="translate(360 312) rotate(-72)"><circle cy="-30" r="30" fill="url(#lg-skin)"/><path d="M-32 -40 Q0 -78 32 -40 L30 -22 Q0 -40 -30 -22Z" fill="#1f3b73"/></g><path d="M400 312 l70 -6 l70 6 v8 h-140z" fill="#fff" stroke="#94a3b8" stroke-width="2"/>' +
+      '<g transform="translate(360 312) rotate(-72)"><circle cy="-30" r="30" fill="url(#lg-skin)"/><path d="M-31 -34 C-34 -70 31 -72 32 -36 C24 -50 6 -54 -6 -47 C-14 -52 -24 -46 -31 -34Z" fill="#3b2516"/></g><path d="M400 312 l70 -6 l70 6 v8 h-140z" fill="#fff" stroke="#94a3b8" stroke-width="2"/>' +
       '<text x="400" y="500" text-anchor="middle" font-size="18" font-weight="900" fill="#5b3a1e">سرش را روی میز گذاشته و کتاب را از خیلی نزدیک می‌خواند.</text>'; },
     sun:function(){ return labSun(660, 100, 44) + '<g transform="translate(400 440)">' + labKid({shirt:'#0ea5e9', face:'<g transform="translate(0 -192)" fill="#0f172a"><circle cx="-13" r="11"/><circle cx="13" r="11"/><path d="M-3 0 h6" stroke="#0f172a" stroke-width="3"/></g>'}) + '</g>' +
       '<text x="400" y="505" text-anchor="middle" font-size="18" font-weight="900" fill="#5b3a1e">در آفتاب تند</text>'; }
@@ -3894,7 +3903,7 @@ BENCH['hakim-gosh'] = function(K){
      fact:'با زیاد و کم شدن نور، مردمک تنگ و گشاد می‌شود. به این ترتیب مردمک میزان نوری را که به چشم وارد می‌شود تنظیم می‌کند.'},
     {id:'path', title:'مسیر دیدن', text:'بخش‌ها را به ترتیب مسیر نور و پیام، از قرنیه تا مغز، روی شکل بزن.', hint:'نور: قرنیه ← مردمک ← عدسی ← شبکیه؛ پیام: عصب بینایی ← مغز.',
      fact:'برای دیدن، نور باید از عدسی بگذرد. به کمک عدسی، تصویر اجسام روی شبکیه تشکیل می‌شود و سلول‌های شبکیه از راه عصب بینایی به مغز پیام می‌فرستند.'},
-    {id:'lens', title:'عدسی کمکی', text:'مثل فعالیت کتاب، سارا و زهرا را از روزنامه دور کن و فاصله‌ای را که خواندن دشوار می‌شود ثبت کن؛ بعد عینک زهرا را امتحان کن.', hint:'دانش‌آموز را بکش یا «عقب‌تر» را بزن؛ وقتی نوشته‌های دایرهٔ بزرگ‌نما تازه تار شد، «ثبت فاصله» را بزن.',
+    {id:'lens', title:'عدسی کمکی', text:'مثل فعالیت کتاب، امیر و رضا را از روزنامه دور کن و فاصله‌ای را که خواندن دشوار می‌شود ثبت کن؛ بعد عینک رضا را امتحان کن.', hint:'دانش‌آموز را بکش یا «عقب‌تر» را بزن؛ وقتی نوشته‌های دایرهٔ بزرگ‌نما تازه تار شد، «ثبت فاصله» را بزن.',
      fact:'نزدیک‌بین‌ها اجسام دور را واضح نمی‌بینند و دوربین‌ها اجسام نزدیک را. هر دو با عدسی کمکی (عینک) بهتر می‌بینند؛ چون تصویر روی شبکیه واضح تشکیل می‌شود.'},
     {id:'care', title:'سلامت چشم', text:'کارت‌ها را جواب بده: پلک و اشک، و کارهای درست و نادرست برای مراقبت از چشم.', hint:'هر کاری که چشم را از گرد و خاک، مواد و نور تند حفظ کند، درست است.',
      fact:'پلک‌ها جلوی گرد و خاک را می‌گیرند و پلک زدن چشم را مرطوب نگه می‌دارد. عینک محافظ، عینک آفتابی و فاصلهٔ مناسب هنگام خواندن از چشم مراقبت می‌کنند.'}
@@ -3902,7 +3911,7 @@ BENCH['hakim-gosh'] = function(K){
   M.onChange = function(id){
     if(id === 'parts') K.later(function(){ setMode('pupil'); pStep = 0; pupilCard(); K.say('حالا مثل آزمایش کتاب به چشم دوستت نگاه کن. اول در نور معمولی مردمکش را نقاشی کن.'); }, 1500);
     if(id === 'pupil') K.later(function(){ startPath(); K.say('برای دیدن درخت، نور از کدام بخش‌های چشم می‌گذرد؟ روی شکل به ترتیب بزن.'); }, 1500);
-    if(id === 'path') K.later(function(){ setMode('lens'); setKid(0); lensCard(); K.say('روزنامه را روی دیوار چسباندیم. سارا را آرام‌آرام از آن دور کن.'); }, 2000);
+    if(id === 'path') K.later(function(){ setMode('lens'); setKid(0); lensCard(); K.say('روزنامه را روی دیوار چسباندیم. امیر را آرام‌آرام از آن دور کن.'); }, 2000);
     if(id === 'lens') K.later(function(){ setMode('care'); benchCards(K, CARDS, {done:function(){ M.complete('care', 400, 260); }}); K.say('حالا ببینیم چطور از چشم‌هایمان مراقبت کنیم.'); }, 1500);
   };
   setMode('parts');
@@ -3944,7 +3953,7 @@ BENCH['hakim-goosh'] = function(K){
   K.add(yard, '<rect width="800" height="560" fill="url(#er-bg)"/>' + labSun(80, 70, 30) + labCloud(300, 70, .8) + labCloud(650, 50, .6) +
     '<path d="M0 470 Q200 450 400 465 T800 460 V560 H0Z" fill="url(#er-floor)"/>' +
     '<g opacity=".35"><rect x="260" y="300" width="20" height="170" fill="#7c4a1e"/><circle cx="270" cy="290" r="56" fill="#2f855a"/><circle cx="236" cy="320" r="34" fill="#38a169"/><circle cx="306" cy="318" r="36" fill="#276749"/></g>');
-  const friend = K.add(yard, '<g transform="translate(170 446)">' + labKid({girl:true, shirt:'#ec4899', scarf:'#1e3a8a'}) +
+  const friend = K.add(yard, '<g transform="translate(170 446)">' + labKid({shirt:'#ec4899'}) +
     '<text y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#14532d" class="ls-label">دوستت</text></g>');
   void friend;
   /* سر گوش‌دهنده از پهلو */
@@ -4978,7 +4987,7 @@ BENCH['rainbow'] = function(K){
   const SPRAYER = '<g transform="translate(60 -128)"><rect x="-8" y="-6" width="26" height="42" rx="8" fill="#0ea5e9" stroke="#075985" stroke-width="2"/><path d="M-4 -6 V-18 H22 L30 -12 H18 V-6" fill="#f43f5e" stroke="#9f1239" stroke-width="2"/></g>';
   function drawKid(){
     const flip = facing === 'sun';
-    kid.innerHTML = '<g transform="translate(400 458)' + (flip ? ' scale(-1 1)' : '') + '">' + labKid({girl:true, shirt:'#f59e0b', scarf:'#7c3aed',
+    kid.innerHTML = '<g transform="translate(400 458)' + (flip ? ' scale(-1 1)' : '') + '">' + labKid({shirt:'#f59e0b',
       arms:'<path d="M30 -140 Q52 -130 64 -122" stroke="#f59e0b" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="68" cy="-120" r="9" fill="url(#lg-skin)"/><path d="M-34 -140 Q-52 -110 -46 -84" stroke="#f59e0b" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="-46" cy="-80" r="9" fill="url(#lg-skin)"/>'}) + SPRAYER + '</g>';
     const back = facing === 'back';
     shadow.setAttribute('rx', facing ? '60' : '46'); shadow.setAttribute('ry', '9'); shadow.setAttribute('cx', back ? '440' : '400');
@@ -5492,7 +5501,7 @@ BENCH['senses'] = function(K){
   const GUESS = {closed:['خیار؟', 'نمی‌دانم!', 'سیب؟', 'سیب‌زمینی؟'], open:['سیب!', 'خیار!', 'سیب‌زمینی!', 'هویج!']};
   let round = 'closed', jarDone = {closed:[], open:[]}, cur = -1, bubble = null;
   function drawFriend(){
-    let s = '<g transform="translate(200 450)">' + labKid({girl:true, shirt:'#22c55e', scarf:'#0f766e', arms: round === 'closed' ? '<path d="M34 -140 Q52 -110 46 -84" stroke="#22c55e" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="46" cy="-80" r="9" fill="url(#lg-skin)"/>' : null}) +
+    let s = '<g transform="translate(200 450)">' + labKid({shirt:'#22c55e', arms: round === 'closed' ? '<path d="M34 -140 Q52 -110 46 -84" stroke="#22c55e" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="46" cy="-80" r="9" fill="url(#lg-skin)"/>' : null}) +
       '<rect x="-42" y="-206" width="84" height="22" rx="10" fill="#7c3aed"/><path d="M40 -200 l18 -6 l-4 14z" fill="#7c3aed"/>' +
       (round === 'closed' ? '<path d="M-34 -140 Q-46 -160 -8 -172" stroke="#22c55e" stroke-width="16" stroke-linecap="round" fill="none"/><ellipse cx="0" cy="-172" rx="12" ry="10" fill="url(#lg-skin)" stroke="#c98a63" stroke-width="2"/>' : '') + '</g>';
     s += '<text x="200" y="490" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">دوستم (چشم‌بسته، بینی ' + (round === 'closed' ? 'بسته' : 'باز') + ')</text>';
@@ -5828,6 +5837,377 @@ BENCH['plant'] = function(K){
   m1();
   return { tick:function(dt){ T.tick(dt); } };
 };
+/* ================= درس ۱ — زنگ علوم: فرفرهٔ چرخان ================= */
+BENCH['helicopter'] = function(K){
+  const T = labTweens();
+  labDefs(K, labSky('#7dd3fc', '#e0f2fe', 'hc-sky') +
+    '<linearGradient id="hc-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde7c2"/><stop offset="1" stop-color="#f6cf96"/></linearGradient>' +
+    '<linearGradient id="hc-yard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7dccb"/><stop offset="1" stop-color="#cdbda5"/></linearGradient>' +
+    '<linearGradient id="hc-board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5f4a"/><stop offset="1" stop-color="#154536"/></linearGradient>' +
+    '<linearGradient id="hc-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f7"/></linearGradient>' +
+    '<linearGradient id="hc-desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b47a"/><stop offset="1" stop-color="#c98a4c"/></linearGradient>');
+  const GROUND = 470, TOP = 100, PXM = (GROUND - TOP) / 2, HUB = 64;
+  const RM = typeof reducedMotion === 'function' && reducedMotion();
+
+  /* ---------- شکل فرفره (نمای روبه‌رو، مبدأ: محل اتصال بال‌ها) ---------- */
+  function heli(o){
+    o = o || {};
+    const ph = o.ph || 0, c = Math.cos(ph), L = 50 * (o.L || 1), Wd = 20 * (o.w || 1);
+    const col = o.col || '#f59e0b', back = mixHex(col, '#ffffff', .45);
+    const th = 4 + Wd * .55 * Math.abs(Math.sin(ph + .9)), lift = L * .34;
+    function blade(sign){
+      const tx = sign * L * c, front = sign * c > 0;
+      return '<path d="M' + f1(sign * 3) + ' 0 L' + f1(tx) + ' ' + f1(-lift) + ' L' + f1(tx) + ' ' + f1(-lift + th) + ' L' + f1(sign * 3) + ' ' + f1(th * .7) + 'Z" fill="' + (front ? col : back) + '" stroke="#7c2d12" stroke-width="1.6" stroke-linejoin="round"/>';
+    }
+    let s = '<g>';
+    s += c >= 0 ? blade(-1) + blade(1) : blade(1) + blade(-1);
+    s += '<path d="M-7 0 H7 L6 ' + (HUB - 14) + ' H-6Z" fill="' + mixHex(col, '#7c2d12', .12) + '" stroke="#7c2d12" stroke-width="1.6"/><path d="M0 4 V' + (HUB - 16) + '" stroke="#7c2d12" stroke-opacity=".35" stroke-width="1.2"/>';
+    if(o.strips) s += '<rect x="-12" y="' + (HUB - 30) + '" width="8" height="16" rx="1.5" fill="' + back + '" stroke="#7c2d12" stroke-width="1.2"/><rect x="4" y="' + (HUB - 30) + '" width="8" height="16" rx="1.5" fill="' + back + '" stroke="#7c2d12" stroke-width="1.2"/>';
+    if(o.clip !== false) s += '<rect x="-5" y="' + (HUB - 20) + '" width="10" height="22" rx="5" fill="none" stroke="#64748b" stroke-width="2.6"/><rect x="-2.5" y="' + (HUB - 16) + '" width="5" height="14" rx="2.5" fill="none" stroke="#94a3b8" stroke-width="2"/>';
+    return s + '</g>';
+  }
+  const KINDS = {
+    wide:   {n:'فرفرهٔ ۱ (بال پهن)',   w:1.25, L:1,    col:'#f59e0b', times:[2.62, 2.48, 2.71], om:13},
+    narrow: {n:'فرفرهٔ ۲ (بال باریک)', w:.6,  L:1,    col:'#38bdf8', times:[1.83, 1.95, 1.77], om:19, strips:true},
+    long:   {n:'فرفرهٔ ۱ (بال بلند)',   w:.9,  L:1.4,  col:'#a78bfa', times:[2.74, 2.61, 2.83], om:11},
+    short:  {n:'فرفرهٔ ۲ (بال کوتاه)',  w:.9,  L:.7,   col:'#4ade80', times:[1.92, 2.06, 1.88], om:20, strips:true}
+  };
+
+  /* ================= صحنهٔ حیاط مدرسه ================= */
+  const yard = K.g({id:'hc-yard'});
+  let bg = '<rect width="800" height="560" fill="url(#hc-sky)"/>' + labCloud(130, 70, .8) + labCloud(690, 52, .6) + labSun(735, 120, 22);
+  bg += '<g><rect x="0" y="190" width="400" height="' + (GROUND - 190) + '" fill="url(#hc-wall)"/><rect x="0" y="178" width="410" height="16" rx="4" fill="#b45309"/>';
+  [40, 150, 260].forEach(function(x){ bg += '<rect x="' + x + '" y="226" width="78" height="92" rx="6" fill="#bae6fd" stroke="#fff" stroke-width="6"/><path d="M' + (x + 39) + ' 226 V318 M' + x + ' 272 H' + (x + 78) + '" stroke="#fff" stroke-width="4"/>'; });
+  bg += '<rect x="60" y="360" width="90" height="' + (GROUND - 360) + '" rx="6" fill="#92400e"/><circle cx="135" cy="418" r="4" fill="#fde68a"/>';
+  bg += '<text x="250" y="212" text-anchor="middle" font-size="15" font-weight="900" fill="#7c2d12">دبستان حکیمستان</text></g>';
+  bg += '<g transform="translate(345 ' + GROUND + ')"><path d="M0 0 V-120" stroke="#7c4a1e" stroke-width="10"/><circle cy="-150" r="44" fill="#4ade80"/><circle cx="-26" cy="-128" r="30" fill="#22c55e"/><circle cx="24" cy="-124" r="32" fill="#16a34a"/></g>';
+  bg += '<rect y="' + GROUND + '" width="800" height="' + (560 - GROUND) + '" fill="url(#hc-yard)"/>';
+  for(let x = 0; x < 800; x += 64) bg += '<path d="M' + x + ' ' + GROUND + ' l-30 90" stroke="#b8a68b" stroke-width="2"/>';
+  /* پله‌ها و سکو */
+  bg += '<g><path d="M600 ' + GROUND + ' V270 H800 V' + GROUND + 'Z" fill="#d6c3a5"/><rect x="596" y="262" width="210" height="14" rx="3" fill="#a8a29e"/>';
+  for(let y = 296; y < GROUND; y += 26) bg += '<path d="M600 ' + y + ' H800" stroke="#c4ae8c" stroke-width="2"/>';
+  bg += '<path d="M612 262 V230 M790 262 V230 M612 236 H790" stroke="#64748b" stroke-width="5" stroke-linecap="round"/></g>';
+  /* خط‌کش ارتفاع */
+  let pole = '<path d="M420 ' + TOP + ' H600" stroke="#ef4444" stroke-opacity=".55" stroke-width="2" stroke-dasharray="6 5"/><g transform="translate(420 0)"><rect x="-7" y="' + TOP + '" width="14" height="' + (GROUND - TOP) + '" fill="#fff" stroke="#475569" stroke-width="2"/>';
+  for(let k = 0; k < 4; k++) pole += '<rect x="-7" y="' + (TOP + k * PXM / 2) + '" width="14" height="' + (PXM / 4) + '" fill="#ef4444"/>';
+  [0, .5, 1, 1.5, 2].forEach(function(m){ const y = GROUND - m * PXM; pole += '<path d="M-7 ' + y + ' h-8" stroke="#475569" stroke-width="2"/><text x="-20" y="' + (y + 5) + '" font-size="13" font-weight="900" fill="#1e293b" text-anchor="end" class="ls-label">' + (m === 2 ? '۲ متر' : fa(String(m).replace('.', '٫'))) + '</text>'; });
+  pole += '</g>';
+  K.add(yard, bg + pole);
+  /* دانش‌آموز روی سکو */
+  const kidG = K.g({id:'hc-kid'}, yard);
+  function drawKid(up){
+    kidG.innerHTML = '<g transform="translate(660 270) scale(.9)">' + labKid({shirt:'#2563eb', pants:'#1e3a8a', mood: up ? 'wow' : 'smile',
+      arms: '<path d="M34 -140 Q52 -110 46 -84" stroke="#2563eb" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="46" cy="-80" r="9" fill="url(#lg-skin)"/>' +
+        (up ? '<path d="M-30 -142 Q-62 -160 -84 -186" stroke="#2563eb" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="-88" cy="-190" r="9" fill="url(#lg-skin)"/>'
+            : '<path d="M-34 -140 Q-52 -110 -46 -84" stroke="#2563eb" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="-46" cy="-80" r="9" fill="url(#lg-skin)"/>')}) +
+      '</g><text x="660" y="296" text-anchor="middle" font-size="13" font-weight="900" fill="#1e3a8a" class="ls-label">مبین</text>';
+  }
+  drawKid(false);
+  /* زمان‌سنج */
+  const watch = K.g({id:'hc-watch', 'pointer-events':'none'}, yard);
+  K.add(watch, '<g transform="translate(200 120)" filter="url(#lf-sh)"><rect x="-12" y="-78" width="24" height="16" rx="4" fill="#475569"/><circle r="66" fill="#fff" stroke="#334155" stroke-width="8"/><circle r="56" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/></g>');
+  const watchHand = K.add(watch, '<path d="M200 120 V72" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>');
+  const watchTxt = K.add(watch, '<text x="200" y="150" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a">۰٫۰۰</text>');
+  K.add(watch, '<text x="200" y="170" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">ثانیه</text><circle cx="200" cy="120" r="5" fill="#334155"/>');
+  function setWatch(t){
+    watchTxt.textContent = fa(t.toFixed(2)).replace('.', '٫');
+    const a = (t % 5) / 5 * Math.PI * 2;
+    watchHand.setAttribute('d', 'M200 120 L' + f1(200 + Math.sin(a) * 48) + ' ' + f1(120 - Math.cos(a) * 48));
+  }
+  const fall = K.g({id:'hc-fall', 'pointer-events':'none'}, yard);
+  const marks = K.g({id:'hc-marks', 'pointer-events':'none'}, yard);
+
+  /* ---------- رها کردن ---------- */
+  let drops = [];
+  function drop(list, done){
+    marks.innerHTML = ''; drawKid(true);
+    list.forEach(function(d){ d.t = 0; d.ph = d.ph || 0; d.landed = false; });
+    drops = list; drops.done = done; SND.click();
+  }
+  function idle(list){
+    drawKid(true);
+    fall.innerHTML = list.map(function(d){ const k = KINDS[d.k]; return '<g transform="translate(' + d.x + ' ' + TOP + ') scale(1.15)">' + heli({w:k.w, L:k.L, col:k.col, ph:.55, strips:k.strips}) + '</g>'; }).join('');
+  }
+  function tickDrops(dt){
+    if(!drops.length) return;
+    let s = '', maxT = 0, all = true;
+    drops.forEach(function(d){
+      const k = KINDS[d.k];
+      if(!d.landed){
+        d.t = RM ? d.T : Math.min(d.T, d.t + dt);
+        d.ph += dt * k.om;
+        if(d.t >= d.T){ d.landed = true; SND.tick(); }
+      }
+      const p = d.t / d.T, f = (p < .1 ? 5 * p * p : p - .05) / .95;
+      const y = TOP + (GROUND - HUB - 6 - TOP) * f, x = d.x + (d.landed ? 0 : Math.sin(d.t * 3.2) * 6);
+      s += '<g transform="translate(' + f1(x) + ' ' + f1(y) + ') scale(1.15)">' + heli({w:k.w, L:k.L, col:k.col, ph:d.landed ? .55 : d.ph, strips:k.strips}) + '</g>';
+      if(!d.landed) all = false;
+      maxT = Math.max(maxT, d.t);
+    });
+    fall.innerHTML = s;
+    setWatch(maxT);
+    if(all){
+      const done = drops.done, list = drops; drops = []; drawKid(false);
+      marks.innerHTML = list.map(function(d){ return '<g class="pop"><ellipse cx="' + d.x + '" cy="' + (GROUND + 4) + '" rx="34" ry="6" fill="#a8a29e" opacity=".5"/><rect x="' + (d.x - 44) + '" y="' + (GROUND + 14) + '" width="88" height="26" rx="13" fill="#0f172a" opacity=".85"/><text x="' + d.x + '" y="' + (GROUND + 32) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#fde68a">' + fa(d.T.toFixed(2)).replace('.', '٫') + ' ثانیه</text></g>'; }).join('');
+      if(done) done(list);
+    }
+  }
+
+  /* ================= تخته کلاس (مشخص کردن متغیرها) ================= */
+  const board = K.g({id:'hc-boardg', style:'display:none'});
+  K.add(board, '<rect width="800" height="560" fill="#fef3c7"/><rect y="440" width="800" height="120" fill="url(#hc-desk)"/>' +
+    '<rect x="40" y="34" width="720" height="360" rx="14" fill="#8b5a2b"/><rect x="54" y="48" width="692" height="332" rx="8" fill="url(#hc-board)"/>' +
+    '<path d="M286 60 V368 M514 60 V368" stroke="#e2e8f0" stroke-opacity=".35" stroke-width="3" stroke-dasharray="10 8"/><rect x="60" y="392" width="680" height="12" rx="4" fill="#a16207"/>');
+  const COLS = [{x:630, t:'چه چیزی را <tspan fill="#fde047">تغییر</tspan> دهیم؟', a:'تغییر می‌دهیم'}, {x:400, t:'چه چیزی را <tspan fill="#fde047">اندازه</tspan> بگیریم؟', a:'اندازه می‌گیریم'}, {x:170, t:'چه چیزهایی را <tspan fill="#fde047">تغییر ندهیم</tspan>؟', a:'ثابت نگه می‌داریم'}];
+  const colHit = COLS.map(function(c, i){
+    const g = K.g({class:'hc-col'}, board);
+    g.innerHTML = '<rect x="' + (c.x - 108) + '" y="56" width="216" height="318" rx="10" fill="#fff" fill-opacity="0"/><text x="' + c.x + '" y="88" text-anchor="middle" font-size="17" font-weight="900" fill="#f8fafc">' + c.t + '</text>';
+    return g;
+  });
+  const notes = K.g({id:'hc-notes', 'pointer-events':'none'}, board);
+  const cur = K.g({id:'hc-cur', 'pointer-events':'none'}, board);
+  function note(x, y, txt, rot, col){
+    return '<g transform="translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + (rot || 0) + ')"><rect x="-96" y="-19" width="192" height="38" rx="5" fill="' + (col || '#fef08a') + '" filter="url(#lf-sh)"/><text y="6" text-anchor="middle" font-size="14" font-weight="900" fill="#422006">' + txt + '</text></g>';
+  }
+  function sortRound(tag, intro, items, done){
+    let i = 0, busy = false; const filled = [0, 0, 0];
+    notes.innerHTML = '';
+    const C = labCard(K, tag, intro,
+      '<p class="ls-note" id="hc-item"></p><div class="ls-row">' + COLS.map(function(c, k){ return lsBtn('hc-c' + k, c.a, k === 0 ? 'replay' : k === 1 ? 'timer' : 'check', k === 0 ? 'teal' : ''); }).join('') + '</div>');
+    function show(){
+      C.n(fa(i + 1) + ' از ' + fa(items.length));
+      C.$('#hc-item').innerHTML = 'برگه: <b>' + items[i].t + '</b>';
+      cur.innerHTML = '<g class="pop">' + note(600, 470, items[i].t, -2) + '</g>';
+    }
+    function pick(k){
+      if(busy || i >= items.length) return;
+      const it = items[i];
+      if(k !== it.a){ SND.wrong(); C.fb(it.h || 'دوباره فکر کن. در یک کاوش فقط یک چیز را تغییر می‌دهیم و بقیه را یکسان نگه می‌داریم.', 'no'); return; }
+      busy = true; SND.correct();
+      const tx = COLS[k].x, ty = 124 + filled[k] * 46; filled[k]++;
+      const x0 = 600, y0 = 470;
+      T.add(.5, function(e){ cur.innerHTML = note(x0 + (tx - x0) * e, y0 + (ty - y0) * e, it.t, -2 + e * 2); }, function(){
+        cur.innerHTML = ''; notes.insertAdjacentHTML('beforeend', note(tx, ty, it.t, (i % 3) - 1));
+        C.fb('✔ ' + it.x, 'ok'); i++; busy = false;
+        if(i < items.length) show();
+        else K.later(function(){ K.dockHide(C.box); done(); }, 1400);
+      });
+    }
+    COLS.forEach(function(c, k){ C.on('#hc-c' + k, function(){ pick(k); }); });
+      show();
+    return function(k){ pick(k); };
+  }
+  let boardPick = null;
+  colHit.forEach(function(g, k){ K.btn(g, 'ستون «' + COLS[k].a + '»', function(){ if(boardPick) boardPick(k); }); });
+
+  /* ================= میز کار (ساختن فرفره) ================= */
+  const desk = K.g({id:'hc-deskg', style:'display:none'});
+  K.add(desk, '<rect width="800" height="560" fill="#fef9c3"/><rect y="70" width="800" height="490" fill="url(#hc-desk)"/><path d="M0 70 H800" stroke="#a16207" stroke-width="6"/>' +
+    '<g transform="translate(110 380) rotate(-20)"><rect x="-60" y="-6" width="120" height="12" rx="3" fill="#fde047" stroke="#a16207" stroke-width="2"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function(k){ return '<path d="M' + (-56 + k * 10) + ' -6 v' + (k % 5 ? 5 : 8) + '" stroke="#713f12" stroke-width="1.4"/>'; }).join('') + '</g>' +
+    '<g transform="translate(120 200)"><circle cx="-14" cy="0" r="13" fill="none" stroke="#ef4444" stroke-width="6"/><circle cx="14" cy="0" r="13" fill="none" stroke="#ef4444" stroke-width="6"/><path d="M-6 -10 L40 -70 M6 -10 L-40 -70" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/><text y="40" text-anchor="middle" font-size="13" font-weight="900" fill="#713f12">قیچی</text></g>');
+  const paperG = K.g({id:'hc-paper'}, desk);
+  const deskFx = K.g({id:'hc-deskfx', 'pointer-events':'none'}, desk);
+  const clipG = K.g({id:'hc-clip', style:'display:none'}, desk);
+  clipG.innerHTML = '<g><rect x="-11" y="-24" width="22" height="48" rx="11" fill="none" stroke="#64748b" stroke-width="5"/><rect x="-5" y="-16" width="10" height="32" rx="5" fill="none" stroke="#94a3b8" stroke-width="4"/><text y="44" text-anchor="middle" font-size="13" font-weight="900" fill="#713f12">گیرهٔ فلزی</text></g>';
+  const CM = 21, PX = 400 - 3 * CM, PY = 118;
+  function paperArt(st){
+    /* st: 0 = خط‌کشی شده، 1 = بریده */
+    const R = PX + 6 * CM, MID = PY + 8 * CM, B = PY + 16 * CM, cut = st >= 1;
+    let s = '<g filter="url(#lf-sh)">';
+    if(!cut) s += '<rect x="' + PX + '" y="' + PY + '" width="' + (6 * CM) + '" height="' + (16 * CM) + '" fill="url(#hc-paper)" stroke="#94a3b8" stroke-width="1.5"/>';
+    else {
+      s += '<path d="M' + (PX - 6) + ' ' + PY + ' H' + (400 - 4) + ' V' + MID + ' H' + (PX - 6) + 'Z" fill="url(#hc-paper)" stroke="#94a3b8" stroke-width="1.5" transform="rotate(-3 400 ' + MID + ')"/>';
+      s += '<path d="M' + (400 + 4) + ' ' + PY + ' H' + (R + 6) + ' V' + MID + ' H' + (400 + 4) + 'Z" fill="url(#hc-paper)" stroke="#94a3b8" stroke-width="1.5" transform="rotate(3 400 ' + MID + ')"/>';
+      s += '<path d="M' + PX + ' ' + (MID + 3) + ' H' + R + ' V' + B + ' H' + PX + 'Z" fill="url(#hc-paper)" stroke="#94a3b8" stroke-width="1.5"/>';
+    }
+    s += '</g>';
+    /* خط‌های برش (پیوسته) و تا (نقطه‌چین) */
+    const cutC = cut ? '#cbd5e1' : '#dc2626';
+    s += '<g stroke="' + cutC + '" stroke-width="3" stroke-linecap="round"' + (cut ? ' opacity=".0"' : '') + '><path d="M400 ' + PY + ' V' + MID + '"/><path d="M' + PX + ' ' + (MID + 4 * CM) + ' H' + (PX + 2 * CM) + '"/><path d="M' + R + ' ' + (MID + 4 * CM) + ' H' + (R - 2 * CM) + '"/></g>';
+    s += '<g stroke="#2563eb" stroke-width="2.4" stroke-dasharray="6 6"><path d="M' + PX + ' ' + MID + ' H' + R + '"/><path d="M' + (PX + 2 * CM) + ' ' + (MID + 4 * CM) + ' V' + B + '"/><path d="M' + (R - 2 * CM) + ' ' + (MID + 4 * CM) + ' V' + B + '"/></g>';
+    s += '<text x="' + (PX + 1.5 * CM) + '" y="' + (PY + 4 * CM) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#475569">بال</text><text x="' + (R - 1.5 * CM) + '" y="' + (PY + 4 * CM) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#475569">بال</text><text x="400" y="' + (B - 30) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#475569">دم</text>';
+    /* اندازه‌ها */
+    s += '<g font-size="13" font-weight="900" fill="#713f12"><path d="M' + PX + ' ' + (PY - 14) + ' H' + R + '" stroke="#713f12" stroke-width="1.6"/><text x="400" y="' + (PY - 20) + '" text-anchor="middle">۶ سانتی‌متر</text>' +
+      '<path d="M' + (R + 18) + ' ' + PY + ' V' + B + '" stroke="#713f12" stroke-width="1.6"/><text x="' + (R + 66) + '" y="' + (MID + 5) + '" text-anchor="middle">۱۶ سانتی‌متر</text></g>';
+    s += '<g font-size="12" font-weight="800"><path d="M600 470 h26" stroke="#dc2626" stroke-width="3"/><text x="680" y="474" fill="#7f1d1d" text-anchor="middle">ببُرید</text><path d="M600 496 h26" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="6 6"/><text x="680" y="500" fill="#1e3a8a" text-anchor="middle">تا بزنید</text></g>';
+    return s;
+  }
+
+  /* ---------- حالت‌ها ---------- */
+  function setMode(m){
+    yard.style.display = m === 'yard' ? '' : 'none';
+    board.style.display = m === 'board' ? '' : 'none';
+    desk.style.display = m === 'desk' ? '' : 'none';
+  }
+
+  /* ================= مأموریت ۱: مسابقه و پیش‌بینی و متغیرها ================= */
+  function m1(){
+    setMode('yard');
+    const race = [{k:'wide', x:505, T:2.55}, {k:'narrow', x:590, T:1.8}];
+    idle(race);
+    const C = labCard(K, 'مسابقهٔ فرفره‌ها', 'مبین و هم‌کلاسی‌هایش در حیاط مدرسه فرفرهٔ چرخان ساخته‌اند. دو فرفره را با هم از ارتفاع ۲ متری رها کن. آیا با هم به زمین می‌رسند؟',
+      '<div class="ls-row">' + lsBtn('hc-race', 'رها کردن هر دو با هم', 'next', 'teal') + '</div>');
+    let raced = false;
+    C.on('#hc-race', function(){
+      if(raced || drops.length) return; raced = true;
+      drop(race.map(function(d){ return Object.assign({}, d); }), function(){
+        C.fb('فرفرهٔ آبی زودتر رسید و فرفرهٔ نارنجی دیرتر! همهٔ فرفره‌ها با هم به زمین نمی‌رسند.', 'ok');
+        K.later(function(){ K.dockHide(C.box);
+          labAsk(K, 'پیش‌بینی', 'بچه‌ها می‌خواستند بدانند «چرا برخی فرفره‌ها دیرتر به زمین می‌رسند؟». گروه مبین یک پیش‌بینی کرد که می‌شود آن را با آزمایش بررسی کرد. پیش‌بینی آنها کدام است؟',
+            ['هر چه پهنای بال فرفرهٔ چرخان بیشتر باشد، فرفره دیرتر به زمین می‌رسد', 'فرفرهٔ نارنجی قشنگ‌تر است', 'فرفره‌ها شانسی به زمین می‌رسند'], 0,
+            'پیش‌بینی گروه مبین: «هر چه پهنای بال فرفرهٔ چرخان بیشتر باشد، فرفره دیرتر به زمین می‌رسد». برای بررسی این پیش‌بینی، کاوش می‌کنیم.', vars1,
+            'پیش‌بینی خوب را می‌شود با آزمایش و اندازه‌گیری بررسی کرد.');
+        }, 1600);
+      });
+    });
+  }
+  function vars1(){
+    setMode('board');
+    boardPick = sortRound('مشخص کنید', 'برای بررسی این پیش‌بینی، هر برگه را در ستون درست بگذار: دکمهٔ زیر را بزن یا روی ستون تخته بزن.', [
+      {t:'پهنای بال فرفره', a:0, x:'پهنای بال را تغییر می‌دهیم؛ پیش‌بینی ما دربارهٔ همین است.'},
+      {t:'زمان رسیدن فرفره به زمین', a:1, x:'زمان رسیدن به زمین را با زمان‌سنج اندازه می‌گیریم.'},
+      {t:'جرم و جنس کاغذ', a:2, x:'جرم و جنس کاغذ دو فرفره باید یکسان باشد.'},
+      {t:'ارتفاع رها کردن فرفره‌ها', a:2, x:'هر دو فرفره را از یک ارتفاع رها می‌کنیم.'},
+      {t:'طول بال فرفره', a:2, x:'طول بال‌ها یکسان می‌ماند؛ فقط پهنای بال فرق دارد.'},
+      {t:'طول دم فرفره', a:2, x:'طول دم هم باید یکسان بماند.'}
+    ], function(){ boardPick = null; M.complete('vars', 400, 200); });
+  }
+
+  /* ================= مأموریت ۲: ساختن فرفره ================= */
+  function m2(){
+    setMode('desk');
+    let step = 0, busy = false, clipMv = null;
+    paperG.innerHTML = paperArt(0); deskFx.innerHTML = ''; clipG.style.display = 'none';
+    const C = labCard(K, 'ساختن فرفره', 'مثل راهنمای کتاب: یک تکه کاغذ ۱۶ در ۶ سانتی‌متری داریم. اول خط‌های <b>پیوسته</b> را ببُر.',
+      '<div class="ls-row">' + lsBtn('hc-s0', 'بریدن خط‌های پیوسته', 'brush', 'teal') + lsBtn('hc-s1', 'تا زدن نقطه‌چین‌ها', 'replay') + lsBtn('hc-s2', 'وصل کردن گیره', 'check') + '</div>');
+    C.n('مرحلهٔ ۱ از ۳');
+    function doStep(k){
+      if(busy) return;
+      if(k !== step){ SND.wrong(); C.fb(step === 0 ? 'اول باید خط‌های پیوسته را ببُری.' : step === 1 ? 'حالا نوبت تا زدن قسمت‌های نقطه‌چین است.' : 'حالا گیره را به انتهای دم وصل کن.', 'no'); return; }
+      busy = true;
+      if(k === 0){
+        SND.tick();
+        T.add(.9, function(e){ deskFx.innerHTML = '<g transform="translate(400 ' + f1(PY + e * 8 * CM) + ') rotate(90)"><circle cx="-8" cy="-8" r="7" fill="none" stroke="#ef4444" stroke-width="3.5"/><circle cx="-8" cy="8" r="7" fill="none" stroke="#ef4444" stroke-width="3.5"/><path d="M-2 -4 L24 6 M-2 4 L24 -6" stroke="#64748b" stroke-width="4" stroke-linecap="round"/></g>'; }, function(){
+          deskFx.innerHTML = ''; paperG.innerHTML = paperArt(1); step = 1; busy = false; C.n('مرحلهٔ ۲ از ۳');
+          C.q('بریدی! حالا قسمت‌های <b>نقطه‌چین</b> را تا بزن: یک بال به جلو، یک بال به عقب و دو کنارهٔ دم به داخل.'); C.fb('✔ خط‌های پیوسته بریده شد.', 'ok');
+        });
+      } else if(k === 1){
+        SND.tick();
+        T.add(.8, function(e){ paperG.setAttribute('opacity', f1(1 - e)); }, function(){
+          paperG.setAttribute('opacity', '1');
+          paperG.innerHTML = '<g class="pop" transform="translate(400 210) scale(2.6)">' + heli({w:1.25, col:'#f59e0b', ph:.55, clip:false}) + '</g>';
+          step = 2; busy = false; C.n('مرحلهٔ ۳ از ۳');
+          clipG.style.display = '';
+          clipMv = labMover(K, clipG, {x:620, y:380, bounds:[40, 90, 760, 520], label:'گیرهٔ فلزی: به انتهای دم فرفره وصل کن',
+            drop:function(x, y){ if(Math.abs(x - 400) < 50 && Math.abs(y - (210 + (HUB - 8) * 2.6)) < 70){ doStep(2); return true; } return false; }, auto:function(){ doStep(2); }});
+          C.q('تا زدی! یک <b>گیرهٔ فلزی</b> به انتهای دم فرفره وصل کن (گیره را بکش یا دکمه را بزن).'); C.fb('✔ بال‌ها و دم تا شدند.', 'ok');
+        });
+      } else {
+        if(clipMv) clipMv.lock(); clipG.style.display = 'none';
+        paperG.innerHTML = '<g transform="translate(400 210) scale(2.6)">' + heli({w:1.25, col:'#f59e0b', ph:.55}) + '</g><text x="400" y="420" text-anchor="middle" font-size="16" font-weight="900" fill="#7c2d12" class="ls-label">فرفرهٔ ۱ — بال پهن</text>';
+        SND.correct(); K.burst && K.burst(400, 300); step = 3; busy = false;
+        C.fb('✔ فرفرهٔ ۱ آماده است.', 'ok');
+        K.later(function(){ K.dockHide(C.box); narrowAsk(); }, 1300);
+      }
+    }
+    [0, 1, 2].forEach(function(k){ C.on('#hc-s' + k, function(){ doStep(k); }); });
+    const scis = K.g({}, desk); scis.innerHTML = '<rect x="70" y="120" width="100" height="130" rx="12" fill="#fff" fill-opacity="0"/>';
+    K.btn(scis, 'قیچی: بریدن خط‌های پیوسته', function(){ doStep(0); });
+  }
+  function narrowAsk(){
+    labAsk(K, 'فرفرهٔ ۲', 'حالا فرفره‌ای می‌سازیم که <b>بالِ باریک‌تری</b> دارد. یادت باشد جرم دو فرفره باید یکسان باشد. با تکه‌هایی که از بال‌ها بریده‌ایم چه کنیم؟',
+      ['دور نریزیم و آنها را با گیره به فرفره بچسبانیم', 'دور بریزیم', 'یک گیرهٔ دیگر هم به فرفرهٔ ۱ بزنیم'], 0,
+      'مثل کتاب: قسمت‌هایی را که بریده‌اید دور نریزید و با گیره به فرفره بچسبانید تا جرم دو فرفره یکسان بماند. فقط پهنای بال فرق دارد.',
+      function(){
+        paperG.innerHTML = '<g class="pop"><g transform="translate(290 200) scale(2.2)">' + heli({w:1.25, col:'#f59e0b', ph:.55}) + '</g><g transform="translate(520 200) scale(2.2)">' + heli({w:.6, col:'#38bdf8', ph:.55, strips:true}) + '</g>' +
+          '<text x="290" y="390" text-anchor="middle" font-size="15" font-weight="900" fill="#7c2d12" class="ls-label">۱ — بال پهن</text><text x="520" y="390" text-anchor="middle" font-size="15" font-weight="900" fill="#0c4a6e" class="ls-label">۲ — بال باریک</text>' +
+          '<text x="520" y="414" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">تکه‌های بریده با گیره چسبیده‌اند</text></g>';
+        K.later(function(){ M.complete('build', 400, 200); }, 600);
+      }, 'جرم دو فرفره باید یکسان بماند.');
+  }
+
+  /* ================= آزمون رها کردن (مأموریت ۳ و ۴) ================= */
+  function trials(a, b, tag, q, after){
+    setMode('yard');
+    const cnt = {}; cnt[a] = 0; cnt[b] = 0;
+    const X = {}; X[a] = 505; X[b] = 590;
+    idle([{k:a, x:505}, {k:b, x:590}]); marks.innerHTML = ''; setWatch(0);
+    const C = labCard(K, tag, q,
+      '<div class="ls-row">' + lsBtn('hc-da', 'رها کردن ' + KINDS[a].n, 'next', 'teal') + lsBtn('hc-db', 'رها کردن ' + KINDS[b].n, 'next') + '</div>' +
+      '<div class="ls-table-wrap">' + labTable('زمان رسیدن فرفره به زمین (ثانیه)', ['آزمایش', KINDS[a].n, KINDS[b].n], ['(۱)', '(۲)', '(۳)']) + '</div>');
+    C.n('۰ از ۶');
+    function go(k, col){
+      if(drops.length) return;
+      if(cnt[k] >= 3){ C.fb('این فرفره را ۳ بار رها کرده‌ای. حالا فرفرهٔ دیگر را آزمایش کن.', ''); return; }
+      const r = cnt[k];
+      fall.innerHTML = '';
+      drop([{k:k, x:X[k], T:KINDS[k].times[r]}], function(list){
+        cnt[k]++; labCell(C.box, r, col, fa(list[0].T.toFixed(2)).replace('.', '٫'));
+        const n = cnt[a] + cnt[b]; C.n(fa(n) + ' از ۶');
+        if(n < 6){ C.fb('✔ ثبت شد: ' + KINDS[k].n + '، آزمایش ' + fa(r + 1) + '.', 'ok'); K.later(function(){ if(!drops.length) idle([{k:a, x:505}, {k:b, x:590}]); }, 900); }
+        else { SND.correct(); C.fb('✔ هر فرفره ۳ بار آزمایش شد. جدول را با هم مقایسه کن.', 'ok'); K.later(function(){ K.dockHide(C.box); after(); }, 1800); }
+      });
+    }
+    C.on('#hc-da', function(){ go(a, 0); });
+    C.on('#hc-db', function(){ go(b, 1); });
+  }
+  function m3(){
+    trials('wide', 'narrow', 'کاوش — پهنای بال', 'هر فرفره را از ارتفاع ۲ متری رها کن. زمان‌سنج زمان رسیدن به زمین را اندازه می‌گیرد. هر آزمایش را <b>۳ بار</b> تکرار کن.', function(){
+      benchCards(K, [
+        {tag:'نتیجهٔ کاوش', q:'«فرفره‌ای که بال پهن‌تری دارد، ……… به سطح زمین می‌رسد؛ بنابراین هر چه پهنای بال فرفره بیشتر باشد، زمان رسیدن آن به سطح زمین ……… می‌شود.»', o:['دیرتر — بیشتر', 'زودتر — کمتر', 'دیرتر — کمتر'], a:0,
+         x:'فرفره‌ای که بال پهن‌تری دارد دیرتر به زمین می‌رسد. پیش‌بینی گروه مبین درست بود.'},
+        {tag:'دقت در اندازه‌گیری', q:'زمان‌های سه بار آزمایش کمی با هم فرق داشتند. چرا هر آزمایش را ۳ بار تکرار کردیم؟', o:['تا مشاهده و نتیجهٔ ما دقیق‌تر باشد', 'چون فرفره خسته می‌شود', 'تکرار هیچ فایده‌ای ندارد'], a:0,
+         x:'هر چه زمان را دقیق‌تر اندازه بگیریم، مشاهدهٔ ما دقیق‌تر خواهد بود. دانشمندان هم آزمایش‌ها را تکرار می‌کنند.'}
+      ], {done:function(){ M.complete('width', 400, 200); }});
+    });
+  }
+  function m4(){
+    setMode('board');
+    boardPick = sortRound('کاوشگری — طول بال', 'گروهی پیش‌بینی کرد: «اگر طول بال فرفره بیشتر باشد، فرفره دیرتر به زمین می‌رسد.» برای این کاوش هم برگه‌ها را در ستون درست بگذار.', [
+      {t:'طول بال فرفره', a:0, x:'این بار طول بال را تغییر می‌دهیم.'},
+      {t:'زمان رسیدن فرفره به زمین', a:1, x:'باز هم زمان رسیدن به زمین را اندازه می‌گیریم.'},
+      {t:'پهنای بال فرفره', a:2, x:'این بار پهنای بال باید یکسان بماند.'},
+      {t:'جرم فرفره و ارتفاع رها کردن', a:2, x:'جرم و ارتفاع رها کردن هم یکسان می‌ماند.'}
+    ], function(){ boardPick = null;
+      trials('long', 'short', 'کاوشگری — طول بال', 'دو فرفره با طول بال متفاوت ساخته‌ایم (جرمشان یکسان است). هر کدام را ۳ بار از ارتفاع ۲ متری رها کن.', function(){
+        benchCards(K, [
+          {tag:'نتیجهٔ کاوش', q:'از این کاوش چه نتیجه‌ای می‌گیری؟', o:['هر چه طول بال فرفره بیشتر باشد، فرفره دیرتر به زمین می‌رسد', 'طول بال هیچ اثری ندارد', 'فرفرهٔ بال‌کوتاه دیرتر می‌رسد'], a:0,
+           x:'هر تغییری که در فرفره می‌دهیم، بر زمان فرود آمدن آن اثر دارد. فرفرهٔ بال‌بلند دیرتر به زمین رسید.'},
+          {tag:'پیشنهاد گروه‌ها', q:'گروهی فکر می‌کند «اگر تعداد گیره‌ها را بیشتر کنیم، فرفره زودتر به زمین می‌رسد». برای آزمودن این پیش‌بینی چه کنیم؟', o:['فقط تعداد گیره‌ها را تغییر دهیم و بقیهٔ چیزها را یکسان نگه داریم', 'تعداد گیره‌ها و پهنای بال را با هم تغییر دهیم', 'فرفره‌ها را از ارتفاع‌های مختلف رها کنیم'], a:0,
+           x:'در هر کاوش فقط یک چیز را تغییر می‌دهیم، یک چیز را اندازه می‌گیریم و بقیه را یکسان نگه می‌داریم.'},
+          {tag:'فکر کنید', show:maple, q:'اینها دانه‌های درخت افرا هستند. اگر آنها را از ارتفاع یکسانی رها کنیم، کدام دیرتر به زمین می‌رسد؟', o:['دانه‌ای که بال بزرگ‌تری دارد', 'دانه‌ای که بال کوچک‌تری دارد', 'هر دو با هم می‌رسند'], a:0,
+           x:'دانهٔ افرا هنگام افتادن مثل فرفرهٔ چرخان می‌چرخد. مثل کاوش ما، دانه‌ای که بال بزرگ‌تری دارد دیرتر به زمین می‌رسد.'}
+        ], {done:function(){ marks.innerHTML = ''; M.complete('length', 400, 200); }});
+      });
+    });
+  }
+  function maple(){
+    fall.innerHTML = ''; setWatch(0);
+    function seed(x, y, s, rot){ return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')"><path d="M0 0 C-10 -30 -6 -80 18 -110 C34 -90 30 -40 10 0Z" fill="#d6a35c" stroke="#92400e" stroke-width="2.5"/><path d="M4 -4 C6 -40 10 -70 18 -104" stroke="#92400e" stroke-width="1.5" fill="none" opacity=".6"/><ellipse cx="4" cy="4" rx="11" ry="9" fill="#a16207" stroke="#78350f" stroke-width="2"/></g>'; }
+    marks.innerHTML = '<g class="pop"><rect x="490" y="130" width="250" height="200" rx="18" fill="#fff" opacity=".95" filter="url(#lf-sh)"/>' + seed(560, 290, 1.25, -14) + seed(680, 290, .75, 12) +
+      '<text x="560" y="318" text-anchor="middle" font-size="13" font-weight="900" fill="#78350f">۱</text><text x="680" y="318" text-anchor="middle" font-size="13" font-weight="900" fill="#78350f">۲</text><text x="615" y="155" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">دانه‌های افرا</text></g>';
+  }
+
+  const sec = K.section('دفترچهٔ کاوشگری', 'book');
+  obsBox(sec, 'دانشمندان به پدیده‌های اطراف توجه می‌کنند، پرسش می‌سازند، پیش‌بینی می‌کنند و برای یافتن پاسخ کاوش می‌کنند. در هر کاوش فقط یک چیز را تغییر می‌دهیم.', 'info');
+  const M = makeMissions(K, [
+    {id:'vars', title:'پرسش و پیش‌بینی', text:'دو فرفره را با هم رها کن، پیش‌بینی گروه مبین را پیدا کن و مشخص کن چه چیزی را تغییر دهیم، چه چیزی را اندازه بگیریم و چه چیزهایی را تغییر ندهیم.', hint:'برای هر برگه، دکمهٔ ستون درست را بزن.',
+     fact:'در یک کاوش فقط یک چیز را تغییر می‌دهیم، یک چیز را اندازه می‌گیریم و بقیه را یکسان نگه می‌داریم.'},
+    {id:'build', title:'ساختن فرفره', text:'با کاغذ ۱۶ در ۶ سانتی‌متری فرفره بساز: ببُر، تا بزن و گیره وصل کن؛ بعد فرفره‌ای با بال باریک‌تر و جرم یکسان بساز.', hint:'مرحله‌ها را به ترتیب انجام بده: بریدن، تا زدن، گیره.',
+     fact:'برای اینکه جرم دو فرفره یکسان بماند، تکه‌های بریده را با گیره به فرفره می‌چسبانیم.'},
+    {id:'width', title:'کاوش پهنای بال', text:'هر دو فرفره را ۳ بار از ارتفاع ۲ متری رها کن، زمان رسیدن به زمین را در جدول ثبت کن و نتیجه بگیر.', hint:'دکمهٔ رها کردن هر فرفره را ۳ بار بزن.',
+     fact:'هر چه پهنای بال فرفرهٔ چرخان بیشتر باشد، فرفره دیرتر به زمین می‌رسد.'},
+    {id:'length', title:'کاوش طول بال', text:'این بار اثر طول بال را بررسی کن و دربارهٔ دانه‌های افرا فکر کن.', hint:'اول برگه‌ها را مرتب کن، بعد هر فرفره را ۳ بار رها کن.',
+     fact:'هر تغییری که در فرفره بدهیم بر زمان فرود آمدن آن اثر دارد؛ بال بلندتر یعنی فرود دیرتر.'}
+  ]);
+  M.onChange = function(id){
+    if(id === 'vars') K.later(m2, 1500);
+    if(id === 'build') K.later(m3, 1800);
+    if(id === 'width') K.later(m4, 1500);
+  };
+  m1();
+  return { tick:function(dt){ T.tick(dt); tickDrops(dt); } };
+};
 /* ==LAB-STUDIO-ALL:END== */
 
 /* ============================================================
@@ -5835,6 +6215,7 @@ BENCH['plant'] = function(K){
    ============================================================ */
 let cheraT = null;
 const TIPS = {
+  helicopter:'در هر کاوش فقط یک چیز را تغییر بده و بقیه را یکسان نگه دار؛ هر آزمایش را ۳ بار تکرار کن.',
   fossil:'لایه‌ای که پایین‌تر است زودتر ته‌نشین شده؛ پس فسیلش قدیمی‌تر است.',
   lever:'هر چه جسم به تکیه‌گاه نزدیک‌تر باشد، نیروی کمتری برای بلند کردنش لازم است.',
   'water-transfer':'آوندها لوله‌های باریکی‌اند که آب را از ریشه به ساقه و برگ می‌برند.',
@@ -6040,6 +6421,7 @@ function updateHUD(){
    مایعش به لوله‌های کناری هم می‌ریزد.
    ============================================================ */
 const MAP_SHORT = {
+  helicopter:'فرفرهٔ چرخان',
   fossil:'فسیل‌ها', lever:'اهرم و تعادل', 'water-transfer':'آب در گیاه', arm:'بازو و مفصل', erosion:'فرسایش خاک',
   'hakim-gosh':'چشم حکیم', 'hakim-goosh':'گوش حکیم', pulley:'قرقره', incline:'سطح شیب‌دار',
   change:'تغییر مواد', rainbow:'رنگین‌کمان', senses:'چشایی و لامسه', plant:'رشد گیاه'
@@ -6056,10 +6438,10 @@ const LabMap = (function(){
   function layoutFor(w){
     const n = EXPS.length, pts = [];
     if(w >= 700){
-      /* ردیف‌های ۵ و ۴ تایی که مارپیچ‌وار پشت سر هم می‌آیند */
+      /* ردیف‌های ۵ و ۴ تایی که مارپیچ‌وار پشت سر هم می‌آیند (۵، ۴، ۵) */
       const R5 = [880,690,500,310,120], R4 = [215,405,595,785];
       for(let row = 0; pts.length < n; row++){
-        const xs = row % 2 ? R4 : (row ? R4.slice().reverse() : R5);
+        const xs = row % 2 ? R4 : R5;
         xs.forEach(function(x){ if(pts.length < n) pts.push([x, 128 + row * 218]); });
       }
       return {kind:'wide', w:1000, h:pts[pts.length - 1][1] + 124, pts:pts, r:42, fs:16, num:15, nr:13, ss:14, tw:22, sc:.46};

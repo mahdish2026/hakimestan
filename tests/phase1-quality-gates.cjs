@@ -97,7 +97,7 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   }
   assert(/DEEP_EXP/.test(lab2d), 'lab2d.html must open ?exp=<id> deep links straight on the bench');
   assert(!/<iframe\b/i.test(lab2d), 'lab2d.html must not embed experiments in an iframe');
-  for (const id of ['hakim-gosh', 'hakim-goosh', 'pulley', 'incline', 'change', 'rainbow', 'senses', 'plant']) {
+  for (const id of ['helicopter', 'hakim-gosh', 'hakim-goosh', 'pulley', 'incline', 'change', 'rainbow', 'senses', 'plant']) {
     assert(lab2d.includes(`BENCH['${id}'] = function(K)`), `lab2d.html is missing the native bench for ${id}`);
   }
 }
