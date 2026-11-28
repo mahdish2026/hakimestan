@@ -79,8 +79,11 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   }
   const lab2d = read('games/lab2d.html');
   assert(!lab2d.includes('iframe.srcdoc'), 'lab2d.html must use external iframe.src instead of iframe.srcdoc');
-  for (const app of ['hakim-gosh.html', 'hakim-goosh.html', 'hakim-incline.html', 'hakim-pulley.html']) {
-    assert(existsSync(path.join(root, 'games/lab2d-apps', app)), `Missing lab2d sub-app: ${app}`);
+  // The four former iframe games now run natively on the lab bench (no sub-app pages or frames).
+  assert(!existsSync(path.join(root, 'games/lab2d-apps')), 'lab2d sub-app pages must not come back; every station is a native bench');
+  assert(!/<iframe\b/i.test(lab2d), 'lab2d.html must not embed experiments in an iframe');
+  for (const id of ['hakim-gosh', 'hakim-goosh', 'pulley', 'incline']) {
+    assert(lab2d.includes(`BENCH['${id}'] = function(K)`), `lab2d.html is missing the native bench for ${id}`);
   }
 }
 
@@ -98,10 +101,10 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   }
 }
 
-// 5. Mission 5: Semantic <h1> Across All 46 Pages, Sitemap & SW Offline Coverage
+// 5. Mission 5: Semantic <h1> Across All 42 Pages, Sitemap & SW Offline Coverage
 {
   const htmlFiles = execFileSync('git', ['ls-files', '*.html'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
-  assert.equal(htmlFiles.length, 46, 'expected 46 tracked HTML files (incl. privacy.html)');
+  assert.equal(htmlFiles.length, 42, 'expected 42 tracked HTML files (incl. privacy.html; the four lab2d sub-apps are now native benches)');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;
@@ -129,5 +132,5 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   assert.equal(after, before, 'tools/* --dry must not mutate working tree files');
 }
 
-console.log('PASS: Phase 1 quality gates (PWA/a11y, offline fonts, heavy-page DOM & extraction, teacher panel, 46/46 h1, sitemap/SW, dry-run tools)');
+console.log('PASS: Phase 1 quality gates (PWA/a11y, offline fonts, heavy-page DOM & extraction, teacher panel, 42/42 h1, sitemap/SW, dry-run tools)');
 })().catch((err) => { console.error(err); process.exit(1); });

@@ -177,9 +177,8 @@ const outbox = w => JSON.parse(w.localStorage.getItem('hakim_telemetry_outbox_v1
   }
 
   // ── every game page loads the core (so every game is gated) ──
-  const games = fs.readdirSync(path.join(root, 'games')).filter(f => f.endsWith('.html') && !/teacher/.test(f)).map(f => 'games/' + f)
-    .concat(fs.readdirSync(path.join(root, 'games/lab2d-apps')).filter(f => f.endsWith('.html')).map(f => 'games/lab2d-apps/' + f));
-  assert.ok(games.length >= 25);
+  const games = fs.readdirSync(path.join(root, 'games')).filter(f => f.endsWith('.html') && !/teacher/.test(f)).map(f => 'games/' + f);
+  assert.ok(games.length >= 20);
   for (const g of games) {
     const html = fs.readFileSync(path.join(root, g), 'utf8');
     assert.match(html, /<script[^>]+src="(\.\.\/)+hakim-core\.js/, `${g} loads hakim-core.js`);

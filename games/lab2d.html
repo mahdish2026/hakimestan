@@ -447,6 +447,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .lab-guide-title{font-size:.95rem;color:var(--amber-ink);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lab-guide-message{font-size:.8rem;color:var(--ink2);line-height:1.75;margin-top:.12rem}
 .lab-guide-actions{position:relative;z-index:1;display:flex;gap:.4rem;flex-wrap:wrap}
+.lab-guide-actions .hk-read-aloud[hidden]{display:none}
 .lab-guide-actions .btn{flex:1;min-width:0;padding:.45rem .65rem;font-size:.76rem}
 @media(max-width:420px){.lab-guide-face{width:52px;height:52px}.lab-guide-title{font-size:.86rem}.lab-guide-message{font-size:.74rem}.exp-desc{font-size:.76rem}}
 
@@ -576,11 +577,6 @@ ul.cert-list li .mt{font-size:.74rem;color:#6b7389;font-weight:700;white-space:n
   background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:.7rem 1.1rem;border-radius:999px;
   font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow-lg)}
 #toast.show{opacity:1;transform:translateX(50%) translateY(0)}
-
-.hakim-gosh-shell{max-width:1180px;margin:0 auto}
-.hakim-gosh-frame-wrap{height:clamp(640px,calc(100vh - 120px),960px);min-height:580px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#f0f6fc;box-shadow:var(--shadow-lg)}
-#hakim-gosh-frame{display:block;width:100%;height:100%;border:0;background:#ffffff}
-@media(max-width:700px){.hakim-gosh-frame-wrap{height:calc(100vh - 120px);min-height:620px;border-radius:18px}}
 
 @media(max-width:600px){
   .screen{padding-bottom:150px}
@@ -772,6 +768,69 @@ table.res select{background:var(--surface)!important;color:var(--ink)!important}
 @keyframes finishGlow{0%,100%{box-shadow:0 10px 24px -12px rgba(224,138,12,.8)}50%{box-shadow:0 0 0 6px rgba(245,158,11,.25),0 10px 30px -10px rgba(224,138,12,.9)}}
 @media (max-width:560px){.scene-banner{font-size:.7rem;bottom:6px;left:6px}.scene-q{inset-inline:4%}}
 @media (prefers-reduced-motion: reduce){.scene .pop,.scene .shake,.er-tree.grow,.am-joint .ring,.er-spot circle,#lv-push path,#lab-finish.ready{animation:none!important}}
+/* ===== کارت‌های زیر صحنه (چشم، گوش، قرقره، سطح شیب‌دار) ===== */
+.scene-dock{padding:.7rem;border-top:1px solid var(--line);background:var(--surface-2)}
+.scene-dock[hidden],.scene-dock [hidden]{display:none!important}
+.bc{display:grid;gap:.55rem;padding:.8rem .9rem;border-radius:18px;border:1px solid color-mix(in oklab,var(--amber) 38%,transparent);background:var(--surface);color:var(--ink);box-shadow:0 10px 24px -18px rgba(15,40,70,.6)}
+.bc.bc-in{animation:fadeUp .35s both}
+.bc-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.bc-tag{display:inline-flex;align-items:center;padding:.1rem .65rem;border-radius:999px;font-size:.76rem;font-weight:900;background:color-mix(in oklab,var(--amber) 18%,var(--surface));color:var(--amber-ink)}
+.bc-n{font-size:.76rem;font-weight:800;color:var(--ink2)}
+.bc-q{margin:0;font-weight:700;font-size:.95rem;line-height:1.9;color:var(--ink)}
+.bc-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.4rem}
+.bc-opts.bc-row,.bc-opts.bo-chips{display:flex;flex-wrap:wrap}
+.bc-opt{font:inherit;font-size:.86rem;font-weight:800;line-height:1.7;text-align:start;padding:.5rem .75rem;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+.bo-chips .bc-opt,.bc-row .bc-opt{text-align:center;flex:1 1 auto}
+.bc-opt:hover:not([disabled]){border-color:color-mix(in oklab,var(--amber) 60%,transparent);background:color-mix(in oklab,var(--amber) 9%,var(--surface))}
+.bc-opt:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.bc-opt.on{border-color:var(--amber);background:color-mix(in oklab,var(--amber) 16%,var(--surface));color:var(--amber-ink)}
+.bc-opt.ok,.bc-opt.ok[disabled]{background:#15803d;border-color:#15803d;color:#fff;opacity:1}
+.bc-opt.no{background:color-mix(in oklab,#ef4444 12%,var(--surface));border-color:color-mix(in oklab,#ef4444 50%,transparent);color:var(--ink2);text-decoration:line-through}
+.bc-opt[disabled]{cursor:default;opacity:.8}
+.bc-opt.no{animation:shake .45s both}
+.bc-fb{margin:0;min-height:0;font-size:.86rem;line-height:1.9;font-weight:700}
+.bc-fb:empty{display:none}
+.bc-fb.ok{color:#166534}
+.bc-fb.no{color:#b91c1c}
+body[data-theme="dark"] .bc-fb.ok{color:#86efac}
+body[data-theme="dark"] .bc-fb.no{color:#fca5a5}
+.bc-foot{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}
+.bc-foot .bc-state{margin-inline-end:auto;font-size:.85rem;font-weight:700;color:var(--ink2)}
+.bc-foot .bc-state b{color:var(--ink)}
+.bc-range{display:flex;align-items:center;gap:.6rem;font-size:.82rem;font-weight:800;color:var(--ink2)}
+.bc-range input{flex:1;accent-color:#f59e0b;min-height:2rem}
+.bo-path{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem;min-height:2.1rem;align-items:center}
+.bo-path li{display:inline-flex;align-items:center;padding:.25rem .65rem;border-radius:999px;background:#15803d;color:#fff;font-size:.82rem;font-weight:800;animation:popIn .35s both}
+.bo-path li+li::before{content:"←";margin-inline-end:.4rem;font-weight:900}
+.in-h{align-items:center}.in-h-k{flex:none;padding-inline:.5rem;font-size:.78rem;font-weight:800;color:var(--ink2)}
+.in-table{width:100%;border-collapse:collapse;font-size:.8rem;background:var(--surface);border-radius:12px;overflow:hidden}
+.in-table caption{font-size:.78rem;font-weight:800;color:var(--ink2);padding-bottom:.3rem;text-align:start}
+.in-table th,.in-table td{border:1px solid var(--line);padding:.35rem .4rem;text-align:center;color:var(--ink)}
+.in-table thead th{background:var(--surface-3);font-weight:900}
+.in-table tbody th{font-weight:800;text-align:start}
+/* برچسب‌های شماره‌دار روی صحنه */
+.bp-part .bp-lead{stroke:#334155;stroke-width:2;stroke-dasharray:4 4;fill:none}
+.bp-part .bp-dot{fill:#f59e0b;stroke:#fff;stroke-width:2}
+.bp-part .bp-tag{fill:#fff;stroke:#f59e0b;stroke-width:2.5}
+.bp-part .bp-txt{font-size:15px;font-weight:900;fill:#0f2238}
+.bp-part:hover .bp-tag,.bp-part:focus-visible .bp-tag{fill:#fef3c7}
+.bp-part.found .bp-tag{fill:#15803d;stroke:#15803d}
+.bp-part.found .bp-txt{fill:#fff}
+.bp-part.found .bp-dot{fill:#22c55e}
+.ey-part,.gs-part{transition:filter .3s}
+.ey-part.lit,.gs-part.lit{filter:drop-shadow(0 0 6px #facc15) drop-shadow(0 0 2px #f59e0b)}
+.ey-ray{fill:none;stroke:#f59e0b;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:10 8;animation:rayFlow 1s linear infinite}
+@keyframes rayFlow{to{stroke-dashoffset:-18}}
+.gs-wv{animation:wvPulse 1.4s ease-in-out infinite}
+.gs-wv:nth-child(2){animation-delay:.2s}.gs-wv:nth-child(3){animation-delay:.4s}
+@keyframes wvPulse{0%,100%{opacity:.25}50%{opacity:1}}
+.gs-part.gs-shake{animation:svShake .35s 4 both;transform-box:fill-box}
+.in-hand,.pu-grip,#pu-pulley{transition:filter .2s}
+.in-hand.lifted,.pu-grip.lifted,#pu-pulley.lifted{cursor:grabbing;filter:drop-shadow(0 10px 8px rgba(0,0,0,.3))}
+.pu-target{animation:jPulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#pu-coil.pu-pulse{animation:jPulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@media (max-width:560px){.scene-dock{padding:.5rem}.bc{padding:.65rem .7rem}.bc-q{font-size:.88rem}}
+@media (prefers-reduced-motion: reduce){.bc.bc-in,.bc-opt.no,.bo-path li,.ey-ray,.gs-wv,.gs-part.gs-shake,.pu-target,#pu-coil.pu-pulse{animation:none!important}}
 </style>
 <link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
 </head>
@@ -1028,6 +1087,7 @@ table.res select{background:var(--surface)!important;color:var(--ink)!important}
           <div class="stage-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span id="lab-stage-name">میز آزمایش</span><span class="live">زنده</span></div>
           <div class="scene" id="lab-scene"></div>
         </div>
+        <div class="scene-dock" id="lab-dock" hidden></div>
         <div class="stage-foot">
           <p class="lab-hint" id="lab-hint">راهنما</p>
         </div>
@@ -1036,26 +1096,6 @@ table.res select{background:var(--surface)!important;color:var(--ink)!important}
         </div>
       </div>
       <aside class="taskbar" id="lab-taskbar" aria-label="ابزارها و یادداشت‌های آزمایش"></aside>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== EMBEDDED HAKIM-GOSH GAME ===================== -->
-<section id="screen-hakim-gosh" class="screen">
-  <div class="hakim-gosh-shell">
-    <div class="bench-head no-print">
-      <div class="lab-title">
-        <span class="bench-ico" id="game-ico" aria-hidden="true"></span>
-        <div class="lab-title-copy">
-          <div class="k"><span id="game-station">بازی ویژه</span><span class="pill" style="--h:var(--violet)">بازی ویژه</span></div>
-          <h2 id="hakim-gosh-screen-title" role="heading" aria-level="1">چشمِ حکیم</h2>
-          <p class="lab-hint" id="hakim-gosh-screen-hint">بازی چهارمرحله‌ای بینایی — درس ۶ علوم پنجم</p>
-        </div>
-      </div>
-      <button class="btn ghost small" id="hakim-gosh-back" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg> مسیر آزمایش‌ها</button>
-    </div>
-    <div class="hakim-gosh-frame-wrap">
-      <iframe id="hakim-gosh-frame" title="بازی حکیم" allow="autoplay"></iframe>
     </div>
   </div>
 </section>
@@ -1398,14 +1438,14 @@ const EXPS = [
    hint:'لیوان را بالا بیاور، ببین کدام ماهیچه کوتاه می‌شود، مفصل‌های دست را پیدا کن و ببین اگر جای مفصل چسب بزنیم چه می‌شود.'},
   {id:'erosion', title:'فرسایش خاک', lesson:'درس ۱۰', color:'#6ad06a',
    hint:'باران تند را روی زمین بی‌گیاه ببار، با نهال‌ها از خاک محافظت کن و ببین یخ و ریشهٔ گیاه چطور سنگ را می‌شکنند.'},
-  {id:'hakim-gosh', title:'چشمِ حکیم — بازی بینایی', lesson:'درس ۶', color:'#8b5cf6',
-   hint:'چهار مرحلهٔ بازی را انجام بده: بخش‌های چشم، تنگ و گشاد شدن مردمک، مسیر دیدن، و دیدن واضح و سلامت چشم.'},
-  {id:'hakim-goosh', title:'گوشِ حکیم — دو مرحلهٔ نخست', lesson:'درس ۶', color:'#5eead4',
-   hint:'دو مرحله را انجام بده: آناتومی گوش و چیدن مسیر صدا تا مغز.'},
-  {id:'pulley', title:'آزمایشگاه قرقره', lesson:'درس ۹', color:'#f59e0b',
-   hint:'با کشیدن طناب، تفاوت بلند کردن مستقیم، قرقرهٔ ثابت و قرقرهٔ متحرک را کشف کن.'},
-  {id:'incline', title:'آزمایشگاه سطح شیب‌دار', lesson:'درس ۹', color:'#38bdf8',
-   hint:'با قرار دادن تخته و تغییر زاویه و طول شیب، رابطهٔ نیرو و مسافت را بررسی کن.'}
+  {id:'hakim-gosh', title:'چشم و دیدن', lesson:'درس ۶', color:'#8b5cf6',
+   hint:'بخش‌های چشم را بشناس، تنگ و گشاد شدن مردمک را در نورهای مختلف ببین، مسیر نور تا مغز را بچین و راه‌های سالم نگه داشتن چشم را یاد بگیر.'},
+  {id:'hakim-goosh', title:'گوش و شنیدن', lesson:'درس ۶', color:'#5eead4',
+   hint:'مثل کتاب، دست یا لیوان کاغذی را پشت گوش بگذار، بخش‌های گوش را بشناس، مسیر صدا تا مغز را بچین و مراقبت از گوش را یاد بگیر.'},
+  {id:'pulley', title:'قرقره و چرخ و محور', lesson:'درس ۹', color:'#f59e0b',
+   hint:'قرقره را بالای ساختمان ببند و مصالح را به طبقه‌ها برسان، پرچم و تور ماهیگیری را بالا بکش و با چرخ و محور و ماشین‌های ساده آشنا شو.'},
+  {id:'incline', title:'سطح شیب‌دار، گوه و پیچ', lesson:'درس ۹', color:'#38bdf8',
+   hint:'مثل کتاب، کیسهٔ کتاب‌ها را با کش یک بار عمودی و یک بار روی سطح شیب‌دار بالا ببر، طول کش را مقایسه کن و با گوه و پیچ آشنا شو.'}
 ];
 
 const QUESTIONS = {
@@ -1439,15 +1479,29 @@ const QUESTIONS = {
     {q:'آب درون شکاف سنگ چگونه سنگ را می‌شکند؟', opts:['وقتی یخ می‌زند جای بیشتری می‌گیرد و به دو طرف سنگ فشار می‌آورد','آب سنگ را حل می‌کند','آب سنگ را داغ می‌کند','آب سنگ را سبک می‌کند'], a:0, expl:'یخ نسبت به آب جای بیشتری اشغال می‌کند؛ به همین دلیل به دو طرف سنگ فشار وارد می‌کند و آن را می‌شکند.'},
     {q:'کدام کار فرسایش خاک را بیشتر می‌کند؟', opts:['قطع درختان','کاشتن نهال','پوشاندن خاک با گیاه','نگه داشتن گیاخاک'], a:0, expl:'قطع درختان، شخم زدن و چرای دام فرسایش خاک را بیشتر می‌کنند.'}
   ],
+  'hakim-gosh':[
+    {q:'نور پس از عبور از قرنیه و مردمک، از کدام بخش می‌گذرد تا روی شبکیه برسد؟', opts:['عدسی','عنبیه','عصب بینایی','پلک'], a:0, expl:'نور از قرنیه و مردمک می‌گذرد، عدسی آن را روی شبکیه می‌اندازد و عصب بینایی پیام را به مغز می‌برد.'},
+    {q:'وقتی از اتاق تاریک به جای پرنور می‌رویم، مردمک چشم چه تغییری می‌کند؟', opts:['تنگ می‌شود','گشاد می‌شود','تغییری نمی‌کند','بسته می‌شود'], a:0, expl:'در نور زیاد مردمک تنگ می‌شود تا نور کمتری وارد چشم شود؛ در تاریکی گشاد می‌شود.'},
+    {q:'کدام بخش چشم پیام را از شبکیه به مغز می‌برد؟', opts:['عصب بینایی','قرنیه','عنبیه','مردمک'], a:0, expl:'تصویر روی شبکیه تشکیل می‌شود و عصب بینایی پیام آن را به مغز می‌برد.'},
+    {q:'کدام کار برای سلامت چشم درست است؟', opts:['هنگام کارهایی مثل جوشکاری از عینک محافظ استفاده کنیم','هنگام نوشتن سرمان را روی میز بگذاریم','مستقیم به خورشید نگاه کنیم','در نور کم کتاب بخوانیم'], a:0, expl:'استفاده از عینک محافظ و عینک آفتابی مناسب از چشم محافظت می‌کند؛ نوشتن با سرِ روی میز به چشم آسیب می‌زند.'}
+  ],
+  'hakim-goosh':[
+    {q:'لالهٔ گوش چه کاری انجام می‌دهد؟', opts:['صدا را جمع می‌کند و به مجرای شنوایی می‌فرستد','پیام صدا را به مغز می‌برد','می‌لرزد و استخوان‌های کوچک را می‌لرزاند','جرم گوش را بیرون می‌ریزد'], a:0, expl:'لالهٔ گوش صدا را جمع می‌کند؛ برای همین وقتی دست یا لیوان کاغذی را پشت گوش می‌گذاریم، صدا را بهتر می‌شنویم.'},
+    {q:'وقتی صدا به پردهٔ گوش برخورد می‌کند، چه اتفاقی می‌افتد؟', opts:['پرده می‌لرزد و استخوان‌های کوچک گوش را هم می‌لرزاند','پرده پاره می‌شود','پرده صدا را به بیرون برمی‌گرداند','پرده مستقیم به مغز پیام می‌دهد'], a:0, expl:'پردهٔ گوش می‌لرزد، استخوان‌های کوچک گوش هم می‌لرزند و لرزش به بخش حلزونی‌شکل می‌رسد.'},
+    {q:'کدام بخش گوش از راه عصب شنوایی به مغز پیام می‌فرستد؟', opts:['بخش حلزونی‌شکل','لالهٔ گوش','مجرای شنوایی','پردهٔ گوش'], a:0, expl:'لرزش به بخش حلزونی‌شکل می‌رسد و این بخش از راه عصب شنوایی به مغز پیام می‌فرستد.'},
+    {q:'برای پاک کردن جرم اضافی گوش چه باید کرد؟', opts:['به پزشک مراجعه کنیم','با سنجاق یا چوب کبریت آن را بیرون بیاوریم','با گوش‌پاک‌کن تا ته مجرا فشار دهیم','کاری نکنیم؛ جرم هیچ فایده‌ای ندارد'], a:0, expl:'جرم گوش از ورود جانوران کوچک جلوگیری می‌کند. اگر زیاد شد، پزشک آن را بیرون می‌آورد؛ هرگز با اجسام نوک‌تیز گوش را تمیز نکنیم.'}
+  ],
   'pulley':[
-    {q:'قرقرهٔ ثابت چه فایده‌ای در بلند کردن اجسام دارد؟', opts:['جهت نیرو را تغییر می‌دهد تا با وزن بدن کشیدن آسان‌تر شود','نیروی لازم را نصف می‌کند','مسافت کشیدن طناب را کم می‌کند','وزن جسم را کاهش می‌دهد'], a:0, expl:'قرقرهٔ ثابت مقدار نیرو را کم نمی‌کند، اما جهت نیرو را تغییر می‌دهد تا با کشیدن طناب به سمت پایین و با کمک وزن بدن، جسم بالا برود.'},
-    {q:'در قرقرهٔ متحرک، مقدار نیروی لازم برای بلند کردن جسم چگونه تغییر می‌کند؟', opts:['نیرو نصف می‌شود ولی مسافت طناب دو برابر می‌شود','نیرو دو برابر می‌شود','نیرو و مسافت هیچ تغییری نمی‌کنند','نیرو صفر می‌شود'], a:0, expl:'قرقرهٔ متحرک نیروی لازم را به نصف کاهش می‌دهد؛ در عوض باید طناب را دو برابر مسافت بالا رفتن جسم بکشیم.'},
-    {q:'اگر بخواهیم یک جعبهٔ ۶۰۰ نیوتنی را با قرقرهٔ متحرک ۳ متر بالا ببریم، به چه نیرو و مسافتی نیاز داریم؟', opts:['۳۰۰ نیوتن نیرو و ۶ متر کشیدن طناب','۶۰۰ نیوتن نیرو و ۳ متر کشیدن طناب','۳۰۰ نیوتن نیرو و ۳ متر کشیدن طناب','۱۵۰ نیوتن نیرو و ۱۲ متر طناب'], a:0, expl:'در قرقرهٔ متحرک، نیرو نصف می‌شود (۶۰۰ ÷ ۲ = ۳۰۰ نیوتن) و مسافت نخ دو برابر می‌شود (۳ × ۲ = ۶ متر).'}
+    {q:'چرا در ساختمان‌سازی، برای بالا بردن مصالح به طبقه‌های بالا از قرقره استفاده می‌کنند؟', opts:['با سطح شیب‌دار نمی‌توان اجسام را تا ارتفاع زیادی بالا برد','چون قرقره اجسام را سبک‌تر می‌کند','چون قرقره از سطح شیب‌دار ارزان‌تر است','چون با قرقره به طناب نیازی نیست'], a:0, expl:'با استفاده از سطح شیب‌دار نمی‌توانیم اجسام را تا ارتفاع زیادی بالا ببریم؛ برای این کار از قرقره استفاده می‌کنیم.'},
+    {q:'کدام‌یک از کاربردهای قرقره است؟', opts:['برافراشتن پرچم','بریدن سیب','وصل کردن دو تکه چوب به هم','شکستن تنهٔ درخت'], a:0, expl:'برافراشتن پرچم، بالا کشیدن تور ماهیگیری و بالا بردن اجسام سنگین، از کاربردهای قرقره است.'},
+    {q:'چرخ و محور از چه چیزهایی درست شده است؟', opts:['یک میله و چرخی که با آن می‌چرخد','یک طناب و یک قلاب','یک تخته و یک تکیه‌گاه','یک لبهٔ نازک و یک لبهٔ پهن'], a:0, expl:'چرخ و محور از یک میله و چرخی که با آن می‌چرخد درست شده است؛ مثل دستگیرهٔ در، دوچرخه، ویلچر و چرخ چاه.'},
+    {q:'کدام گروه، همه ماشین ساده‌اند؟', opts:['اهرم، قرقره، گوه و پیچ','دوچرخه، یخچال و تلویزیون','قرقره، باتری و لامپ','پیچ، آهن‌ربا و قطب‌نما'], a:0, expl:'سطح شیب‌دار، گوه، پیچ، چرخ و محور، قرقره و اهرم، ماشین‌های ساده‌اند.'}
   ],
   'incline':[
-    {q:'استفاده از سطح شیب‌دار چه کمکی به ما می‌کند؟', opts:['برای بالا بردن جسم به نیروی کمتری نیاز داریم','مسافت حرکت جسم کوتاه‌تر می‌شود','وزن جسم کمتر می‌شود','سرعت کار بدون تغییر مسافت زیاد می‌شود'], a:0, expl:'سطح شیب‌دار به ما کمک می‌کند با نیروی کمتری جسم سنگین را به ارتفاع مشخصی بالا ببریم، هرچند مسافت طولانی‌تر می‌شود.'},
-    {q:'اگر طول سطح شیب‌دار را بیشتر کنیم (شیب ملایم‌تر شود)، چه تغییری در نیرو و مسافت رخ می‌دهد؟', opts:['نیروی لازم کمتر می‌شود ولی مسافت بیشتر می‌شود','نیروی لازم بیشتر می‌شود و مسافت کمتر می‌شود','نیرو و مسافت هر دو کمتر می‌شوند','هیچ تغییری در نیرو و مسافت رخ نمی‌دهد'], a:0, expl:'هرچه شیب ملایم‌تر (تخته طولانی‌تر) باشد، نیروی کمتری لازم است، اما باید مسافت بیشتری جسم را حرکت دهیم.'},
-    {q:'کدام‌یک از موارد زیر نمونه‌ای از کاربرد سطح شیب‌دار در زندگی روزمره است؟', opts:['پیچ، رمپ معلولین، نردبان و جاده‌های پیچ‌درپیچ کوهستانی','اهرم و ترازو','چرخ و محور در دوچرخه','قرقرهٔ پرچم'], a:0, expl:'پیچ، رمپ معلولان، سرسره، نردبان و جاده‌های کوهستانی همگی از قانون سطح شیب‌دار برای کاهش نیروی لازم استفاده می‌کنند.'}
+    {q:'در آزمایش کش، کتاب‌ها را یک بار عمودی و یک بار روی سطح شیب‌دار بالا بردیم. در کدام حالت کش کمتر کشیده شد؟', opts:['روی سطح شیب‌دار','بالا بردن عمودی','در هر دو حالت یکسان بود','کش اصلاً کشیده نشد'], a:0, expl:'روی سطح شیب‌دار کش کمتر کشیده شد؛ یعنی با استفاده از سطح شیب‌دار، نیروی لازم برای بالا بردن اجسام کم می‌شود.'},
+    {q:'اگر ارتفاع سطح شیب‌دار را بیشتر کنیم، برای بالا بردن کتاب‌ها چه نیرویی لازم است؟', opts:['نیروی بیشتر','نیروی کمتر','همان نیرو','هیچ نیرویی'], a:0, expl:'هرچه ارتفاع سطح شیب‌دار بیشتر باشد، کش بیشتر کشیده می‌شود و نیروی بیشتری لازم است.'},
+    {q:'به وسایلی که یک لبهٔ آنها از لبهٔ دیگرشان نازک‌تر است چه می‌گویند؟', opts:['گوه','قرقره','چرخ و محور','اهرم'], a:0, expl:'تبر، چاقو، کاردک، کلنگ و میخ‌کش گوه هستند؛ از گوه برای کندن، بریدن و قطعه‌قطعه کردن استفاده می‌شود.'},
+    {q:'شیارهای مارپیچ بدنهٔ پیچ مانند کدام ماشین ساده است؟', opts:['سطح شیب‌دار کوچک','قرقره','اهرم','چرخ و محور'], a:0, expl:'پیچ‌ها از سطح شیب‌دار کوچکی درست شده‌اند که به شکل مارپیچ دور بدنهٔ آنها است.'}
   ]
 };
 
@@ -1485,55 +1539,12 @@ function buildLabGuide(exp){
     '<div class="lab-guide-actions">'+
       '<button class="btn ghost small" id="lab-guide-tip" type="button">'+ui('bulb')+' نکتهٔ حکیم</button>'+
       '<button class="btn ghost small" id="lab-reset" type="button">'+ui('replay')+' شروع دوباره</button>'+
+      '<button class="btn ghost small hk-read-aloud" type="button" data-hk-read-aloud="#lab-guide-message" data-hk-read-aloud-label="شنیدن پیام حکیم" aria-controls="lab-guide-message" aria-pressed="false" aria-label="شنیدن پیام حکیم با صدای مرد فارسی دستگاه" hidden>🔊 شنیدن پیام حکیم</button>'+
     '</div>'+
   '</div>';
 }
 
-function openHakimGame(exp){
-  LAB.exp = exp;
-  PROGRESS.attempts[exp.id] = (PROGRESS.attempts[exp.id] || 0) + 1;
-  PROGRESS.started[exp.id] = Date.now();
-  const frame = $('hakim-gosh-frame');
-  
-  let appUrl = 'lab2d-apps/hakim-gosh.html';
-  let title = 'چشمِ حکیم';
-  let hint = 'بازی چهارمرحله‌ای بینایی — درس ۶ علوم پنجم';
-  let speech = '💡 چهار مرحلهٔ چشم حکیم را کامل کن؛ حکیم همراه توست.';
-  
-  if(exp.id === 'hakim-goosh'){
-    appUrl = 'lab2d-apps/hakim-goosh.html';
-    title = 'گوشِ حکیم — دو مرحلهٔ نخست';
-    hint = 'دو مرحلهٔ نخست شنوایی — درس ۶ علوم پنجم';
-    speech = '💡 دو مرحلهٔ نخست گوش حکیم را کامل کن؛ حکیم همراه توست.';
-  } else if(exp.id === 'pulley'){
-    appUrl = 'lab2d-apps/hakim-pulley.html';
-    title = 'آزمایشگاه قرقره';
-    hint = 'قرقرهٔ ثابت و متحرک — درس ۹ علوم پنجم';
-    speech = '💡 آزمایشگاه قرقره شروع شد! با کشیدن طناب، راز قرقره‌ها رو کشف کن.';
-  } else if(exp.id === 'incline'){
-    appUrl = 'lab2d-apps/hakim-incline.html';
-    title = 'آزمایشگاه سطح شیب‌دار';
-    hint = 'ماشین‌های ساده و سطح شیب‌دار — درس ۹ علوم پنجم';
-    speech = '💡 آزمایشگاه سطح شیب‌دار شروع شد! با تغییر شیب، راز نیرو رو کشف کن.';
-  }
-  
-  window.HAKIM_STUDENT_NAME = STUDENT.name || '';
-  frame.removeAttribute('srcdoc');
-  frame.src = appUrl;
-  frame.title = title;
-  $('hakim-gosh-screen-title').textContent = title;
-  $('hakim-gosh-screen-hint').textContent = hint;
-  const gi = $('game-ico'); gi.innerHTML = ICONS[exp.id] || ''; gi.style.setProperty('--h', exp.color);
-  $('game-station').textContent = 'ایستگاه ' + fa(EXPS.indexOf(exp)+1) + ' از ' + fa(EXPS.length);
-  show('screen-hakim-gosh');
-  cheraghakSay(speech);
-}
-
 function openLab(exp){
-  if(exp.id === 'hakim-gosh' || exp.id === 'hakim-goosh' || exp.id === 'pulley' || exp.id === 'incline'){
-    openHakimGame(exp);
-    return;
-  }
   LAB.exp = exp; LAB.quizIdx = 0; LAB.correct = 0;
   PROGRESS.attempts[exp.id] = PROGRESS.attempts[exp.id] || 0;
   PROGRESS.started[exp.id] = Date.now();
@@ -1545,6 +1556,7 @@ function openLab(exp){
   $('lab-hint').innerHTML = ui('bulb') + ' ' + exp.hint;
   const taskbar = $('lab-taskbar');
   taskbar.innerHTML = buildLabGuide(exp);
+  if(window.HakimReadAloud && typeof window.HakimReadAloud.refresh === 'function') window.HakimReadAloud.refresh();
   if(LAB.kit) LAB.kit.destroy();
   cancelAnimationFrame(LAB.raf);
   const K = makeKit(exp, $('lab-scene'), taskbar);
@@ -1713,7 +1725,20 @@ function makeKit(exp, host, panel){
   K.banner.setAttribute('aria-live', 'polite');
   host.appendChild(K.banner);
   K.float = function(cls, html){ const d = el('div', 'scene-float ' + (cls || ''), html); host.appendChild(d); return d; };
-  K.destroy = function(){ K.timers.forEach(clearTimeout); K.timers.length = 0; };
+  const dock = $('lab-dock');
+  if(dock){ dock.innerHTML = ''; dock.hidden = true; }
+  K.dockShow = function(node){
+    if(!dock) return node;
+    dock.innerHTML = ''; dock.appendChild(node); dock.hidden = false;
+    if(!reducedMotion()) node.classList.add('bc-in');
+    return node;
+  };
+  K.dockHide = function(node){
+    if(!dock) return;
+    if(!node || node.parentNode === dock){ if(node) node.remove(); else dock.innerHTML = ''; }
+    if(!dock.children.length) dock.hidden = true;
+  };
+  K.destroy = function(){ K.timers.forEach(clearTimeout); K.timers.length = 0; if(dock){ dock.innerHTML = ''; dock.hidden = true; } };
   return K;
 }
 
@@ -2944,6 +2969,1089 @@ BENCH['erosion'] = function(K){
   };
 };
 
+/* ------- ابزارهای مشترک ایستگاه‌های درس ۶ و ۹: کارت پرسش و چیدن ترتیب (زیر صحنه، برای همهٔ اندازه‌های صفحه) ------- */
+function benchCards(K, cards, opts){
+  opts = opts || {};
+  let i = 0;
+  const box = el('div', 'bc'); box.setAttribute('role', 'group');
+  const uid = 'bc-' + (++benchCards.n);
+  box.setAttribute('aria-labelledby', uid + '-q');
+  box.innerHTML = '<div class="bc-top"><span class="bc-tag"></span><span class="bc-n"></span></div>' +
+    '<p class="bc-q" id="' + uid + '-q"></p><div class="bc-opts"></div><p class="bc-fb" aria-live="polite"></p>' +
+    '<div class="bc-foot"><button type="button" class="btn small bc-next" hidden></button></div>';
+  K.dockShow(box);
+  const qEl = box.querySelector('.bc-q'), oEl = box.querySelector('.bc-opts'), fb = box.querySelector('.bc-fb'), nx = box.querySelector('.bc-next');
+  function render(){
+    const c = cards[i];
+    box.querySelector('.bc-tag').textContent = c.tag || opts.tag || 'پرسش';
+    box.querySelector('.bc-n').textContent = 'کارت ' + fa(i + 1) + ' از ' + fa(cards.length);
+    qEl.innerHTML = c.q;
+    oEl.innerHTML = '';
+    fb.className = 'bc-fb'; fb.textContent = '';
+    nx.hidden = true;
+    c.o.forEach(function(t, k){
+      const b = el('button', 'bc-opt', t); b.type = 'button';
+      b.onclick = function(){ pick(k, b); };
+      oEl.appendChild(b);
+    });
+    if(c.show) c.show(c);
+  }
+  function pick(k, b){
+    const c = cards[i];
+    if(box.classList.contains('solved')) return;
+    if(k === c.a){
+      box.classList.add('solved');
+      b.classList.add('ok');
+      oEl.querySelectorAll('.bc-opt').forEach(function(x){ x.disabled = true; });
+      fb.className = 'bc-fb ok'; fb.innerHTML = '✔ ' + c.x;
+      SND.correct(); K.say(c.x);
+      if(c.solved) c.solved(c);
+      nx.hidden = false;
+      nx.innerHTML = i < cards.length - 1 ? 'کارت بعدی ' + ui('next') : ui('check') + ' تمام شد';
+      if(document.activeElement === b || opts.focus) nx.focus();
+    } else {
+      b.classList.add('no'); b.disabled = true;
+      fb.className = 'bc-fb no'; fb.innerHTML = c.h || 'دوباره فکر کن و گزینهٔ دیگری را انتخاب کن.';
+      SND.wrong();
+    }
+  }
+  nx.onclick = function(){
+    SND.click();
+    box.classList.remove('solved');
+    if(i < cards.length - 1){ i++; render(); const f = oEl.querySelector('.bc-opt'); if(f) f.focus(); }
+    else { K.dockHide(box); if(opts.done) opts.done(); }
+  };
+  render();
+  return { box:box };
+}
+benchCards.n = 0;
+
+function benchOrder(K, title, items, opts){
+  opts = opts || {};
+  const box = el('div', 'bc bo'); box.setAttribute('role', 'group');
+  const uid = 'bo-' + (++benchCards.n);
+  box.setAttribute('aria-labelledby', uid + '-q');
+  box.innerHTML = '<div class="bc-top"><span class="bc-tag">' + (opts.tag || 'ترتیب') + '</span><span class="bc-n"></span></div>' +
+    '<p class="bc-q" id="' + uid + '-q">' + title + '</p><ol class="bo-path" aria-label="ترتیب چیده‌شده"></ol><div class="bc-opts bo-chips"></div><p class="bc-fb" aria-live="polite"></p>';
+  K.dockShow(box);
+  const path = box.querySelector('.bo-path'), chips = box.querySelector('.bo-chips'), fb = box.querySelector('.bc-fb');
+  let n = 0;
+  const mixed = items.slice();
+  for(let k = mixed.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); const t = mixed[k]; mixed[k] = mixed[j]; mixed[j] = t; }
+  if(mixed.join() === items.join()) mixed.reverse();
+  function count(){ box.querySelector('.bc-n').textContent = fa(n) + ' از ' + fa(items.length); }
+  mixed.forEach(function(t){
+    const b = el('button', 'bc-opt bo-chip', t); b.type = 'button';
+    b.onclick = function(){
+      if(t === items[n]){
+        const li = el('li', '', t); path.appendChild(li);
+        const next = b.nextElementSibling || b.previousElementSibling;
+        b.remove(); SND.tick();
+        if(opts.step) opts.step(n, t);
+        n++; count();
+        fb.className = 'bc-fb ok'; fb.textContent = 'درست است! ' + (n < items.length ? 'بعدی کدام است؟' : '');
+        if(n === items.length){
+          SND.correct();
+          fb.innerHTML = '✔ ' + (opts.doneText || 'ترتیب کامل شد.');
+          K.later(function(){ K.dockHide(box); if(opts.done) opts.done(); }, reducedMotion() ? 300 : 1800);
+        } else if(next && next.focus) next.focus();
+      } else {
+        SND.wrong(); b.classList.add('no'); K.later(function(){ b.classList.remove('no'); }, 600);
+        fb.className = 'bc-fb no'; fb.innerHTML = opts.hint ? opts.hint(n) : 'این مرحله هنوز نوبتش نشده. کدام بخش باید زودتر باشد؟';
+      }
+    };
+    chips.appendChild(b);
+  });
+  count();
+  return { box:box };
+}
+
+/* برچسب‌های شماره‌دار روی صحنه برای شناختن بخش‌ها */
+function benchParts(K, parent, parts, onFind){
+  const found = {};
+  let card = null;
+  parts.forEach(function(p, idx){
+    const g = K.add(parent, '<g class="bp-part" data-k="' + p.k + '">' +
+      (p.hit || '') +
+      '<path class="bp-lead" d="M' + p.lx + ' ' + p.ly + ' L' + p.px + ' ' + p.py + '"/>' +
+      '<circle class="bp-dot" cx="' + p.px + '" cy="' + p.py + '" r="6"/>' +
+      '<rect class="bp-tag" x="' + (p.lx - p.w / 2) + '" y="' + (p.ly - 17) + '" width="' + p.w + '" height="34" rx="17"/>' +
+      '<text class="bp-txt" x="' + p.lx + '" y="' + (p.ly + 6) + '" text-anchor="middle">' + fa(idx + 1) + ' ' + p.n + '</text></g>');
+    K.btn(g, fa(idx + 1) + ' ' + p.n, function(){
+      if(!found[p.k]){ found[p.k] = true; g.classList.add('found'); g.setAttribute('aria-pressed', 'true'); SND.correct(); }
+      else SND.tick();
+      const n = Object.keys(found).length;
+      if(card){
+        card.querySelector('.bc-n').textContent = fa(n) + ' از ' + fa(parts.length);
+        const fb = card.querySelector('.bc-fb'); fb.className = 'bc-fb ok'; fb.innerHTML = '<b>' + p.n + ':</b> ' + p.d;
+      }
+      onFind(p, n);
+    });
+    g.setAttribute('aria-pressed', 'false');
+  });
+  return {
+    count:function(){ return Object.keys(found).length; },
+    showCard:function(text){
+      card = el('div', 'bc');
+      card.innerHTML = '<div class="bc-top"><span class="bc-tag">بخش‌ها را بشناس</span><span class="bc-n">' + fa(Object.keys(found).length) + ' از ' + fa(parts.length) + '</span></div><p class="bc-q"></p><p class="bc-fb" aria-live="polite"></p>';
+      card.querySelector('.bc-q').textContent = text;
+      K.dockShow(card);
+    }
+  };
+}
+
+/* ---------- ۶) چشم و بینایی (درس ۶، صفحه‌های ۴۶ تا ۴۹ کتاب) ---------- */
+BENCH['hakim-gosh'] = function(K){
+  const svg = K.svg;
+  K.defs.innerHTML =
+    '<linearGradient id="ey-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2ff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>' +
+    '<linearGradient id="ey-sclera" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe3f4"/></linearGradient>' +
+    '<radialGradient id="ey-in" cx="42%" cy="40%"><stop offset="0" stop-color="#fdf2f8"/><stop offset="1" stop-color="#f5d0e0"/></radialGradient>' +
+    '<linearGradient id="ey-iris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>' +
+    '<linearGradient id="ey-lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbeb"/><stop offset="1" stop-color="#bae6fd"/></linearGradient>' +
+    '<radialGradient id="ey-front-iris" cx="50%" cy="45%"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".55" stop-color="#3b82c9"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient>' +
+    '<clipPath id="ey-clip"><path d="M-170 0 C-110 -96 110 -96 170 0 C110 96 -110 96 -170 0Z"/></clipPath>' +
+    '<filter id="ey-blur"><feGaussianBlur stdDeviation="3.2"/></filter>' +
+    '<filter id="ey-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1b2a3a" flood-opacity=".22"/></filter>';
+  K.add(svg, '<rect width="800" height="560" fill="url(#ey-bg)"/>');
+
+  /* ======== برش چشم (بخش‌ها و مسیر دیدن) ======== */
+  const cut = K.g({id:'ey-cut', transform:'translate(96 44)'});
+  K.add(cut, '<g pointer-events="none">' +
+    '<path d="M135 136 A155 155 0 1 1 135 336 A190 190 0 0 0 135 136 Z" fill="url(#ey-sclera)" stroke="#64748b" stroke-width="2.5"/>' +
+    '<path d="M140 143 A148 148 0 1 1 140 329 A182 182 0 0 0 140 143 Z" fill="url(#ey-in)"/>' +
+    '<path id="ey-retina" class="ey-part" d="M366 123 A147 147 0 0 1 366 349 L355 335 A129 129 0 0 0 355 137 Z" fill="#f472b6"/>' +
+    '<path id="ey-nerve" class="ey-part" d="M416 268 C452 280 468 304 496 320" fill="none" stroke="#f59e0b" stroke-width="16" stroke-linecap="round"/>' +
+    '<g id="ey-brain" class="ey-part"><path d="M506 280c14-20 46-24 62-8 18-8 38 6 34 24 14 10 10 32-8 36 0 18-24 28-40 18-16 12-44 4-46-16-16-8-16-32-2-42z" fill="#fbcfe8" stroke="#db2777" stroke-width="2.2"/>' +
+    '<path d="M528 278c8 12 4 22-2 32M554 270c6 14 2 26-4 36M580 278c6 10 4 22 0 32" fill="none" stroke="#db2777" stroke-width="2" opacity=".55" stroke-linecap="round"/>' +
+    '<text x="556" y="372" fill="#9d174d" font-size="17" font-weight="900" text-anchor="middle">مغز</text></g>' +
+    '<ellipse id="ey-lens" class="ey-part" cx="232" cy="236" rx="28" ry="58" fill="url(#ey-lens)" stroke="#0284c7" stroke-width="2"/>' +
+    '<g id="ey-iris" class="ey-part"><path d="M176 212 L250 180 L254 208 Z" fill="url(#ey-iris)"/><path d="M176 260 L250 292 L254 264 Z" fill="url(#ey-iris)"/></g>' +
+    '<ellipse id="ey-pupil" class="ey-part" cx="170" cy="236" rx="12" ry="24" fill="#0f172a"/>' +
+    '<path id="ey-cornea" class="ey-part" d="M135 136 A190 190 0 0 0 135 336" fill="rgba(186,230,253,.35)" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>' +
+    '<text x="372" y="70" font-size="13" font-weight="800" fill="#64748b" text-anchor="middle">بیشتر بخش‌های چشم درون استخوان‌های جمجمه است.</text></g>');
+  const rays = K.add(cut, '<g id="ey-rays" pointer-events="none" style="display:none">' +
+    '<g transform="translate(18 236)"><circle r="20" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/><path d="M0 -30v-10M0 30v10M-30 0h-10M30 0h10M-21 -21l-7 -7M21 21l7 7M-21 21l-7 7M21 -21l7 -7" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/></g>' +
+    '<path class="ey-ray" d="M42 222 L135 214 L232 222 L362 236"/><path class="ey-ray" d="M42 250 L135 258 L232 250 L362 236"/>' +
+    '<circle id="ey-img" cx="362" cy="236" r="0" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>' +
+    '<path id="ey-signal" d="M416 268 C452 280 468 304 496 320" fill="none" stroke="#fff7ad" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 12" opacity="0"/></g>');
+  const PARTS = [
+    {k:'cornea', n:'قرنیه', lx:98, ly:62, px:118, py:192, w:110,
+     d:'لایهٔ شفافی که روی عنبیه را پوشانده است. نور از آن می‌گذرد و وارد چشم می‌شود.'},
+    {k:'iris', n:'عنبیه', lx:66, ly:150, px:206, py:194, w:100,
+     d:'بخش رنگی چشم است. رنگ عنبیهٔ چشم بچه‌های کلاس با هم فرق دارد. مردمک در وسط عنبیه قرار دارد.'},
+    {k:'pupil', n:'مردمک', lx:62, ly:330, px:168, py:256, w:110,
+     d:'در وسط عنبیه است و نور از آن وارد چشم می‌شود. با زیاد و کم شدن نور، مردمک تنگ و گشاد می‌شود.'},
+    {k:'lens', n:'عدسی', lx:150, ly:420, px:232, py:290, w:100,
+     d:'پشت مردمک قرار دارد. برای دیدن اجسام، نور باید از عدسی بگذرد؛ به کمک عدسی، تصویر اجسام روی شبکیه تشکیل می‌شود.'},
+    {k:'retina', n:'شبکیه', lx:452, ly:76, px:378, py:150, w:104,
+     d:'پرده‌ای در عقب کرهٔ چشم که تصویر اجسام روی آن تشکیل می‌شود. در شبکیه سلول‌های ویژه‌ای هستند که نور را دریافت می‌کنند.'},
+    {k:'nerve', n:'عصب بینایی', lx:420, ly:430, px:452, py:290, w:134,
+     d:'سلول‌های شبکیه از راه عصب بینایی به مغز پیام می‌فرستند. به این ترتیب ما اجسام را می‌بینیم و رنگ و شکل آنها را تشخیص می‌دهیم.'}
+  ];
+  const tags = K.g({id:'ey-tags'}, cut);
+  const partsUI = benchParts(K, tags, PARTS, function(p, n){
+    infoObs.innerHTML = '<b>' + p.n + ':</b> ' + p.d;
+    partsM.textContent = fa(n) + ' از ۶';
+    svg.querySelectorAll('.ey-part').forEach(function(x){ x.classList.toggle('lit', x.id === 'ey-' + p.k); });
+    K.say(p.n + ': ' + p.d);
+    if(n === 6 && !M.isDone('parts')) K.later(function(){ M.complete('parts', 380, 120); }, 500);
+  });
+
+  /* ======== نمای روبه‌رو: مردمک ======== */
+  const front = K.g({id:'ey-front', style:'display:none'});
+  K.add(front, '<rect id="ey-room" width="800" height="560" fill="#1e293b"/>' +
+    '<g id="ey-window" transform="translate(70 60)"><rect width="150" height="170" rx="8" fill="#7c4a1e"/><rect id="ey-glass" x="10" y="10" width="130" height="150" rx="4" fill="#bae6fd"/><path d="M75 10 V160 M10 85 H140" stroke="#7c4a1e" stroke-width="7"/><circle id="ey-sun" cx="105" cy="45" r="20" fill="#fde047"/></g>' +
+    '<g id="ey-lamp" transform="translate(640 0)"><path d="M0 0 V60" stroke="#475569" stroke-width="4"/><path d="M-40 100 Q0 50 40 100Z" fill="#64748b"/><circle id="ey-bulb" cy="104" r="15" fill="#fef9c3"/></g>' +
+    '<rect id="ey-dark" width="800" height="560" fill="#020617" opacity=".2" pointer-events="none"/>' +
+    '<g transform="translate(400 320)" filter="url(#ey-sh)"><g clip-path="url(#ey-clip)"><rect x="-180" y="-110" width="360" height="220" fill="#f8fafc"/>' +
+    '<circle r="78" fill="url(#ey-front-iris)"/><circle r="78" fill="none" stroke="#0ea5e9" stroke-width="20" stroke-dasharray="2 8" opacity=".5"/>' +
+    '<circle id="ey-pupil-f" r="32" fill="#020617"/><circle cx="-26" cy="-28" r="11" fill="#fff" opacity=".85"/></g>' +
+    '<path d="M-170 0 C-110 -96 110 -96 170 0 C110 96 -110 96 -170 0Z" fill="none" stroke="#7c4a1e" stroke-width="5"/></g>' +
+    '<g transform="translate(400 470)"><rect x="-150" y="-22" width="300" height="44" rx="22" fill="rgba(255,255,255,.94)"/><text id="ey-sit" y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#0f2238"></text></g>');
+  const SITS = [
+    {n:'در کلاس (نور معمولی)', light:.55, sun:false, lamp:true, b:1, h:'در نور معمولی کلاس، مردمک نه خیلی تنگ است نه خیلی گشاد.'},
+    {n:'کنار پنجرهٔ پرنور', light:1, sun:true, lamp:true, b:2, h:'با زیاد شدن نور، مردمک تنگ می‌شود.'},
+    {n:'در جای تاریک', light:.06, sun:false, lamp:false, b:0, h:'با کم شدن نور، مردمک گشاد می‌شود.'},
+    {n:'چراغ اتاق روشن شد', light:.85, sun:false, lamp:true, b:2, h:'نور بیشتر شد؛ پس مردمک تنگ می‌شود.'},
+    {n:'چراغ اتاق خاموش شد', light:.15, sun:false, lamp:false, b:0, h:'نور کمتر شد؛ پس مردمک گشاد می‌شود.'}
+  ];
+  const WORDS = ['گشاد', 'معمولی', 'تنگ'];
+  let sitI = 0, pupilV = 50;
+  function band(v){ return v <= 30 ? 0 : (v <= 65 ? 1 : 2); }
+  function drawFront(){
+    const s = SITS[sitI];
+    svg.querySelector('#ey-dark').setAttribute('opacity', f1(.86 - s.light * .82));
+    svg.querySelector('#ey-room').setAttribute('fill', mixHex('#1e293b', '#fef3c7', s.light));
+    svg.querySelector('#ey-glass').setAttribute('fill', s.sun ? '#e0f2fe' : (s.light > .4 ? '#93c5fd' : '#1e3a8a'));
+    svg.querySelector('#ey-sun').setAttribute('fill', s.sun ? '#fde047' : (s.light > .4 ? '#fef9c3' : '#e2e8f0'));
+    svg.querySelector('#ey-sun').setAttribute('r', s.sun ? 24 : 14);
+    svg.querySelector('#ey-bulb').setAttribute('fill', s.lamp ? '#fde047' : '#64748b');
+    svg.querySelector('#ey-sit').textContent = 'موقعیت ' + fa(sitI + 1) + ' از ۵: ' + s.n;
+    svg.querySelector('#ey-pupil-f').setAttribute('r', f1(50 - pupilV * .38));
+  }
+  let pupilBox = null;
+  function startPupil(){
+    pupilBox = el('div', 'bc');
+    pupilBox.innerHTML = '<div class="bc-top"><span class="bc-tag">آزمایش کتاب</span><span class="bc-n" id="ey-pn"></span></div>' +
+      '<p class="bc-q" id="ey-pq"></p>' +
+      '<div class="bc-range"><span>گشاد</span><input type="range" id="ey-pr" min="0" max="100" step="5" value="50" aria-label="اندازهٔ مردمک: از گشاد تا تنگ"><span>تنگ</span></div>' +
+      '<div class="bc-foot"><span class="bc-state">مردمک: <b id="ey-pw">معمولی</b></span><button type="button" class="btn small" id="ey-pc">' + ui('check') + ' بررسی</button></div>' +
+      '<p class="bc-fb" id="ey-pf" aria-live="polite"></p>';
+    K.dockShow(pupilBox);
+    const r = pupilBox.querySelector('#ey-pr');
+    r.oninput = function(){ pupilV = +r.value; rangeFill(r); pupilBox.querySelector('#ey-pw').textContent = WORDS[band(pupilV)]; r.setAttribute('aria-valuetext', WORDS[band(pupilV)]); drawFront(); };
+    pupilBox.querySelector('#ey-pc').onclick = checkPupil;
+    showSit();
+  }
+  function showSit(){
+    const s = SITS[sitI];
+    pupilV = s.b === 1 ? 10 : 50;
+    const r = pupilBox.querySelector('#ey-pr'); r.value = pupilV; rangeFill(r);
+    pupilBox.querySelector('#ey-pw').textContent = WORDS[band(pupilV)];
+    pupilBox.querySelector('#ey-pn').textContent = fa(sitI + 1) + ' از ۵';
+    pupilBox.querySelector('#ey-pq').innerHTML = 'به چشم دوستت <b>' + s.n.replace(/ \(.*\)/, '') + '</b> نگاه کن. مردمک او چطور می‌شود؟ اسلایدر را تنظیم کن و «بررسی» را بزن.';
+    const pf = pupilBox.querySelector('#ey-pf'); pf.textContent = ''; pf.className = 'bc-fb';
+    drawFront();
+  }
+  function checkPupil(){
+    const s = SITS[sitI], fb = pupilBox.querySelector('#ey-pf');
+    if(band(pupilV) === s.b){
+      SND.correct(); fb.className = 'bc-fb ok'; fb.innerHTML = '✔ ' + s.h;
+      K.say(s.h + ' به این ترتیب مردمک میزان نوری را که به چشم وارد می‌شود تنظیم می‌کند.');
+      pupilObs.innerHTML = '<b>' + fa(sitI + 1) + '.</b> ' + s.n + ' ← مردمک ' + WORDS[s.b];
+      if(sitI < SITS.length - 1){ sitI++; K.later(showSit, reducedMotion() ? 400 : 1700); }
+      else K.later(function(){ K.dockHide(pupilBox); M.complete('pupil', 400, 300); }, 900);
+    } else {
+      SND.wrong(); fb.className = 'bc-fb no';
+      fb.innerHTML = 'مردمک در این موقعیت «' + WORDS[band(pupilV)] + '» نمی‌شود. نور این‌جا ' + (s.light > .7 ? 'زیاد' : (s.light < .3 ? 'کم' : 'معمولی')) + ' است.';
+    }
+  }
+
+  /* ======== دیدن واضح و سلامت چشم ======== */
+  const care = K.g({id:'ey-care', style:'display:none'});
+  const kid = function(x, y, extra){ return '<g transform="translate(' + x + ' ' + y + ')"><circle cy="-62" r="26" fill="#fcd9b6" stroke="#9a6b4f" stroke-width="2"/><path d="M-26 -70 Q0 -100 26 -70" fill="#3f2a1a"/><rect x="-26" y="-34" width="52" height="64" rx="18" fill="#3b82f6"/>' + (extra || '') + '</g>'; };
+  const ART = {
+    clear: function(){ return '<g transform="translate(150 70) scale(.92)">' + cut.innerHTML.replace(/id="[^"]*"/g, '') + '</g>'; },
+    zahra: function(){ return '<rect x="150" y="60" width="500" height="150" rx="8" fill="#2f5d50" stroke="#8b5a2b" stroke-width="8"/><g filter="url(#ey-blur)"><text x="400" y="125" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">علوم پنجم</text><text x="400" y="178" text-anchor="middle" font-size="26" fill="#e2e8f0">درس ۶ — چه خبر؟</text></g>' +
+      '<rect x="80" y="420" width="640" height="20" fill="#a8682f"/>' + kid(300, 410, '<path d="M-30 -66 h60" stroke="#111" stroke-width="0"/>') + '<g transform="translate(460 360)"><rect x="-70" y="0" width="140" height="56" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2"/><text y="34" text-anchor="middle" font-size="17" font-weight="900" fill="#0f2238">کتاب زهرا</text></g>' +
+      '<text x="400" y="260" text-anchor="middle" font-size="16" font-weight="800" fill="#475569">نوشته‌های تخته (دور) تار دیده می‌شود؛ کتاب (نزدیک) واضح است.</text>'; },
+    ali: function(){ return '<rect x="150" y="60" width="500" height="150" rx="8" fill="#2f5d50" stroke="#8b5a2b" stroke-width="8"/><text x="400" y="125" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">علوم پنجم</text><text x="400" y="178" text-anchor="middle" font-size="26" fill="#e2e8f0">درس ۶ — چه خبر؟</text>' +
+      '<rect x="80" y="420" width="640" height="20" fill="#a8682f"/>' + kid(300, 410) + '<g transform="translate(460 360)"><rect x="-70" y="0" width="140" height="56" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2"/><text y="34" text-anchor="middle" font-size="17" font-weight="900" fill="#0f2238" filter="url(#ey-blur)">کتاب علی</text></g>' +
+      '<text x="400" y="260" text-anchor="middle" font-size="16" font-weight="800" fill="#475569">تخته (دور) واضح است؛ نوشته‌های کتاب (نزدیک) تار دیده می‌شود.</text>'; },
+    lid: function(){ return '<g transform="translate(400 260)"><g clip-path="url(#ey-clip)"><rect x="-180" y="-110" width="360" height="220" fill="#f8fafc"/><circle r="78" fill="url(#ey-front-iris)"/><circle r="30" fill="#020617"/>' +
+      '<rect class="ey-lid" x="-180" y="-110" width="360" height="110" fill="#f2c7a5"/></g><path d="M-170 0 C-110 -96 110 -96 170 0 C110 96 -110 96 -170 0Z" fill="none" stroke="#7c4a1e" stroke-width="5"/>' +
+      '<g fill="#7dd3fc"><path d="M150 40 q8 14 0 22 q-8 -8 0 -22z"/><path d="M-120 50 q7 12 0 19 q-7 -7 0 -19z"/></g><g fill="#a8a29e" opacity=".8"><circle cx="-210" cy="-80" r="4"/><circle cx="-190" cy="-110" r="3"/><circle cx="220" cy="-90" r="4"/></g></g>' +
+      '<text x="400" y="440" text-anchor="middle" font-size="17" font-weight="800" fill="#475569">پلک می‌زند… گرد و خاک بیرون می‌ماند و اشک روی چشم پخش می‌شود.</text>'; },
+    goggles: function(){ return '<rect x="80" y="400" width="640" height="24" fill="#93c5fd"/>' + kid(400, 390, '<rect x="-30" y="-74" width="60" height="18" rx="8" fill="rgba(148,163,184,.55)" stroke="#334155" stroke-width="3"/>') +
+      '<g transform="translate(500 330)"><path d="M-14 0 V30 L-34 70 H34 L14 30 V0Z" fill="rgba(186,230,253,.7)" stroke="#475569" stroke-width="3"/><path d="M-28 58 H28 L34 70 H-34Z" fill="#86efac"/></g>' +
+      '<text x="400" y="480" text-anchor="middle" font-size="17" font-weight="800" fill="#475569">کار با مواد در آزمایشگاه</text>'; },
+    desk: function(){ return '<rect x="200" y="330" width="400" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><path d="M260 352 V470 M540 352 V470" stroke="#3b82f6" stroke-width="8"/>' +
+      '<g transform="translate(400 300) rotate(-80)"><circle cy="-40" r="26" fill="#fcd9b6" stroke="#9a6b4f" stroke-width="2"/><path d="M-26 -48 Q0 -78 26 -48" fill="#3f2a1a"/></g><rect x="330" y="318" width="150" height="14" fill="#fff" stroke="#94a3b8" stroke-width="2"/>' +
+      '<text x="400" y="510" text-anchor="middle" font-size="17" font-weight="800" fill="#475569">سرش را روی میز گذاشته و کتاب را از خیلی نزدیک می‌خواند.</text>'; },
+    sun: function(){ return '<circle cx="660" cy="100" r="50" fill="#fde047"/><g stroke="#f59e0b" stroke-width="5" stroke-linecap="round"><path d="M660 30v-16M660 186v-16M590 100h-16M746 100h-16M610 50l-11 -11M710 150l11 11M610 150l-11 11M710 50l11 -11"/></g>' +
+      kid(400, 400, '<g fill="#0f172a"><circle cx="-12" cy="-64" r="10"/><circle cx="12" cy="-64" r="10"/></g><path d="M-2 -64h4" stroke="#0f172a" stroke-width="3"/>') +
+      '<text x="400" y="480" text-anchor="middle" font-size="17" font-weight="800" fill="#475569">در آفتاب تند</text>'; }
+  };
+  const careArt = K.g({}, care);
+  function art(id){ return function(){ careArt.innerHTML = '<g class="pop">' + ART[id]() + '</g>'; }; }
+  const CARDS = [
+    {tag:'دیدن واضح', show:art('clear'), q:'چشم ما یک جسم را چه زمانی به‌طور واضح می‌بیند؟',
+     o:['وقتی تصویر آن جسم روی شبکیه تشکیل شود', 'وقتی مردمک خیلی گشاد شود', 'وقتی پلک‌ها را محکم ببندیم'], a:0,
+     x:'چشم ما یک جسم را زمانی به‌طور واضح می‌بیند که تصویر آن روی شبکیه تشکیل شود.'},
+    {tag:'عدسی کمکی', show:art('zahra'), q:'زهرا در ردیف آخر کلاس می‌نشیند. بدون عینک نوشته‌های تخته را واضح نمی‌بیند، ولی کتابش را از نزدیک خوب می‌خواند. زهرا چگونه است؟',
+     o:['نزدیک‌بین', 'دوربین'], a:0, h:'زهرا اجسام <b>نزدیک</b> را خوب می‌بیند. به این افراد چه می‌گوییم؟',
+     x:'نزدیک‌بین‌ها اجسام نزدیک را خوب می‌بینند ولی تصویر اجسام دور به‌طور واضح روی شبکیهٔ آنها تشکیل نمی‌شود. عدسی عینک به زهرا کمک می‌کند تا نوشته‌های تخته را به راحتی بخواند.'},
+    {tag:'عدسی کمکی', show:art('ali'), q:'علی اجسام دور را خوب می‌بیند، ولی نوشته‌های کتاب را از نزدیک واضح نمی‌بیند. علی چگونه است؟',
+     o:['نزدیک‌بین', 'دوربین'], a:1, h:'علی اجسام <b>نزدیک</b> را واضح نمی‌بیند.',
+     x:'افراد دوربین اجسام نزدیک را واضح نمی‌بینند.'},
+    {tag:'حفظ سلامت چشم', show:art('lid'), q:'پلک‌ها و پلک زدن چه کمکی به چشم می‌کنند؟',
+     o:['پلک‌ها از ورود گرد و خاک جلوگیری می‌کنند و با پلک زدن، اشک روی چشم پخش می‌شود و چشم خشک نمی‌شود', 'پلک‌ها تصویر اجسام را روی شبکیه می‌اندازند', 'پلک زدن رنگ عنبیه را تغییر می‌دهد'], a:0,
+     x:'پلک‌ها روی کرهٔ چشم را می‌پوشانند و از ورود گرد و خاک جلوگیری می‌کنند. وقتی پلک می‌زنیم، اشک روی چشم پخش می‌شود و سطح آن مرطوب می‌ماند.'},
+    {tag:'کار درست یا نادرست؟', show:art('goggles'), q:'این دانش‌آموز هنگام کار با مواد در آزمایشگاه، عینک محافظ زده است.',
+     o:['کار درستی است', 'کار نادرستی است'], a:0, x:'عینک محافظ هنگام آزمایش، چشم را از رسیدن مواد حفظ می‌کند.'},
+    {tag:'کار درست یا نادرست؟', show:art('desk'), q:'این دانش‌آموز سرش را روی میز گذاشته و از فاصلهٔ خیلی نزدیک کتاب می‌خواند.',
+     o:['کار درستی است', 'کار نادرستی است'], a:1, x:'برای خواندن، صاف بنشین و کتاب را در فاصلهٔ مناسب از چشم نگه دار.'},
+    {tag:'کار درست یا نادرست؟', show:art('sun'), q:'این دانش‌آموز در آفتاب تند، عینک آفتابی زده است.',
+     o:['کار درستی است', 'کار نادرستی است'], a:0, x:'عینک آفتابی در نور تند خورشید از چشم محافظت می‌کند.'}
+  ];
+
+  /* ======== پنل ======== */
+  const sec = K.section('یادداشت‌های بینایی', 'book');
+  const partsM = ctlMetric(sec, 'بخش‌های شناخته‌شده'); partsM.textContent = '۰ از ۶';
+  const infoObs = obsBox(sec, 'روی برچسب‌های شماره‌دار روی تصویر بزن تا هر بخش چشم را بشناسی.', 'info');
+  const pupilObs = obsBox(sec, 'آزمایش مردمک: هنوز شروع نشده.', '');
+  let mode = 'parts';
+  function setMode(m){
+    mode = m;
+    cut.style.display = (m === 'parts' || m === 'path') ? '' : 'none';
+    tags.style.display = m === 'parts' ? '' : 'none';
+    rays.style.display = m === 'path' ? '' : 'none';
+    front.style.display = m === 'pupil' ? '' : 'none';
+    care.style.display = m === 'care' ? '' : 'none';
+    svg.querySelectorAll('.ey-part').forEach(function(x){ x.classList.remove('lit'); });
+  }
+  const PATH = ['قرنیه', 'مردمک', 'عدسی', 'شبکیه', 'عصب بینایی', 'مغز'];
+  const PIDS = ['cornea', 'pupil', 'lens', 'retina', 'nerve', 'brain'];
+  function startPath(){
+    setMode('path');
+    benchOrder(K, 'نور از جسم به چشم می‌رسد. بخش‌ها را به ترتیبی بزن که نور از آنها می‌گذرد و پیام تا مغز می‌رسد.', PATH, {
+      tag:'مسیر دیدن',
+      step:function(n){
+        const p = svg.querySelector('#ey-' + PIDS[n]); if(p) p.classList.add('lit');
+        if(PIDS[n] === 'retina') svg.querySelector('#ey-img').setAttribute('r', 9);
+        if(PIDS[n] === 'nerve') svg.querySelector('#ey-signal').setAttribute('opacity', '1');
+      },
+      hint:function(n){ return n === 0 ? 'نور اول از لایهٔ شفاف جلوی چشم می‌گذرد.' : 'بعد از «' + PATH[n - 1] + '» نور یا پیام به کدام بخش می‌رسد؟'; },
+      doneText:'نور از قرنیه و مردمک می‌گذرد، عدسی تصویر را روی شبکیه تشکیل می‌دهد و عصب بینایی پیام را به مغز می‌برد.',
+      done:function(){ M.complete('path', 470, 300); }
+    });
+  }
+  function startCare(){
+    setMode('care');
+    benchCards(K, CARDS, {done:function(){ M.complete('care', 400, 260); }});
+  }
+
+  const M = makeMissions(K, [
+    {id:'parts', title:'بخش‌های چشم', text:'روی برچسب‌های شماره‌دار بزن و هر شش بخش چشم را بشناس.', hint:'برچسب‌های سفید روی تصویر را یکی‌یکی بزن؛ برچسب‌های شناخته‌شده سبز می‌شوند.',
+     fact:'بخش‌های چشم: قرنیه، عنبیه، مردمک، عدسی، شبکیه و عصب بینایی. بیشتر بخش‌های چشم درون استخوان‌های جمجمه قرار دارد و به خوبی محافظت می‌شود.'},
+    {id:'pupil', title:'مردمک تنگ می‌شود یا گشاد؟', text:'مثل آزمایش کتاب، در پنج موقعیت به چشم دوستت نگاه کن و مردمک را با اسلایدر زیر صحنه تنظیم کن.', hint:'نور زیاد ← مردمک تنگ؛ نور کم ← مردمک گشاد.',
+     fact:'با زیاد و کم شدن نور، مردمک تنگ و گشاد می‌شود. به این ترتیب مردمک میزان نوری را که به چشم وارد می‌شود تنظیم می‌کند.'},
+    {id:'path', title:'مسیر دیدن', text:'بخش‌ها را به ترتیب مسیر نور و پیام، از قرنیه تا مغز، بچین.', hint:'نور: قرنیه ← مردمک ← عدسی ← شبکیه؛ پیام: عصب بینایی ← مغز.',
+     fact:'برای دیدن، نور باید از عدسی بگذرد. به کمک عدسی، تصویر اجسام روی شبکیه تشکیل می‌شود و سلول‌های شبکیه از راه عصب بینایی به مغز پیام می‌فرستند.'},
+    {id:'care', title:'دیدن واضح و سلامت چشم', text:'کارت‌های زیر صحنه را جواب بده: نزدیک‌بین و دوربین، پلک و اشک، و کارهای درست و نادرست.', hint:'نزدیک‌بین اجسام دور را واضح نمی‌بیند؛ دوربین اجسام نزدیک را.',
+     fact:'نزدیک‌بین‌ها و دوربین‌ها با عدسی کمکی (عینک) بهتر می‌بینند. پلک‌ها جلوی گرد و خاک را می‌گیرند و پلک زدن چشم را مرطوب نگه می‌دارد.'}
+  ]);
+  M.onChange = function(id){
+    if(id === 'parts') K.later(function(){ setMode('pupil'); startPupil(); K.say('حالا مثل آزمایش کتاب، به چشم دوستت در جاهای مختلف نگاه کن. مردمک چه تغییری می‌کند؟'); }, 1500);
+    if(id === 'pupil') K.later(function(){ startPath(); K.say('برای دیدن، نور از کدام بخش‌های چشم می‌گذرد تا به شبکیه برسد؟ ترتیب را بچین.'); }, 1500);
+    if(id === 'path') K.later(function(){ startCare(); K.say('زهرا در ردیف آخر کلاس می‌نشیند و با عینک نوشته‌های تخته را می‌خواند. عدسی عینک به او چه کمکی می‌کند؟'); }, 1500);
+  };
+  setMode('parts');
+  partsUI.showCard('روی برچسب‌های شماره‌دار شکل بزن تا هر بخش چشم و کارش را بشناسی.');
+  return {};
+};
+
+/* ---------- ۷) گوش و شنوایی (درس ۶، صفحه‌های ۵۰ تا ۵۲ کتاب) ---------- */
+BENCH['hakim-goosh'] = function(K){
+  const svg = K.svg;
+  K.defs.innerHTML =
+    '<linearGradient id="gs-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecfeff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>' +
+    '<linearGradient id="gs-skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde2c8"/><stop offset="1" stop-color="#f2b98f"/></linearGradient>' +
+    '<pattern id="gs-bone" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f5ecd7"/><circle cx="4" cy="4" r="1.6" fill="#e2d3b0"/><circle cx="11" cy="10" r="1.3" fill="#e2d3b0"/></pattern>' +
+    '<pattern id="gs-cup" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#fff"/><path d="M0 0 L12 12 M12 0 L0 12" stroke="#c084fc" stroke-width="1.5"/></pattern>' +
+    '<filter id="gs-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1b2a3a" flood-opacity=".22"/></filter>';
+  K.add(svg, '<rect width="800" height="560" fill="url(#gs-bg)"/>');
+
+  /* ======== ۱) لالهٔ گوش: لیوان کاغذی و دست ======== */
+  const outer = K.g({id:'gs-outer'});
+  K.add(outer, '<g transform="translate(120 300)"><rect x="-50" y="-30" width="100" height="70" rx="12" fill="#334155"/><circle cx="-18" cy="5" r="22" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/><circle cx="-18" cy="5" r="8" fill="#64748b"/><rect x="12" y="-14" width="28" height="8" rx="3" fill="#22c55e"/><rect x="12" y="2" width="28" height="8" rx="3" fill="#94a3b8"/><path d="M-30 -30 L-10 -64" stroke="#475569" stroke-width="4" stroke-linecap="round"/>' +
+    '<text y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">رادیو با صدای آرام</text></g>' +
+    '<g id="gs-waves" fill="none" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"><path d="M190 270 q14 30 0 60"/><path d="M220 255 q22 45 0 90"/><path d="M250 240 q30 60 0 120"/></g>' +
+    /* سر از پهلو */
+    '<g transform="translate(540 300)"><ellipse rx="150" ry="170" fill="url(#gs-skin)" stroke="#b77b55" stroke-width="3"/><path d="M-150 -40 Q-120 -190 40 -170 Q150 -150 150 -40 Q120 -110 20 -120 Q-80 -120 -150 -40Z" fill="#3f2a1a"/>' +
+    '<path d="M-148 10 q-14 10 -6 24" fill="none" stroke="#b77b55" stroke-width="3"/>' +
+    '<g id="gs-pinna"><path d="M-20 -50 C-80 -60 -90 40 -40 70 C-20 80 -10 60 -20 40 C-40 20 -20 0 -10 -20 C0 -40 0 -48 -20 -50Z" fill="#f2b98f" stroke="#a5683f" stroke-width="3"/><circle cx="-26" cy="10" r="7" fill="#7c4a2d"/></g></g>' +
+    '<g id="gs-hand" style="display:none"><path d="M548 230 C600 250 600 360 548 390 C560 350 560 280 548 230Z" fill="#f2b98f" stroke="#a5683f" stroke-width="3"/><path d="M552 250 h30 M556 280 h34 M556 310 h34 M552 340 h30" stroke="#a5683f" stroke-width="2"/></g>' +
+    '<g id="gs-cup" style="display:none"><path d="M500 290 L420 250 L420 370 L500 330Z" fill="url(#gs-cup)" stroke="#7e22ce" stroke-width="3"/><ellipse cx="420" cy="310" rx="14" ry="60" fill="#f5f3ff" stroke="#7e22ce" stroke-width="3"/></g>' +
+    /* صداسنج */
+    '<g transform="translate(560 70)"><rect x="-150" y="-30" width="300" height="70" rx="16" fill="rgba(255,255,255,.95)" filter="url(#gs-sh)"/><text x="130" y="-6" text-anchor="start" font-size="13" font-weight="800" fill="#475569">بلندی صدایی که می‌شنوی</text>' +
+    '<g id="gs-meter"></g></g>');
+  let aid = 'none';
+  const LEVEL = {none:3, hand:6, cup:8};
+  const triedAid = {};
+  function drawOuter(){
+    svg.querySelector('#gs-hand').style.display = aid === 'hand' ? '' : 'none';
+    svg.querySelector('#gs-cup').style.display = aid === 'cup' ? '' : 'none';
+    let m = '';
+    for(let i = 0; i < 10; i++){
+      const on = i < LEVEL[aid];
+      m += '<rect x="' + (110 - i * 25) + '" y="' + (26 - i * 3) + '" width="18" height="' + (6 + i * 3) + '" rx="3" fill="' + (on ? (i > 6 ? '#16a34a' : '#22c55e') : '#e2e8f0') + '"/>';
+    }
+    svg.querySelector('#gs-meter').innerHTML = m;
+    svg.querySelector('#gs-waves').setAttribute('stroke-width', aid === 'none' ? 3 : 5);
+  }
+  let outerBox = null;
+  function startOuter(){
+    outerBox = el('div', 'bc');
+    outerBox.innerHTML = '<div class="bc-top"><span class="bc-tag">فعالیت کتاب</span><span class="bc-n" id="gs-on">۰ از ۲</span></div>' +
+      '<p class="bc-q">رادیو آرام صحبت می‌کند. یک بار دستت را پشت لالهٔ گوش بگذار و یک بار لیوان کاغذی را روی گوش بگیر. صدا چه تغییری می‌کند؟</p>' +
+      '<div class="bc-opts bc-row" role="group" aria-label="روش شنیدن"><button type="button" class="bc-opt" data-a="none" aria-pressed="true">بدون کمک</button><button type="button" class="bc-opt" data-a="hand" aria-pressed="false">دست پشت لالهٔ گوش</button><button type="button" class="bc-opt" data-a="cup" aria-pressed="false">لیوان کاغذی روی گوش</button></div>' +
+      '<p class="bc-fb" aria-live="polite"></p>';
+    K.dockShow(outerBox);
+    outerBox.querySelectorAll('.bc-opt').forEach(function(b){
+      b.onclick = function(){
+        aid = b.getAttribute('data-a'); SND.tick(); drawOuter();
+        outerBox.querySelectorAll('.bc-opt').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); x.classList.toggle('on', x === b); });
+        const fb = outerBox.querySelector('.bc-fb');
+        if(aid !== 'none'){
+          triedAid[aid] = true;
+          fb.className = 'bc-fb ok';
+          fb.textContent = aid === 'cup' ? 'با لیوان کاغذی صدا بلندتر شنیده می‌شود.' : 'با دست پشت لالهٔ گوش، صدا بهتر شنیده می‌شود.';
+        } else { fb.className = 'bc-fb'; fb.textContent = 'بدون کمک، صدای آرام رادیو را کم می‌شنوی.'; }
+        const n = Object.keys(triedAid).length;
+        outerBox.querySelector('#gs-on').textContent = fa(n) + ' از ۲';
+        outerObs.innerHTML = 'بدون کمک: ' + fa(LEVEL.none) + ' خانه' + (triedAid.hand ? ' — دست پشت لاله: ' + fa(LEVEL.hand) + ' خانه' : '') + (triedAid.cup ? ' — لیوان کاغذی: ' + fa(LEVEL.cup) + ' خانه' : '');
+        if(n === 2 && !askedPinna){ askedPinna = true; K.later(askPinna, 900); }
+      };
+    });
+    drawOuter();
+  }
+  let askedPinna = false;
+  function askPinna(){
+    K.dockHide(outerBox);
+    benchCards(K, [{tag:'نتیجه‌گیری', q:'لیوان کاغذی و دست پشت لالهٔ گوش، صدا را بیشتر به درون گوش می‌رسانند. پس لالهٔ گوش در شنیدن چه نقشی دارد؟',
+      o:['مانند لیوان کاغذی، صدا را جمع می‌کند و به مجرای شنوایی می‌فرستد', 'صدا را به پیام تبدیل می‌کند و به مغز می‌فرستد', 'هیچ نقشی در شنیدن ندارد'], a:0,
+      h:'به لیوان کاغذی فکر کن: شکل لاله هم صدا را به سوراخ گوش هدایت می‌کند.',
+      x:'لالهٔ گوش صدا را جمع می‌کند و به سوراخ ابتدای مجرای شنوایی می‌فرستد؛ برای همین بعضی‌ها برای بهتر شنیدن دستشان را پشت لالهٔ گوش می‌گذارند.'}],
+      {done:function(){ M.complete('outer', 470, 300); }});
+  }
+
+  /* ======== ۲ و ۳) بخش‌های گوش و مسیر صدا ======== */
+  const cut = K.g({id:'gs-cut', style:'display:none'});
+  K.add(cut, '<g pointer-events="none">' +
+    '<path d="M300 90 H780 V470 H300 Z" fill="url(#gs-bone)"/>' +
+    '<text x="720" y="455" font-size="14" font-weight="900" fill="#a16207" text-anchor="middle">استخوان</text>' +
+    '<path id="gs-p-pinna" class="gs-part" d="M300 120 C200 100 120 170 140 290 C150 380 220 430 280 410 C250 360 240 330 300 330 Z" fill="url(#gs-skin)" stroke="#a5683f" stroke-width="3"/>' +
+    '<path d="M210 210 C190 260 210 320 250 340" fill="none" stroke="#c98a5e" stroke-width="4"/>' +
+    '<path id="gs-p-canal" class="gs-part" d="M280 262 H470 V308 H280 Z" fill="#fca5a5" stroke="#b91c1c" stroke-width="2.5"/>' +
+    '<path id="gs-p-drum" class="gs-part" d="M470 250 Q486 285 470 320" fill="none" stroke="#7c3aed" stroke-width="9" stroke-linecap="round"/>' +
+    '<g id="gs-p-bones" class="gs-part" fill="#fef3c7" stroke="#92400e" stroke-width="2.5"><path d="M478 270 l18 -16 l10 6 l-14 18z"/><path d="M500 252 l20 -4 l6 14 l-18 8z"/><path d="M524 262 l16 6 v14 l-16 -4z"/></g>' +
+    '<g id="gs-p-coch" class="gs-part"><circle cx="590" cy="290" r="38" fill="#fbcfe8" stroke="#be185d" stroke-width="3"/><path d="M590 290 m-26 0 a26 26 0 1 0 26 -26 a18 18 0 1 0 -18 18 a10 10 0 1 0 10 -10" fill="none" stroke="#be185d" stroke-width="3"/><path d="M552 270 C560 230 600 220 620 250" fill="none" stroke="#be185d" stroke-width="7" stroke-linecap="round" opacity=".7"/></g>' +
+    '<path id="gs-p-nerve" class="gs-part" d="M624 270 C670 250 700 220 760 200" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/>' +
+    '<g id="gs-p-brain" class="gs-part" opacity=".0"><circle cx="760" cy="196" r="16" fill="#fbcfe8" stroke="#db2777" stroke-width="3"/><text x="760" y="168" text-anchor="middle" font-size="15" font-weight="900" fill="#9d174d">مغز</text></g></g>');
+  const sound = K.add(cut, '<g id="gs-sound" pointer-events="none" style="display:none" fill="none" stroke="#06b6d4" stroke-width="4" stroke-linecap="round">' +
+    '<path class="gs-wv" d="M60 250 q12 35 0 70"/><path class="gs-wv" d="M90 238 q18 47 0 94"/><path class="gs-wv" d="M120 226 q24 59 0 118"/>' +
+    '<path id="gs-sig" d="M624 270 C670 250 700 220 760 200" stroke="#fff7ad" stroke-width="5" stroke-dasharray="10 12" opacity="0"/></g>');
+  const PARTS = [
+    {k:'pinna', n:'لالهٔ گوش', lx:110, ly:110, px:180, py:180, w:130, d:'بخش بیرونی گوش است. صدا را جمع می‌کند و به سوراخ ابتدای مجرای شنوایی می‌فرستد.'},
+    {k:'canal', n:'مجرای شنوایی', lx:330, ly:500, px:380, py:308, w:150, d:'راهی که صدا از آن به پردهٔ گوش می‌رسد. مجرای شنوایی، درون استخوان سر قرار گرفته است.'},
+    {k:'drum', n:'پردهٔ گوش', lx:440, ly:170, px:474, py:254, w:124, d:'در انتهای مجرای شنوایی قرار دارد. وقتی صدا به آن برخورد می‌کند، پرده می‌لرزد.'},
+    {k:'bones', n:'استخوان‌های کوچک گوش', lx:560, ly:120, px:506, py:258, w:200, d:'استخوان‌های بسیار کوچکی پشت پردهٔ گوش. با لرزیدن پرده، این استخوان‌ها هم می‌لرزند.'},
+    {k:'coch', n:'بخش حلزونی‌شکل', lx:610, ly:400, px:596, py:326, w:160, d:'لرزش استخوان‌های کوچک به بخش حلزونی‌شکل گوش منتقل می‌شود.'},
+    {k:'nerve', n:'عصب شنوایی', lx:700, ly:330, px:690, py:236, w:130, d:'بخش حلزونی‌شکل از راه عصب شنوایی به مغز پیام می‌فرستد و ما صداها را می‌شنویم.'}
+  ];
+  const tags = K.g({id:'gs-tags'}, cut);
+  const partsUI = benchParts(K, tags, PARTS, function(p, n){
+    infoObs.innerHTML = '<b>' + p.n + ':</b> ' + p.d;
+    partsM.textContent = fa(n) + ' از ۶';
+    svg.querySelectorAll('.gs-part').forEach(function(x){ x.classList.toggle('lit', x.id === 'gs-p-' + p.k); });
+    K.say(p.n + ': ' + p.d);
+    if(n === 6 && !M.isDone('parts')) K.later(function(){ M.complete('parts', 470, 200); }, 500);
+  });
+  const CHAIN = ['مجرای شنوایی', 'پردهٔ گوش', 'استخوان‌های کوچک گوش', 'بخش حلزونی‌شکل', 'عصب شنوایی', 'مغز'];
+  const CIDS = ['canal', 'drum', 'bones', 'coch', 'nerve', 'brain'];
+  function startChain(){
+    tags.style.display = 'none'; sound.style.display = '';
+    svg.querySelectorAll('.gs-part').forEach(function(x){ x.classList.remove('lit'); });
+    benchOrder(K, 'صدا از لالهٔ گوش وارد می‌شود. بخش‌ها را به ترتیبی بزن که صدا و لرزش از آنها می‌گذرد تا پیام به مغز برسد.', CHAIN, {
+      tag:'مسیر صدا',
+      step:function(n){
+        const p = svg.querySelector('#gs-p-' + CIDS[n]); if(p){ p.classList.add('lit'); if(CIDS[n] === 'brain') p.setAttribute('opacity', '1'); }
+        if(CIDS[n] === 'drum' || CIDS[n] === 'bones') p.classList.add('gs-shake');
+        if(CIDS[n] === 'nerve') svg.querySelector('#gs-sig').setAttribute('opacity', '1');
+      },
+      hint:function(n){ return n === 0 ? 'صدا اول از راهی می‌گذرد که درون استخوان سر است.' : 'بعد از «' + CHAIN[n - 1] + '» صدا یا لرزش به کجا می‌رسد؟'; },
+      doneText:'صدا پردهٔ گوش را می‌لرزاند، پرده استخوان‌های کوچک را می‌لرزاند، لرزش به بخش حلزونی‌شکل می‌رسد و عصب شنوایی پیام را به مغز می‌برد.',
+      done:function(){ M.complete('chain', 600, 260); }
+    });
+  }
+
+  /* ======== ۴) سلامت گوش ======== */
+  const care = K.g({id:'gs-care', style:'display:none'});
+  const careArt = K.g({}, care);
+  const kid = function(x, y, extra){ return '<g transform="translate(' + x + ' ' + y + ')"><circle cy="-62" r="28" fill="#fcd9b6" stroke="#9a6b4f" stroke-width="2"/><path d="M-28 -70 Q0 -104 28 -70" fill="#3f2a1a"/><circle cx="28" cy="-60" r="7" fill="#f2b98f" stroke="#a5683f" stroke-width="2"/><rect x="-28" y="-32" width="56" height="70" rx="18" fill="#0ea5e9"/>' + (extra || '') + '</g>'; };
+  const ART = {
+    wax: '<g transform="translate(400 280)"><path d="M-260 -30 H200 V30 H-260Z" fill="#fca5a5" stroke="#b91c1c" stroke-width="3"/><path d="M200 -50 Q220 0 200 50" fill="none" stroke="#7c3aed" stroke-width="10" stroke-linecap="round"/>' +
+      '<g fill="#facc15" opacity=".85"><ellipse cx="-160" cy="-24" rx="30" ry="8"/><ellipse cx="-40" cy="24" rx="40" ry="8"/><ellipse cx="80" cy="-24" rx="30" ry="8"/></g>' +
+      '<g transform="translate(-300 -6)" fill="#334155"><ellipse rx="10" ry="6"/><path d="M-6 -4 l-8 -8 M0 -5 l0 -10 M6 -4 l8 -8 M-6 4 l-8 8 M6 4 l8 8" stroke="#334155" stroke-width="2"/></g>' +
+      '<text y="110" text-anchor="middle" font-size="17" font-weight="800" fill="#475569">مادهٔ چرب در مجرای شنوایی</text></g>',
+    sharp: kid(400, 380, '<path d="M30 -60 L120 -120" stroke="#92400e" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="-120" r="7" fill="#dc2626"/>') + '<text x="400" y="480" text-anchor="middle" font-size="17" font-weight="800" fill="#475569">چوب کبریت در گوش!</text>',
+    shout: kid(300, 380, '<ellipse cx="22" cy="-50" rx="8" ry="10" fill="#7f1d1d"/>') + kid(470, 380) + '<g fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"><path d="M340 300 l40 -10 M340 320 l46 0 M340 340 l40 10"/></g>' +
+      '<text x="400" y="480" text-anchor="middle" font-size="17" font-weight="800" fill="#475569">داد زدن در گوش دوست</text>',
+    loud: kid(400, 380, '<path d="M-36 -90 Q0 -130 36 -90" fill="none" stroke="#111827" stroke-width="8"/><rect x="-44" y="-80" width="16" height="30" rx="6" fill="#111827"/><rect x="28" y="-80" width="16" height="30" rx="6" fill="#111827"/>') +
+      '<g fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"><path d="M470 260 q16 20 0 40"/><path d="M494 246 q26 34 0 68"/><path d="M330 260 q-16 20 0 40"/><path d="M306 246 q-26 34 0 68"/></g>' +
+      '<text x="400" y="480" text-anchor="middle" font-size="17" font-weight="800" fill="#475569">صدای هدفون در بیشترین حد</text>',
+    doctor: kid(330, 400) + '<g transform="translate(520 400)"><circle cy="-74" r="28" fill="#fcd9b6" stroke="#9a6b4f" stroke-width="2"/><rect x="-32" y="-44" width="64" height="84" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M-30 -30 L-150 -70" stroke="#334155" stroke-width="6" stroke-linecap="round"/><circle cx="-150" cy="-70" r="7" fill="#fde047"/></g>' +
+      '<text x="400" y="490" text-anchor="middle" font-size="17" font-weight="800" fill="#475569">معاینهٔ گوش توسط پزشک</text>',
+    aid: '<g transform="translate(330 280) scale(1.4)"><path d="M-20 -50 C-80 -60 -90 40 -40 70 C-20 80 -10 60 -20 40 C-40 20 -20 0 -10 -20 C0 -40 0 -48 -20 -50Z" fill="#f2b98f" stroke="#a5683f" stroke-width="3"/></g>' +
+      '<g transform="translate(330 220)"><path d="M10 -40 C50 -60 70 -20 50 20 L30 40 C20 20 30 0 10 -10Z" fill="#94a3b8" stroke="#334155" stroke-width="3"/><circle cx="40" cy="-20" r="5" fill="#334155"/></g>' +
+      '<g fill="none" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"><path d="M520 250 q12 30 0 60"/><path d="M550 236 q20 44 0 88"/></g><text x="400" y="480" text-anchor="middle" font-size="17" font-weight="800" fill="#475569">سمعک</text>'
+  };
+  function art(id){ return function(){ careArt.innerHTML = '<g class="pop">' + ART[id] + '</g>'; }; }
+  const CARDS = [
+    {tag:'حفظ سلامت گوش', show:art('wax'), q:'در مجرای شنوایی مادهٔ چربی ترشح می‌شود. این ماده چه فایده‌ای دارد؟',
+     o:['از ورود جانوران ریز به درون گوش جلوگیری می‌کند', 'صدا را بلندتر می‌کند', 'پیام صدا را به مغز می‌برد'], a:0,
+     x:'این ماده از ورود جانوران ریز به درون گوش جلوگیری می‌کند.'},
+    {tag:'حفظ سلامت گوش', show:art('doctor'), q:'اگر مادهٔ چرب گوش زیاد ترشح شود و روی پرده بچسبد و خوب نشنویم، چه باید کرد؟',
+     o:['پزشک متخصص، مادهٔ اضافی را از گوش خارج می‌کند', 'با سنجاق‌سر گوش را تمیز می‌کنیم', 'صدای وسایل صوتی را بیشتر می‌کنیم'], a:0,
+     x:'در این زمان، پزشک متخصص مادهٔ اضافی را از گوش خارج می‌کند.'},
+    {tag:'کار درست یا نادرست؟', show:art('sharp'), q:'این دانش‌آموز با چوب کبریت گوشش را تمیز می‌کند.',
+     o:['کار درستی است', 'کار نادرستی است'], a:1, x:'هرگز چیزهای نوک‌تیز مانند چوب کبریت، سنجاق‌سر و مداد را وارد گوش نکنید.'},
+    {tag:'کار درست یا نادرست؟', show:art('shout'), q:'این دانش‌آموز برای شوخی در گوش دوستش داد می‌زند.',
+     o:['کار درستی است', 'کار نادرستی است'], a:1, x:'هرگز در گوش کسی داد نزنید.'},
+    {tag:'کار درست یا نادرست؟', show:art('loud'), q:'این دانش‌آموز صدای هدفونش را تا بیشترین حد زیاد کرده است.',
+     o:['کار درستی است', 'کار نادرستی است'], a:1, x:'صدای وسایل صوتی و تصویری را بیش از حد زیاد نکنید.'},
+    {tag:'جمع‌آوری اطلاعات', show:art('aid'), q:'سمعک به چه کسانی کمک می‌کند؟',
+     o:['به افراد کم‌شنوا کمک می‌کند تا بهتر بشنوند', 'به افراد نزدیک‌بین کمک می‌کند', 'از ورود گرد و خاک به گوش جلوگیری می‌کند'], a:0,
+     x:'سمعک به افراد کم‌شنوا کمک می‌کند تا صداها را بهتر بشنوند.'}
+  ];
+
+  /* ======== پنل ======== */
+  const sec = K.section('یادداشت‌های شنوایی', 'book');
+  const outerObs = obsBox(sec, 'فعالیت لیوان کاغذی: هنوز شروع نشده.', '');
+  const partsM = ctlMetric(sec, 'بخش‌های شناخته‌شده'); partsM.textContent = '۰ از ۶';
+  const infoObs = obsBox(sec, 'بعد از فعالیت لیوان کاغذی، بخش‌های گوش را روی تصویر می‌شناسی.', 'info');
+  function setMode(m){
+    outer.style.display = m === 'outer' ? '' : 'none';
+    cut.style.display = (m === 'parts' || m === 'chain') ? '' : 'none';
+    care.style.display = m === 'care' ? '' : 'none';
+  }
+  const M = makeMissions(K, [
+    {id:'outer', title:'لیوان کاغذی و لالهٔ گوش', text:'یک بار دستت را پشت لالهٔ گوش بگذار و یک بار لیوان کاغذی را روی گوش بگیر و بلندی صدا را مقایسه کن.', hint:'دکمه‌های زیر صحنه را بزن و صداسنج بالای صحنه را ببین.',
+     fact:'لالهٔ گوش صدا را جمع می‌کند و به مجرای شنوایی می‌فرستد. برای همین با لیوان کاغذی یا دست پشت لالهٔ گوش، صدا بهتر شنیده می‌شود.'},
+    {id:'parts', title:'بخش‌های گوش', text:'روی برچسب‌های شماره‌دار بزن و شش بخش گوش را بشناس.', hint:'برچسب‌های سفید روی تصویر را یکی‌یکی بزن.',
+     fact:'مجرای شنوایی و بخش‌های دیگر گوش درون استخوان سر قرار گرفته‌اند. پردهٔ گوش در انتهای مجرای شنوایی است و پشت آن استخوان‌های کوچک گوش، بخش حلزونی‌شکل و عصب شنوایی قرار دارند.'},
+    {id:'chain', title:'مسیر صدا تا مغز', text:'بخش‌ها را به ترتیبی بچین که صدا و لرزش از آنها می‌گذرد.', hint:'مجرای شنوایی ← پردهٔ گوش ← استخوان‌های کوچک ← بخش حلزونی‌شکل ← عصب شنوایی ← مغز.',
+     fact:'وقتی صدا به پردهٔ گوش برخورد می‌کند، آن را می‌لرزاند. لرزش پرده، استخوان‌های بسیار کوچک پشت آن را می‌لرزاند و لرزش به بخش حلزونی‌شکل می‌رسد. این بخش از راه عصب شنوایی به مغز پیام می‌فرستد و ما صداها را می‌شنویم.'},
+    {id:'care', title:'حفظ سلامت گوش', text:'کارت‌های زیر صحنه را جواب بده: مادهٔ چرب گوش، کارهای درست و نادرست، و سمعک.', hint:'چیز نوک‌تیز در گوش نکن، داد نزن، صدا را زیاد نکن.',
+     fact:'هرگز چیزهای نوک‌تیز را وارد گوش نکنید، در گوش کسی داد نزنید، به گوش کسی ضربه نزنید و صدای وسایل صوتی را بیش از حد زیاد نکنید. سمعک به افراد کم‌شنوا کمک می‌کند.'}
+  ]);
+  M.onChange = function(id){
+    if(id === 'outer') K.later(function(){ setMode('parts'); partsUI.showCard('روی برچسب‌های شماره‌دار شکل بزن تا هر بخش گوش و کارش را بشناسی.'); K.say('حالا شکل مدل گوش را ببین: روی برچسب‌ها بزن و بخش‌های گوش را بشناس.'); }, 1500);
+    if(id === 'parts') K.later(function(){ startChain(); K.say('وقتی صدا به پردهٔ گوش برخورد می‌کند چه اتفاقی می‌افتد؟ مسیر صدا را بچین.'); }, 1500);
+    if(id === 'chain') K.later(function(){ setMode('care'); benchCards(K, CARDS, {done:function(){ M.complete('care', 400, 260); }}); K.say('برای مراقبت از گوش و شنوایی چه کارهایی باید بکنیم؟ کارت‌ها را جواب بده.'); }, 1500);
+  };
+  setMode('outer'); startOuter();
+  return {};
+};
+
+/* ---------- ۸) سطح شیب‌دار، گوه و پیچ (درس ۹، صفحه‌های ۷۰ تا ۷۶ کتاب) ---------- */
+BENCH['incline'] = function(K){
+  const svg = K.svg;
+  K.defs.innerHTML =
+    '<linearGradient id="in-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>' +
+    '<linearGradient id="in-board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b77d"/><stop offset="1" stop-color="#b9824a"/></linearGradient>' +
+    '<linearGradient id="in-bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(251,146,60,.75)"/><stop offset="1" stop-color="rgba(253,186,116,.9)"/></linearGradient>' +
+    '<filter id="in-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1b2a3a" flood-opacity=".25"/></filter>';
+  const FLOOR = 470, S = 4, STACK_X = 500, LANE_X = 700, BAG_W = 60, BAG_H = 40;
+  const REST = 8;
+  K.add(svg, '<rect width="800" height="560" fill="url(#in-wall)"/><rect y="' + FLOOR + '" width="800" height="' + (560 - FLOOR) + '" fill="#cbd5e1"/><path d="M0 ' + FLOOR + ' H800" stroke="#94a3b8" stroke-width="3"/>');
+  const lab = K.g({id:'in-lab'});
+  K.add(lab, '<g transform="translate(70 40)"><rect width="200" height="110" rx="8" fill="#2f5d50" stroke="#8b5a2b" stroke-width="6"/><text x="100" y="45" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">کاوشگری</text><text x="100" y="78" text-anchor="middle" font-size="13" fill="#d1fae5">طول کش را اندازه بگیر</text></g>');
+
+  const stack = K.g({}, lab), board = K.g({}, lab), lane = K.g({}, lab);
+  const rig = K.g({id:'in-rig'}, lab);
+  const bandL = K.add(rig, '<path fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>');
+  const thread = K.add(rig, '<path fill="none" stroke="#475569" stroke-width="2.5"/>');
+  const ruler = K.g({}, rig);
+  const bag = K.add(rig, '<g filter="url(#in-sh)"><rect x="' + (-BAG_W / 2) + '" y="' + (-BAG_H) + '" width="' + BAG_W + '" height="' + BAG_H + '" rx="8" fill="url(#in-bag)" stroke="#c2410c" stroke-width="2"/>' +
+    '<rect x="-22" y="-32" width="44" height="10" rx="2" fill="#2563eb"/><rect x="-24" y="-20" width="48" height="10" rx="2" fill="#16a34a"/><text y="-44" text-anchor="middle" font-size="11" font-weight="900" fill="#9a3412">کتاب‌ها</text></g>');
+  const hand = K.add(rig, '<g class="sv-drag in-hand"><circle r="22" fill="#fcd9b6" stroke="#9a6b4f" stroke-width="3"/><path d="M-10 -6 h20 M-10 2 h20 M-8 10 h16" stroke="#9a6b4f" stroke-width="2"/><circle r="34" fill="transparent"/></g>');
+  const readout = K.add(lab, '<g pointer-events="none" transform="translate(650 70)"><rect x="-120" y="-36" width="240" height="72" rx="18" fill="rgba(15,34,56,.9)"/><text y="-8" text-anchor="middle" font-size="13" font-weight="800" fill="#cbd5e1">خط‌کش را بخوان</text><text class="in-ro" y="22" text-anchor="middle" font-size="20" font-weight="900" fill="#fde68a"></text></g>');
+  const doneFlag = K.add(lab, '<g pointer-events="none" style="display:none"><rect x="-70" y="-18" width="140" height="34" rx="17" fill="#22c55e"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">به ارتفاع رسید!</text></g>');
+
+  let method = 'v', H = 30, s = 0, grabbing = false, atTop = false, anim = null;
+  function geo(){
+    const ang = Math.asin(H / 100), run = Math.cos(ang) * 100 * S;
+    return {ang:ang, run:run, x0:STACK_X - run, top:FLOOR - H * S, dir:{x:Math.cos(ang), y:-Math.sin(ang)}};
+  }
+  function bandLen(){
+    if(!grabbing && s <= 0 && !atTop) return REST;
+    return method === 'v' ? 20 : Math.round(12 * H / 100 + 1 + REST);
+  }
+  function drawStatic(){
+    const g = geo();
+    let st = '';
+    const n = H / 5;
+    for(let i = 0; i < n; i++){
+      const cols = ['#2563eb', '#16a34a', '#dc2626', '#f59e0b', '#7c3aed', '#0891b2', '#be185d', '#65a30d'];
+      st += '<rect x="' + (STACK_X - 4) + '" y="' + (FLOOR - (i + 1) * 5 * S) + '" width="' + (96 - (i % 2) * 8) + '" height="' + (5 * S - 1) + '" rx="3" fill="' + cols[i % cols.length] + '" stroke="rgba(0,0,0,.25)"/>';
+    }
+    st += '<text x="' + (STACK_X + 44) + '" y="' + (FLOOR + 24) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">ارتفاع ' + fa(H) + ' سانتی‌متر</text>';
+    stack.innerHTML = st;
+    board.innerHTML = '<path d="M' + f1(g.x0) + ' ' + FLOOR + ' L' + STACK_X + ' ' + f1(g.top) + ' L' + STACK_X + ' ' + f1(g.top + 12) + ' L' + f1(g.x0 + 16) + ' ' + FLOOR + 'Z" fill="url(#in-board)" stroke="#92400e" stroke-width="2"/>' +
+      '<text transform="translate(' + f1((g.x0 + STACK_X) / 2) + ' ' + f1((FLOOR + g.top) / 2 + 30) + ') rotate(' + f1(-g.ang * 180 / Math.PI) + ')" text-anchor="middle" font-size="12" font-weight="800" fill="#7c2d12">تختهٔ صاف چوبی — ۱۰۰ سانتی‌متر</text>';
+    lane.innerHTML = '<path d="M' + LANE_X + ' ' + FLOOR + ' V' + f1(g.top) + '" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/><path d="M' + (LANE_X - 30) + ' ' + f1(g.top) + ' h60" stroke="#16a34a" stroke-width="3"/>' +
+      '<text x="' + (LANE_X - 36) + '" y="' + f1(g.top + 4) + '" font-size="12" font-weight="800" fill="#15803d" text-anchor="end">ارتفاع ' + fa(H) + '</text>';
+    lane.style.opacity = method === 'v' ? 1 : .35;
+    board.style.opacity = method === 'r' ? 1 : .55;
+  }
+  function draw(){
+    const g = geo(), L = bandLen();
+    let bx, by, rot, ux, uy;
+    if(method === 'v'){
+      bx = LANE_X; by = FLOOR - s * S; rot = 0; ux = 0; uy = -1;
+    } else {
+      bx = g.x0 + 30 * g.dir.x + s * S * g.dir.x * (100 - 14) / 100; by = FLOOR + 30 * g.dir.y + s * S * g.dir.y * (100 - 14) / 100;
+      rot = -g.ang * 180 / Math.PI; ux = g.dir.x; uy = g.dir.y;
+    }
+    bag.setAttribute('transform', 'translate(' + f1(bx) + ' ' + f1(by) + ') rotate(' + f1(rot) + ')');
+    const nx = -uy, ny = ux;
+    const ax = method === 'v' ? bx : bx + ux * BAG_W / 2 - nx * BAG_H / 2, ay = method === 'v' ? by - BAG_H : by + uy * BAG_W / 2 - ny * BAG_H / 2;
+    const tx = ax + ux * 10, ty = ay + uy * 10;
+    thread.setAttribute('d', 'M' + f1(ax) + ' ' + f1(ay) + ' L' + f1(tx) + ' ' + f1(ty));
+    const len = L * S, ex = tx + ux * len, ey = ty + uy * len;
+    let d = 'M' + f1(tx) + ' ' + f1(ty);
+    const zig = grabbing || s > 0 || atTop ? 2 : 5, seg = 10;
+    for(let i = 1; i <= seg; i++){
+      const t = i / seg, off = (i % 2 ? 1 : -1) * zig * (i < seg ? 1 : 0);
+      d += ' L' + f1(tx + ux * len * t + nx * off) + ' ' + f1(ty + uy * len * t + ny * off);
+    }
+    bandL.setAttribute('d', d);
+    const ro = method === 'v' ? 16 : -22;
+    let rs = '<g transform="translate(' + f1(tx + nx * ro) + ' ' + f1(ty + ny * ro) + ') rotate(' + f1(Math.atan2(uy, ux) * 180 / Math.PI) + ')">' +
+      '<rect x="0" y="-6" width="' + (25 * S) + '" height="12" rx="2" fill="#fef9c3" stroke="#a16207" stroke-width="1"/>';
+    for(let c = 0; c <= 25; c++) rs += '<path d="M' + (c * S) + ' -6 v' + (c % 5 ? 4 : 8) + '" stroke="#854d0e" stroke-width="1"/>';
+    rs += '</g>';
+    ruler.innerHTML = rs;
+    hand.setAttribute('transform', 'translate(' + f1(ex + ux * 18) + ' ' + f1(ey + uy * 18) + ')');
+    readout.querySelector('.in-ro').textContent = 'طول کش: ' + fa(L) + ' سانتی‌متر';
+    const topY = method === 'v' ? g.top - 60 : g.top - 70;
+    doneFlag.setAttribute('transform', 'translate(' + (method === 'v' ? LANE_X - 30 : STACK_X - 120) + ' ' + f1(topY) + ')');
+    doneFlag.style.display = atTop ? '' : 'none';
+    if(recBtn) recBtn.disabled = !atTop;
+  }
+  function maxS(){ return method === 'v' ? H : 100; }
+  function setS(v){
+    s = clamp(v, 0, maxS());
+    if(s >= maxS() - .01 && !atTop){ atTop = true; grabbing = false; SND.correct(); K.say('کتاب‌ها به ارتفاع ' + fa(H) + ' سانتی‌متر رسیدند. طول کش را بخوان و در جدول ثبت کن.'); }
+    draw();
+  }
+  K.drag(hand, {
+    start:function(){ if(atTop || anim) return false; grabbing = true; hand.classList.add('lifted'); draw(); },
+    move:function(p){
+      if(!grabbing) return;
+      const g = geo(), L = bandLen() + 5.6;
+      if(method === 'v'){ setS((FLOOR - BAG_H - p.y) / S - L); }
+      else {
+        const along = ((p.x - g.x0) * g.dir.x + (p.y - FLOOR) * g.dir.y) / S;
+        setS((along - 12 - L) * 100 / 86);
+      }
+    },
+    end:function(){
+      hand.classList.remove('lifted');
+      if(!atTop){ grabbing = false; slideBack(); }
+    }
+  });
+  K.btn(hand, 'دست — بکش تا کتاب‌ها بالا بروند، یا دکمهٔ «آرام بالا ببر» را بزن', function(){ autoPull(); });
+  function slideBack(){
+    if(s <= 0){ draw(); return; }
+    K.say('کش را رها کردی و کتاب‌ها برگشتند پایین. باید آرام و پیوسته تا ارتفاع بکشی.');
+    anim = {to:0};
+  }
+  function autoPull(){ if(atTop || anim) return; grabbing = true; anim = {to:maxS()}; }
+  function reset(){ s = 0; atTop = false; grabbing = false; anim = null; drawStatic(); draw(); }
+
+  /* ======== جدول‌ها (پنل) ======== */
+  const rec = {v:[], r:[]}, byH = {};
+  const sec = K.section('جدول اندازه‌گیری', 'table');
+  const t1 = el('table', 'in-table');
+  sec.appendChild(t1);
+  const sec2 = K.section('ارتفاع و طول کش', 'table');
+  const t2 = el('table', 'in-table'); sec2.appendChild(t2);
+  const hRow = el('div', 'seg-tabs'); hRow.setAttribute('role', 'group'); hRow.setAttribute('aria-label', 'ارتفاع سطح شیب‌دار');
+  [10, 20, 30, 40].forEach(function(h){
+    const b = el('button', 'seg' + (h === H ? ' on' : ''), fa(h)); b.type = 'button'; b.setAttribute('aria-pressed', h === H ? 'true' : 'false'); b.setAttribute('aria-label', 'ارتفاع ' + fa(h) + ' سانتی‌متر');
+    b.onclick = function(){
+      if(!M.isDone('ramp')){ K.say('اول آزمایش ارتفاع ۳۰ سانتی‌متر را کامل کن؛ بعد ارتفاع را تغییر می‌دهیم.'); SND.wrong(); return; }
+      H = h; SND.click(); hRow.querySelectorAll('.seg').forEach(function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); reset();
+    };
+    hRow.appendChild(b);
+  });
+  hRow.classList.add('in-h');
+  hRow.insertAdjacentHTML('afterbegin', '<span class="in-h-k" aria-hidden="true">ارتفاع (سانتی‌متر)</span>');
+  obsBox(sec2, 'تعداد کتاب‌های زیر تخته را عوض کن تا ارتفاع سطح شیب‌دار تغییر کند.', 'info');
+  function renderTables(){
+    const cell = function(a, i){ return '<td>' + (a[i] != null ? fa(a[i]) : '—') + '</td>'; };
+    t1.innerHTML = '<caption>طول کش به سانتی‌متر</caption><thead><tr><th scope="col">نحوهٔ حرکت کتاب‌ها</th><th scope="col">بار اول</th><th scope="col">بار دوم</th><th scope="col">بار سوم</th></tr></thead><tbody>' +
+      '<tr><th scope="row">به‌طور عمودی</th>' + cell(rec.v, 0) + cell(rec.v, 1) + cell(rec.v, 2) + '</tr>' +
+      '<tr><th scope="row">روی سطح شیب‌دار</th>' + cell(rec.r, 0) + cell(rec.r, 1) + cell(rec.r, 2) + '</tr></tbody>';
+    const hs = Object.keys(byH).map(Number).sort(function(a, b){ return a - b; });
+    t2.innerHTML = '<thead><tr><th scope="col">ارتفاع سطح شیب‌دار (سانتی‌متر)</th><th scope="col">طول کش (سانتی‌متر)</th></tr></thead><tbody>' +
+      (hs.length ? hs.map(function(h){ return '<tr><td>' + fa(h) + '</td><td>' + fa(byH[h]) + '</td></tr>'; }).join('') : '<tr><td colspan="2">هنوز اندازه‌ای ثبت نشده</td></tr>') + '</tbody>';
+  }
+  renderTables();
+
+  /* ======== کارت پایین صحنه: کشیدن و ثبت ======== */
+  let pullBox = null, recBtn = null;
+  function startPull(){
+    pullBox = el('div', 'bc');
+    pullBox.innerHTML = '<div class="bc-top"><span class="bc-tag">کاوشگری</span><span class="bc-n" id="in-pm"></span></div><p class="bc-q" id="in-pq"></p>' +
+      '<div class="bc-foot"><button type="button" class="btn small ghost" id="in-auto">' + ui('next') + ' آرام بالا ببر</button><button type="button" class="btn small" id="in-rec" disabled>' + ui('pencil') + ' ثبت طول کش در جدول</button></div><p class="bc-fb" aria-live="polite"></p>';
+    pullBox.insertBefore(hRow, pullBox.querySelector('.bc-foot'));
+    K.dockShow(pullBox);
+    recBtn = pullBox.querySelector('#in-rec');
+    pullBox.querySelector('#in-auto').onclick = function(){ SND.click(); autoPull(); };
+    recBtn.onclick = record;
+    updatePull();
+  }
+  function updatePull(){
+    if(!pullBox) return;
+    hRow.hidden = !M.isDone('ramp');
+    pullBox.querySelector('#in-pm').textContent = method === 'v' ? 'به‌طور عمودی' : 'روی سطح شیب‌دار';
+    pullBox.querySelector('#in-pq').innerHTML = M.isDone('ramp')
+      ? 'ارتفاع سطح شیب‌دار را با دکمه‌های زیر عوض کن (' + fa(Object.keys(byH).length) + ' ارتفاع از ۳ ثبت شده). کتاب‌ها را روی تخته تا بالا بکش و طول کش را ثبت کن.'
+      : method === 'v'
+      ? 'دست را بگیر و کتاب‌ها را با کش، <b>به‌طور عمودی</b> و آرام تا ارتفاع ' + fa(H) + ' سانتی‌متر (خط سبز) بالا ببر. بعد طول کش را ثبت کن.'
+      : 'کتاب‌ها پایین سطح شیب‌دار هستند. با کش، آنها را آرام <b>روی سطح شیب‌دار</b> تا بالای تخته (ارتفاع ' + fa(H) + ' سانتی‌متر) بکش و طول کش را ثبت کن.';
+  }
+  function record(){
+    if(!atTop) return;
+    const L = bandLen();
+    SND.tick();
+    const fb = pullBox.querySelector('.bc-fb');
+    if(M.isDone('ramp')){
+      if(byH[H] != null){ K.say('طول کش در ارتفاع ' + fa(H) + ' سانتی‌متر را قبلاً ثبت کرده‌ای. با دکمه‌های بالا، ارتفاع دیگری انتخاب کن.'); reset(); return; }
+      byH[H] = L;
+      if(H === 30 && rec.r.length < 3) rec.r.push(L);
+      renderTables();
+      const n = Object.keys(byH).length;
+      fb.className = 'bc-fb ok'; fb.textContent = 'ثبت شد: در ارتفاع ' + fa(H) + ' سانتی‌متر، طول کش ' + fa(L) + ' سانتی‌متر شد.';
+      if(n >= 3 && !askedH){ askedH = true; K.later(askHeight, 800); }
+      else K.say('حالا ارتفاع دیگری انتخاب کن و دوباره بکش.');
+      updatePull();
+    } else if(method === 'v'){
+      if(rec.v.length < 3) rec.v.push(L);
+      renderTables();
+      fb.className = 'bc-fb ok'; fb.textContent = 'طول کش در حرکت عمودی ثبت شد: ' + fa(L) + ' سانتی‌متر.';
+      if(!M.isDone('vertical')) M.complete('vertical', LANE_X, 200);
+    } else {
+      if(rec.r.length < 3) rec.r.push(L);
+      byH[30] = L;
+      renderTables();
+      fb.className = 'bc-fb ok'; fb.textContent = 'طول کش روی سطح شیب‌دار ثبت شد: ' + fa(L) + ' سانتی‌متر.';
+      if(!askedR){ askedR = true; K.later(askRamp, 800); }
+    }
+    reset();
+  }
+  let askedR = false, askedH = false;
+  function askRamp(){
+    K.dockHide(pullBox);
+    benchCards(K, [
+      {tag:'مقایسه کن', q:'طول کش را در دو حالت مقایسه کن (' + fa(rec.v[0]) + ' و ' + fa(rec.r[0]) + ' سانتی‌متر). در کدام حالت طول کش کمتر است؟',
+       o:['وقتی کتاب‌ها را روی سطح شیب‌دار بالا بردیم', 'وقتی کتاب‌ها را به‌طور عمودی بالا بردیم'], a:0, h:'به جدول نگاه کن: کدام عدد کوچک‌تر است؟',
+       x:'روی سطح شیب‌دار، کش کمتر کشیده شد.'},
+      {tag:'مقایسه کن', q:'در کدام حالت برای جابه‌جا کردن کتاب‌ها نیروی بیشتری لازم است؟',
+       o:['بالا بردن عمودی', 'بالا بردن روی سطح شیب‌دار'], a:0, h:'هرچه کش بیشتر کشیده شود، نیروی بیشتری وارد کرده‌ایم.',
+       x:'برای بالا بردن عمودی نیروی بیشتری لازم است. با استفاده از سطح شیب‌دار، نیروی لازم برای بالا بردن اجسام کم می‌شود.'}
+    ], {done:function(){
+      M.complete('ramp', STACK_X - 120, 300);
+    }});
+  }
+  function askHeight(){
+    K.dockHide(pullBox);
+    benchCards(K, [{tag:'نتیجه‌گیری', q:'به جدول «ارتفاع و طول کش» نگاه کن. اگر ارتفاع سطح شیب‌دار را بیشتر کنیم، طول کش چه تغییری می‌کند؟',
+      o:['بیشتر می‌شود؛ یعنی نیروی بیشتری لازم است', 'کمتر می‌شود؛ یعنی نیروی کمتری لازم است', 'هیچ تغییری نمی‌کند'], a:0,
+      h:'عددهای جدول را از ارتفاع کم به زیاد بخوان.',
+      x:'هرچه ارتفاع سطح شیب‌دار بیشتر باشد، کش بیشتر کشیده می‌شود و برای بالا بردن کتاب‌ها نیروی بیشتری لازم است.'}],
+      {done:function(){ M.complete('height', STACK_X - 100, 260); }});
+  }
+
+  /* ======== گوه و پیچ ======== */
+  const tools = K.g({id:'in-tools', style:'display:none'});
+  const toolArt = K.g({}, tools);
+  const ART = {
+    apple: '<g transform="translate(250 300)"><circle r="70" fill="#ef4444"/><path d="M0 -70 q10 -30 30 -36" stroke="#65a30d" stroke-width="6" fill="none"/><path d="M-6 -150 L-6 -40" stroke="#94a3b8" stroke-width="10"/><path d="M-6 -150 L-6 -230" stroke="#1f2937" stroke-width="18" stroke-linecap="round"/><path d="M-11 -40 L-1 -40 L-6 -20Z" fill="#94a3b8"/></g><text x="250" y="420" text-anchor="middle" font-size="17" font-weight="900" fill="#0f2238">چاقو</text>' +
+      '<g transform="translate(550 300)"><circle r="70" fill="#ef4444"/><path d="M0 -70 q10 -30 30 -36" stroke="#65a30d" stroke-width="6" fill="none"/><path d="M0 -60 L0 -200" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><ellipse cy="-214" rx="20" ry="28" fill="#cbd5e1"/></g><text x="550" y="420" text-anchor="middle" font-size="17" font-weight="900" fill="#0f2238">دستهٔ قاشق</text>',
+    axe: '<g transform="translate(400 280) rotate(-20)"><rect x="-10" y="-40" width="20" height="240" rx="8" fill="#a16207"/><path d="M10 -40 L120 -80 Q140 0 120 60 L10 20Z" fill="#94a3b8" stroke="#334155" stroke-width="3"/></g><text x="400" y="500" text-anchor="middle" font-size="17" font-weight="900" fill="#0f2238">تبر</text>',
+    ladder: '<rect x="520" y="60" width="200" height="410" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/><g stroke="#a16207" stroke-width="10" stroke-linecap="round"><path d="M340 470 L520 90"/><path d="M400 470 L560 120"/><path d="M366 414 l46 22 M392 360 l46 22 M418 306 l46 22 M444 252 l46 22 M470 198 l46 22 M496 144 l46 22"/></g><text x="300" y="120" text-anchor="middle" font-size="17" font-weight="900" fill="#0f2238">دیوار بلند و نردبان</text>',
+    teeth: '<g transform="translate(400 280)"><path d="M-180 -40 Q0 -140 180 -40 L180 0 Q0 -40 -180 0Z" fill="#f9a8d4"/><g fill="#fff" stroke="#94a3b8" stroke-width="2"><path d="M-40 -60 L-20 -60 L-24 0 L-36 0Z"/><path d="M-16 -64 L4 -64 L0 2 L-12 2Z"/><path d="M8 -64 L28 -64 L24 2 L12 2Z"/><path d="M32 -60 L52 -60 L48 0 L36 0Z"/><path d="M-80 -50 L-56 -54 L-62 10 L-72 -10Z"/><path d="M80 -50 L56 -54 L62 10 L72 -10Z"/></g></g><text x="400" y="420" text-anchor="middle" font-size="17" font-weight="900" fill="#0f2238">پیش‌دندان‌ها و دندان‌های تیز</text>',
+    screw: '<g transform="translate(400 270)"><rect x="-40" y="-140" width="80" height="26" rx="6" fill="#64748b"/><path d="M-6 -140 v26" stroke="#1f2937" stroke-width="5"/><path d="M-18 -114 H18 V140 L0 180 L-18 140Z" fill="#94a3b8" stroke="#334155" stroke-width="2"/>' +
+      '<g stroke="#334155" stroke-width="5" stroke-linecap="round">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function(i){ return '<path d="M-24 ' + (-100 + i * 32) + ' L24 ' + (-84 + i * 32) + '"/>'; }).join('') + '</g></g><text x="400" y="500" text-anchor="middle" font-size="17" font-weight="900" fill="#0f2238">پیچ و شیارهای مارپیچ آن</text>',
+    both: '<g transform="translate(240 300)"><path d="M-120 100 L120 100 L120 -20Z" fill="url(#in-board)" stroke="#92400e" stroke-width="3"/><rect x="20" y="10" width="44" height="34" rx="6" fill="url(#in-bag)" stroke="#c2410c" transform="rotate(-26 40 30)"/><text y="150" text-anchor="middle" font-size="16" font-weight="900" fill="#0f2238">سطح شیب‌دار</text></g>' +
+      '<g transform="translate(560 300)"><path d="M-60 -80 L60 -80 L0 100Z" fill="#94a3b8" stroke="#334155" stroke-width="3"/><path d="M-90 60 H-10 M10 60 H90" stroke="#a16207" stroke-width="22"/><text y="150" text-anchor="middle" font-size="16" font-weight="900" fill="#0f2238">گوه</text></g>'
+  };
+  function art(id){ return function(){ toolArt.innerHTML = '<g class="pop">' + ART[id] + '</g>'; }; }
+  const CARDS = [
+    {tag:'مقایسه کن', show:art('apple'), q:'یک سیب را با چاقو و سیب دیگر را با دستهٔ قاشق می‌بُریم. در کدام حالت سیب راحت‌تر و با نیروی کمتری بریده می‌شود؟',
+     o:['با چاقو', 'با دستهٔ قاشق'], a:0, h:'به لبهٔ هر وسیله نگاه کن: کدام نازک‌تر است؟',
+     x:'یک لبهٔ چاقو از لبهٔ دیگر آن نازک‌تر است؛ برای همین چاقو سیب را به آسانی دو تکه می‌کند. به وسایلی که یک لبهٔ آنها از لبهٔ دیگرشان نازک‌تر است، گوه می‌گویند.'},
+    {tag:'گوه', show:art('axe'), q:'تبر، کاردک، گوهٔ نجاری، مغار، کلنگ و میخ‌کش، قسمتی شبیه چاقو دارند. این وسایل چه نام دارند؟',
+     o:['گوه', 'قرقره', 'چرخ و محور'], a:0, x:'این وسایل گوه هستند و کارها را آسان‌تر می‌کنند.'},
+    {tag:'گوه یا سطح شیب‌دار؟', show:art('both'), q:'گوه‌ها شبیه سطح شیب‌دارند، اما کارشان فرق دارد. کدام جمله درست است؟',
+     o:['از گوه برای کندن، بریدن و قطعه‌قطعه کردن، و از سطح شیب‌دار برای جابه‌جا کردن اجسام استفاده می‌شود', 'از گوه برای جابه‌جا کردن اجسام، و از سطح شیب‌دار برای بریدن استفاده می‌شود'], a:0,
+     x:'از گوه‌ها برای کندن، بریدن و قطعه‌قطعه کردن، و از سطح شیب‌دار برای جابه‌جا کردن اجسام استفاده می‌شود.'},
+    {tag:'سطح شیب‌دار', show:art('ladder'), q:'بالا رفتن و پایین آمدن از یک دیوار بلند سخت است. با کدام وسیله می‌توانیم این کار را به آسانی انجام دهیم؟',
+     o:['نردبان', 'کاردک', 'سمعک'], a:0, x:'با سطح شیب‌دار می‌توانیم اجسام را به آسانی بالا ببریم یا پایین بیاوریم؛ با نردبان هم بالا رفتن از دیوار بلند آسان می‌شود.'},
+    {tag:'شگفتی‌های آفرینش', show:art('teeth'), q:'پیش‌دندان‌های انسان و دندان‌های تیز جانوران گوشت‌خوار، مانند کدام ماشین ساده عمل می‌کنند؟',
+     o:['گوه', 'قرقره', 'سطح شیب‌دار'], a:0, x:'این دندان‌ها مانند گوه عمل می‌کنند؛ لبهٔ تیزی دارند و بریدن غذا را آسان‌تر می‌کنند.'},
+    {tag:'پیچ', show:art('screw'), q:'در بدنهٔ پیچ، شیارهایی به شکل مارپیچ وجود دارد. آیا می‌توانیم بگوییم پیچ‌ها از سطح شیب‌دار کوچکی درست شده‌اند؟',
+     o:['بله؛ شیارهای مارپیچ مانند سطح شیب‌دار کوچکی هستند که دور پیچ پیچیده شده', 'نه؛ پیچ هیچ شباهتی به سطح شیب‌دار ندارد'], a:0,
+     x:'شیارهای مارپیچ پیچ، سطح شیب‌دار کوچکی است. با پیچ‌ها قطعه‌های چوبی، پلاستیکی یا فلزی را به هم وصل می‌کنیم.'}
+  ];
+  function setMode(m){ lab.style.display = m === 'lab' ? '' : 'none'; tools.style.display = m === 'tools' ? '' : 'none'; }
+
+  const M = makeMissions(K, [
+    {id:'vertical', title:'بالا بردن عمودی', text:'کیسهٔ کتاب‌ها را با کش، به‌طور عمودی و آرام تا ارتفاع ۳۰ سانتی‌متر بالا ببر و طول کش را در جدول بنویس.', hint:'دست را بگیر و به بالا بکش (یا «آرام بالا ببر» را بزن). وقتی کیسه به خط سبز رسید، «ثبت» را بزن.',
+     fact:'وقتی کتاب‌ها را به‌طور عمودی بالا بردیم، کش ۲۰ سانتی‌متر شد.'},
+    {id:'ramp', title:'روی سطح شیب‌دار', text:'کتاب‌ها را پایین سطح شیب‌دار بگذار و با کش آرام تا همان ارتفاع بالا ببر. طول کش را بنویس و دو حالت را مقایسه کن.', hint:'دست را در امتداد تخته به سمت بالا بکش.',
+     fact:'روی سطح شیب‌دار طول کش کمتر بود. با استفاده از سطح شیب‌دار، نیروی لازم برای بالا بردن اجسام کم می‌شود.'},
+    {id:'height', title:'ارتفاع را تغییر بده', text:'ارتفاع سطح شیب‌دار را عوض کن و در دست‌کم سه ارتفاع، طول کش را اندازه بگیر.', hint:'با دکمه‌های ارتفاع (زیر صحنه)، ارتفاع دیگری انتخاب کن و دوباره بکش.',
+     fact:'هرچه ارتفاع سطح شیب‌دار بیشتر باشد، طول کش بیشتر می‌شود و نیروی بیشتری لازم است.'},
+    {id:'tools', title:'گوه و پیچ', text:'کارت‌های زیر صحنه را جواب بده: چاقو و قاشق، گوه‌ها، نردبان، دندان‌ها و پیچ.', hint:'گوه یک لبهٔ نازک‌تر دارد؛ پیچ شیارهای مارپیچ دارد.',
+     fact:'به وسایلی که یک لبهٔ آنها از لبهٔ دیگرشان نازک‌تر است گوه می‌گویند. شیارهای مارپیچ پیچ، مانند سطح شیب‌دار کوچکی است.'}
+  ]);
+  M.onChange = function(id){
+    if(id === 'vertical') K.later(function(){ method = 'r'; reset(); updatePull(); K.say('حالا کتاب‌ها را پایین سطح شیب‌دار گذاشتیم. با کش، آنها را آرام روی سطح شیب‌دار بالا ببر.'); }, 1300);
+    if(id === 'ramp') K.later(function(){ K.dockShow(pullBox); updatePull(); K.say('پیش‌بینی کن: اگر ارتفاع سطح شیب‌دار را تغییر دهیم، طول کش چه تغییری می‌کند؟ ارتفاع دیگری انتخاب کن و امتحان کن.'); }, 1300);
+    if(id === 'height') K.later(function(){ setMode('tools'); benchCards(K, CARDS, {done:function(){ M.complete('tools', 400, 260); }}); K.say('گوه چیست؟ یک سیب را با چاقو و یکی را با دستهٔ قاشق ببُر و مقایسه کن.'); }, 1300);
+  };
+  setMode('lab'); drawStatic(); draw(); startPull();
+  return {
+    tick:function(dt){
+      if(!anim) return;
+      const sp = maxS() * dt * (anim.to > s ? .7 : 1.6);
+      if(anim.to > s){ setS(Math.min(anim.to, s + sp)); if(s >= anim.to) anim = null; }
+      else { s = Math.max(0, s - sp); draw(); if(s <= 0){ anim = null; draw(); } }
+    }
+  };
+};
+
+/* ---------- ۹) قرقره و چرخ و محور (درس ۹، صفحه‌های ۷۶ تا ۷۸ کتاب) ---------- */
+BENCH['pulley'] = function(K){
+  const svg = K.svg;
+  K.defs.innerHTML =
+    '<linearGradient id="pu-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#f0f9ff"/></linearGradient>' +
+    '<linearGradient id="pu-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0c4a6e"/></linearGradient>' +
+    '<pattern id="pu-brick" width="30" height="16" patternUnits="userSpaceOnUse"><rect width="30" height="16" fill="#e7c9a0"/><path d="M0 8 H30 M15 0 V8 M0 8 V16 M30 8 V16" stroke="#c9a273" stroke-width="1.5"/></pattern>' +
+    '<filter id="pu-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1b2a3a" flood-opacity=".25"/></filter>';
+  K.add(svg, '<rect width="800" height="560" fill="url(#pu-sky)"/>');
+  const GROUND = 480;
+  function wheel(x, y){ return '<g transform="translate(' + x + ' ' + y + ')"><circle r="24" fill="#cbd5e1" stroke="#334155" stroke-width="4"/><circle r="15" fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="6 4"/><circle r="5" fill="#334155"/></g>'; }
+  function worker(x, y, extra, armId){ return '<g transform="translate(' + x + ' ' + y + ')">' + (armId ? '<path id="' + armId + '" stroke="#f97316" stroke-width="11" stroke-linecap="round" fill="none"/>' : '') + '<circle cy="-92" r="20" fill="#fcd9b6" stroke="#9a6b4f" stroke-width="2"/><path d="M-22 -100 Q0 -128 22 -100Z" fill="#facc15" stroke="#a16207" stroke-width="2"/><rect x="-22" y="-70" width="44" height="60" rx="12" fill="#f97316"/><path d="M-14 -10 V40 M14 -10 V40" stroke="#1e3a8a" stroke-width="12" stroke-linecap="round"/>' + (extra || '') + '</g>'; }
+
+  /* ======== صحنهٔ ساختمان ======== */
+  const site = K.g({id:'pu-site'});
+  const PX = 470, PY = 62, WX = 548;
+  const FLOORS = [{n:'طبقهٔ اول', y:390}, {n:'طبقهٔ دوم', y:280}, {n:'طبقهٔ سوم', y:170}];
+  K.add(site, '<rect y="' + GROUND + '" width="800" height="' + (560 - GROUND) + '" fill="#d6b88a"/>' +
+    '<rect x="110" y="76" width="320" height="' + (GROUND - 76) + '" fill="url(#pu-brick)" stroke="#a16207" stroke-width="2"/><rect x="104" y="70" width="332" height="10" fill="#94a3b8"/>' +
+    FLOORS.map(function(f, i){ return '<rect x="110" y="' + (f.y - 6) + '" width="330" height="10" fill="#94a3b8"/><rect x="330" y="' + (f.y - 90) + '" width="100" height="84" fill="#1e293b" opacity=".75"/><text x="200" y="' + (f.y - 40) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#7c2d12">' + f.n + '</text>' +
+      '<g class="pu-floor" data-i="' + i + '"><rect x="300" y="' + (f.y - 12) + '" width="150" height="12" rx="4" fill="#facc15" opacity="0"/></g>'; }).join('') +
+    '<path d="M424 76 V22 H540" stroke="#64748b" stroke-width="12" stroke-linecap="square" fill="none"/>' +
+    '<g id="pu-hook"><path d="M' + PX + ' 22 v' + (PY - 46) + ' a6 6 0 1 0 6 6" fill="none" stroke="#334155" stroke-width="4"/><circle class="pu-target" cx="' + PX + '" cy="' + PY + '" r="34" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="7 6"/></g>' +
+    '<g id="pu-delivered"></g>');
+  const pulleyG = K.add(site, '<g class="sv-drag" id="pu-pulley">' + wheel(0, 0) + '<path d="M0 -24 v-14" stroke="#334155" stroke-width="5"/><circle r="40" fill="transparent"/></g>');
+  const coil = K.add(site, '<g id="pu-coil" transform="translate(690 450)"><ellipse rx="40" ry="16" fill="none" stroke="#a16207" stroke-width="7"/><ellipse rx="28" ry="10" fill="none" stroke="#ca8a04" stroke-width="6"/><text y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#7c2d12">طناب</text><rect x="-50" y="-26" width="100" height="80" fill="transparent"/></g>');
+  const ropeG = K.g({style:'display:none'}, site);
+  const ropeL = K.add(ropeG, '<path stroke="#a16207" stroke-width="4" fill="none"/>');
+  const ropeR = K.add(ropeG, '<path stroke="#a16207" stroke-width="4" fill="none"/>');
+  const bucket = K.add(ropeG, '<g filter="url(#pu-sh)"><path d="M-24 -40 L24 -40 L18 0 H-18Z" fill="#64748b" stroke="#1f2937" stroke-width="2"/><path d="M-24 -40 Q0 -70 24 -40" fill="none" stroke="#1f2937" stroke-width="3"/><g class="pu-load"><rect x="-18" y="-50" width="16" height="10" fill="#b45309"/><rect x="2" y="-50" width="16" height="10" fill="#c2410c"/></g></g>');
+  K.add(site, worker(WX, 430, '', 'pu-arm'));
+  const grip = K.add(ropeG, '<g class="sv-drag pu-grip"><circle r="16" fill="#fcd9b6" stroke="#9a6b4f" stroke-width="3"/><circle r="30" fill="transparent"/></g>');
+  const siteTag = K.add(site, '<g pointer-events="none"><rect x="560" y="20" width="220" height="56" rx="14" fill="rgba(255,255,255,.95)" filter="url(#pu-sh)"/><text x="670" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">سطل را ببر به</text><text id="pu-tgt" x="670" y="66" text-anchor="middle" font-size="16" font-weight="900" fill="#c2410c"></text></g>');
+
+  let built = 0, b = 0, stroke = null, target = 0, delivered = 0, lowering = false;
+  const BX = PX - 24, GX = PX + 24, BMAX = GROUND - FLOORS[2].y + 6;
+  function placePulley(x, y){ pulleyG.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(y) + ')'); }
+  placePulley(560, 452);
+  function drawSite(){
+    const by = GROUND - b;
+    bucket.setAttribute('transform', 'translate(' + BX + ' ' + f1(by) + ')');
+    ropeL.setAttribute('d', 'M' + BX + ' ' + PY + ' V' + f1(by - 56));
+    const gy = stroke ? stroke.y : 330;
+    ropeR.setAttribute('d', 'M' + GX + ' ' + PY + ' V' + f1(gy) + ' L' + GX + ' ' + GROUND);
+    grip.setAttribute('transform', 'translate(' + GX + ' ' + f1(gy) + ')');
+    svg.querySelector('#pu-arm').setAttribute('d', 'M-14 -60 L' + f1(GX - WX + 10) + ' ' + f1(gy - 430));
+    svg.querySelector('#pu-tgt').textContent = target < 3 ? FLOORS[target].n : 'همه رسید!';
+    site.querySelectorAll('.pu-floor rect').forEach(function(r, i){ r.setAttribute('opacity', i === target && built === 2 ? '.85' : '0'); });
+    bucket.querySelector('.pu-load').style.display = lowering ? 'none' : '';
+  }
+  function hangPulley(){
+    if(built) return;
+    built = 1; placePulley(PX, PY); SND.correct();
+    svg.querySelector('#pu-hook .pu-target').style.display = 'none';
+    K.say('قرقره را به قلاب بالای ساختمان آویختی. حالا روی طناب بزن تا آن را از روی قرقره رد کنیم.');
+    coil.classList.add('pu-pulse'); updCard();
+  }
+  K.drag(pulleyG, {
+    start:function(){ if(built) return false; pulleyG.classList.add('lifted'); },
+    move:function(p){ placePulley(p.x, p.y); },
+    end:function(p){ pulleyG.classList.remove('lifted'); if(Math.hypot(p.x - PX, p.y - PY) < 70) hangPulley(); else { placePulley(560, 452); SND.wrong(); K.say('قرقره را تا قلاب بالای ساختمان (دایرهٔ نارنجی) بکش.'); } }
+  });
+  K.btn(pulleyG, 'قرقره — آن را به قلاب بالای ساختمان ببر', hangPulley);
+  K.btn(coil, 'طناب — از روی قرقره رد کن و سطل را ببند', function(){
+    if(built !== 1){ if(!built) K.say('اول قرقره را به قلاب بالای ساختمان بیاویز.'); return; }
+    built = 2; coil.style.display = 'none'; ropeG.style.display = ''; SND.correct(); drawSite();
+    M.complete('build', PX, PY + 40);
+  });
+
+  function deliverCheck(){
+    if(target >= 3 || lowering) return;
+    const by = GROUND - b, fy = FLOORS[target].y;
+    if(Math.abs(by - fy) <= 12){
+      b = GROUND - fy; delivered++; SND.correct();
+      svg.querySelector('#pu-delivered').insertAdjacentHTML('beforeend', '<g class="pop"><rect x="' + (350 + delivered * 4) + '" y="' + (fy - 18) + '" width="16" height="10" fill="#b45309"/><rect x="' + (370 + delivered * 4) + '" y="' + (fy - 18) + '" width="16" height="10" fill="#c2410c"/></g>');
+      liftObs.innerHTML = 'سطل به ' + FLOORS[target].n + ' رسید. ' + (target < 2 ? 'طناب را آرام شل کن تا سطل برای بار بعد پایین بیاید.' : '');
+      K.say('آفرین! آجرها به ' + FLOORS[target].n + ' رسید. کارگر طناب را پایین کشید و سطل بالا رفت.');
+      target++; lowering = true; drawSite(); updCard();
+      if(target >= 3){ K.later(function(){ M.complete('lift', BX, 200); }, 600); return; }
+      K.later(function(){ autoLower = true; }, 900);
+    } else if(by < fy - 12){
+      SND.wrong(); K.say('سطل از ' + FLOORS[target].n + ' بالاتر رفت! با دکمهٔ «کمی شل کن» آن را کمی پایین بیاور.');
+    }
+  }
+  let autoLower = false;
+  K.drag(grip, {
+    start:function(p){ if(built !== 2 || lowering || target >= 3) return false; stroke = {y0:p.y, b0:b, y:330}; grip.classList.add('lifted'); },
+    move:function(p){
+      const dy = clamp(p.y - stroke.y0, -40, 140);
+      stroke.y = 330 + Math.max(0, dy);
+      b = clamp(stroke.b0 + dy, 0, BMAX); drawSite();
+    },
+    end:function(){ grip.classList.remove('lifted'); stroke = null; drawSite(); deliverCheck(); }
+  });
+  K.btn(grip, 'طناب — به پایین بکش تا سطل بالا برود', function(){ pullStep(30); });
+  function pullStep(d){ if(built !== 2 || lowering || target >= 3) return; b = clamp(b + d, 0, BMAX); SND.tick(); drawSite(); deliverCheck(); }
+
+  /* ======== صحنهٔ پرچم و تور ماهیگیری ======== */
+  const uses = K.g({id:'pu-uses', style:'display:none'});
+  const flagG = K.g({}, uses), netG = K.g({style:'display:none'}, uses);
+  K.add(flagG, '<rect y="' + GROUND + '" width="800" height="80" fill="#86efac"/><rect x="200" y="' + (GROUND - 20) + '" width="200" height="20" fill="#e2e8f0"/>' +
+    '<path d="M300 ' + (GROUND - 20) + ' V70" stroke="#94a3b8" stroke-width="10"/>' + wheel(300, 70) +
+    '<path id="pu-fl-l" stroke="#475569" stroke-width="3" fill="none"/><path id="pu-fl-r" stroke="#475569" stroke-width="3" fill="none"/>' +
+    '<g id="pu-flag"><rect x="-96" y="0" width="90" height="20" fill="#16a34a"/><rect x="-96" y="20" width="90" height="20" fill="#fff"/><rect x="-96" y="40" width="90" height="20" fill="#dc2626"/></g>' +
+    worker(370, 430, '', 'pu-arm2'));
+  K.add(netG, '<rect y="330" width="800" height="230" fill="url(#pu-sea)"/><path d="M200 330 L600 330 L560 400 L240 400Z" fill="#92400e" stroke="#451a03" stroke-width="3"/>' +
+    '<path d="M420 330 V90 L150 90" stroke="#78350f" stroke-width="10" fill="none"/>' + wheel(150, 90) +
+    '<path id="pu-nt-l" stroke="#475569" stroke-width="3" fill="none"/><path id="pu-nt-r" stroke="#475569" stroke-width="3" fill="none"/>' +
+    '<g id="pu-net"><path d="M-40 0 L40 0 L28 60 Q0 76 -28 60Z" fill="rgba(226,232,240,.25)" stroke="#e2e8f0" stroke-width="2"/><path d="M-30 15 H30 M-26 32 H26 M-22 48 H22 M-14 0 L-10 66 M14 0 L10 66" stroke="#e2e8f0" stroke-width="1.5"/>' +
+    '<g fill="#f59e0b"><path d="M-18 40 q10 -8 20 0 q-10 8 -20 0z M4 22 q10 -8 20 0 q-10 8 -20 0z"/></g></g>' + worker(236, 290, '', 'pu-arm3'));
+  const useGrip = K.add(uses, '<g class="sv-drag pu-grip"><circle r="16" fill="#fcd9b6" stroke="#9a6b4f" stroke-width="3"/><circle r="30" fill="transparent"/></g>');
+  const useTag = K.add(uses, '<g pointer-events="none"><rect x="540" y="20" width="240" height="40" rx="14" fill="rgba(255,255,255,.95)" filter="url(#pu-sh)"/><text x="660" y="46" text-anchor="middle" font-size="15" font-weight="900" fill="#0f2238"></text></g>');
+  let use = 'flag', ub = 0, ustroke = null;
+  const UMAX = {flag:340, net:300};
+  function drawUses(){
+    const gy = ustroke ? ustroke.y : 300;
+    if(use === 'flag'){
+      const fy = GROUND - 80 - ub;
+      svg.querySelector('#pu-flag').setAttribute('transform', 'translate(296 ' + f1(fy) + ')');
+      svg.querySelector('#pu-fl-l').setAttribute('d', 'M276 70 V' + f1(fy));
+      svg.querySelector('#pu-fl-r').setAttribute('d', 'M324 70 V' + f1(gy) + ' L330 ' + GROUND);
+      useGrip.setAttribute('transform', 'translate(324 ' + f1(gy) + ')');
+      svg.querySelector('#pu-arm2').setAttribute('d', 'M-14 -60 L' + (324 - 370 + 10) + ' ' + f1(gy - 430));
+      useTag.querySelector('text').textContent = ub >= UMAX.flag ? 'پرچم برافراشته شد!' : 'برافراشتن پرچم';
+    } else {
+      const ny = 420 - ub;
+      svg.querySelector('#pu-net').setAttribute('transform', 'translate(126 ' + f1(ny) + ')');
+      svg.querySelector('#pu-nt-l').setAttribute('d', 'M126 90 V' + f1(ny));
+      svg.querySelector('#pu-nt-r').setAttribute('d', 'M174 90 V' + f1(gy) + ' L204 330');
+      useGrip.setAttribute('transform', 'translate(174 ' + f1(gy) + ')');
+      svg.querySelector('#pu-arm3').setAttribute('d', 'M-14 -60 L' + (174 - 236 + 10) + ' ' + f1(gy - 290));
+      useTag.querySelector('text').textContent = ub >= UMAX.net ? 'تور بالا آمد!' : 'بالا کشیدن تور ماهیگیری';
+    }
+  }
+  function useDone(){
+    if(ub < UMAX[use]) return;
+    SND.correct();
+    if(use === 'flag'){
+      useObs.innerHTML = '✔ پرچم با قرقره برافراشته شد.';
+      K.say('پرچم بالا رفت! حالا با قرقرهٔ قایق، تور ماهیگیری را از آب بالا بکش.');
+      K.later(function(){ use = 'net'; ub = 0; flagG.style.display = 'none'; netG.style.display = ''; drawUses(); updCard(); }, 1300);
+    } else {
+      useObs.innerHTML = '✔ پرچم و تور ماهیگیری با قرقره بالا رفتند.';
+      M.complete('uses', 126, 140);
+    }
+  }
+  K.drag(useGrip, {
+    start:function(p){ if(ub >= UMAX[use]) return false; ustroke = {y0:p.y, b0:ub, y:300}; useGrip.classList.add('lifted'); },
+    move:function(p){ const dy = clamp(p.y - ustroke.y0, -40, 140); ustroke.y = 300 + Math.max(0, dy); ub = clamp(ustroke.b0 + dy, 0, UMAX[use]); drawUses(); },
+    end:function(){ useGrip.classList.remove('lifted'); ustroke = null; drawUses(); useDone(); }
+  });
+  K.btn(useGrip, 'طناب — به پایین بکش', function(){ if(ub < UMAX[use]){ ub = clamp(ub + 40, 0, UMAX[use]); SND.tick(); drawUses(); useDone(); } });
+
+  /* ======== کارت‌ها: چرخ و محور و ماشین‌های ساده ======== */
+  const mach = K.g({id:'pu-mach', style:'display:none'});
+  const machArt = K.g({}, mach);
+  const ART = {
+    tall: '<rect x="420" y="40" width="220" height="440" fill="url(#pu-brick)" stroke="#a16207" stroke-width="2"/><path d="M80 480 L420 380" stroke="#b9824a" stroke-width="14"/><text x="250" y="400" text-anchor="middle" font-size="15" font-weight="800" fill="#7c2d12" transform="rotate(-16 250 400)">سطح شیب‌دار فقط تا این‌جا</text>' + wheel(600, 40) + '<path d="M576 40 V300 M624 40 V480" stroke="#a16207" stroke-width="4"/><path d="M558 300 h36 l-6 34 h-24z" fill="#64748b"/>',
+    axle: '<g transform="translate(400 280)"><rect x="-260" y="-12" width="520" height="24" rx="10" fill="#94a3b8" stroke="#334155" stroke-width="3"/><circle cx="-180" r="110" fill="none" stroke="#1f2937" stroke-width="16"/><circle cx="180" r="110" fill="none" stroke="#1f2937" stroke-width="16"/>' +
+      '<g stroke="#64748b" stroke-width="5"><path d="M-180 -100 V100 M-280 0 H-80 M180 -100 V100 M80 0 H280"/></g><text y="170" text-anchor="middle" font-size="17" font-weight="900" fill="#0f2238">میله (محور) و چرخ‌هایی که با آن می‌چرخند</text></g>',
+    bike: '<g transform="translate(400 300)" fill="none" stroke-linecap="round"><circle cx="-150" cy="40" r="80" stroke="#1f2937" stroke-width="10"/><circle cx="150" cy="40" r="80" stroke="#1f2937" stroke-width="10"/><path d="M-150 40 L-40 -60 L90 -60 L150 40 M-40 -60 L10 40 L90 -60 M10 40 L-150 40" stroke="#16a34a" stroke-width="10"/><path d="M90 -60 L80 -100 L120 -110 M-50 -80 h40" stroke="#334155" stroke-width="8"/><circle cx="10" cy="40" r="14" stroke="#334155" stroke-width="6"/></g>',
+    six: ['اهرم', 'سطح شیب‌دار', 'گوه', 'پیچ', 'قرقره', 'چرخ و محور'].map(function(t, i){ const x = 160 + (i % 3) * 240, y = 170 + Math.floor(i / 3) * 190; return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-100" y="-70" width="200" height="140" rx="20" fill="#fff" stroke="#cbd5e1" stroke-width="2" filter="url(#pu-sh)"/><text y="8" text-anchor="middle" font-size="20" font-weight="900" fill="#0f2238">' + t + '</text></g>'; }).join('')
+  };
+  function art(id){ return function(){ machArt.innerHTML = '<g class="pop">' + ART[id] + '</g>'; }; }
+  const CARDS = [
+    {tag:'قرقره', show:art('tall'), q:'وقتی کار ساختمان‌سازی به طبقه‌های بالا می‌رسد، چرا برای بالا بردن مصالح از قرقره استفاده می‌کنند؟',
+     o:['با سطح شیب‌دار نمی‌توانیم اجسام را تا ارتفاع زیادی بالا ببریم', 'چون قرقره از سطح شیب‌دار ارزان‌تر است', 'چون با قرقره اجسام سبک‌تر می‌شوند'], a:0,
+     x:'با استفاده از سطح شیب‌دار نمی‌توانیم اجسام را تا ارتفاع زیادی بالا ببریم؛ برای این کار از قرقره استفاده می‌کنیم.'},
+    {tag:'چرخ و محور', show:art('axle'), q:'چرخ و محور از چه چیزهایی درست شده است؟',
+     o:['از یک میله و چرخی که با آن می‌چرخد', 'از یک طناب و یک قلاب', 'از یک لبهٔ نازک و یک لبهٔ پهن'], a:0,
+     x:'چرخ و محور از یک میله و چرخی که با آن می‌چرخد درست شده است و در وسیله‌های مختلف به کار می‌رود.'},
+    {tag:'چرخ و محور', show:art('bike'), q:'کدام وسیله چرخ و محور دارد؟',
+     o:['دوچرخه', 'تبر', 'نردبان'], a:0,
+     x:'دوچرخه، ویلچر، دستگیرهٔ در، چرخ و فلک و چرخ چاه، چرخ و محور دارند.'},
+    {tag:'ماشین‌های ساده', show:art('six'), q:'شما در درس‌های ۸ و ۹ با این شش وسیله آشنا شدید. به این وسایل چه می‌گویند؟',
+     o:['ماشین ساده', 'ماشین پیچیده', 'وسیلهٔ برقی'], a:0,
+     x:'به سطح شیب‌دار، گوه، پیچ، چرخ و محور، قرقره و اهرم، ماشین ساده می‌گویند. انسان از گذشته تا امروز با این ماشین‌ها کارهایش را آسان‌تر انجام داده است.'}
+  ];
+
+  /* ======== پنل ======== */
+  const sec = K.section('یادداشت‌های قرقره', 'book');
+  const liftObs = obsBox(sec, 'قرقره را به قلاب بالای ساختمان بیاویز و طناب را از روی آن رد کن.', 'info');
+  const card = el('div', 'bc');
+  card.innerHTML = '<div class="bc-top"><span class="bc-tag">فعالیت کتاب</span><span class="bc-n" id="pu-cn"></span></div><p class="bc-q" id="pu-cq"></p>' +
+    '<div class="bc-foot"><button type="button" class="btn small ghost" id="pu-b2"></button><button type="button" class="btn small" id="pu-b1"></button></div>';
+  K.dockShow(card);
+  const b1 = card.querySelector('#pu-b1'), b2 = card.querySelector('#pu-b2');
+  b1.onclick = function(){
+    SND.click();
+    if(!M.isDone('build')){ if(!built) hangPulley(); else if(built === 1) coil.dispatchEvent(new MouseEvent('click')); }
+    else if(site.style.display !== 'none') pullStep(30);
+    else if(ub < UMAX[use]){ ub = clamp(ub + 40, 0, UMAX[use]); drawUses(); useDone(); }
+    updCard();
+  };
+  b2.onclick = function(){ if(site.style.display !== 'none' && built === 2 && !lowering){ SND.click(); b = clamp(b - 15, 0, BMAX); drawSite(); deliverCheck(); } };
+  function updCard(){
+    let q, l1, l2 = '', n = '';
+    if(!M.isDone('build')){
+      n = 'ساختن قرقره';
+      if(!built){ q = 'وقتی کار ساختمان‌سازی به طبقه‌های بالا می‌رسد، از قرقره کمک می‌گیرند. قرقره را از روی زمین بردار و به قلاب بالای ساختمان (دایرهٔ نارنجی) بکش.'; l1 = 'قرقره را به قلاب بیاویز'; }
+      else { q = 'قرقره آویزان شد. حالا طناب را از روی چرخ قرقره رد کن و سطل آجر را به آن ببند.'; l1 = 'طناب را از روی قرقره رد کن'; }
+    } else if(site.style.display !== 'none'){
+      n = 'بار ' + fa(Math.min(3, target + 1)) + ' از ۳';
+      q = target < 3 ? 'دست کارگر را بگیر و طناب را پایین بکش تا سطل آجر هم‌تراز <b>' + FLOORS[target].n + '</b> (نوار زرد) شود.' : 'آجرها به هر سه طبقه رسید!';
+      l1 = 'طناب را پایین بکش'; l2 = 'کمی شل کن';
+    } else {
+      n = use === 'flag' ? 'پرچم' : 'تور ماهیگیری';
+      q = use === 'flag' ? 'با قرقرهٔ بالای میله، پرچم را برافراشته کن: طناب را پایین بکش.' : 'ماهیگیر با قرقرهٔ قایق، تور پر از ماهی را از آب بالا می‌کشد. طناب را پایین بکش.';
+      l1 = 'طناب را پایین بکش';
+    }
+    card.querySelector('#pu-cn').textContent = n;
+    card.querySelector('#pu-cq').innerHTML = q;
+    b1.innerHTML = ui('next') + ' ' + l1;
+    b2.textContent = l2; b2.hidden = !l2;
+  }
+  const useObs = obsBox(sec, 'کاربردهای قرقره: برافراشتن پرچم، بالا کشیدن تور ماهیگیری و بالا بردن اجسام سنگین.', '');
+  function setMode(m){ site.style.display = m === 'site' ? '' : 'none'; uses.style.display = m === 'uses' ? '' : 'none'; mach.style.display = m === 'mach' ? '' : 'none'; if(m === 'mach') K.dockHide(card); else updCard(); }
+
+  const M = makeMissions(K, [
+    {id:'build', title:'قرقره بساز', text:'قرقره را به قلاب بالای ساختمان بکش و طناب را از روی آن رد کن.', hint:'قرقرهٔ روی زمین را تا دایرهٔ نارنجی بکش، بعد روی طناب بزن.',
+     fact:'وقتی کار ساختمان‌سازی به طبقه‌های بالا می‌رسد، با سطح شیب‌دار نمی‌توان اجسام را تا ارتفاع زیادی بالا برد؛ برای این کار از قرقره استفاده می‌کنیم.'},
+    {id:'lift', title:'تا ارتفاع‌های گوناگون', text:'با قرقره، سطل آجر را به طبقهٔ اول، دوم و سوم ببر.', hint:'دست کارگر را بگیر و طناب را به پایین بکش (یا دکمهٔ «طناب را پایین بکش» را بزن). سطل را دقیقاً هم‌تراز طبقهٔ زردرنگ نگه دار.',
+     fact:'با قرقره، اجسام را تا ارتفاع‌های گوناگون بالا بردیم: کارگر طناب را پایین می‌کشید و سطل بالا می‌رفت.'},
+    {id:'uses', title:'کاربردهای قرقره', text:'با قرقره پرچم را برافراشته کن و تور ماهیگیری را از آب بالا بکش.', hint:'مثل سطل، دست را بگیر و طناب را پایین بکش.',
+     fact:'برافراشتن پرچم، بالا کشیدن تور ماهیگیری و بالا بردن اجسام سنگین، از کاربردهای قرقره است.'},
+    {id:'mach', title:'چرخ و محور و ماشین‌های ساده', text:'کارت‌های زیر صحنه را جواب بده.', hint:'چرخ و محور = میله + چرخی که با آن می‌چرخد.',
+     fact:'چرخ و محور از یک میله و چرخی که با آن می‌چرخد درست شده است. اهرم، سطح شیب‌دار، گوه، پیچ، قرقره و چرخ و محور، ماشین‌های ساده‌اند.'}
+  ]);
+  M.onChange = function(id){
+    if(id === 'build') K.later(function(){ drawSite(); updCard(); K.say('قرقره آماده است! دست کارگر را بگیر و طناب را پایین بکش تا سطل آجر به طبقهٔ اول برسد.'); }, 900);
+    if(id === 'lift') K.later(function(){ setMode('uses'); drawUses(); K.say('قرقره کاربردهای دیگری هم دارد. با قرقرهٔ بالای میله، پرچم را برافراشته کن.'); }, 1500);
+    if(id === 'uses') K.later(function(){ setMode('mach'); benchCards(K, CARDS, {done:function(){ M.complete('mach', 400, 260); }}); K.say('حالا ببینیم چرا در طبقه‌های بالا از قرقره استفاده می‌کنند و چرخ و محور چیست.'); }, 1500);
+  };
+  setMode('site'); drawSite();
+  K.say('قرقرهٔ روی زمین را بردار و به قلاب بالای ساختمان بیاویز.');
+  return {
+    tick:function(dt){
+      if(!autoLower) return;
+      b = Math.max(0, b - 260 * dt); drawSite();
+      if(b <= 0){ autoLower = false; lowering = false; drawSite(); K.say('سطل دوباره پایین آمد و پر شد. حالا آن را به ' + FLOORS[target].n + ' ببر.'); }
+    }
+  };
+};
+
 /* ============================================================
    چراغک (راهنما)
    ============================================================ */
@@ -3153,7 +4261,6 @@ const MAP_SHORT = {
   fossil:'فسیل‌ها', lever:'اهرم و تعادل', 'water-transfer':'آب در گیاه', arm:'بازو و مفصل', erosion:'فرسایش خاک',
   'hakim-gosh':'چشم حکیم', 'hakim-goosh':'گوش حکیم', pulley:'قرقره', incline:'سطح شیب‌دار'
 };
-const IFRAME_EXPS = ['hakim-gosh','hakim-goosh','pulley','incline'];
 const LAB_AT_KEY = 'hakim_lab2d_at';
 const FLAME_D = 'M0 -96 C20 -68 44 -48 44 -12 C44 14 24 32 0 32 C-24 32 -44 14 -44 -12 C-44 -38 -28 -52 -16 -76 C-12 -60 -6 -54 0 -52 C3 -66 0 -82 0 -96Z';
 const FLAME_IN = 'M0 -46 C13 -28 26 -16 26 2 C26 18 14 26 0 26 C-14 26 -26 18 -26 2 C-26 -16 -13 -28 0 -46Z';
@@ -3407,7 +4514,7 @@ function renderLobby(){
     card.innerHTML =
       '<div class="exp-top">' +
         '<div class="exp-ico" aria-hidden="true">' + ICONS[exp.id] + '<span class="n">' + fa(i+1) + '</span></div>' +
-        '<div class="exp-tags"><span class="exp-type">' + (IFRAME_EXPS.indexOf(exp.id) >= 0 ? 'بازی ویژه' : 'آزمایش روی میز') + '</span>' +
+        '<div class="exp-tags"><span class="exp-type">' + 'آزمایش روی میز' + '</span>' +
         (done ? '<span class="done-badge">' + ui('check') + ' انجام شد</span>' : '') + '</div>' +
       '</div>' +
       '<h3 id="card-t-' + i + '">' + exp.title + '</h3>' +
@@ -3897,71 +5004,6 @@ function startChera(){
 $('intro2-next').onclick = ()=>{ SND.click(); stopSpeech(); show('screen-lobby'); cheraghakSay('من روی لوله‌های شیشه‌ای منتظرم! یکی از ' + fa(EXPS.length) + ' ایستگاه رو انتخاب کن تا ببرمت اون‌جا ✨'); };
 
 $('lab-back').onclick = ()=>{ SND.click(); cancelAnimationFrame(LAB.raf); if(LAB.kit) LAB.kit.destroy(); show('screen-lobby'); };
-$('hakim-gosh-back').onclick = ()=>{ SND.click(); if($('hakim-gosh-frame')) $('hakim-gosh-frame').src = 'about:blank'; show('screen-lobby'); renderLobby(); };
-window.addEventListener('message', (event)=>{
-  // فقط پیام‌های بازیِ درون همین قاب و از همین مبدأ پذیرفته می‌شود؛ وگرنه هر پنجرهٔ دیگری
-  // می‌توانست نتیجهٔ ساختگی برای پنل معلم بفرستد.
-  const appFrame = $('hakim-gosh-frame');
-  if(!appFrame || event.source !== appFrame.contentWindow) return;
-  if(event.origin !== location.origin && !(location.protocol === 'file:' && event.origin === 'null')) return;
-  const data = (event.data && typeof event.data === 'object') ? event.data : {};
-  if(data.type === 'hakim-gosh-back'){
-    if($('hakim-gosh-frame')) $('hakim-gosh-frame').src = 'about:blank';
-    show('screen-lobby');
-    renderLobby();
-    return;
-  }
-  if(data.type !== 'hakim-gosh-complete') return;
-  const expId = data.game === 'hakim-eye' ? 'hakim-gosh' :
-                (data.game === 'hakim-goosh' ? 'hakim-goosh' :
-                (data.game === 'pulley' ? 'pulley' :
-                (data.game === 'incline' ? 'incline' : data.game)));
-  if(!expId || !EXPS.some(function(e){ return e.id === expId; })) return;
-  const score = Math.max(0, Math.min(100, Number(data.score) || 0));
-  const stars = Math.max(0, Math.min(3, Number(data.stars) || 0));
-  if(!PROGRESS.done[expId]) LAB.justDone = expId;
-  PROGRESS.done[expId] = true;
-  if(!PROGRESS.completedAt[expId]) PROGRESS.completedAt[expId] = Date.now();
-  PROGRESS.score[expId] = Math.max(PROGRESS.score[expId] || 0, score);
-  PROGRESS.stars[expId] = Math.max(PROGRESS.stars[expId] || 0, stars);
-  PROGRESS.attempts[expId] = (PROGRESS.attempts[expId] || 0) + 1;
-  
-  if(Array.isArray(data.answers)){
-    data.answers.slice(0, 50).forEach(function(a, idx){
-      if(!a || typeof a !== 'object') return;
-      const exists = PROGRESS.answers.find(function(x){ return x.expId === a.expId && x.q === a.q && x.chosen === a.chosen; });
-      if(!exists){
-        PROGRESS.answers.push(a);
-        sendToDB({
-          action:'answer', type:'answer', student_name:STUDENT.name, student_class:STUDENT.cls, student_school:STUDENT.school,
-          game_id:GAME_ID, experiment_id:a.expId || expId, question_id:(a.expId || expId)+'-q'+(idx+1),
-          question_text:a.q || '', student_answer:a.chosen || '', correct_answer:a.correct || '',
-          is_correct:!!a.isOk, time_taken:a.t || 0
-        });
-      }
-    });
-  }
-  persistLabProgress();
-  updateHUD();
-  renderLobby();
-  sendToDB({
-    action:'session', type:'session', student_name:STUDENT.name, student_class:STUDENT.cls, student_school:STUDENT.school,
-    game_id:GAME_ID, experiment_id:expId, duration:Math.round((Date.now()-(PROGRESS.started[expId]||Date.now()))/1000),
-    device:deviceType(), score:score, stars:stars, completed:true, attempts:PROGRESS.attempts[expId],
-    started_at:new Date(PROGRESS.started[expId]||Date.now()).toISOString(), finished_at:new Date().toISOString()
-  });
-  
-  const expObj = EXPS.find(function(e){ return e.id === expId; });
-  const label = expObj ? expObj.title : (expId === 'hakim-gosh' ? 'چشم حکیم' : (expId === 'hakim-goosh' ? 'گوش حکیم' : 'آزمایش'));
-  toast('بازی '+label+' با موفقیت ثبت شد! 🏆');
-  cheraghakSay('آفرین! بازی '+label+' را کامل کردی و نتیجه‌ات ثبت شد. 🏆');
-  
-  if(doneCount() >= EXPS.length){
-    PROGRESS.started['all-completed'] = Date.now();
-    logSession('all-completed');
-    setTimeout(function(){ cheraghakSay('واو! همهٔ ' + fa(EXPS.length) + ' بازی و آزمایش رو تموم کردی! 🏆 گواهیت آماده‌ست.'); }, 400);
-  }
-});
 $('lab-finish').onclick = ()=>{
   SND.click(); cancelAnimationFrame(LAB.raf);
   const expId = LAB.exp.id;
@@ -4097,6 +5139,7 @@ window.LabUI = {
 <!-- hakim-core:start -->
 <script src="../js/hakim-security.js" defer></script>
 <script src="../js/hakim-a11y.js" defer></script>
+<script src="../js/hakim-read-aloud.js" defer></script>
 <script src="../js/hakim-sw-register.js" defer></script>
 <!-- hakim-core:end -->
 </body>

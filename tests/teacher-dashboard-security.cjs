@@ -106,25 +106,19 @@ async function labMessages(browser) {
   await p.goto(base + 'games/lab2d.html', {waitUntil: 'load'});
   await p.evaluate(() => { STUDENT.name = 'آزمون'; STUDENT.cls = '۵'; });
 
-  // A message that does not come from the embedded game frame is ignored.
-  await p.evaluate(() => window.postMessage({type: 'hakim-gosh-complete', game: 'pulley', score: 100, stars: 3}, '*'));
-  await new Promise(r => setTimeout(r, 300));
-  assert.equal(await p.evaluate(() => !!PROGRESS.done.pulley), false, 'forged completion from another window was accepted');
-
-  // The real same-origin game frame can still report completion, but only for known experiments.
-  await p.evaluate(() => new Promise(res => {
-    const f = document.getElementById('hakim-gosh-frame');
-    f.onload = res;
-    f.src = 'lab2d-apps/hakim-pulley.html';
-  }));
-  const frame = p.frames().find(f => f.url().includes('hakim-pulley.html'));
-  await frame.evaluate(() => {
-    parent.postMessage({type: 'hakim-gosh-complete', game: '__proto__', score: 100, stars: 3}, '*');
-    parent.postMessage({type: 'hakim-gosh-complete', game: 'pulley', score: 80, stars: 2}, '*');
+  // Every station is a native bench now: there is no game frame and no postMessage channel,
+  // so a completion message from any window (or a crafted __proto__ id) is ignored.
+  assert.equal(await p.evaluate(() => document.querySelectorAll('iframe').length), 0, 'lab2d must not embed game frames');
+  await p.evaluate(() => {
+    window.postMessage({type: 'hakim-gosh-complete', game: 'pulley', score: 100, stars: 3}, '*');
+    window.postMessage({type: 'hakim-gosh-complete', game: '__proto__', score: 100, stars: 3}, '*');
   });
-  await new Promise(r => setTimeout(r, 400));
-  const state = await p.evaluate(() => ({pulley: !!PROGRESS.done.pulley, score: PROGRESS.score.pulley, proto: Object.keys(PROGRESS.done).includes('__proto__')}));
-  assert.deepEqual(state, {pulley: true, score: 80, proto: false});
+  await new Promise(r => setTimeout(r, 300));
+  const state = await p.evaluate(() => ({pulley: !!PROGRESS.done.pulley, proto: Object.keys(PROGRESS.done).includes('__proto__')}));
+  assert.deepEqual(state, {pulley: false, proto: false}, 'forged completion was accepted');
+  // The pulley station opens as a native bench whose missions gate the quiz.
+  const bench = await p.evaluate(() => { openLab(EXPS.find(e => e.id === 'pulley')); return {svg: !!document.querySelector('#lab-scene svg'), finish: document.getElementById('lab-finish').disabled}; });
+  assert.deepEqual(bench, {svg: true, finish: true});
   await p.close();
 }
 

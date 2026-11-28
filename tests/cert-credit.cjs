@@ -37,8 +37,6 @@ const inside = [
   ['games/math-fasl2.html', /<div class="cert-credit">طراحی و توسعه: <strong>مهدی شریفیان/],
   ['games/math-time-mission.html', /cert-footer[^`]*مهدی شریفیان/],
   ['games/lab2d.html', /<div>طراحی و توسعه<b>مهدی شریفیان<\/b><\/div>/],
-  ['games/lab2d-apps/hakim-incline.html', /طراحی و توسعه: مهدی شریفیان/],
-  ['games/lab2d-apps/hakim-pulley.html', /طراحی و توسعه: مهدی شریفیان/],
   ['games/kohan-diyar.html', /ctx\.fillText\('طراحی و توسعه: مهدی شریفیان'/],
   ['games/farsi5-vocab.html', /ctx\.fillText\('طراحی و توسعه: مهدی شریفیان'/],
   ['cert-studio.html', /class="c-dev"[^`]*طراحی و توسعه: مهدی شریفیان/],
@@ -59,7 +57,7 @@ for (const f of ['games/math-nesbat.html', 'games/math-olgoha.html', 'games/math
 for (const f of ['games/hakim-quest.html','games/kohan-diyar.html','games/lab2d.html',
   'games/math-fasl2.html','games/math-learning-1.html','games/math-nesbat.html',
   'games/math-olgoha.html','games/math-time-mission.html','games/farsi5-vocab.html',
-  'games/lab2d-apps/hakim-incline.html','games/lab2d-apps/hakim-pulley.html','masir-yadgiri.html','cert-studio.html']) {
+  'masir-yadgiri.html','cert-studio.html']) {
   assert.match(read(f), /hakimestan-logo-stacked\.svg/, f + ': official logo missing');
 }
 assert.doesNotMatch(read('masir-yadgiri.html'), /W\.(seal|signature)\(/, 'grand certificate must not use a seal or handwritten signature');

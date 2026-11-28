@@ -8,8 +8,7 @@ const path = require('node:path');
 const BASE = 'http://localhost:8000/';
 const KEY = 'hakimestan_student_name';
 const root = path.join(__dirname, '..');
-const games = fs.readdirSync(path.join(root, 'games')).filter(f => f.endsWith('.html') && !/teacher/.test(f)).map(f => 'games/' + f)
-  .concat(fs.readdirSync(path.join(root, 'games/lab2d-apps')).filter(f => f.endsWith('.html')).map(f => 'games/lab2d-apps/' + f));
+const games = fs.readdirSync(path.join(root, 'games')).filter(f => f.endsWith('.html') && !/teacher/.test(f)).map(f => 'games/' + f);
 
 async function prepare(page, width) {
   await page.setViewport({width, height: 760});
@@ -86,7 +85,7 @@ async function prepare(page, width) {
     await page.type('#hkngInput', 'Sara Ahmadi');
     await page.click('#hk-name-gate .hkng-go');
     await page.waitForFunction(() => !document.getElementById('hk-name-gate'));
-    for (const g of ['games/math-stats.html', 'games/kohan-diyar.html', 'games/math-time-mission.html', 'games/lab2d-apps/hakim-pulley.html']) {
+    for (const g of ['games/math-stats.html', 'games/kohan-diyar.html', 'games/math-time-mission.html', 'games/lab2d.html']) {
       await page.goto(BASE + g, {waitUntil: 'load'});
       await new Promise(r => setTimeout(r, 300));
       assert.equal(await page.$('#hk-name-gate'), null, `${g}: name already known`);
