@@ -5100,48 +5100,155 @@ BENCH['rainbow'] = function(K){
     const r = rCard.$('#rb-ang'); r.oninput = function(){ setAng(+r.value); };
   }
 
-  /* ================= ۳. ذره‌بین: لیوان آب روی روزنامه ================= */
+  /* ================= ۳. ذره‌بین: لیوان آب روی روزنامه (نمای کنار، مثل عکس کتاب) ================= */
   const paper = K.g({id:'rb-paper', style:'display:none'});
-  const LINES = ['دانش‌آموزان رنگین‌کمان زیبایی دیدند', 'نور خورشید از رنگ‌های گوناگون ساخته شده', 'ذره‌بین نوشته‌های ریز را بزرگ نشان می‌دهد', 'لیوان پر از آب هم مثل ذره‌بین است', 'شیشه‌ای که شکل عدس دارد عدسی نام دارد', 'ساعت‌سازها و جواهرسازها از عدسی کمک می‌گیرند'];
-  const txt = LINES.map(function(l, i){ return '<text x="660" y="' + (130 + i * 22) + '" text-anchor="start" font-size="9" font-weight="700" fill="#334155">' + l + '</text>'; }).join('');
-  K.add(paper, '<rect width="800" height="560" fill="#fde68a"/><rect y="400" width="800" height="160" fill="url(#lg-wood)"/>' +
-    '<g transform="rotate(-2 400 260)"><rect x="140" y="70" width="540" height="370" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" filter="url(#lf-sh)"/><text x="660" y="104" text-anchor="start" font-size="16" font-weight="900" fill="#0f172a">روزنامهٔ مدرسه</text>' + txt +
-    '<rect x="160" y="130" width="160" height="110" fill="#bae6fd"/>' + arcs(240, 236, 70, .9, 7) + '<rect x="160" y="226" width="160" height="14" fill="#86efac"/></g><clipPath id="rb-zc"><circle id="rb-zcc" cx="460" cy="190" r="70"/></clipPath>');
-  const zoomG = K.g({id:'rb-zoom', 'clip-path':'url(#rb-zc)', 'pointer-events':'none'}, paper);
-  const glass = K.g({id:'rb-glass'}, paper);
-  const GV = [{n:'بدون لیوان', id:'none'}, {n:'لیوان خالی', id:'empty'}, {n:'لیوان پر از آب', id:'water'}, {n:'ذره‌بین', id:'lens'}];
-  let gv = 'none', gd = 0, gSeen = {}, gCard = null;
-  function mag(){ if(gv === 'none' || gv === 'empty') return 1; const base = gv === 'lens' ? 1.9 : 1.6; return 1 + (base - 1) * (.4 + gd / 100 * .9); }
-  function drawPaper(){
-    const m = mag(), cx = 460, cy = 190;
-    zoomG.innerHTML = gv === 'none' ? '' : '<circle cx="' + cx + '" cy="' + cy + '" r="70" fill="#f8fafc"/><g transform="translate(' + cx + ' ' + cy + ') scale(' + f1(m) + ') translate(' + (-cx) + ' ' + (-cy) + ') rotate(-2 400 260)">' + txt + '</g>' +
-      (gv === 'water' ? '<circle cx="' + cx + '" cy="' + cy + '" r="70" fill="#38bdf8" opacity=".14"/>' : '');
-    let s = '';
-    if(gv === 'empty' || gv === 'water') s = '<g transform="translate(' + cx + ' ' + cy + ')"><ellipse rx="74" ry="74" fill="none" stroke="#bae6fd" stroke-width="8" opacity=".8"/><ellipse rx="66" ry="66" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M-40 -46 Q-56 -20 -50 10" stroke="#fff" stroke-width="5" opacity=".6" fill="none"/></g>';
-    if(gv === 'lens') s = '<g transform="translate(' + cx + ' ' + cy + ')"><circle r="74" fill="none" stroke="#1e293b" stroke-width="10"/><rect x="50" y="50" width="22" height="110" rx="10" fill="#7c2d12" transform="rotate(-40 50 50)"/></g>';
-    s += '<text x="460" y="300" text-anchor="middle" font-size="14" font-weight="900" fill="#0f2238" class="ls-label">' + GV.find(function(g){ return g.id === gv; }).n + (m > 1.01 ? ' — نوشته‌ها ' + fa(m.toFixed(1)) + ' برابر' : '') + '</text>';
-    glass.innerHTML = s;
+  const TABLE = 430, NX0 = 90, NX1 = 600, HOME = 705;
+  const PHR = ['نور خورشید رنگ‌های گوناگون دارد', 'رنگین‌کمان پس از باران پیدا می‌شود', 'ذره‌بین نوشته‌ها را بزرگ می‌کند', 'قطره‌های آب نور را تجزیه می‌کنند', 'عدسی را از شیشهٔ شفاف می‌سازند',
+    'ساعت‌سازها از عدسی کمک می‌گیرند', 'دماوند بلندترین کوه ایران است', 'از طبیعت کشورمان مراقبت کنیم', 'برف قلهٔ کوه در تابستان هم هست', 'گیاهان کوهستان را نچینیم', 'زباله را در طبیعت رها نکنیم', 'آب چشمه‌ها را پاکیزه نگه داریم'];
+  let NEWS = '';
+  [515, 345, 185].forEach(function(cx, c){
+    for(let y = c === 2 ? 268 : 158, k = c * 5; y < TABLE - 8; y += 15, k++) NEWS += '<text x="' + cx + '" y="' + y + '" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">' + PHR[k % PHR.length] + '</text>';
+  });
+  NEWS += '<text x="345" y="122" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a">حفاظت از کوه دماوند</text>';
+  K.add(paper, '<rect width="800" height="560" fill="#fde68a"/><rect y="' + TABLE + '" width="800" height="70" fill="#d79a5e"/><rect y="' + (TABLE + 70) + '" width="800" height="60" fill="url(#lg-wood)"/>' +
+    '<rect x="' + NX0 + '" y="40" width="' + (NX1 - NX0) + '" height="' + (TABLE - 40) + '" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" filter="url(#lf-sh)"/>' +
+    '<text x="345" y="76" text-anchor="middle" font-size="15" font-weight="900" fill="#64748b">روزنامهٔ مدرسه</text><path d="M110 90 H580 M110 134 H580" stroke="#94a3b8" stroke-width="1.5"/>' +
+    '<rect x="112" y="146" width="146" height="108" fill="#bae6fd"/>' + arcs(185, 252, 62, .8, 6) + '<rect x="112" y="240" width="146" height="14" fill="#86efac"/>' + NEWS +
+    '<clipPath id="rb-gclip"><path id="rb-gcp" d="M0 0Z"/></clipPath><clipPath id="rb-lclip"><circle id="rb-lcc" cx="-200" cy="0" r="56"/></clipPath>');
+  const zoomG = K.g({id:'rb-zoom', 'pointer-events':'none'}, paper);
+  const gNode = K.g({id:'rb-glass'}, paper);
+  const lNode = K.g({id:'rb-lens', style:'display:none'}, paper);
+  const pourG = K.g({id:'rb-pour', 'pointer-events':'none'}, paper);
+  const gLbl = K.g({id:'rb-glbl', 'pointer-events':'none'}, paper);
+  const gcp = paper.querySelector('#rb-gcp'), lcc = paper.querySelector('#rb-lcc');
+  let gx = HOME, gd = 0, wl = 0, step = 0, gBusy = false, gCard = null, lx = HOME, ly = 300, lensOn = false, gMv = null, lMv = null;
+  function sc(){ return 1 + gd * .0022; }
+  function hw(y, by, s){ const H = 170 * s; return 50 * s + 8 * s * ((by - y) / H) - 4 * s; }
+  function mags(){ return wl > .05 ? {h:1.55 + gd / 100 * .85, v:1.1 + gd / 100 * .12} : {h:1, v:1}; }
+  function lensMag(){ return 1.75 + gd / 100 * .6; }
+  function onPaper(x){ return x > NX0 + 60 && x < NX1 - 50; }
+  function glassArt(){
+    /* مبدأ: کف لیوان روی میز؛ گروه با labMover جابه‌جا می‌شود */
+    const s = sc(), H = 170 * s, TW = 58 * s, BW = 50 * s, dy = gd * .5;
+    let a = '<g transform="translate(0 ' + f1(dy) + ')"><ellipse cx="0" cy="' + f1(4 * s) + '" rx="' + f1(BW + 12) + '" ry="' + f1(7 * s) + '" fill="#000" opacity=".14"/>';
+    a += '<path d="M' + f1(-TW) + ' ' + f1(-H) + ' L' + f1(-BW) + ' ' + f1(-4 * s) + ' Q0 ' + f1(6 * s) + ' ' + f1(BW) + ' ' + f1(-4 * s) + ' L' + f1(TW) + ' ' + f1(-H) + 'Z" fill="#e0f2fe" fill-opacity=".16" stroke="#7b8ea3" stroke-width="3" stroke-linejoin="round"/>';
+    if(wl > 0){
+      const wy = -12 * s - (H - 34 * s) * wl, w0 = hw(wy, 0, s), w1 = hw(-10 * s, 0, s);
+      a += '<path d="M' + f1(-w0) + ' ' + f1(wy) + ' L' + f1(-w1) + ' ' + f1(-10 * s) + ' H' + f1(w1) + ' L' + f1(w0) + ' ' + f1(wy) + 'Z" fill="#38bdf8" opacity=".2"/>' +
+        '<ellipse cx="0" cy="' + f1(wy) + '" rx="' + f1(w0) + '" ry="' + f1(6 * s) + '" fill="#7dd3fc" opacity=".55" stroke="#38bdf8" stroke-width="1.5"/>';
+    }
+    a += '<ellipse cx="0" cy="' + f1(-9 * s) + '" rx="' + f1(BW - 3) + '" ry="' + f1(7 * s) + '" fill="#e2e8f0" opacity=".55" stroke="#94a3b8" stroke-width="1.5"/>';
+    a += '<ellipse cx="0" cy="' + f1(-H) + '" rx="' + f1(TW) + '" ry="' + f1(9 * s) + '" fill="none" stroke="#7b8ea3" stroke-width="3"/>';
+    a += '<path d="M' + f1(-TW + 10 * s) + ' ' + f1(-H + 18 * s) + ' L' + f1(-BW + 9 * s) + ' ' + f1(-22 * s) + '" stroke="#fff" stroke-width="' + f1(7 * s) + '" stroke-linecap="round" opacity=".75"/>';
+    a += '<path d="M' + f1(TW - 14 * s) + ' ' + f1(-H + 26 * s) + ' L' + f1(BW - 12 * s) + ' ' + f1(-40 * s) + '" stroke="#fff" stroke-width="' + f1(3 * s) + '" stroke-linecap="round" opacity=".55"/>';
+    return a + '</g>';
   }
+  function lensArt(){
+    return '<g><path d="M40 40 L104 118" stroke="#7c2d12" stroke-width="20" stroke-linecap="round"/><path d="M40 40 L58 62" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/>' +
+      '<circle r="60" fill="#e0f2fe" fill-opacity=".12" stroke="#1e293b" stroke-width="9"/><path d="M-36 -30 Q-44 -6 -38 14" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/></g>';
+  }
+  function drawGlass(){
+    gNode.innerHTML = glassArt();
+    const s = sc(), by = TABLE + gd * .5, H = 170 * s;
+    let z = '';
+    if(wl > .05 && onPaper(gx)){
+      const wy = by - 12 * s - (H - 34 * s) * wl, yb = by - 10 * s, w0 = hw(wy, by, s), w1 = hw(yb, by, s), cy = (wy + yb) / 2, m = mags();
+      gcp.setAttribute('d', 'M' + f1(gx - w0) + ' ' + f1(wy) + ' L' + f1(gx - w1) + ' ' + f1(yb) + ' H' + f1(gx + w1) + ' L' + f1(gx + w0) + ' ' + f1(wy) + 'Z');
+      z += '<g clip-path="url(#rb-gclip)"><rect x="' + NX0 + '" y="40" width="' + (NX1 - NX0) + '" height="' + (TABLE - 40) + '" fill="#f8fafc"/><g transform="translate(' + f1(gx) + ' ' + f1(cy) + ') scale(' + f1(m.h) + ' ' + f1(m.v) + ') translate(' + f1(-gx) + ' ' + f1(-cy) + ')">' + NEWS + '</g>' +
+        '<rect x="0" y="0" width="800" height="560" fill="#38bdf8" opacity=".1"/></g>';
+    }
+    if(lensOn && onPaper(lx)){
+      lcc.setAttribute('cx', f1(lx)); lcc.setAttribute('cy', f1(ly));
+      const m = lensMag();
+      z += '<g clip-path="url(#rb-lclip)"><rect x="' + NX0 + '" y="40" width="' + (NX1 - NX0) + '" height="' + (TABLE - 40) + '" fill="#f8fafc"/><g transform="translate(' + f1(lx) + ' ' + f1(ly) + ') scale(' + f1(m) + ') translate(' + f1(-lx) + ' ' + f1(-ly) + ')">' + NEWS + '</g></g>';
+    }
+    zoomG.innerHTML = z;
+    let t1 = '', t2 = '';
+    if(lensOn){ t1 = 'ذره‌بین'; t2 = onPaper(lx) ? 'نوشته‌ها ' + fa(lensMag().toFixed(1)).replace('.', '٫') + ' برابر بزرگ‌تر' : 'روی نوشته‌ها ببر'; }
+    else if(!onPaper(gx)){ t1 = wl > 0 ? 'لیوان پر از آب' : 'لیوان شیشه‌ای خالی'; t2 = 'کنار روزنامه'; }
+    else if(wl > .05){ t1 = 'لیوان پر از آب'; t2 = 'نوشته‌ها ' + fa(mags().h.toFixed(1)).replace('.', '٫') + ' برابر پهن‌تر'; }
+    else { t1 = 'لیوان خالی'; t2 = 'نوشته‌ها همان اندازه‌اند'; }
+    gLbl.innerHTML = '<rect x="612" y="60" width="178" height="68" rx="14" fill="#0f172a" opacity=".85"/><text x="701" y="88" text-anchor="middle" font-size="15" font-weight="900" fill="#fde68a">' + t1 + '</text><text x="701" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#e2e8f0">' + t2 + '</text>';
+  }
+  function rec(r, v, ok){ if(gCard) labCell(gCard.box, r, 0, v, ok ? 'ok' : ''); }
+  function slideGlass(to, done){
+    gBusy = true; const x0 = gx;
+    T.add(.6, function(e){ gx = x0 + (to - x0) * e; gMv.place(gx, TABLE); drawGlass(); }, function(){ gx = to; gMv.place(gx, TABLE); gMv.home(gx, TABLE); drawGlass(); gBusy = false; if(done) done(); });
+  }
+  function put(){
+    if(gBusy || !gCard) return;
+    if(step !== 0){ gCard.fb('لیوان روی نوشته‌هاست.', ''); return; }
+    slideGlass(360, placed);
+  }
+  function placed(){
+    if(step !== 0 || !gCard) return;
+    step = 1; SND.tick(); rec(0, 'تغییری نکردند؛ همان اندازه');
+    gCard.n('مرحلهٔ ۲ از ۴');
+    gCard.q('سعی کن نوشته‌ها را بخوانی. با لیوان <b>خالی</b>، نوشته‌ها همان اندازه‌اند. حالا <b>لیوان را از آب پر کن</b>.');
+    gCard.fb('لیوان خالی روی نوشته‌ها قرار گرفت.', '');
+  }
+  function fill(){
+    if(gBusy || !gCard) return;
+    if(step === 0){ SND.wrong(); gCard.fb('اول لیوان خالی را روی نوشته‌ها بگذار و سعی کن آنها را بخوانی.', 'no'); return; }
+    if(step > 1){ gCard.fb('لیوان پر از آب است.', ''); return; }
+    gBusy = true; SND.click();
+    const s = sc(), top = TABLE - 170 * s;
+    T.add(1.3, function(e){ wl = .86 * e; drawGlass();
+      pourG.innerHTML = '<g transform="translate(' + f1(gx + 66) + ' ' + f1(top - 64) + ') rotate(-38)"><path d="M-22 -30 H22 L18 30 Q0 36 -18 30Z" fill="#e0f2fe" fill-opacity=".7" stroke="#64748b" stroke-width="3"/><path d="M-20 0 H20 L18 30 Q0 36 -18 30Z" fill="#38bdf8" opacity=".55"/><path d="M-22 -30 l-12 -6" stroke="#64748b" stroke-width="4" stroke-linecap="round"/></g>' +
+        '<path d="M' + f1(gx + 34) + ' ' + f1(top - 78) + ' Q' + f1(gx + 10) + ' ' + f1(top - 40) + ' ' + f1(gx + 6) + ' ' + f1(TABLE - 14 - (150 * s) * wl) + '" stroke="#38bdf8" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>'; },
+    function(){
+      pourG.innerHTML = ''; gBusy = false; if(!gCard) return;
+      step = 2; SND.correct(); rec(1, 'بزرگ‌تر (پهن‌تر) دیده شدند', true); gCard.n('مرحلهٔ ۳ از ۴');
+      gCard.q('ببین! نوشته‌های پشت آب <b>بزرگ‌تر</b> شدند. حالا <b>لیوان را از نوشته‌ها دور و نزدیک کن</b> (اسلایدر یا دکمهٔ «دورتر») و نوشته‌ها را ببین.');
+      gCard.fb('✔ آب و لیوان با هم نوشته‌ها را بزرگ نشان می‌دهند.', 'ok');
+    });
+  }
+  function setDist(v){
+    if(!gCard || gBusy) return;
+    const r = gCard.$('#rb-gd');
+    if(step < 2){ r.value = 0; rangeFill(r); SND.wrong(); gCard.fb('اول لیوان را روی نوشته‌ها بگذار و از آب پر کن.', 'no'); return; }
+    gd = clamp(v, 0, 100); r.value = gd; rangeFill(r); drawGlass();
+    if(step === 2 && gd >= 60){
+      step = 3; SND.correct(); rec(2, 'باز هم بزرگ‌تر شدند', true); gCard.n('مرحلهٔ ۴ از ۴');
+      gCard.q('وقتی لیوان را از نوشته‌ها دورتر کردی، نوشته‌ها باز هم بزرگ‌تر شدند. این بار <b>ذره‌بین را بردار</b> و نوشته‌ها را با آن ببین.');
+      gCard.fb('✔ فاصلهٔ لیوان از نوشته‌ها روی بزرگ‌نمایی اثر دارد.', 'ok');
+    }
+  }
+  function takeLens(){
+    if(gBusy || !gCard) return;
+    if(step < 3){ SND.wrong(); gCard.fb(step < 2 ? 'به ترتیب کتاب جلو برو: اول لیوان خالی، بعد لیوان پر از آب.' : 'اول لیوان آب را از نوشته‌ها دور و نزدیک کن.', 'no'); return; }
+    if(lensOn) return;
+    gd = 0; const r = gCard.$('#rb-gd'); r.value = 0; rangeFill(r);
+    slideGlass(HOME, function(){
+      lensOn = true; lNode.style.display = ''; lx = HOME; ly = 300; lMv.place(lx, ly);
+      gBusy = true;
+      T.add(.7, function(e){ lx = HOME + (330 - HOME) * e; lMv.place(lx, ly); drawGlass(); }, function(){
+        gBusy = false; lMv.home(330, 300); drawGlass(); if(!gCard) return;
+        step = 4; SND.correct(); rec(3, 'خیلی بزرگ‌تر دیده شدند', true);
+        gCard.fb('✔ ذره‌بین نوشته‌ها را بزرگ نشان می‌دهد. می‌توانی ذره‌بین را روی روزنامه جابه‌جا کنی.', 'ok');
+        K.later(function(){ if(!gCard) return; K.dockHide(gCard.box); gCard = null;
+          labAsk(K, 'نتیجه', 'از این آزمایش چه نتیجه‌ای می‌گیری؟', ['آب و لیوان با هم مانند ذره‌بین عمل می‌کنند و نوشته‌ها را بزرگ نشان می‌دهند', 'لیوان خالی هم نوشته‌ها را بزرگ می‌کند', 'ذره‌بین نوشته‌ها را کوچک می‌کند'], 0,
+            'ذره‌بین را از شیشه یا پلاستیک شفاف و به شکل عدس می‌سازند و به همین دلیل به آن «عدسی» هم می‌گویند. وقتی آب را درون لیوان می‌ریزیم، آب و لیوان با هم مانند ذره‌بین عمل می‌کنند.', function(){ M.complete('glass', 330, 260); });
+        }, 2200);
+      });
+    });
+  }
+  gMv = labMover(K, gNode, {x:HOME, y:TABLE, bounds:[150, TABLE, 740, TABLE], label:'لیوان شیشه‌ای: روی نوشته‌های روزنامه بگذار',
+    move:function(x){ gx = x; drawGlass(); },
+    drop:function(x){ if(onPaper(x) && !lensOn){ gx = x; gMv.home(x, TABLE); if(step === 0) placed(); drawGlass(); return true; } return false; },
+    auto:function(){ if(step === 0) put(); else if(step === 2) setDist(gd + 25); }});
+  lMv = labMover(K, lNode, {x:HOME, y:300, bounds:[150, 150, 560, 380], label:'ذره‌بین: روی نوشته‌ها جابه‌جا کن',
+    move:function(x, y){ lx = x; ly = y; drawGlass(); }, drop:function(x, y){ lMv.home(x, y); return true; }, auto:function(){ lMv.place(lx > 330 ? 230 : 430, 280); }});
+  lNode.innerHTML = lensArt();
   function glassCard(){
-    setMode('paper'); drawPaper();
-    gCard = labCard(K, 'کاوشگری کتاب', 'نوشته‌های ریز روزنامه را بخوان. یک بار لیوان خالی، یک بار لیوان پر از آب و یک بار ذره‌بین روی نوشته‌ها بگذار. لیوان را دور و نزدیک هم کن.',
-      '<div class="ls-row">' + GV.slice(1).map(function(g){ return '<button type="button" class="btn small" data-g="' + g.id + '">' + g.n + '</button>'; }).join('') + '</div>' +
-      '<div class="bc-range"><span>نزدیک</span><input type="range" id="rb-gd" min="0" max="100" step="5" value="0" aria-label="دور و نزدیک کردن لیوان یا ذره‌بین از نوشته‌ها"><span>دور</span></div>' +
-      '<div class="ls-table-wrap">' + labTable('نوشته‌ها چگونه دیده شدند؟', ['', 'لیوان خالی', 'لیوان آب', 'ذره‌بین'], ['اندازه']) + '</div>');
-    gCard.n('۰ از ۳');
-    gCard.all('[data-g]').forEach(function(b){ b.onclick = function(){ gv = b.getAttribute('data-g'); SND.click(); drawPaper(); seen(); }; });
-    const r = gCard.$('#rb-gd'); r.oninput = function(){ gd = +r.value; rangeFill(r); drawPaper(); };
-  }
-  function seen(){
-    const col = {empty:0, water:1, lens:2}[gv];
-    if(gSeen[gv]) return; gSeen[gv] = true;
-    labCell(gCard.box, 0, col, gv === 'empty' ? 'معمولی' : 'بزرگ‌تر', gv === 'empty' ? '' : 'ok');
-    const n = Object.keys(gSeen).length; gCard.n(fa(n) + ' از ۳');
-    gCard.fb(gv === 'empty' ? 'با لیوان خالی نوشته‌ها تغییری نکردند.' : '✔ نوشته‌ها بزرگ‌تر دیده می‌شوند!', gv === 'empty' ? '' : 'ok');
-    if(n === 3) K.later(function(){ K.dockHide(gCard.box); gCard = null;
-      labAsk(K, 'نتیجه', 'از این آزمایش چه نتیجه‌ای می‌گیری؟', ['آب و لیوان با هم مانند ذره‌بین عمل می‌کنند و نوشته‌ها را بزرگ نشان می‌دهند', 'لیوان خالی هم نوشته‌ها را بزرگ می‌کند', 'ذره‌بین نوشته‌ها را کوچک می‌کند'], 0,
-        'ذره‌بین را از شیشه یا پلاستیک شفاف و به شکل عدس می‌سازند و به همین دلیل به آن «عدسی» هم می‌گویند. وقتی آب را درون لیوان می‌ریزیم، آب و لیوان با هم مانند ذره‌بین عمل می‌کنند.', function(){ M.complete('glass', 460, 190); });
-    }, 1600);
+    setMode('paper'); drawGlass();
+    gCard = labCard(K, 'کاوشگری کتاب', 'یک لیوان شیشه‌ای ساده را بردار و <b>روی نوشته‌های ریز روزنامه</b> بگذار (لیوان را بکش یا دکمه را بزن). بعد سعی کن نوشته‌ها را بخوانی.',
+      '<div class="ls-row">' + lsBtn('rb-gput', 'گذاشتن لیوان روی نوشته‌ها', 'check', 'teal') + lsBtn('rb-gfill', 'پر کردن لیوان از آب', 'rain') + lsBtn('rb-gfar', 'دورتر کردن لیوان', 'next') + lsBtn('rb-glens', 'برداشتن ذره‌بین', 'quiz') + '</div>' +
+      '<div class="bc-range"><span>نزدیک به روزنامه</span><input type="range" id="rb-gd" min="0" max="100" step="5" value="0" aria-label="دور و نزدیک کردن لیوان آب از نوشته‌ها"><span>دورتر</span></div>' +
+      '<div class="ls-table-wrap">' + labTable('نوشته‌ها چگونه دیده شدند؟', ['آزمایش', 'مشاهده'], ['لیوان خالی', 'لیوان پر از آب', 'لیوان آب، دورتر از نوشته‌ها', 'ذره‌بین']) + '</div>');
+    gCard.n('مرحلهٔ ۱ از ۴');
+    gCard.on('#rb-gput', put); gCard.on('#rb-gfill', fill); gCard.on('#rb-gfar', function(){ setDist(gd + 25); }); gCard.on('#rb-glens', takeLens);
+    const r = gCard.$('#rb-gd'); r.oninput = function(){ setDist(+r.value); };
   }
 
   /* ================= ۴. ذره‌بین نور را جمع می‌کند (کانون) ================= */
@@ -5212,7 +5319,7 @@ BENCH['rainbow'] = function(K){
      fact:'ذره‌های ریز آب نور خورشید را به رنگ‌های سازنده‌اش تجزیه می‌کنند و رنگین‌کمان به وجود می‌آید.'},
     {id:'prism', title:'تجزیهٔ نور', text:'در اتاق تاریک با آینهٔ درون ظرف آب، لولهٔ شفاف خودکار و منشور رنگ‌های نور را روی دیوار بینداز.', hint:'اسلایدر را آهسته حرکت بده تا نوارهای رنگی پررنگ شوند.',
      fact:'در آزمایشگاه نور را با «منشور» تجزیه می‌کنیم؛ یعنی رنگ‌های گوناگون آن را از هم جدا می‌کنیم.'},
-    {id:'glass', title:'لیوان آب و ذره‌بین', text:'نوشته‌های ریز روزنامه را با لیوان خالی، لیوان پر از آب و ذره‌بین ببین.', hint:'هر سه دکمه را امتحان کن و لیوان را دور و نزدیک کن.',
+    {id:'glass', title:'لیوان آب و ذره‌بین', text:'مثل کاوشگری کتاب، لیوان شیشه‌ای را روی نوشته‌های ریز روزنامه بگذار؛ یک بار خالی، یک بار پر از آب و دور و نزدیک؛ بعد نوشته‌ها را با ذره‌بین ببین.', hint:'به ترتیب: گذاشتن لیوان، پر کردن از آب، دورتر کردن، ذره‌بین.',
      fact:'آب و لیوان با هم مانند ذره‌بین (عدسی) عمل می‌کنند و نوشته‌ها را بزرگ نشان می‌دهند.'},
     {id:'focus', title:'کانون ذره‌بین', text:'با سه ذره‌بین نور خورشید را روی کاغذ جمع کن و فاصلهٔ نقطهٔ روشن را ثبت کن.', hint:'کوچک‌ترین نقطهٔ روشن را پیدا کن، بعد «ثبت فاصله» را بزن.',
      fact:'نقطه‌ای که ذره‌بین نور خورشید را در آن جمع می‌کند کانون عدسی است و در آن گرمای زیادی به وجود می‌آید.'}
