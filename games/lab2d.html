@@ -751,6 +751,22 @@ table.res select{background:var(--surface)!important;color:var(--ink)!important}
 .jt-row.done{background:color-mix(in oklab,#22c55e 9%,var(--surface))}
 .jt-row.flash{background:color-mix(in oklab,var(--amber) 20%,var(--surface))}
 .jt-row.shake{animation:shake .45s both}
+.lv-cup{cursor:grab}.lv-cup.lifted{cursor:grabbing}
+.lv-step{display:inline-flex;align-items:center;gap:.25rem}
+.lv-step button{width:1.9rem;height:1.9rem;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+.lv-step output{min-width:1.4rem;text-align:center;font-weight:900;color:var(--ink)}
+.lv-group{padding:.4rem .6rem;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:.8rem}
+.lv-group b{color:var(--ink)}
+.lv-group ul{margin:.2rem 0 0;padding-inline-start:1.1rem;color:var(--ink2)}
+.lv-panel-q p{margin:0 0 .4rem;font-weight:700;font-size:.85rem;color:var(--ink)}
+.lv-panel-q{display:none}
+@media (max-width:640px){.scene-q.lv-q{display:none}.lv-panel-q{display:block}}
+.wt-gleaf,.wt-stoma{cursor:pointer}
+#wt-pot~.wt-gleaf .lf{transition:transform .9s cubic-bezier(.3,1.2,.5,1)}
+.wt-gleaf:hover .blade,.wt-gleaf:focus-visible .blade{filter:brightness(1.12)}
+#er-rootrock{cursor:pointer}
+#er-rl,#er-rr{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-box:view-box}
+#am-glue .shake,#am-glue.shake{animation:svShake .45s both}
 #lab-finish:disabled{opacity:1;cursor:not-allowed;background:var(--surface-3);color:var(--ink2);box-shadow:none;border:1px dashed var(--line-2)}
 #lab-finish.ready{animation:finishGlow 1.8s ease-in-out infinite}
 @keyframes finishGlow{0%,100%{box-shadow:0 10px 24px -12px rgba(224,138,12,.8)}50%{box-shadow:0 0 0 6px rgba(245,158,11,.25),0 10px 30px -10px rgba(224,138,12,.9)}}
@@ -1373,15 +1389,15 @@ const ICONS = {
 
 const EXPS = [
   {id:'fossil', title:'فسیل و لایه‌های رسوبی', lesson:'درس ۴', color:'#e6c07b',
-   hint:'با قلم‌مو چهار فسیل پنهان را پیدا کن، آن‌ها را روی خط زمان بچین و کشف کن این‌جا روزی دریا بوده یا نه.'},
+   hint:'با قلم‌مو چهار فسیل را از لایه‌های رسوبی بیرون بیاور، قدیمی‌ترین را پیدا کن و کشف کن این‌جا روزی دریا بوده یا نه.'},
   {id:'lever', title:'اهرم و تعادل', lesson:'درس ۸', color:'#ffb547',
-   hint:'وزنه‌ها را روی الاکلنگ بچین تا تراز شود، بعد با دیلم سنگ ۶۰۰ نیوتنی را با زور کم بلند کن.'},
-  {id:'water-transfer', title:'انتقال آب در گیاه', lesson:'درس ۱۲', color:'#5cc8ff',
-   hint:'گل سفید را در آب رنگی بگذار، زمان را جلو ببر، درون ساقه را با ذره‌بین ببین و تعرق برگ‌ها را تماشا کن.'},
+   hint:'مثل کتاب، خط‌کش ۵۰ سانتی‌متری را روی پاک‌کن بگذار، با گیره‌های کاغذ متعادلش کن، جرم مدادتراش را پیدا کن و ابزارها را دسته‌بندی کن.'},
+  {id:'water-transfer', title:'از ریشه تا برگ', lesson:'درس ۱۲', color:'#5cc8ff',
+   hint:'گل سفید را در آب رنگی بگذار، آوندها و رگ‌برگ‌ها را ببین، روزنه‌های برگ تره را زیر میکروسکوپ پیدا کن و آزمایش وازلین را انجام بده.'},
   {id:'arm', title:'مدل بازو و مفصل', lesson:'درس ۵', color:'#ff7a9c',
-   hint:'لیوان را بالا بیاور، کار جفتی ماهیچه‌ها را کشف کن و نوع مفصل‌های شانه، آرنج و جمجمه را بشناس.'},
+   hint:'لیوان را بالا بیاور، ببین کدام ماهیچه کوتاه می‌شود، مفصل‌های دست را پیدا کن و ببین اگر جای مفصل چسب بزنیم چه می‌شود.'},
   {id:'erosion', title:'فرسایش خاک', lesson:'درس ۱۰', color:'#6ad06a',
-   hint:'باران تند را روی دامنهٔ لخت ببار، با نهال‌ها خاک را نجات بده و ببین یخ چطور سنگ را می‌شکند.'},
+   hint:'باران تند را روی زمین بی‌گیاه ببار، با نهال‌ها از خاک محافظت کن و ببین یخ و ریشهٔ گیاه چطور سنگ را می‌شکنند.'},
   {id:'hakim-gosh', title:'چشمِ حکیم — بازی بینایی', lesson:'درس ۶', color:'#8b5cf6',
    hint:'چهار مرحلهٔ بازی را انجام بده: آناتومی چشم، نور، مسیر دیدن و عدسی.'},
   {id:'hakim-goosh', title:'گوشِ حکیم — دو مرحلهٔ نخست', lesson:'درس ۶', color:'#5eead4',
@@ -1394,34 +1410,34 @@ const EXPS = [
 
 const QUESTIONS = {
   'fossil':[
-    {q:'فسیل چیست؟', opts:['بقایا یا اثر جانداری که میلیون‌ها سال پیش زندگی می‌کرده و در سنگ حفظ شده','سنگی که از گدازهٔ آتشفشان درست شده','نوعی کانی درخشان که در معدن پیدا می‌شود','استخوان جانوری که همین امسال مرده است'], a:0, expl:'فسیل بقایا یا اثر جانداران بسیار قدیمی است که در سنگ‌ها، به‌ویژه سنگ‌های رسوبی، حفظ شده است.'},
-    {q:'در کاوشگاه، سه‌لوبی در پایین‌ترین لایه و برگ سرخس در لایه‌ای بالاتر بود. کدام قدیمی‌تر است؟', opts:['سه‌لوبی، چون لایهٔ پایین‌تر زودتر ته‌نشین شده','سرخس، چون به سطح زمین نزدیک‌تر است','هر دو هم‌سن‌اند','از روی لایه‌ها نمی‌شود فهمید'], a:0, expl:'در لایه‌های دست‌نخورده، لایه‌های پایین‌تر زودتر ته‌نشین شده‌اند؛ پس فسیل‌هایشان قدیمی‌ترند.'},
-    {q:'فسیل‌ها بیشتر در کدام نوع سنگ پیدا می‌شوند؟', opts:['سنگ‌های رسوبی','سنگ‌های آتشفشانی','سنگ‌های قیمتی','در هیچ سنگی'], a:0, expl:'رسوب‌ها آرام‌آرام روی بقایای جانداران می‌نشینند و آن‌ها را حفظ می‌کنند؛ گرمای زیادِ آتشفشان فسیل را از بین می‌برد.'},
-    {q:'روی یک کوه، فسیل صدف و ماهی پیدا شده است. این نشان می‌دهد…', opts:['این منطقه زمانی زیر آب دریا بوده است','ماهی‌ها می‌توانستند از کوه بالا بروند','کسی صدف‌ها را آن‌جا جا گذاشته است','کوه از صدف ساخته شده است'], a:0, expl:'فسیل جانداران دریایی در خشکی نشان می‌دهد که آن‌جا روزگاری دریا بوده و بعدها خشکی شده است.'}
+    {q:'فسیل چیست؟', opts:['آثار و بقایای گیاهان و جانورانی که پس از سال‌ها به جا مانده است','سنگی که از گدازهٔ آتشفشان درست شده','نوعی کانی درخشان که در معدن پیدا می‌شود','استخوان جانوری که همین امسال مرده است'], a:0, expl:'به آثار و بقایای جانداران قدیمی که پس از سال‌ها به جا مانده‌اند، فسیل می‌گویند؛ مانند فسیل ماهی که در تبریز پیدا شده است.'},
+    {q:'در کاوشگاه، صدف در پایین‌ترین لایه و سرخس در لایه‌ای بالاتر بود. کدام قدیمی‌تر است؟', opts:['صدف، چون لایهٔ پایین‌تر زودتر ته‌نشین شده','سرخس، چون به سطح زمین نزدیک‌تر است','هر دو هم‌سن‌اند','از روی لایه‌ها نمی‌شود فهمید'], a:0, expl:'لایه‌های رسوبی روی هم ته‌نشین می‌شوند؛ پس فسیل لایهٔ پایین‌تر قدیمی‌تر است.'},
+    {q:'چرا از بیشتر جانوران قدیمی فقط استخوان، دندان یا صدف به جا مانده است؟', opts:['بخش‌های نرم بدن از بین می‌رود و بخش‌های سخت در لای گِل باقی می‌ماند','جانوران قدیمی بخش نرم نداشتند','بخش‌های نرم به سنگ آتشفشانی تبدیل شدند','دانشمندان بخش‌های نرم را دور ریخته‌اند'], a:0, expl:'پس از مرگ جاندار، بخش‌های نرم بدنش با گذشت زمان از بین می‌رود، امّا بخش‌های سخت مانند استخوان، دندان و صدف در لای گِل می‌مانند و فسیل می‌شوند.'},
+    {q:'روی یک کوه، فسیل صدف و ماهی پیدا شده است. این نشان می‌دهد…', opts:['این منطقه زمانی زیر آب دریا بوده است','ماهی‌ها می‌توانستند از کوه بالا بروند','کسی صدف‌ها را آن‌جا جا گذاشته است','کوه از صدف ساخته شده است'], a:0, expl:'از روی فسیل‌ها می‌فهمیم جانداران قدیمی کجا زندگی می‌کردند و خشکی‌ها و دریاها در گذشته چه شکلی داشتند.'}
   ],
   'lever':[
-    {q:'الاکلنگ وقتی تراز می‌شود که…', opts:['گشتاور دو طرف برابر باشد','دو طرف حتماً وزنهٔ یکسان داشته باشند','وزنه‌ها کنار تکیه‌گاه باشند','یک طرف خالی باشد'], a:0, expl:'تعادل اهرم به گشتاور بستگی دارد: وزن × فاصله از تکیه‌گاه در دو طرف باید برابر باشد.'},
-    {q:'سنگ ۴ کیلویی در فاصلهٔ ۲ از تکیه‌گاه است. وزنهٔ ۲ کیلویی را در چه فاصله‌ای بگذاریم تا الاکلنگ تراز شود؟', opts:['۴','۲','۱','۸'], a:0, expl:'گشتاور سمت سنگ ۴ × ۲ = ۸ است؛ پس سمت دیگر هم باید ۲ × ۴ = ۸ شود.'},
-    {q:'برای بلند کردن سنگ سنگین با دیلم، تکیه‌گاه را کجا بگذاریم تا نیروی کمتری لازم باشد؟', opts:['نزدیک سنگ','نزدیک دست خودمان','دقیقاً وسط دیلم','فرقی نمی‌کند'], a:0, expl:'وقتی تکیه‌گاه نزدیک بار است، بازوی نیرو بلندتر می‌شود و نیروی کمتری لازم است.'},
-    {q:'کدام وسیله یک اهرم است؟', opts:['قیچی','لیوان','توپ','کتاب'], a:0, expl:'قیچی، الاکلنگ، دیلم، دربازکن و فرغون نمونه‌هایی از اهرم‌اند.'}
+    {q:'دو لیوان در فاصلهٔ ۱۵ سانتی‌متری تکیه‌گاه‌اند و هر کدام ۴ گیره دارند. اگر گیره‌های لیوان چپ را دو برابر (۸ گیره) کنیم، چه می‌شود؟', opts:['خط‌کش به سمت لیوان چپ پایین می‌رود','خط‌کش به سمت لیوان راست پایین می‌رود','خط‌کش متعادل می‌ماند','خط‌کش از روی پاک‌کن بلند می‌شود'], a:0, expl:'وقتی فاصله‌ها برابرند، طرفی که جرم بیشتری دارد پایین می‌رود.'},
+    {q:'لیوان چپ ۸ گیره و لیوان راست ۴ گیره دارد. برای متعادل کردن خط‌کش بدون تغییر تعداد گیره‌ها چه کنیم؟', opts:['لیوان سنگین‌تر را به تکیه‌گاه نزدیک‌تر کنیم','لیوان سنگین‌تر را از تکیه‌گاه دورتر کنیم','هر دو لیوان را کنار هم بگذاریم','کاری نمی‌شود کرد'], a:0, expl:'در یک اهرم، هر چه جسم به تکیه‌گاه نزدیک‌تر شود، برای بلند کردن آن به نیروی کمتری نیاز است.'},
+    {q:'مدادتراش در یک لیوان با ۶ گیره در لیوان دیگر (در فاصلهٔ یکسان از تکیه‌گاه) متعادل شد. اگر هر گیره ۲ گرم باشد، جرم مدادتراش چند گرم است؟', opts:['۱۲ گرم','۶ گرم','۸ گرم','۳ گرم'], a:0, expl:'۶ گیره × ۲ گرم = ۱۲ گرم. با اهرم می‌توان جرم اجسام را اندازه گرفت.'},
+    {q:'در کدام ابزار «جسم بین تکیه‌گاه و نیرو» قرار دارد؟', opts:['فرغون','قیچی','منگنه','الاکلنگ'], a:0, expl:'در فرغون و دربازکن جسم بین تکیه‌گاه و نیروست؛ در قیچی و الاکلنگ تکیه‌گاه وسط است و در منگنه نیرو وسط است.'}
   ],
   'water-transfer':[
-    {q:'وقتی ساقهٔ گل سفید را در آب رنگی گذاشتیم، چرا گلبرگ‌ها رنگی شدند؟', opts:['آب رنگی از آوندهای ساقه بالا رفت و به گلبرگ‌ها رسید','رنگ از هوا روی گلبرگ‌ها نشست','گل خودش رنگ ساخت','نور چراغ گلبرگ‌ها را رنگی کرد'], a:0, expl:'آوند چوبی آب را از پایین ساقه تا برگ‌ها و گلبرگ‌ها بالا می‌برد؛ جوهر مسیر آب را نشان می‌دهد.'},
-    {q:'لوله‌های ریزی که در برش ساقه رنگی دیده شدند چه نام دارند؟', opts:['آوند چوبی','ریشهٔ فرعی','روزنهٔ برگ','گلبرگ'], a:0, expl:'آوندهای چوبی لوله‌های باریک ساقه‌اند که آب و مواد معدنی را بالا می‌برند.'},
-    {q:'چرا داخل کیسهٔ پلاستیکیِ روی برگ‌ها قطره‌های آب جمع شد؟', opts:['برگ‌ها از روزنه‌هایشان بخار آب بیرون دادند (تعرق)','باران روی کیسه بارید','کیسه از اول خیس بود','ریشه‌ها آب را به بیرون پاشیدند'], a:0, expl:'به خروج بخار آب از روزنه‌های برگ «تعرق» می‌گوییم؛ بخار روی دیوارهٔ کیسه به قطره تبدیل می‌شود.'},
-    {q:'وقتی نور و گرما بیشتر شود، تعرق گیاه چه تغییری می‌کند؟', opts:['بیشتر می‌شود','کمتر می‌شود','کاملاً متوقف می‌شود','هیچ تغییری نمی‌کند'], a:0, expl:'در نور و گرمای بیشتر، آب بیشتری از برگ‌ها بخار می‌شود؛ برای همین گیاهان در روزهای گرم آب بیشتری لازم دارند.'}
+    {q:'وقتی ساقهٔ گل سفید را در آب رنگی گذاشتیم، چرا گلبرگ‌ها رنگی شدند؟', opts:['آب رنگی از آوندهای ساقه بالا رفت و به گلبرگ‌ها رسید','رنگ از هوا روی گلبرگ‌ها نشست','گل خودش رنگ ساخت','نور گلبرگ‌ها را رنگی کرد'], a:0, expl:'آوندها لوله‌های باریکی هستند که آب و مواد حل‌شده را از ریشه به ساقه و برگ‌ها می‌برند.'},
+    {q:'رگ‌برگ‌ها در واقع چه هستند؟', opts:['آوندهایی که از ساقه وارد برگ شده‌اند','روزنه‌های برگ','تارهای کشندهٔ ریشه','ترک‌های روی برگ'], a:0, expl:'آوندها در برگ، رگ‌برگ‌ها را می‌سازند.'},
+    {q:'سوراخ‌های بسیار ریزی که روی هر دو سطح برگ دیده می‌شوند چه نام دارند؟', opts:['روزنه','آوند','تار کشنده','رگ‌برگ'], a:0, expl:'روی هر دو سطح برگ، سوراخ‌های بسیار ریزی به نام روزنه وجود دارد.'},
+    {q:'چرا برگ‌های شمعدانی که روی آن‌ها وازلین زده بودیم پژمرده شدند؟', opts:['وازلین روزنه‌ها را بست و برگ نتوانست تنفس کند','وازلین برگ را سوزاند','برگ‌ها آب زیادی گرفتند','وازلین آوندها را رنگی کرد'], a:0, expl:'گیاهان برای تنفس به هوا نیاز دارند؛ هوا از راه روزنه‌ها وارد برگ می‌شود و وازلین آن‌ها را می‌بندد.'}
   ],
   'arm':[
-    {q:'وقتی آرنج را خم می‌کنیم و لیوان را بالا می‌آوریم، کدام ماهیچه منقبض می‌شود؟', opts:['دوسر بازو (جلوی بازو)','سه‌سر بازو (پشت بازو)','ماهیچهٔ ساق پا','ماهیچهٔ شکم'], a:0, expl:'دوسر بازو کوتاه و ضخیم می‌شود و ساعد را بالا می‌کشد.'},
-    {q:'چرا ماهیچه‌های بازو جفت‌جفت و مخالف هم کار می‌کنند؟', opts:['چون ماهیچه‌ها فقط می‌توانند بکشند، نه هل بدهند','چون یک ماهیچه همیشه خسته است','چون استخوان‌ها خودشان حرکت می‌کنند','چون ماهیچه‌ها فقط هل می‌دهند'], a:0, expl:'هر ماهیچه فقط با منقبض شدن می‌کشد؛ برای برگرداندن حرکت، ماهیچهٔ مخالف لازم است.'},
-    {q:'شانه چه نوع مفصلی است؟', opts:['گوی و کاسه','لولایی','ثابت','بدون مفصل'], a:0, expl:'سر استخوان بازو مثل گوی در کاسهٔ شانه می‌چرخد و دست در همهٔ جهت‌ها حرکت می‌کند.'},
-    {q:'استخوان‌های جمجمه با چه نوع مفصلی به هم وصل شده‌اند؟', opts:['ثابت','لولایی','گوی و کاسه','چرخشی'], a:0, expl:'استخوان‌های جمجمه با درزهای محکم به هم چسبیده‌اند تا از مغز محافظت کنند و حرکت نمی‌کنند.'}
+    {q:'وقتی ساعد را خم می‌کنیم و لیوان را بالا می‌آوریم، کدام ماهیچه کوتاه می‌شود؟', opts:['ماهیچهٔ روی بازو','ماهیچهٔ پشت بازو','ماهیچهٔ ساق پا','ماهیچهٔ شکم'], a:0, expl:'ماهیچهٔ روی بازو کوتاه می‌شود و استخوان ساعد را می‌کشد و بالا می‌آورد.'},
+    {q:'ماهیچه‌ها چگونه استخوان‌ها را حرکت می‌دهند؟', opts:['کوتاه می‌شوند و استخوانی را که به آن وصل‌اند می‌کشند','استخوان را هل می‌دهند','دور استخوان می‌چرخند','استخوان را بزرگ‌تر می‌کنند'], a:0, expl:'ماهیچه‌ها به استخوان‌ها وصل‌اند؛ وقتی ماهیچه کوتاه می‌شود، استخوان را می‌کشد. برای راست کردن ساعد ماهیچهٔ پشت بازو کوتاه می‌شود.'},
+    {q:'به کدام بخش «مفصل» می‌گوییم؟', opts:['جایی که دو استخوان به هم وصل شده‌اند','وسط یک استخوان بلند','جایی که ماهیچه به پوست وصل است','داخل استخوان'], a:0, expl:'به جایی که دو استخوان به هم وصل شده‌اند مفصل می‌گوییم؛ مانند شانه، آرنج و مچ.'},
+    {q:'در مفصل، استخوان‌ها چگونه به هم وصل‌اند؟', opts:['با رشته‌های محکم، و بین آن‌ها غضروف هست','با چسب طبیعی، بدون هیچ چیز دیگری','با پوست','اصلاً به هم وصل نیستند'], a:0, expl:'استخوان‌ها در مفصل با رشته‌های محکمی به هم وصل شده‌اند و بین آن‌ها غضروف وجود دارد.'}
   ],
   'erosion':[
-    {q:'در آزمایش، کجا خاک بیشتری شسته شد؟', opts:['دامنهٔ پرشیب و بی‌گیاه زیر باران تند','دامنهٔ کم‌شیب پر از درخت','زمین صاف بدون باران','دامنهٔ پوشیده از چمن'], a:0, expl:'شیب زیاد، باران تند و نبودن گیاه، فرسایش خاک را بیشتر می‌کند.'},
-    {q:'نهال‌ها چگونه از خاک دامنه محافظت کردند؟', opts:['ریشه‌ها خاک را نگه داشتند و برگ‌ها ضربهٔ باران را گرفتند','نهال‌ها باران را متوقف کردند','نهال‌ها خاک را سنگی کردند','نهال‌ها آب رود را کم کردند'], a:0, expl:'ریشه‌ها مثل تور ذرات خاک را به هم می‌دوزند و پوشش گیاهی جلوی برخورد مستقیم قطره‌ها را می‌گیرد.'},
-    {q:'چرا رود پایین دامنه گِل‌آلود شد؟', opts:['آب باران خاکِ دامنه را با خود به رود برد','ماهی‌ها کف رود را کندند','خورشید آب رود را قهوه‌ای کرد','آب رود از زمین بیرون آمد'], a:0, expl:'خاکِ شسته‌شده همراه آب جاری به رود می‌رسد؛ فرسایش هم خاک را هدر می‌دهد و هم آب را گِل‌آلود می‌کند.'},
-    {q:'آب درون شکاف سنگ چگونه سنگ را خرد می‌کند؟', opts:['وقتی یخ می‌زند حجمش بیشتر می‌شود و شکاف را باز می‌کند','آب سنگ را در یک شب حل می‌کند','آب سنگ را داغ می‌کند','آب سنگ را سبک‌تر می‌کند'], a:0, expl:'آب با یخ زدن منبسط می‌شود؛ تکرار یخ‌زدن و آب‌شدن، شکاف را بزرگ و سنگ را خرد می‌کند.'}
+    {q:'در آزمایش، آب باران خاکِ کدام زمین را زودتر شست و با خود برد؟', opts:['زمینِ بی‌گیاه','زمینِ پوشیده از نهال','هر دو به یک اندازه','هیچ‌کدام'], a:0, expl:'در زمینی که گیاه ندارد، آب زودتر خاک را می‌شوید و با خود می‌برد.'},
+    {q:'به جابه‌جا شدن خاک به‌وسیلهٔ آب و باد چه می‌گوییم؟', opts:['فرسایش خاک','تشکیل خاک','ته‌نشینی','یخ‌زدگی'], a:0, expl:'با گذشت زمان، آب و باد مقداری از خاک را جابه‌جا می‌کنند؛ به این کار فرسایش خاک می‌گویند.'},
+    {q:'آب درون شکاف سنگ چگونه سنگ را می‌شکند؟', opts:['وقتی یخ می‌زند جای بیشتری می‌گیرد و به دو طرف سنگ فشار می‌آورد','آب سنگ را حل می‌کند','آب سنگ را داغ می‌کند','آب سنگ را سبک می‌کند'], a:0, expl:'یخ نسبت به آب جای بیشتری اشغال می‌کند؛ به همین دلیل به دو طرف سنگ فشار وارد می‌کند و آن را می‌شکند.'},
+    {q:'کدام کار فرسایش خاک را بیشتر می‌کند؟', opts:['قطع درختان','کاشتن نهال','پوشاندن خاک با گیاه','نگه داشتن گیاخاک'], a:0, expl:'قطع درختان، شخم زدن و چرای دام فرسایش خاک را بیشتر می‌کنند.'}
   ],
   'pulley':[
     {q:'قرقرهٔ ثابت چه فایده‌ای در بلند کردن اجسام دارد؟', opts:['جهت نیرو را تغییر می‌دهد تا با وزن بدن کشیدن آسان‌تر شود','نیروی لازم را نصف می‌کند','مسافت کشیدن طناب را کم می‌کند','وزن جسم را کاهش می‌دهد'], a:0, expl:'قرقرهٔ ثابت مقدار نیرو را کم نمی‌کند، اما جهت نیرو را تغییر می‌دهد تا با کشیدن طناب به سمت پایین و با کمک وزن بدن، جسم بالا برود.'},
@@ -1792,11 +1808,11 @@ BENCH['fossil'] = function(K){
     '<linearGradient id="fo-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc8ff" stop-opacity=".55"/><stop offset="1" stop-color="#1e6fb3" stop-opacity=".75"/></linearGradient>';
 
   const LAYERS = [
-    {name:'خاک سطحی', top:118, fill:'url(#fo-soil)'},
-    {name:'ماسه‌سنگ', top:172, fill:'url(#fo-sand)'},
-    {name:'شیل (سنگ رُسی)', top:262, fill:'url(#fo-shale)'},
-    {name:'سنگ آهک', top:352, fill:'url(#fo-lime)'},
-    {name:'سنگ کهن', top:442, fill:'url(#fo-slate)'}
+    {name:'خاک', top:118, fill:'url(#fo-soil)'},
+    {name:'لایهٔ رسوبی ۱', top:172, fill:'url(#fo-sand)'},
+    {name:'لایهٔ رسوبی ۲', top:262, fill:'url(#fo-shale)'},
+    {name:'لایهٔ رسوبی ۳', top:352, fill:'url(#fo-lime)'},
+    {name:'لایهٔ رسوبی ۴', top:442, fill:'url(#fo-slate)'}
   ];
   const wy = function(i, x){ return LAYERS[i].top + (i ? 5 * Math.sin(x / 85 + i * 1.7) + 3 * Math.sin(x / 37 + i) : 2 * Math.sin(x / 60)); };
   let s = '<rect width="800" height="140" fill="url(#fo-sky)"/>' +
@@ -1848,29 +1864,30 @@ BENCH['fossil'] = function(K){
     a += '<path d="M-44 -2 C-50 -22 -78 -20 -82 -2 C-80 14 -56 20 -44 4Z" ' + BONE + '/><circle cx="-66" cy="-6" r="5" fill="#8f6c3e"/><path d="M-82 2 l9 3" stroke="#8f6c3e" stroke-width="1.5"/>';
     return a;
   }
-  function ammoArt(){
-    let d = '';
-    for(let k = 0; k <= 140; k++){ const th = k / 140 * 4.5 * Math.PI, r = 2.4 * Math.exp(.2 * th); d += (k ? ' L' : 'M') + f1(r * Math.cos(th)) + ' ' + f1(r * Math.sin(th)); }
-    let a = '<circle r="41" ' + BONE + '/><path d="' + d + '" fill="none" stroke="#8f6c3e" stroke-width="2"/>';
-    for(let k = 14; k < 140; k += 5){
-      const th = k / 140 * 4.5 * Math.PI, r1 = 2.4 * Math.exp(.2 * th), r0 = 2.4 * Math.exp(.2 * (th - 2 * Math.PI));
-      a += '<path d="M' + f1(r0 * Math.cos(th)) + ' ' + f1(r0 * Math.sin(th)) + ' L' + f1(r1 * Math.cos(th)) + ' ' + f1(r1 * Math.sin(th)) + '" stroke="#b08a57" stroke-width="1.1"/>';
+  function shellArt(){
+    let a = '<path d="M-12 30 h24 l-3 10 h-18z" ' + BONE + '/>';
+    a += '<path d="M0 34 L-44 -2 Q-40 -38 0 -42 Q40 -38 44 -2Z" ' + BONE + '/>';
+    for(let i = 0; i <= 8; i++){
+      const t = i / 8, ang = Math.PI * (1.08 + t * .84), ex = Math.cos(ang) * 42, ey = Math.sin(ang) * 40;
+      a += '<path d="M0 32 L' + f1(ex) + ' ' + f1(ey) + '" stroke="#8f6c3e" stroke-width="1.4"/>';
     }
+    a += '<path d="M-30 -8 Q0 -22 30 -8 M-20 10 Q0 2 20 10" stroke="#b08a57" stroke-width="1.1" fill="none"/>';
     return a;
   }
-  function triloArt(){
-    let a = '<path d="M-36 -26 Q0 -66 36 -26 Q22 -18 0 -18 Q-22 -18 -36 -26Z" ' + BONE + '/>';
-    a += '<path d="M-30 -18 Q-36 14 -16 52 Q0 60 16 52 Q36 14 30 -18Z" ' + BONE + '/>';
-    for(let i = 0; i < 8; i++){ const y = -10 + i * 7.6, w = 29 - i * 1.6; a += '<path d="M' + f1(-w) + ' ' + f1(y) + ' Q0 ' + f1(y + 4) + ' ' + f1(w) + ' ' + f1(y) + '" stroke="#8f6c3e" stroke-width="1.2" fill="none"/>'; }
-    a += '<path d="M-9 -18 Q-11 16 -5 52 M9 -18 Q11 16 5 52" stroke="#8f6c3e" stroke-width="1.6" fill="none"/>';
-    a += '<path d="M-20 -32 q4 -5 8 0 M12 -32 q4 -5 8 0" stroke="#8f6c3e" stroke-width="2" fill="none"/><path d="M-14 -44 Q0 -54 14 -44 Q0 -36 -14 -44Z" fill="#ead9b3" stroke="#8f6c3e" stroke-width="1"/>';
+  function footArt(){
+    const P = 'fill="#cdb48a" stroke="#7a5a30" stroke-width="1.8"';
+    let a = '<ellipse cx="0" cy="18" rx="22" ry="20" ' + P + '/>';
+    a += '<path d="M-8 6 Q-30 -14 -34 -38 Q-26 -40 -18 -30 Q-8 -14 2 2Z" ' + P + '/>';
+    a += '<path d="M-6 2 Q-4 -26 0 -46 Q8 -46 8 -26 Q8 -8 6 4Z" ' + P + '/>';
+    a += '<path d="M6 6 Q26 -14 34 -38 Q26 -42 18 -30 Q8 -14 -2 2Z" ' + P + '/>';
+    a += '<path d="M-31 -38 l-4 -7 M2 -46 l0 -8 M31 -38 l4 -7" stroke="#7a5a30" stroke-width="3" stroke-linecap="round"/>';
     return a;
   }
   const FOSSILS = [
-    {id:'trilo', name:'سه‌لوبی (تریلوبیت)', layer:4, x:560, y:502, w:76, h:118, age:0, sea:true, art:triloArt, info:'سه‌لوبی‌ها بندپایانی دریایی بودند که بیش از ۲۵۰ میلیون سال پیش منقرض شدند.'},
-    {id:'ammo', name:'آمونیت (صدف مارپیچ)', layer:3, x:212, y:398, w:86, h:86, age:1, sea:true, art:ammoArt, info:'آمونیت جانوری دریایی با صدف مارپیچ بود؛ خویشاوند امروزیِ او ناتیلوس است.'},
-    {id:'fish', name:'اسکلت ماهی', layer:2, x:500, y:306, w:166, h:50, age:2, sea:true, art:fishArt, info:'ماهی‌ها در آب زندگی می‌کنند؛ این اسکلت در گِل کف دریا مدفون شده است.'},
-    {id:'fern', name:'برگ سرخس', layer:1, x:262, y:216, w:156, h:62, age:3, sea:false, art:fernArt, info:'سرخس گیاهی است که روی خشکی و جاهای مرطوب می‌روید.'}
+    {id:'shell', name:'صدف', layer:4, x:560, y:500, w:92, h:84, age:0, sea:true, art:shellArt, info:'صدف بخش سخت بدن یک جانور دریایی است. بخش‌های سخت مانند صدف، استخوان و دندان در لای گِل باقی می‌مانند و فسیل می‌شوند.'},
+    {id:'fish', name:'اسکلت ماهی', layer:3, x:212, y:398, w:166, h:50, age:1, sea:true, art:fishArt, info:'بخش‌های نرم بدن این ماهی از بین رفته و فقط استخوان‌هایش در گِل کف دریا مانده است. در تبریز هم فسیل ماهی پیدا شده است.'},
+    {id:'foot', name:'ردّ پای دایناسور', layer:2, x:520, y:306, w:86, h:96, age:2, sea:false, art:footArt, info:'دایناسورها خزندگان بزرگی بودند که حدود ۶۵ میلیون سال پیش از بین رفتند. ردّ پای دایناسور در معدن زغال‌سنگ کرمان هم پیدا شده است؛ از روی ردّ پا می‌شود به اندازه و ویژگی‌های جانور پی برد.'},
+    {id:'fern', name:'برگ سرخس', layer:1, x:262, y:216, w:156, h:62, age:3, sea:false, art:fernArt, info:'سرخس گیاهی است که روی خشکی می‌روید؛ فسیل گیاه نشان می‌دهد این‌جا روزگاری خشکی بوده است.'}
   ];
   const revealG = K.g({mask:'url(#fo-reveal)', id:'fo-fossils'});
   const holesA = svg.querySelector('#fo-holes-a'), holesB = svg.querySelector('#fo-holes-b');
@@ -1932,7 +1949,7 @@ BENCH['fossil'] = function(K){
   svg.addEventListener('pointerleave', function(){ cursor.setAttribute('opacity', '0'); });
 
   /* ---- مأموریت ۲ و ۳: لمس فسیل‌ها ---- */
-  let orderIdx = 0; const seaPicked = {};
+  let orderIdx = 0; const seaPicked = {}; const SEA_N = FOSSILS.filter(function(G){ return G.sea; }).length;
   function badge(F, txt, col){
     const b = K.add(F.node, '<g class="fo-badge pop" transform="translate(' + f1(-F.w / 2 + 4) + ' ' + f1(-F.h / 2 + 6) + ')"><circle r="14" fill="' + col + '" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">' + txt + '</text></g>');
     return b;
@@ -1944,25 +1961,33 @@ BENCH['fossil'] = function(K){
       if(F === want){
         orderIdx++; badge(F, fa(orderIdx), '#7c4dff'); SND.correct();
         F.node.setAttribute('aria-label', F.name + ' — شمارهٔ ' + fa(orderIdx) + ' در خط زمان');
-        if(orderIdx === FOSSILS.length) M.complete('order', 120, 300);
+        if(orderIdx === FOSSILS.length){ M.complete('order', 120, 300); K.later(askHard, 900); }
         else K.say('درست! «' + F.name + '» شمارهٔ ' + fa(orderIdx) + ' است. حالا فسیل قدیمی‌ترِ بعدی را پیدا کن.');
       } else if(F.age < orderIdx){
         K.say('این فسیل را قبلاً شماره زده‌ای. فسیل بعدی را انتخاب کن.');
       } else { SND.wrong(); shake(F); K.say('هنوز نه! یادت باشد: لایه‌ای که پایین‌تر است، قدیمی‌تر است. از پایین‌ترین لایه شروع کن.'); }
       return;
     }
+    if(!M.isDone('hard')){ K.say('اول به پرسش حکیم روی صحنه جواب بده: چرا از ماهی فقط استخوان مانده است؟'); return; }
     if(!M.isDone('sea')){
       if(seaPicked[F.id]){ K.say('این یکی را قبلاً انتخاب کرده‌ای.'); return; }
       if(F.sea){
         seaPicked[F.id] = true; badge(F, '≈', '#1e88e5'); SND.correct();
         const n = Object.keys(seaPicked).length;
-        if(n === 3){ M.complete('sea', 400, 300); seaRise(); }
-        else K.say('درست! «' + F.name + '» جانداری دریایی بود. ' + fa(3 - n) + ' فسیل دریایی دیگر مانده.');
-      } else { SND.wrong(); shake(F); K.say('سرخس گیاه خشکی است؛ در دریا زندگی نمی‌کرد. دنبال جانداران آبزی بگرد.'); }
+        if(n === SEA_N){ M.complete('sea', 400, 300); seaRise(); }
+        else K.say('درست! «' + F.name + '» جانداری دریایی بود. ' + fa(SEA_N - n) + ' فسیل دریایی دیگر مانده.');
+      } else { SND.wrong(); shake(F); K.say(F.id === 'fern' ? 'سرخس گیاهی است که روی خشکی می‌روید؛ در دریا زندگی نمی‌کرد.' : 'دایناسور روی خشکی راه می‌رفت؛ ردّ پایش روی گِلِ نرمِ خشکی مانده است.'); }
       return;
     }
     K.say(F.name + ': ' + F.info);
   }
+  const qBox = el('div', 'scene-q');
+  qBox.innerHTML = '<p>از ماهی فقط <b>استخوان‌ها</b> مانده است. بقیهٔ بدن ماهی چه شد؟</p><div class="btn-row"><button type="button" class="btn small" data-a="0">ماهی از اول فقط استخوان داشت</button><button type="button" class="btn small" data-a="1">بخش‌های نرم بدن از بین رفت و بخش‌های سخت ماند</button><button type="button" class="btn small" data-a="2">استخوان‌ها بعداً در سنگ رشد کردند</button></div>';
+  qBox.querySelectorAll('button').forEach(function(b){ b.onclick = function(){
+    if(b.getAttribute('data-a') === '1'){ SND.correct(); qBox.remove(); M.complete('hard', 212, 398); }
+    else { SND.wrong(); b.disabled = true; K.say('نه! دانشمندان می‌گویند بخش‌های نرم بدن با گذشت زمان از بین می‌رود. دوباره فکر کن.'); }
+  }; });
+  function askHard(){ if(!M.isDone('hard')){ K.host.appendChild(qBox); K.say('حکیم می‌پرسد: از ماهی فقط استخوان‌ها مانده است؛ بقیهٔ بدنش چه شد؟'); } }
   function seaRise(){
     const wave = svg.querySelector('#fo-seawave');
     const t0 = performance.now(), dur = reducedMotion() ? 1 : 4200;
@@ -1988,7 +2013,7 @@ BENCH['fossil'] = function(K){
     if(!F){ K.say('همهٔ فسیل‌ها پیدا شده‌اند!'); return; }
     if(sweeping) return;
     sweeping = true;
-    K.say('چراغک دارد با احتیاط روی «لایهٔ ' + LAYERS[F.layer].name + '» قلم‌مو می‌کشد…');
+    K.say('چراغک دارد با احتیاط روی «' + LAYERS[F.layer].name + '» قلم‌مو می‌کشد…');
     const pts = [];
     for(let j = 0; j < 4; j++) for(let i = 0; i <= 6; i++){ const ii = j % 2 ? 6 - i : i; pts.push([F.x - F.w * .5 + ii * F.w / 6, F.y - F.h * .42 + j * F.h * .84 / 3]); }
     let k = 0;
@@ -1998,246 +2023,317 @@ BENCH['fossil'] = function(K){
     }, reducedMotion() ? 1 : 45);
     K.timers.push(iv);
   }, 'ghost');
-  obsBox(tools, 'روی لایه‌ها قلم‌مو بکش تا گرد و خاک کنار برود. در هر لایهٔ سنگی یک فسیل پنهان است. فسیل‌ها را که پیدا کردی، می‌توانی آن‌ها را روی صحنه لمس کنی.', 'info');
+  obsBox(tools, 'روی لایه‌ها قلم‌مو بکش تا گرد و خاک کنار برود. زمین‌شناسان هم لایه‌های رسوبی را با دقت می‌کَنند تا آثار جانداران سالم بیرون بیاید. در هر لایهٔ رسوبی یک فسیل پنهان است. فسیل‌ها را که پیدا کردی، می‌توانی آن‌ها را روی صحنه لمس کنی.', 'info');
   const M = makeMissions(K, [
-    {id:'dig', title:'کاوش با قلم‌مو', text:'روی لایه‌ها قلم‌مو بکش و هر ۴ فسیل پنهان را پیدا کن.', hint:'آرام روی همهٔ لایه‌های سنگی قلم‌مو بکش؛ در هر کدام یک فسیل است. اگر گیر کردی، «کمک چراغک» را بزن.', fact:'فسیل‌ها بیشتر در سنگ‌های رسوبی پیدا می‌شوند؛ رسوب‌ها بقایای جانداران را می‌پوشانند و حفظ می‌کنند.'},
-    {id:'order', title:'خط زمان فسیل‌ها', text:'فسیل‌ها را به ترتیب از قدیمی‌ترین تا جدیدترین لمس کن.', hint:'لایه‌ای که پایین‌تر است زودتر ته‌نشین شده؛ پس فسیلِ پایین‌ترین لایه قدیمی‌ترین است.', fact:'در لایه‌های دست‌نخوردهٔ رسوبی، هر لایه از لایهٔ روی خودش قدیمی‌تر است؛ پس فسیل‌های پایین‌تر قدیمی‌ترند.'},
-    {id:'sea', title:'این‌جا روزی دریا بود؟', text:'فسیل هر سه جانداری را که در دریا زندگی می‌کردند لمس کن.', hint:'سه‌لوبی، آمونیت و ماهی در آب زندگی می‌کردند؛ سرخس گیاه خشکی است.', fact:'پیدا شدن فسیل جانداران دریایی در خشکی نشان می‌دهد که این منطقه زمانی زیر آب دریا بوده است.'}
+    {id:'dig', title:'کاوش با قلم‌مو', text:'مثل زمین‌شناسان، روی لایه‌های رسوبی قلم‌مو بکش و هر ۴ فسیل پنهان را پیدا کن.', hint:'آرام روی همهٔ لایه‌های رسوبی قلم‌مو بکش؛ در هر کدام یک فسیل است. اگر گیر کردی، «کمک چراغک» را بزن.', fact:'به آثار و بقایای گیاهان و جانورانی که پس از سال‌ها به جا مانده، فسیل می‌گویند. زمین‌شناسان لایه‌های رسوبی را با دقت می‌کَنند تا فسیل‌ها سالم بیرون بیایند.'},
+    {id:'order', title:'کدام قدیمی‌تر است؟', text:'فسیل‌ها را به ترتیب از قدیمی‌ترین تا جدیدترین لمس کن.', hint:'لایه‌ای که پایین‌تر است زودتر ته‌نشین شده؛ پس فسیلِ پایین‌ترین لایه قدیمی‌ترین است.', fact:'لایه‌های رسوبی روی هم ته‌نشین می‌شوند؛ پس بقایای جانداری که در لایهٔ پایین‌تر است، قدیمی‌تر است.'},
+    {id:'hard', title:'چرا فقط استخوان؟', text:'به پرسش حکیم جواب بده: چرا از ماهی فقط استخوان‌هایش مانده است؟', hint:'به بخش‌های نرم و سخت بدن فکر کن؛ کدام زودتر از بین می‌رود؟', fact:'وقتی جانداری می‌میرد، بخش‌های نرم بدنش با گذشت زمان از بین می‌رود؛ امّا بخش‌های سخت مانند استخوان، دندان و صدف در لای گِل باقی می‌مانند.'},
+    {id:'sea', title:'این‌جا روزی دریا بود؟', text:'فسیل جاندارانی را که در دریا زندگی می‌کردند لمس کن.', hint:'صدف و ماهی در دریا زندگی می‌کردند؛ سرخس گیاه خشکی است و دایناسور روی خشکی راه می‌رفت.', fact:'دانشمندان از روی فسیل‌ها می‌فهمند جانداران قدیمی کجا زندگی می‌کردند و خشکی‌ها و دریاهای زمین در گذشته چه شکلی داشتند. فسیل صدف و ماهی در خشکی نشان می‌دهد این‌جا روزگاری دریا بوده است.'}
   ]);
   return {};
 };
 
-/* ---------- ۲) الاکلنگ حکیم: اهرم و تعادل ---------- */
+/* ---------- ۲) خط‌کش روی پاک‌کن: اهرم (درس ۸) ---------- */
 BENCH['lever'] = function(K){
   const svg = K.svg;
   K.defs.innerHTML =
-    '<linearGradient id="lv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad8f7"/><stop offset="1" stop-color="#eaf8ff"/></linearGradient>' +
-    '<linearGradient id="lv-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a65a"/><stop offset="1" stop-color="#b56a26"/></linearGradient>' +
-    '<linearGradient id="lv-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7e8da3"/><stop offset="1" stop-color="#465469"/></linearGradient>' +
-    '<linearGradient id="lv-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7d1dc"/><stop offset="1" stop-color="#6c7a8b"/></linearGradient>' +
-    '<radialGradient id="lv-rock" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b4aca2"/><stop offset="1" stop-color="#6e655c"/></radialGradient>' +
+    '<linearGradient id="lv-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff1fb"/><stop offset="1" stop-color="#f6fbff"/></linearGradient>' +
+    '<linearGradient id="lv-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d79a5c"/><stop offset="1" stop-color="#a8682f"/></linearGradient>' +
+    '<linearGradient id="lv-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8dc"/><stop offset="1" stop-color="#f1d98c"/></linearGradient>' +
+    '<linearGradient id="lv-cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset=".5" stop-color="rgba(255,255,255,.92)"/><stop offset="1" stop-color="rgba(220,235,248,.6)"/></linearGradient>' +
+    '<linearGradient id="lv-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient>' +
     '<filter id="lv-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1b2a3a" flood-opacity=".28"/></filter>';
-  /* پس‌زمینهٔ پارک */
-  K.add(svg, '<g id="lv-bg"><rect width="800" height="560" fill="url(#lv-sky)"/>' +
-    '<g fill="#fff" opacity=".92"><ellipse cx="130" cy="70" rx="46" ry="15"/><ellipse cx="160" cy="60" rx="30" ry="17"/><ellipse cx="610" cy="54" rx="40" ry="13"/><ellipse cx="640" cy="46" rx="24" ry="14"/></g>' +
-    '<path d="M0 360 Q120 320 240 352 T480 344 T800 340 V560 H0Z" fill="#bfe3a8"/>' +
-    '<g><rect x="56" y="250" width="12" height="110" fill="#8b5a2b"/><circle cx="62" cy="236" r="44" fill="#5fb85a"/><circle cx="34" cy="262" r="28" fill="#4fa34b"/><circle cx="92" cy="258" r="30" fill="#6cc466"/></g>' +
-    '<g><rect x="726" y="266" width="10" height="94" fill="#8b5a2b"/><circle cx="731" cy="254" r="36" fill="#6cc466"/><circle cx="752" cy="276" r="22" fill="#4fa34b"/></g>' +
-    '<path d="M0 452 H800 V560 H0Z" fill="#8fcf72"/><path d="M0 452 H800" stroke="#6fb456" stroke-width="3"/></g>');
+  /* کلاس درس: دیوار، تخته، میز */
+  K.add(svg, '<g id="lv-bg"><rect width="800" height="560" fill="url(#lv-wall)"/>' +
+    '<rect x="40" y="34" width="190" height="120" rx="10" fill="#2f5d50" stroke="#8b5a2b" stroke-width="6"/><path d="M62 70 h70 M62 92 h110 M62 114 h54" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/>' +
+    '<g transform="translate(700 70)"><circle r="30" fill="#fff" stroke="#94a3b8" stroke-width="4"/><path d="M0 0 V-18 M0 0 L12 6" stroke="#334155" stroke-width="3" stroke-linecap="round"/></g>' +
+    '<rect x="0" y="392" width="800" height="168" fill="url(#lv-table)"/><path d="M0 392 H800" stroke="#7c4a1e" stroke-width="3"/>' +
+    '<path d="M0 430 H800 M0 480 H800 M0 530 H800" stroke="rgba(124,74,30,.25)" stroke-width="2"/></g>');
 
-  /* ======== حالت ۱: الاکلنگ ======== */
-  const PX = 400, PY = 372, SP = 58;
-  const modeA = K.g({id:'lv-seesaw'});
-  K.add(modeA, '<g id="lv-board" filter="url(#lv-sh)"><rect x="262" y="22" width="276" height="74" rx="18" fill="rgba(255,255,255,.93)" stroke="rgba(15,34,56,.12)"/>' +
-    '<text x="520" y="47" text-anchor="start" font-size="13" font-weight="800" fill="#2c3f5c">گشتاور چپ</text><text text-anchor="end" x="280" y="47" font-size="13" font-weight="800" fill="#2c3f5c">گشتاور راست</text>' +
-    '<text id="lv-tl" x="520" y="78" text-anchor="start" font-size="20" font-weight="900" fill="#c2410c">۰</text><text text-anchor="end" id="lv-tr" x="280" y="78" font-size="20" font-weight="900" fill="#1d4ed8">۰</text>' +
-    '<rect id="lv-stb" x="356" y="56" width="88" height="28" rx="14" fill="#fde68a"/><text id="lv-st" x="400" y="75" text-anchor="middle" font-size="12.5" font-weight="900" fill="#7c4a03">نامتعادل</text></g>');
-  K.add(modeA, '<g><path d="M' + (PX - 46) + ' 452 L' + PX + ' ' + (PY + 6) + ' L' + (PX + 46) + ' 452Z" fill="url(#lv-metal)"/><circle cx="' + PX + '" cy="' + (PY + 6) + '" r="9" fill="#2b3647"/><circle cx="' + PX + '" cy="' + (PY + 6) + '" r="3.5" fill="#c7d1dc"/><ellipse cx="' + PX + '" cy="456" rx="70" ry="8" fill="rgba(0,0,0,.13)"/></g>');
+  /* ======== حالت ۱: خط‌کش روی پاک‌کن ======== */
+  const PX = 400, PY = 318, SP = 12, DS = [5, 10, 15, 20, 25];
+  const modeA = K.g({id:'lv-ruler-mode'});
+  K.add(modeA, '<g id="lv-board" filter="url(#lv-sh)"><rect x="200" y="176" width="400" height="58" rx="16" fill="rgba(255,255,255,.94)" stroke="rgba(15,34,56,.12)"/>' +
+    '<text id="lv-tl" x="300" y="200" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">لیوان چپ</text>' +
+    '<text id="lv-tr" x="500" y="200" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">لیوان راست</text>' +
+    '<rect id="lv-stb" x="344" y="206" width="112" height="22" rx="11" fill="#fde68a"/><text id="lv-st" x="400" y="222" text-anchor="middle" font-size="12" font-weight="900" fill="#7c4a03">نامتعادل</text></g>');
+  /* پاک‌کن = تکیه‌گاه */
+  K.add(modeA, '<g id="lv-eraser" filter="url(#lv-sh)"><rect x="370" y="325" width="60" height="67" rx="8" fill="#f9a8d4" stroke="#be185d" stroke-width="1.5"/><rect x="370" y="356" width="60" height="36" rx="0" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5"/>' +
+    '<text x="400" y="380" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">پاک‌کن</text></g>' +
+    '<g pointer-events="none"><path d="M436 374 h34" stroke="#dc2626" stroke-width="2"/><circle cx="436" cy="374" r="4" fill="#dc2626"/><text x="500" y="379" text-anchor="middle" font-size="12" font-weight="900" fill="#b91c1c">تکیه‌گاه</text></g>');
   const beam = K.g({id:'lv-beam'}, modeA);
-  let bs = '<rect x="' + (PX - 330) + '" y="' + (PY - 8) + '" width="660" height="16" rx="8" fill="url(#lv-wood)" stroke="#8a4f17" stroke-width="1.5"/>';
-  for(let side = -1; side <= 1; side += 2) for(let d = 1; d <= 5; d++){
-    const x = PX + side * d * SP;
-    bs += '<g class="lv-peg"><circle cx="' + x + '" cy="' + PY + '" r="5.5" fill="#fff6e6" stroke="#8a4f17" stroke-width="1.5"/><text x="' + x + '" y="' + (PY + 28) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#5b3510">' + fa(d) + '</text></g>';
+  let rs = '<rect x="' + (PX - 300) + '" y="' + (PY - 7) + '" width="600" height="14" rx="3" fill="url(#lv-ruler)" stroke="#a16207" stroke-width="1.3"/>';
+  for(let c = 0; c <= 50; c++){
+    const x = PX - 300 + c * SP, big = c % 5 === 0;
+    rs += '<path d="M' + x + ' ' + (PY - 7) + ' v' + (big ? 7 : 4) + '" stroke="#854d0e" stroke-width="' + (big ? 1.4 : .8) + '"/>';
   }
-  bs += '<g transform="translate(' + PX + ' ' + (PY - 18) + ')"><rect x="-26" y="-7" width="52" height="14" rx="7" fill="#e0f2fe" stroke="#64748b" stroke-width="1.3"/><circle id="lv-bubble" cx="0" cy="0" r="4.6" fill="#22c55e" stroke="#15803d"/><path d="M-6 -7 V7 M6 -7 V7" stroke="#64748b" stroke-width="1"/></g>';
-  K.add(beam, bs);
-  const onBeam = K.g({id:'lv-onbeam'}, beam);
-  const trayG = K.g({id:'lv-tray'}, modeA);
-  K.add(trayG, '<rect x="470" y="478" width="300" height="66" rx="16" fill="rgba(255,255,255,.55)" stroke="rgba(15,34,56,.18)" stroke-dasharray="6 5"/><text x="760" y="472" text-anchor="start" font-size="12" font-weight="800" fill="#2c5a1e">سینی وزنه‌ها</text>');
-  const dragLayer = K.g({id:'lv-drag'}, modeA);
-  const BLOCKS = [
-    {id:'rock', m:4, fixed:true, side:-1, d:2, color:'#8b7d6b', name:'سنگ ۴ کیلویی حکیم'},
-    {id:'k1', m:1, color:'#f59e0b', name:'وزنهٔ ۱ کیلویی نارنجی'},
-    {id:'k2a', m:2, color:'#14b8a6', name:'وزنهٔ ۲ کیلویی سبزآبی'},
-    {id:'k2b', m:2, color:'#3b82f6', name:'وزنهٔ ۲ کیلویی آبی'},
-    {id:'k3', m:3, color:'#e11d48', name:'وزنهٔ ۳ کیلویی قرمز'}
-  ];
-  const TRAY_X = {k1:735, k2a:672, k2b:604, k3:526};
-  BLOCKS.forEach(function(b){
-    b.w = 30 + b.m * 7; b.h = 24 + b.m * 6;
-    if(!b.fixed){ b.side = 0; b.d = 0; }
-    const face = '<circle cx="' + f1(-b.w * .2) + '" cy="' + f1(-b.h * .1) + '" r="2.4" fill="#1f2937"/><circle cx="' + f1(b.w * .2) + '" cy="' + f1(-b.h * .1) + '" r="2.4" fill="#1f2937"/><path d="M' + f1(-b.w * .14) + ' ' + f1(b.h * .12) + ' q' + f1(b.w * .14) + ' 6 ' + f1(b.w * .28) + ' 0" stroke="#1f2937" stroke-width="2" fill="none" stroke-linecap="round"/>';
-    const body = b.fixed
-      ? '<path d="M' + f1(-b.w / 2) + ' ' + f1(b.h / 2) + ' Q' + f1(-b.w / 2 - 4) + ' ' + f1(-b.h / 3) + ' ' + f1(-b.w / 5) + ' ' + f1(-b.h / 2) + ' Q' + f1(b.w / 3) + ' ' + f1(-b.h / 2 - 5) + ' ' + f1(b.w / 2) + ' ' + f1(-b.h / 6) + ' Q' + f1(b.w / 2 + 3) + ' ' + f1(b.h / 3) + ' ' + f1(b.w / 2) + ' ' + f1(b.h / 2) + 'Z" fill="url(#lv-rock)" stroke="#4b443d" stroke-width="1.5"/>'
-      : '<rect x="' + f1(-b.w / 2) + '" y="' + f1(-b.h / 2) + '" width="' + b.w + '" height="' + b.h + '" rx="7" fill="' + b.color + '" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><rect x="' + f1(-b.w / 2 + 4) + '" y="' + f1(-b.h / 2 + 3) + '" width="' + f1(b.w - 8) + '" height="5" rx="2.5" fill="rgba(255,255,255,.35)"/>';
-    const lab = '<text y="' + f1(b.h / 2 - 5) + '" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">' + fa(b.m) + ' کیلو</text>';
-    b.node = K.add(trayG, '<g class="lv-block' + (b.fixed ? ' fixed' : '') + '" filter="url(#lv-sh)">' + body + face + lab + (b.fixed ? '<g transform="translate(' + f1(b.w / 2 - 2) + ' ' + f1(-b.h / 2) + ')"><circle r="8" fill="#334155"/><path d="M-3 -1 v-2 a3 3 0 0 1 6 0 v2 M-4 -1 h8 v5 h-8z" fill="none" stroke="#fff" stroke-width="1.4"/></g>' : '') + '</g>');
+  DS.forEach(function(d){
+    [-1, 1].forEach(function(sd){
+      const x = PX + sd * d * SP;
+      rs += '<text x="' + x + '" y="' + (PY + 27) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">' + fa(d) + '</text>';
+    });
   });
-  let theta = 0, vel = 0;
-  function sideBlocks(side){ return BLOCKS.filter(function(b){ return b.side === side; }); }
-  function torque(side){ return sideBlocks(side).reduce(function(a, b){ return a + b.m * b.d; }, 0); }
+  rs += '<text x="' + PX + '" y="' + (PY + 27) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#b91c1c">۰</text>';
+  K.add(beam, rs);
+  const cupsG = K.g({id:'lv-cups'}, beam);
+  K.add(modeA, '<text x="' + PX + '" y="420" text-anchor="middle" font-size="12" font-weight="800" fill="#fff7ed" pointer-events="none">عددهای خط‌کش: فاصله از تکیه‌گاه (سانتی‌متر)</text>');
+
+  const OBJ = {
+    clip:{name:'گیرهٔ کاغذ', m:0},
+    sharp:{name:'مدادتراش', m:6},
+    eraser:{name:'پاک‌کن', m:9}
+  };
+  const CUPS = {
+    L:{side:-1, d:15, n:4, obj:'clip', name:'لیوان چپ', color:'#ea580c'},
+    R:{side:1, d:15, n:0, obj:'clip', name:'لیوان راست', color:'#2563eb'}
+  };
+  function clipArt(i){
+    const cols = ['#ef4444', '#22c55e', '#3b82f6', '#f59e0b', '#a855f7', '#14b8a6'];
+    const row = Math.floor(i / 3), col = i % 3, x = -12 + col * 12, y = -8 - row * 6;
+    return '<rect x="' + (x - 5) + '" y="' + (y - 2) + '" width="10" height="4" rx="2" fill="none" stroke="' + cols[i % cols.length] + '" stroke-width="1.6"/>';
+  }
+  function objArt(o){
+    if(o === 'sharp') return '<g transform="translate(0 -14)"><rect x="-11" y="-9" width="22" height="16" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/><circle cx="-2" cy="-1" r="4" fill="#1e293b"/><path d="M5 -9 v16" stroke="#cbd5e1" stroke-width="2"/></g>';
+    if(o === 'eraser') return '<g transform="translate(0 -14)"><rect x="-14" y="-8" width="28" height="15" rx="3" fill="#f9a8d4" stroke="#be185d" stroke-width="1.3"/><rect x="0" y="-8" width="14" height="15" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.3"/></g>';
+    return '';
+  }
+  function cupMarkup(c){
+    let inner = '';
+    for(let i = 0; i < Math.min(c.n, 18); i++) inner += clipArt(i + (c.obj === 'clip' ? 0 : 6));
+    inner = objArt(c.obj) + inner;
+    const label = (c.obj === 'clip' ? '' : OBJ[c.obj].name + (c.n ? ' + ' : '')) + (c.n || c.obj === 'clip' ? fa(c.n) + ' گیره' : '');
+    return '<path d="M-25 -56 L-19 0 H19 L25 -56Z" fill="url(#lv-cup)" stroke="#94a3b8" stroke-width="1.6"/>' +
+      '<ellipse cx="0" cy="-56" rx="25" ry="5" fill="rgba(226,240,250,.8)" stroke="#94a3b8" stroke-width="1.4"/>' + inner +
+      '<g transform="translate(0 -74)"><rect x="-40" y="-11" width="80" height="20" rx="10" fill="' + c.color + '"/><text y="4" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">' + label + '</text></g>';
+  }
+  Object.keys(CUPS).forEach(function(k){
+    const c = CUPS[k];
+    c.node = K.add(cupsG, '<g class="lv-cup sv-drag" filter="url(#lv-sh)"></g>');
+  });
+  function mass(c){ return c.n + OBJ[c.obj].m; }
+  function turn(c){ return mass(c) * c.d; }
+  let theta = 0, vel = 0, settleT = 0, massAsked = false, eraserTold = false;
+  function cupName(c){ return c.obj === 'clip' ? fa(c.n) + ' گیره' : OBJ[c.obj].name + (c.n ? ' + ' + fa(c.n) + ' گیره' : ''); }
   function layout(){
-    const stack = {};
-    BLOCKS.forEach(function(b){
-      if(b.drag) return;
-      if(b.side === 0){
-        if(b.node.parentNode !== trayG) trayG.appendChild(b.node);
-        b.node.setAttribute('transform', 'translate(' + TRAY_X[b.id] + ' ' + f1(534 - b.h / 2) + ')');
-        return;
-      }
-      if(b.node.parentNode !== onBeam) onBeam.appendChild(b.node);
-      const key = b.side + ':' + b.d, base = stack[key] || 0;
-      b.node.setAttribute('transform', 'translate(' + (PX + b.side * b.d * SP) + ' ' + f1(PY - 8 - base - b.h / 2) + ')');
-      stack[key] = base + b.h;
+    Object.keys(CUPS).forEach(function(k){
+      const c = CUPS[k];
+      if(!c.drag) c.node.setAttribute('transform', 'translate(' + (PX + c.side * c.d * SP) + ' ' + (PY - 7) + ')');
+      c.node.innerHTML = cupMarkup(c);
+      if(c.sel) c.sel.value = String(c.d);
+      if(c.out) c.out.textContent = fa(c.n);
+      if(c.objSel) c.objSel.value = c.obj;
     });
-    const tl = torque(-1), tr = torque(1);
-    svg.querySelector('#lv-tl').textContent = sideBlocks(-1).map(function(b){ return fa(b.m) + '×' + fa(b.d); }).join(' + ') + ' = ' + fa(tl);
-    svg.querySelector('#lv-tr').textContent = (sideBlocks(1).length ? sideBlocks(1).map(function(b){ return fa(b.m) + '×' + fa(b.d); }).join(' + ') + ' = ' : '') + fa(tr);
-    BLOCKS.forEach(function(b){ if(b.sel) b.sel.value = b.side === 0 ? '0' : String(b.side * b.d); });
+    svg.querySelector('#lv-tl').textContent = 'چپ: ' + cupName(CUPS.L) + '، ' + fa(CUPS.L.d) + ' سانتی‌متر';
+    svg.querySelector('#lv-tr').textContent = 'راست: ' + cupName(CUPS.R) + '، ' + fa(CUPS.R.d) + ' سانتی‌متر';
+    settleT = 0;
   }
-  function pegWorld(side, d){
-    const s = side * d * SP, c = Math.cos(theta * Math.PI / 180), sn = Math.sin(theta * Math.PI / 180);
-    return {x:PX + s * c, y:PY + s * sn};
-  }
-  function place(b, side, d){ b.side = side; b.d = d; layout(); SND.tick(); settleT = 0; }
-  BLOCKS.forEach(function(b){
-    if(b.fixed) return;
-    let off = null;
-    K.drag(b.node, {
-      start:function(p){
-        if(mode !== 'A') return false;
-        b.drag = true; dragLayer.appendChild(b.node);
-        off = {x:0, y:b.h * .2};
-        b.node.setAttribute('transform', 'translate(' + f1(p.x) + ' ' + f1(p.y - off.y) + ')');
-        b.node.classList.add('lifted');
+  Object.keys(CUPS).forEach(function(k){
+    const c = CUPS[k];
+    K.drag(c.node, {
+      start:function(){ if(mode !== 'A') return false; c.drag = true; c.node.classList.add('lifted'); },
+      move:function(p){
+        const dx = clamp((p.x - PX) * c.side, DS[0] * SP, DS[DS.length - 1] * SP);
+        c.node.setAttribute('transform', 'translate(' + f1(PX + c.side * dx) + ' ' + (PY - 7) + ')');
+        c.dragD = Math.round(dx / SP / 5) * 5;
       },
-      move:function(p){ b.node.setAttribute('transform', 'translate(' + f1(p.x) + ' ' + f1(p.y - off.y) + ')'); },
-      end:function(p){
-        b.drag = false; b.node.classList.remove('lifted');
-        let best = null, bd = 1e9;
-        for(let side = -1; side <= 1; side += 2) for(let d = 1; d <= 5; d++){
-          const w = pegWorld(side, d), dist = Math.hypot(w.x - p.x, (w.y - 30) - p.y);
-          if(dist < bd){ bd = dist; best = [side, d]; }
-        }
-        if(best && bd < 62 && p.y < PY + 40) place(b, best[0], best[1]); else place(b, 0, 0);
+      end:function(){
+        c.drag = false; c.node.classList.remove('lifted');
+        if(c.dragD){ c.d = clamp(c.dragD, 5, 25); c.dragD = 0; }
+        SND.tick(); layout();
       }
     });
+    K.btn(c.node, c.name + ' — برای جابه‌جا کردن روی خط‌کش بکش، یا از پنل فاصله را انتخاب کن', function(){ if(c.sel) c.sel.focus(); });
   });
 
-  /* ======== حالت ۲: دیلم و سنگ ======== */
-  const modeB = K.g({id:'lv-crow', style:'display:none'});
-  const BX0 = 150, BL = 500, FY = 412;
-  K.add(modeB, '<g filter="url(#lv-sh)"><rect x="236" y="22" width="328" height="78" rx="18" fill="rgba(255,255,255,.94)" stroke="rgba(15,34,56,.12)"/>' +
-    '<text x="548" y="46" text-anchor="start" font-size="12.5" font-weight="800" fill="#2c3f5c">نیروی لازم برای بلند کردن سنگ</text>' +
-    '<text id="lv-need" x="548" y="80" text-anchor="start" font-size="22" font-weight="900" fill="#b91c1c">—</text>' +
-    '<text text-anchor="end" x="252" y="46" font-size="12.5" font-weight="800" fill="#2c3f5c">زور تو</text><text text-anchor="end" x="252" y="80" font-size="22" font-weight="900" fill="#15803d">۲۰۰ نیوتن</text></g>');
-  const crow = K.g({id:'lv-crowbar'}, modeB);
-  const rockB = K.add(crow, '<g id="lv-bigrock"><path d="M' + (BX0 - 70) + ' ' + (FY - 10) + ' Q' + (BX0 - 86) + ' ' + (FY - 100) + ' ' + (BX0 - 20) + ' ' + (FY - 124) + ' Q' + (BX0 + 40) + ' ' + (FY - 136) + ' ' + (BX0 + 60) + ' ' + (FY - 70) + ' Q' + (BX0 + 70) + ' ' + (FY - 20) + ' ' + (BX0 + 46) + ' ' + (FY - 8) + 'Z" fill="url(#lv-rock)" stroke="#4b443d" stroke-width="2"/><path d="M' + (BX0 - 40) + ' ' + (FY - 90) + ' q20 -12 40 -4" stroke="rgba(255,255,255,.35)" stroke-width="5" fill="none" stroke-linecap="round"/><text x="' + (BX0 - 12) + '" y="' + (FY - 56) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">۶۰۰ نیوتن</text></g>');
-  K.add(crow, '<rect x="' + (BX0 - 10) + '" y="' + (FY - 12) + '" width="' + (BL + 10) + '" height="11" rx="5" fill="url(#lv-bar)" stroke="#3f4a59" stroke-width="1.2"/>');
-  const pusher = K.add(crow, '<g id="lv-push"><path d="M' + (BX0 + BL - 6) + ' ' + (FY - 112) + ' V' + (FY - 30) + '" stroke="#16a34a" stroke-width="9" stroke-linecap="round"/><path d="M' + (BX0 + BL - 22) + ' ' + (FY - 40) + ' l16 22 l16 -22z" fill="#16a34a"/><text x="' + (BX0 + BL - 6) + '" y="' + (FY - 122) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">نیروی تو</text></g>');
-  K.add(modeB, '<path d="M0 ' + FY + ' H800" stroke="#6fb456" stroke-width="0"/>');
-  const fulcrum = K.add(modeB, '<g id="lv-ful" class="sv-drag"><path d="M-26 40 L0 0 L26 40Z" fill="url(#lv-metal)" stroke="#2b3647" stroke-width="1.5"/><circle r="6" fill="#2b3647"/><text y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#1f3b14">تکیه‌گاه</text></g>');
-  const armsG = K.add(modeB, '<g id="lv-arms" pointer-events="none"></g>');
-  let p = 5, lifting = false, liftA = 0;
-  function needF(){ return Math.round(600 * p / (10 - p)); }
-  function drawCrow(){
-    const fx = BX0 + p * BL / 10;
-    fulcrum.setAttribute('transform', 'translate(' + f1(fx) + ' ' + FY + ')');
-    crow.setAttribute('transform', 'rotate(' + f1(liftA) + ' ' + f1(fx) + ' ' + (FY - 6) + ')');
-    const F = needF(), ok = F <= 200;
-    const need = svg.querySelector('#lv-need');
-    need.textContent = fa(F) + ' نیوتن'; need.setAttribute('fill', ok ? '#15803d' : '#b91c1c');
-    armsG.innerHTML = '<path d="M' + BX0 + ' ' + (FY + 30) + ' H' + f1(fx) + '" stroke="#c2410c" stroke-width="3"/><text x="' + f1((BX0 + fx) / 2) + '" y="' + (FY + 50) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">بازوی بار: ' + fa(p).replace('.', '٫') + '</text>' +
-      '<path d="M' + f1(fx) + ' ' + (FY + 30) + ' H' + (BX0 + BL) + '" stroke="#1d4ed8" stroke-width="3"/><text x="' + f1((fx + BX0 + BL) / 2) + '" y="' + (FY + 50) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">بازوی نیرو: ' + fa(10 - p).replace('.', '٫') + '</text>';
-    if(pSlider) pSlider.set(p);
+  /* ======== حالت ۲: ابزارها و دسته‌بندی اهرم‌ها ======== */
+  const modeT = K.g({id:'lv-tools', style:'display:none'});
+  const GROUPS = [
+    {id:'f', name:'تکیه‌گاه بین جسم و نیرو'},
+    {id:'o', name:'جسم بین تکیه‌گاه و نیرو'},
+    {id:'n', name:'نیرو بین جسم و تکیه‌گاه'}
+  ];
+  const DOT = {r:'#dc2626', y:'#facc15', b:'#2563eb'};
+  const TOOLS = [
+    {id:'seesaw', name:'الاکلنگ', g:'f', dots:{r:[400, 292], y:[214, 262], b:[586, 262]}, art:
+      '<path d="M360 340 L400 292 L440 340Z" fill="#64748b"/><rect x="180" y="286" width="440" height="12" rx="6" fill="#f59e0b" stroke="#b45309"/>' +
+      '<g transform="translate(214 256)"><circle cy="-34" r="14" fill="#fcd9b6" stroke="#9a6b4f"/><rect x="-14" y="-20" width="28" height="30" rx="10" fill="#22c55e"/></g>' +
+      '<g transform="translate(586 256)"><circle cy="-30" r="12" fill="#fcd9b6" stroke="#9a6b4f"/><rect x="-12" y="-18" width="24" height="26" rx="9" fill="#a855f7"/></g>'},
+    {id:'scissors', name:'قیچی', g:'f', dots:{r:[410, 250], y:[540, 250], b:[262, 226]}, art:
+      '<rect x="520" y="200" width="110" height="100" rx="4" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' +
+      '<path d="M410 250 L600 238 L410 258Z" fill="url(#lv-metal)" stroke="#475569"/><path d="M410 250 L600 262 L410 242Z" fill="url(#lv-metal)" stroke="#475569"/>' +
+      '<path d="M410 246 L300 222" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/><path d="M410 254 L300 278" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/>' +
+      '<circle cx="272" cy="216" r="24" fill="none" stroke="#dc2626" stroke-width="9"/><circle cx="272" cy="284" r="24" fill="none" stroke="#dc2626" stroke-width="9"/>'},
+    {id:'pliers', name:'انبردست', g:'f', dots:{r:[460, 250], y:[540, 250], b:[290, 226]}, art:
+      '<path d="M460 244 Q510 236 560 246 L560 252 Q510 252 460 256Z" fill="url(#lv-metal)" stroke="#334155"/><path d="M460 256 Q510 264 560 254 L560 248 Q510 248 460 244Z" fill="url(#lv-metal)" stroke="#334155" opacity=".85"/>' +
+      '<circle cx="460" cy="250" r="12" fill="#94a3b8" stroke="#334155"/>' +
+      '<path d="M452 244 Q380 214 240 206" stroke="#16a34a" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M452 256 Q380 286 240 294" stroke="#16a34a" stroke-width="16" stroke-linecap="round" fill="none"/>' +
+      '<rect x="534" y="236" width="14" height="28" rx="3" fill="#f59e0b" stroke="#b45309"/>'},
+    {id:'claw', name:'میخ‌کش', g:'f', dots:{r:[500, 326], y:[462, 298], b:[634, 160]}, art:
+      '<rect x="240" y="328" width="420" height="34" rx="4" fill="#c08a52" stroke="#7c4a1e" stroke-width="2"/>' +
+      '<path d="M462 340 V290" stroke="#94a3b8" stroke-width="5"/><rect x="452" y="284" width="20" height="6" rx="2" fill="#64748b"/>' +
+      '<path d="M512 306 L640 156" stroke="#92400e" stroke-width="16" stroke-linecap="round"/>' +
+      '<path d="M446 296 Q470 286 500 290 L530 282 Q540 300 520 320 Q506 330 496 326 Q480 312 470 306 Q456 302 446 304Z" fill="url(#lv-metal)" stroke="#334155" stroke-width="1.6"/>'},
+    {id:'opener', name:'دربازکن', g:'o', dots:{r:[322, 214], y:[352, 234], b:[600, 212]}, art:
+      '<path d="M310 400 V300 Q310 270 326 254 V236 H374 V254 Q390 270 390 300 V400Z" fill="#16a34a" opacity=".85" stroke="#14532d" stroke-width="2"/>' +
+      '<rect x="320" y="222" width="60" height="14" rx="3" fill="#fbbf24" stroke="#92400e" stroke-width="1.5"/>' +
+      '<path d="M318 214 L612 206 L612 222 L380 226 Q360 240 344 238 Q330 230 320 222Z" fill="url(#lv-metal)" stroke="#334155" stroke-width="1.6"/><circle cx="352" cy="222" r="7" fill="#e2e8f0" stroke="#334155"/>'},
+    {id:'barrow', name:'فرغون', g:'o', dots:{r:[590, 320], y:[480, 236], b:[262, 238]}, art:
+      '<circle cx="590" cy="320" r="32" fill="#1f2937"/><circle cx="590" cy="320" r="12" fill="#94a3b8"/>' +
+      '<path d="M400 230 L580 230 L560 296 L420 296Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>' +
+      '<g fill="#a16207"><circle cx="450" cy="226" r="14"/><circle cx="480" cy="218" r="16"/><circle cx="514" cy="224" r="13"/><circle cx="540" cy="228" r="10"/></g>' +
+      '<path d="M590 320 L420 296 L250 240" stroke="#475569" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M440 300 L430 350 M540 300 L556 330" stroke="#475569" stroke-width="6" stroke-linecap="round"/>'},
+    {id:'stapler', name:'منگنه', g:'n', dots:{r:[540, 290], y:[274, 304], b:[410, 268]}, art:
+      '<rect x="250" y="304" width="310" height="22" rx="8" fill="#334155"/>' +
+      '<path d="M256 300 Q256 272 290 270 L548 278 Q562 284 552 298 L262 306Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>' +
+      '<circle cx="540" cy="292" r="8" fill="#94a3b8" stroke="#334155"/><rect x="230" y="302" width="80" height="4" fill="#fff" stroke="#cbd5e1"/>'},
+    {id:'tweezers', name:'موچین', g:'n', dots:{r:[584, 250], y:[232, 250], b:[420, 234]}, art:
+      '<path d="M584 246 L250 238 L246 246 L584 252Z" fill="url(#lv-metal)" stroke="#475569"/><path d="M584 254 L250 262 L246 254 L584 248Z" fill="url(#lv-metal)" stroke="#475569"/>' +
+      '<rect x="578" y="240" width="18" height="20" rx="4" fill="#94a3b8" stroke="#475569"/><path d="M226 250 h16" stroke="#7c2d12" stroke-width="3" stroke-linecap="round"/>'}
+  ];
+  K.add(modeT, '<g filter="url(#lv-sh)"><rect x="40" y="174" width="140" height="96" rx="14" fill="rgba(255,255,255,.94)"/>' +
+    '<circle cx="160" cy="198" r="7" fill="' + DOT.r + '"/><text x="146" y="202" text-anchor="start" font-size="12" font-weight="800" fill="#1f2937">تکیه‌گاه</text>' +
+    '<circle cx="160" cy="222" r="7" fill="' + DOT.y + '" stroke="#a16207"/><text x="146" y="226" text-anchor="start" font-size="12" font-weight="800" fill="#1f2937">جسم</text>' +
+    '<circle cx="160" cy="246" r="7" fill="' + DOT.b + '"/><text x="146" y="250" text-anchor="start" font-size="12" font-weight="800" fill="#1f2937">نیرو</text></g>');
+  const toolName = K.add(modeT, '<text x="400" y="150" text-anchor="middle" font-size="22" font-weight="900" fill="#0f2238"></text>');
+  const toolArt = K.g({id:'lv-toolart'}, modeT);
+  let toolIdx = 0; const classified = {};
+  function showTool(){
+    const T = TOOLS[toolIdx];
+    toolName.textContent = T.name;
+    let dots = '';
+    ['r', 'y', 'b'].forEach(function(k){ dots += '<circle class="lv-dot" cx="' + T.dots[k][0] + '" cy="' + T.dots[k][1] + '" r="9" fill="' + DOT[k] + '" stroke="#fff" stroke-width="3"/>'; });
+    toolArt.innerHTML = '<g class="pop">' + T.art + dots + '</g>';
+    qTools.querySelector('p').innerHTML = 'در <b>' + T.name + '</b>، کدام نقطه وسط است؟ (ابزار ' + fa(toolIdx + 1) + ' از ' + fa(TOOLS.length) + ')';
+    if(panelQ) panelQ.querySelector('p').innerHTML = 'در <b>' + T.name + '</b>، کدام نقطه وسط است؟';
   }
-  K.drag(fulcrum, {
-    start:function(){ if(lifting) return false; },
-    move:function(q){ p = clamp(Math.round((q.x - BX0) / BL * 20) / 2, 1, 8); drawCrow(); },
-    end:function(){ SND.tick(); }
-  });
-  function push(){
-    if(lifting) return;
-    const F = needF();
-    lifting = true;
-    if(F <= 200){
-      SND.correct();
-      const t0 = performance.now(), dur = reducedMotion() ? 1 : 900;
-      (function step(now){ const t = clamp((now - t0) / dur, 0, 1); liftA = -9 * (1 - Math.pow(1 - t, 3)); drawCrow(); if(t < 1) requestAnimationFrame(step); else {
-        K.say('سنگ ۶۰۰ نیوتنی با فقط ' + fa(F) + ' نیوتن بلند شد! چون تکیه‌گاه نزدیک سنگ است، بازوی نیرو بلندتر شده.');
-        M.complete('crow', BX0, FY - 140);
-        K.later(function(){ const t1 = performance.now(); (function back(n){ const u = clamp((n - t1) / 700, 0, 1); liftA = -9 * (1 - u); drawCrow(); if(u < 1) requestAnimationFrame(back); else lifting = false; })(t1); }, 1600);
-      } })(t0);
+  const qTools = el('div', 'scene-q lv-q');
+  qTools.innerHTML = '<p></p><div class="btn-row">' + GROUPS.map(function(G){ return '<button type="button" class="btn small" data-g="' + G.id + '">' + G.name + '</button>'; }).join('') + '</div>';
+  qTools.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ classify(b.getAttribute('data-g')); }; });
+  const HINT = {f:'دایرهٔ قرمز (تکیه‌گاه) بین زرد و آبی است.', o:'دایرهٔ زرد (جسم) بین قرمز و آبی است.', n:'دایرهٔ آبی (نیرو) بین زرد و قرمز است.'};
+  function classify(g){
+    const T = TOOLS[toolIdx];
+    if(classified[T.id]) return;
+    if(g === T.g){
+      classified[T.id] = g; SND.correct(); K.burst(T.dots.r[0], T.dots.r[1], ['#fde68a', '#86efac', '#fff']);
+      const li = el('li', '', T.name); groupLists[g].appendChild(li);
+      const n = Object.keys(classified).length; toolM.textContent = fa(n) + ' از ' + fa(TOOLS.length);
+      K.say('درست است! در ' + T.name + '، ' + HINT[T.g]);
+      if(n === TOOLS.length){ qTools.remove(); panelQ.remove(); M.complete('classify', 400, 250); return; }
+      K.later(function(){ toolIdx++; showTool(); }, reducedMotion() ? 50 : 900);
     } else {
-      SND.wrong();
-      const t0 = performance.now();
-      (function wob(now){ const t = (now - t0) / 600; liftA = t < 1 ? Math.sin(t * Math.PI * 4) * 1.2 * (1 - t) : 0; drawCrow(); if(t < 1) requestAnimationFrame(wob); else lifting = false; })(t0);
-      K.say('خیلی سنگین است! نیروی لازم ' + fa(F) + ' نیوتن است ولی زور تو ۲۰۰ نیوتن. تکیه‌گاه را جابه‌جا کن و دوباره هل بده.');
+      SND.wrong(); K.say('دوباره نگاه کن: کدام دایره بین دو دایرهٔ دیگر قرار دارد؟ قرمز = تکیه‌گاه، زرد = جسم، آبی = نیرو.');
     }
   }
-  K.btn(pusher, 'هل بده و سنگ را بلند کن', push);
 
   /* ======== پنل ======== */
   let mode = 'A';
   const tabs = el('div', 'seg-tabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'حالت آزمایش');
-  const tA = el('button', 'seg on', ui('scale') + ' الاکلنگ'), tB = el('button', 'seg', ui('mountain') + ' دیلم و سنگ');
+  const tA = el('button', 'seg on', ui('scale') + ' خط‌کش و گیره'), tB = el('button', 'seg', ui('grid') + ' ابزارها');
   [tA, tB].forEach(function(t, i){ t.type = 'button'; t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', i ? 'false' : 'true'); tabs.appendChild(t); });
-  const secA = K.section('وزنه‌ها روی الاکلنگ', 'scale');
+  const secA = K.section('لیوان‌ها روی خط‌کش', 'scale');
   secA.insertBefore(tabs, secA.firstChild);
   const listA = el('div', 'lv-rows'); secA.appendChild(listA);
-  BLOCKS.forEach(function(b){
-    if(b.fixed) return;
-    const row = el('label', 'lv-row'); const sid = 'lv-sel-' + b.id;
-    row.setAttribute('for', sid);
-    row.innerHTML = '<span class="lv-sw" style="background:' + b.color + '"></span><span>' + b.name + '</span>';
-    const sel = el('select'); sel.id = sid;
-    sel.innerHTML = '<option value="0">در سینی</option>' + [1,2,3,4,5].map(function(d){ return '<option value="-' + d + '">چپ — جای ' + fa(d) + '</option>'; }).join('') + [1,2,3,4,5].map(function(d){ return '<option value="' + d + '">راست — جای ' + fa(d) + '</option>'; }).join('');
-    sel.onchange = function(){ const v = +sel.value; place(b, Math.sign(v), Math.abs(v)); };
-    b.sel = sel; row.appendChild(sel); listA.appendChild(row);
+  Object.keys(CUPS).forEach(function(k){
+    const c = CUPS[k];
+    const row = el('div', 'lv-row'); row.setAttribute('role', 'group'); row.setAttribute('aria-label', c.name);
+    row.innerHTML = '<span class="lv-sw" style="background:' + c.color + '"></span><span>' + c.name + '</span>';
+    const sel = el('select'); sel.setAttribute('aria-label', 'فاصلهٔ ' + c.name + ' از تکیه‌گاه');
+    sel.innerHTML = DS.map(function(d){ return '<option value="' + d + '">' + fa(d) + ' سانتی‌متر</option>'; }).join('');
+    sel.onchange = function(){ c.d = +sel.value; SND.tick(); layout(); };
+    c.sel = sel; row.appendChild(sel);
+    const step = el('span', 'lv-step');
+    const minus = el('button', '', '−'), out = el('output', ''), plus = el('button', '', '+');
+    minus.type = plus.type = 'button';
+    minus.setAttribute('aria-label', 'یک گیره از ' + c.name + ' بردار'); plus.setAttribute('aria-label', 'یک گیره در ' + c.name + ' بگذار');
+    out.setAttribute('aria-live', 'polite'); out.setAttribute('aria-label', 'تعداد گیره‌های ' + c.name);
+    minus.onclick = function(){ if(c.n > 0){ c.n--; SND.tick(); layout(); } };
+    plus.onclick = function(){ if(c.n < 20){ c.n++; SND.tick(); layout(); } };
+    step.appendChild(minus); step.appendChild(out); step.appendChild(plus);
+    c.out = out; row.appendChild(step);
+    listA.appendChild(row);
   });
-  obsBox(secA, 'وزنه‌ها را از سینی بکش و روی میخ‌های الاکلنگ بگذار. <b>گشتاور = وزن × فاصله از تکیه‌گاه</b>. وقتی گشتاور دو طرف برابر شود، الاکلنگ تراز می‌شود.', 'info');
-  const secB = K.section('دیلم و سنگ بزرگ', 'mountain');
-  secB.style.display = 'none';
-  const pSlider = ctlSlider(secB, 'فاصلهٔ تکیه‌گاه از سنگ', 1, 8, p, .5, function(v){ p = v; drawCrow(); });
-  ctlButton(secB, '✅ هل بده!', push);
-  obsBox(secB, 'سنگ ۶۰۰ نیوتن وزن دارد و زور تو فقط ۲۰۰ نیوتن است. تکیه‌گاه را جابه‌جا کن تا نیروی لازم به اندازهٔ زور تو برسد.', 'info');
+  const objRow = el('label', 'lv-row'); objRow.setAttribute('for', 'lv-obj');
+  objRow.innerHTML = '<span class="lv-sw" style="background:#94a3b8"></span><span>چه چیزی در لیوان چپ است؟</span>';
+  const objSel = el('select'); objSel.id = 'lv-obj';
+  objSel.innerHTML = '<option value="clip">فقط گیره</option><option value="sharp">مدادتراش</option><option value="eraser">پاک‌کن</option>';
+  objSel.onchange = function(){ CUPS.L.obj = objSel.value; if(objSel.value !== 'clip') CUPS.L.n = 0; massAsked = false; qMass.remove(); SND.tick(); layout(); };
+  CUPS.L.objSel = objSel; objRow.appendChild(objSel); listA.appendChild(objRow);
+  const obsA = obsBox(secA, 'هر لیوان را روی خط‌کش بکش یا فاصله‌اش را از تکیه‌گاه انتخاب کن و با دکمه‌های + و − گیره بگذار یا بردار. <b>جرم هر گیرهٔ کاغذ ۲ گرم است.</b>', 'info');
+  const secT = K.section('دسته‌بندی اهرم‌ها', 'grid');
+  secT.style.display = 'none';
+  const toolM = ctlMetric(secT, 'ابزارهای دسته‌بندی‌شده'); toolM.textContent = '۰ از ' + fa(TOOLS.length);
+  obsBox(secT, 'هر اهرم سه قسمت دارد: <b>محل وارد شدن نیرو</b>، <b>محل قرار گرفتن جسم</b> و <b>محل تکیه‌گاه</b>. در هر ابزار ببین کدام نقطه وسط دو نقطهٔ دیگر است.', 'info');
+  const panelQ = el('div', 'lv-panel-q');
+  panelQ.innerHTML = '<p></p><div class="btn-row">' + GROUPS.map(function(G){ return '<button type="button" class="btn small" data-g="' + G.id + '">' + G.name + '</button>'; }).join('') + '</div>';
+  panelQ.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ classify(b.getAttribute('data-g')); }; });
+  secT.appendChild(panelQ);
+  const groupLists = {};
+  GROUPS.forEach(function(G){
+    const box = el('div', 'lv-group'); box.innerHTML = '<b>' + G.name + '</b>';
+    const ul = el('ul', ''); box.appendChild(ul); groupLists[G.id] = ul; secT.appendChild(box);
+  });
   function setMode(m){
     mode = m;
-    modeA.style.display = m === 'A' ? '' : 'none'; modeB.style.display = m === 'B' ? '' : 'none';
-    secA.style.display = ''; secB.style.display = m === 'B' ? '' : 'none';
-    listA.style.display = m === 'A' ? '' : 'none';
-    secA.querySelectorAll('.obs').forEach(function(o){ o.style.display = m === 'A' ? '' : 'none'; });
-    tA.classList.toggle('on', m === 'A'); tB.classList.toggle('on', m === 'B');
-    tA.setAttribute('aria-selected', m === 'A' ? 'true' : 'false'); tB.setAttribute('aria-selected', m === 'B' ? 'true' : 'false');
-    if(m === 'B') drawCrow();
+    modeA.style.display = m === 'A' ? '' : 'none'; modeT.style.display = m === 'T' ? '' : 'none';
+    listA.style.display = m === 'A' ? '' : 'none'; obsA.style.display = m === 'A' ? '' : 'none';
+    secT.style.display = m === 'T' ? '' : 'none';
+    tA.classList.toggle('on', m === 'A'); tB.classList.toggle('on', m === 'T');
+    tA.setAttribute('aria-selected', m === 'A' ? 'true' : 'false'); tB.setAttribute('aria-selected', m === 'T' ? 'true' : 'false');
+    if(m === 'T'){ if(!M.isDone('classify') && !qTools.parentNode) K.host.appendChild(qTools); showTool(); qMass.remove(); }
+    else { qTools.remove(); if(massAsked && !M.isDone('mass')) K.host.appendChild(qMass); }
   }
   tA.onclick = function(){ SND.click(); setMode('A'); };
-  tB.onclick = function(){ SND.click(); setMode('B'); K.say('حالا با یک دیلم می‌خواهیم سنگ بزرگی را بلند کنیم. تکیه‌گاه را جابه‌جا کن و ببین نیروی لازم چه می‌شود.'); };
+  tB.onclick = function(){ SND.click(); setMode('T'); K.say('هر ابزار سه نقطه دارد: قرمز تکیه‌گاه، زرد جسم و آبی نیرو. بگو کدام نقطه وسط است.'); };
+
+  /* پرسش جرم */
+  const qMass = el('div', 'scene-q');
+  qMass.innerHTML = '<p>مدادتراش با <b>۶ گیره</b> تراز شد. اگر جرم هر گیره ۲ گرم باشد، جرم مدادتراش چند گرم است؟</p><div class="btn-row"><button type="button" class="btn small" data-a="6">۶ گرم</button><button type="button" class="btn small" data-a="8">۸ گرم</button><button type="button" class="btn small" data-a="12">۱۲ گرم</button></div>';
+  qMass.querySelectorAll('button').forEach(function(b){ b.onclick = function(){
+    if(b.getAttribute('data-a') === '12'){ SND.correct(); qMass.remove(); M.complete('mass', PX - CUPS.L.d * SP, PY - 90); }
+    else { SND.wrong(); b.disabled = true; K.say('۶ گیره داریم و هر گیره ۲ گرم است؛ پس ۶ تا ۲ گرم چند گرم می‌شود؟'); }
+  }; });
 
   const M = makeMissions(K, [
-    {id:'balance', title:'الاکلنگ را تراز کن', text:'سنگ ۴ کیلویی حکیم سمت چپ است؛ با وزنه‌های سینی سمت راست را طوری بچین که الاکلنگ تراز شود.', hint:'گشتاور چپ ۴×۲ = ۸ است. سمت راست هم باید ۸ شود؛ مثلاً یک وزنه ۴ کیلویی… یا وزنه‌های کوچک‌تر در فاصلهٔ بیشتر!', fact:'اهرم وقتی در تعادل است که گشتاور دو طرف برابر باشد؛ گشتاور یعنی وزن ضرب در فاصله از تکیه‌گاه.'},
-    {id:'light', title:'وزنهٔ سبک، بازوی بلند', text:'فقط با یک وزنهٔ سبک‌تر از سنگ، الاکلنگ را تراز کن.', hint:'یک وزنهٔ ۲ کیلویی دو برابر دورتر از سنگ بگذار: ۲×۴ = ۴×۲.', fact:'یک وزنهٔ سبک اگر دورتر از تکیه‌گاه باشد، می‌تواند با وزنهٔ سنگین نزدیک تکیه‌گاه برابری کند.'},
-    {id:'crow', title:'سنگ بزرگ را بلند کن', text:'در حالت «دیلم و سنگ»، تکیه‌گاه را جابه‌جا کن و سنگ ۶۰۰ نیوتنی را با زور ۲۰۰ نیوتنی بلند کن.', hint:'تکیه‌گاه را به سنگ نزدیک کن؛ هرچه بازوی بار کوتاه‌تر و بازوی نیرو بلندتر باشد، نیروی کمتری لازم است.', fact:'هرچه تکیه‌گاه به بار نزدیک‌تر باشد، نیروی کمتری لازم است؛ اما سرِ اهرم را باید مسافت بیشتری پایین ببریم.'}
+    {id:'equal', title:'گیره‌ها را برابر کن', text:'هر دو لیوان در فاصلهٔ ۱۵ سانتی‌متری تکیه‌گاه‌اند و لیوان چپ ۴ گیره دارد. آن‌قدر در لیوان راست گیره بگذار تا خط‌کش کاملاً افقی (متعادل) شود.', hint:'دکمهٔ + لیوان راست را بزن و فاصله‌ها را روی ۱۵ نگه دار.', fact:'وقتی دو لیوان در فاصلهٔ یکسانی از تکیه‌گاه باشند، خط‌کش وقتی متعادل می‌شود که جرم دو لیوان یکسان باشد: ۴ گیره در برابر ۴ گیره.'},
+    {id:'double', title:'گیره‌ها دو برابر شد!', text:'لیوان چپ حالا ۸ گیره دارد و لیوان راست ۴ گیره. بدون عوض کردن تعداد گیره‌ها، با جابه‌جا کردن لیوان‌ها خط‌کش را دوباره متعادل کن.', hint:'لیوان سنگین‌تر را به تکیه‌گاه نزدیک‌تر کن، یا لیوان سبک‌تر را دورتر ببر.', fact:'یک الاکلنگ هم اهرم است؛ هر اهرم یک میله و یک تکیه‌گاه دارد. هر چه جسم به تکیه‌گاه نزدیک‌تر شود، برای بلند کردن آن به نیروی کمتری نیاز است. برای همین نوید که سنگین‌تر است باید نزدیک‌تر به تکیه‌گاه بنشیند تا با فراز بازی کند.'},
+    {id:'mass', title:'جرم مدادتراش', text:'مدادتراش را در لیوان چپ بگذار و هر دو لیوان را در فاصلهٔ یکسانی از تکیه‌گاه قرار بده. با گیره‌ها خط‌کش را متعادل کن و جرم مدادتراش را پیدا کن.', hint:'در پنل «چه چیزی در لیوان چپ است؟» را روی مدادتراش بگذار، فاصله‌ها را برابر کن و در لیوان راست گیره بگذار.', fact:'با یک اهرم می‌توان جرم اجسام را اندازه گرفت؛ ترازوی دوکفه‌ای هم مانند یک اهرم کار می‌کند.'},
+    {id:'classify', title:'دسته‌بندی اهرم‌ها', text:'در حالت «ابزارها»، هر ابزار را در یکی از سه گروه کتاب بگذار.', hint:'به دایرهٔ وسطی نگاه کن: قرمز وسط باشد، تکیه‌گاه بین جسم و نیروست؛ زرد وسط باشد، جسم بین تکیه‌گاه و نیروست؛ آبی وسط باشد، نیرو بین جسم و تکیه‌گاه است.', fact:'قیچی، انبردست، میخ‌کش و الاکلنگ: تکیه‌گاه بین جسم و نیرو. دربازکن و فرغون: جسم بین تکیه‌گاه و نیرو. منگنه و موچین: نیرو بین جسم و تکیه‌گاه.'}
   ]);
-  M.onChange = function(id){ if(id === 'light' || (id === 'balance' && M.isDone('light'))){ if(!M.isDone('crow')) K.later(function(){ setMode('B'); K.say('عالی بود! حالا نوبت دیلم است: سنگ ۶۰۰ نیوتنی را با زور ۲۰۰ نیوتنی بلند کن.'); }, 1400); } };
-  layout(); drawCrow();
-  let settleT = 0;
+  M.onChange = function(id){
+    if(id === 'equal') K.later(function(){
+      CUPS.L.obj = 'clip'; CUPS.L.n = 8; layout(); SND.click();
+      K.say('حالا تعداد گیره‌های لیوان چپ را دو برابر کردیم: ۸ گیره! خط‌کش به کدام طرف کج شد؟ بدون تغییر تعداد گیره‌ها دوباره متعادلش کن.');
+    }, 1400);
+    if(id === 'double') K.later(function(){ K.say('عالی! حالا مدادتراش را در لیوان چپ بگذار و جرمش را با گیره‌ها اندازه بگیر.'); }, 1200);
+    if(id === 'mass' && !M.isDone('classify')) K.later(function(){ setMode('T'); K.say('حالا ببینیم کدام ابزارها مانند اهرم کار می‌کنند. هر ابزار را در گروه درست بگذار.'); }, 1600);
+  };
+  layout();
   return {
     tick:function(dt){
       if(mode !== 'A') return;
-      const diff = torque(1) - torque(-1);
-      const target = clamp(diff * 2.4, -13, 13);
+      const diff = turn(CUPS.R) - turn(CUPS.L);
+      const target = clamp(diff * .05, -7, 7);
       vel += (target - theta) * 30 * dt; vel *= Math.pow(.025, dt); theta += vel * dt;
       beam.setAttribute('transform', 'rotate(' + f1(theta) + ' ' + PX + ' ' + PY + ')');
-      const bub = svg.querySelector('#lv-bubble'); bub.setAttribute('cx', f1(clamp(-theta * 1.6, -19, 19)));
-      const bal = diff === 0 && sideBlocks(1).length > 0;
-      bub.setAttribute('fill', Math.abs(theta) < .6 ? '#22c55e' : '#f59e0b');
+      const bal = diff === 0 && mass(CUPS.R) > 0;
       const st = svg.querySelector('#lv-st'), stb = svg.querySelector('#lv-stb');
-      st.textContent = bal ? 'متعادل' : (diff > 0 ? 'راست سنگین‌تر' : (diff < 0 ? 'چپ سنگین‌تر' : 'نامتعادل'));
+      st.textContent = bal ? 'متعادل' : (diff > 0 ? 'راست پایین رفت' : (diff < 0 ? 'چپ پایین رفت' : 'نامتعادل'));
       stb.setAttribute('fill', bal ? '#bbf7d0' : '#fde68a'); st.setAttribute('fill', bal ? '#14532d' : '#7c4a03');
-      if(bal && Math.abs(theta) < .5 && Math.abs(vel) < 1.5){
+      if(bal && Math.abs(theta) < .4 && Math.abs(vel) < 1.5){
         settleT += dt;
         if(settleT > .35){
-          if(!M.isDone('balance')) M.complete('balance', PX, PY - 80);
-          const right = sideBlocks(1), leftM = sideBlocks(-1).reduce(function(a, b){ return a + b.m; }, 0);
-          if(!M.isDone('light') && right.length === 1 && right[0].m < leftM) M.complete('light', PX + right[0].d * SP, PY - 70);
+          const L = CUPS.L, R = CUPS.R;
+          if(!M.isDone('equal') && L.obj === 'clip' && L.n === 4 && R.n === 4 && L.d === 15 && R.d === 15) M.complete('equal', PX, PY - 110);
+          else if(M.isDone('equal') && !M.isDone('double') && L.obj === 'clip' && L.n === 8 && R.n === 4) M.complete('double', PX, PY - 110);
+          else if(L.obj === 'sharp' && L.n === 0 && L.d === R.d && !massAsked && !M.isDone('mass')){ massAsked = true; K.host.appendChild(qMass); K.say('خط‌کش متعادل شد! حالا حساب کن جرم مدادتراش چند گرم است.'); }
+          else if(L.obj === 'eraser' && L.n === 0 && L.d === R.d && !eraserTold){ eraserTold = true; SND.correct(); K.say('پاک‌کن با ' + fa(R.n) + ' گیره متعادل شد؛ پس جرمش ' + fa(R.n * 2) + ' گرم است.'); }
         }
       } else settleT = 0;
     }
   };
 };
 
-/* ---------- ۳) گلخانهٔ آوند: انتقال آب در گیاه ---------- */
+/* ---------- ۳) از ریشه تا برگ: آوند، روزنه و تنفس گیاه (درس ۱۲) ---------- */
 BENCH['water-transfer'] = function(K){
   const svg = K.svg;
   K.defs.innerHTML =
@@ -2248,6 +2344,8 @@ BENCH['water-transfer'] = function(K){
     '<radialGradient id="wt-petal" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#ffffff"/><stop id="wt-p1" offset=".55" stop-color="#ffffff"/><stop id="wt-p2" offset="1" stop-color="#f3f4f6"/></radialGradient>' +
     '<radialGradient id="wt-lamp" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>' +
     '<clipPath id="wt-vclip"><path d="M206 302 L294 302 L290 448 Q250 458 210 448Z"/></clipPath>' +
+    '<radialGradient id="wt-vas" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".4" stop-color="#fefce8" stop-opacity=".55"/><stop offset="1" stop-color="#fef9c3" stop-opacity=".35"/></radialGradient>' +
+    '<clipPath id="wt-lensclip"><circle cx="476" cy="236" r="92"/></clipPath>' +
     '<clipPath id="wt-bagclip"><path d="M570 168 Q640 120 712 168 L716 338 Q640 356 566 338Z"/></clipPath>' +
     '<filter id="wt-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#163a2a" flood-opacity=".22"/></filter>';
   let s = '<rect width="800" height="560" fill="url(#wt-bg)"/>';
@@ -2290,24 +2388,58 @@ BENCH['water-transfer'] = function(K){
     d.node = K.add(svg, '<g class="wt-dye" transform="translate(' + d.x + ' 452)" filter="url(#wt-sh)"><rect x="-16" y="-50" width="32" height="50" rx="8" fill="' + d.col + '"/><rect x="-16" y="-50" width="32" height="50" rx="8" fill="url(#wt-glass)"/><rect x="-7" y="-66" width="14" height="16" rx="3" fill="#334155"/><ellipse cx="0" cy="-70" rx="9" ry="6" fill="#111827"/><rect x="-11" y="-36" width="22" height="16" rx="3" fill="#fff"/><text y="-24" text-anchor="middle" font-size="9" font-weight="900" fill="' + d.col + '">' + (d.id === 'blue' ? 'آبی' : 'قرمز') + '</text></g>');
   });
   const dropper = K.add(svg, '<g id="wt-dropper" opacity="0" pointer-events="none"><rect x="-5" y="-60" width="10" height="44" rx="4" fill="#e5e7eb" stroke="#94a3b8"/><ellipse cx="0" cy="-64" rx="9" ry="8" fill="#111827"/><path d="M-3 -16 h6 l-3 10z" fill="#94a3b8"/><circle id="wt-drop" cx="0" cy="-2" r="4.5" fill="#2563eb" opacity="0"/></g>');
-  /* گیاه گلدانی با کیسهٔ پلاستیکی و چراغ */
-  let pot = '<g id="wt-pot"><path d="M598 382 h84 l-10 70 h-64z" fill="#c2662d"/><rect x="592" y="372" width="96" height="16" rx="5" fill="#d97a3d"/><ellipse cx="640" cy="374" rx="44" ry="5" fill="#5b3a22"/>' +
-    '<path d="M640 374 V250" stroke="#3f9d45" stroke-width="6"/>';
-  [[-1, 330, 46], [1, 306, 50], [-1, 280, 44], [1, 256, 40], [-1, 232, 34], [1, 212, 30]].forEach(function(l){
-    const sx = l[0], y = l[1], w = l[2];
-    pot += '<path d="M640 ' + y + ' C' + (640 + sx * w * .4) + ' ' + (y - 22) + ' ' + (640 + sx * w) + ' ' + (y - 16) + ' ' + (640 + sx * w * 1.08) + ' ' + (y - 4) + ' C' + (640 + sx * w * .7) + ' ' + (y + 6) + ' ' + (640 + sx * w * .3) + ' ' + (y + 6) + ' 640 ' + y + 'Z" fill="#5fb85a" stroke="#2f7d35" stroke-width="1.3"/>';
+  /* گلدان شمعدانی برای آزمایش وازلین */
+  K.add(svg, '<g id="wt-pot"><path d="M592 382 h96 l-12 70 h-72z" fill="#c2662d"/><rect x="584" y="372" width="112" height="16" rx="5" fill="#d97a3d"/><ellipse cx="640" cy="374" rx="50" ry="5" fill="#5b3a22"/>' +
+    '<text x="640" y="424" text-anchor="middle" font-size="12" font-weight="900" fill="#fff7ed">شمعدانی</text>' +
+    '<path d="M640 374 V236" stroke="#4d8f3a" stroke-width="6"/><g transform="translate(640 214)"><circle r="9" fill="#f43f5e"/><circle cx="-10" cy="6" r="8" fill="#fb7185"/><circle cx="10" cy="6" r="8" fill="#e11d48"/><circle cy="-10" r="7" fill="#fb7185"/></g></g>');
+  const GL = [[-1, 344, 58], [1, 322, 60], [-1, 296, 56], [1, 274, 54], [-1, 250, 46], [1, 238, 44]];
+  const gLeaves = GL.map(function(l, i){
+    const sx = l[0], y = l[1], w = l[2], cx = 640 + sx * w, cy = y - 12;
+    let scal = '';
+    for(let k = 0; k < 10; k++){ const a = k / 10 * Math.PI * 2; scal += (k ? ' L' : 'M') + f1(Math.cos(a) * 23) + ' ' + f1(Math.sin(a) * 23) + ' Q' + f1(Math.cos(a + .31) * 27) + ' ' + f1(Math.sin(a + .31) * 27) + ' ' + f1(Math.cos(a + .63) * 23) + ' ' + f1(Math.sin(a + .63) * 23); }
+    const g = K.add(svg, '<g class="wt-gleaf"><path class="pet" d="M640 ' + y + ' Q' + f1(640 + sx * w * .5) + ' ' + (y - 16) + ' ' + f1(cx) + ' ' + cy + '" stroke="#4d8f3a" stroke-width="3" fill="none"/>' +
+      '<g class="lf" transform="translate(' + f1(cx) + ' ' + cy + ')"><path class="blade" d="' + scal + 'Z" fill="#5fb85a" stroke="#2f7d35" stroke-width="1.3"/>' +
+      '<path d="M0 0 L0 -18 M0 0 L15 -10 M0 0 L-15 -10 M0 0 L15 8 M0 0 L-15 8" stroke="#2f7d35" stroke-width="1" opacity=".6"/>' +
+      '<circle class="ring2" r="22" fill="none" stroke="#a16207" stroke-width="1.2" stroke-dasharray="3 3" opacity=".5"/>' +
+      '<path class="vas" d="' + scal + 'Z" fill="url(#wt-vas)" stroke="#facc15" stroke-width="1.5" opacity="0"/></g></g>');
+    const L = {node:g, lf:g.querySelector('.lf'), pet:g.querySelector('.pet'), y:y, w:w, cx:cx, cy:cy, sx:sx, vas:false, wilt:false};
+    K.btn(g, 'برگ ' + fa(i + 1) + ' شمعدانی — وازلین بزن یا پاک کن', function(){ toggleVas(L); });
+    return L;
   });
-  pot += '</g>';
-  K.add(svg, pot);
-  const bag = K.add(svg, '<g id="wt-bag" opacity="0" style="transition:opacity .6s"><path d="M570 168 Q640 120 712 168 L716 338 Q640 356 566 338Z" fill="rgba(220,240,255,.28)" stroke="rgba(120,160,200,.8)" stroke-width="2"/><path d="M584 182 Q600 166 618 160" stroke="#fff" stroke-width="5" opacity=".7" fill="none" stroke-linecap="round"/><path d="M572 338 Q640 356 712 338 l-8 12 q-64 14 -124 0z" fill="rgba(120,160,200,.5)"/><rect id="wt-fog" x="560" y="120" width="160" height="240" fill="#ffffff" opacity="0" clip-path="url(#wt-bagclip)"/><g id="wt-drops" clip-path="url(#wt-bagclip)"></g></g>');
-  const lamp = K.add(svg, '<g id="wt-lamp"><path d="M640 0 V36" stroke="#334155" stroke-width="3"/><path d="M604 70 Q640 20 676 70Z" fill="#0f766e"/><ellipse cx="640" cy="70" rx="36" ry="7" fill="#134e4a"/><path id="wt-glow" d="M606 72 L540 340 L740 340 L674 72Z" fill="url(#wt-lamp)" opacity="0"/><circle id="wt-bulb" cx="640" cy="72" r="9" fill="#9ca3af"/></g>');
-  /* ذره‌بین: برش عرضی ساقه */
-  const lens = K.add(svg, '<g id="wt-lens" opacity="0" pointer-events="none" style="transition:opacity .4s"><path d="M262 300 L420 250" stroke="#334155" stroke-width="3" stroke-dasharray="6 5"/><circle cx="476" cy="236" r="100" fill="#fff" stroke="#334155" stroke-width="7" filter="url(#wt-sh)"/><circle cx="476" cy="236" r="84" fill="#7bcf6e"/><circle cx="476" cy="236" r="70" fill="#c8eebd"/><circle cx="476" cy="236" r="30" fill="#e7f8e1"/><g id="wt-bundles"></g><text x="476" y="356" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">برش عرضی ساقه</text></g>');
-  const bundles = lens.querySelector('#wt-bundles');
-  for(let i = 0; i < 9; i++){ const a = i / 9 * Math.PI * 2; sv('circle', {cx:f1(476 + Math.cos(a) * 50), cy:f1(236 + Math.sin(a) * 50), r:9, fill:'#f8fafc', stroke:'#4d7c0f', 'stroke-width':2}, bundles); }
+  /* ذره‌بین: آوندهای ساقه تا رگ‌برگ */
+  const lens = K.add(svg, '<g id="wt-lens" opacity="0" pointer-events="none" style="transition:opacity .4s"><path d="M290 286 L392 250" stroke="#334155" stroke-width="3" stroke-dasharray="6 5"/>' +
+    '<circle cx="476" cy="236" r="100" fill="#f0fdf4" stroke="#334155" stroke-width="7" filter="url(#wt-sh)"/>' +
+    '<g clip-path="url(#wt-lensclip)"><rect x="396" y="130" width="34" height="220" fill="#7bcf6e"/>' +
+    '<path d="M430 262 C470 200 540 168 590 176 C560 236 500 276 430 262Z" fill="#8fdc7f" stroke="#2f7d35" stroke-width="2"/>' +
+    '<g id="wt-veins" fill="none" stroke-linecap="round" stroke="#d9f99d"><path d="M405 130 V350 M413 130 V350 M421 130 V350" stroke-width="3"/>' +
+    '<path d="M421 262 L430 262 C480 238 540 200 588 178" stroke-width="3.2"/><path d="M462 246 L470 214 M492 230 L506 200 M522 214 L540 190 M470 246 L500 252 M504 228 L536 236 M536 210 L564 214" stroke-width="2"/></g></g>' +
+    '<text x="476" y="358" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">آوندها: از ساقه تا رگ‌برگ</text></g>');
+  /* میکروسکوپ: لایهٔ نازک برگ تره */
+  const micro = K.add(svg, '<g id="wt-micro" style="display:none"><path d="M476 236 m-100 0" /><circle cx="476" cy="236" r="104" fill="#0f172a" filter="url(#wt-sh)"/><circle cx="476" cy="236" r="96" fill="#ecfccb" stroke="#334155" stroke-width="4"/><g id="wt-cells" clip-path="url(#wt-lensclip)"></g>' +
+    '<text x="476" y="362" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">لایهٔ نازک برگ تره زیر میکروسکوپ</text></g>');
+  (function(){
+    const cells = micro.querySelector('#wt-cells');
+    let c = '';
+    for(let row = 0; row < 9; row++) for(let col = 0; col < 5; col++){
+      const x = 380 + col * 44 + (row % 2) * 22, y = 140 + row * 22;
+      c += '<path d="M' + x + ' ' + y + ' l40 -2 l2 20 l-42 2z" fill="#d9f99d" stroke="#65a30d" stroke-width="1.4"/>';
+    }
+    cells.innerHTML = c;
+  })();
+  const STOMA = [[430, 190], [520, 176], [470, 250], [548, 262], [416, 286]];
+  const stomaFound = {};
+  STOMA.forEach(function(q, i){
+    const g = K.add(micro.querySelector('#wt-cells'), '<g class="wt-stoma" transform="translate(' + q[0] + ' ' + q[1] + ')"><ellipse cx="-6" rx="7" ry="12" fill="#4ade80" stroke="#166534" stroke-width="1.5"/><ellipse cx="6" rx="7" ry="12" fill="#4ade80" stroke="#166534" stroke-width="1.5"/><ellipse rx="2.2" ry="8" fill="#14532d"/><circle class="ok" r="17" fill="none" stroke="#f59e0b" stroke-width="3" opacity="0"/></g>');
+    K.btn(g, 'یک نقطهٔ عجیب روی برگ تره — بررسی کن', function(){
+      if(stomaFound[i]) return;
+      stomaFound[i] = true; SND.correct(); g.querySelector('.ok').setAttribute('opacity', '1');
+      const n = Object.keys(stomaFound).length; stomaM.textContent = fa(n) + ' از ۳';
+      if(n >= 3 && !M.isDone('stoma')){ M.complete('stoma', q[0], q[1]); K.say('این سوراخ‌های بسیار ریز روزنه‌اند! روی هر دو سطح برگ روزنه وجود دارد.'); }
+      else if(n < 3) K.say('یک روزنه پیدا شد! ' + fa(3 - n) + ' روزنهٔ دیگر پیدا کن.');
+    });
+  });
 
-  let dye = null, hours = 0, light = 0, bagged = false, vapor = 0, lensOn = false, ffwd = null;
-  const dropsG = svg.querySelector('#wt-drops');
+  let dye = null, hours = 0, lensOn = false, microOn = false, ffwd = null, weekDone = false, vasAsked = false;
   function prog(){ return dye ? clamp(hours / 14, 0, 1) : 0; }
   function update(){
     const P = prog();
@@ -2318,11 +2450,9 @@ BENCH['water-transfer'] = function(K){
     const hh = svg.querySelector('#wt-hh'), mh = svg.querySelector('#wt-mh');
     hh.setAttribute('transform', 'rotate(' + f1(hours * 30) + ')'); mh.setAttribute('transform', 'rotate(' + f1(hours * 360) + ')');
     svg.querySelector('#wt-hours').textContent = fa(Math.round(hours)) + ' ساعت';
-    bundles.querySelectorAll('circle').forEach(function(c){ c.setAttribute('fill', dye && P > .3 ? mixHex('#f8fafc', dye.col, clamp((P - .3) / .4, 0, 1)) : '#f8fafc'); });
-    svg.querySelector('#wt-glow').setAttribute('opacity', f1(light / 100 * .9));
-    svg.querySelector('#wt-bulb').setAttribute('fill', light > 0 ? mixHex('#fde68a', '#fffbeb', light / 100) : '#9ca3af');
+    svg.querySelector('#wt-veins').setAttribute('stroke', dye && P > .4 ? mixHex('#d9f99d', dye.col, clamp((P - .4) / .4, 0, 1)) : '#d9f99d');
     if(tSlider) tSlider.set(Math.round(hours));
-    if(dye && hours >= 20 && !M.isDone('time')){ M.complete('time', 250, 140); K.say('ببین! رنگ از آوندهای ساقه بالا رفت و لبه‌های گلبرگ‌ها رنگی شد. آب در گیاه از راه آوند چوبی بالا می‌رود.'); }
+    if(dye && hours >= 20 && !M.isDone('time')){ M.complete('time', 250, 140); K.say('ببین! آب رنگی از آوندهای ساقه بالا رفت و گلبرگ‌های سفید رنگی شدند. حالا با ذره‌بین به برگ گل نگاه کن.'); }
   }
   function addDye(d){
     if(dye){ K.say(dye.id === d.id ? 'این جوهر را قبلاً اضافه کرده‌ای.' : 'آب لیوان رنگی شده است؛ برای جوهر تازه «شروع دوباره» را بزن.'); return; }
@@ -2347,23 +2477,54 @@ BENCH['water-transfer'] = function(K){
   DYES.forEach(function(d){ K.btn(d.node, d.name + ' را در آب لیوان بریز', function(){ addDye(d); }); });
   function toggleLens(){
     lensOn = !lensOn; SND.click();
+    if(lensOn && microOn) toggleMicro();
     lens.setAttribute('opacity', lensOn ? '1' : '0');
-    if(lensBtn) lensBtn.lastChild.textContent = lensOn ? 'بستن ذره‌بین' : 'ذره‌بین روی ساقه';
+    if(lensBtn) lensBtn.lastChild.textContent = lensOn ? 'بستن ذره‌بین' : 'ذره‌بین روی ساقه و برگ';
     if(!lensOn) return;
-    if(prog() > .45){
-      if(!M.isDone('cut')) M.complete('cut', 476, 236);
-      K.say('در برش ساقه، لوله‌های ریزِ رنگی دیده می‌شوند؛ این‌ها همان آوندهای چوبی‌اند که آب را بالا می‌برند.');
-    } else K.say(dye ? 'هنوز رنگ به این بخش ساقه نرسیده؛ کمی زمان را جلو ببر و دوباره نگاه کن.' : 'اول جوهر را در آب بریز و زمان را جلو ببر، بعد ساقه را با ذره‌بین ببین.');
+    if(prog() > .75){
+      if(!M.isDone('vein')) M.complete('vein', 520, 210);
+      K.say('آوندهای رنگی از ساقه وارد برگ شده‌اند. در برگ، آوندها رگ‌برگ‌ها را ساخته‌اند.');
+    } else K.say(dye ? 'هنوز آب رنگی به برگ نرسیده؛ کمی زمان را جلو ببر و دوباره نگاه کن.' : 'اول جوهر را در آب بریز و زمان را جلو ببر، بعد با ذره‌بین نگاه کن.');
   }
-  K.btn(stemHit, 'نگاه با ذره‌بین به برش ساقه', toggleLens);
-  function toggleBag(){
-    bagged = !bagged; SND.click();
-    bag.setAttribute('opacity', bagged ? '1' : '0');
-    if(bagBtn) bagBtn.lastChild.textContent = bagged ? 'برداشتن کیسه' : 'کشیدن کیسهٔ پلاستیکی روی برگ‌ها';
-    if(!bagged){ vapor = 0; dropsG.innerHTML = ''; }
-    K.say(bagged ? 'کیسه روی برگ‌ها کشیده شد. حالا چراغ را روشن کن و منتظر بمان.' : 'کیسه برداشته شد.');
+  function toggleMicro(){
+    microOn = !microOn; SND.click();
+    if(microOn && lensOn) toggleLens();
+    micro.style.display = microOn ? '' : 'none';
+    if(microBtn) microBtn.lastChild.textContent = microOn ? 'بستن میکروسکوپ' : 'میکروسکوپ: لایهٔ نازک برگ تره';
+    if(microOn && !M.isDone('stoma')) K.say('لایهٔ نازکی از برگ تره زیر میکروسکوپ است. نقطه‌های ریزِ متفاوت را پیدا کن و رویشان بزن.');
   }
-
+  function toggleVas(L){
+    if(weekDone){ K.say('آزمایش تمام شده؛ برای تکرار، «شروع دوباره» را بزن.'); return; }
+    L.vas = !L.vas; SND.tick();
+    L.lf.querySelector('.vas').setAttribute('opacity', L.vas ? '1' : '0');
+    const n = gLeaves.filter(function(z){ return z.vas; }).length; vasM.textContent = fa(n) + ' برگ';
+    K.say(L.vas ? 'روی هر دو سطح این برگ وازلین زدی.' : 'وازلین این برگ پاک شد.');
+  }
+  function oneWeek(){
+    const n = gLeaves.filter(function(z){ return z.vas; }).length;
+    if(n === 0){ SND.wrong(); K.say('اول روی چند برگ شمعدانی بزن تا وازلین بخورند.'); return; }
+    if(n === gLeaves.length){ SND.wrong(); K.say('چند برگ را بدون وازلین نگه دار تا بتوانی آن‌ها را با هم مقایسه کنی.'); return; }
+    if(weekDone) return;
+    weekDone = true; SND.click(); weekBtn.disabled = true;
+    gLeaves.forEach(function(L){
+      if(!L.vas) return;
+      L.wilt = true;
+      const ex = 640 + L.sx * L.w * .72, ey = L.y + 30;
+      L.pet.setAttribute('d', 'M640 ' + L.y + ' Q' + f1(640 + L.sx * L.w * .6) + ' ' + (L.y - 6) + ' ' + f1(ex) + ' ' + ey);
+      L.lf.setAttribute('transform', 'translate(' + f1(ex) + ' ' + f1(ey + 12) + ') rotate(' + (L.sx * 28) + ') scale(.62 .78)');
+      const bl = L.lf.querySelector('.blade'); bl.setAttribute('fill', '#b7a24a'); bl.setAttribute('stroke', '#7c5d1a');
+      L.lf.querySelector('.vas').setAttribute('opacity', '.3');
+    });
+    K.say('یک هفته گذشت! برگ‌هایی که وازلین داشتند پژمرده و زرد شدند، ولی برگ‌های دیگر سالم ماندند. چرا؟');
+    K.later(function(){ if(!vasAsked){ vasAsked = true; K.host.appendChild(qVas); } }, 900);
+  }
+  const qVas = el('div', 'scene-q');
+  qVas.innerHTML = '<p>چرا برگ‌هایی که <b>وازلین</b> داشتند پژمرده شدند؟</p><div class="btn-row"><button type="button" class="btn small" data-a="0">وازلین برگ را سوزاند</button><button type="button" class="btn small" data-a="1">وازلین روزنه‌ها را بست و هوا به برگ نرسید</button><button type="button" class="btn small" data-a="2">برگ‌ها آب زیادی گرفتند</button></div>';
+  qVas.querySelectorAll('button').forEach(function(b){ b.onclick = function(){
+    if(b.getAttribute('data-a') === '1'){ SND.correct(); qVas.remove(); M.complete('vaseline', 640, 290); }
+    else { SND.wrong(); b.disabled = true; K.say('به روزنه‌های ریزی فکر کن که زیر میکروسکوپ دیدی. وازلین با آن‌ها چه می‌کند؟'); }
+  }; });
+  K.btn(stemHit, 'نگاه با ذره‌بین به آوندهای ساقه و برگ', toggleLens);
   /* پنل */
   const s1 = K.section('لیوان آب و جوهر', 'drop');
   const dyeRow = el('div', 'btn-row'); s1.appendChild(dyeRow);
@@ -2377,41 +2538,28 @@ BENCH['water-transfer'] = function(K){
     K.timers.push(ffwd);
   }, 'ghost');
   ffBtn.disabled = true;
-  const lensBtn = ctlButton(s1, '🔁 ذره‌بین روی ساقه', toggleLens, 'ghost');
+  const lensBtn = ctlButton(s1, '🔁 ذره‌بین روی ساقه و برگ', toggleLens, 'ghost');
   lensBtn.querySelector('svg') && (lensBtn.querySelector('svg').outerHTML = ui('search'));
-  const s2 = K.section('تعرق برگ‌ها', 'leaf');
-  const bagBtn = ctlButton(s2, '🌱 کشیدن کیسهٔ پلاستیکی روی برگ‌ها', toggleBag, 'ghost');
-  ctlSlider(s2, 'نور چراغ (٪)', 0, 100, 0, 5, function(v){ light = v; update(); });
-  const vMetric = ctlMetric(s2, 'بخار جمع‌شده در کیسه');
-  vMetric.textContent = '۰٪';
-  obsBox(s2, 'گیاه از روزنه‌های ریز برگ، بخار آب پس می‌دهد. اگر روی برگ‌ها کیسه بکشیم، این بخار روی دیوارهٔ کیسه قطره‌قطره می‌شود.', 'info');
+  const s2 = K.section('برگ از نزدیک', 'leaf');
+  const microBtn = ctlButton(s2, 'میکروسکوپ: لایهٔ نازک برگ تره', toggleMicro, 'ghost');
+  const stomaM = ctlMetric(s2, 'روزنه‌های پیداشده'); stomaM.textContent = '۰ از ۳';
+  const s3 = K.section('شمعدانی و وازلین', 'flask');
+  obsBox(s3, 'روی چند برگ شمعدانی بزن تا دو طرفشان وازلین بخورد. چند برگ را هم بدون وازلین نگه دار تا بتوانی مقایسه کنی.', 'info');
+  const vasM = ctlMetric(s3, 'برگ‌های وازلین‌خورده'); vasM.textContent = '۰ برگ';
+  const weekBtn = ctlButton(s3, 'گذشت یک هفته', oneWeek, 'ghost');
 
   const M = makeMissions(K, [
-    {id:'dye', title:'آب رنگی', text:'یکی از جوهرها را لمس کن تا در آب لیوانِ گل بریزد.', hint:'روی شیشهٔ جوهر آبی یا قرمز کنار لیوان بزن.', fact:'جوهر به ما کمک می‌کند مسیر حرکت آب را در گیاه ببینیم.'},
-    {id:'time', title:'سفر آب تا گلبرگ', text:'زمان را جلو ببر تا آب رنگی به گلبرگ‌ها برسد (دست‌کم ۲۰ ساعت).', hint:'لغزندهٔ «زمان گذشته» را به جلو بکش یا «گذر سریع زمان» را بزن.', fact:'آب از ریشه (این‌جا از تهِ ساقه) وارد آوند چوبی می‌شود و تا برگ‌ها و گلبرگ‌ها بالا می‌رود.'},
-    {id:'cut', title:'راز درون ساقه', text:'با ذره‌بین به برش ساقه نگاه کن و آوندهای رنگی را ببین.', hint:'روی ساقهٔ گل بزن یا دکمهٔ «ذره‌بین روی ساقه» را بزن؛ اول باید رنگ بالا رفته باشد.', fact:'درون ساقه لوله‌های باریکی به نام آوند هست؛ آوند چوبی آب و مواد معدنی را بالا می‌برد.'},
-    {id:'trans', title:'تعرق را ببین', text:'کیسه را روی برگ‌های گیاه گلدانی بکش، چراغ را روشن کن و صبر کن تا کیسه پر از قطره شود.', hint:'اول «کشیدن کیسه» را بزن، بعد نور چراغ را زیاد کن و چند لحظه منتظر بمان.', fact:'تعرق یعنی خروج بخار آب از روزنه‌های برگ؛ نور و گرما تعرق را بیشتر می‌کند و آب تازه را در ساقه بالا می‌کشد.'}
+    {id:'dye', title:'آب رنگی', text:'یکی از جوهرها را لمس کن تا در آب لیوانِ گل سفید بریزد.', hint:'روی شیشهٔ جوهر آبی یا قرمز کنار لیوان بزن.', fact:'ریشهٔ گیاه با تارهای کشنده، آب و مواد حل‌شده در آن را جذب می‌کند. این گل بریده ریشه ندارد و آب از تهِ ساقه وارد آن می‌شود.'},
+    {id:'time', title:'گل سفید، رنگی شد!', text:'زمان را جلو ببر تا آب رنگی به گلبرگ‌ها برسد (دست‌کم ۲۰ ساعت).', hint:'لغزندهٔ «زمان گذشته» را به جلو بکش یا «گذر سریع زمان» را بزن.', fact:'آوندها لوله‌های باریکی هستند که آب و مواد حل‌شده را از ریشه به ساقه و برگ‌ها می‌برند. آب رنگی از آوندها بالا رفت و گل سفید را رنگی کرد.'},
+    {id:'vein', title:'رگ‌برگ‌ها', text:'وقتی آب رنگی بالا رفت، با ذره‌بین به ساقه و برگ گل نگاه کن.', hint:'روی ساقهٔ گل بزن یا دکمهٔ «ذره‌بین روی ساقه و برگ» را بزن؛ اول باید آب رنگی بالا رفته باشد.', fact:'آوندهای ساقه وارد برگ می‌شوند. در برگ، آوندها رگ‌برگ‌ها را می‌سازند.'},
+    {id:'stoma', title:'سوراخ‌های ریز برگ', text:'لایهٔ نازک برگ تره را زیر میکروسکوپ ببین و ۳ سوراخ ریز را پیدا کن.', hint:'دکمهٔ «میکروسکوپ» را بزن و دنبال نقطه‌هایی بگرد که با بقیهٔ یاخته‌ها فرق دارند.', fact:'روی هر دو سطح برگ، سوراخ‌های بسیار ریزی به نام روزنه وجود دارد.'},
+    {id:'vaseline', title:'برگ‌های وازلینی', text:'روی چند برگ شمعدانی وازلین بزن، یک هفته صبر کن و برگ‌ها را با هم مقایسه کن.', hint:'روی چند برگ شمعدانی بزن، بعد «گذشت یک هفته» را بزن و به پرسش جواب بده.', fact:'گیاهان هم مثل همهٔ جانداران برای تنفس به هوا نیاز دارند. هوا از راه روزنه‌ها وارد برگ می‌شود؛ اکسیژن وارد و کربن‌دی‌اکسید خارج می‌شود. وازلین روزنه‌ها را می‌بندد؛ برای همین برگ پژمرده شد.'}
   ]);
   update();
-  let dropAcc = 0;
-  return {
-    tick:function(dt){
-      if(!bagged || light <= 0) return;
-      vapor = Math.min(100, vapor + light / 100 * dt * 16);
-      dropAcc += light / 100 * dt * 6;
-      while(dropAcc > 1 && dropsG.childNodes.length < 70){
-        dropAcc -= 1;
-        const x = 576 + Math.random() * 132, y = 170 + Math.random() * 160;
-        sv('ellipse', {cx:f1(x), cy:f1(y), rx:f1(2 + Math.random() * 2.2), ry:f1(2.6 + Math.random() * 2.6), fill:'rgba(255,255,255,.9)', stroke:'rgba(80,140,200,.7)', 'stroke-width':1}, dropsG);
-      }
-      svg.querySelector('#wt-fog').setAttribute('opacity', f1(vapor / 100 * .35));
-      vMetric.textContent = fa(Math.round(vapor)) + '٪';
-      if(vapor >= 60 && !M.isDone('trans')){ M.complete('trans', 640, 240); K.say('دیوارهٔ کیسه پر از قطره شد! این آب از روزنه‌های برگ بیرون آمده است؛ به این کار «تعرق» می‌گوییم.'); }
-    }
-  };
+  return {};
 };
 
-/* ---------- ۴) کارگاه بازو: ماهیچه‌ها و مفصل‌ها روی میز نور ---------- */
+/* ---------- ۴) کارگاه بازو: ماهیچه، عصب و مفصل (درس ۵) ---------- */
 BENCH['arm'] = function(K){
   let svg = K.svg;
   const RS = .84, RX = 70, RY = 8;
@@ -2450,20 +2598,36 @@ BENCH['arm'] = function(K){
   const tri = K.add(muscles, '<g class="am-m" id="am-tri"><path class="tend" fill="none" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/><path class="belly" fill="url(#am-tri)" stroke="#c7d4ff" stroke-width="1.5"/></g>');
   const cup = K.add(svg, '<g id="am-cup" filter="url(#am-sh)"><path d="M-17 -30 h34 l-3 32 q-14 6 -28 0z" fill="#fbbf24" stroke="#92400e" stroke-width="1.5"/><path d="M17 -22 q12 2 10 12 q-2 8 -12 6" stroke="#92400e" stroke-width="3" fill="none"/><ellipse cx="0" cy="-30" rx="17" ry="4" fill="#78350f"/><g class="steam" stroke="rgba(255,255,255,.7)" stroke-width="2" fill="none" stroke-linecap="round"><path d="M-6 -38 q-4 -6 0 -12 q4 -6 0 -12"/><path d="M6 -40 q-4 -6 0 -12"/></g></g>');
   const target = K.add(svg, '<g id="am-target" pointer-events="none"><circle cx="498" cy="289" r="32" fill="none" stroke="#fde68a" stroke-width="3" stroke-dasharray="7 6"/><text x="498" y="340" text-anchor="middle" font-size="12" font-weight="800" fill="#fde68a">لیوان را تا این‌جا بیاور</text></g>');
-  const labBi = K.add(svg, '<g pointer-events="none"><rect id="am-lbr" x="380" y="180" width="160" height="44" rx="12" fill="rgba(217,48,75,.9)"/><text x="528" y="198" text-anchor="start" font-size="12" font-weight="900" fill="#fff">دوسر بازو (جلو)</text><text id="am-lb" x="528" y="216" text-anchor="start" font-size="12" font-weight="700" fill="#ffe4e6">شل</text></g>');
-  const labTri = K.add(svg, '<g pointer-events="none"><rect id="am-ltr" x="118" y="306" width="160" height="44" rx="12" fill="rgba(47,79,207,.9)"/><text x="268" y="324" text-anchor="start" font-size="12" font-weight="900" fill="#fff">سه‌سر بازو (پشت)</text><text id="am-lt" x="268" y="342" text-anchor="start" font-size="12" font-weight="700" fill="#dbeafe">شل</text></g>');
-  /* نقاط مفصل‌ها */
-  const JOINTS = [
-    {id:'shoulder', name:'شانه', x:332, y:216, type:'ball', why:'شانه مثل گوی در کاسه است؛ دست را می‌شود در همهٔ جهت‌ها چرخاند.'},
-    {id:'elbow', name:'آرنج', x:330, y:384, type:'hinge', why:'آرنج مثل لولای در است؛ فقط در یک جهت باز و بسته می‌شود.'},
-    {id:'skull', name:'جمجمه', x:282, y:52, type:'fixed', why:'استخوان‌های جمجمه با درزهای محکم به هم چسبیده‌اند و حرکت نمی‌کنند.'}
+  const labBi = K.add(svg, '<g pointer-events="none"><rect id="am-lbr" x="380" y="180" width="160" height="44" rx="12" fill="rgba(217,48,75,.9)"/><text x="528" y="198" text-anchor="start" font-size="12" font-weight="900" fill="#fff">ماهیچهٔ روی بازو</text><text id="am-lb" x="528" y="216" text-anchor="start" font-size="12" font-weight="700" fill="#ffe4e6">شل</text></g>');
+  const labTri = K.add(svg, '<g pointer-events="none"><rect id="am-ltr" x="118" y="306" width="160" height="44" rx="12" fill="rgba(47,79,207,.9)"/><text x="268" y="324" text-anchor="start" font-size="12" font-weight="900" fill="#fff">ماهیچهٔ پشت بازو</text><text id="am-lt" x="268" y="342" text-anchor="start" font-size="12" font-weight="700" fill="#dbeafe">شل</text></g>');
+  /* مغز، نخاع و عصب: فرمان کوتاه شدن به ماهیچه */
+  const NERVE_B = 'M282 60 C282 100 280 128 284 150 C292 178 318 196 340 214 C352 236 354 262 352 290';
+  const NERVE_T = 'M284 150 C292 178 312 196 322 214 C316 238 312 262 314 292';
+  K.add(svg, '<g id="am-nerve" pointer-events="none"><path d="M264 40 Q282 24 302 40 Q308 52 294 58 Q282 62 270 56 Q258 50 264 40Z" fill="rgba(251,207,232,.6)" stroke="#f9a8d4" stroke-width="1.5"/>' +
+    '<path d="M302 40 L336 30" stroke="#f9a8d4" stroke-width="1.2"/><text x="352" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#fbcfe8">مغز</text>' +
+    '<path id="am-nb" d="' + NERVE_B + '" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="5 4" opacity=".75"/>' +
+    '<path id="am-nt" d="' + NERVE_T + '" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="5 4" opacity=".75"/>' +
+    '<text x="338" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#fde047">عصب</text>' +
+    '<circle id="am-pulse" r="6" fill="#fef08a" stroke="#facc15" stroke-width="2" opacity="0"/></g>');
+  const nB = svg.querySelector('#am-nb'), nT = svg.querySelector('#am-nt'), pulse = svg.querySelector('#am-pulse');
+  let pulseT = 0;
+  /* جاهایی که باید بررسی شوند: کدام مفصل است؟ */
+  const SPOTS = [
+    {id:'shoulder', name:'شانه', joint:true, x:332, y:216, msg:'درست است! در شانه، استخوان بازو به استخوان‌های شانه وصل شده است.'},
+    {id:'elbow', name:'آرنج', joint:true, x:330, y:384, msg:'درست است! در آرنج، استخوان بازو به استخوان‌های ساعد وصل شده است.'},
+    {id:'wrist', name:'مچ دست', joint:true, fore:true, lx:0, ly:FL + 4, msg:'درست است! در مچ، استخوان‌های ساعد به استخوان‌های مچ وصل شده‌اند.'},
+    {id:'midarm', name:'وسط استخوان بازو', joint:false, x:332, y:300, msg:'این‌جا وسط یک استخوان است؛ دو استخوان این‌جا به هم نرسیده‌اند.'},
+    {id:'midfore', name:'وسط ساعد', joint:false, fore:true, lx:0, ly:FL * .3, msg:'این‌جا وسط استخوان‌های ساعد است، نه محل اتصال دو استخوان.'}
   ];
   const jG = K.g({id:'am-joints'}, svg);
-  JOINTS.forEach(function(j){
-    j.node = K.add(jG, '<g class="am-joint" transform="translate(' + j.x + ' ' + j.y + ')"><circle class="ring" r="20" fill="rgba(253,230,138,.15)" stroke="#fde68a" stroke-width="2.5"/><circle r="5" fill="#fde68a"/></g>');
-    K.btn(j.node, 'مفصل ' + j.name + ' — نوعش را در پنل انتخاب کن', function(){ focusJoint(j); });
+  SPOTS.forEach(function(j){
+    const parent = j.fore ? fore : jG;
+    const x = j.fore ? j.lx : j.x, y = j.fore ? j.ly : j.y;
+    j.node = K.add(parent, '<g class="am-joint" transform="translate(' + f1(x) + ' ' + f1(y) + ')"><circle class="ring" r="17" fill="rgba(253,230,138,.12)" stroke="#fde68a" stroke-width="2.5"/><circle class="dot" r="4.5" fill="#fde68a"/></g>');
+    K.btn(j.node, 'بررسی ' + j.name + ': آیا این‌جا مفصل است؟', function(){ checkSpot(j); });
   });
-  const hit = K.add(svg, '<circle id="am-hit" r="46" fill="transparent" class="sv-drag"/>');
+  function spotView(j){ if(!j.fore) return toView(j.x, j.y); const w = L2W(j.lx, j.ly); return toView(w.x, w.y); }
+  const hit = K.add(svg, '<circle id="am-hit" r="36" fill="transparent" class="sv-drag"/>');
 
   let phi = 0, goal = null, prevPhi = 0, activeB = 0, activeT = 0, maxPhi = 0, asked = false, phiSlider = null;
   function L2W(lx, ly){ const a = phi * Math.PI / 180; return {x:E.x + lx * Math.cos(a) + ly * Math.sin(a), y:E.y - lx * Math.sin(a) + ly * Math.cos(a)}; }
@@ -2487,15 +2651,28 @@ BENCH['arm'] = function(K){
     bi.querySelector('.tend').setAttribute('d', B.tend); bi.querySelector('.belly').setAttribute('d', B.belly);
     tri.querySelector('.tend').setAttribute('d', T.tend); tri.querySelector('.belly').setAttribute('d', T.belly);
     bi.setAttribute('filter', activeB > .4 ? 'url(#am-glow)' : ''); tri.setAttribute('filter', activeT > .4 ? 'url(#am-glow)' : '');
-    svg.querySelector('#am-lb').textContent = activeB > .4 ? 'منقبض — کوتاه و ضخیم' : 'شل';
-    svg.querySelector('#am-lt').textContent = activeT > .4 ? 'منقبض — کوتاه و سفت' : 'شل';
+    svg.querySelector('#am-lb').textContent = activeB > .4 ? 'کوتاه شده است' : 'کوتاه نشده';
+    svg.querySelector('#am-lt').textContent = activeT > .4 ? 'کوتاه شده است' : 'کوتاه نشده';
     const W = L2W(0, FL + 30);
     cup.setAttribute('transform', 'translate(' + f1(W.x + 4) + ' ' + f1(W.y + 14) + ')');
-    const H = L2W(0, FL * .72); hit.setAttribute('cx', f1(H.x)); hit.setAttribute('cy', f1(H.y));
+    const H = L2W(0, FL * .66); hit.setAttribute('cx', f1(H.x)); hit.setAttribute('cy', f1(H.y));
     if(phiSlider) phiSlider.set(Math.round(phi));
     angleM.textContent = fa(Math.round(phi)) + ' درجه';
   }
-  function setPhi(v){ phi = clamp(v, 0, 145); }
+  let glued = false, glueWarn = 0;
+  function setPhi(v){
+    v = clamp(v, 0, 145);
+    if(glued && Math.abs(v - phi) > .2){ blocked(); return; }
+    phi = v;
+  }
+  function blocked(){
+    goal = null;
+    if(performance.now() - glueWarn < 1500) return;
+    glueWarn = performance.now(); SND.wrong();
+    const g = svg.querySelector('#am-glue'); if(g){ g.classList.remove('shake'); void g.getBBox; requestAnimationFrame(function(){ g.classList.add('shake'); }); }
+    if(!M.isDone('glue')){ M.complete('glue', 330 * RS + RX, 384 * RS + RY); K.say('آرنج اصلاً تکان نمی‌خورد! وقتی جای دکمه را چسب می‌زنیم، دو مقوا مثل یک تکه می‌شوند. مفصل است که حرکت استخوان‌ها را ممکن می‌کند. حالا چسب را بردار.'); }
+    else K.say('آرنج چسب خورده و خم نمی‌شود. برای حرکت، چسب را بردار.');
+  }
   K.drag(hit, {
     start:function(){ goal = null; },
     move:function(p){ p = toRoot(p); setPhi(Math.atan2(p.x - E.x, p.y - E.y) * 180 / Math.PI); },
@@ -2503,13 +2680,13 @@ BENCH['arm'] = function(K){
   });
   function choose(which){
     if(!asked || M.isDone('pair')) return;
-    if(which === 'tri'){ SND.correct(); qBox.remove(); M.complete('pair', 230, 320); K.say('درست است! وقتی سه‌سر بازو منقبض می‌شود، ساعد را پایین می‌کشد و دست صاف می‌شود.'); }
-    else { SND.wrong(); K.say('دوسر بازو برای خم کردن بود. وقتی دست صاف می‌شود، ماهیچهٔ پشت بازو کار می‌کند. دوباره فکر کن!'); }
+    if(which === 'tri'){ SND.correct(); qBox.remove(); M.complete('pair', 230, 320); K.say('درست است! وقتی ساعد راست می‌شود، ماهیچهٔ پشت بازو کوتاه می‌شود و استخوان ساعد را می‌کشد.'); }
+    else { SND.wrong(); K.say('ماهیچهٔ روی بازو برای خم کردن کوتاه می‌شد. وقتی ساعد راست می‌شود، به ماهیچهٔ آبیِ پشت بازو نگاه کن. دوباره فکر کن!'); }
   }
-  K.btn(bi, 'ماهیچهٔ دوسر بازو', function(){ choose('bi'); });
-  K.btn(tri, 'ماهیچهٔ سه‌سر بازو', function(){ choose('tri'); });
+  K.btn(bi, 'ماهیچهٔ روی بازو', function(){ choose('bi'); });
+  K.btn(tri, 'ماهیچهٔ پشت بازو', function(){ choose('tri'); });
   const qBox = el('div', 'scene-q');
-  qBox.innerHTML = '<p>دست صاف شد! <b>کدام ماهیچه</b> ساعد را پایین کشید؟</p><div class="btn-row"><button type="button" class="btn small" data-w="bi">دوسر بازو (جلو)</button><button type="button" class="btn small" data-w="tri">سه‌سر بازو (پشت)</button></div>';
+  qBox.innerHTML = '<p>ساعد راست شد! حالا <b>کدام ماهیچه</b> کوتاه شده است؟</p><div class="btn-row"><button type="button" class="btn small" data-w="bi">ماهیچهٔ روی بازو</button><button type="button" class="btn small" data-w="tri">ماهیچهٔ پشت بازو</button></div>';
   qBox.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ choose(b.getAttribute('data-w')); }; });
 
   /* پنل */
@@ -2517,36 +2694,37 @@ BENCH['arm'] = function(K){
   phiSlider = ctlSlider(s1, 'زاویهٔ خم شدن آرنج (درجه)', 0, 145, 0, 1, function(v){ goal = null; setPhi(v); });
   const angleM = ctlMetric(s1, 'زاویهٔ فعلی');
   const row = el('div', 'btn-row'); s1.appendChild(row);
-  ctlButton(row, 'خم کن', function(){ goal = 140; }, 'ghost');
-  ctlButton(row, 'صاف کن', function(){ goal = 0; }, 'ghost');
-  obsBox(s1, 'دست را از ساعد بگیر و بکش، یا از لغزنده و دکمه‌ها استفاده کن. رنگ قرمز ماهیچهٔ جلوی بازو و رنگ آبی ماهیچهٔ پشت بازوست.', 'info');
-  const s2 = K.section('نقشهٔ مفصل‌ها', 'grid');
-  const TYPES = [['hinge', 'لولایی'], ['ball', 'گوی و کاسه'], ['fixed', 'ثابت']];
-  const jdone = {};
-  JOINTS.forEach(function(j){
-    const r = el('div', 'jt-row'); r.setAttribute('role', 'group'); r.setAttribute('aria-label', 'نوع مفصل ' + j.name);
-    r.innerHTML = '<span class="jt-name">' + j.name + '</span>';
-    TYPES.forEach(function(t){
-      const b = el('button', 'jt-opt', t[1]); b.type = 'button';
-      b.onclick = function(){
-        if(jdone[j.id]) return;
-        if(t[0] === j.type){
-          jdone[j.id] = true; SND.correct(); b.classList.add('ok'); r.classList.add('done');
-          j.node.classList.add('done'); const v = toView(j.x, j.y); K.burst(v.x, v.y, ['#fde68a', '#86efac', '#fff']);
-          K.say('آفرین! ' + j.why);
-          if(Object.keys(jdone).length === 3) M.complete('joints', 300, 200);
-        } else { SND.wrong(); r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); K.say('نه دقیقاً. فکر کن ' + j.name + ' چطور حرکت می‌کند: در یک جهت، در همهٔ جهت‌ها، یا اصلاً حرکت نمی‌کند؟'); }
-      };
-      r.appendChild(b);
-    });
-    j.row = r; s2.appendChild(r);
-  });
-  function focusJoint(j){ SND.click(); j.row.classList.add('flash'); K.later(function(){ j.row.classList.remove('flash'); }, 900); const b = j.row.querySelector('.jt-opt'); if(b) b.focus(); K.say('مفصل ' + j.name + ': در پنل «نقشهٔ مفصل‌ها» نوعش را انتخاب کن.'); }
+  ctlButton(row, 'خم کن', function(){ if(glued){ blocked(); return; } goal = 140; }, 'ghost');
+  ctlButton(row, 'راست کن', function(){ if(glued){ blocked(); return; } goal = 0; }, 'ghost');
+  obsBox(s1, 'ساعد را بگیر و بکش، یا از لغزنده و دکمه‌ها استفاده کن. قرمز: ماهیچهٔ روی بازو؛ آبی: ماهیچهٔ پشت بازو. خط زرد عصبی است که فرمان مغز را به ماهیچه می‌رساند.', 'info');
+  const s2 = K.section('مفصل‌ها', 'grid');
+  const jM = ctlMetric(s2, 'مفصل‌های پیداشده'); jM.textContent = '۰ از ۳';
+  obsBox(s2, 'به جایی که دو استخوان به هم وصل شده‌اند، <b>مفصل</b> می‌گوییم. استخوان‌ها در مفصل با رشته‌های محکم به هم وصل‌اند و بین آن‌ها <b>غضروف</b> هست. روی دایره‌های زردِ صحنه بزن و مفصل‌ها را پیدا کن.', 'info');
+  const glueBtn = ctlButton(s2, 'چسب زدن به‌جای دکمهٔ آرنج', function(){
+    glued = !glued;
+    glueBtn.lastChild.textContent = glued ? 'برداشتن چسب از آرنج' : 'چسب زدن به‌جای دکمهٔ آرنج';
+    glueBtn.setAttribute('aria-pressed', glued ? 'true' : 'false');
+    svg.querySelector('#am-glue').setAttribute('opacity', glued ? '1' : '0');
+    K.say(glued ? 'جای دکمهٔ آرنج چسب زدیم. حالا سعی کن آرنج را خم یا راست کنی.' : 'چسب برداشته شد؛ مفصل آرنج دوباره کار می‌کند.');
+  }, 'ghost');
+  glueBtn.setAttribute('aria-pressed', 'false');
+  K.add(jG, '<g id="am-glue" opacity="0" style="transition:opacity .3s" pointer-events="none"><g><ellipse cx="330" cy="384" rx="30" ry="24" fill="rgba(255,255,255,.82)" stroke="#e5e7eb" stroke-width="2"/><path d="M308 380 q8 -10 18 -2 q10 -10 22 0" stroke="#cbd5e1" stroke-width="3" fill="none"/><text x="330" y="420" text-anchor="middle" font-size="11" font-weight="900" fill="#f8fafc">چسب</text></g></g>');
+  const found = {};
+  function checkSpot(j){
+    const v = spotView(j);
+    if(!j.joint){ SND.wrong(); j.node.classList.remove('shake'); void j.node.getBBox; requestAnimationFrame(function(){ j.node.classList.add('shake'); }); K.say(j.msg); return; }
+    if(found[j.id]){ K.say(j.name + ' را قبلاً پیدا کرده‌ای.'); return; }
+    found[j.id] = true; SND.correct(); j.node.classList.add('done'); K.burst(v.x, v.y, ['#fde68a', '#86efac', '#fff']);
+    const n = Object.keys(found).length; jM.textContent = fa(n) + ' از ۳';
+    K.say(j.msg + (n < 3 ? ' ' + fa(3 - n) + ' مفصل دیگر مانده.' : ''));
+    if(n === 3) M.complete('joints', v.x, v.y);
+  }
 
   const M = makeMissions(K, [
-    {id:'lift', title:'لیوان را بالا بیاور', text:'آرنج را خم کن تا لیوان به دایرهٔ زرد برسد و ببین کدام ماهیچه منقبض می‌شود.', hint:'دکمهٔ «خم کن» را بزن یا ساعد را با انگشت بالا بکش.', fact:'برای خم کردن آرنج، ماهیچهٔ دوسر بازو منقبض، کوتاه و ضخیم می‌شود و ساعد را بالا می‌کشد.'},
-    {id:'pair', title:'کار جفتی ماهیچه‌ها', text:'حالا دست را کاملاً صاف کن و بگو کدام ماهیچه آن را پایین کشید.', hint:'دکمهٔ «صاف کن» را بزن؛ بعد روی ماهیچهٔ درست بزن یا از دکمه‌های روی صحنه انتخاب کن.', fact:'ماهیچه‌ها فقط می‌کشند و نمی‌توانند هل بدهند؛ برای همین جفت‌جفت و مخالف هم کار می‌کنند.'},
-    {id:'joints', title:'نقشهٔ مفصل‌ها', text:'نوع هر سه مفصلِ شانه، آرنج و جمجمه را در پنل انتخاب کن.', hint:'آرنج یک‌جهته است، شانه همه‌جهته و جمجمه حرکت نمی‌کند.', fact:'مفصل محل اتصال استخوان‌هاست: آرنج لولایی، شانه گوی و کاسه‌ای و درزهای جمجمه ثابت‌اند.'}
+    {id:'lift', title:'لیوان را بالا بیاور', text:'ساعد را روی بازو خم کن تا لیوان به دایرهٔ زرد برسد و ببین کدام ماهیچه کوتاه می‌شود.', hint:'دکمهٔ «خم کن» را بزن یا ساعد را با انگشت بالا بکش.', fact:'وقتی تصمیم می‌گیری ساعدت را خم کنی، مغز از راه عصب‌ها به ماهیچهٔ روی بازو فرمان کوتاه شدن می‌دهد. ماهیچه کوتاه می‌شود و استخوان ساعد را می‌کشد و بالا می‌آورد.'},
+    {id:'pair', title:'ماهیچهٔ پشت بازو', text:'حالا ساعد را کاملاً راست کن و بگو کدام ماهیچه کوتاه شده است.', hint:'دکمهٔ «راست کن» را بزن؛ بعد روی ماهیچهٔ درست بزن یا از دکمه‌های روی صحنه انتخاب کن.', fact:'ماهیچه‌ها به استخوان‌ها وصل‌اند. وقتی ماهیچه کوتاه می‌شود، استخوانی را که به آن وصل است می‌کشد. برای خم کردن ساعد ماهیچهٔ روی بازو و برای راست کردن آن ماهیچهٔ پشت بازو کوتاه می‌شود.'},
+    {id:'joints', title:'مفصل‌ها را پیدا کن', text:'روی دایره‌های زرد بزن و سه جایی را پیدا کن که دو استخوان به هم وصل شده‌اند.', hint:'مفصل جایی است که دو استخوان به هم می‌رسند؛ وسط یک استخوان مفصل نیست. به شانه، آرنج و مچ نگاه کن.', fact:'به جایی که دو استخوان به هم وصل شده‌اند مفصل می‌گوییم. استخوان‌ها در مفصل با رشته‌های محکمی به هم وصل‌اند و بین آن‌ها غضروف وجود دارد.'},
+    {id:'glue', title:'اگر جای دکمه چسب بزنیم؟', text:'در مدل کتاب، مقواها با دکمهٔ فشاری به هم وصل‌اند. جای دکمهٔ آرنج چسب بزن و سعی کن آرنج را خم کنی.', hint:'در پنل «مفصل‌ها» دکمهٔ «چسب زدن» را بزن و بعد «خم کن» را امتحان کن.', fact:'مفصل حرکت استخوان‌ها را ممکن می‌کند. اگر دو استخوان مثل مقواهای چسب‌خورده یکپارچه بودند، نمی‌توانستیم دست و پایمان را خم کنیم.'}
   ]);
   draw();
   return {
@@ -2558,14 +2736,20 @@ BENCH['arm'] = function(K){
       activeB += (tb - activeB) * Math.min(1, dt * 8); activeT += (tt - activeT) * Math.min(1, dt * 8);
       draw();
       maxPhi = Math.max(maxPhi, phi);
-      if(phi >= 118 && !M.isDone('lift')){ M.complete('lift', 488, 251); target.style.display = 'none'; K.say('لیوان بالا آمد! دیدی؟ ماهیچهٔ قرمزِ جلوی بازو منقبض و ضخیم شد. حالا دست را صاف کن.'); }
-      if(M.isDone('lift') && !asked && phi <= 12){ asked = true; K.host.appendChild(qBox); K.say('دست صاف شد! حالا بگو کدام ماهیچه ساعد را پایین کشید.'); }
+      if(phi >= 118 && !M.isDone('lift')){ M.complete('lift', 488, 251); target.style.display = 'none'; K.say('لیوان بالا آمد! دیدی؟ مغز از راه عصب فرمان داد و ماهیچهٔ روی بازو کوتاه شد. حالا ساعد را راست کن.'); }
+      if(M.isDone('lift') && !asked && phi <= 12){ asked = true; K.host.appendChild(qBox); K.say('ساعد راست شد! حالا بگو کدام ماهیچه کوتاه شده است.'); }
+      const which = activeB > .4 ? nB : (activeT > .4 ? nT : null);
+      if(which && !reducedMotion()){
+        pulseT = (pulseT + dt * 1.6) % 1;
+        const L = which.getTotalLength ? which.getTotalLength() : 0;
+        if(L){ const q = which.getPointAtLength(pulseT * L); pulse.setAttribute('cx', f1(q.x)); pulse.setAttribute('cy', f1(q.y)); pulse.setAttribute('opacity', '1'); }
+      } else pulse.setAttribute('opacity', '0');
       const steam = cup.querySelector('.steam'); if(steam && !reducedMotion()) steam.setAttribute('transform', 'translate(0 ' + f1(Math.sin(now / 400) * 2) + ')');
     }
   };
 };
 
-/* ---------- ۵) دامنهٔ باران: فرسایش خاک ---------- */
+/* ---------- ۵) دامنهٔ باران: خرد شدن سنگ و فرسایش خاک (درس ۱۰) ---------- */
 BENCH['erosion'] = function(K){
   const svg = K.svg;
   K.defs.innerHTML =
@@ -2586,27 +2770,28 @@ BENCH['erosion'] = function(K){
   const runoff = K.add(svg, '<path id="er-run" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12" opacity="0"/>');
   const plantsG = K.g({id:'er-plants'});
   const frost = K.g({id:'er-frost'});
+  const rootG = K.g({id:'er-rootrock'});
   const clouds = K.add(svg, '<g id="er-clouds" style="transition:opacity .6s"><g fill="#e5e7eb" stroke="#cbd5e1"><ellipse cx="300" cy="64" rx="70" ry="24"/><ellipse cx="340" cy="46" rx="44" ry="26"/><ellipse cx="262" cy="52" rx="34" ry="20"/><ellipse cx="520" cy="58" rx="62" ry="22"/><ellipse cx="556" cy="42" rx="38" ry="22"/></g></g>');
   const rainP = K.add(svg, '<path id="er-rain" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" fill="none" opacity=".75"/>');
   const meter = K.add(svg, '<g id="er-meter" filter="url(#er-sh)"><rect x="590" y="300" width="194" height="80" rx="16" fill="rgba(255,255,255,.93)"/><text x="772" y="324" text-anchor="start" font-size="12.5" font-weight="800" fill="#2c3f5c">خاکِ باقی‌مانده روی دامنه</text><rect x="604" y="336" width="168" height="14" rx="7" fill="#e5e7eb"/><rect id="er-mfill" x="604" y="336" width="168" height="14" rx="7" fill="#8a5a33"/><text id="er-mtxt" x="772" y="370" text-anchor="start" font-size="13" font-weight="900" fill="#7c2d12">۱۰۰٪</text><text text-anchor="end" id="er-rate" x="604" y="370" font-size="12" font-weight="800" fill="#475569">بدون باران</text></g>');
 
-  let ang = 30, rain = 70, raining = false, soil = 1, sed = 0, greenT = 0, frostN = 0, frostBusy = false, rate = 0, drops = [];
+  const ang = 30, X0 = 210; let rain = 70, raining = false, soil = 1, sed = 0, greenT = 0, frostN = 0, frostBusy = false, rootN = 0, rootBusy = false, rate = 0, drops = [];
   const SPOTS = [.14, .28, .42, .56, .7, .84];
   const planted = SPOTS.map(function(){ return null; });
   function geo(){
     const tn = Math.tan(ang * Math.PI / 180);
-    const yTop = Math.max(150, 440 - tn * 420), xB = 150 + (440 - yTop) / tn;
+    const yTop = Math.max(150, 440 - tn * 420), xB = X0 + (440 - yTop) / tn;
     return {yTop:yTop, xB:xB, tn:tn};
   }
-  function surf(x, G){ if(x <= 150) return G.yTop; if(x >= G.xB) return 440; return G.yTop + (x - 150) * G.tn; }
+  function surf(x, G){ if(x <= X0) return G.yTop; if(x >= G.xB) return 440; return G.yTop + (x - X0) * G.tn; }
   function draw(){
     const G = geo(), T = 30;
-    rockG.setAttribute('d', 'M0 ' + f1(G.yTop + T) + ' L150 ' + f1(G.yTop + T) + ' L' + f1(G.xB) + ' ' + (440 + T) + ' L800 ' + (440 + T) + ' L800 560 L0 560Z');
+    rockG.setAttribute('d', 'M0 ' + f1(G.yTop + T) + ' L' + X0 + ' ' + f1(G.yTop + T) + ' L' + f1(G.xB) + ' ' + (440 + T) + ' L800 ' + (440 + T) + ' L800 560 L0 560Z');
     let top = '', bot = '';
     const pts = [];
     for(let x = 0; x <= 800; x += 10) pts.push(x);
     pts.forEach(function(x, i){
-      const onSlope = x > 150 && x < G.xB, loss = onSlope ? (1 - soil) : (x <= 150 ? (1 - soil) * .35 : 0);
+      const onSlope = x > X0 && x < G.xB, loss = onSlope ? (1 - soil) : (x <= X0 ? (1 - soil) * .35 : 0);
       const y = surf(x, G) + T * loss;
       top += (i ? ' L' : 'M') + x + ' ' + f1(y);
     });
@@ -2621,10 +2806,10 @@ BENCH['erosion'] = function(K){
     const mud = clamp(sed * 1.6, 0, 1);
     svg.querySelector('#er-r1').setAttribute('stop-color', mixHex('#5ab8f0', '#a47148', mud));
     svg.querySelector('#er-r2').setAttribute('stop-color', mixHex('#2a7fc0', '#7c4f2c', mud));
-    runoff.setAttribute('d', 'M150 ' + f1(G.yTop + 2) + ' L' + f1(G.xB) + ' 440 L' + f1(rx0 + 20) + ' 446');
-    planted.forEach(function(pl, i){ if(pl){ const x = 150 + SPOTS[i] * (G.xB - 150); pl.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(surf(x, G) + 2) + ')'); } });
-    spotNodes.forEach(function(n, i){ const x = 150 + SPOTS[i] * (G.xB - 150); n.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(surf(x, G) - 4) + ')'); n.style.display = planted[i] ? 'none' : ''; });
-    frost.setAttribute('transform', 'translate(92 ' + f1(G.yTop) + ')');
+    runoff.setAttribute('d', 'M' + X0 + ' ' + f1(G.yTop + 2) + ' L' + f1(G.xB) + ' 440 L' + f1(rx0 + 20) + ' 446');
+    planted.forEach(function(pl, i){ if(pl){ const x = X0 + SPOTS[i] * (G.xB - X0); pl.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(surf(x, G) + 2) + ')'); } });
+    spotNodes.forEach(function(n, i){ const x = X0 + SPOTS[i] * (G.xB - X0); n.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(surf(x, G) - 4) + ')'); n.style.display = planted[i] ? 'none' : ''; });
+    frost.setAttribute('transform', 'translate(62 ' + f1(G.yTop) + ')'); rootG.setAttribute('transform', 'translate(162 ' + f1(G.yTop) + ')');
     svg.querySelector('#er-mfill').setAttribute('width', f1(168 * soil));
     svg.querySelector('#er-mtxt').textContent = fa(Math.round(soil * 100)) + '٪';
     const r = svg.querySelector('#er-rate');
@@ -2646,37 +2831,60 @@ BENCH['erosion'] = function(K){
     const n = planted.filter(Boolean).length;
     plantM.textContent = fa(n) + ' از ' + fa(SPOTS.length);
     draw();
-    if(n === 5) K.say('پنج نهال کاشته شد! ریشه‌ها مثل تور خاک را نگه می‌دارند. حالا باران تند را روشن کن.');
+    if(n === 5) K.say('پنج نهال کاشته شد! حالا باران تند را روشن کن و ببین آب این‌بار چقدر خاک می‌برد.');
     if(n === SPOTS.length) K.later(function(){ const s = spotNodes.find(function(z){ return z.style.display !== 'none'; }); if(!s) rainBtn.focus(); }, 50);
   }
   /* سنگ ترک‌خورده و یخ‌زدگی */
-  K.add(frost, '<g id="er-stone"><path id="er-sl" d="M-44 0 Q-50 -40 -14 -54 L-2 -54 L-6 -30 L2 -14 L-4 0Z" fill="#9aa1ab" stroke="#4b5563" stroke-width="2"/><path id="er-sr" d="M4 0 L10 -14 L2 -30 L8 -54 L20 -54 Q52 -42 46 0Z" fill="#a7aeb8" stroke="#4b5563" stroke-width="2"/><path id="er-ice" d="M-2 -52 L6 -52 L0 -30 L8 -14 L2 0 L-2 0 L4 -14 L-4 -30Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="1"/><g id="er-bits"></g></g>');
+  K.add(frost, '<g id="er-stone"><path id="er-sl" d="M-44 0 Q-50 -40 -14 -54 L-2 -54 L-6 -30 L2 -14 L-4 0Z" fill="#9aa1ab" stroke="#4b5563" stroke-width="2"/><path id="er-sr" d="M4 0 L10 -14 L2 -30 L8 -54 L20 -54 Q52 -42 46 0Z" fill="#a7aeb8" stroke="#4b5563" stroke-width="2"/><path id="er-ice" opacity="0" d="M-2 -52 L6 -52 L0 -30 L8 -14 L2 0 L-2 0 L4 -14 L-4 -30Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="1"/><g id="er-bits"></g></g>');
   function frostCycle(){
     if(frostBusy || frostN >= 3) return;
     frostBusy = true; frostN++; SND.click();
-    night.setAttribute('opacity', '1');
     const ice = svg.querySelector('#er-ice'), sl = svg.querySelector('#er-sl'), sr = svg.querySelector('#er-sr');
-    ice.setAttribute('fill', '#e0f2fe');
-    const gap = frostN * 3;
-    K.later(function(){
-      sl.setAttribute('transform', 'translate(' + (-gap) + ' 0) rotate(' + (-frostN * 2) + ' -44 0)');
-      sr.setAttribute('transform', 'translate(' + gap + ' 0) rotate(' + (frostN * 2) + ' 46 0)');
-      ice.setAttribute('transform', 'scale(' + (1 + frostN * .35) + ' 1)');
-      K.say('شب سرد: آبِ درون شکاف یخ زد. یخ جای بیشتری می‌گیرد و شکاف را باز می‌کند! (چرخهٔ ' + fa(frostN) + ' از ۳)');
-    }, reducedMotion() ? 0 : 700);
-    K.later(function(){
-      night.setAttribute('opacity', '0'); ice.setAttribute('fill', '#7dd3fc');
-      if(frostN >= 3){
-        sl.setAttribute('transform', 'translate(-14 4) rotate(-15 -44 0)'); sr.setAttribute('transform', 'translate(14 3) rotate(13 46 0)'); ice.setAttribute('opacity', '0');
-        svg.querySelector('#er-bits').innerHTML = '<circle cx="-2" cy="-4" r="5" fill="#9aa1ab"/><circle cx="10" cy="-2" r="3.5" fill="#a7aeb8"/><circle cx="-12" cy="-2" r="3" fill="#8b929c"/>';
-        SND.success(); M.complete('frost', 92, geo().yTop - 40);
-        K.say('سنگ از هم باز شد! یخ زدن و آب شدنِ چندبارهٔ آب در شکاف‌ها، سنگ‌ها را خرد می‌کند.');
-      } else K.say('روز گرم: یخ آب شد و بیشتر در شکاف فرو رفت. یک چرخهٔ دیگر را امتحان کن.');
+    if(frostN === 1){
+      ice.setAttribute('opacity', '1'); ice.setAttribute('fill', '#7dd3fc');
+      K.say('۱) آب باران در شکاف سنگ نفوذ کرد.');
       frostBusy = false;
-      if(frostBtn) frostBtn.disabled = frostN >= 3;
-    }, reducedMotion() ? 10 : 2100);
+    } else if(frostN === 2){
+      night.setAttribute('opacity', '1');
+      K.later(function(){
+        ice.setAttribute('fill', '#e0f2fe'); ice.setAttribute('transform', 'scale(1.6 1)');
+        sl.setAttribute('transform', 'translate(-4 0) rotate(-3 -44 0)'); sr.setAttribute('transform', 'translate(4 0) rotate(3 46 0)');
+        K.say('۲) شب، هوای کوهستان خیلی سرد شد و آبِ درون شکاف یخ زد. یخ نسبت به آب جای بیشتری می‌گیرد و به دو طرف سنگ فشار می‌آورد.');
+        frostBusy = false;
+      }, reducedMotion() ? 0 : 700);
+    } else {
+      sl.setAttribute('transform', 'translate(-14 4) rotate(-15 -44 0)'); sr.setAttribute('transform', 'translate(14 3) rotate(13 46 0)');
+      ice.setAttribute('transform', 'scale(2.4 1)');
+      K.later(function(){
+        night.setAttribute('opacity', '0'); ice.setAttribute('opacity', '0');
+        svg.querySelector('#er-bits').innerHTML = '<circle cx="-2" cy="-4" r="5" fill="#9aa1ab"/><circle cx="10" cy="-2" r="3.5" fill="#a7aeb8"/><circle cx="-12" cy="-2" r="3" fill="#8b929c"/>';
+        SND.success(); M.complete('frost', 62, geo().yTop - 40);
+        K.say('۳) سنگ شکست! تغییر دما و یخ زدن آب در شکاف‌ها سنگ‌ها را خرد می‌کند.');
+        frostBusy = false;
+      }, reducedMotion() ? 10 : 600);
+    }
+    if(frostBtn) frostBtn.disabled = frostN >= 3;
+    if(frostBtn && frostN < 3) frostBtn.lastChild.textContent = frostN === 1 ? 'گام ۲: شب سرد کوهستان' : 'گام ۳: یخ بیشتر فشار بیاورد';
   }
-  K.btn(frost, 'سنگ ترک‌خورده — یک چرخهٔ یخ‌زدن و آب‌شدن را اجرا کن', frostCycle);
+  K.btn(frost, 'سنگ ترک‌خورده — گام بعدیِ یخ زدن آب در شکاف', frostCycle);
+  /* سنگ و ریشهٔ گیاه */
+  K.add(rootG, '<g id="er-rstone"><path id="er-rl" d="M-34 0 Q-40 -34 -10 -44 L-1 -44 L-4 -24 L1 -10 L-3 0Z" fill="#a0a6af" stroke="#4b5563" stroke-width="2"/><path id="er-rr" d="M3 0 L8 -10 L2 -24 L6 -44 L16 -44 Q42 -34 36 0Z" fill="#b0b6bf" stroke="#4b5563" stroke-width="2"/>' +
+    '<g id="er-sprout" opacity="0"><path id="er-stem" d="M2 -44 Q0 -56 2 -64" stroke="#3f8f3a" stroke-width="3" fill="none" stroke-linecap="round"/><path id="er-lf" d="M2 -60 q-14 -8 -16 -2 q6 8 16 2z M2 -62 q12 -10 16 -4 q-6 8 -16 4z" fill="#5cb848"/><path id="er-rootp" d="M1 -44 L0 -38" stroke="#f5deb3" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>');
+  function rootCycle(){
+    if(rootBusy || rootN >= 3) return;
+    rootBusy = true; rootN++; SND.click();
+    const spr = svg.querySelector('#er-sprout'), rp = svg.querySelector('#er-rootp'), rl = svg.querySelector('#er-rl'), rr = svg.querySelector('#er-rr');
+    if(rootN === 1){ spr.setAttribute('opacity', '1'); K.say('۱) دانه‌ای که باد در شکاف سنگ انداخته بود سبز شد و ریشه‌اش وارد شکاف شد.'); rootBusy = false; }
+    else if(rootN === 2){ rp.setAttribute('d', 'M1 -44 L-2 -26 L2 -12'); rp.setAttribute('stroke-width', '5'); rl.setAttribute('transform', 'translate(-3 0) rotate(-3 -34 0)'); rr.setAttribute('transform', 'translate(3 0) rotate(3 36 0)'); K.say('۲) با گذشت زمان، ریشه بزرگ‌تر شد و به جای بیشتری نیاز دارد.'); rootBusy = false; }
+    else {
+      rp.setAttribute('d', 'M1 -44 L-2 -26 L2 -10 L-6 0 M2 -10 L10 0'); rp.setAttribute('stroke-width', '7');
+      rl.setAttribute('transform', 'translate(-11 3) rotate(-14 -34 0)'); rr.setAttribute('transform', 'translate(11 3) rotate(12 36 0)');
+      K.later(function(){ SND.success(); M.complete('root', 162, geo().yTop - 40); K.say('۳) سنگ شکست! ریشهٔ گیاه برای باز کردن جای خود، سنگ را می‌شکند.'); rootBusy = false; }, reducedMotion() ? 10 : 500);
+    }
+    if(rootBtn) rootBtn.disabled = rootN >= 3;
+    if(rootBtn && rootN < 3) rootBtn.lastChild.textContent = rootN === 1 ? 'گام ۲: گذشت چند ماه' : 'گام ۳: گذشت سال‌ها';
+  }
+  K.btn(rootG, 'سنگ با دانهٔ گیاه در شکاف — گام بعدیِ رشد ریشه', rootCycle);
 
   /* پنل */
   const s1 = K.section('باران و دامنه', 'rain');
@@ -2688,20 +2896,21 @@ BENCH['erosion'] = function(K){
   }, 'ghost');
   rainBtn.setAttribute('aria-pressed', 'false');
   ctlSlider(s1, 'شدت باران (٪)', 10, 100, rain, 5, function(v){ rain = v; });
-  ctlSlider(s1, 'شیب دامنه (درجه)', 10, 40, ang, 1, function(v){ ang = v; draw(); });
   ctlButton(s1, '🔁 خاک تازه (دامنه را دوباره خاک‌دار کن)', function(){ soil = 1; sed = 0; greenT = 0; draw(); K.say('دامنه دوباره پر از خاک شد.'); }, 'ghost');
   const s2 = K.section('سپر سبز', 'leaf');
   const plantM = ctlMetric(s2, 'نهال‌های کاشته‌شده'); plantM.textContent = '۰ از ' + fa(SPOTS.length);
   const greenM = ctlMetric(s2, 'آزمون سپر سبز'); greenM.textContent = '—';
   obsBox(s2, 'روی دایره‌های سبزِ روی دامنه بزن تا نهال بکاری. بعد زیر باران تند ببین سرعت فرسایش چه می‌شود.', 'info');
-  const s3 = K.section('سنگ و یخ', 'snow');
-  const frostBtn = ctlButton(s3, '🧊 یک شب یخبندان و یک روز گرم', frostCycle, 'ghost');
-  obsBox(s3, 'در شکاف سنگِ بالای تپه کمی آب جمع شده است. چند بار یخ زدن و آب شدن را امتحان کن.', 'info');
+  const s3 = K.section('چه چیزهایی سنگ را خرد می‌کنند؟', 'snow');
+  obsBox(s3, 'سنگ‌ها در طول سالیان دراز خرد می‌شوند و کم‌کم به خاک تبدیل می‌شوند. برای تشکیل یک لایهٔ خاک به ضخامت ۱ سانتی‌متر حدود ۲۰۰ سال زمان لازم است!', 'info');
+  const frostBtn = ctlButton(s3, 'گام ۱: آب باران در شکاف سنگ', frostCycle, 'ghost');
+  const rootBtn = ctlButton(s3, 'گام ۱: دانه در شکاف سنگ', rootCycle, 'ghost');
 
   const M = makeMissions(K, [
-    {id:'flood', title:'باران تند روی دامنهٔ لخت', text:'بدون هیچ گیاهی، باران تند (دست‌کم ۶۰٪) را روی شیب تند (دست‌کم ۲۵ درجه) ببار تا یک‌چهارمِ خاک شسته شود.', hint:'باران را روشن کن، شدتش را بالای ۶۰ و شیب را بالای ۲۵ بگذار و نهال نکار.', fact:'روی دامنهٔ شیب‌دار و بی‌گیاه، آب باران ذره‌های خاک را جدا می‌کند و با خود به پایین و به رود می‌برد.'},
-    {id:'green', title:'سپر سبز', text:'دست‌کم ۵ نهال بکار و ۶ ثانیه زیر همان باران تند ببین که خاک کمتر شسته می‌شود.', hint:'اگر خاک کم شده، «خاک تازه» را بزن. بعد روی دایره‌های سبز نهال بکار و باران تند را روشن نگه دار.', fact:'ریشهٔ گیاهان خاک را مثل تور نگه می‌دارد و برگ‌ها ضربهٔ قطره‌ها را می‌گیرند؛ پس گیاهان فرسایش را کم می‌کنند.'},
-    {id:'frost', title:'سنگ و یخ', text:'با سه چرخهٔ یخ‌زدن و آب‌شدن، سنگ ترک‌خوردهٔ بالای تپه را خرد کن.', hint:'دکمهٔ «یک شب یخبندان و یک روز گرم» را سه بار بزن یا روی سنگ بزن.', fact:'آب وقتی یخ می‌زند حجمش بیشتر می‌شود؛ تکرار یخ‌زدن در شکاف‌ها سنگ را خرد می‌کند و این هم نوعی فرسایش است.'}
+    {id:'flood', title:'باران تند روی زمین بی‌گیاه', text:'بدون هیچ گیاهی، باران تند (دست‌کم ۶۰٪) را ببار تا یک‌چهارمِ خاک دامنه شسته شود.', hint:'باران را روشن کن، شدتش را بالای ۶۰ بگذار و نهال نکار.', fact:'با گذشت زمان، آب و باد مقداری از خاک را با خود جابه‌جا می‌کنند. به این کار فرسایش خاک می‌گویند.'},
+    {id:'green', title:'زمینِ پوشیده از گیاه', text:'دست‌کم ۵ نهال بکار و ۶ ثانیه زیر همان باران تند ببین که خاک کمتر شسته می‌شود.', hint:'اگر خاک کم شده، «خاک تازه» را بزن. بعد روی دایره‌های سبز نهال بکار و باران تند را روشن نگه دار.', fact:'آب، خاکِ زمینِ بی‌گیاه را زودتر می‌شوید و با خود می‌برد؛ گیاهان خاک را نگه می‌دارند. قطع درختان، شخم زدن و چرای دام فرسایش خاک را بیشتر می‌کند.'},
+    {id:'frost', title:'یخ، سنگ را می‌شکند', text:'سه گامِ کتاب را روی سنگ ترک‌خوردهٔ بالای تپه انجام بده: نفوذ آب، یخ زدن، شکستن سنگ.', hint:'دکمهٔ گام‌ها را در بخش «چه چیزهایی سنگ را خرد می‌کنند؟» سه بار بزن یا روی سنگ چپ بزن.', fact:'در جاهای کوهستانی دمای هوا شب‌ها خیلی کم می‌شود. اگر در شکاف سنگ آب باشد یخ می‌زند؛ یخ نسبت به آب جای بیشتری می‌گیرد، به دو طرف سنگ فشار می‌آورد و آن را می‌شکند.'},
+    {id:'root', title:'ریشه، سنگ را می‌شکند', text:'دانهٔ گیاه در شکاف سنگ دوم سبز شده است. با گذشت زمان، رشد ریشه را دنبال کن.', hint:'دکمهٔ «دانه در شکاف سنگ» را سه بار بزن یا روی سنگ کوچک‌تر بزن.', fact:'ریشهٔ گیاهان رشد می‌کند و به داخل شکاف سنگ‌ها می‌رود. ریشه با گذشت زمان بزرگ‌تر می‌شود و به جای بیشتری نیاز دارد؛ بنابراین سنگ‌ها را می‌شکند تا برای خودش جا باز کند.'}
   ]);
   draw();
   return {
@@ -2724,11 +2933,11 @@ BENCH['erosion'] = function(K){
       runoff.setAttribute('opacity', f1(clamp(.25 + rate * 14, 0, .95)));
       runoff.setAttribute('stroke', mixHex('#60a5fa', '#8a5a33', clamp(rate * 30, 0, 1)));
       if(!reducedMotion()) runoff.setAttribute('stroke-dashoffset', f1((performance.now() / 18) % 26 * -1));
-      const strong = rain >= 60 && ang >= 25;
+      const strong = rain >= 60;
       if(strong && n === 0 && soil <= .75 && !M.isDone('flood')){ M.complete('flood', 300, 260); K.say('دیدی؟ بدون گیاه، خاکِ دامنه شسته شد و رود گِل‌آلود شد. حالا «خاک تازه» را بزن و نهال بکار.'); }
       if(strong && n >= 5){
         greenT += dt; greenM.textContent = fa(Math.min(6, Math.floor(greenT))) + ' از ۶ ثانیه';
-        if(greenT >= 6 && !M.isDone('green')){ M.complete('green', 320, 240); K.say('با ریشهٔ نهال‌ها، سرعت فرسایش خیلی کم شد! گیاهان سپر خاک‌اند.'); }
+        if(greenT >= 6 && !M.isDone('green')){ M.complete('green', 320, 240); K.say('در زمینِ پوشیده از گیاه، آب خیلی کمتر خاک را با خود برد!'); }
       }
       draw();
     }
@@ -2740,11 +2949,11 @@ BENCH['erosion'] = function(K){
    ============================================================ */
 let cheraT = null;
 const TIPS = {
-  fossil:'هر لایهٔ سنگی یک فسیل دارد؛ پایین‌ترین لایه، قدیمی‌ترین است.',
-  lever:'گشتاور یعنی وزن ضرب در فاصله از تکیه‌گاه؛ دو طرف را برابر کن.',
-  'water-transfer':'آب رنگی از آوندهای ساقه بالا می‌رود؛ زمان را جلو ببر و صبر کن.',
-  arm:'ماهیچه‌ها فقط می‌کشند؛ برای همین جفت‌جفت و مخالف هم کار می‌کنند.',
-  erosion:'ریشهٔ نهال‌ها خاک را مثل تور نگه می‌دارد.'
+  fossil:'لایه‌ای که پایین‌تر است زودتر ته‌نشین شده؛ پس فسیلش قدیمی‌تر است.',
+  lever:'هر چه جسم به تکیه‌گاه نزدیک‌تر باشد، نیروی کمتری برای بلند کردنش لازم است.',
+  'water-transfer':'آوندها لوله‌های باریکی‌اند که آب را از ریشه به ساقه و برگ می‌برند.',
+  arm:'ماهیچه کوتاه می‌شود و استخوانی را که به آن وصل است می‌کشد.',
+  erosion:'آب و باد خاک را جابه‌جا می‌کنند؛ گیاهان خاک را نگه می‌دارند.'
 };
 function cheraghakSay(msg){
   const cor = $('cheraghak-corner'); cor.classList.add('show');
