@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0d0a1f">
 <link rel="manifest" href="../../manifest.json">
 <link rel="icon" type="image/svg+xml" href="../../icon.svg">
-<meta name="description" content="چشمِ حکیم — بازی آموزشی درس ۶ علوم پنجم. چهار مرحله: آناتومی چشم، تنظیم نور، سفر نور، عدسی و شبکیه. ساختهٔ مهدی شریفیان.">
+<meta name="description" content="چشمِ حکیم — بازی آموزشی درس ۶ علوم پنجم. چهار مرحله: بخش‌های چشم، تنگ و گشاد شدن مردمک، مسیر دیدن، و دیدن واضح و سلامت چشم. ساختهٔ مهدی شریفیان.">
 <title>چشمِ حکیم 🏮 | بازی آموزشی بینایی — حکیمستان</title>
 <link rel="canonical" href="https://hakimistan.ir/games/lab2d-apps/hakim-gosh.html">
 <style>
@@ -42,6 +42,10 @@ body[data-theme="light"] .aurora{opacity:.14;mix-blend-mode:multiply}
 body[data-theme="light"] .card{border-color:rgba(20,27,45,.12);box-shadow:0 10px 28px rgba(20,35,70,.08)}
 body[data-theme="light"] .pt .tag{fill:rgba(255,255,255,.94);stroke:rgba(91,52,214,.35)}
 body[data-theme="light"] .pt .tagtxt{fill:#141b2d}
+body[data-theme="light"] .fb{color:var(--txt);border-color:rgba(20,27,45,.16)}
+body[data-theme="light"] .fb.ok{color:#064e44}
+body[data-theme="light"] .fb.no{color:#8a1230}
+body[data-theme="light"] .fb.tip{color:#5c3b02}
 .theme-btn{border:1px solid var(--line);background:var(--glass);color:var(--txt);border-radius:999px;padding:6px 12px;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
 @media (max-width:360px){
   .wrap{padding:8px 8px 32px}
@@ -201,31 +205,18 @@ output{font-variant-numeric:tabular-nums;font-weight:900;color:var(--gold);min-w
 .pathline{margin-top:14px;text-align:center;font-size:.86rem;color:var(--teal);min-height:1.8em;font-weight:500}
 
 /* ===== مرحله ۴: عدسی و شبکیه ===== */
-.lens-lab{position:relative;width:100%;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#0f1a3a 0%,#050210 90%);border:1px solid rgba(255,255,255,.08);padding:8px;margin-bottom:14px}
-.lens-lab svg{width:100%;height:auto;display:block;overflow:visible}
-.lens-label{font-family:var(--font);font-size:14px;font-weight:800;fill:#fff;paint-order:stroke;stroke:rgba(13,10,31,.92);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-@media(max-width:600px){.lens-label{font-size:17px;stroke-width:5px}}
-
-.lever-box{margin-top:14px;padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(245,199,106,.10),rgba(139,92,246,.06));border:1.5px dashed rgba(245,199,106,.35);transition:all .3s}
-.lever-box.near{border-color:rgba(94,234,212,.6);border-style:solid;background:linear-gradient(180deg,rgba(94,234,212,.12),rgba(139,92,246,.05))}
-.lever-title{font-size:.8rem;font-weight:800;color:#ffd98a;text-align:center;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px}
-.lever-title .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulseDot 1.6s ease-in-out infinite}
-@keyframes pulseDot{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
-
-.lever-track{position:relative;height:46px;display:flex;align-items:center;gap:10px}
-.lever-side{font-size:.7rem;font-weight:800;color:var(--dim);white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;min-width:52px}
-.lever-side .icon{font-size:1.25rem}
-.lever-side.thin{color:#7dd3fc}
-.lever-side.thick{color:#fbbf24}
-
-input[type=range].lever{-webkit-appearance:none;appearance:none;flex:1;height:16px;border-radius:99px;background:linear-gradient(90deg,#0c4a6e,#38bdf8,#a5b4fc,#f5c76a,#b45309);outline:none;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);direction:ltr;border:0}
-input[type=range].lever::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e6 0%,#f5c76a 55%,#8a5a1a 100%);border:3px solid #fff;box-shadow:0 4px 18px rgba(245,199,106,.85),inset 0 -3px 8px rgba(0,0,0,.35);cursor:grab;margin-top:-12px}
-input[type=range].lever::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e6 0%,#f5c76a 55%,#8a5a1a 100%);border:3px solid #fff;box-shadow:0 4px 18px rgba(245,199,106,.85),inset 0 -3px 8px rgba(0,0,0,.35);cursor:grab}
-input[type=range].lever:active::-webkit-slider-thumb{cursor:grabbing;transform:scale(1.08)}
-
-.lever-readout{text-align:center;font-size:.82rem;font-weight:800;margin-top:8px;color:var(--dim);transition:color .3s}
-.lever-readout b{color:var(--gold);font-size:.95rem}
-.lever-readout.near b{color:var(--teal)}
+.q4{margin-top:6px;border-radius:20px;padding:16px;background:linear-gradient(180deg,rgba(139,92,246,.10),rgba(94,234,212,.06));border:1px solid var(--line)}
+.q4-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--dim)}
+.q4-tag{font-weight:800;color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.q4-q{margin:0 0 12px;font-size:1rem;font-weight:700;line-height:1.9;color:var(--txt)}
+.q4-opts{display:flex;flex-direction:column;gap:8px}
+.q4-opt{font-family:var(--font);font-weight:700;font-size:.92rem;text-align:right;cursor:pointer;color:var(--txt);padding:11px 14px;border-radius:14px;background:var(--glass);border:1.5px solid rgba(255,255,255,.16);transition:.2s;line-height:1.7}
+.q4-opt:hover:not([disabled]){border-color:var(--teal)}
+.q4-opt:focus-visible{outline:2px solid var(--eye);outline-offset:2px}
+.q4-opt[disabled]{cursor:default}
+.q4-opt.right{border-color:var(--teal);background:rgba(94,234,212,.16)}
+.q4-opt.wrong{border-color:rgba(251,113,133,.75);background:rgba(251,113,133,.14)}
+body[data-theme="light"] .q4-opt{border-color:rgba(20,27,45,.22)}
 
 /* ===== امتیاز و پایان ===== */
 .scorebar{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.84rem;color:var(--dim)}
@@ -265,7 +256,6 @@ details.about div{font-size:.82rem;color:var(--dim);padding-top:8px;line-height:
   .info{min-height:110px}
   .steps .step span{display:none}
   .steps .step{padding:5px 9px}
-  .lever-side{min-width:44px;font-size:.66rem}
 }
 @media (max-width:400px){
   :root{--gap:10px}
@@ -308,21 +298,21 @@ details.about div{font-size:.82rem;color:var(--dim);padding-top:8px;line-height:
   <button class="hk-read-aloud" data-hk-read-aloud="#bubble" data-hk-read-aloud-label="شنیدن پیام حکیم" aria-controls="bubble" aria-pressed="false" aria-label="شنیدن پیام حکیم با صدای مرد فارسی دستگاه" hidden>🔊 شنیدن پیام حکیم</button>
 
   <div class="steps" id="steps" aria-hidden="true">
-    <div class="step now" data-s="1"><b>۱</b><span>اکتشاف چشم</span></div>
-    <div class="step" data-s="2"><b>۲</b><span>تنظیم نور</span></div>
-    <div class="step" data-s="3"><b>۳</b><span>سفر نور</span></div>
-    <div class="step" data-s="4"><b>۴</b><span>عدسی</span></div>
+    <div class="step now" data-s="1"><b>۱</b><span>بخش‌های چشم</span></div>
+    <div class="step" data-s="2"><b>۲</b><span>مردمک</span></div>
+    <div class="step" data-s="3"><b>۳</b><span>مسیر دیدن</span></div>
+    <div class="step" data-s="4"><b>۴</b><span>سلامت چشم</span></div>
   </div>
 
   <div class="scorebar" aria-hidden="true">امتیاز شما: <b id="liveScore">۰</b> <span>/ ۱۰۰</span></div>
 
   <h1>چشمِ حکیم</h1>
-  <p class="sub">چهار مرحله، چهار راز — چشم چگونه نور را به تصویر تبدیل می‌کند؟</p>
+  <p class="sub">چهار مرحله — چشم چگونه می‌بیند و چطور از آن مراقبت کنیم؟</p>
 
   <!-- ============ مرحله ۱: اکتشاف چشم ============ -->
   <section class="stage on" id="st1" aria-labelledby="st1t">
     <div class="card">
-      <h2 class="title" id="st1t">🔍 مرحلهٔ ۱ — آناتومی چشم را کشف کن</h2>
+      <h2 class="title" id="st1t">🔍 مرحلهٔ ۱ — بخش‌های چشم را بشناس</h2>
       <p class="lead">روی هر برچسب شماره‌دار (یا خودِ همان قسمت در نقّاشی) کلیک کن. <b>شش</b> قسمت را کشف کن!</p>
       <div class="eye-box">
         <svg viewBox="0 0 640 480" role="group" aria-label="نمودار برش عرضی چشم">
@@ -422,11 +412,11 @@ details.about div{font-size:.82rem;color:var(--dim);padding-top:8px;line-height:
   <!-- ============ مرحله ۲: تنظیم نور ============ -->
   <section class="stage" id="st2" aria-labelledby="st2t">
     <div class="card">
-      <h2 class="title" id="st2t">💡 مرحلهٔ ۲ — مردمک را تنظیم کن</h2>
-      <p class="lead">یک موقعیت را انتخاب کن، بعد با اسلایدر شدت نور را تنظیم کن تا مردمک درست شود؛ سپس «بررسی» را بزن.</p>
+      <h2 class="title" id="st2t">💡 مرحلهٔ ۲ — مردمک تنگ می‌شود یا گشاد؟</h2>
+      <p class="lead">مثل آزمایش کتاب، به چشم دوستت در جاهای مختلف نگاه کن. برای هر موقعیت، با اسلایدر مردمک را همان‌طور کن که فکر می‌کنی می‌شود؛ سپس «بررسی» را بزن.</p>
       <div class="locs" id="locs" role="group" aria-label="موقعیت‌های نوری"></div>
       <div class="room" id="room">
-        <div class="tagline"><span id="locName">☀️ روز آفتابی</span><span>مردمکِ من: <b id="pupilState">متوسط</b></span></div>
+        <div class="tagline"><span id="locName">🏫 در کلاس</span><span>مردمک: <b id="pupilState">معمولی</b></span></div>
         <svg class="eye-front" viewBox="0 0 360 210" role="img" aria-label="چشم با مردمک زنده">
           <defs>
             <clipPath id="eyeClip"><path d="M20 105 C70 20 290 20 340 105 C290 190 70 190 20 105 Z"/></clipPath>
@@ -445,17 +435,16 @@ details.about div{font-size:.82rem;color:var(--dim);padding-top:8px;line-height:
           <path d="M20 105 C70 20 290 20 340 105 C290 190 70 190 20 105 Z" fill="none" stroke="#f5c76a" stroke-width="3.5" stroke-opacity=".8"/>
         </svg>
         <div class="slider-row" dir="ltr">
-          <span class="emo">🌙</span>
-          <input type="range" id="lux" min="0" max="100" step="5" value="50" aria-label="شدت نور">
-          <span class="emo">☀️</span>
-          <output id="luxOut" for="lux">۵۰٪</output>
+          <span class="emo">گشاد</span>
+          <input type="range" id="lux" min="0" max="100" step="5" value="50" aria-label="اندازهٔ مردمک: از گشاد تا تنگ" aria-valuetext="معمولی">
+          <span class="emo">تنگ</span>
         </div>
       </div>
       <div class="btn-row">
         <button class="btn" id="check2" type="button">بررسی ✓</button>
         <button class="btn ghost" id="skip2" type="button">موقعیت بعدی ⟵</button>
       </div>
-      <div class="fb" id="fb2" role="status" aria-live="polite">آماده‌ام! یک موقعیت را انتخاب کن، بعد اسلایدر را حرکت بده.</div>
+      <div class="fb" id="fb2" role="status" aria-live="polite">آماده‌ام! یک موقعیت را انتخاب کن، بعد اسلایدر مردمک را حرکت بده.</div>
       <div class="count">
         <span class="lbl">پیشرفت:</span><b id="cnt2">۰ از ۵</b>
         <div class="pips" id="pips2" aria-hidden="true"></div>
@@ -470,7 +459,7 @@ details.about div{font-size:.82rem;color:var(--dim);padding-top:8px;line-height:
   <!-- ============ مرحله ۳: سفر نور ============ -->
   <section class="stage" id="st3" aria-labelledby="st3t">
     <div class="card">
-      <h2 class="title" id="st3t">🛤️ مرحلهٔ ۳ — سفر نور را بچین</h2>
+      <h2 class="title" id="st3t">🛤️ مرحلهٔ ۳ — مسیر دیدن را بچین</h2>
       <p class="lead">گزینه‌ها را <b>به ترتیبِ درست</b> بچین تا نور به مغز برسد. برای پاک کردن، روی آخرین خانهٔ پُر کلیک کن.</p>
       <div class="slots" id="slots" aria-label="شش خانهٔ مسیر دیدن"></div>
       <div class="tray" id="tray"><div class="cap">گزینه‌ها — به‌هم‌ریخته‌اند</div></div>
@@ -486,77 +475,23 @@ details.about div{font-size:.82rem;color:var(--dim);padding-top:8px;line-height:
     </div>
   </section>
 
-  <!-- ============ مرحله ۴: عدسی و شبکیه ============ -->
+  <!-- ============ مرحله ۴: دیدن واضح و سلامت چشم ============ -->
   <section class="stage" id="st4" aria-labelledby="st4t">
     <div class="card">
-      <h2 class="title" id="st4t">🔬 مرحلهٔ ۴ — عدسی و شبکیه</h2>
-      <p class="lead">دو پرتوی نور <b>موازی</b> از شمع وارد عدسی می‌شوند، داخلش می‌شکنند و همگرا می‌شوند. با اهرم پایین، ضخامت عدسی را تنظیم کن تا پرتوها دقیقاً روی شبکیه جمع شوند.</p>
-
-      <div class="lens-lab">
-        <svg viewBox="0 0 800 480" id="lensSvg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="آزمایشگاه بینایی — دو پرتوی موازی از شمع وارد عدسی می‌شوند">
-          <defs>
-            <radialGradient id="flameG" cx=".5" cy=".35" r=".55"><stop offset="0%" stop-color="#fff8e6"/><stop offset="45%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></radialGradient>
-            <radialGradient id="flameGlow" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#fef3c7" stop-opacity=".9"/><stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/></radialGradient>
-            <radialGradient id="lensG3" cx=".35" cy=".35" r=".75"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="55%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></radialGradient>
-            <radialGradient id="retinaG" cx=".5" cy=".5" r=".55"><stop offset="0%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#9d174d"/></radialGradient>
-            <radialGradient id="focusGlow" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#5eead4" stop-opacity=".9"/><stop offset="60%" stop-color="#5eead4" stop-opacity=".4"/><stop offset="100%" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
-            <radialGradient id="focusBlur" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#fb7185" stop-opacity=".7"/><stop offset="100%" stop-color="#fb7185" stop-opacity="0"/></radialGradient>
-          </defs>
-
-          <line x1="60" y1="240" x2="780" y2="240" stroke="rgba(255,255,255,.15)" stroke-width="1.5" stroke-dasharray="6 6"/>
-          <text class="lens-label" x="80" y="230" text-anchor="start" style="font-size:11px;stroke-width:3px;opacity:.7">محور اصلی</text>
-
-          <rect x="100" y="60" width="30" height="360" rx="15" fill="url(#retinaG)" stroke="#f472b6" stroke-width="2"/>
-          <text class="lens-label" x="115" y="42" text-anchor="middle">شبکیه</text>
-
-          <circle id="focusSpot" cx="115" cy="240" r="0" fill="url(#focusGlow)" opacity="0" style="transition:all .35s"/>
-          <circle id="blurSpot" cx="115" cy="240" r="0" fill="url(#focusBlur)" opacity="0" style="transition:all .35s"/>
-
-          <g id="candle4">
-            <circle cx="740" cy="215" r="55" fill="url(#flameGlow)" opacity=".7">
-              <animate attributeName="r" values="52;60;52" dur="2.2s" repeatCount="indefinite"/>
-              <animate attributeName="opacity" values=".6;.85;.6" dur="2.2s" repeatCount="indefinite"/>
-            </circle>
-            <ellipse cx="740" cy="212" rx="10" ry="18" fill="url(#flameG)"/>
-            <ellipse cx="740" cy="216" rx="4" ry="9" fill="#fff8e6" opacity=".9"/>
-            <rect x="738" y="228" width="4" height="6" fill="#3f2a1a"/>
-            <rect x="726" y="234" width="28" height="90" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-            <rect x="726" y="234" width="28" height="10" rx="2" fill="#fbbf24" opacity=".55"/>
-            <ellipse cx="740" cy="324" rx="20" ry="4" fill="#0d0a1f" opacity=".5"/>
-          </g>
-          <text class="lens-label" x="740" y="370" text-anchor="middle">شمع</text>
-
-          <ellipse id="lensShape" cx="440" cy="240" rx="22" ry="115" fill="url(#lensG3)" opacity=".8" stroke="#7dd3fc" stroke-width="2.5" style="transition:rx .15s ease"/>
-          <ellipse id="lensShine" cx="432" cy="200" rx="6" ry="26" fill="#fff" opacity=".55" pointer-events="none"/>
-          <text class="lens-label" x="440" y="400" text-anchor="middle">عدسی</text>
-
-          <polyline id="rayTop" points="740,210 440,210 115,240" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px rgba(251,191,36,.9))"/>
-          <polyline id="rayBot" points="740,270 440,270 115,240" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px rgba(251,191,36,.9))"/>
-
-          <circle id="focalPoint" cx="115" cy="240" r="7" fill="#fff8e6" opacity=".95" style="transition:cx .15s ease"/>
-          <circle id="focalHalo" cx="115" cy="240" r="16" fill="none" stroke="#fff8e6" stroke-width="1.5" opacity=".45" style="transition:cx .15s ease">
-            <animate attributeName="r" values="14;22;14" dur="1.8s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values=".5;.15;.5" dur="1.8s" repeatCount="indefinite"/>
-          </circle>
-          <text id="focalLabel" class="lens-label" x="115" y="290" text-anchor="middle" style="font-size:12px;stroke-width:3px;opacity:.85">نقطهٔ همگرایی</text>
-        </svg>
+      <h2 class="title" id="st4t">👓 مرحلهٔ ۴ — دیدن واضح و سلامت چشم</h2>
+      <p class="lead">چشم ما یک جسم را وقتی واضح می‌بیند که تصویر آن روی <b>شبکیه</b> تشکیل شود. هر کارت را بخوان و جواب درست را انتخاب کن.</p>
+      <div class="q4" id="q4">
+        <div class="q4-top"><span class="q4-tag" id="q4tag">دیدن واضح</span><span class="q4-n" id="q4n">کارت ۱ از ۷</span></div>
+        <p class="q4-q" id="q4q"></p>
+        <div class="q4-opts" id="q4opts" role="group" aria-label="گزینه‌ها"></div>
       </div>
-
-      <div class="lever-box" id="leverBox">
-        <div class="lever-title"><span class="dot"></span> اهرم تنظیم ضخامت عدسی</div>
-        <div class="lever-track">
-          <div class="lever-side thin"><span class="icon">⚪</span><span>نازک</span></div>
-          <input type="range" class="lever" id="leverSlider" min="0" max="100" value="15" step="1" aria-label="تنظیم ضخامت عدسی">
-          <div class="lever-side thick"><span class="icon">🔵</span><span>ضخیم</span></div>
-        </div>
-        <div class="lever-readout" id="leverReadout">وضعیت: <b>خیلی نازک</b></div>
+      <div class="fb tip" id="fb4" role="status" aria-live="polite">یک گزینه را انتخاب کن. 🌟</div>
+      <div class="count">
+        <span class="lbl">پاسخ‌داده:</span><b id="cnt4">۰ از ۷</b>
+        <div class="pips" id="pips4" aria-hidden="true"></div>
       </div>
-
-      <div class="fb tip" id="fb4" role="status" aria-live="polite">
-        اهرم را بکش تا پرتوها دقیقاً روی شبکیه جمع شوند 🌟
-      </div>
-
-      <div class="btn-row">
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn ghost" id="next4" type="button" disabled>کارت بعدی ⟵</button>
         <button class="btn" id="goEnd" type="button" disabled>پایان بازی 🎉</button>
       </div>
     </div>
@@ -577,7 +512,7 @@ details.about div{font-size:.82rem;color:var(--dim);padding-top:8px;line-height:
       <div class="stars" id="starsOut" aria-hidden="true">☆☆☆</div>
       <p class="note" id="finalMsg"></p>
       <p class="note" style="color:var(--teal);border:1px dashed rgba(94,234,212,.4);border-radius:14px;padding:9px 12px">
-        💡 نکتهٔ حکیم: تصویر روی شبکیه <b>وارونه</b> تشکیل می‌شود و <b>مغز</b> آن را درست می‌خواند.
+        💡 نکتهٔ حکیم: در شبکیه سلول‌های ویژه‌ای هستند که نور را دریافت می‌کنند و از راه <b>عصب بینایی</b> به <b>مغز</b> پیام می‌فرستند؛ این‌طوری رنگ و شکل اجسام را تشخیص می‌دهیم.
       </p>
       <div class="final-scores">
         <span>مرحله ۱: <b id="f1">۰</b>/۲۵</span>
@@ -599,11 +534,11 @@ details.about div{font-size:.82rem;color:var(--dim);padding-top:8px;line-height:
       <div>
         «چشمِ حکیم» یک بازی آموزشی چهارمرحله‌ای بر پایهٔ <b>درس ۶ علوم تجربی پایهٔ پنجم</b> («چه خبر؟ ۱» — حس بینایی) است.<br>
         ساختار امتیاز (سقف ۱۰۰):<br>
-        • مرحلهٔ ۱ — کشف شش قسمت چشم (۲۵)<br>
-        • مرحلهٔ ۲ — تنظیم مردمک در پنج موقعیت نوری (۲۵)<br>
-        • مرحلهٔ ۳ — چیدن مسیر نور تا مغز (۲۵)<br>
-        • مرحلهٔ ۴ — تنظیم عدسی با اهرم (۲۵)<br>
-        بدون کتابخانهٔ خارجی · صداها با Web Audio API · کاملاً سازگار با موبایل · نسخهٔ ۲٫۰
+        • مرحلهٔ ۱ — شناختن شش بخش چشم (۲۵)<br>
+        • مرحلهٔ ۲ — تنگ و گشاد شدن مردمک در پنج موقعیت (۲۵)<br>
+        • مرحلهٔ ۳ — چیدن مسیر دیدن تا مغز (۲۵)<br>
+        • مرحلهٔ ۴ — نزدیک‌بینی، دوربینی و سلامت چشم (۲۵)<br>
+        بدون کتابخانهٔ خارجی · صداها با Web Audio API · کاملاً سازگار با موبایل · نسخهٔ ۲٫۱ — هماهنگ با کتاب درسی
       </div>
     </details>
   </footer>
@@ -778,12 +713,12 @@ function pips(el, n, done){
 
 /* ===================== مرحلهٔ ۱ ===================== */
 var PARTS = {
-  cornea: { n:'قرنیه', e:'🫧', d:'پردهٔ نازک و شفافِ جلوی چشم. مثل شیشهٔ ساعت، نور از آن می‌گذرد و از چشم مراقبت می‌کند.' },
-  iris:   { n:'عنبیه', e:'🎨', d:'بخشِ رنگیِ چشم؛ همان رنگی که در چشمِ تو می‌بینیم. عنبیه مثل یک پرده، اندازهٔ مردمک را کم و زیاد می‌کند.' },
-  pupil:  { n:'مردمک', e:'🕳️', d:'سوراخِ کوچکی در میان عنبیه. نور از همین‌جا وارد چشم می‌شود. خودش نور نیست؛ سیاهیِ وسطِ عنبیه است!' },
-  lens:   { n:'عدسی', e:'🔍', d:'پشتِ مردمک و شبیه ذرّه‌بین است. نور را می‌شکند و تصویر را دقیق و واضح روی شبکیه می‌اندازد.' },
-  retina: { n:'شبکیه', e:'📸', d:'پردهٔ پشتِ چشم؛ مثل فیلمِ دوربین. سلول‌های گیرندهٔ نورِ آن، تصویر را به پیام تبدیل می‌کنند.' },
-  nerve:  { n:'عصب بینایی', e:'🔌', d:'سیمِ نازکِ پشتِ چشم. پیامِ تصویر را با سرعت می‌برد تا مغز آن را بخواند.' }
+  cornea: { n:'قرنیه', e:'🫧', d:'لایهٔ شفافی که روی عنبیه را پوشانده است. نور از آن می‌گذرد و وارد چشم می‌شود.' },
+  iris:   { n:'عنبیه', e:'🎨', d:'بخشِ رنگیِ چشم است. رنگ عنبیهٔ چشم بچه‌های کلاس با هم فرق دارد. مردمک در وسط عنبیه قرار دارد.' },
+  pupil:  { n:'مردمک', e:'🕳️', d:'در وسط عنبیه است و نور از آن وارد چشم می‌شود. با زیاد و کم شدن نور، مردمک تنگ و گشاد می‌شود.' },
+  lens:   { n:'عدسی', e:'🔍', d:'پشتِ مردمک قرار دارد. برای دیدن اجسام، نور باید از عدسی بگذرد؛ به کمک عدسی، تصویر اجسام روی شبکیه تشکیل می‌شود.' },
+  retina: { n:'شبکیه', e:'🖼️', d:'پرده‌ای در عقب کرهٔ چشم که تصویر اجسام روی آن تشکیل می‌شود. در شبکیه سلول‌های ویژه‌ای هستند که نور را دریافت می‌کنند.' },
+  nerve:  { n:'عصب بینایی', e:'🧠', d:'پیامِ سلول‌های شبکیه را به مغز می‌رساند. به این ترتیب ما اجسام را می‌بینیم و رنگ و شکل آنها را تشخیص می‌دهیم.' }
 };
 var ORDER1 = ['cornea','iris','pupil','lens','retina','nerve'];
 
@@ -807,7 +742,7 @@ function reveal(key){
 
   if(d === 6){
     var b = $('go2'); b.disabled = false;
-    say('همهٔ شش قسمت را شناختی! حالا نوبتِ تنظیمِ مردمک است ✨');
+    say('همهٔ شش بخش را شناختی! بیشتر بخش‌های چشم درون استخوان‌های جمجمه است و به خوبی محافظت می‌شود. حالا نوبت مردمک است ✨');
     if(!REDUCE) confetti(60);
   }else{
     var nxt = null;
@@ -830,26 +765,25 @@ for(var i=0;i<pts.length;i++){
   })(pts[i]);
 }
 pips($('pips1'), 6, 0);
-$('go2').addEventListener('click', function(){ SND.click(); showStage(2); say('نور زیاد → مردمک تنگ. نور کم → مردمک گشاد. حالا خودت امتحان کن!'); });
+$('go2').addEventListener('click', function(){ SND.click(); showStage(2); say('به چشم دوستت نگاه کن: وقتی نور زیاد یا کم می‌شود، مردمک چه تغییری می‌کند؟'); });
 
 /* ===================== مرحلهٔ ۲ ===================== */
+var H_NARROW = 'با زیاد شدن نور، مردمک تنگ می‌شود. به این ترتیب مردمک میزان نوری را که به چشم وارد می‌شود تنظیم می‌کند.';
+var H_WIDE = 'با کم شدن نور، مردمک گشاد می‌شود. به این ترتیب مردمک میزان نوری را که به چشم وارد می‌شود تنظیم می‌کند.';
 var LOCS = [
-  { e:'☀️', n:'روز آفتابی',  band:4, start:40, want:'خیلی تنگ',
-    hint:'در نورِ زیاد مردمک تنگ می‌شود تا نورِ زیادی به شبکیه نرسد و چشم نسوزد.' },
-  { e:'🌙', n:'شب تاریک',    band:0, start:60, want:'خیلی گشاد',
-    hint:'در تاریکی مردمک گشاد می‌شود تا هر ذرّهٔ نور را جمع کند؛ برای همین کم می‌بینیم.' },
-  { e:'☁️', n:'روز ابری',    band:2, start:100, want:'متوسط',
-    hint:'نورِ روزِ ابری نه زیاد است نه کم؛ مردمک در حدّ وسط باز می‌ماند.' },
-  { e:'🕯️', n:'اتاق با شمع', band:1, start:70, want:'گشاد',
-    hint:'نورِ شمع کم است، پس مردمک گشاد می‌شود تا اتاق را بهتر ببینیم.' },
-  { e:'💡', n:'اتاق با لامپ', band:3, start:20, want:'تنگ',
-    hint:'لامپ پرنور است؛ مردمک از حدّ وسط هم تنگ‌تر می‌شود.' }
+  { e:'🏫', n:'در کلاس', light:.45, band:1, start:10, want:'معمولی',
+    hint:'در نور معمولی کلاس، مردمک نه تنگ است نه گشاد. حالا ببین در نور بیشتر و کمتر چه تغییری می‌کند.' },
+  { e:'☀️', n:'کنار پنجرهٔ پرنور', light:.92, band:2, start:50, want:'تنگ', hint:H_NARROW },
+  { e:'🌑', n:'جای تاریک', light:.06, band:0, start:50, want:'گشاد', hint:H_WIDE },
+  { e:'💡', n:'روشن کردن چراغ', light:.8, band:2, start:30, want:'تنگ', hint:H_NARROW },
+  { e:'🌘', n:'خاموش کردن چراغ', light:.12, band:0, start:70, want:'گشاد', hint:H_WIDE }
 ];
 var FULL2 = 5, NEAR2 = 3;
 
+/* اسلایدر = اندازهٔ مردمک: ۰ گشاد، ۱۰۰ تنگ */
 function pupilR(v){ return 40 - (v / 100) * 30; }
-function bandOf(v){ if(v<=10) return 0; if(v<=30) return 1; if(v<=60) return 2; if(v<=80) return 3; return 4; }
-var WORDS = ['خیلی گشاد','گشاد','متوسط','تنگ','خیلی تنگ'];
+function bandOf(v){ if(v<=30) return 0; if(v<=65) return 1; return 2; }
+var WORDS = ['گشاد','معمولی','تنگ'];
 function pupilWord(v){ return WORDS[bandOf(v)]; }
 
 function paintLux(){
@@ -857,11 +791,9 @@ function paintLux(){
   var r = pupilR(v);
   var root = document.documentElement.style;
   root.setProperty('--pupil', r.toFixed(1) + 'px');
-  root.setProperty('--glow', (0.06 + (v / 100) * 0.78).toFixed(3));
-  root.setProperty('--dark', (0.62 - (v / 100) * 0.58).toFixed(3));
   var pv = document.querySelector('.pupil-live');
   if(pv) pv.setAttribute('r', r.toFixed(1));
-  $('luxOut').textContent = fa(v) + '٪';
+  $('lux').setAttribute('aria-valuetext', pupilWord(v));
   $('pupilState').textContent = pupilWord(v);
 }
 
@@ -870,7 +802,7 @@ function paintLux(){
   for(var i=0;i<LOCS.length;i++){
     h += '<button type="button" class="loc' + (i===0?' cur':'') + '" data-i="' + i + '" ' +
          (i===0?'aria-current="true" ':'') +
-         'aria-label="موقعیت ' + LOCS[i].n + ' — مردمک باید ' + LOCS[i].want + ' شود">' +
+         'aria-label="موقعیت ' + LOCS[i].n + '">' +
          '<span class="em" aria-hidden="true">' + LOCS[i].e + '</span>' + LOCS[i].n + '</button>';
   }
   $('locs').innerHTML = h;
@@ -888,13 +820,16 @@ function pickLoc(i){
     if(j === i){ bs[j].setAttribute('aria-current','true'); } else { bs[j].removeAttribute('aria-current'); }
   }
   $('locName').textContent = LOCS[i].e + ' ' + LOCS[i].n;
+  var lt = LOCS[i].light, root = document.documentElement.style;
+  root.setProperty('--glow', (0.04 + lt * 0.8).toFixed(3));
+  root.setProperty('--dark', (0.64 - lt * 0.6).toFixed(3));
   $('lux').value = LOCS[i].start;
   paintLux();
-  var note = S.locDone[i] ? ' ✅ این موقعیت را قبلاً درست کرده‌ای؛ باز هم تمرینش کن.' : ' شدت نور را آنقدر تغییر بده تا نوشتهٔ «مردمکِ من» با خواسته یکی شود.';
+  var note = S.locDone[i] ? ' ✅ این موقعیت را قبلاً درست جواب داده‌ای.' : ' اسلایدر را حرکت بده و «بررسی» را بزن.';
   $('fb2').className = 'fb tip';
-  $('fb2').innerHTML = 'مردمک باید <b>' + LOCS[i].want + '</b> شود' + note;
+  $('fb2').innerHTML = 'در «' + LOCS[i].n + '» مردمک چطور می‌شود؟' + note;
   SND.click();
-  say('موقعیت: <b>' + LOCS[i].n + '</b> — مردمک باید «' + LOCS[i].want + '» شود.');
+  say('موقعیت: <b>' + LOCS[i].n + '</b> — فکر می‌کنی مردمک تنگ می‌شود یا گشاد؟');
 }
 
 $('lux').addEventListener('input', paintLux);
@@ -904,19 +839,20 @@ $('check2').addEventListener('click', function(){
   var i = S.locIdx, L = LOCS[i];
   var v = parseInt($('lux').value, 10);
   var band = bandOf(v);
-  var dist = Math.abs(band - L.band);
   var fb = $('fb2');
+  S.tries2 = S.tries2 || {};
 
-  if(dist === 0){
+  if(band === L.band){
     if(!S.locDone[i]){
-      S.locDone[i] = FULL2; S.s2 += FULL2;
+      var gain = S.tries2[i] ? NEAR2 : FULL2;
+      S.locDone[i] = gain; S.s2 += gain;
       fb.className = 'fb ok';
-      fb.innerHTML = '🎯 آفرین! در «' + L.n + '» مردمک <b>' + L.want + '</b> است. <b>+' + fa(FULL2) + '</b> امتیاز';
+      fb.innerHTML = '🎯 درست است! در «' + L.n + '» مردمک <b>' + L.want + '</b> است. <b>+' + fa(gain) + '</b> امتیاز';
       SND.good(); if(!REDUCE) confetti(45);
       say(L.hint);
       markLocs(); paintScore();
-      if(countDone2() < 5){ setTimeout(nextLoc, 1100); }
-      else { $('go3').disabled = false; say('هر پنج موقعیت را درست تنظیم کردی! 🏆'); }
+      if(countDone2() < LOCS.length){ setTimeout(nextLoc, 1600); }
+      else { $('go3').disabled = false; say('هر پنج موقعیت را درست جواب دادی! مردمک میزان نوری را که به چشم وارد می‌شود تنظیم می‌کند. 🏆'); }
     }else{
       fb.className = 'fb tip';
       fb.innerHTML = '✅ درست است. برو سراغ موقعیت بعدی.';
@@ -925,28 +861,12 @@ $('check2').addEventListener('click', function(){
     return;
   }
 
-  if(dist === 1){
-    var nearMsg = '👌 خیلی نزدیک! مردمک «' + pupilWord(v) + '» شده، ولی برای «' + L.n + '» باید <b>' + L.want + '</b> باشد.';
-    if(!S.locDone[i]){
-      S.locDone[i] = NEAR2; S.s2 += NEAR2;
-      fb.className = 'fb tip';
-      fb.innerHTML = nearMsg + ' <b>+' + fa(NEAR2) + '</b> امتیاز';
-      SND.pop();
-      markLocs(); paintScore();
-      say('خوب بود! ' + L.hint);
-      if(countDone2() >= 5){ $('go3').disabled = false; }
-    }else{
-      fb.className = 'fb tip'; fb.innerHTML = nearMsg; SND.click();
-    }
-    return;
-  }
-
-  var dir = band < L.band ? 'بیشتر' : 'کمتر';
+  S.tries2[i] = (S.tries2[i] || 0) + 1;
   fb.className = 'fb no';
-  fb.innerHTML = '🤔 مردمک «' + pupilWord(v) + '» است، نه «' + L.want + '». نور را <b>' + dir + '</b> کن.' +
-                 '<br><span style="font-size:.79rem;opacity:.85">💡 ' + L.hint + '</span>';
+  fb.innerHTML = '🤔 مردمک «' + pupilWord(v) + '» نمی‌شود. دوباره فکر کن و اسلایدر را جابه‌جا کن.' +
+                 '<br><span style="font-size:.79rem;opacity:.85">💡 نور زیاد ← مردمک تنگ؛ نور کم ← مردمک گشاد.</span>';
   SND.bad();
-  say('نزدیک بود! در «' + L.n + '» مردمک باید «' + L.want + '» شود.');
+  say('نزدیک بود! در «' + L.n + '» نور ' + (L.light > .6 ? 'زیاد' : (L.light < .3 ? 'کم' : 'معمولی')) + ' است.');
 });
 
 function countDone2(){ var n=0; for(var k in S.locDone){ n++; } return n; }
@@ -1029,7 +949,7 @@ function place(v){
     SND.bad();
     var wrong = $('slots').querySelectorAll('.slot')[i];
     wrong.classList.add('err');
-    var expect = (i === 0) ? 'قرنیه (پردهٔ شفاف جلوی چشم)' : PATH[i];
+    var expect = (i === 0) ? 'قرنیه (لایهٔ شفاف روی عنبیه)' : PATH[i];
     fb3('no', '❌ «' + v + '» جای خانهٔ ' + fa(i+1) + ' نیست. باید «' + expect + '» باشد. دوباره تلاش کن!');
     say('اشکالی ندارد! نور اول از <b>قرنیه</b> وارد می‌شود.');
     setTimeout(function(){
@@ -1062,8 +982,8 @@ function place(v){
       if(n >= all.length){
         SND.win();
         if(!REDUCE){ confetti(150); }
-        fb3('ok', '🌟 آفرین! مسیر دیدن کامل شد: <b>نور → قرنیه → مردمک → عدسی → شبکیه → عصب بینایی → مغز</b>');
-        say('نکتهٔ جالب: تصویر روی شبکیه <b>وارونه</b> می‌افتد و مغز آن را درست می‌خواند. حالا برویم عدسی! 🏮');
+        fb3('ok', '🌟 آفرین! مسیر دیدن کامل شد: <b>نور ← قرنیه ← مردمک ← عدسی ← شبکیه ← عصب بینایی ← مغز</b>');
+        say('آفرین! به کمک عدسی، تصویر روی شبکیه تشکیل می‌شود و عصب بینایی پیام را به مغز می‌برد. حالا برویم سراغ دیدن واضح و سلامت چشم! 🏮');
         $('go4').disabled = false;
         return;
       }
@@ -1112,134 +1032,100 @@ $('reshuf3').addEventListener('click', function(){ if(!LOCK){ clearAll(false); S
 buildStage3();
 $('go4').addEventListener('click', function(){ SND.click(); showStage(4); initStage4(); });
 
-/* ===================== مرحلهٔ ۴: عدسی و شبکیه ===================== */
-var LENS = {
-  objX: 740, objTopY: 210, objBotY: 270,
-  lensX: 440, lensTopY: 210, lensBotY: 270,
-  axisY: 240, retinaX: 115
-};
+/* ===================== مرحلهٔ ۴: دیدن واضح و سلامت چشم ===================== */
+var CARDS = [
+  { tag:'دیدن واضح', q:'چشم ما یک جسم را چه زمانی به‌طور واضح می‌بیند؟',
+    o:['وقتی تصویر آن جسم روی شبکیه تشکیل شود','وقتی مردمک خیلی گشاد شود','وقتی پلک‌ها را محکم ببندیم'], a:0,
+    x:'چشم ما یک جسم را زمانی به‌طور واضح می‌بیند که تصویر آن روی شبکیه تشکیل شود.' },
+  { tag:'عدسی کمکی', q:'زهرا در ردیف آخر کلاس می‌نشیند. او بدون عینک نوشته‌های تختهٔ کلاس را خوب نمی‌بیند، ولی کتابش را از نزدیک خوب می‌خواند. زهرا چگونه است؟',
+    o:['نزدیک‌بین','دوربین'], a:0,
+    x:'نزدیک‌بین‌ها اجسام نزدیک را خوب می‌بینند، ولی تصویر اجسام دور به‌طور واضح روی شبکیهٔ آنها تشکیل نمی‌شود. عدسی عینک به زهرا کمک می‌کند تا نوشته‌های تخته را به راحتی بخواند.' },
+  { tag:'عدسی کمکی', q:'علی اجسام دور را خوب می‌بیند، ولی نوشته‌های کتاب را از نزدیک واضح نمی‌بیند. علی چگونه است؟',
+    o:['نزدیک‌بین','دوربین'], a:1,
+    x:'افراد دوربین اجسام نزدیک را واضح نمی‌بینند.' },
+  { tag:'حفظ سلامت چشم', q:'پلک‌ها و پلک زدن چه کمکی به چشم می‌کنند؟',
+    o:['پلک‌ها از ورود گرد و خاک جلوگیری می‌کنند و با پلک زدن، اشک روی چشم پخش می‌شود و چشم خشک نمی‌شود','پلک‌ها تصویر اجسام را روی شبکیه می‌اندازند','پلک زدن رنگ عنبیه را تغییر می‌دهد'], a:0,
+    x:'پلک‌ها روی کرهٔ چشم را می‌پوشانند و از ورود گرد و خاک جلوگیری می‌کنند. وقتی پلک می‌زنیم، اشک روی چشم پخش می‌شود و سطح آن مرطوب می‌ماند.' },
+  { tag:'درست یا نادرست؟', q:'پسری هنگام کار با مواد در آزمایشگاه، عینک محافظ زده است.',
+    o:['کار درستی است','کار نادرستی است'], a:0,
+    x:'عینک محافظ هنگام آزمایش، از رسیدن مواد به چشم جلوگیری می‌کند.' },
+  { tag:'درست یا نادرست؟', q:'پسری سرش را روی میز گذاشته و از فاصلهٔ خیلی نزدیک کتاب می‌خواند.',
+    o:['کار درستی است','کار نادرستی است'], a:1,
+    x:'برای خواندن، صاف بنشین و کتاب را در فاصلهٔ مناسب از چشم نگه دار.' },
+  { tag:'درست یا نادرست؟', q:'پسری در آفتاب تند، عینک آفتابی زده است.',
+    o:['کار درستی است','کار نادرستی است'], a:0,
+    x:'عینک آفتابی در نور تند خورشید از چشم محافظت می‌کند.' }
+];
+var q4i = 0, q4ok = 0, q4done = 0, q4lock = false;
 
-function focalFromLever(v){ return 30 + (v / 100) * 170; }
-function rxFromLever(v){ return 12 + (v / 100) * 32; }
+function renderCard(){
+  var c = CARDS[q4i];
+  q4lock = false;
+  $('q4tag').textContent = c.tag;
+  $('q4n').textContent = 'کارت ' + fa(q4i + 1) + ' از ' + fa(CARDS.length);
+  $('q4q').textContent = c.q;
+  var h = '';
+  for(var k=0;k<c.o.length;k++){
+    h += '<button type="button" class="q4-opt" data-k="' + k + '">' + c.o[k] + '</button>';
+  }
+  $('q4opts').innerHTML = h;
+  var bs = $('q4opts').querySelectorAll('.q4-opt');
+  for(var m=0;m<bs.length;m++){
+    (function(b){ b.addEventListener('click', function(){ answerCard(+b.getAttribute('data-k')); }); })(bs[m]);
+  }
+  $('fb4').className = 'fb tip';
+  $('fb4').textContent = 'یک گزینه را انتخاب کن. 🌟';
+  $('next4').disabled = true;
+}
 
-var leverSlider, lensShape, lensShine, rayTop, rayBot, focalPoint, focalHalo, focalLabel, focusSpot, blurSpot, leverBox, leverReadout, fb4, goEnd;
-var lensAchieved = false;
+function answerCard(k){
+  if(q4lock) return;
+  q4lock = true;
+  var c = CARDS[q4i], ok = (k === c.a);
+  var bs = $('q4opts').querySelectorAll('.q4-opt');
+  for(var m=0;m<bs.length;m++){
+    bs[m].disabled = true;
+    if(m === c.a) bs[m].classList.add('right');
+    else if(m === k) bs[m].classList.add('wrong');
+  }
+  q4done++;
+  if(ok){ q4ok++; SND.good(); } else { SND.bad(); }
+  S.s4 = Math.round(25 * q4ok / CARDS.length);
+  paintScore();
+  $('cnt4').textContent = fa(q4done) + ' از ' + fa(CARDS.length);
+  pips($('pips4'), CARDS.length, q4done);
+  $('fb4').className = 'fb ' + (ok ? 'ok' : 'no');
+  $('fb4').innerHTML = (ok ? '✅ درست است! ' : '❌ جواب درست: «' + c.o[c.a] + '». ') + c.x;
+  say(ok ? 'آفرین! 🌟' : 'اشکالی ندارد؛ توضیح را بخوان. 🙂');
+  if(q4i < CARDS.length - 1){
+    $('next4').disabled = false;
+    if(KEYBOARD) $('next4').focus();
+  }else{
+    $('goEnd').disabled = false;
+    say('همهٔ کارت‌ها را جواب دادی! از چشم‌هایت خوب مراقبت کن. 👓');
+    if(KEYBOARD) $('goEnd').focus();
+  }
+}
 
 function initStage4(){
-  leverSlider = $('leverSlider');
-  lensShape = $('lensShape');
-  lensShine = $('lensShine');
-  rayTop = $('rayTop');
-  rayBot = $('rayBot');
-  focalPoint = $('focalPoint');
-  focalHalo = $('focalHalo');
-  focalLabel = $('focalLabel');
-  focusSpot = $('focusSpot');
-  blurSpot = $('blurSpot');
-  leverBox = $('leverBox');
-  leverReadout = $('leverReadout');
-  fb4 = $('fb4');
-  goEnd = $('goEnd');
-
-  if(!leverSlider || leverSlider.dataset.bound === '1'){ updateLens(); return; }
-  leverSlider.dataset.bound = '1';
-
-  var lastSlide = 0;
-  leverSlider.addEventListener('input', function(){
-    var now = Date.now();
-    if (now - lastSlide > 130){ SND.pop(); lastSlide = now; }
-    updateLens();
-  });
-
-  goEnd.addEventListener('click', function(){
-    if(goEnd.disabled) return;
-    SND.win();
-    if(!REDUCE) confetti(200);
-    endGame();
-  });
-
-  updateLens();
+  q4i = 0; q4ok = 0; q4done = 0; S.s4 = 0;
+  $('goEnd').disabled = true;
+  $('cnt4').textContent = '۰ از ' + fa(CARDS.length);
+  pips($('pips4'), CARDS.length, 0);
+  renderCard();
+  paintScore();
+  say('زهرا در ردیف آخر کلاس می‌نشیند و با عینک، نوشته‌های تخته را به راحتی می‌خواند. عدسی عینک به او چه کمکی می‌کند؟');
 }
-
-function updateLens(){
-  if(!leverSlider) return;
-  var v = parseInt(leverSlider.value, 10);
-  var focalX = focalFromLever(v);
-  var rx = rxFromLever(v);
-
-  lensShape.setAttribute('rx', rx);
-  lensShine.setAttribute('rx', rx * 0.28);
-  lensShine.setAttribute('cx', LENS.lensX - rx * 0.35);
-
-  var fx = clamp(focalX, 40, 760);
-  focalPoint.setAttribute('cx', fx);
-  focalPoint.setAttribute('cy', LENS.axisY);
-  focalHalo.setAttribute('cx', fx);
-  focalHalo.setAttribute('cy', LENS.axisY);
-  focalLabel.setAttribute('x', fx);
-  focalLabel.setAttribute('y', LENS.axisY + 42);
-
-  rayTop.setAttribute('points',
-    LENS.objX + ',' + LENS.objTopY + ' ' +
-    LENS.lensX + ',' + LENS.lensTopY + ' ' +
-    fx.toFixed(1) + ',' + LENS.axisY);
-  rayBot.setAttribute('points',
-    LENS.objX + ',' + LENS.objBotY + ' ' +
-    LENS.lensX + ',' + LENS.lensBotY + ' ' +
-    fx.toFixed(1) + ',' + LENS.axisY);
-
-  var distFromRetina = Math.abs(fx - LENS.retinaX);
-  var clarity = clamp(1 - distFromRetina / 25, 0, 1);
-
-  if (clarity > 0.85){
-    focusSpot.setAttribute('r', 26);
-    focusSpot.setAttribute('opacity', '1');
-    focusSpot.setAttribute('cy', LENS.axisY);
-    blurSpot.setAttribute('r', 0);
-    blurSpot.setAttribute('opacity', '0');
-  } else {
-    var blurR = 12 + distFromRetina * 0.6;
-    blurSpot.setAttribute('r', Math.min(80, blurR));
-    blurSpot.setAttribute('opacity', String(Math.min(0.6, 0.15 + distFromRetina/200)));
-    focusSpot.setAttribute('r', Math.max(0, 26 - distFromRetina * 0.4));
-    focusSpot.setAttribute('opacity', String(clarity * 0.85));
-  }
-
-  var status;
-  if (clarity > 0.85) status = '<b style="color:var(--ok)">دیدِ واضح ✓</b>';
-  else if (v < 40) status = 'خیلی نازک';
-  else if (v > 60) status = 'خیلی ضخیم';
-  else status = 'کمی تار';
-  leverReadout.innerHTML = 'وضعیت: ' + status;
-  leverBox.classList.toggle('near', clarity > 0.85);
-
-  if (clarity > 0.85){
-    fb4.className = 'fb ok';
-    fb4.innerHTML = '🎯 آفرین! پرتوها دقیقاً روی شبکیه جمع شدند — تصویر واضح است!';
-    goEnd.disabled = false;
-    if (!lensAchieved){
-      lensAchieved = true;
-      S.s4 = 25;   /* امتیاز کامل مرحله ۴ */
-      paintScore();
-      SND.good();
-      if(!REDUCE) confetti(80);
-      say('آفرین! حالا دیدی عدسی چطور پرتوها را روی شبکیه جمع می‌کند. 🌟');
-    }
-  } else if (clarity > 0.5){
-    fb4.className = 'fb tip';
-    fb4.innerHTML = '🔍 نزدیک شدی! کمی دیگر تنظیم کن...';
-    goEnd.disabled = true;
-  } else {
-    fb4.className = 'fb tip';
-    var v0 = parseInt(leverSlider.value, 10);
-    var dir;
-    if (v0 < 45) dir = 'اهرم را به سمت <b>راست (ضخیم‌تر)</b> ببر';
-    else if (v0 > 55) dir = 'اهرم را به سمت <b>چپ (نازک‌تر)</b> ببر';
-    else dir = 'اهرم را کمی تنظیم کن';
-    fb4.innerHTML = '🌟 ' + dir + ' تا پرتوها روی شبکیه جمع شوند.';
-    goEnd.disabled = true;
-  }
-}
+$('next4').addEventListener('click', function(){
+  if(q4i < CARDS.length - 1){ q4i++; SND.click(); renderCard(); var f = $('q4opts').querySelector('.q4-opt'); if(f && KEYBOARD) f.focus(); }
+});
+$('goEnd').addEventListener('click', function(){
+  if($('goEnd').disabled) return;
+  SND.win();
+  if(!REDUCE) confetti(200);
+  endGame();
+});
+pips($('pips4'), CARDS.length, 0);
 
 /* ===================== پایان بازی ===================== */
 function endGame(){
@@ -1284,7 +1170,7 @@ function endGame(){
     : t >= 40 ? 'خوب شروع کردی. دوباره مرور کن — دفعهٔ بعد امتیازت بالاتر می‌رود.'
     : 'هر استادی از مبتدی شروع کرده! 😊 بازی را دوباره بازی کن؛ حکیم کمکت می‌کند.';
 
-  say(t >= 70 ? 'آفرین فرزندم! حالا می‌دانی نور چه سفری را تا مغز طی می‌کند. 🌟' : 'دوباره تلاش کن؛ یاد دیدن، تمرین می‌خواهد. 🙂');
+  say(t >= 70 ? 'آفرین فرزندم! حالا می‌دانی چشم چگونه می‌بیند و چطور از آن مراقبت کنی. 🌟' : 'دوباره تلاش کن؛ یاد دیدن، تمرین می‌خواهد. 🙂');
   if(t >= 70 && !REDUCE){ confetti(220); }
 
   try{
@@ -1302,9 +1188,7 @@ function endGame(){
 $('again').addEventListener('click', function(){
   SND.click();
   S.s1 = 0; S.s2 = 0; S.s3 = 0; S.s4 = 0;
-  S.found = {}; S.locDone = {}; S.locIdx = 0;
-  lensAchieved = false;
-  if(leverSlider) leverSlider.value = 15;
+  S.found = {}; S.locDone = {}; S.tries2 = {}; S.locIdx = 0;
 
   var g = document.querySelectorAll('.pt');
   for(var i=0;i<g.length;i++){ g[i].classList.remove('found'); g[i].setAttribute('aria-pressed','false'); }
