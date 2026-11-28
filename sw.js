@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.128';
+const VERSION = 'hakim-v1.5.129';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -207,10 +207,6 @@ const PREFETCH_PAGES = [
    تا نصب روی اینترنت ضعیف کند نشود؛ وقتی مرورگر بی‌کار می‌شود
    در پس‌زمینه کش می‌شوند تا آفلاین هم کار کنند. */
 const LAB_APPS = [
-  './games/lab2d-apps/hakim-gosh.html',
-  './games/lab2d-apps/hakim-goosh.html',
-  './games/lab2d-apps/hakim-pulley.html',
-  './games/lab2d-apps/hakim-incline.html',
   './games/audio/mission-time-stage-1.mp3',
   './games/audio/mission-time-stage-2.mp3',
   './games/audio/mission-time-stage-3.mp3',

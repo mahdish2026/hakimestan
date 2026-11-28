@@ -178,7 +178,7 @@ for (const [path, t, want] of [
 if (!ONLY_FAST) {
   console.log('\n۶) همهٔ صفحه‌ها: hk-hc-light با روشنایی خودِ صفحه (پیش از کنتراست) یکی است');
   const pages = [];
-  for (const d of ['', 'games/', 'games/lab2d-apps/', 'panels/']) {
+  for (const d of ['', 'games/', 'panels/']) {
     for (const f of await readdir(join(ROOT, d))) if (f.endsWith('.html')) pages.push('/' + d + f);
   }
   for (const p of pages) {

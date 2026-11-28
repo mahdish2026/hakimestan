@@ -1,5 +1,5 @@
 // Phase 3 quality, accessibility, offline-first, and pedagogical verification suite for:
-// - Group A: games/lab2d.html + games/lab2d-apps/{hakim-gosh,hakim-goosh,hakim-incline,hakim-pulley}.html
+// - Group A: games/lab2d.html (all nine stations, including eye, ear, pulley and incline, are native benches)
 // - Group B: games/farsi5-vocab.html, games/kohan-diyar.html
 // - Group C: games/hakim-quest.html, games/hakim-cards.html, games/hakim-treasure.html, games/jadval-hekmat.html
 // - Group D: games/snake-ladder.html, games/snake-ladder-online.html, games/mancheh-online.html
@@ -17,10 +17,6 @@ const swJs = fs.readFileSync('sw.js', 'utf8');
 
 const PHASE3_GAMES = [
   { file: 'games/lab2d.html', id: 'lab2d', swCheck: './games/lab2d.html' },
-  { file: 'games/lab2d-apps/hakim-gosh.html', id: 'hakim-gosh', swCheck: './games/lab2d-apps/hakim-gosh.html' },
-  { file: 'games/lab2d-apps/hakim-goosh.html', id: 'hakim-goosh', swCheck: './games/lab2d-apps/hakim-goosh.html' },
-  { file: 'games/lab2d-apps/hakim-incline.html', id: 'hakim-incline', swCheck: './games/lab2d-apps/hakim-incline.html' },
-  { file: 'games/lab2d-apps/hakim-pulley.html', id: 'hakim-pulley', swCheck: './games/lab2d-apps/hakim-pulley.html' },
   { file: 'games/farsi5-vocab.html', id: 'farsi5-vocab', swCheck: './games/farsi5-vocab.html' },
   { file: 'games/kohan-diyar.html', id: 'kohan-diyar', swCheck: './games/kohan-diyar.html' },
   { file: 'games/hakim-quest.html', id: 'hakim-quest', swCheck: './games/hakim-quest.html' },
@@ -210,8 +206,11 @@ function verifyRelativeAssets(filePath, rawHtml) {
 
   // 3) Group A & B Pedagogical & Theme Checks
   {
-    const gooshHtml = fs.readFileSync('games/lab2d-apps/hakim-goosh.html', 'utf8');
-    assert.match(gooshHtml, /چکشی، سندانی و رکابی/, 'hakim-goosh.html must name all three middle-ear ossicles accurately for Grade 5 Science');
+    // Grade 5 Science (lesson 6) only says «استخوان‌های کوچک گوش»; the ear bench follows the book.
+    const labHtml = fs.readFileSync('games/lab2d.html', 'utf8');
+    assert.match(labHtml, /استخوان‌های کوچک گوش/, 'lab2d.html ear bench must use the book term for the middle-ear bones');
+    assert.doesNotMatch(labHtml, /چکشی|سندانی|رکابی/, 'lab2d.html must not add ossicle names that are not in the Grade 5 book');
+    assert.doesNotMatch(labHtml, /قرقرهٔ متحرک|نیوتن/, 'lab2d.html pulley content must stay within the Grade 5 book (no moving pulleys or newtons)');
 
     const { dom: vocabDom, document: vocabDoc } = mountOfflineGame('games/farsi5-vocab.html');
     assert.match(vocabDom.serialize(), /مکتب‌خانه/, 'farsi5-vocab.html must spell مکتب‌خانه with ZWNJ');
