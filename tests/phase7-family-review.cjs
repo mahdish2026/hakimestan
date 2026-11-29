@@ -1,0 +1,186 @@
+// Run with: npm install --no-save --package-lock=false jsdom@26 && node tests/phase7-family-review.cjs
+// مرور هوشمند (بانک اشتباه‌ها در Hakim Core + جعبهٔ لایتنر)، چالش روزانه و گزارش خانواده
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { JSDOM } = require('jsdom');
+
+const root = path.join(__dirname, '..');
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+
+function boot(page, seed) {
+  let html = read(page)
+    .replace(/<script src="js\/hakim-(security|a11y|sw-register)\.js" defer><\/script>/g, '');
+  const posts = [];
+  const dom = new JSDOM(html, {
+    url: 'https://hakimistan.test/' + page, runScripts: 'outside-only', pretendToBeVisual: true
+  });
+  const w = dom.window;
+  w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {} });
+  w.fetch = (u, o) => { posts.push(JSON.parse(o && o.body || '{}')); return Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true }) }); };
+  w.HTMLCanvasElement.prototype.getContext = () => ({ setTransform() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, clearRect() {} });
+  w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = function () {};
+  w.localStorage.setItem('hakimestan_student_name', 'مبین');
+  if (seed) seed(w);
+  for (const src of ['hakim-core.js', 'js/hakim-family.js', page === 'morur.html' ? 'js/morur.js' : 'js/gozaresh.js']) w.eval(read(src));
+  return { w, d: w.document, posts };
+}
+
+/* ── ۱. Hakim Core: پاسخ نادرست ← کارت مرور محلی ── */
+{
+  const { w } = boot('morur.html');
+  const H = w.Hakim;
+  const before = () => JSON.parse(w.localStorage.getItem('hakim_review_v1') || '[]');
+  H.saveAnswer({ game_id: 'math-fasl2', question_id: 'q1', question_text: 'کسر ۳/۴ با کدام کسر مساوی است؟', student_answer: '۳/۸', correct_answer: '۶/۸', is_correct: false, stage: 'درس ۲' });
+  H.saveAnswer({ game_id: 'math-fasl2', question_id: 'q2', question_text: 'نصف ۱/۲ چند است؟', student_answer: '۱/۴', correct_answer: '۱/۴', is_correct: true });
+  H.saveAnswer({ game_id: 'negaresh5-dastan', question_id: 'essay', question_text: 'یک بند دربارهٔ بهار بنویس', student_answer: 'ب'.repeat(260), correct_answer: 'نوشتهٔ آزاد', is_correct: false });
+  H.saveAnswer({ game_id: 'math-fasl2', question_id: 'q3', question_text: 'بی‌پاسخ', student_answer: 'x', correct_answer: '', is_correct: false });
+  let bank = before();
+  assert.equal(bank.length, 1, 'only the wrong, short, answerable question becomes a review card');
+  assert.deepEqual([bank[0].g, bank[0].a, bank[0].w, bank[0].box, bank[0].miss], ['math-fasl2', '۶/۸', '۳/۸', 0, 1]);
+  H.saveAnswer({ game_id: 'math-fasl2', question_id: 'q1', question_text: 'کسر ۳/۴ با کدام کسر مساوی است؟', student_answer: '۹/۱۶', correct_answer: '۶/۸', is_correct: false });
+  bank = before();
+  assert.equal(bank.length, 1, 'the same question is upserted, not duplicated');
+  assert.equal(bank[0].miss, 2); assert.equal(bank[0].w, '۹/۱۶');
+  H.saveAnswer({ game_id: 'hakim-morur', question_id: 'z', question_text: 'پرسش خود مرور', student_answer: 'a', correct_answer: 'b', is_correct: false });
+  assert.equal(before().length, 1, 'review page answers never feed back into the bank');
+  console.log('PASS hakim-core: local mistake bank (hakim_review_v1)');
+}
+
+/* ── ۲. HakimFamily: فهرست بازی‌ها، لایتنر، چالش، روزهای پیاپی ── */
+{
+  const { w } = boot('morur.html');
+  const F = w.HakimFamily;
+  const masirIds = [...read('masir-yadgiri.html').matchAll(/\{ id: '([^']+)', title:/g)].map((m) => m[1]);
+  assert.equal(JSON.stringify(F.GAMES.map((g) => g.id)), JSON.stringify(masirIds), 'catalogue mirrors the passport (masir-yadgiri) game list');
+  assert.equal(F.GAMES.length, 25);
+  const today = F.dayStr();
+  w.localStorage.setItem('hakim_review_v1', JSON.stringify([
+    { k: 'a', g: 'math-fasl2', q: 'سؤال یک', a: '۱', box: 0, due: today, miss: 1 },
+    { k: 'b', g: 'math-fasl2', q: 'سؤال دو', a: '۲', box: 2, due: F.addDays(today, 3), miss: 1 },
+    { k: 'c', g: 'math-fasl2', q: 'سؤال سه', a: '۳', box: 4, due: today, miss: 1 }
+  ]));
+  assert.equal(F.dueItems().map((x) => x.k).join(), 'a,c');
+  let x = F.grade('a', true); assert.equal(x.box, 1); assert.equal(x.due, F.addDays(today, 1));
+  x = F.grade('c', true); assert.equal(x.box, F.MASTER_BOX, 'passing box 5 masters the card'); assert.ok(x.mastered);
+  x = F.grade('a', false); assert.equal(x.box, 0, 'a miss sends the card back to box 1'); assert.equal(x.due, F.addDays(today, 1));
+  const opts = F.optionsFor({ k: 'z', g: 'math-fasl2', a: '۴', w: '۵' }, F.bank());
+  assert.ok(opts && opts[0] === '۴' && opts.includes('۵') && new Set(opts).size === opts.length, 'choices = right answer + own old answer + sibling answers');
+  // چالش: مرور + بازی روز + دو بازی متفاوت ← مهر طلایی
+  const god = F.gameOfDay();
+  const other = F.GAMES.find((g) => g.id !== god.id && !/online/.test(g.id));
+  const now = new Date().toISOString();
+  w.localStorage.setItem('hakim_local_progress_v1', JSON.stringify([
+    { game_id: god.id, experiment_id: 'L1', completed: true, stars: 3, duration: 300, finished_at: now },
+    { game_id: 'hakim-morur', experiment_id: 'daily-review', completed: true, stars: 3, duration: 200, finished_at: now }
+  ]));
+  let r = F.refreshDaily();
+  assert.equal(r.tasks.map((t) => t.done).join(), 'true,true,false', 'no cards due: playing ticks the review step; review sessions are not a game');
+  w.localStorage.setItem('hakim_review_v1', JSON.stringify(F.bank().concat([{ k: 'd', g: 'math-fasl2', q: 'سؤال چهار', a: '۴', box: 0, due: today, miss: 1 }])));
+  r = F.refreshDaily();
+  assert.equal(r.tasks.map((t) => t.done).join(), 'false,true,false', 'with cards due, the review step waits for a real review');
+  w.localStorage.setItem('hakim_local_progress_v1', JSON.stringify(JSON.parse(w.localStorage.getItem('hakim_local_progress_v1')).concat([{ game_id: other.id, completed: true, stars: 2, duration: 100, finished_at: now }])));
+  r = F.markReviewDone();
+  assert.ok(r.tasks.every((t) => t.done) && r.newly && r.rec.stamp, 'all three steps stamp the day');
+  assert.equal(F.refreshDaily().newly, false, 'a day is stamped only once');
+  const d = F.daily(); d.days[F.addDays(today, -1)] = { stamp: true }; d.days[F.addDays(today, -2)] = { stamp: true }; d.days[F.addDays(today, -4)] = { stamp: true };
+  w.localStorage.setItem('hakim_daily_v1', JSON.stringify(d));
+  assert.equal(JSON.stringify(F.streak()), JSON.stringify({ now: 3, best: 3, total: 4 }));
+  console.log('PASS hakim-family: catalogue, Leitner boxes, daily challenge, streak');
+}
+
+/* ── ۳. صفحهٔ مرور: یک جلسهٔ کامل ── */
+{
+  const today = new Date(); const day = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const { w, d, posts } = boot('morur.html', (w) => {
+    w.localStorage.setItem('hakim_review_v1', JSON.stringify([
+      { k: 'k1', g: 'math-fasl2', st: 'درس ۲', q: 'کسر ۳/۴ با کدام کسر مساوی است؟', a: '۶/۸', w: '۳/۸', box: 0, due: day, miss: 2 },
+      { k: 'k2', g: 'math-fasl2', q: 'نصف ۱/۲ چند است؟', a: '۱/۴', w: '۱', box: 0, due: day, miss: 1 },
+      { k: 'k3', g: 'math-fasl2', q: 'حاصل ۱/۳ + ۱/۳ چیست؟', a: '۲/۳', w: '۲/۶', box: 1, due: day, miss: 1 },
+      { k: 'k4', g: 'khat5-qalam', q: 'نوشتن مانند سرمشق «مهربان»', a: 'شباهت بالای ۳۰٪', w: 'شباهت ۱۸٪', d: 'skill:khat', box: 0, due: day, miss: 1 },
+      { k: 'k5', g: 'farsi5-vocab', q: 'معنی واژهٔ «نیاکان» چیست؟', a: 'پدران و اجداد', w: 'دوستان', box: 0, due: day, miss: 1 }
+    ]));
+  });
+  assert.match(d.getElementById('mrSay').textContent, /مبین جان/);
+  assert.match(d.getElementById('rvPill').textContent, /۵ کارت/);
+  assert.equal(d.querySelectorAll('#dcList .dc-task').length, 3);
+  assert.equal(d.querySelectorAll('#calGrid .d').length, 28);
+  assert.ok(d.querySelector('#mrFace svg'), 'Hakim face comes from Hakim Core');
+  d.querySelector('#rvBody [data-act="review"]').click();
+  assert.ok(d.getElementById('rvStage').classList.contains('on'));
+  const kinds = [];
+  for (let guard = 0; guard < 20; guard++) {
+    const card = d.getElementById('rvCard');
+    if (card.querySelector('.rv-sum')) break;
+    if (card.querySelector('.rv-opt')) {
+      kinds.push('choice');
+      card.querySelector('.rv-opt').click(); // درست یا نادرست؛ هر دو مسیر بازخورد دارند
+    } else if (card.querySelector('.guide')) {
+      kinds.push('write');
+      assert.equal(card.querySelector('.guide').textContent, 'مهربان', 'qalam cards become a trace-over-the-model writing pad');
+      card.querySelector('[data-self="1"]').click();
+    } else {
+      kinds.push('recall');
+      card.querySelector('[data-act="flip"]').click();
+      assert.ok(card.querySelector('#rvAns').classList.contains('on'));
+      card.querySelector('[data-self="1"]').click();
+    }
+    assert.ok(!card.querySelector('#rvFb').hidden, 'Hakim gives feedback after every card');
+    card.querySelector('[data-act="next"]').click();
+  }
+  assert.ok(kinds.includes('write') && kinds.includes('choice') && kinds.includes('recall'), 'all three card kinds appear: ' + kinds);
+  assert.ok(d.querySelector('#rvCard .rv-sum'), 'session ends with a summary');
+  const sess = JSON.parse(w.localStorage.getItem('hakim_local_progress_v1') || '[]').filter((s) => s.game_id === 'hakim-morur');
+  assert.equal(sess.length, 1, 'finished review is saved through Hakim.saveSession');
+  assert.ok(posts.some((p) => p.action === 'session' && p.game_id === 'hakim-morur'), 'and reaches the teacher tracker');
+  assert.ok(w.HakimFamily.daily().days[day].review, 'daily challenge review step is ticked');
+  d.querySelector('#rvCard [data-act="close"]').click();
+  assert.ok(!d.getElementById('rvStage').classList.contains('on'));
+  console.log('PASS morur.html: full 5-minute review session (' + kinds.join(',') + ')');
+}
+
+/* ── ۴. گزارش خانواده ── */
+{
+  const { d, w } = boot('gozaresh-khanevadeh.html', (w) => {
+    const now = new Date().toISOString();
+    w.localStorage.setItem('hakim_local_progress_v1', JSON.stringify([
+      { game_id: 'quran5-bagh', experiment_id: 'L1', completed: true, stars: 3, duration: 420, finished_at: now },
+      { game_id: 'hediyeh5-mehr', experiment_id: 'L2', completed: true, stars: 2, duration: 300, finished_at: now }
+    ]));
+    w.localStorage.setItem('hakim_review_v1', JSON.stringify([{ k: 'x', g: 'math-fasl2', q: 'نصف ۱/۲ چند است؟', a: '۱/۴', box: 0, miss: 3, due: '2000-01-01' }, { k: 'y', g: 'khat5-qalam', q: 'نوشتن مانند سرمشق «باران»', a: 'شباهت بالای ۳۰٪', d: 'skill:khat', box: 0, miss: 1, due: '2000-01-01' }]));
+  });
+  assert.equal(d.querySelector('meta[name="hakim-name-gate"]').content, 'off', 'parents are not asked for a student name');
+  assert.match(d.getElementById('rpName').textContent, /مبین/);
+  const kpis = [...d.querySelectorAll('.rp-kpi b')].map((b) => b.textContent);
+  assert.equal(kpis[0], '۱'); assert.equal(kpis[1], '۲'); assert.equal(kpis[2], '۱۲');
+  assert.ok(d.querySelector('.rp-chart svg rect'), 'daily minutes chart');
+  assert.equal(d.querySelectorAll('.rp-subj .row').length, 6);
+  const body = d.getElementById('rpBody').textContent;
+  assert.match(body, /باغ آیه‌ها/); assert.match(body, /نصف ۱\/۲ چند است؟/);
+  assert.match(body, /نوشتن «باران» شبیه سرمشق/, 'handwriting items are described as practice, not a percentage');
+  assert.doesNotMatch(body, /شباهت بالای/);
+  // پیشنهادها همگام با راهنمای کتاب
+  assert.match(body, /حفظ ترجمه از دانش‌آموز خواسته نمی‌شود/, 'Quran tip follows the book: reading, not memorising translations');
+  assert.match(body, /جز شعر درس اول، چیزی برای حفظ‌کردن ندارد/, 'Hediyeh tip: only the lesson-1 poem is memorised');
+  d.querySelector('[data-range="30"]').click();
+  assert.equal(d.querySelector('[data-range="30"]').getAttribute('aria-pressed'), 'true');
+  assert.ok(w.GozareshApp && typeof w.GozareshApp.render === 'function');
+  console.log('PASS gozaresh-khanevadeh.html: KPIs, chart, subjects, hard questions, book-aligned tips');
+}
+
+/* ── ۵. ثبت در سایت ── */
+{
+  const sw = read('sw.js'), sitemap = read('sitemap.xml'), index = read('index.html'), css = read('css/hakim-family.css');
+  for (const f of ['morur.html', 'gozaresh-khanevadeh.html', 'css/hakim-family.css', 'js/hakim-family.js', 'js/morur.js', 'js/gozaresh.js']) assert.ok(sw.includes("'./" + f + "'"), 'sw precaches ' + f);
+  for (const f of ['morur.html', 'gozaresh-khanevadeh.html']) {
+    assert.ok(sitemap.includes('https://hakimistan.ir/' + f), 'sitemap lists ' + f);
+    assert.ok(read('README.md').includes('`' + f + '`'), 'README documents ' + f);
+    const html = read(f);
+    assert.match(html, /<script src="hakim-core\.js"><\/script>\s*<script src="js\/hakim-family\.js"><\/script>/, f + ': Hakim Core loads first');
+    assert.match(html, /بازگشت به لابی/, f + ': lobby link');
+  }
+  assert.ok(index.includes('href="morur.html"'), 'lobby links the daily review');
+  assert.ok(read('masir-yadgiri.html').includes('href="gozaresh-khanevadeh.html"'), 'passport links the family report');
+  assert.match(css, /@media print[\s\S]*size:A4/); assert.match(css, /prefers-reduced-motion/);
+  console.log('PASS registration: sw, sitemap, README, lobby, passport, print/reduced-motion');
+}

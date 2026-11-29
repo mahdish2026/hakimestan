@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- hakim-csp:start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss: blob:; manifest-src 'self'; worker-src 'self' blob:">
+<!-- hakim-csp:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="hakim-name-gate" content="off">
+<meta name="theme-color" content="#312e81">
+<meta name="description" content="گزارش چاپی و خوانا برای پدر و مادر: روزهای فعال، زمان یادگیری، پیشرفت در هر درس و بازی، نقاط قوت، پرسش‌هایی که تمرین بیشتری می‌خواهند و پیشنهادهای همگام با کتاب‌های پنجم.">
+<title>گزارش خانواده | پیشرفت فرزند در حکیمستان</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<!-- hakim-meta:start -->
+<link rel="canonical" href="https://hakimistan.ir/gozaresh-khanevadeh.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حکیمستان">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="گزارش خانواده | پیشرفت فرزند در حکیمستان">
+<meta property="og:description" content="گزارش چاپی و خوانا برای پدر و مادر: روزهای فعال، زمان یادگیری، پیشرفت در هر درس و بازی، نقاط قوت، پرسش‌هایی که تمرین بیشتری می‌خواهند و پیشنهادهای همگام با کتاب‌های پنجم.">
+<meta property="og:url" content="https://hakimistan.ir/gozaresh-khanevadeh.html">
+<meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="گزارش خانواده | پیشرفت فرزند در حکیمستان">
+<meta name="twitter:description" content="گزارش چاپی و خوانا برای پدر و مادر: روزهای فعال، زمان یادگیری، پیشرفت در هر درس و بازی، نقاط قوت، پرسش‌هایی که تمرین بیشتری می‌خواهند و پیشنهادهای همگام با کتاب‌های پنجم.">
+<!-- hakim-meta:end -->
+<!-- hakim-core:start -->
+<link rel="stylesheet" href="css/a11y.css">
+<!-- hakim-core:end -->
+<link rel="stylesheet" href="css/hakim-family.css">
+</head>
+<body class="fam-paper">
+<a class="skip-link" href="#main">پرش به گزارش</a>
+<header class="fam-top">
+  <div class="fam-top-in">
+    <a class="fam-brand" href="index.html"><span class="logo" aria-hidden="true">✦</span><span>حکیمستان</span></a>
+    <nav class="fam-nav" aria-label="پیوندهای حکیمستان">
+      <a href="index.html">← بازگشت به لابی</a>
+      <a href="morur.html">🧠 مرور هوشمند</a>
+      <a href="masir-yadgiri.html">🛂 گذرنامهٔ قهرمان</a>
+    </nav>
+  </div>
+</header>
+<main class="rp-sheet" id="main" tabindex="-1">
+  <section class="rp-head" aria-labelledby="rpTitle">
+    <div class="fam-face" id="rpFace" aria-hidden="true"></div>
+    <div>
+      <h1 id="rpTitle">گزارش خانواده</h1>
+      <p>یادگیری فرزندتان در حکیمستان، به زبان ساده — برای گفت‌وگوی گرم سر سفره، نه برای مقایسه.</p>
+      <div class="rp-who"><span class="chip" id="rpName">دانش‌آموز</span><span class="chip">پایهٔ پنجم</span><span class="chip" id="rpDate">امروز</span></div>
+    </div>
+    <div class="rp-actions">
+      <button type="button" class="rp-btn solid" id="rpPrint">🖨️ چاپ / ذخیرهٔ PDF</button>
+      <button type="button" class="rp-btn" id="rpCopy">📋 رونوشت متن گزارش</button>
+    </div>
+  </section>
+
+  <div class="rp-range" role="group" aria-label="بازهٔ گزارش">
+    <span class="fam-muted" style="color:var(--muted)">بازه:</span>
+    <button type="button" data-range="7" aria-pressed="true">۷ روز اخیر</button>
+    <button type="button" data-range="30" aria-pressed="false">۳۰ روز اخیر</button>
+    <button type="button" data-range="0" aria-pressed="false">از ابتدا</button>
+  </div>
+  <div id="rpBody" aria-live="polite"></div>
+  <div class="rp-sign" aria-hidden="true"><div>امضای ولیّ دانش‌آموز</div><div>یادداشت آموزگار</div></div>
+  <p class="rp-note">این گزارش فقط از دادهٔ ذخیره‌شده روی همین دستگاه ساخته می‌شود و جایی فرستاده نمی‌شود. <a href="privacy.html">حریم خصوصی</a></p>
+</main>
+<script src="hakim-core.js"></script>
+<script src="js/hakim-family.js"></script>
+<script src="js/gozaresh.js"></script>
+<script src="js/hakim-security.js" defer></script>
+<script src="js/hakim-a11y.js" defer></script>
+<script src="js/hakim-sw-register.js" defer></script>
+</body>
+</html>

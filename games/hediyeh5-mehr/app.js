@@ -141,7 +141,7 @@
       <section class="mh-hero">
         <div class="card mh-hero-copy">
           <p class="eyebrow">هدیه‌های آسمان — پایهٔ پنجم</p>
-          <h2>سلام ${esc(profile.name)}! سوار ون مهربانی شو 🚐</h2>
+          <h2>سلام ${esc(profile.name)}! سوار ون مهربانی شو <span class="mh-emo" aria-hidden="true">🚐</span></h2>
           <p>با مبین، مصطفی و محمّد و حکیمِ مهربان، ۱۷ ایستگاهِ کتاب را می‌گردیم. در هر ایستگاه قصهٔ درس را تصویر به تصویر می‌بینی، در یک موقعیت واقعی <b>انتخاب</b> می‌کنی، در کارگاه <b>دست به کار</b> می‌شوی، پیام آیه را <b>تدبّر</b> می‌کنی و با خانواده‌ات کار خوبی انجام می‌دهی؛ آخرش یک <b>سوغاتی</b> در کوله‌ات می‌گذاری.</p>
           <div class="row"><button type="button" class="btn-primary" id="goNext">${done ? (done === 17 ? '🎉 مرور سفر' : '🚐 ادامه: ایستگاه ' + fa(ni + 1)) : '🚐 شروع سفر'}</button><button type="button" class="btn-soft" id="goBag">🎒 کولهٔ سوغاتی (${fa(done)})</button></div>
         </div>
