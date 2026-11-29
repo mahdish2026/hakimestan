@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- hakim-csp:start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss: blob:; manifest-src 'self'; worker-src 'self' blob:">
+<!-- hakim-csp:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#117a65">
+<meta name="description" content="سفر مهربانی — سفری قصه‌محور همراه کتاب هدیه‌های آسمان پنجم: ۱۷ ایستگاه به ترتیب درس‌ها با قصهٔ تصویری، انتخاب مهربانانه، کارگاه عملی، تدبّر در آیه‌ها، کار با خانواده و کولهٔ سوغاتی.">
+<title>سفر مهربانی | همراه کتاب هدیه‌های آسمان پنجم</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<!-- hakim-core:start -->
+<link rel="stylesheet" href="../css/a11y.css">
+<!-- hakim-core:end -->
+<link rel="stylesheet" href="hediyeh5-mehr/style.css">
+<link rel="stylesheet" href="../css/hakim-worlds.css">
+<link rel="stylesheet" href="../css/hakim-cert.css">
+<!-- hakim-meta:start -->
+<link rel="canonical" href="https://hakimistan.ir/games/hediyeh5-mehr.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حکیمستان">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="سفر مهربانی | همراه کتاب هدیه‌های آسمان پنجم">
+<meta property="og:description" content="سفر مهربانی — سفری قصه‌محور همراه کتاب هدیه‌های آسمان پنجم: ۱۷ ایستگاه به ترتیب درس‌ها با قصهٔ تصویری، انتخاب مهربانانه، کارگاه عملی، تدبّر در آیه‌ها، کار با خانواده و کولهٔ سوغاتی.">
+<meta property="og:url" content="https://hakimistan.ir/games/hediyeh5-mehr.html">
+<meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سفر مهربانی | همراه کتاب هدیه‌های آسمان پنجم">
+<meta name="twitter:description" content="سفر مهربانی — سفری قصه‌محور همراه کتاب هدیه‌های آسمان پنجم: ۱۷ ایستگاه به ترتیب درس‌ها با قصهٔ تصویری، انتخاب مهربانانه، کارگاه عملی، تدبّر در آیه‌ها، کار با خانواده و کولهٔ سوغاتی.">
+<meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
+<!-- hakim-meta:end -->
+</head>
+<body data-world="mehr">
+<a class="skip-link" href="#main">پرش به محتوای بازی</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge" aria-hidden="true">🚐</span>
+      <span class="brand-text">
+        <h1 style="margin:0;font-size:1.05rem;line-height:1.3;font-weight:900">سفر مهربانی</h1>
+        <small>هدیه‌های آسمان پنجم — سامانهٔ حکیمستان</small>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="ابزارها و ناوبری بازی">
+      <a class="top-link" href="../index.html">← بازگشت به لابی</a>
+      <button type="button" id="homeNavBtn">🗺️ نقشه</button>
+      <button type="button" id="bagNavBtn">🎒 کوله</button>
+      <button type="button" id="certNavBtn">🏆 گواهی‌نامه</button>
+      <button type="button" id="soundBtn" aria-pressed="false">🔇 صدا: خاموش</button>
+      <button type="button" id="helpBtn" aria-label="راهنمای سفر مهربانی">؟ راهنما</button>
+    </nav>
+  </div>
+</header>
+
+<div class="status-strip" role="region" aria-label="وضعیت امتیاز و ذخیره">
+  <div class="hud-pills">
+    <span class="hud-pill" id="hudStars">⭐ ۰ / ۵۱</span>
+    <span class="hud-pill" id="hudGifts">🎁 ۰ / ۱۷ سوغاتی</span>
+    <span class="hud-pill" id="hudKind">💗 ۰ انتخاب مهربانانه</span>
+  </div>
+  <span id="saveStatus" role="status">ذخیرهٔ خودکار روی این دستگاه فعال است</span>
+</div>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site-footer">
+  طراحی و توسعه: مهدی شریفیان — سامانهٔ آموزشی حکیمستان — بر پایهٔ کتاب «هدیه‌های آسمان پنجم دبستان»
+</footer>
+
+<dialog id="helpDialog" aria-labelledby="helpDialogTitle">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+    <h2 id="helpDialogTitle" style="margin:0;font-size:1.15rem">راهنمای «سفر مهربانی»</h2>
+    <button type="button" id="closeHelpBtn" aria-label="بستن راهنما">✕</button>
+  </div>
+  <p>هر درس کتاب هدیه‌های آسمان یک <b>ایستگاه</b> روی نقشه است، به همان ترتیب کتاب. در هر ایستگاه: <b>📖 قصه</b> (تصویر به تصویر، با «ببین و بگو»)، <b>🤔 انتخاب</b> در یک موقعیت واقعی (به کار ببندیم)، <b>🛠️ کارگاه</b> (بگرد و پیدا کن، بررسی کنید، آزمایش و خلّاقیت)، <b>🌟 تدبّر</b> در آیه یا حدیث درس و <b>🏡 با خانواده</b>. آخر هر ایستگاه یک سوغاتی به کوله‌ات اضافه می‌شود.</p>
+  <p>طبق راهنمای کتاب، از تو حفظ کردن آیه‌ها خواسته نشده؛ مهم فهمیدن پیام است. «ببین و بگو»، «ایستگاه فکر» و «با خانواده» نمره ندارند. چهرهٔ پیامبران و امامان کشیده نشده و حضورشان با نور نشان داده شده است. پیشرفتت روی همین دستگاه ذخیره می‌شود و خلاصه‌ای از آن در گزارش معلّم ثبت می‌شود.</p>
+</dialog>
+
+<script src="../hakim-core.js"></script>
+<script src="../js/hakim-companion.js"></script>
+<script src="../js/hakim-worlds.js"></script>
+<script src="../js/hakim-logo.js"></script>
+<script src="../js/hakim-cert.js"></script>
+<script src="hediyeh5-mehr/data.js"></script>
+<script src="hediyeh5-mehr/art.js"></script>
+<script src="hediyeh5-mehr/app.js"></script>
+<!-- hakim-core:start -->
+<script src="../js/hakim-read-aloud.js" defer></script>
+<script src="../js/hakim-security.js" defer></script>
+<script src="../js/hakim-a11y.js" defer></script>
+<script src="../js/hakim-sw-register.js" defer></script>
+<!-- hakim-core:end -->
+</body>
+</html>

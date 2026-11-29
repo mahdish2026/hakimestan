@@ -1,4 +1,4 @@
-// کارگاه‌های کتاب پایهٔ پنجم: قلمستان (خط تحریری)، باغ آیه‌ها (آموزش قرآن)، داستان‌سرا (نگارش)
+// کارگاه‌های کتاب پایهٔ پنجم: قلمستان (خط تحریری)، باغ آیه‌ها (آموزش قرآن)، داستان‌سرا (نگارش)، سفر مهربانی (هدیه‌های آسمان)
 // همان قراردادهای فاز ۵: Hakim Core → همراه حکیم → پوستهٔ جهان‌ها → app، گزارش snake_case، گواهی‌نامه و ثبت در همهٔ نقطه‌های سایت.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -18,7 +18,8 @@ function loadData(rel, name) {
 const GAMES = [
   { id: 'khat5-qalam', name: 'قلمستان', world: 'qalam', global: 'QalamData', app: 'QalamApp', storage: 'hakim.qalam.v1', music: 'music3.mp3', files: ['data.js', 'app.js'] },
   { id: 'quran5-bagh', name: 'باغ آیه‌ها', world: 'bagh', global: 'BaghData', app: 'BaghApp', storage: 'hakim.bagh.v1', music: 'music9.mp3', files: ['data.js', 'app.js'] },
-  { id: 'negaresh5-dastan', name: 'داستان‌سرا', world: 'dastan', global: 'DastanData', app: 'DastanApp', storage: 'hakim.dastan.v1', music: 'music4.mp3', files: ['data.js', 'art.js', 'app.js'] }
+  { id: 'negaresh5-dastan', name: 'داستان‌سرا', world: 'dastan', global: 'DastanData', app: 'DastanApp', storage: 'hakim.dastan.v1', music: 'music4.mp3', files: ['data.js', 'art.js', 'app.js'] },
+  { id: 'hediyeh5-mehr', name: 'سفر مهربانی', world: 'mehr', global: 'MehrData', app: 'MehrApp', storage: 'hakim.mehr.v1', music: 'music5.mp3', files: ['data.js', 'art.js', 'app.js'] }
 ];
 const index = read('index.html'), masir = read('masir-yadgiri.html'), teacher = read('panels/teacher.html');
 const judges = read('judges.html'), readme = read('README.md'), sitemap = read('sitemap.xml'), sw = read('sw.js');
@@ -87,4 +88,35 @@ assert.ok(dastan.lessons.some((l) => l.art && l.art.type === 'comic'), 'lesson 5
 const art = read('games/negaresh5-dastan/art.js');
 for (const s of Object.keys(dastan.scenes)) assert.ok(art.includes(s), 'art.js must draw scene ' + s);
 for (const c of dastan.cast) assert.ok(c.id && c.name && c.shirt && c.hair, 'cast member needs id, name, shirt and hair');
+
+// سفر مهربانی: ۱۷ ایستگاه به ترتیب درس‌های هدیه‌های آسمان
+const mehr = loadData('games/hediyeh5-mehr/data.js', 'MehrData');
+assert.equal(mehr.stops.length, 17, 'سفر مهربانی follows the 17 lessons of the hediyeh book');
+const mehrArt = read('games/hediyeh5-mehr/art.js'), mehrApp = read('games/hediyeh5-mehr/app.js');
+const workTypes = new Set();
+let lastPage = 0;
+mehr.stops.forEach((s, i) => {
+  assert.equal(s.n, i + 1, 'stops must be in book order');
+  assert.ok(s.page > lastPage, 'stop ' + s.n + ' page must follow the book'); lastPage = s.page;
+  assert.ok(mehr.areas[s.area], 'stop ' + s.n + ' needs a book area');
+  assert.ok(s.title && s.souvenir && s.souvenir.name && s.see, 'stop ' + s.n + ' needs title, souvenir and «ببین و بگو»');
+  assert.ok(Array.isArray(s.story) && s.story.length >= 3, 'stop ' + s.n + ' needs a picture story');
+  for (const p of s.story) {
+    assert.ok(mehrArt.includes(p.scene + ':') || mehrArt.includes(p.scene + ': ('), 'art.js must draw scene ' + p.scene);
+    assert.ok(mehrArt.includes(p.prop + ':') || mehrArt.includes(p.prop + ': ('), 'art.js must draw prop ' + p.prop);
+    for (const c of p.cast) assert.ok(mehr.cast.some((m) => m.id === c), 'unknown cast ' + c);
+  }
+  assert.ok(s.dilemma && s.dilemma.options.filter((o) => o.best).length === 1, 'stop ' + s.n + ' needs one kind choice');
+  assert.ok(s.work.length >= 1, 'stop ' + s.n + ' needs hands-on work');
+  s.work.forEach((w) => workTypes.add(w.type));
+  if (s.tadabbor) assert.ok(s.tadabbor.fa && s.tadabbor.ref && s.tadabbor.opts.length >= 3, 'stop ' + s.n + ' tadabbor needs text, ref and options');
+  assert.ok(s.think && s.think.q && s.family && s.family.text, 'stop ' + s.n + ' needs think + family');
+});
+for (const t of ['match', 'sort', 'quiz', 'grow', 'name', 'find', 'order', 'letter', 'card', 'cloud', 'calc', 'plan']) {
+  assert.ok(workTypes.has(t), 'work type ' + t + ' unused');
+  assert.ok(mehrApp.includes(t + ': w'), 'app.js must implement work type ' + t);
+}
+assert.ok(/shuffle\(t\.opts\)/.test(mehrApp) && /shuffle\(it\.opts\)/.test(mehrApp), 'first option is the answer in data, so options must be shuffled');
+assert.ok(/حفظ کردن/.test(mehrApp), 'tadabbor must say understanding, not memorising, is the goal (book guidance)');
+assert.ok(!/<circle[^>]*class="mh-sway"|transform="[^"]+" class="mh-/.test(mehrArt), 'CSS animations must not override SVG transforms in art.js');
 console.log('phase6 book workshops: OK');

@@ -46,6 +46,7 @@ const axe=require('axe-core');
       ['games/khat5-qalam.html','#hkCompanion','html',['light','night']],
       ['games/quran5-bagh.html','#hkCompanion','html',['light','night']],
       ['games/negaresh5-dastan.html','#hkCompanion','html',['light','night']],
+      ['games/hediyeh5-mehr.html','#hkCompanion','html',['light','night']],
       ['games/snake-ladder.html','#hakimHome','body',['light','dark']],
       ['games/snake-ladder-online.html','#hakimHome','body',['light','dark']],
       ['games/jadval-hekmat.html','#hakimStart','body',['light','dark']],

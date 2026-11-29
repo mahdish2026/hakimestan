@@ -149,7 +149,7 @@ const judgesHtml = read('judges.html');
 const videosHtml = read('videos.html');
 const installHtml = read('install-pwa.html');
 
-assert.match(indexHtml, /<li><b>۲۴<\/b>\s*<span>بازی تعاملی<\/span><\/li>/, 'index.html hero must state ۲۴ interactive games');
+assert.match(indexHtml, /<li><b>۲۵<\/b>\s*<span>بازی تعاملی<\/span><\/li>/, 'index.html hero must state ۲۵ interactive games');
 assert.match(indexHtml, /<span>۸ کتاب درسی<\/span>/, 'index.html darsgah card must state ۸ bundled textbooks');
 assert.doesNotMatch(indexHtml, /<span>۹ کتاب<\/span>/, 'index.html must not claim ۹ bundled textbooks');
 

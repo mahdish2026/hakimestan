@@ -97,9 +97,9 @@ assert.ok(schoolSection.querySelector('a[href="games/math-fasl2.html"]'), 'link 
 assert.doesNotMatch(judgesSource, /\.ks-spotlight\s*\{/);
 
 // Stale, contradictory counts used to say ۱۳ / ۱۲ / ۱۳ / ۱۷.
-assert.match(judgesSource, /<strong>۲۴ بازی آموزشی<\/strong>/);
-assert.match(judgesSource, /پلتفرمی کامل با ۲۴ بازی آموزشی/);
-assert.match(judgesSource, /<span class="num">۲۴<\/span><span class="label">بازی تعاملی/);
+assert.match(judgesSource, /<strong>۲۵ بازی آموزشی<\/strong>/);
+assert.match(judgesSource, /پلتفرمی کامل با ۲۵ بازی آموزشی/);
+assert.match(judgesSource, /<span class="num">۲۵<\/span><span class="label">بازی تعاملی/);
 assert.ok(!/۱۷ بازی آموزشی|۱۴ بازی آموزشی|۱۳ بازی آموزشی|۱۲ بازی آموزشی|<span class="num">۱[47]<\/span>/.test(judgesSource),
   'stale game counts remain');
 

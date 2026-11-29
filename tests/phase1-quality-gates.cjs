@@ -116,10 +116,10 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   }
 }
 
-// 5. Mission 5: Semantic <h1> Across All 49 Pages, Sitemap & SW Offline Coverage
+// 5. Mission 5: Semantic <h1> Across All 50 Pages, Sitemap & SW Offline Coverage
 {
   const htmlFiles = execFileSync('git', ['ls-files', '*.html'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
-  assert.equal(htmlFiles.length, 49, 'expected 49 tracked HTML files (incl. privacy.html and the four tiny lab2d-apps redirect pages)');
+  assert.equal(htmlFiles.length, 50, 'expected 50 tracked HTML files (incl. privacy.html and the four tiny lab2d-apps redirect pages)');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;
@@ -147,5 +147,5 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   assert.equal(after, before, 'tools/* --dry must not mutate working tree files');
 }
 
-console.log('PASS: Phase 1 quality gates (PWA/a11y, offline fonts, heavy-page DOM & extraction, teacher panel, 49/49 h1, sitemap/SW, dry-run tools)');
+console.log('PASS: Phase 1 quality gates (PWA/a11y, offline fonts, heavy-page DOM & extraction, teacher panel, 50/50 h1, sitemap/SW, dry-run tools)');
 })().catch((err) => { console.error(err); process.exit(1); });
