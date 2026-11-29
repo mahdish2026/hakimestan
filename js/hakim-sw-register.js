@@ -352,27 +352,95 @@
     });
   }
 
-  /* ── وضعیت آنلاین/آفلاین ───────────────────────────────── */
+  /* ── وضعیت آنلاین/آفلاین ─────────────────────────────────
+     یک «قرص» کوچک در پایین صفحه (نه نواری تمام‌عرض در بالا) تا دکمه‌های
+     بالای برنامه‌ها و بازی‌ها پوشیده نشوند. دکمهٔ ✕ آن را می‌بندد و تا
+     برقراری دوبارهٔ اتصال (در همین نشست) دوباره نشان داده نمی‌شود؛ پس از
+     چند ثانیه هم خودبه‌خود به یک نشانک کوچک 📴 جمع می‌شود. */
+  var OFFLINE_DISMISS_KEY = 'hk_offline_banner_dismissed';
+  function offlineDismissed() {
+    try { return sessionStorage.getItem(OFFLINE_DISMISS_KEY) === '1'; } catch (e) { return false; }
+  }
+  function setOfflineDismissed(v) {
+    try { if (v) sessionStorage.setItem(OFFLINE_DISMISS_KEY, '1'); else sessionStorage.removeItem(OFFLINE_DISMISS_KEY); } catch (e) { /* حافظهٔ نشست در دسترس نیست */ }
+  }
+  function injectOfflineStyles() {
+    if (document.getElementById('hk-offline-style')) return;
+    var s = document.createElement('style');
+    s.id = 'hk-offline-style';
+    s.textContent = [
+      '#hk-offline-banner{position:fixed;z-index:9999;inset-inline-start:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));',
+      'transform:translateX(50%);display:inline-flex;align-items:center;gap:8px;max-width:calc(100vw - 132px);',
+      'padding:6px 6px 6px 14px;border-radius:999px;direction:rtl;background:rgba(124,45,18,.94);color:#fff7ed;',
+      'border:1px solid rgba(253,186,116,.55);box-shadow:0 8px 24px rgba(0,0,0,.28);font:700 .78rem/1.5 Vazirmatn,Tahoma,sans-serif;',
+      '-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:padding .25s ease,opacity .25s ease}',
+      '[dir="ltr"] #hk-offline-banner{transform:translateX(-50%)}',
+      '#hk-offline-banner .hk-off-ico{display:inline-flex;flex:none;color:#fdba74}',
+      '#hk-offline-banner .hk-off-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}',
+      '#hk-offline-banner button{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;flex:none;cursor:pointer;',
+      'width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:700 .95rem/1 Vazirmatn,Tahoma,sans-serif}',
+      '#hk-offline-banner button:hover{background:rgba(255,255,255,.3)}',
+      '#hk-offline-banner button:focus-visible{outline:2px solid #fde68a;outline-offset:2px}',
+      '#hk-offline-banner.is-mini{padding:4px;gap:4px;width:auto}',
+      '#hk-offline-banner.is-mini .hk-off-txt,#hk-offline-banner.is-mini .hk-off-close{display:none}',
+      '#hk-offline-banner .hk-off-expand{display:none}',
+      '#hk-offline-banner.is-mini .hk-off-expand{display:inline-grid;background:transparent;width:30px;height:30px;color:#fdba74}',
+      '#hk-offline-banner.is-mini .hk-off-ico{display:none}',
+      '#hk-offline-banner.is-online{background:rgba(21,128,61,.95);border-color:rgba(134,239,172,.6);padding:6px 14px}',
+      '@media (max-width:480px){#hk-offline-banner{font-size:.72rem;width:calc(100vw - 120px);max-width:300px;border-radius:18px}',
+      '#hk-offline-banner .hk-off-txt{white-space:normal;line-height:1.6}}',
+      '@media print{#hk-offline-banner{display:none!important}}',
+      '@media (prefers-reduced-motion:reduce){#hk-offline-banner{transition:none}}'
+    ].join('');
+    document.head.appendChild(s);
+  }
   function onlineStatus() {
+    var miniTimer = null;
+    function buildBanner() {
+      injectOfflineStyles();
+      var banner = document.createElement('div');
+      banner.id = 'hk-offline-banner';
+      banner.setAttribute('role', 'status');
+      banner.setAttribute('aria-live', 'polite');
+      var svg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+      var wifiOff = svg + '<path d="M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2-1.6M1.5 9a15 15 0 0 1 4.3-2.7M22.5 9A15 15 0 0 0 11 5.1"/><path d="M12 20h.01"/></svg>';
+      banner.innerHTML =
+        '<span class="hk-off-ico" aria-hidden="true">' + wifiOff + '</span>' +
+        '<span class="hk-off-txt">آفلاین هستید — محتواهای ذخیره‌شده در دسترس‌اند.</span>' +
+        '<button type="button" class="hk-off-expand" aria-label="آفلاین هستید؛ برای دیدن پیام بزنید" title="حالت آفلاین">' + wifiOff + '</button>' +
+        '<button type="button" class="hk-off-close" aria-label="بستن پیام آفلاین" title="بستن">' + svg + '<path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      banner.querySelector('.hk-off-close').addEventListener('click', function () {
+        setOfflineDismissed(true);
+        if (miniTimer) clearTimeout(miniTimer);
+        banner.remove();
+      });
+      banner.querySelector('.hk-off-expand').addEventListener('click', function () {
+        banner.classList.remove('is-mini');
+        scheduleMini(banner);
+      });
+      return banner;
+    }
+    function scheduleMini(banner) {
+      if (miniTimer) clearTimeout(miniTimer);
+      miniTimer = setTimeout(function () {
+        if (banner.isConnected && !banner.classList.contains('is-online')) banner.classList.add('is-mini');
+      }, 7000);
+    }
     function update() {
       var offline = !navigator.onLine;
       var banner = document.getElementById('hk-offline-banner');
 
       if (offline && !banner) {
-        banner = document.createElement('div');
-        banner.id = 'hk-offline-banner';
-        banner.setAttribute('role', 'status');
-        banner.setAttribute('aria-live', 'polite');
-        banner.style.cssText = [
-          'position:fixed', 'inset-block-start:0', 'inset-inline:0', 'z-index:9999',
-          'padding:9px 16px', 'text-align:center', 'direction:rtl',
-          'background:#7c2d12', 'color:#fff7ed',
-          'font:700 .82rem Vazirmatn,Tahoma,sans-serif'
-        ].join(';');
-        banner.textContent = '📴 اتصال اینترنت قطع است — محتواهای ذخیره‌شده در دسترس‌اند.';
+        if (offlineDismissed()) return;
+        banner = buildBanner();
         document.body.appendChild(banner);
+        scheduleMini(banner);
         if (global.HakimA11y) global.HakimA11y.announce('اتصال اینترنت قطع شد. حالت آفلاین فعال است.');
-      } else if (!offline && banner) {
+      } else if (!offline) {
+        setOfflineDismissed(false);
+        if (!banner) return;
+        if (miniTimer) clearTimeout(miniTimer);
+        banner.className = 'is-online';
         banner.textContent = '✅ اتصال برقرار شد.';
         setTimeout(function () { banner.remove(); }, 2500);
         if (global.HakimA11y) global.HakimA11y.announce('اتصال اینترنت برقرار شد.');

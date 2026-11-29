@@ -209,7 +209,9 @@
     try {
       if (window.speechSynthesis && txt) {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(txt);
+        // تلفظ درست: «هم‌آوا/هم‌آواستان» → «هَم آوا»، «هم‌نگاره» → «هَم نِگاره»
+        const spoken = String(txt).replace(/هم[\u200c ]?آوا/g, 'هَم آوا').replace(/هم[\u200c ]?نگاره/g, 'هَم نِگاره');
+        const u = new SpeechSynthesisUtterance(spoken);
         u.lang = 'fa-IR';
         u.rate = 0.94;
         window.speechSynthesis.speak(u);
