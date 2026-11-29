@@ -62,6 +62,7 @@ function logVisit(){
  }catch(e){}
 }
 const count=s=>s.tasks.filter(t=>profile.done[t.id]).length;
+window.HakimPlay&&HakimPlay.track({theme:'plane',before:'#main #feedback',progress:()=>screen==='task'&&stages[stageIndex]?{done:count(stages[stageIndex]),total:stages[stageIndex].tasks.length,key:stageIndex}:null});
 const completed=()=>stages.filter(s=>count(s)===s.tasks.length).length;
 const totalDone=()=>stages.reduce((n,s)=>n+count(s),0);
 const task=()=>stages[stageIndex].tasks[taskIndex];
@@ -230,6 +231,7 @@ function reveal(){if(solved)return;guidedTaskMemory.add(guidanceKey());revealed=
 function check(){
  if(locked())return;const t=task();if(value===null||value===''||(Array.isArray(value)&&!value.length)){feedback('error','اول یک پاسخ بساز','نقطه، گزینه یا عددی انتخاب کن؛ بعد بررسی را بزن.');return;}
  attempts++;const ok=D.correct(t,value);enqueue('answer',{student_name:profile.name,game_id:GAME,experiment_id:stages[stageIndex].id,question_id:t.id,question_text:t.prompt,student_answer:answerText(t,value),correct_answer:t.rule?'معیار ساخت: '+t.prompt:answerText(t,t.type==='grid'?t.expected.map(D.key):t.answer),is_correct:ok,time_taken:Math.round((Date.now()-taskStart)/1000)});
+ window.HakimPlay&&HakimPlay.answer(ok,$('checkBtn'));
  if(!ok){guidedTaskMemory.add(guidanceKey());if(attempts>1)hints++;feedback('error','هنوز نه؛ یک کشف دیگر مانده!',t.rule?D.constructionFeedback(t,value):attempts===1?t.hint:t.why+' دوباره بساز و بررسی کن.');return;}
  solved=true;taskDrafts.delete(guidanceKey());stageLogged=false;stageRun[taskIndex]={attempts,hints};celebrateTone();const beforeCount=count(stages[stageIndex]);const previous=profile.done[t.id];profile.done[t.id]={correct:true,date:previous?.date||new Date().toISOString(),firstTry:previous?.firstTry||(attempts===1&&hints===0),guided:!(previous?.firstTry||(attempts===1&&hints===0))&&Boolean(previous?.guided||hints>0)};save();$('taskRoute').innerHTML=taskNavigation();bindTaskNavigation();const currentStage=stages[stageIndex];main.querySelector('.mission-progress-label').textContent=fa(count(currentStage))+' از ۴ تمرین تکمیل شده · بدون محدودیت زمان';main.querySelectorAll('.task-counter span').forEach((el,i)=>el.classList.toggle('filled',Boolean(profile.done[currentStage.tasks[i].id])));const sideProgress=main.querySelector('.side-card .progress span');if(sideProgress)sideProgress.style.width=count(currentStage)*25+'%';if(count(stages[stageIndex])===4&&(beforeCount<4||taskIndex===3))reportStage();feedback('success','آفرین، با دلیل درست ساختی!',t.why);solutionGraphic(t);$('checkBtn').disabled=true;$('hintBtn').disabled=true;$('revealBtn').disabled=true;$('nextBtn').hidden=false;lockTaskControls();face();
 }

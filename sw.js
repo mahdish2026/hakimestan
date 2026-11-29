@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.138';
+const VERSION = 'hakim-v1.5.139';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -73,6 +73,7 @@ const SHELL_ASSETS = [
   './tools/serve.cjs',
   './js/hakim-cert.js',
   './js/hakim-map-motion.js',
+  './js/hakim-play-motion.js',
   './css/hakim-cert.css',
   './assets/img/hakimestan-logo.svg',
   './assets/img/hakimestan-logo-light.svg',

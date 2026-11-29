@@ -618,6 +618,7 @@ html,body{overflow-x:clip;max-width:100%}
 }
 </style>
 <link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
+<script src="../js/hakim-play-motion.js"></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true">
@@ -972,6 +973,7 @@ function fresh(){
   return {name:'', stars:0, sound:true, darkMode:false, land:0, step:0, tries:{}, hints:{}, done:{}, started:Date.now(), maxByQ:{}, sentLands:[], landCleared:{}, combo:0, maxCombo:0};
 }
 let S = fresh();
+window.HakimPlay&&HakimPlay.track({ theme: 'pattern', screen: '#play', before: '#play .play-card', progress: function () { if (S.land == null) return null; var L = landSteps(S.land); return { done: L.filter(function (x) { return S.done[x.idx]; }).length, total: L.length, key: S.land + ':' + S.started }; } });
 try{ const raw=localStorage.getItem(KEY); if(raw) S = Object.assign(fresh(), JSON.parse(raw)); }catch(e){}
 soundOn = S.sound !== false;
 combo = S.combo || 0;
@@ -1956,6 +1958,7 @@ function grade(ok, st, btn, wrap, attemptInfo){
   const i=S.step;
   S.tries[i]=(S.tries[i]||0)+1;
   const diagText = ok ? '' : diagnoseOlgoha(st, attemptInfo);
+  window.HakimPlay&&HakimPlay.answer(ok, btn);
   sendAnswerToPanel(st, ok, attemptInfo, S.tries[i], diagText);
   if(ok){
     SFX.ok(); SFX.star();

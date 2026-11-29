@@ -361,6 +361,7 @@ body[data-theme="dark"] .feedback-diagnostic-try{color:#fcd34d}
 <link rel="stylesheet" href="../css/folio.css">
 <link rel="stylesheet" href="../css/hakim-tazhib.css">
 <link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
+<script src="../js/hakim-play-motion.js"></script>
 </head>
 <body data-theme="light">
 <main class="app-shell">
@@ -926,13 +927,14 @@ body[data-theme="dark"] .feedback-diagnostic-try{color:#fcd34d}
   function checkAchievements(stageIndex,elapsed){
     if(completedCount()>0)award('first');if(state.bestScores.some(score=>score===MAX_PER_STAGE))award('perfect');if(state.bestStreak>=5)award('streak');if(elapsed<speedThresholdFor(stageIndex))award('speed');if(completedCount()===8)award('hero');if(state.bestScores[3]===MAX_PER_STAGE&&state.bestScores[4]===MAX_PER_STAGE)award('master');nightBadgeIfPlaying();
   }
-  function handleCorrect(){
+  window.HakimPlay&&HakimPlay.track({theme:'time',screen:'#gameView',after:'#gameView .main-stage-progress',progress:()=>state.gameDone||!state.roundQuestions||!state.roundQuestions.length?null:{done:state.roundIndex+(state.locked?1:0),total:state.roundQuestions.length,key:state.currentStage+':'+state.stageStartTime}});
+  function handleCorrect(){window.HakimPlay&&HakimPlay.answer(true);
     if(state.wrongCount===0)state.attemptStats.firstTryCorrect=Math.min(5,state.attemptStats.firstTryCorrect+1);
     state.stageScore++;state.locked=true;state.feedback='correct';state.currentStreak++;state.bestStreak=Math.max(state.bestStreak,state.currentStreak);soundCorrect();
     if(state.currentStreak===3||state.currentStreak>=5){soundStreak();updateGlobalTopbar();streakToast(state.currentStreak);pulseStreak();}
     if(state.currentStreak>=5)award('streak');nightBadgeIfPlaying();
   }
-  function handleWrong(){
+  function handleWrong(){window.HakimPlay&&HakimPlay.answer(false);
     state.wrongCount++;state.attemptStats.retries=Math.min(100,state.attemptStats.retries+1);state.feedback='wrong';state.currentStreak=0;
     if(state.wrongCount>=2)state.locked=true;
     if(!state.challengeMode&&state.activeQuestion){if(lastMissedQuestions.stageIndex!==state.currentStage)lastMissedQuestions={stageIndex:state.currentStage,items:[]};if(!lastMissedQuestions.items.includes(state.activeQuestion))lastMissedQuestions.items.push(state.activeQuestion);}
