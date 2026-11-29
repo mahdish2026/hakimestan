@@ -349,6 +349,7 @@ body[data-theme="dark"] .diag-box{ background:#4c0519; border-color:#fb7185; col
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
+<script src="../js/hakim-play-motion.js"></script>
 </head>
 <body>
 <div class="app" id="app" role="main">
@@ -973,6 +974,7 @@ function askQuestion(st){
           if(v === st.q){
             done = true;
             sendAnswerToPanel(st, v, true, attemptNo, wrongs >= 2, '');
+            window.HakimPlay&&HakimPlay.answer(true, b);
             b.classList.add('correct');
             SFX.correct(); setMascot('🤩');
             setTimeout(() => { $('#opts').innerHTML = ''; resolve(); }, 380);
@@ -981,6 +983,7 @@ function askQuestion(st){
             G.mistakes++; G.levelMistakes++; if(wrongs === 2) G.levelHints++;
             const diag = diagnoseDivisionStep(st, G.S.divi, v);
             sendAnswerToPanel(st, v, false, attemptNo, wrongs >= 2, diag);
+            window.HakimPlay&&HakimPlay.answer(false, b);
             SFX.wrong(); setMascot('🥺');
             b.classList.add('wrong');
             setTimeout(() => { if(!done) draw(); }, 380);
@@ -1474,6 +1477,7 @@ init();
 <script src="../js/hakim-sw-register.js" defer></script>
 <!-- hakim-core:end -->
 <!-- حرکت نقشهٔ یادگیری (مسافر هم‌موضوع با بازی) -->
+<script>window.HakimPlay&&HakimPlay.track({ theme: 'hammer', screen: '#game', before: '#dots', progress: function () { return G.probs && G.probs.length ? { done: G.pi, total: G.probs.length, key: G.mode + G.levelIdx + ':' + G.levelStartTime } : null; } });</script>
 <script src="../js/hakim-map-motion.js"></script>
 <script>window.HakimMapMotion && HakimMapMotion.watch({ key: 'learning1', container: '#levelGrid', item: '.lv-card', done: function (n) { var s = n.querySelector('.st'); return !!s && s.textContent.indexOf('هنوز') < 0; }, theme: 'hammer', tag: 'چکش تقسیم' });</script>
 </body>

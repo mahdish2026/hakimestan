@@ -140,6 +140,7 @@
   let view = 'map'; // 'map' | 'lesson' | 'task' | 'studio' | 'cert'
   let si = 0;
   let qi = 0;
+  window.HakimPlay&&HakimPlay.track({ theme: 'measure', before: '#main .task-prompt-box', progress: () => document.querySelector('#main .task-prompt-box') && D.stages[si] ? { done: D.stages[si].tasks.filter((x) => profile.done[x.id] && profile.done[x.id].ok).length, total: D.stages[si].tasks.length, key: si } : null });
   let lessonStep = 0; // 0: story+interactive, 1: formula+worked, 2: exam trap
   let demoToggle = false;
   let stageStartedAt = Date.now();
@@ -934,6 +935,8 @@
     }
 
     reportAnswer(s, t, t.kind === 'choice' ? t.options[selectedChoice] : answerDraft, res === true);
+
+    window.HakimPlay&&HakimPlay.answer(res === true, $('btnCheckTask'));
 
     if (res === true) {
       playTone('win');

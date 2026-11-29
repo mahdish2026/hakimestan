@@ -815,6 +815,7 @@
     }
   </style>
 <link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
+<script src="../js/hakim-play-motion.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent">پرش به محتوای بازی</a>
@@ -1466,6 +1467,7 @@
 
     const state = {name:'',completed:Array(LEVELS.length).fill(false),bestStars:Array(LEVELS.length).fill(0),dates:Array(LEVELS.length).fill(''),bestStreak:0,labDone:[],labXp:0,cheers:[]};
     let session = null;
+    window.HakimPlay&&HakimPlay.track({theme:'fraction',screen:'#play',before:'#play .play-content',progress:()=>{if(!session||session.phase==='learn')return null;const L=LEVELS[session.index],p=L.practice.length;return{done:(session.phase==='challenge'?p:0)+session.cursor+(session.taskSolved?1:0),total:p+L.challenge.length,key:session.index+':'+session.startedAt};}});
     let labState = {scenarioId:DRAW_LABS[0].id,group:DRAW_LABS[0].group,levelFilter:null,origin:'map',selected:new Set(),attempts:0,solved:false,step:0,showAnswer:false};
     let toastTimer = 0;
 
@@ -2466,7 +2468,7 @@
       session.taskAttempts++;
       const correct=isTaskCorrect(q,answer);
       session.answerCount++;
-      sendAnswerResult(q,answer,correct);
+      sendAnswerResult(q,answer,correct);window.HakimPlay&&HakimPlay.answer(correct,$('#checkTask'));
       if(correct){
         session.taskSolved=true;
         const gained=session.taskAttempts===1?12:7;
