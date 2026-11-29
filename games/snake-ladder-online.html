@@ -1442,12 +1442,18 @@ function cellAt(col, r){ const x = 9 - col; return r * 10 + ((r % 2 === 0) ? x :
 /* ۱۰) رنگ‌ها، کاشی‌ها، نردبان‌ها، مارها و مهره‌های حبه‌ای               */
 /* ------------------------------------------------------------------ */
 const TIER = ['#86efac','#5eead4','#67e8f9','#7dd3fc','#a5b4fc','#c4b5fd','#e9a8fb','#f9a8d4','#fda4af','#fcd34d'];
+/* پوست مارها: رنگ و نقش‌هایی الهام‌گرفته از مارهای واقعی (پیتون، مرجانی، مار ذرت، ...) */
 const SNAKE_SKINS = [
-  { c:'#ef4444', d:'#7f1d1d', l:'#fecaca' }, { c:'#a855f7', d:'#4c1d95', l:'#e9d5ff' },
-  { c:'#22c55e', d:'#14532d', l:'#bbf7d0' }, { c:'#f97316', d:'#7c2d12', l:'#fed7aa' },
-  { c:'#ec4899', d:'#831843', l:'#fbcfe8' }, { c:'#06b6d4', d:'#164e63', l:'#a5f3fc' },
-  { c:'#84cc16', d:'#365314', l:'#d9f99d' }, { c:'#f43f5e', d:'#881337', l:'#fecdd3' },
-  { c:'#6366f1', d:'#312e81', l:'#c7d2fe' }, { c:'#eab308', d:'#713f12', l:'#fef08a' }
+  { c:'#e53935', d:'#1f1300', l:'#fde047', b:'#ffb4a8', pat:'band'    }, // مرجانی
+  { c:'#4caf50', d:'#1b5e20', l:'#e8f5c8', b:'#c5e1a5', pat:'spot'    }, // پیتون سبز درختی
+  { c:'#b07d56', d:'#4e2f1c', l:'#f3e1c7', b:'#e8cfa9', pat:'diamond' }, // پیتون قهوه‌ای
+  { c:'#ef7d22', d:'#9a2d0c', l:'#ffe2b8', b:'#ffd8a8', pat:'diamond' }, // مار ذرت
+  { c:'#1e88e5', d:'#0b3a6f', l:'#cfe8ff', b:'#bfdcff', pat:'stripe'  }, // مار آبی
+  { c:'#f2c230', d:'#4a3410', l:'#fff6d0', b:'#fff0b0', pat:'band'    }, // مار زرد
+  { c:'#8e5cd9', d:'#34186b', l:'#e9dcff', b:'#dccbff', pat:'diamond' }, // مار بنفش
+  { c:'#7d8f35', d:'#2c3510', l:'#ecf3b0', b:'#e2eaa0', pat:'band'    }, // کبرای زیتونی
+  { c:'#d9467a', d:'#6d1235', l:'#ffd6e7', b:'#ffc4dc', pat:'spot'    }, // مار صورتی
+  { c:'#14a08c', d:'#064e45', l:'#c9f7e6', b:'#b4f0dc', pat:'stripe'  }  // مار فیروزه‌ای
 ];
 function hexRgb(h){ const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function mixHex(a, b, k){
@@ -1509,7 +1515,8 @@ function tilesSVG(){
       const m = Pr(col + 0.5, r, 0.5);
       tops += '<ellipse cx="' + f1(m.x) + '" cy="' + f1(m.y + 2) + '" rx="' + f1(17 * m.s) + '" ry="' + f1(7 * m.s) + '" fill="' + (dark ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.4)') + '"/>';
       const h = (r === 0) ? BASE_H : ROW_R;
-      risers += '<polygon points="' + poly([a, b, { x: b.x, y: b.y + h }, { x: a.x, y: a.y + h }]) + '" fill="' + riser + '" stroke="rgba(0,0,0,.12)" stroke-width="1"/>';
+      risers += '<polygon points="' + poly([a, b, { x: b.x, y: b.y + h }, { x: a.x, y: a.y + h }]) + '" fill="' + riser + '" stroke="rgba(0,0,0,.12)" stroke-width="1"/>' +
+        '<polygon points="' + poly([a, b, { x: b.x, y: b.y + h * 0.38 }, { x: a.x, y: a.y + h * 0.38 }]) + '" fill="rgba(20,5,50,' + (dark ? '.22' : '.14') + ')"/>';
       const tp = Pr(col + 0.8, r, 0.62);
       if(n !== 100) nums += '<text x="' + f1(tp.x) + '" y="' + f1(tp.y + 7 * tp.s) + '" font-size="' + f1(20 * tp.s) + '" fill="' + numFill + '" text-anchor="middle">' + toFa(n) + '</text>';
       if(n === 1){
@@ -1533,28 +1540,59 @@ function summitSVG(){
     '<text x="' + f1(base.x + 20) + '" y="' + f1(base.y - 56) + '" font-size="13" fill="#fff" text-anchor="middle">۱۰۰</text>' +
     '</g>';
 }
+/* تعداد پله‌های نردبان — با فاصلهٔ یکسان؛ انیمیشن بالا رفتن هم از همین عدد استفاده می‌کند */
+function ladderRungCount(a, b){ const len = Math.hypot(b.x - a.x, b.y - a.y); return Math.max(3, Math.round(len / (30 * (a.s + b.s) / 2))); }
+/* نردبان چوبی سه‌بعدی: دو تیرک ضخیم با دیوارهٔ کناری، پله‌های استوانه‌ای، میخ‌های چوبی و سایه */
 function ladderSVG(l, i){
-  const b = cellPt(l[0]), t = cellPt(l[1]);
-  const dx = t.x - b.x, dy = t.y - b.y, len = Math.hypot(dx, dy) || 1;
-  const nx = -dy / len, ny = dx / len;
-  const wb = 17 * b.s, wt = 15 * t.s;
+  const b0 = cellPt(l[0]), t0 = cellPt(l[1]);
+  const dx = t0.x - b0.x, dy = t0.y - b0.y, len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len, uy = dy / len;
+  /* پایهٔ نردبان کمی پایین‌تر از مرکز خانه و سرش کمی بالاتر، تا روی خانهٔ بالا «تکیه» کند */
+  const b = { x: b0.x - ux * 10 * b0.s, y: b0.y - uy * 10 * b0.s, s: b0.s };
+  const t = { x: t0.x + ux * 16 * t0.s, y: t0.y + uy * 16 * t0.s, s: t0.s };
+  const nx = -uy, ny = ux;
+  const wb = 17 * b.s, wt = 14 * t.s;
   const L1 = { x: b.x + nx * wb, y: b.y + ny * wb }, L2 = { x: t.x + nx * wt, y: t.y + ny * wt };
   const R1 = { x: b.x - nx * wb, y: b.y - ny * wb }, R2 = { x: t.x - nx * wt, y: t.y - ny * wt };
-  const rail = (A, B) => 'M' + f1(A.x) + ' ' + f1(A.y) + 'L' + f1(B.x) + ' ' + f1(B.y);
-  const rails = rail(L1, L2) + rail(R1, R2);
-  const n = Math.max(3, Math.round(len / 46));
-  let rungs = '';
+  const lerp = (A, B, u) => ({ x: A.x + (B.x - A.x) * u, y: A.y + (B.y - A.y) * u });
+  /* نوار ضخیم بین دو نقطه با ضخامت متغیر (برای تیرک‌ها و پله‌ها) */
+  const bar = (A, B, wa, wbb, dz) => {
+    const ddx = B.x - A.x, ddy = B.y - A.y, ll = Math.hypot(ddx, ddy) || 1;
+    const px = -ddy / ll, py = ddx / ll, oy = dz || 0;
+    return 'M' + f1(A.x + px * wa) + ' ' + f1(A.y + py * wa + oy) + 'L' + f1(B.x + px * wbb) + ' ' + f1(B.y + py * wbb + oy) +
+      'L' + f1(B.x - px * wbb) + ' ' + f1(B.y - py * wbb + oy) + 'L' + f1(A.x - px * wa) + ' ' + f1(A.y - py * wa + oy) + 'Z';
+  };
+  const line = (A, B, oy) => 'M' + f1(A.x) + ' ' + f1(A.y + (oy || 0)) + 'L' + f1(B.x) + ' ' + f1(B.y + (oy || 0));
+  const n = ladderRungCount(b0, t0);
+  let rungDepth = '', rungFace = '', rungHi = '', pegs = '', outline = '';
   for(let k = 0; k < n; k++){
-    const u = (k + 0.5) / n;
-    const A = { x: L1.x + (L2.x - L1.x) * u, y: L1.y + (L2.y - L1.y) * u }, B = { x: R1.x + (R2.x - R1.x) * u, y: R1.y + (R2.y - R1.y) * u };
-    rungs += rail(A, B);
+    const u = 0.06 + 0.88 * (k + 0.5) / n;
+    const A = lerp(L1, L2, u), B = lerp(R1, R2, u), sc = b.s + (t.s - b.s) * u;
+    const th = 3.3 * sc;
+    rungDepth += bar(A, B, th, th, 3.2 * sc);
+    rungFace += bar(A, B, th, th);
+    rungHi += line(lerp(A, B, .08), lerp(B, A, .08), -th * 0.45);
+    outline += line(A, B);
+    pegs += '<circle cx="' + f1(A.x) + '" cy="' + f1(A.y) + '" r="' + f1(2.1 * sc) + '"/><circle cx="' + f1(B.x) + '" cy="' + f1(B.y) + '" r="' + f1(2.1 * sc) + '"/>';
   }
-  return '<g class="lad" id="lad' + i + '" stroke-linecap="round" fill="none">' +
-    '<path d="' + rails + rungs + '" stroke="rgba(30,10,80,.22)" stroke-width="9" transform="translate(7 10)"/>' +
-    '<path class="l-glow" d="' + rails + rungs + '" stroke="#fde68a" stroke-width="24" opacity="0" filter="url(#fGlow)"/>' +
-    '<path d="' + rungs + '" stroke="#7c2d12" stroke-width="8"/><path d="' + rungs + '" stroke="#fcd34d" stroke-width="4.6"/>' +
-    '<path d="' + rails + '" stroke="#7c2d12" stroke-width="11"/><path d="' + rails + '" stroke="url(#gRail)" stroke-width="7"/>' +
-    '<path d="' + rails + '" stroke="#fff7d6" stroke-width="1.8" opacity=".75" transform="translate(-1.2 -1.2)"/>' +
+  const rb = 4.8 * b.s, rt = 4.2 * t.s, dz = 4.5 * (b.s + t.s) / 2;
+  const railsDepth = bar(L1, L2, rb, rt, dz) + bar(R1, R2, rb, rt, dz);
+  const railsFace = bar(L1, L2, rb, rt) + bar(R1, R2, rb, rt);
+  const railHi = line(lerp(L1, L2, .02), lerp(L2, L1, .02), -rb * 0.5) + line(lerp(R1, R2, .02), lerp(R2, R1, .02), -rb * 0.5);
+  const grain = line(lerp(L1, L2, .1), lerp(L1, L2, .9), rb * 0.15) + line(lerp(R1, R2, .1), lerp(R1, R2, .9), rb * 0.15);
+  const shadowD = line(L1, L2) + line(R1, R2) + outline;
+  return '<g class="lad" id="lad' + i + '" stroke-linecap="round" stroke-linejoin="round">' +
+    '<ellipse cx="' + f1(b.x) + '" cy="' + f1(b.y + 6 * b.s) + '" rx="' + f1(26 * b.s) + '" ry="' + f1(7 * b.s) + '" fill="rgba(40,20,5,.22)"/>' +
+    '<path d="' + shadowD + '" stroke="rgba(30,10,60,.2)" stroke-width="' + f1(8 * b.s) + '" fill="none" transform="translate(9 12)"/>' +
+    '<path class="l-glow" d="' + railsFace + rungFace + '" stroke="#fde68a" stroke-width="22" fill="none" opacity="0" filter="url(#fGlow)"/>' +
+    '<path d="' + rungDepth + '" fill="#5b3415"/>' +
+    '<path d="' + rungFace + '" fill="url(#gRung)" stroke="#5b3415" stroke-width="1.3"/>' +
+    '<path d="' + rungHi + '" stroke="#ffe3b3" stroke-width="' + f1(1.3 * b.s) + '" fill="none" opacity=".75"/>' +
+    '<path d="' + railsDepth + '" fill="#4a2a10"/>' +
+    '<path d="' + railsFace + '" fill="url(#gWood)" stroke="#4a2a10" stroke-width="1.5"/>' +
+    '<path d="' + grain + '" stroke="#7a4a20" stroke-width="1" fill="none" opacity=".45" stroke-dasharray="14 6 4 9"/>' +
+    '<path d="' + railHi + '" stroke="#ffe7bf" stroke-width="' + f1(1.6 * b.s) + '" fill="none" opacity=".8"/>' +
+    '<g fill="#3d220c" opacity=".8">' + pegs + '</g>' +
     '<circle class="l-glint" cx="' + f1(L2.x) + '" cy="' + f1(L2.y) + '" r="7" fill="#fff" opacity="0" filter="url(#fGlow)"/>' +
     '</g>';
 }
@@ -1565,8 +1603,8 @@ function snakePoints(s){
   const h = cellUV(s[0]), t = cellUV(s[1]);
   const du = t.ux - h.ux, dv = t.rv - h.rv, len = Math.hypot(du, dv) || 1;
   const nu = -dv / len, nv = du / len;
-  const waves = Math.max(1, Math.round(len / 2));
-  const amp = Math.min(0.42, 0.16 + len * 0.035);
+  const waves = Math.max(1, Math.round(len / 1.7));
+  const amp = Math.min(0.5, 0.2 + len * 0.04);
   const N = Math.max(48, Math.round(len * 26));
   const pts = [];
   for(let k = 0; k <= N; k++){
@@ -1583,40 +1621,107 @@ function pathOf(pts, a, b){
   for(let k = i0; k <= i1; k++) d += (k === i0 ? 'M' : 'L') + f1(pts[k].x) + ' ' + f1(pts[k].y);
   return d;
 }
+/* پهنای بدن مار در طول آن (u=0 سر، u=1 دم): گردن باریک، تنهٔ پهن، دمِ نوک‌تیز */
+function snakeWidth(u){
+  if(u < 0.07) return 0.68 + 0.22 * (u / 0.07);
+  if(u < 0.3) return 0.9 + 0.1 * Math.sin((u - 0.07) / 0.23 * Math.PI / 2);
+  if(u < 0.62) return 1 - 0.12 * (u - 0.3) / 0.32;
+  const k = (u - 0.62) / 0.38;
+  return Math.max(0.05, 0.88 * Math.pow(1 - k, 1.25));
+}
+function snakeFrame(pts){
+  const cum = [0];
+  for(let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k].x - pts[k - 1].x, pts[k].y - pts[k - 1].y));
+  const total = cum[cum.length - 1] || 1;
+  return pts.map((p, k) => {
+    const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
+    const tx = b.x - a.x, ty = b.y - a.y, tl = Math.hypot(tx, ty) || 1;
+    return { x: p.x, y: p.y, s: p.s, tx: tx / tl, ty: ty / tl, nx: -ty / tl, ny: tx / tl, u: cum[k] / total, d: cum[k] };
+  });
+}
+/* نوار با پهنای متغیر روی ستون مهرهٔ مار (از u0 تا u1)؛ off = جابه‌جایی نسبت به پهنا */
+function snakeRibbon(F, W, u0, u1, k0, k1, off){
+  const L = [], Rr = [];
+  F.forEach(f => {
+    if(f.u < u0 || f.u > u1) return;
+    const w = W * f.s * snakeWidth(f.u) / 2, o = (off || 0) * w * 2;
+    L.push(f1(f.x + f.nx * (w * k0 + o)) + ' ' + f1(f.y + f.ny * (w * k0 + o)));
+    Rr.push(f1(f.x + f.nx * (w * k1 + o)) + ' ' + f1(f.y + f.ny * (w * k1 + o)));
+  });
+  if(L.length < 2) return '';
+  return 'M' + L.join('L') + 'L' + Rr.reverse().join('L') + 'Z';
+}
 function snakeSVG(s, i){
   const sk = SNAKE_SKINS[i % SNAKE_SKINS.length];
   const pts = snakePoints(s); SNAKE_PTS[i] = pts;
-  const avgS = (pts[0].s + pts[pts.length - 1].s) / 2;
-  const W = 21 * avgS;
-  const segs = [[0, 0.74, 1], [0.7, 0.9, 0.72], [0.86, 1, 0.45]];
-  let body = '';
-  segs.forEach(([a, b, k]) => {
-    const d = pathOf(pts, a, b), w = W * k;
-    body += '<path d="' + d + '" stroke="' + sk.d + '" stroke-width="' + f1(w + 5) + '"/>' +
-      '<path d="' + d + '" stroke="' + sk.c + '" stroke-width="' + f1(w) + '"/>' +
-      '<path d="' + d + '" stroke="' + sk.d + '" stroke-width="' + f1(w * 0.42) + '" stroke-dasharray="0 ' + f1(w * 1.15) + '" opacity=".5"/>' +
-      '<path d="' + d + '" stroke="' + sk.l + '" stroke-width="' + f1(w * 0.28) + '" opacity=".55" transform="translate(-1.5 -' + f1(w * 0.2) + ')"/>';
-  });
-  const shadow = '<path d="' + pathOf(pts, 0, 1) + '" stroke="rgba(30,10,80,.22)" stroke-width="' + f1(W + 4) + '" transform="translate(6 9)"/>';
-  const hp = pts[0], hs = hp.s * 1.05;
+  const F = snakeFrame(pts);
+  const W = 25;
+  const outlineD = snakeRibbon(F, W, 0, 1, 1, -1);
+  /* نقش پشت مار در فاصله‌های یکسان */
+  const total = F[F.length - 1].d;
+  let pat = '';
+  const at = (dist) => { let j = 0; while(j < F.length - 1 && F[j].d < dist) j++; return F[j]; };
+  const step = sk.pat === 'band' ? 15 : sk.pat === 'spot' ? 17 : 21;
+  let alt = 0;
+  for(let dd = total * 0.07 + 6; dd < total * 0.95; dd += step * (at(dd).s)){
+    const f = at(dd), w = W * f.s * snakeWidth(f.u) / 2;
+    if(w < 1.6) continue;
+    const T = (a, b) => f1(f.x + f.tx * a + f.nx * b) + ' ' + f1(f.y + f.ty * a + f.ny * b);
+    if(sk.pat === 'diamond'){
+      const a = w * 1.05, b = w * 0.72;
+      pat += '<path d="M' + T(-a, 0) + 'L' + T(0, b) + 'L' + T(a, 0) + 'L' + T(0, -b) + 'Z" fill="' + sk.d + '" stroke="' + sk.l + '" stroke-width="' + f1(0.9 * f.s) + '" stroke-opacity=".7"/>' +
+        '<path d="M' + T(-a * .42, 0) + 'L' + T(0, b * .42) + 'L' + T(a * .42, 0) + 'L' + T(0, -b * .42) + 'Z" fill="' + sk.c + '" opacity=".9"/>';
+    } else if(sk.pat === 'band'){
+      const a = alt % 2 ? w * 0.28 : w * 0.5, col = alt % 2 ? sk.l : sk.d;
+      pat += '<path d="M' + T(-a, w * .96) + 'L' + T(a, w * .96) + 'L' + T(a, -w * .96) + 'L' + T(-a, -w * .96) + 'Z" fill="' + col + '"/>';
+    } else if(sk.pat === 'spot'){
+      const side = alt % 2 ? 1 : -1;
+      pat += '<ellipse cx="' + f1(f.x + f.nx * w * .38 * side) + '" cy="' + f1(f.y + f.ny * w * .38 * side) + '" rx="' + f1(w * .42) + '" ry="' + f1(w * .3) + '" transform="rotate(' + f1(Math.atan2(f.ty, f.tx) * 57.3) + ' ' + f1(f.x + f.nx * w * .38 * side) + ' ' + f1(f.y + f.ny * w * .38 * side) + ')" fill="' + sk.l + '" stroke="' + sk.d + '" stroke-width="' + f1(1.1 * f.s) + '"/>';
+    }
+    alt++;
+  }
+  if(sk.pat === 'stripe'){
+    pat += '<path d="' + snakeRibbon(F, W, 0.06, 0.97, 0.62, 0.42) + '" fill="' + sk.d + '" opacity=".85"/>' +
+           '<path d="' + snakeRibbon(F, W, 0.06, 0.97, -0.42, -0.62) + '" fill="' + sk.d + '" opacity=".85"/>' +
+           '<path d="' + snakeRibbon(F, W, 0.06, 0.97, 0.12, -0.12) + '" fill="' + sk.l + '" opacity=".75"/>';
+  }
+  const belly = snakeRibbon(F, W, 0, 1, -0.55, -1);
+  const shine = snakeRibbon(F, W, 0.03, 0.9, 0.62, 0.34);
+  const body =
+    '<path d="' + outlineD + '" fill="' + sk.c + '" stroke="' + sk.d + '" stroke-width="2.2"/>' +
+    '<path d="' + belly + '" fill="' + sk.d + '" opacity=".28"/>' +
+    '<clipPath id="sclip' + i + '"><path d="' + outlineD + '"/></clipPath>' +
+    '<g clip-path="url(#sclip' + i + ')">' + pat + '<rect x="0" y="0" width="' + BW + '" height="' + BH + '" fill="url(#pScale)" opacity=".22"/></g>' +
+    '<path d="' + shine + '" fill="#fff" opacity=".28"/>' +
+    '<path d="' + outlineD + '" fill="none" stroke="' + sk.d + '" stroke-width="2.2"/>';
+  const shadow = '<path d="' + outlineD + '" fill="rgba(30,10,60,.16)" transform="translate(4 7)"/>';
+  /* سر: شکل بیلچه‌ای، رو به جلوی بدن؛ «s-head» فرزندِ گروه چرخیده است تا انیمیشن‌ها خراب نشوند */
+  const hp = F[0], back = F[Math.min(F.length - 1, 4)];
+  const ang = Math.atan2(hp.y - back.y, hp.x - back.x) * 57.2958 - 90;
+  const hs = hp.s * 1.22;
   const head =
-    '<g transform="translate(' + f1(hp.x) + ' ' + f1(hp.y - 6) + ') scale(' + f1(hs) + ')"><g class="s-head">' +
-      '<path class="s-tongue" d="M0 13v11m0 0-4 5m4-5 4 5" stroke="#e11d48" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
-      '<ellipse cx="0" cy="-2" rx="22" ry="18" fill="' + sk.c + '" stroke="' + sk.d + '" stroke-width="3"/>' +
-      '<ellipse cx="-7" cy="-11" rx="9" ry="4.5" fill="#fff" opacity=".45"/>' +
-      '<ellipse cx="-8.5" cy="-6" rx="7" ry="8" fill="#fff" stroke="' + sk.d + '" stroke-width="1.4"/><ellipse cx="8.5" cy="-6" rx="7" ry="8" fill="#fff" stroke="' + sk.d + '" stroke-width="1.4"/>' +
-      '<circle cx="-7.5" cy="-4.5" r="3.8" fill="#111"/><circle cx="9.5" cy="-4.5" r="3.8" fill="#111"/>' +
-      '<circle cx="-6.3" cy="-6" r="1.3" fill="#fff"/><circle cx="10.7" cy="-6" r="1.3" fill="#fff"/>' +
-      '<ellipse class="s-lid" cx="-8.5" cy="-6" rx="7.6" ry="8.6" fill="' + sk.c + '"/><ellipse class="s-lid" cx="8.5" cy="-6" rx="7.6" ry="8.6" fill="' + sk.c + '"/>' +
-      '<path d="M-7 7q7 5 14 0" stroke="' + sk.d + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
-      '<ellipse class="s-mouth" cx="0" cy="8" rx="8" ry="5.5" fill="#4c0519"/>' +
+    '<g transform="translate(' + f1(hp.x) + ' ' + f1(hp.y) + ') rotate(' + f1(ang) + ') scale(' + f1(hs) + ')"><g class="s-head">' +
+      '<path class="s-tongue" d="M0 16v10m0 0-4 5m4-5 4 5" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round" fill="none"/>' +
+      '<path d="M-8-15C-15-12-18-3-16 5C-13 13-7 18 0 18C7 18 13 13 16 5C18-3 15-12 8-15Z" fill="rgba(30,10,60,.25)" transform="translate(3 5)"/>' +
+      '<path d="M-8-15C-15-12-18-3-16 5C-13 13-7 18 0 18C7 18 13 13 16 5C18-3 15-12 8-15Z" fill="' + sk.c + '" stroke="' + sk.d + '" stroke-width="2.2"/>' +
+      '<path d="M0 9-8-11M0 9 8-11" stroke="' + sk.d + '" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".55"/>' +
+      '<ellipse class="s-mouth" cx="0" cy="12" rx="8.5" ry="6" fill="#7f1d1d"/>' +
+      '<ellipse cx="-5" cy="-5" rx="5" ry="8" fill="#fff" opacity=".25" transform="rotate(18 -5 -5)"/>' +
+      '<path d="M-15-2q3-6 8-6M15-2q-3-6-8-6" stroke="' + sk.d + '" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+      '<ellipse cx="-11.5" cy="1" rx="4.6" ry="5.4" fill="#fcd34d" stroke="' + sk.d + '" stroke-width="1.5"/><ellipse cx="11.5" cy="1" rx="4.6" ry="5.4" fill="#fcd34d" stroke="' + sk.d + '" stroke-width="1.5"/>' +
+      '<ellipse cx="-11.5" cy="1.4" rx="1.3" ry="4.2" fill="#111"/><ellipse cx="11.5" cy="1.4" rx="1.3" ry="4.2" fill="#111"/>' +
+      '<circle cx="-12.6" cy="-1.2" r="1.1" fill="#fff"/><circle cx="10.4" cy="-1.2" r="1.1" fill="#fff"/>' +
+      '<ellipse class="s-lid" cx="-11.5" cy="1" rx="5.2" ry="6" fill="' + sk.c + '"/><ellipse class="s-lid" cx="11.5" cy="1" rx="5.2" ry="6" fill="' + sk.c + '"/>' +
+      '<circle cx="-3.4" cy="13.2" r="1.2" fill="' + sk.d + '"/><circle cx="3.4" cy="13.2" r="1.2" fill="' + sk.d + '"/>' +
     '</g></g>';
-  return '<g class="snk" id="snk' + i + '" fill="none" stroke-linecap="round" stroke-linejoin="round">' + shadow + '<g class="s-body">' + body + '</g>' + head + '</g>';
+  return '<g class="snk" id="snk' + i + '" stroke-linecap="round" stroke-linejoin="round">' + shadow + '<g class="s-body">' + body + '</g>' + head + '</g>';
 }
 function boardDefs(){
   return '<defs>' +
     '<radialGradient id="gGoal" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></radialGradient>' +
-    '<linearGradient id="gRail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#d97706"/></linearGradient>' +
+    '<linearGradient id="gWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c98f"/><stop offset=".45" stop-color="#cf904f"/><stop offset="1" stop-color="#9a5d28"/></linearGradient>' +
+    '<linearGradient id="gRung" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecc088"/><stop offset="1" stop-color="#b8763a"/></linearGradient>' +
+    '<pattern id="pScale" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M0 7a4.5 4.5 0 0 1 9 0M-4.5 3.5a4.5 4.5 0 0 1 9 0M4.5 3.5a4.5 4.5 0 0 1 9 0" fill="none" stroke="#000" stroke-width=".9"/></pattern>' +
     '<filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>' +
     '</defs>';
 }
@@ -1802,7 +1907,7 @@ async function climbLadder(i, idx, alive){
   const g = document.getElementById('lad' + idx);
   if(g) g.classList.add('active');
   playLadder(); sparkleAt(l[0]);
-  const rungs = Math.max(3, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 46));
+  const rungs = ladderRungCount(a, b);
   let lastRung = -1;
   await tween(Math.min(1600, 500 + rungs * 120), k => {
     const e = EASE.io(k);
