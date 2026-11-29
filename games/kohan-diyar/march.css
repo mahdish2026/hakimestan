@@ -270,3 +270,193 @@ body[data-theme="light"] .km-overlay { background: radial-gradient(ellipse at ce
   .km-arrive.show { opacity: 1; transform: translate(-50%, 0); }
   .km-burst { display: none; }
 }
+
+/* ═══════════ صحنهٔ حماسی لشکرکشی (نسخهٔ ۱٫۵٫۱۴۵) ═══════════
+   همهٔ جلوه‌های بیرون از SVG فقط با transform و opacity حرکت می‌کنند تا روی گوشی هم روان باشند. */
+.km-box {
+  width: min(880px, 100%);
+  width: min(880px, 100%, max(320px, calc((100vh - 236px) * 1.2424 + 24px)));
+  width: min(880px, 100%, max(320px, calc((100dvh - 236px) * 1.2424 + 24px)));
+  background: radial-gradient(120% 80% at 50% 0%, rgba(245, 200, 66, .1), transparent 60%), var(--card-bg, linear-gradient(145deg, #2a1506, #1b0c03));
+}
+.km-title { letter-spacing: .2px; }
+.km-stage { contain: paint; isolation: isolate; }
+/* قاب زرین نقشه با لبه‌های سوختهٔ پوست‌نوشته */
+.km-stage::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 9; border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 233, 163, .45), inset 0 0 0 5px rgba(43, 22, 4, .55), inset 0 0 22px 6px rgba(43, 22, 4, .55);
+}
+
+/* دریا: امواج و کشتی‌ها */
+.km-wave { fill: none; stroke: #d8eef6; stroke-width: .6; stroke-linecap: round; opacity: .5; }
+.km-hull { fill: #6b3d12; stroke: #2e1704; stroke-width: .4; }
+.km-mast { stroke: #2e1704; stroke-width: .5; }
+.km-sail { fill: #fdf6e3; stroke: #8a5a14; stroke-width: .3; }
+.km-sail2 { fill: #f1e2bd; stroke: #8a5a14; stroke-width: .3; }
+.km-ship-in { transform-box: fill-box; transform-origin: 50% 100%; animation: kmShip 3.4s ease-in-out infinite; }
+.km-ship2 .km-ship-in { animation-delay: -1.7s; }
+@keyframes kmShip { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-.6px); } }
+
+/* ابرها، پرندگان و پرتوهای آفتاب (بیرون از SVG، فقط transform/opacity) */
+.km-sky, .km-rays { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.km-cloud {
+  position: absolute; display: block; width: 46%; height: 24%; right: 0; opacity: .32; will-change: transform;
+  background:
+    radial-gradient(closest-side at 30% 60%, #fffaf0, rgba(255, 250, 240, 0)),
+    radial-gradient(closest-side at 55% 45%, #fffaf0, rgba(255, 250, 240, 0)),
+    radial-gradient(closest-side at 75% 62%, #fffaf0, rgba(255, 250, 240, 0));
+  animation: kmCloud 34s linear infinite;
+}
+.km-cloud1 { top: 8%; animation-delay: -6s; }
+.km-cloud2 { top: 46%; width: 38%; height: 20%; opacity: .24; animation-duration: 42s; animation-delay: -27s; }
+.km-cloud3 { top: 70%; width: 52%; opacity: .2; animation-duration: 50s; animation-delay: -14s; }
+@keyframes kmCloud { from { transform: translate3d(110%, 0, 0); } to { transform: translate3d(-230%, 0, 0); } }
+.km-birds { position: absolute; top: 20%; right: 0; width: 15%; min-width: 46px; overflow: visible; fill: none; stroke: #2a1709; stroke-width: 1.6; stroke-linecap: round; opacity: 0; will-change: transform; animation: kmBirds 15s linear 1.4s infinite; }
+@keyframes kmBirds { 0% { transform: translate3d(110%, 30%, 0); opacity: 0; } 4% { opacity: .75; } 44% { opacity: .75; } 50% { transform: translate3d(-720%, -20%, 0); opacity: 0; } 100% { transform: translate3d(-720%, -20%, 0); opacity: 0; } }
+.km-rays {
+  background: repeating-conic-gradient(from 196deg at 92% -12%, rgba(255, 240, 190, .2) 0deg 3deg, rgba(255, 240, 190, 0) 3deg 10deg);
+  -webkit-mask-image: linear-gradient(200deg, #000, transparent 70%); mask-image: linear-gradient(200deg, #000, transparent 70%);
+  opacity: .55; animation: kmRays 7s ease-in-out infinite;
+}
+@keyframes kmRays { 0%, 100% { opacity: .35; } 50% { opacity: .7; } }
+
+/* نوارهای سینمایی بالا و پایین */
+.km-bar {
+  position: absolute; left: 0; right: 0; z-index: 6; height: max(11%, 24px);
+  display: flex; align-items: center; justify-content: center; pointer-events: none;
+  color: #ffe9a3; font-weight: 800; font-size: clamp(.68rem, 2.4vw, .92rem); letter-spacing: .2px;
+  text-shadow: 0 1px 4px #000;
+  transition: transform .6s cubic-bezier(.3, .8, .3, 1);
+}
+.km-bar-top { top: 0; background: linear-gradient(#000, rgba(0, 0, 0, .82)); transform: translateY(-101%); }
+.km-bar-bot { bottom: 0; background: linear-gradient(rgba(0, 0, 0, .82), #000); transform: translateY(101%); }
+.km-cine .km-bar { transform: none; }
+.km-trip { position: absolute; left: 14%; right: 14%; bottom: 4px; height: 3px; border-radius: 3px; background: rgba(245, 200, 66, .22); overflow: hidden; }
+.km-trip b { position: absolute; inset: 0; background: linear-gradient(270deg, #fff3b0, #f5c842 60%, #c9941a); transform-origin: 100% 50%; transform: scaleX(0); }
+
+/* طومار: دو برگ پوست‌نوشته با غلتک چوبی از میانه به دو سو باز می‌شوند */
+.km-scroll { position: absolute; inset: 0; z-index: 7; pointer-events: none; display: none; }
+.km-overlay.km-carding:not(.km-unrolled) .km-scroll { display: block; }
+.km-sheet {
+  position: absolute; top: 0; bottom: 0; width: 50.5%; display: block; will-change: transform;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 248, 225, .5), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(120, 80, 30, .05) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #ead39d, #dcbd7c);
+  transition: transform .65s cubic-bezier(.6, 0, .3, 1);
+}
+.km-sheet-r { right: 0; box-shadow: inset 8px 0 18px rgba(80, 50, 10, .35); }
+.km-sheet-l { left: 0; box-shadow: inset -8px 0 18px rgba(80, 50, 10, .35); }
+.km-rod {
+  position: absolute; top: -3%; bottom: -3%; width: 14px; border-radius: 8px;
+  background: linear-gradient(90deg, #3b1f08, #9a6226 35%, #c98c45 50%, #7a4515 70%, #3b1f08);
+  box-shadow: 0 0 10px rgba(0, 0, 0, .55);
+}
+.km-sheet-r .km-rod { left: -7px; }
+.km-sheet-l .km-rod { right: -7px; }
+.km-unroll .km-sheet-r { transform: translateX(104%); }
+.km-unroll .km-sheet-l { transform: translateX(-104%); }
+
+/* کارت منزل */
+.km-card {
+  position: absolute; left: 50%; top: 50%; z-index: 8; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: min(64%, 300px); max-width: 86%; padding: 12px 22px 14px; border-radius: 16px; text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, rgba(245, 200, 66, .28), transparent 70%), linear-gradient(160deg, #6e1414, #3d0909);
+  border: 2px solid #f5c842;
+  box-shadow: 0 0 0 4px rgba(43, 22, 4, .55), 0 0 0 5.5px rgba(245, 200, 66, .55), 0 18px 40px rgba(0, 0, 0, .55);
+  opacity: 0; transform: translate(-50%, -50%) scale(.86);
+  transition: opacity .45s ease, transform .55s cubic-bezier(.2, 1.3, .4, 1);
+}
+.km-carding .km-card { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.km-card small { color: #ffe9a3; font-size: clamp(.7rem, 2.5vw, .9rem); font-weight: 800; letter-spacing: .5px; }
+.km-card strong { color: #fff8e4; font-size: clamp(1.7rem, 7.5vw, 2.8rem); font-weight: 900; line-height: 1.3; text-shadow: 0 3px 0 #2a0505, 0 0 18px rgba(245, 200, 66, .45); }
+.km-card em { font-style: normal; color: #f5edd6; font-size: clamp(.78rem, 2.7vw, 1rem); font-weight: 700; }
+.km-card strong::before, .km-card strong::after { content: '✦'; color: #f5c842; font-size: .45em; vertical-align: middle; margin: 0 .5em; }
+
+/* پیش‌نمایش مسیر و نشانهٔ مقصد */
+.km-preview { fill: none; stroke: #fff3b0; stroke-width: 1.8; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.km-preview.is-drawing { opacity: .95; transition: stroke-dashoffset .9s cubic-bezier(.5, 0, .3, 1); }
+.km-preview.is-ants { opacity: .9; stroke-dasharray: 1.4 4.2; animation: kmAnts .55s linear infinite; }
+@keyframes kmAnts { to { stroke-dashoffset: -5.6; } }
+.km-target-ring { fill: none; stroke: #fff3b0; stroke-width: 1.3; transform-box: fill-box; transform-origin: center; animation: kmTarget 1.6s ease-out infinite; }
+.km-target-ring2 { stroke: #e74c3c; animation-delay: .8s; }
+@keyframes kmTarget { 0% { transform: scale(.7); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+
+/* ستون سواران پشتی */
+.km-r4 { --hc: #8f8b84; --hcd: #5f5b55; --hm: #2c2a28; --go: -.22s; }
+.km-army.is-marching .km-r4 { --gt: .45s; }
+.km-follow.is-in { animation: kmFadeIn .5s ease both; }
+@keyframes kmFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* جلوهٔ رسیدن: هالهٔ نور، پرتوهای چرخان، نوارهای رنگی */
+.km-burst-glow { transform-box: fill-box; transform-origin: center; animation: kmGlowBurst 1.8s ease-out forwards; }
+@keyframes kmGlowBurst { 0% { transform: scale(.2); opacity: 0; } 25% { opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+.km-sun { transform-box: view-box; transform-origin: 0 0; animation: kmSunFade 2s ease-out forwards; }
+.km-sun-in { transform-box: view-box; transform-origin: 0 0; animation: kmSpin 2s linear forwards; }
+.km-sun path { fill: #ffe9a3; opacity: .75; }
+.km-burst.is-final .km-sun path { fill: #ffb199; }
+@keyframes kmSunFade { 0% { transform: scale(.3); opacity: 0; } 20% { opacity: 1; } 70% { opacity: .8; } 100% { transform: scale(1.15); opacity: 0; } }
+@keyframes kmSpin { to { transform: rotate(50deg); } }
+.km-ribbon { fill: var(--c); transform-box: fill-box; transform-origin: center; opacity: 0; animation: kmRibbon 1.7s ease-in forwards; }
+@keyframes kmRibbon { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx), 46px) rotate(540deg); } }
+
+/* اردو و درفش بر دروازهٔ شهر */
+.km-camp-tent { fill: #8b1a1a; stroke: #f5c842; stroke-width: .4; transform-box: fill-box; transform-origin: 50% 100%; animation: kmTentUp .45s cubic-bezier(.2, 1.4, .4, 1) .2s both; }
+.km-camp-tent2 { fill: #6e1414; animation-delay: .32s; }
+.km-camp-pole { stroke: #4a2e0b; stroke-width: .9; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; animation: kmTentUp .4s ease-out both; }
+.km-camp-flag { transform-box: view-box; transform-origin: 0 0; animation: kmRaise 1s cubic-bezier(.2, .9, .3, 1) .3s both; }
+.km-camp-banner { fill: #8b1a1a; stroke: #f5c842; stroke-width: .5; stroke-linejoin: round; transform-box: fill-box; transform-origin: 0 50%; animation: kmWaveR 1.3s ease-in-out infinite; }
+.km-camp-sun { fill: #f5c842; }
+@keyframes kmTentUp { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes kmRaise { 0% { transform: translateY(17px); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes kmWaveR { 0%, 100% { transform: skewY(0) scaleX(1); } 50% { transform: skewY(7deg) scaleX(.88); } }
+
+/* لرزش کوتاه زمین هنگام رسیدن سپاه */
+.km-stage.is-shake { animation: kmShake .5s ease-out; }
+@keyframes kmShake { 0%, 100% { transform: none; } 15% { transform: translate(-3px, 1px); } 30% { transform: translate(3px, -1px); } 45% { transform: translate(-2px, 1px); } 60% { transform: translate(2px, 0); } 80% { transform: translate(-1px, 0); } }
+
+/* بنر رسیدن: دو خط، شکسته‌شونده در صفحه‌های باریک */
+.km-arrive {
+  top: calc(max(11%, 24px) + 8px); z-index: 8;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  white-space: normal; width: max-content; max-width: 88%; text-align: center; line-height: 1.6;
+  border-radius: 16px; padding: 7px 18px 8px;
+  box-shadow: 0 0 0 3px rgba(43, 22, 4, .5), 0 10px 26px rgba(0, 0, 0, .55);
+}
+.km-arrive small { font-size: clamp(.7rem, 2.5vw, .85rem); font-weight: 700; color: #fdf6e3; }
+.km-arrive b { font-weight: 900; }
+.km-arrive.show { animation: kmBanner 4.4s ease forwards; }
+
+/* نوار شمارش ورود خودکار زیر دکمهٔ «ورود» */
+.km-go { position: relative; overflow: hidden; }
+.km-go.is-counting::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: rgba(42, 21, 6, .5); transform-origin: 100% 50%; animation: kmCount 6.5s linear forwards;
+}
+@keyframes kmCount { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.km-legs i { transition: background .4s; }
+.km-legs i.is-done { background: #f5c842; }
+
+/* حالت سبک برای دستگاه‌های کند */
+.km-lite .km-sky, .km-lite .km-rays { display: none; }
+.km-lite .km-ship-in { animation: none; }
+
+/* حرکت کم: بدون طومار، ابر، لرزش و پرتو */
+.km-calm .km-sky, .km-calm .km-rays, .km-calm .km-scroll { display: none !important; }
+.km-calm .km-bar, .km-calm .km-sheet, .km-calm .km-card { transition: none; }
+.km-calm .km-ship-in, .km-calm .km-target-ring, .km-calm .km-preview, .km-calm .km-follow,
+.km-calm .km-camp-tent, .km-calm .km-camp-pole, .km-calm .km-camp-flag, .km-calm .km-camp-banner,
+.km-calm .km-stage.is-shake, .km-calm .km-go.is-counting::after, .km-calm .km-arrive.show { animation: none !important; }
+.km-calm .km-arrive.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .km-sky, .km-rays, .km-scroll { display: none !important; }
+  .km-ship-in, .km-target-ring, .km-preview, .km-camp-tent, .km-camp-pole, .km-camp-flag, .km-camp-banner,
+  .km-stage.is-shake, .km-go.is-counting::after { animation: none !important; }
+  .km-bar, .km-sheet, .km-card { transition: none; }
+}
+
+@media (max-width: 480px) {
+  .km-card { padding: 9px 14px 11px; min-width: 70%; }
+  .km-arrive { padding: 6px 12px 7px; }
+}

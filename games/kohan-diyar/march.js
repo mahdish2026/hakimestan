@@ -22,17 +22,17 @@
   /* مختصات شهرها روی همان تصویر مرکاتور نقشهٔ ایران‌گرد
      (برازش‌شده با پایتخت‌های استان‌ها؛ خطای کمتر از یک واحد) */
   const STOPS = [
-    { name: 'ری', icon: '🏛️', x: 247.5, y: 152.4, tag: 'left',
+    { name: 'ری', epi: 'شهر زکریای رازی', icon: '🏛️', x: 247.5, y: 152.4, tag: 'left',
       fact: 'ری، از کهن‌ترین شهرهای ایران و زادگاه زکریای رازی، کاشف الکل.' },
-    { name: 'نیشابور', icon: '📚', x: 375.0, y: 139.0, tag: 'below',
+    { name: 'نیشابور', epi: 'شهر خیام و عطار', icon: '📚', x: 375.0, y: 139.0, tag: 'below',
       fact: 'نیشابور، شهر خیام و عطار؛ سر راه بزرگ خراسان در جادهٔ ابریشم.' },
-    { name: 'اصفهان', icon: '🕌', x: 251.7, y: 214.1, tag: 'below',
+    { name: 'اصفهان', epi: 'شهر درس‌های ابن‌سینا', icon: '🕌', x: 251.7, y: 214.1, tag: 'below',
       fact: 'اصفهان، جایی که ابن‌سینا سال‌ها در آن درس داد و کتاب نوشت.' },
-    { name: 'مراغه', icon: '🔭', x: 157.5, y: 113.5, tag: 'below',
+    { name: 'مراغه', epi: 'شهر رصدخانهٔ خواجه نصیر', icon: '🔭', x: 157.5, y: 113.5, tag: 'below',
       fact: 'مراغه، شهر رصدخانهٔ بزرگ خواجه نصیرالدین طوسی.' },
-    { name: 'سمرقند', icon: '🏟️', x: 512.0, y: 63.2, tag: 'belowleft', park: 'left',
+    { name: 'سمرقند', epi: 'شهر رصدخانهٔ الغ‌بیگ', icon: '🏟️', x: 512.0, y: 63.2, tag: 'belowleft', park: 'left',
       fact: 'سمرقند در ماوراءالنهر، شهر رصدخانهٔ الغ‌بیگ و جمشید کاشانی.' },
-    { name: 'نبرد پایانی', icon: '⚔️', x: 252.0, y: 178.0, tag: 'right', final: true,
+    { name: 'نبرد پایانی', epi: 'آزمون بزرگ دانایی', icon: '⚔️', x: 252.0, y: 178.0, tag: 'right', final: true,
       fact: 'میدان نبرد پایانی: همهٔ دانسته‌هایت را به میدان بیاور!' }
   ];
 
@@ -45,10 +45,23 @@
     'M512,63.2 C452,126 336,196 252,178'
   ];
 
+  /* فاصلهٔ تقریبی هر منزل (کیلومتر، خط مستقیم میان دو شهر) — برای شمارندهٔ راه و پیام رسیدن */
+  const DIST = [650, 750, 700, 1800, 1500];
+  const ORD = ['نخست', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم'];
+
   const BASE_VB = [114, 28, 410, 330];
 
   /* ───────────── ابزارها ───────────── */
-  const reduced = () => !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reduced = () => !!((global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+    (global.document && document.documentElement.classList.contains('hk-reduce-motion')));
+  /* دستگاه‌های ضعیف: ستون سواران پشتی، ابرها و پرندگان حذف می‌شوند تا صحنه روان بماند */
+  const lowPower = () => {
+    try {
+      const n = global.navigator || {};
+      return (n.hardwareConcurrency && n.hardwareConcurrency <= 2) || (n.deviceMemory && n.deviceMemory <= 1) || !!(n.connection && n.connection.saveData);
+    } catch (_) { return false; }
+  };
+  let lite = false;
   const soundPref = () => { try { return localStorage.getItem(SOUND_KEY) !== '0'; } catch (_) { return true; } };
   const setSoundPref = (on) => { try { localStorage.setItem(SOUND_KEY, on ? '1' : '0'); } catch (_) {} };
   const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -138,6 +151,18 @@
     </g>`;
   }
 
+  /* ستون سواران پشتی: پشت سر درفش‌دار روی همان جاده می‌تازند تا سپاه بزرگ دیده شود */
+  const FOLLOW = [
+    { cls: 'km-r2', lag: 19, sc: 0.78 },
+    { cls: 'km-r4', lag: 29, sc: 0.74 },
+    { cls: 'km-r3', lag: 39, sc: 0.7 }
+  ];
+  function followSvg() {
+    return FOLLOW.map((f, i) => `<g class="km-army km-follow" id="kmF${i}" aria-hidden="true" style="display:none">
+      <ellipse class="km-army-shadow" cx="-1" cy="0.6" rx="8" ry="1.6"/>
+      <g class="km-face">${horseman(f.cls, 0, 0, f.sc, true)}</g></g>`).join('');
+  }
+
   function stopSvg(i) {
     const s = STOPS[i];
     const lw = s.name.length * 4.6 + 12;
@@ -172,12 +197,17 @@
         <path class="km-road-bed" d="${d}"/>
         <path class="km-road" id="kmRoad${k}" d="${d}"/>
         <path class="km-road-done" id="kmRoadDone${k}" d="${d}"/>`).join('');
+    // امواج و کشتی‌های کوچک دریا، مثل نقشه‌های دست‌نگار کهن
+    const waves = [[218, 84], [262, 92], [247, 104], [205, 300], [262, 296], [300, 316], [178, 292]]
+      .map(([x, y]) => `<path class="km-wave" d="M${x},${y} q2.5,-2.4 5,0 t5,0"/>`).join('');
+    const ship = (x, y, k) => `<g class="km-ship km-ship${k}" transform="translate(${x} ${y})"><g class="km-ship-in"><path class="km-hull" d="M-6,0 L6,0 L4,2.8 L-4,2.8 Z"/><path class="km-mast" d="M0,0 V-9"/><path class="km-sail" d="M0.4,-8.4 C4.6,-7 4.8,-3 0.4,-1.4 Z"/><path class="km-sail2" d="M-0.4,-7.4 C-3.4,-6 -3.4,-3.2 -0.4,-2 Z"/></g></g>`;
     const tents = [[229, 139], [237, 136], [233, 144]].map(([x, y]) => `<path class="km-tent" d="M${x - 3.5},${y + 2.5} L${x},${y - 3} L${x + 3.5},${y + 2.5} Z"/>`).join('');
     return `<svg class="km-svg" id="kmSvg" viewBox="${BASE_VB.join(' ')}" role="img" aria-label="نقشهٔ لشکرکشی فتح کهن: ری، نیشابور، اصفهان، مراغه، سمرقند و نبرد پایانی">
       <defs>
         <radialGradient id="kmVignette" cx="50%" cy="50%" r="70%"><stop offset=".62" stop-color="#3a2108" stop-opacity="0"/><stop offset="1" stop-color="#3a2108" stop-opacity=".55"/></radialGradient>
         <linearGradient id="kmSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f86"/><stop offset="1" stop-color="#1d4c63"/></linearGradient>
         <linearGradient id="kmLandG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e2b3"/><stop offset=".6" stop-color="#ecd49a"/><stop offset="1" stop-color="#e2c27e"/></linearGradient>
+        <radialGradient id="kmRayG"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#f5c842" stop-opacity="0"/></radialGradient>
         <radialGradient id="kmGlowG"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>
       </defs>
       <g id="kmWorld">
@@ -187,11 +217,16 @@
         <text class="km-sea-label" x="234" y="318" text-anchor="middle">خلیج فارس</text>
         <text class="km-area" x="468" y="46" text-anchor="middle">ماوراءالنهر</text>
         <text class="km-area" x="338" y="200" text-anchor="middle">دشت کویر</text>
+        <g class="km-waves" aria-hidden="true">${waves}${ship(236, 96, 1)}${ship(281, 307, 2)}</g>
         <g class="km-tents" aria-hidden="true">${tents}</g>
         <g class="km-roads">${roads}</g>
+        <path class="km-preview" id="kmPreview" d="M0,0"/>
         <g id="kmFx"></g>
+        <g id="kmTarget"></g>
         <g class="km-stops">${STOPS.map((_, i) => stopSvg(i)).join('')}</g>
+        <g id="kmCamp"></g>
         <g id="kmPuffs"></g>
+        ${followSvg()}
         ${armySvg()}
         <g class="km-compass" transform="translate(146 330)" aria-hidden="true"><circle r="12"/><path d="M0,-10 L2.8,0 L0,10 L-2.8,0 Z" class="km-compass-n"/><text y="-14" text-anchor="middle">ش</text></g>
       </g>
@@ -218,7 +253,16 @@
           <h2 class="km-title" id="kmTitle">🐎 لشکرکشی</h2>
           <button type="button" class="km-sound" id="kmSound" aria-pressed="true" title="صدای طبل و سم اسب">🔊</button>
         </div>
-        <div class="km-stage" id="kmStage">${mapSvg()}<div class="km-arrive" id="kmArrive" aria-hidden="true"></div></div>
+        <div class="km-stage" id="kmStage">${mapSvg()}
+          <div class="km-sky" aria-hidden="true"><i class="km-cloud km-cloud1"></i><i class="km-cloud km-cloud2"></i><i class="km-cloud km-cloud3"></i>
+            <svg class="km-birds" viewBox="0 0 60 24"><path d="M2,10 q4,-5 8,0 q4,-5 8,0"/><path d="M18,3 q3,-4 6,0 q3,-4 6,0"/><path d="M22,18 q3,-4 6,0 q3,-4 6,0"/><path d="M38,9 q2.5,-3.4 5,0 q2.5,-3.4 5,0"/></svg></div>
+          <div class="km-rays" aria-hidden="true"></div>
+          <div class="km-bar km-bar-top" aria-hidden="true"><span id="kmBarTop"></span></div>
+          <div class="km-bar km-bar-bot" aria-hidden="true"><span id="kmBarBot"></span><i class="km-trip"><b id="kmTrip"></b></i></div>
+          <div class="km-scroll" aria-hidden="true"><i class="km-sheet km-sheet-r"><b class="km-rod"></b></i><i class="km-sheet km-sheet-l"><b class="km-rod"></b></i></div>
+          <div class="km-card" id="kmCard" aria-hidden="true"><small id="kmCardKicker"></small><strong id="kmCardName"></strong><em id="kmCardEpi"></em></div>
+          <div class="km-arrive" id="kmArrive" aria-hidden="true"><b id="kmArriveMain"></b><small id="kmArriveSub"></small></div>
+        </div>
         <p class="km-caption" id="kmCaption" aria-live="polite"></p>
         <div class="km-legs" id="kmLegs" aria-hidden="true">${STOPS.map((s, i) => `<span class="km-leg" data-leg="${i}">${s.icon}</span>`).join('<i></i>')}</div>
         <div class="km-actions">
@@ -270,6 +314,7 @@
       p.style.strokeDashoffset = k < revealUpTo ? '0' : String(L);
       q('#kmRoad' + k).classList.toggle('is-open', k < revealUpTo + 1);
     });
+    root.querySelectorAll('.km-legs i').forEach((el, j) => el.classList.toggle('is-done', j < at));
     root.querySelectorAll('.km-leg').forEach((el) => {
       const i = Number(el.dataset.leg);
       el.classList.toggle('is-done', done.has(i));
@@ -314,14 +359,65 @@
     const g = document.createElementNS(SVGNS, 'g');
     g.setAttribute('transform', `translate(${x} ${y})`);
     g.setAttribute('class', 'km-burst' + (final ? ' is-final' : ''));
-    let inner = '<circle r="16" class="km-burst-ring"/><circle r="16" class="km-burst-ring km-burst-ring2"/>';
-    for (let k = 0; k < 12; k++) {
-      const a = (k / 12) * Math.PI * 2;
-      inner += `<circle class="km-spark" r="1.7" style="--dx:${(Math.cos(a) * 28).toFixed(1)}px;--dy:${(Math.sin(a) * 28).toFixed(1)}px;--c:${['#f5c842', '#fff3b0', '#e74c3c', '#2ecc71'][k % 4]}"/>`;
+    // پرتوهای خورشیدی پشت شهر + دو حلقهٔ موج + جرقه‌ها و نوارهای رنگی
+    let rays = '';
+    for (let k = 0; k < 12; k++) rays += `<path d="M-1.6,-7 L0,-34 L1.6,-7 Z" transform="rotate(${k * 30})"/>`;
+    let inner = `<circle class="km-burst-glow" r="26" fill="url(#kmRayG)"/><g class="km-sun"><g class="km-sun-in">${rays}</g></g><circle r="16" class="km-burst-ring"/><circle r="16" class="km-burst-ring km-burst-ring2"/>`;
+    const n = lite ? 10 : 18;
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2, d = 24 + (k % 3) * 7;
+      inner += `<circle class="km-spark" r="${k % 3 ? 1.3 : 1.9}" style="--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d).toFixed(1)}px;--c:${['#f5c842', '#fff3b0', '#e74c3c', '#2ecc71', '#5dade2'][k % 5]}"/>`;
+    }
+    if (!lite) {
+      for (let k = 0; k < 8; k++) {
+        const x = (k - 3.5) * 6;
+        inner += `<rect class="km-ribbon" x="${x.toFixed(1)}" y="-30" width="1.6" height="3.2" rx=".4" style="--c:${['#f5c842', '#e74c3c', '#fff3b0', '#2ecc71'][k % 4]};--dx:${((k % 2 ? 1 : -1) * (3 + k)).toFixed(1)}px;animation-delay:${(k * 0.06).toFixed(2)}s"/>`;
+      }
     }
     g.innerHTML = inner;
     fx.appendChild(g);
-    setTimeout(() => g.remove(), 1400);
+    setTimeout(() => g.remove(), 2200);
+  }
+
+  /* درفش سپاه بر دروازهٔ شهر برافراشته می‌شود و دو خیمهٔ اردو کنارش برپا می‌شود */
+  function plantCamp(i) {
+    const layer = q('#kmCamp');
+    if (!layer) return;
+    const s = STOPS[i];
+    const g = document.createElementNS(SVGNS, 'g');
+    g.setAttribute('class', 'km-camp');
+    g.setAttribute('transform', `translate(${(s.x + 10).toFixed(1)} ${(s.y - 3).toFixed(1)})`);
+    g.innerHTML = `<path class="km-camp-tent" d="M-3,8 L1,1.6 L5,8 Z"/><path class="km-camp-tent km-camp-tent2" d="M3,9 L6.6,3.4 L10.2,9 Z"/>
+      <line class="km-camp-pole" x1="0" y1="8" x2="0" y2="-16"/><circle class="km-pole-top" cx="0" cy="-16.6" r="1"/>
+      <g class="km-camp-flag"><path class="km-camp-banner" d="M0.4,-15.6 C4,-16.6 7.6,-14.2 11,-15 L8.6,-12.2 L11.2,-9.4 C7.6,-8.8 4,-11 0.4,-9.6 Z"/><circle class="km-camp-sun" cx="5" cy="-12.4" r="1.4"/></g>`;
+    layer.appendChild(g);
+  }
+
+  /* نشانهٔ مقصد: حلقه‌های تپنده روی شهر بعدی تا سپاه برسد */
+  function showTarget(i, on) {
+    const t = q('#kmTarget');
+    if (!t) return;
+    if (!on) { t.innerHTML = ''; return; }
+    const s = STOPS[i];
+    t.innerHTML = `<g transform="translate(${s.x} ${s.y})" class="km-target"><circle r="13" class="km-target-ring"/><circle r="13" class="km-target-ring km-target-ring2"/></g>`;
+  }
+  /* پیش‌نمایش مسیر: جاده از شهر مبدأ تا مقصد با نوری طلایی کشیده می‌شود */
+  function drawPreview(k) {
+    const pv = q('#kmPreview');
+    if (!pv || !ROADS[k]) return;
+    pv.setAttribute('d', ROADS[k]);
+    const L = pv.getTotalLength();
+    pv.classList.remove('is-ants', 'is-drawing');
+    pv.style.strokeDasharray = L + ' ' + L;
+    pv.style.strokeDashoffset = String(L);
+    void pv.getBoundingClientRect();
+    pv.classList.add('is-drawing');
+    pv.style.strokeDashoffset = '0';
+    later(() => { pv.classList.remove('is-drawing'); pv.style.strokeDasharray = ''; pv.style.strokeDashoffset = ''; pv.classList.add('is-ants'); }, 950);
+  }
+  function hidePreview() {
+    const pv = q('#kmPreview');
+    if (pv) { pv.classList.remove('is-ants', 'is-drawing'); pv.setAttribute('d', 'M0,0'); pv.style.strokeDasharray = ''; pv.style.strokeDashoffset = ''; }
   }
 
   /* ───────────── دوربین ───────────── */
@@ -432,6 +528,23 @@
       g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
       n.connect(f); f.connect(g); g.connect(bus(a)); n.start(t);
     }
+    // صدای باز شدن طومار: خش‌خش نرم کاغذ با فیلتر رونده
+    function whoosh(a, t) {
+      const n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      n.buffer = noiseBuf(a); f.type = 'bandpass'; f.Q.value = 0.9;
+      f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(2600, t + 0.5);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.14, t + 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.58);
+      n.connect(f); f.connect(g); g.connect(bus(a)); n.start(t, 0, 0.6);
+    }
+    // سنج بزرگ (گونگ) هنگام رسیدن به دروازه
+    function gong(a, t) {
+      [[98, 0.22], [147, 0.1], [196.6, 0.07], [263, 0.04]].forEach(([fq, v]) => {
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = 'sine'; o.frequency.value = fq;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+        o.connect(g); g.connect(bus(a)); o.start(t); o.stop(t + 2.3);
+      });
+    }
     // الگوی طبل رژه (هشتم‌ها): دووم . . دم دم . دم .
     const PATTERN = [1, 0, 0, 0.55, 0.65, 0, 0.55, 0];
     const EIGHTH = 0.2;
@@ -450,6 +563,7 @@
     }
     return {
       setOpts(o) { opts = o || null; },
+      unroll() { const a = ctx(); if (!a) return; try { whoosh(a, a.currentTime + 0.02); } catch (_) {} },
       start() {
         const a = ctx(); if (!a) return;
         try {
@@ -470,7 +584,7 @@
         try {
           const t = a.currentTime + 0.02;
           drum(a, t, 1); drum(a, t + 0.14, 0.7); drum(a, t + 0.28, 1);
-          cymbal(a, t + 0.28);
+          cymbal(a, t + 0.28); gong(a, t);
           horn(a, t + 0.3, final ? [[196, 0.25, 0], [247, 0.25, 0.26], [294, 0.7, 0.52]] : [[262, 0.22, 0], [330, 0.5, 0.24]]);
         } catch (_) {}
       }
@@ -483,41 +597,105 @@
       const path = q('#kmRoad' + k), done = q('#kmRoadDone' + k);
       if (!path) { resolve(); return; }
       const L = path.getTotalLength();
-      const dur = Math.min(4600, Math.max(2600, L * 13));
+      const dur = Math.min(4800, Math.max(2800, L * 13));
+      const Lend = L > 60 ? L - 13 : L;
       const army = q('#kmArmy');
       army.classList.remove('is-parked');
       army.classList.add('is-marching');
+      const fol = lite ? [] : FOLLOW.map((f, i) => q('#kmF' + i)).filter(Boolean);
+      fol.forEach((g) => { g.style.display = ''; g.classList.add('is-marching', 'is-in'); });
+      const km = DIST[k] || 0, trip = q('#kmTrip'), bot = q('#kmBarBot');
+      let lastKm = -1;
       const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
       const t0 = performance.now();
-      let lastPuff = 0;
+      let lastPuff = 0, frames = 0, slow = 0, prev = t0;
       camLast = 0;
+      const place = (g, pos, dy) => {
+        const p = path.getPointAtLength(pos), b = path.getPointAtLength(Math.min(L, pos + 2));
+        const right = b.x - p.x > -0.05;
+        g.setAttribute('transform', `translate(${p.x.toFixed(2)} ${(p.y + dy).toFixed(2)})`);
+        const f = g.__face || (g.__face = g.querySelector('.km-face'));
+        const want = right ? '' : 'scale(-1 1)';
+        if (f && g.__dir !== want) { g.__dir = want; f.setAttribute('transform', want); }
+      };
       const frame = (now) => {
         if (!root || root.hidden) { resolve(); return; }
+        // اگر دستگاه کند بود، جلوه‌های اضافه خاموش می‌شوند تا تاخت روان بماند
+        if (!lite && frames < 40) { frames++; if (now - prev > 40) slow++; if (slow > 10) goLite(); }
+        prev = now;
         const t = Math.min(1, (now - t0) / dur), e = ease(t);
-        const pos = L * e;
+        // سپاه پشت دروازهٔ شهر می‌ایستد، نه روی نشانهٔ شهر
+        const pos = Lend * e;
         const p = path.getPointAtLength(pos);
         const a = path.getPointAtLength(Math.max(0, pos - 2)), b = path.getPointAtLength(Math.min(L, pos + 2));
         placeArmy(p.x, p.y + 1.5, b.x - a.x > 0.05);
-        done.style.strokeDashoffset = String(L * (1 - e));
+        if (!lite) FOLLOW.forEach((f, i) => { if (fol[i]) place(fol[i], Math.max(0, pos - f.lag), 1.5 + (i % 2 ? -1.6 : 1.4)); });
+        done.style.strokeDashoffset = String(L - pos);
         if (now - lastPuff > 70 && t > 0.02 && t < 0.97) { lastPuff = now; puff(p.x - (b.x - a.x) * 3, p.y - (b.y - a.y) * 3, b.x - a.x > 0.05 ? -1 : 1); }
-        camEase(camTarget(p.x, p.y, 1.9), now, 240);
+        // دوربین کمی جلوتر از سپاه را نگاه می‌کند و وسط راه عقب می‌کشد تا وسعت راه دیده شود
+        const ah = path.getPointAtLength(Math.min(L, pos + 16));
+        const zoom = 2.05 - 0.38 * Math.sin(Math.PI * e);
+        camEase(camTarget(p.x + (ah.x - p.x) * 0.6, p.y + (ah.y - p.y) * 0.6, zoom), now, 260);
+        const kmNow = Math.round((km * e) / 10) * 10;
+        if (kmNow !== lastKm) {
+          lastKm = kmNow;
+          if (bot) bot.textContent = `پیموده: ${fa(kmNow)} از ${fa(km)} کیلومتر`;
+          if (trip) trip.style.transform = `scaleX(${e.toFixed(3)})`;
+        }
         if (t < 1) raf = requestAnimationFrame(frame);
         else { army.classList.remove('is-marching'); resolve(); }
       };
       raf = requestAnimationFrame(frame);
     });
   }
+  function goLite() {
+    lite = true;
+    if (root) root.classList.add('km-lite');
+    FOLLOW.forEach((f, i) => { const g = q('#kmF' + i); if (g) { g.style.display = 'none'; g.classList.remove('is-marching', 'is-in'); } });
+  }
+  function hideFollowers() {
+    FOLLOW.forEach((f, i) => { const g = root && q('#kmF' + i); if (g) { g.style.display = 'none'; g.classList.remove('is-marching', 'is-in'); } });
+  }
 
-  function showArrival(to) {
+  function arriveText(to, from) {
+    const s = STOPS[to];
+    const k = Math.min(from, to);
+    const km = (from >= 0 && from !== to) ? DIST[k] : 0;
+    const main = s.final ? '⚔️ سپاه به میدان نبرد پایانی رسید!' : `🚩 سپاه به دروازه‌های ${s.name} رسید!`;
+    const sub = km ? `نزدیک ${fa(km)} کیلومتر راه — حدود ${fa(Math.round(km / 6))} فرسنگ` : s.epi;
+    return [main, sub];
+  }
+
+  function showArrival(to, from) {
     const s = STOPS[to];
     const g = q('#kmStop' + to);
     if (g) { g.classList.add('is-unlocking'); later(() => g.classList.remove('is-unlocking'), 1300); }
-    burst(s.x, s.y, s.final);
+    showTarget(to, false);
+    hidePreview();
+    if (!reduced()) burst(s.x, s.y, s.final);
+    if (!q('#kmCamp').childNodes.length) plantCamp(to);
     audio.arrive(!!s.final);
+    const [main, sub] = arriveText(to, from == null ? -1 : from);
+    q('#kmArriveMain').textContent = main;
+    q('#kmArriveSub').textContent = sub;
     const ban = q('#kmArrive');
-    ban.textContent = s.final ? '⚔️ سپاه به میدان نبرد پایانی رسید!' : `🚩 سپاه به ${s.name} رسید!`;
     ban.classList.remove('show'); void ban.offsetWidth; ban.classList.add('show');
+    const st = q('#kmStage');
+    if (!reduced()) { st.classList.remove('is-shake'); void st.offsetWidth; st.classList.add('is-shake'); later(() => st.classList.remove('is-shake'), 600); }
   }
+
+  /* کارت آغاز فصل و نوارهای سینمایی */
+  function setCard(to, from) {
+    const s = STOPS[to];
+    q('#kmCardKicker').textContent = s.final ? 'منزل آخر' : `منزل ${ORD[to] || fa(to + 1)} از ${fa(STOPS.length)}`;
+    q('#kmCardName').textContent = s.name;
+    q('#kmCardEpi').textContent = s.epi || '';
+    q('#kmBarTop').textContent = (from >= 0 && from !== to) ? `از ${STOPS[from].name} تا ${s.name}` : s.name;
+    const k = Math.min(from, to), km = (from >= 0 && from !== to) ? DIST[k] : 0;
+    q('#kmBarBot').textContent = km ? `پیموده: ${fa(0)} از ${fa(km)} کیلومتر` : (s.epi || '');
+    q('#kmTrip').style.transform = 'scaleX(0)';
+  }
+  function setPhase(name, on) { if (root) root.classList.toggle(name, !!on); }
 
   function open(title, caption) {
     ensureRoot();
@@ -528,6 +706,16 @@
     q('#kmArrive').classList.remove('show');
     q('#kmPuffs').innerHTML = '';
     q('#kmFx').innerHTML = '';
+    q('#kmCamp').innerHTML = '';
+    showTarget(0, false);
+    hidePreview();
+    hideFollowers();
+    q('#kmStage').classList.remove('is-shake');
+    lite = lite || lowPower();
+    root.classList.toggle('km-lite', lite);
+    root.classList.toggle('km-calm', reduced());
+    ['km-cine', 'km-unroll', 'km-unrolled', 'km-carding'].forEach((c) => root.classList.remove(c));
+    q('#kmGo').classList.remove('is-counting');
     cam = [0, 0, 1]; applyCam();
     root.hidden = false;
     document.body.classList.add('km-open');
@@ -539,7 +727,8 @@
     clearAll();
     audio.stop();
     busy = false;
-    root.classList.remove('show');
+    root.classList.remove('show', 'km-cine', 'km-unroll', 'km-unrolled', 'km-carding');
+    hideFollowers();
     root.hidden = true;
     document.body.classList.remove('km-open');
     const f = finish; finish = null;
@@ -550,20 +739,23 @@
   let skipTo = null;
   function skip() { if (skipTo) skipTo(); else close(); }
 
-  function arrivedUI(to, conquered) {
+  function arrivedUI(to, conquered, atGate) {
     busy = false;
     skipTo = null;
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
     paintState(to, conquered, to);
-    parkAt(to);
+    if (atGate) q('#kmArmy').classList.add('is-parked'); else parkAt(to);
     cam = [0, 0, 1]; applyCam();
     q('#kmSkip').hidden = true;
     const go = q('#kmGo');
     go.hidden = false;
     go.textContent = STOPS[to].final ? '⚔️ آغاز نبرد پایانی' : `⚔️ ورود به ${STOPS[to].name}`;
     go.focus({ preventScroll: true });
-    // اگر بازیکن دکمه را نزند، پس از چند ثانیه خودکار وارد شهر می‌شود
+    setPhase('km-cine', false);
+    hideFollowers();
+    // اگر بازیکن دکمه را نزند، پس از چند ثانیه خودکار وارد شهر می‌شود؛ نوار زیر دکمه زمان باقی‌مانده را نشان می‌دهد
+    go.classList.remove('is-counting'); void go.offsetWidth; go.classList.add('is-counting');
     later(close, 6500);
   }
 
@@ -582,31 +774,56 @@
     const destG = q('#kmStop' + to);
     destG.classList.add('is-locked'); destG.classList.remove('is-current');
     parkAt(from);
+    setCard(to, from);
     q('#kmSkip').focus({ preventScroll: true });
     busy = true;
     return new Promise((resolve) => {
       finish = resolve;
-      skipTo = () => { if (busy) { audio.stop(); arrivedUI(to, conquered); showArrival(to); } else close(); };
+      skipTo = () => { if (busy) { audio.stop(); setPhase('km-carding', false); setPhase('km-unroll', false); setPhase('km-unrolled', true); arrivedUI(to, conquered); showArrival(to, from); } else close(); };
       if (reduced() || from === to || from < 0) {
         // بدون حرکت: سپاه مستقیم در مقصد ظاهر می‌شود
-        later(() => { if (!busy) return; arrivedUI(to, conquered); showArrival(to); }, 350);
+        setPhase('km-unrolled', true);
+        later(() => { if (!busy) return; arrivedUI(to, conquered); showArrival(to, from); }, 350);
         return;
       }
       const k = Math.min(from, to);
+      const wait = (ms) => new Promise((r) => later(r, ms));
+      // ۱) طومار نقشه باز می‌شود و کارت منزل نمایش داده می‌شود
+      setPhase('km-carding', true);
       later(async () => {
         if (!busy) return;
+        setPhase('km-unroll', true);
+        audio.unroll();
+        await wait(650);
+        if (!busy) return;
+        setPhase('km-unrolled', true);
+        // ۲) مسیر با نور طلایی کشیده می‌شود و مقصد می‌تپد
+        drawPreview(k);
+        showTarget(to, true);
+        await wait(650);
+        if (!busy) return;
+        setPhase('km-carding', false);
+        setPhase('km-cine', true);
+        // ۳) دوربین روی سپاه فرود می‌آید و کرنای حرکت نواخته می‌شود
         const s = STOPS[from];
-        await camTo(camTarget(s.x, s.y, 1.9), 700);
+        await camTo(camTarget(s.x, s.y, 2.05), 800);
         if (!busy) return;
         audio.start();
         await marchLeg(k);
         if (!busy) return;
         audio.stop();
-        showArrival(to);
-        await camTo([0, 0, 1], 700);
+        // ۴) رسیدن: دوربین روی دروازه نزدیک می‌شود، پرتوها و درفش برافراشته
+        const d = STOPS[to];
+        hideFollowers();
+        await camTo(camTarget(d.x, d.y, 2.45), 420);
         if (!busy) return;
-        arrivedUI(to, conquered);
-      }, 450);
+        showArrival(to, from);
+        await wait(1100);
+        if (!busy) return;
+        await camTo([0, 0, 1], 800);
+        if (!busy) return;
+        arrivedUI(to, conquered, true);
+      }, 200);
     });
   }
 
@@ -621,6 +838,9 @@
     open('🐎 مسیر لشکرکشی', `${fa(n)} شهر از ${fa(STOPS.length)} شهر فتح شده است. سپاه اکنون در ${STOPS[i].name} است: ${STOPS[i].fact}`);
     paintState(i, conquered, i);
     parkAt(i);
+    setCard(i, -1);
+    setPhase('km-unrolled', true);
+    if (i > 0) plantCamp(i);
     q('#kmSkip').hidden = true;
     const go = q('#kmGo');
     go.hidden = false;
