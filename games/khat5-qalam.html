@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- hakim-csp:start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss: blob:; manifest-src 'self'; worker-src 'self' blob:">
+<!-- hakim-csp:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b3a1e">
+<meta name="description" content="قلمستان — کارگاه تعاملی خط تحریری نستعلیق پایهٔ پنجم: سرمشق‌های کتاب، پررنگ کردن با انگشت یا قلم، نوشتن مانند سرمشق، دفتر مشق، برگهٔ مشق چاپی و تابلوی خط.">
+<title>قلمستان | کارگاه خط تحریری نستعلیق پایهٔ پنجم</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<!-- hakim-core:start -->
+<link rel="stylesheet" href="../css/a11y.css">
+<!-- hakim-core:end -->
+<link rel="stylesheet" href="khat5-qalam/style.css">
+<link rel="stylesheet" href="../css/hakim-worlds.css">
+<link rel="stylesheet" href="../css/hakim-cert.css">
+<!-- hakim-meta:start -->
+<link rel="canonical" href="https://hakimistan.ir/games/khat5-qalam.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حکیمستان">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="قلمستان | کارگاه خط تحریری نستعلیق پایهٔ پنجم">
+<meta property="og:description" content="قلمستان — کارگاه تعاملی خط تحریری نستعلیق پایهٔ پنجم: سرمشق‌های کتاب، پررنگ کردن با انگشت یا قلم، نوشتن مانند سرمشق، دفتر مشق، برگهٔ مشق چاپی و تابلوی خط.">
+<meta property="og:url" content="https://hakimistan.ir/games/khat5-qalam.html">
+<meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="قلمستان | کارگاه خط تحریری نستعلیق پایهٔ پنجم">
+<meta name="twitter:description" content="قلمستان — کارگاه تعاملی خط تحریری نستعلیق پایهٔ پنجم: سرمشق‌های کتاب، پررنگ کردن با انگشت یا قلم، نوشتن مانند سرمشق، دفتر مشق، برگهٔ مشق چاپی و تابلوی خط.">
+<meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
+<!-- hakim-meta:end -->
+</head>
+<body data-world="qalam">
+<a class="skip-link" href="#main">پرش به محتوای بازی</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge" aria-hidden="true">✒️</span>
+      <span class="brand-text">
+        <h1 style="margin:0;font-size:1.05rem;line-height:1.3;font-weight:900">قلمستان</h1>
+        <small>خط تحریری پایهٔ پنجم — سامانهٔ حکیمستان</small>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="ابزارها و ناوبری بازی">
+      <a class="top-link" href="../index.html">← بازگشت به لابی</a>
+      <button type="button" id="mapNavBtn">🗺️ درس‌ها</button>
+      <button type="button" id="bookNavBtn">📒 دفتر مشق</button>
+      <button type="button" id="sheetNavBtn">🖨️ برگهٔ مشق</button>
+      <button type="button" id="certNavBtn">🏆 گواهی‌نامه</button>
+      <button type="button" id="soundBtn" aria-pressed="false">🔇 صدا: خاموش</button>
+      <button type="button" id="helpBtn" aria-label="راهنمای قلمستان">؟ راهنما</button>
+    </nav>
+  </div>
+</header>
+
+<div class="status-strip" role="region" aria-label="وضعیت امتیاز و ذخیره">
+  <div class="hud-pills">
+    <span class="hud-pill" id="hudStars">⭐ ۰ / ۵۷</span>
+    <span class="hud-pill" id="hudXp">💎 ۰ امتیاز</span>
+    <span class="hud-pill" id="hudDays">📅 ۰ روز تمرین</span>
+  </div>
+  <span id="saveStatus" role="status">ذخیرهٔ خودکار روی این دستگاه فعال است</span>
+</div>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site-footer">
+  طراحی و توسعه: مهدی شریفیان — سامانهٔ آموزشی حکیمستان — بر پایهٔ «کتاب کار آموزش خط تحریری پایهٔ پنجم»
+</footer>
+
+<dialog id="helpDialog" aria-labelledby="helpDialogTitle">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+    <h2 id="helpDialogTitle" style="margin:0;font-size:1.15rem">راهنمای «قلمستان»</h2>
+    <button type="button" id="closeHelpBtn" aria-label="بستن راهنما">✕</button>
+  </div>
+  <p>قلمستان درست به روش کتاب خط تحریری پیش می‌رود: <b>۱) مشق نظری</b> — به سرمشق خوب نگاه کن؛ <b>۲) پررنگ کردن</b> — کلمه‌های کم‌رنگ را با انگشت، قلم لمسی یا موس پررنگ کن؛ <b>۳) مانند سرمشق بنویس</b> — در سطر خالی خودت بنویس.</p>
+  <p>هر نوشته‌ات در <b>«📒 دفتر مشق»</b> می‌ماند تا خطت را با خط روزهای قبل خودت مقایسه کنی. با <b>«🖨️ برگهٔ مشق»</b> سرمشق هر درس را چاپ کن و با مداد روی کاغذ تمرین کن.</p>
+</dialog>
+
+<script src="../hakim-core.js"></script>
+<script src="../js/hakim-companion.js"></script>
+<script src="../js/hakim-worlds.js"></script>
+<script src="../js/hakim-logo.js"></script>
+<script src="../js/hakim-cert.js"></script>
+<script src="khat5-qalam/data.js"></script>
+<script src="khat5-qalam/app.js"></script>
+<!-- hakim-core:start -->
+<script src="../js/hakim-read-aloud.js" defer></script>
+<script src="../js/hakim-security.js" defer></script>
+<script src="../js/hakim-a11y.js" defer></script>
+<script src="../js/hakim-sw-register.js" defer></script>
+<!-- hakim-core:end -->
+</body>
+</html>
