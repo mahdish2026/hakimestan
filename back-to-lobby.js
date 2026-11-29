@@ -220,6 +220,8 @@
     return found;
   }
 
+  var LANDMARKS = 'main, nav, header, footer, aside, form, section[aria-label], section[aria-labelledby], [role="main"], [role="navigation"], [role="banner"], [role="contentinfo"], [role="complementary"], [role="region"], [role="dialog"], dialog';
+
   function buildLobbyButton() {
     var btn = document.createElement('a');
     btn.href = LOBBY_URL;
@@ -262,8 +264,12 @@
       var cs = window.getComputedStyle(target);
       lobbyBtn.style.marginTop = (parseFloat(cs.marginBottom) || 10) + 'px';
 
-      if (cs.display.indexOf('block') !== -1 || cs.display.indexOf('flex') !== -1) {
-        var wrapper = document.createElement('div');
+      /* اگر دکمهٔ هدف بیرون از هر نشانهٔ صفحه (main/nav/...) باشد، دکمهٔ لابی درون nav می‌رود
+         تا صفحه‌خوان آن را در یک ناحیهٔ مشخص پیدا کند */
+      var outside = !(target.closest && target.closest(LANDMARKS));
+      if (outside || cs.display.indexOf('block') !== -1 || cs.display.indexOf('flex') !== -1) {
+        var wrapper = document.createElement(outside ? 'nav' : 'div');
+        if (outside) wrapper.setAttribute('aria-label', 'بازگشت به لابی حکیمستان');
         wrapper.style.cssText = 'display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%';
         wrapper.appendChild(lobbyBtn);
         if (target.nextSibling) {

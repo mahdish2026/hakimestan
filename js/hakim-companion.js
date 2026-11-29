@@ -155,9 +155,11 @@
     try {
       var host = document.getElementById('hkCompanion');
       if (!host) {
-        host = document.createElement('div');
+        // نشانهٔ «مکمل»: پیام‌های حکیم ناحیه‌ای جدا از محتوای بازی است
+        host = document.createElement('aside');
         host.id = 'hkCompanion';
         host.className = 'hk-companion';
+        host.setAttribute('aria-label', 'حکیم، همراه تو');
         document.body.appendChild(host);
       }
       h.init({ container: host, name: opts.name || 'دوست من', font: false, autoHideMs: 5200 });

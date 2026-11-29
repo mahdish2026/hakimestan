@@ -455,6 +455,86 @@
     return count;
   }
 
+  /* ── «برچسب در نام» (WCAG 2.5.3): نام دکمه باید متن دیدنی‌اش را در بر داشته باشد ──
+     کاربرانی که با فرمان صوتی کار می‌کنند همان متنی را می‌گویند که روی دکمه می‌بینند؛
+     اگر aria-label آن متن را نداشته باشد، فرمان کار نمی‌کند. اینجا متن دیدنی به ابتدای
+     برچسب افزوده می‌شود و برای کارت‌های بزرگ (عنوان + توضیح) خودِ محتوا نام می‌شود. */
+  var LIN_SELECTOR = 'button[aria-label], a[aria-label], summary[aria-label], [role="button"][aria-label], [role="link"][aria-label], [role="tab"][aria-label], [role="menuitem"][aria-label], [role="checkbox"][aria-label], [role="switch"][aria-label], [role="radio"][aria-label], [role="option"][aria-label]';
+  function linHiddenBox(c, cs) {
+    if (cs.display === 'none' || cs.visibility === 'hidden') return true;
+    // متن مخصوص صفحه‌خوان (sr-only) روی صفحه دیده نمی‌شود
+    return c.clientWidth <= 1 && c.clientHeight <= 1 && cs.position === 'absolute' && cs.overflow === 'hidden';
+  }
+  /* متنی که روی صفحه دیده می‌شود (حتی aria-hidden)، بی‌فاصله میان عنصرها — همان روشی که ابزارهای سنجش به کار می‌برند */
+  function linScreenText(n) {
+    var out = '';
+    for (var c = n.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { out += c.nodeValue; continue; }
+      if (c.nodeType !== 1) continue;
+      if (c.tagName === 'BR') { out += ' '; continue; }
+      if (/^(SCRIPT|STYLE|TEMPLATE|INPUT|SELECT|TEXTAREA)$/.test(c.tagName) || c.hidden) continue;
+      if (linHiddenBox(c, window.getComputedStyle(c))) continue;
+      out += linScreenText(c);
+    }
+    return out;
+  }
+  /* متنی که صفحه‌خوان از محتوا می‌خواند (بدون aria-hidden)، با فاصله میان عنصرها */
+  function linSpokenText(n) {
+    var out = '';
+    for (var c = n.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { out += c.nodeValue; continue; }
+      if (c.nodeType !== 1) continue;
+      if (/^(SCRIPT|STYLE|TEMPLATE|INPUT|SELECT|TEXTAREA|SVG|svg|IMG)$/.test(c.tagName) || c.hidden || c.getAttribute('aria-hidden') === 'true') continue;
+      if (linHiddenBox(c, window.getComputedStyle(c))) continue;
+      out += ' ' + linSpokenText(c) + ' ';
+    }
+    return out;
+  }
+  function linWords(s) {
+    var t = String(s || '');
+    if (t.normalize) t = t.normalize('NFKD');
+    return t.replace(/\([^()]*\)/g, ' ').replace(EMOJI_RE, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .toLowerCase().split(/\s+/).filter(Boolean);
+  }
+  function linContains(words, inWords) {
+    if (!words.length) return true;
+    for (var i = 0; i + words.length <= inWords.length; i++) {
+      var ok = true;
+      for (var j = 0; j < words.length; j++) if (inWords[i + j] !== words[j]) { ok = false; break; }
+      if (ok) return true;
+    }
+    return false;
+  }
+  function alignLabelInName(root) {
+    var els = queryAll(root, LIN_SELECTOR);
+    // اگر متنِ درون یک دکمه عوض شده باشد، خودِ دکمه (نیای ریشه) هم باید بازبینی شود
+    var up = root && root.nodeType === 1 && root.parentElement && root.parentElement.closest ? root.parentElement.closest(LIN_SELECTOR) : null;
+    if (up && els.indexOf(up) < 0) els.push(up);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.closest && el.closest('#a11y-toolbar')) continue;
+      var current = el.getAttribute('aria-label') || '';
+      // اگر برنامهٔ صفحه برچسب را عوض کرده باشد، برچسب تازه پایهٔ کار است
+      var mine = el.getAttribute('data-a11y-lin');
+      var base = (mine !== null && mine === current) ? (el.getAttribute('data-a11y-lin-base') || current) : current;
+      var screen = linWords(linScreenText(el));
+      if (!screen.length || linContains(screen, linWords(base))) {
+        if (current !== base) { el.setAttribute('aria-label', base); el.setAttribute('data-a11y-lin', base); }
+        continue;
+      }
+      var spokenRaw = linSpokenText(el).replace(EMOJI_RE, ' ').replace(/\s+/g, ' ').trim();
+      var spoken = linWords(spokenRaw);
+      var many = el.querySelectorAll('*').length > 0 && (spokenRaw.length > 40 || screen.length !== spoken.length || !linContains(spoken, screen));
+      var want;
+      if (many && spoken.join('').length >= 2) want = null;   // کارت چندبخشی: خود محتوا نام کامل است
+      else if (spoken.length) want = spokenRaw + '، ' + base;  // دکمهٔ کوتاه: متن دیدنی در ابتدای نام
+      else continue;
+      el.setAttribute('data-a11y-lin-base', base);
+      if (want === null) { el.removeAttribute('aria-label'); el.setAttribute('data-a11y-lin', ''); }
+      else { el.setAttribute('aria-label', want); el.setAttribute('data-a11y-lin', want); }
+    }
+  }
+
   /* ── برچسب‌گذاری فیلدهای فرم ────────────────────────────── */
   var FIELD_LABELS = {
     name: 'نام',
@@ -711,6 +791,15 @@
     body.insertBefore(link, body.firstChild);
   }
 
+  /* سرصفحه‌ای که درون ناحیهٔ اصلی افتاده دیگر «بنر» سطح بالا نیست؛ گروهی از همان ناحیه است */
+  function demoteInnerBanners(host) {
+    var hs = host.querySelectorAll('header:not([role])');
+    for (var i = 0; i < hs.length; i++) {
+      if (hs[i].parentElement && hs[i].parentElement.closest('article, aside, main, nav, section, dialog, [role="dialog"]')) continue;
+      hs[i].setAttribute('role', 'group');
+    }
+  }
+
   function ensureLandmarks() {
     if (document.querySelector('main, [role="main"]')) return;
     if (!document.body) return;
@@ -720,6 +809,7 @@
     if (byId) {
       byId.setAttribute('role', 'main');
       byId.setAttribute('aria-label', pageTitle());
+      demoteInnerBanners(byId);
       return;
     }
 
@@ -742,6 +832,7 @@
     if (best && bestSize > 40) {
       best.setAttribute('role', 'main');
       if (!best.hasAttribute('aria-label')) best.setAttribute('aria-label', pageTitle());
+      demoteInnerBanners(best);
     }
 
     // ۳) پیوندهای پراکنده در یک ظرف → ناوبری
@@ -1243,6 +1334,7 @@
       labelFormFields(root);
       hideDecorativeIcons(root);
       enlargeHitTargets(root);
+      alignLabelInName(root);
     } catch (e) {
       if (DEBUG) console.error('[a11y] خطا در اجرا:', e);
     }
@@ -1274,7 +1366,11 @@
           if (record.target !== document.body && record.target !== document.documentElement) addRoot(record.target);
           return;
         }
-        for (var i = 0; i < record.addedNodes.length; i++) addRoot(record.addedNodes[i]);
+        for (var i = 0; i < record.addedNodes.length; i++) {
+          var added = record.addedNodes[i];
+          // تغییر متن (textContent) گرهٔ متنی می‌افزاید؛ والدش بازبینی می‌شود
+          addRoot(added.nodeType === 3 ? record.target : added);
+        }
       });
       if (!pending.length) return;
       clearTimeout(timer);
