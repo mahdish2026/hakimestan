@@ -13,6 +13,8 @@ const guideOk = (game, html) => {
   const clip = fs.readFileSync(path.join(__dirname, '../games/audio/guide-' + game + '.mp3'));
   assert.ok(clip.subarray(0, 3).toString() === 'ID3' && clip.length > 50000, game + ': male Hakim guide audio file missing or invalid');
   assert.ok(html.includes('audio.src="audio/guide-' + game + '.mp3"'), game + ': guide player must point at its MP3 file');
+  const playerAt = html.indexOf('<audio id="hakimGuideAudio"'), loaderAt = html.indexOf('audio.src="audio/guide-' + game + '.mp3"');
+  assert.ok(loaderAt > playerAt || /DOMContentLoaded/.test(html.slice(Math.max(0, loaderAt - 300), loaderAt + 300)), game + ': guide loader must run after the <audio> player exists (it sat in <head> in math-fasl2 and the player stayed silent)');
   assert.ok(fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8').includes("'./games/audio/guide-" + game + ".mp3'"), game + ': sw must prefetch the guide for offline use');
 };
 guideOk('math-fasl2', faslHtml);

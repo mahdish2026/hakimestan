@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>(function(){const audio=document.getElementById("hakimGuideAudio");if(audio){audio.preload="none";audio.src="audio/guide-math-fasl2.mp3";}})();</script>
+<script>(function(){function wire(){const audio=document.getElementById("hakimGuideAudio");if(audio&&!audio.getAttribute("src")){audio.preload="none";audio.src="audio/guide-math-fasl2.mp3";}}if(document.getElementById("hakimGuideAudio"))wire();else document.addEventListener("DOMContentLoaded",wire);})();</script>
 <!-- hakim-core:start -->
 <link rel="stylesheet" href="../css/a11y.css">
 <!-- hakim-core:end -->

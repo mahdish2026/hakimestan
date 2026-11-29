@@ -318,6 +318,12 @@ html[data-theme="night"] .month-tag { color: var(--primary-2); }
 
 @media (max-width: 780px) {
   .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* سربرگ چسبان در موبایل: یک ردیف افقیِ قابل کشیدن به‌جای چند ردیف دکمه */
+  .top-nav { flex-wrap: nowrap; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 2px;
+    -webkit-mask-image: linear-gradient(to left, #000 88%, transparent); mask-image: linear-gradient(to left, #000 88%, transparent); }
+  .top-nav::-webkit-scrollbar { display: none; }
+  .top-nav > * { flex: none; white-space: nowrap; }
+  .top-link { min-height: 40px; padding: 6px 11px; }
 }
 @media (max-width: 390px) {
   .topbar-inner, main#main { padding-inline: 10px; }
