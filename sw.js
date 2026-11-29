@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.142';
+const VERSION = 'hakim-v1.5.143';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -130,6 +130,7 @@ const PREFETCH_PAGES = [
   './games/kohan-diyar/march.js',
   './games/kohan-diyar/march.css',
   './games/kohan-diyar/atlas.css',
+  './games/kohan-diyar/kohan-art.css',
   './games/hakim-quest.html',
   './games/hakim-cards.html',
   './games/hakim-treasure.html',
@@ -300,6 +301,11 @@ const EXTRACTED_IMAGES = [
   './assets/img/games-kohan-diyar-art-2.png',
   './assets/img/games-kohan-diyar-art-3.png',
   './assets/img/games-kohan-diyar-art-4.png',
+  './assets/img/kohan-hero.webp',
+  './assets/img/kohan-cmd-abumuslim.webp',
+  './assets/img/kohan-cmd-nizam.webp',
+  './assets/img/kohan-cmd-yaghub.webp',
+  './assets/img/kohan-cmd-nasir.webp',
   './assets/img/games-math-time-mission-art.jpeg',
   './assets/img/mission-time-history-sundial.jpg',
   './assets/img/mission-time-history-waterclock.jpg',

@@ -67,26 +67,56 @@
     return out;
   }
 
-  /* ───────────── سپاه (درفش + سه سوار) ───────────── */
-  /* سوار و اسب با SVG (مستقل از فونت ایموجی)؛ رو به راست، مبدأ = زیر سم‌ها */
+  /* ───────────── سوار و اسب (چهارنعل واقعی) ───────────── */
+  /* اسب با پاهای دومفصلی (ران + ساق) که با الگوی «چهارنعل» چهارضربی حرکت می‌کنند:
+     دو پای عقب پشت سر هم زمین را می‌زنند، بعد دو پای جلو، سپس لحظهٔ پرواز.
+     سر و گردن هم‌زمان با گام بالا و پایین می‌رود، دم و یال در باد موج می‌خورند،
+     سوار جلو خم شده و تکان‌ها را با بدنش می‌گیرد و شنلش پشت سرش می‌رقصد.
+     طراحی در مقیاس ×۴ و سپس کوچک‌سازی؛ مبدأ = زیر سم‌ها، رو به راست. */
+  function leg(cls, x, y, far, front) {
+    // ران از مفصل شانه/لگن، ساق از زانو/مچ؛ هر دو حول مفصل خودشان می‌چرخند
+    const thigh = front
+      ? '<path class="kh-limb" d="M-3.4,-2 C-3.8,4 -2.6,10 -1.6,14 L1.8,14 C2.6,9 3.2,3 3.2,-2 Z"/>'
+      : '<path class="kh-limb" d="M-4.6,-3 C-5.2,4 -3,9 -0.6,13.6 L2.4,13 C2.2,8 3.6,3 4.2,-3 Z"/>';
+    const shin = '<path class="kh-limb" d="M-1.3,0 L-1.1,11.2 L1.1,11.2 L1.4,0 Z"/><path class="kh-hoof" d="M-1.8,11 L2,11 L2.8,13.4 L-1.9,13.4 Z"/>';
+    return `<g transform="translate(${x} ${y})" class="${far ? 'kh-far' : ''}"><g class="kh-thigh ${cls}">${thigh}<g transform="translate(0.2 13.6)"><g class="kh-shin ${cls}s">${shin}</g></g></g></g>`;
+  }
   function horseman(cls, dx, dy, sc, lance, extra) {
     return `<g class="km-rider ${cls}" transform="translate(${dx} ${dy}) scale(${sc})"><g class="km-bob">
-      <path class="km-tail" d="M-6.2,-8.6 C-9,-8.4 -10,-6 -9.6,-3.4 C-8.6,-5.2 -7.6,-6.4 -6,-6.8 Z"/>
-      <line class="km-leg km-leg-b1" x1="-4.6" y1="-6.5" x2="-5.4" y2="0"/>
-      <line class="km-leg km-leg-f1" x1="3.6" y1="-6.5" x2="4.4" y2="0"/>
-      <ellipse class="km-horse-body" cx="-0.6" cy="-8.2" rx="6.2" ry="3.1"/>
-      <path class="km-horse-body" d="M3.2,-10.2 L6.4,-15.6 L8.6,-14.8 L6.6,-8.6 Z"/>
-      <path class="km-horse-body" d="M6.2,-15.8 C7.4,-16.8 9.4,-15.6 10.8,-13.6 C11.1,-13 10.6,-12.4 10,-12.6 L7.2,-13.4 Z"/>
-      <path class="km-mane" d="M3.4,-10.6 L6,-15.9 L6.9,-15.8 L4.6,-10.2 Z"/>
-      <path class="km-horse-body" d="M6.4,-16 L6.9,-17.6 L7.6,-15.9 Z"/>
-      <line class="km-leg km-leg-b2" x1="-3.4" y1="-6.5" x2="-2.8" y2="0"/>
-      <line class="km-leg km-leg-f2" x1="2.4" y1="-6.5" x2="1.8" y2="0"/>
-      <path class="km-saddle" d="M-2.6,-11.1 L1.6,-11.1 L1.2,-8.8 L-2.2,-8.8 Z"/>
-      <path class="km-cloak" d="M-0.8,-11 L-4.2,-10.2 L-1.2,-15.6 Z"/>
-      <path class="km-tunic" d="M-1.6,-10.8 L1.2,-10.8 L0.9,-15.6 L-0.9,-15.6 Z"/>
-      <circle class="km-face-skin" cx="0" cy="-17" r="1.5"/>
-      <path class="km-helmet" d="M-1.6,-17.1 C-1.5,-19 1.5,-19 1.6,-17.1 Z M0,-19.6 L-0.4,-18.6 L0.4,-18.6 Z"/>
-      ${lance ? '<line class="km-lance" x1="-3" y1="-9.5" x2="5.5" y2="-24"/><path class="km-lance-tip" d="M5.5,-24 L6.6,-26.6 L4.6,-24.6 Z"/>' : ''}
+      <g transform="scale(.25)">
+        <g class="kh-horse">
+          ${leg('kh-hf2', 9.5, -28, true, true)}
+          ${leg('kh-hh2', -18.5, -29, true, false)}
+          <g class="kh-tail"><path class="kh-mane" d="M-23,-37 C-30,-38 -35,-33 -38,-25 C-39.5,-21 -38,-17 -36.5,-15 C-35.6,-21 -32,-27 -24,-31 Z"/></g>
+          <path class="kh-body" d="M-25,-34 C-25,-42 -16,-44.5 -5,-42.5 C4,-41 10,-42.8 15,-41 C21.5,-38.5 22.5,-29.5 16.5,-25.8 C7,-22.4 -7,-23.2 -15.5,-24.2 C-23.5,-25 -25.6,-29 -25,-34 Z"/>
+          <path class="kh-shade" d="M-23,-28 C-14,-24.6 4,-24 16,-26.6 C12,-23.4 -6,-22.8 -15.5,-24.2 C-20,-24.8 -22.4,-26 -23,-28 Z"/>
+          <path class="kh-shine" d="M-18,-40.6 C-10,-42.8 2,-41.4 9,-41.2" />
+          <g class="kh-neck">
+            <path class="kh-body" d="M8.5,-40.5 C12,-50 16.6,-57 21.6,-61.4 L27,-58.6 C26.4,-51.6 24.6,-43 20.6,-33 C16,-33.4 11,-36 8.5,-40.5 Z"/>
+            <path class="kh-body" d="M20.6,-62.2 C24,-65.4 30.6,-63.2 37.4,-55.6 C38.9,-53.6 37.6,-51.2 35.2,-51.8 L27.4,-53.6 C24.6,-54.6 21.6,-57.4 20.6,-62.2 Z"/>
+            <path class="kh-body" d="M21.6,-61.6 L22.4,-67.2 L25,-62 Z"/>
+            <path class="kh-mane kh-mane-flow" d="M9,-41.4 C12.4,-50.6 17,-57.8 22,-62.4 L19.2,-55.8 C17,-52 13.4,-47 12.6,-39.6 Z"/>
+            <circle class="kh-eye" cx="27.4" cy="-58.4" r="1.05"/>
+            <path class="kh-rein" d="M34,-53.4 C26,-50 14,-48 5,-47.6"/>
+          </g>
+          <path class="kh-cloth" d="M-10.8,-43.6 L4.4,-43.4 L5.4,-34.6 C0,-32.8 -6,-32.8 -11.6,-34.4 Z"/>
+          <path class="kh-cloth-edge" d="M-11.6,-34.4 C-6,-32.8 0,-32.8 5.4,-34.6"/>
+          ${leg('kh-hf1', 12.5, -28, false, true)}
+          ${leg('kh-hh1', -15.5, -29, false, false)}
+        </g>
+        <g class="kh-rider">
+          <g class="kh-cape"><path class="km-cloak" d="M-3,-60 C-10,-58 -16,-52 -21,-44 C-16,-46 -12,-46.4 -8.4,-45 C-7,-50 -5,-55 -3,-60 Z"/></g>
+          <path class="kh-boot" d="M-1.6,-46 C0.6,-41 3,-37.2 2.6,-32.6 L6.2,-32.2 C6.6,-37.6 4.4,-42.6 2.4,-46.4 Z"/>
+          <path class="km-tunic" d="M-4.4,-44.6 L4.6,-44.6 C5.2,-50 4.8,-56 2.8,-61.8 L-1.8,-62.2 C-3.8,-56 -4.8,-50 -4.4,-44.6 Z"/>
+          <path class="kh-belt" d="M-4.5,-48.6 L4.9,-48.6 L4.8,-46.8 L-4.6,-46.8 Z"/>
+          <path class="kh-arm" d="M1.8,-58.6 C5,-55 7.6,-51 9.6,-48.4"/>
+          <circle class="km-face-skin" cx="2.2" cy="-66" r="4.2"/>
+          <path class="kh-beard" d="M1.4,-63.6 C2.8,-61.2 5.6,-61.4 6.4,-64.2 C5,-63.4 3.2,-63.2 1.4,-63.6 Z"/>
+          <path class="km-helmet" d="M-2.3,-66.4 C-2.4,-72 6.8,-72 6.7,-66.4 Z M2.2,-75.6 L1.2,-71.4 L3.2,-71.4 Z"/>
+          <path class="kh-mail" d="M-2.4,-66.4 C-3.2,-63 -2.6,-61.4 -1.4,-60.6 L0.2,-63.4 Z"/>
+        </g>
+      </g>
+      ${lance ? '<line class="km-lance" x1="-2.4" y1="-10.5" x2="6.2" y2="-24.5"/><path class="km-lance-tip" d="M6.2,-24.5 L7.3,-27.1 L5.3,-25.1 Z"/><path class="km-pennant" d="M5.6,-23.6 L1.4,-24.6 L4.9,-22.4 Z"/>' : ''}
       ${extra || ''}
     </g></g>`;
   }
@@ -98,10 +128,10 @@
       <g class="km-face" id="kmFace">
         ${horseman('km-r3', -10, -3.2, 0.72, true)}
         ${horseman('km-r1', 0, 0, 1, false, `<g class="km-flag">
-          <line x1="1.2" y1="-12" x2="-1" y2="-31" class="km-pole"/>
+          <line x1="2.6" y1="-12.2" x2="-1" y2="-31" class="km-pole"/>
           <circle cx="-1.05" cy="-31.6" r="1.2" class="km-pole-top"/>
-          <path class="km-banner" d="M-0.8,-30 L-12,-27.2 L-0.3,-23.6 Z"/>
-          <path class="km-banner-stripe" d="M-0.7,-28.4 L-6.6,-26.9 L-0.5,-25.2 Z"/>
+          <path class="km-banner" d="M-0.8,-30.2 C-4.6,-31.4 -8.6,-28.6 -12.4,-29.4 L-9.6,-26.6 L-12.6,-23.6 C-8.6,-23 -4.6,-25.4 -0.3,-23.6 Z"/>
+          <path class="km-banner-stripe" d="M-0.7,-28.2 C-3,-28.8 -5.4,-27.4 -7.6,-27.6 C-5.4,-26.4 -3,-26.4 -0.5,-25.6 Z"/>
         </g>`)}
         ${horseman('km-r2', -11, 2.4, 0.72, true)}
       </g>
@@ -261,16 +291,22 @@
     q('#kmArmy').classList.add('is-parked');
   }
 
-  function puff(x, y) {
+  /* گردوخاک: ابرهای نرم که از زیر سم‌ها به عقب پرتاب می‌شوند و پخش می‌گردند */
+  function puff(x, y, dir) {
     const layer = q('#kmPuffs');
-    if (!layer || layer.childNodes.length > 26) return;
-    const c = document.createElementNS(SVGNS, 'circle');
-    c.setAttribute('cx', (x + (Math.random() - 0.5) * 4).toFixed(1));
-    c.setAttribute('cy', (y + 4 + Math.random() * 2).toFixed(1));
-    c.setAttribute('r', (1.6 + Math.random() * 1.4).toFixed(1));
-    c.setAttribute('class', 'km-puff');
-    layer.appendChild(c);
-    setTimeout(() => c.remove(), 1000);
+    if (!layer || layer.childNodes.length > 34) return;
+    const back = dir === undefined ? -1 : dir;
+    for (let k = 0; k < 2; k++) {
+      const c = document.createElementNS(SVGNS, 'circle');
+      const small = k === 1;
+      c.setAttribute('cx', (x + (Math.random() - 0.5) * 5).toFixed(1));
+      c.setAttribute('cy', (y + 3.6 + Math.random() * 2.2).toFixed(1));
+      c.setAttribute('r', (small ? 0.9 + Math.random() * 0.7 : 1.5 + Math.random() * 1.4).toFixed(1));
+      c.setAttribute('class', 'km-puff' + (small ? ' is-small' : ''));
+      c.style.setProperty('--px', (back * (1 + Math.random() * 2.4)).toFixed(1) + 'px');
+      layer.appendChild(c);
+      setTimeout(() => c.remove(), 1150);
+    }
   }
   function burst(x, y, final) {
     const fx = q('#kmFx');
@@ -463,7 +499,7 @@
         const a = path.getPointAtLength(Math.max(0, pos - 2)), b = path.getPointAtLength(Math.min(L, pos + 2));
         placeArmy(p.x, p.y + 1.5, b.x - a.x > 0.05);
         done.style.strokeDashoffset = String(L * (1 - e));
-        if (now - lastPuff > 70 && t > 0.02 && t < 0.97) { lastPuff = now; puff(p.x - (b.x - a.x) * 3, p.y - (b.y - a.y) * 3); }
+        if (now - lastPuff > 70 && t > 0.02 && t < 0.97) { lastPuff = now; puff(p.x - (b.x - a.x) * 3, p.y - (b.y - a.y) * 3, b.x - a.x > 0.05 ? -1 : 1); }
         camEase(camTarget(p.x, p.y, 1.9), now, 240);
         if (t < 1) raf = requestAnimationFrame(frame);
         else { army.classList.remove('is-marching'); resolve(); }
