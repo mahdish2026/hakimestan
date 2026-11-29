@@ -1437,6 +1437,344 @@
       color: var(--success);
     }
 
+
+    /* ═══════════════════════════════════════════════════════════════════
+       🧞 صحنهٔ تازهٔ بازی‌ها: سفر قالیچهٔ واژه‌ها، HUD حرفه‌ای و جلوه‌های پاسخ
+       ═══════════════════════════════════════════════════════════════════ */
+    .vz-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .vz-hud { padding-bottom: 12px; margin-bottom: 12px; }
+    .vz-hud-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .vz-hud .hud-stat { gap: 6px; font-variant-numeric: tabular-nums; }
+    .vz-hud .hud-stat svg { width: 16px; height: 16px; flex: none; }
+    .vz-hud-title { background: var(--gradient-accent) !important; color: var(--btn-text-on-accent); border-color: transparent !important; box-shadow: 0 4px 14px var(--accent-glow); }
+    .vz-hud-title .vz-gi { font-size: 1rem; line-height: 1; }
+    .vz-hud-score { color: var(--accent-primary); }
+    .vz-hud-streak { color: #fb923c; }
+    .vz-hud-streak.hot { background: linear-gradient(135deg, rgba(251,146,60,.22), rgba(239,68,68,.18)); border-color: rgba(251,146,60,.6); }
+    .vz-hud-streak.hot svg { animation: vzFlame .7s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+    @keyframes vzFlame { from { transform: scale(1) rotate(-4deg); } to { transform: scale(1.18) rotate(4deg); } }
+    .hud-stat.bump { animation: vzBump .45s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes vzBump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+    .vz-hud-timer.low { color: var(--danger); border-color: var(--danger); animation: vzBump 1s ease-in-out infinite; }
+
+    /* نوار سفر: آسمان شب حکیمستان، مسیر طلایی و قالیچهٔ پرنده */
+    .vz-journey {
+      position: relative; height: 122px; border-radius: 18px; overflow: hidden; margin-bottom: 8px;
+      background:
+        radial-gradient(120% 90% at 50% 120%, rgba(255,183,77,.55) 0%, rgba(255,140,90,.18) 38%, transparent 62%),
+        radial-gradient(2px 2px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 28% 12%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 47% 30%, #fde68a 50%, transparent 51%), radial-gradient(2px 2px at 66% 14%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 84% 26%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 93% 8%, #c7d2fe 50%, transparent 51%),
+        linear-gradient(180deg, #120a35 0%, #2a1663 55%, #5b2a7d 100%);
+      border: 1px solid rgba(245,185,66,.35);
+      box-shadow: inset 0 -18px 30px rgba(0,0,0,.25), 0 6px 20px rgba(0,0,0,.18);
+    }
+    [data-theme="day"] .vz-journey {
+      background:
+        radial-gradient(60px 60px at 88% 26%, rgba(255,236,170,.95) 0%, rgba(255,214,102,.5) 40%, transparent 70%),
+        linear-gradient(180deg, #7cc4ff 0%, #b9e2ff 55%, #ffe7b8 100%);
+      border-color: rgba(217,130,0,.35);
+    }
+    .vz-journey::after { /* ماه */
+      content: ""; position: absolute; top: 12px; left: 44%; width: 22px; height: 22px; border-radius: 50%;
+      box-shadow: -6px 3px 0 0 #fde68a; transform: rotate(-20deg); opacity: .95;
+    }
+    [data-theme="day"] .vz-journey::after { display: none; }
+    .vz-j-svg { position: absolute; inset: 0; display: block; overflow: visible; }
+    .vz-j-sky { fill: rgba(12,6,34,.55); }
+    [data-theme="day"] .vz-j-sky { fill: rgba(92,64,140,.28); }
+    .vz-j-road-glow { fill: none; stroke: rgba(245,185,66,.18); stroke-width: 14; stroke-linecap: round; }
+    .vz-j-road { fill: none; stroke: rgba(255,255,255,.42); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; animation: vzRoadFlow 1.6s linear infinite; }
+    @keyframes vzRoadFlow { to { stroke-dashoffset: 22; } }
+    [data-theme="day"] .vz-j-road { stroke: rgba(76,29,149,.55); }
+    [data-theme="day"] .vz-j-road-glow { stroke: rgba(255,255,255,.55); }
+    [data-theme="day"] .vz-st circle { fill: rgba(255,255,255,.9); stroke: rgba(76,29,149,.5); }
+    .vz-j-done { fill: none; stroke: #f5b942; stroke-width: 4.5; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(245,185,66,.9)); }
+    .vz-j-start path { stroke: #e2e8f0; stroke-width: 2; fill: none; }
+    .vz-j-start .flag { fill: #22c55e; stroke: none; animation: vzFlag 1.4s ease-in-out infinite alternate; transform-origin: 0 -17px; }
+    @keyframes vzFlag { from { transform: skewY(0deg); } to { transform: skewY(-8deg) scaleX(.9); } }
+    .vz-j-gate .gate { fill: #0f766e; stroke: #f5b942; stroke-width: 1.6; }
+    .vz-j-gate .gate-glow { fill: none; stroke: rgba(245,185,66,.0); stroke-width: 6; }
+    .vz-j-gate .gate-gem { fill: #f5b942; }
+    .vz-journey.arrived .gate-glow { stroke: rgba(245,185,66,.75); animation: vzGatePulse 1.2s ease-in-out infinite alternate; }
+    .vz-journey.arrived-gold .gate { fill: #b45309; }
+    @keyframes vzGatePulse { from { stroke-width: 4; opacity: .5; } to { stroke-width: 10; opacity: 1; } }
+    .vz-st circle { fill: rgba(15,10,40,.75); stroke: rgba(255,255,255,.45); stroke-width: 1.5; transition: fill .3s, stroke .3s; }
+    .vz-st .vz-st-star { fill: transparent; transform: scale(.4); transition: transform .35s cubic-bezier(.3,1.7,.5,1), fill .3s; }
+    .vz-st.ok circle { fill: #f5b942; stroke: #fff7d6; }
+    .vz-st.ok .vz-st-star { fill: #7c2d12; transform: scale(.85); }
+    .vz-st.bad circle { fill: #ef4444; stroke: #fecaca; }
+    .vz-st.next circle { stroke: #f5b942; stroke-width: 2.4; animation: vzNext 1s ease-in-out infinite alternate; }
+    @keyframes vzNext { from { stroke-opacity: .4; } to { stroke-opacity: 1; } }
+    .vz-j-trail circle { fill: #fde68a; animation: vzSpark .8s ease-out forwards; }
+    @keyframes vzSpark { from { opacity: 1; transform: translate(0,0); } to { opacity: 0; transform: translate(10px, 6px); } }
+    .vz-carpet-body { animation: vzHover 2.2s ease-in-out infinite; }
+    @keyframes vzHover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+    .vz-carpet-rug { animation: vzRipple 1.1s ease-in-out infinite; transform-origin: 0 6px; }
+    @keyframes vzRipple { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(-6deg) scaleY(1.08); } }
+    .vz-journey.moving .vz-carpet-rug { animation-duration: .38s; }
+    .vz-journey.moving .vz-rider { transform: rotate(-4deg); }
+    .vz-rider { transition: transform .3s; }
+    .vz-carpet-shadow ellipse { fill: rgba(0,0,0,.28); }
+    .vz-journey.arrived .vz-carpet-body { animation: vzCheer .6s ease-in-out 3; }
+    @keyframes vzCheer { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .vz-cloud { position: absolute; height: 12px; border-radius: 12px; background: rgba(255,255,255,.14); animation: vzCloud 26s linear infinite; }
+    [data-theme="day"] .vz-cloud { background: rgba(255,255,255,.8); }
+    .vz-cloud::before { content: ""; position: absolute; width: 55%; height: 18px; border-radius: 50%; background: inherit; top: -9px; right: 18%; }
+    .vz-cloud.c1 { width: 70px; top: 18px; right: -80px; }
+    .vz-cloud.c2 { width: 48px; top: 44px; right: -80px; animation-duration: 34s; animation-delay: -14s; }
+    .vz-cloud.c3 { width: 90px; top: 8px; right: -100px; animation-duration: 42s; animation-delay: -28s; opacity: .7; }
+    @keyframes vzCloud { to { transform: translateX(calc(-100vw - 200px)); } }
+    .vz-j-label { position: absolute; bottom: 4px; font-size: .68rem; font-weight: 800; color: rgba(255,255,255,.85); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+    .vz-j-label.start { right: 12px; }
+    .vz-j-label.end { left: 10px; color: #fde68a; }
+    [data-theme="day"] .vz-j-label { color: #3b2a6b; text-shadow: none; }
+    [data-theme="day"] .vz-j-label.end { color: #92400e; }
+
+    .vz-progress { height: 6px; border-radius: 6px; background: var(--bg-secondary); overflow: hidden; margin-bottom: 16px; }
+    .vz-progress > span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #f5b942, #22c55e); transition: width .6s cubic-bezier(.3,1,.4,1); margin-inline-start: 0; }
+
+    /* لایهٔ جلوه‌ها: امتیاز شناور و بنر زنجیره */
+    .vz-fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+    .vz-fx-pop { position: absolute; top: 150px; left: 50%; transform: translateX(-50%); font: 900 1.7rem 'Lalezar', 'Vazirmatn', sans-serif; color: #22c55e; text-shadow: 0 2px 0 rgba(0,0,0,.25), 0 0 14px rgba(34,197,94,.55); animation: vzPopUp 1.2s ease-out forwards; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+    .vz-fx-pop.bad { color: var(--danger); text-shadow: 0 2px 0 rgba(0,0,0,.25); font-size: 1.15rem; }
+    @keyframes vzPopUp { 0% { opacity: 0; transform: translate(-50%, 20px) scale(.6); } 18% { opacity: 1; transform: translate(-50%, 0) scale(1.15); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -70px) scale(1); } }
+    .vz-combo { position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 10px 20px 10px 14px; border-radius: 999px; background: linear-gradient(135deg, #f97316, #ef4444 60%, #a21caf); color: #fff; box-shadow: 0 12px 30px rgba(239,68,68,.45); animation: vzCombo 1.8s cubic-bezier(.3,1.4,.5,1) forwards; }
+    .vz-combo b { font: 900 2rem/1 'Lalezar', 'Vazirmatn', sans-serif; background: rgba(255,255,255,.2); border-radius: 50%; width: 46px; height: 46px; display: grid; place-items: center; }
+    .vz-combo span { font-weight: 800; font-size: .95rem; white-space: nowrap; }
+    @keyframes vzCombo { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-8deg); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(2deg); } 25% { transform: translate(-50%, -50%) scale(1) rotate(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -80%) scale(.9); } }
+    .vz-shake { animation: shakeAnim .4s ease; }
+    #gameStageContent.vz-in > * { animation: vzStageIn .45s cubic-bezier(.2,.9,.3,1.1) both; }
+    #gameStageContent.vz-in > *:nth-child(2) { animation-delay: .07s; }
+    #gameStageContent.vz-in > *:nth-child(3) { animation-delay: .14s; }
+    @keyframes vzStageIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+
+    /* کارت سؤال و گزینه‌ها */
+    .vz-prompt { overflow: hidden; padding-top: 18px; }
+    .vz-prompt::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 50% 0%, rgba(245,185,66,.16), transparent 70%); pointer-events: none; }
+    .vz-prompt-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; }
+    .vz-q-count { white-space: nowrap; font-size: .78rem; font-weight: 800; color: var(--text-muted); background: var(--bg-glass); border: 1px solid var(--border-color); padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+    .vz-prompt-label { font-size: .9rem; color: var(--text-secondary); margin-top: 10px; position: relative; }
+    .vz-prompt-label b { color: var(--accent-primary); }
+    .vz-prompt .quiz-target-word { position: relative; animation: vzWordIn .55s cubic-bezier(.3,1.5,.5,1) both; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
+    @keyframes vzWordIn { from { opacity: 0; transform: scale(.6); letter-spacing: .3em; } to { opacity: 1; transform: none; letter-spacing: normal; } }
+    .vz-lifelines { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; position: relative; }
+    .vz-lifelines .btn { border-radius: 999px; }
+    .vz-sentence { font-size: 1.3rem; font-weight: 800; color: var(--text-primary); margin: 14px 0 6px; line-height: 2; position: relative; }
+    .vz-blank { display: inline-block; min-width: 92px; border-bottom: 3px dashed var(--accent-primary); margin: 0 4px; height: 1.3em; vertical-align: -4px; animation: vzBlink 1.2s ease-in-out infinite alternate; }
+    @keyframes vzBlink { from { border-color: var(--accent-primary); } to { border-color: transparent; } }
+    .vz-hint-meaning { display: inline-flex; gap: 6px; align-items: center; font-size: .82rem; color: var(--text-secondary); background: var(--bg-glass); border: 1px dashed var(--border-highlight); border-radius: 10px; padding: 4px 10px; position: relative; }
+
+    .quiz-option-btn { position: relative; overflow: hidden; justify-content: flex-start; text-align: right; box-shadow: 0 3px 0 var(--border-color); }
+    .quiz-option-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-color); }
+    .quiz-option-btn:disabled { cursor: default; }
+    .vz-opt-key { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-weight: 900; font-size: .95rem; background: var(--bg-glass); border: 1.5px solid var(--border-highlight); color: var(--accent-primary); transition: all .2s; }
+    .quiz-option-btn:hover:not(:disabled) .vz-opt-key { background: var(--accent-primary); color: var(--btn-text-on-accent); }
+    .vz-opt-txt { flex: 1; line-height: 1.6; }
+    .vz-opt-txt small { font-weight: 600; opacity: .7; }
+    .vz-opt-mark { flex: none; width: 26px; height: 26px; border-radius: 50%; position: relative; transform: scale(0); transition: transform .3s cubic-bezier(.3,1.8,.5,1); }
+    .quiz-option-btn.correct .vz-opt-mark, .quiz-option-btn.wrong .vz-opt-mark { transform: scale(1); }
+    .quiz-option-btn.correct .vz-opt-mark { background: var(--success); }
+    .quiz-option-btn.correct .vz-opt-mark::after { content: ""; position: absolute; left: 9px; top: 5px; width: 6px; height: 11px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+    .quiz-option-btn.wrong .vz-opt-mark { background: var(--danger); }
+    .quiz-option-btn.wrong .vz-opt-mark::before, .quiz-option-btn.wrong .vz-opt-mark::after { content: ""; position: absolute; left: 11.5px; top: 6px; width: 3px; height: 14px; background: #fff; border-radius: 2px; transform: rotate(45deg); }
+    .quiz-option-btn.wrong .vz-opt-mark::after { transform: rotate(-45deg); }
+    .quiz-option-btn.correct .vz-opt-key { background: var(--success); color: #fff; border-color: var(--success); }
+    .quiz-option-btn.wrong .vz-opt-key { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .quiz-option-btn.correct { animation: vzCorrect .5s cubic-bezier(.3,1.6,.5,1); box-shadow: 0 0 0 4px rgba(34,197,94,.18), 0 3px 0 var(--success); }
+    .quiz-option-btn.correct::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(110%); animation: vzShine .8s ease-out .1s forwards; }
+    @keyframes vzCorrect { 0% { transform: scale(1); } 45% { transform: scale(1.04); } 100% { transform: scale(1); } }
+    @keyframes vzShine { to { transform: translateX(-110%); } }
+    #mcqOptionsGrid.answered .quiz-option-btn:not(.correct):not(.wrong) { opacity: .5; }
+
+    /* تطبیق: هر جفت درست رنگ خودش را می‌گیرد */
+    .vz-match-head { text-align: center; margin-bottom: 14px; color: var(--text-secondary); font-size: .9rem; }
+    .vz-col-title { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 800; margin-bottom: 4px; }
+    .match-card-btn { position: relative; box-shadow: 0 3px 0 var(--border-color); }
+    .match-card-btn.selected { animation: vzSelPulse 1s ease-in-out infinite alternate; }
+    @keyframes vzSelPulse { from { box-shadow: 0 0 0 0 var(--accent-glow); } to { box-shadow: 0 0 0 6px var(--accent-glow); } }
+    .match-card-btn.matched { --pair: var(--success); background: color-mix(in srgb, var(--pair) 18%, transparent); border-color: var(--pair); color: var(--text-primary); opacity: 1; animation: vzMatched .5s cubic-bezier(.3,1.6,.5,1); }
+    .match-card-btn.matched::before { content: attr(data-pair-no); position: absolute; top: 50%; inset-inline-start: 8px; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 50%; background: var(--pair); color: #fff; font-size: .75rem; font-weight: 900; display: grid; place-items: center; }
+    @keyframes vzMatched { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+
+    /* کارت حافظه: پشت کارت کاشی‌کاری */
+    .mem-card { height: 112px; position: relative; }
+    .mem-card-inner { transition: transform .55s cubic-bezier(.3,1.3,.5,1); }
+    .mem-card:hover:not(.flipped):not(.matched) .mem-card-inner { transform: rotateY(12deg) translateY(-3px); }
+    .mem-front.vz-tile-back {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(245,185,66,.95) 0 9px, transparent 10px),
+        conic-gradient(from 45deg at 50% 50%, #1d4ed8 0 25%, #0f766e 0 50%, #1d4ed8 0 75%, #0f766e 0);
+      background-size: 100% 100%, 26px 26px;
+      border: 3px solid #f5b942; box-shadow: inset 0 0 0 3px rgba(255,255,255,.25), 0 6px 14px rgba(0,0,0,.25);
+    }
+    .vz-tile-back .vz-tile-q { width: 44px; height: 44px; border-radius: 50%; background: #1a0f30; color: #f5b942; display: grid; place-items: center; font: 900 1.5rem 'Lalezar', 'Vazirmatn', sans-serif; border: 2px solid #f5b942; box-shadow: 0 0 0 4px rgba(26,15,48,.5); }
+    .mem-back { box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+    .mem-back .vz-kind { font-size: .66rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--accent-glow); color: var(--accent-primary); margin-bottom: 4px; }
+    .mem-back .vz-kind.m { background: rgba(157,101,255,.2); color: var(--accent-secondary); }
+    .mem-card.matched .mem-card-inner { animation: vzMemWin .6s ease .05s; }
+    @keyframes vzMemWin { 0% { transform: rotateY(180deg) scale(1); } 50% { transform: rotateY(180deg) scale(1.08); } 100% { transform: rotateY(180deg) scale(1); } }
+    .mem-card.vz-miss .mem-back { border-color: var(--danger); background: var(--danger-bg); }
+    .vz-mem-meta { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+
+    /* حباب‌ها: براق، رنگارنگ و با ترکیدن واقعی */
+    .bubble-stage { height: 360px; background: radial-gradient(90% 70% at 50% 0%, rgba(56,189,248,.25), transparent 60%), linear-gradient(180deg, #0b1d4a, #12306b 60%, #1b4d8c); border-color: rgba(56,189,248,.35); }
+    [data-theme="day"] .bubble-stage { background: radial-gradient(90% 70% at 50% 0%, rgba(255,255,255,.7), transparent 60%), linear-gradient(180deg, #8fd3ff, #c2e9ff 70%, #e9f7ff); }
+    .bubble-stage::before { content: ""; position: absolute; inset: auto 0 0 0; height: 46px; background: radial-gradient(60% 100% at 20% 100%, rgba(255,255,255,.12), transparent 70%), radial-gradient(60% 100% at 80% 100%, rgba(255,255,255,.1), transparent 70%); pointer-events: none; }
+    .floating-bubble { --h: 265; background: radial-gradient(ellipse 9px 5px at 16px 10px, rgba(255,255,255,.85) 0 60%, transparent 100%), radial-gradient(circle at 50% 55%, hsla(var(--h), 85%, 62%, .55), hsla(var(--h), 80%, 38%, .85)); border: 2px solid hsla(var(--h), 90%, 80%, .9); box-shadow: 0 8px 22px rgba(0,0,0,.3), inset 0 -6px 14px hsla(var(--h), 90%, 20%, .45), inset 0 4px 10px rgba(255,255,255,.3); text-shadow: 0 1px 2px rgba(0,0,0,.45); padding: 14px 20px; }
+    .floating-bubble:hover { filter: brightness(1.15); }
+    .floating-bubble.popped { pointer-events: none; background: radial-gradient(circle, rgba(34,197,94,.9), rgba(21,128,61,.9)); border-color: #bbf7d0; animation: none !important; transition: transform .35s cubic-bezier(.3,1.6,.5,1), opacity .35s .25s; opacity: 0; }
+    .floating-bubble.bad { pointer-events: none; background: radial-gradient(circle, rgba(248,113,113,.95), rgba(185,28,28,.95)); border-color: #fecaca; animation: none !important; transition: opacity .35s .15s; opacity: 0; }
+    .vz-burst { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; pointer-events: none; z-index: 5; }
+    .vz-burst i { position: absolute; left: 3px; top: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--c, #a7f3d0); animation: vzDrop .6s ease-out forwards; transform: rotate(var(--a)) translateX(0); }
+    .vz-burst::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--c, #a7f3d0); animation: vzRing .5s ease-out forwards; }
+    @keyframes vzDrop { to { transform: rotate(var(--a)) translateX(44px); opacity: 0; } }
+    @keyframes vzRing { from { transform: scale(1); opacity: 1; } to { transform: scale(12); opacity: 0; } }
+
+    /* رمزگشا: کاشی‌های سه‌بعدی و پرواز حرف به خانه */
+    .letter-tile { background: linear-gradient(180deg, #fff6dc, #f3d79a); color: #4a2c0a; border: none; box-shadow: 0 4px 0 #b7832f, 0 6px 12px rgba(0,0,0,.25); font-family: 'Vazirmatn', sans-serif; }
+    .letter-tile:hover:not(.used) { background: linear-gradient(180deg, #fff, #f8dfa5); color: #4a2c0a; transform: translateY(-3px); box-shadow: 0 7px 0 #b7832f, 0 10px 16px rgba(0,0,0,.25); }
+    .letter-tile.used { opacity: .18; box-shadow: none; transform: scale(.9); }
+    .letter-slot { transition: all .2s; }
+    .letter-slot.filled { background: linear-gradient(180deg, #fff6dc, #f3d79a); color: #4a2c0a; border: 2px solid #b7832f; box-shadow: 0 3px 0 #b7832f; }
+    .letter-slot.just { animation: vzSlotIn .35s cubic-bezier(.3,1.7,.5,1); }
+    @keyframes vzSlotIn { from { transform: scale(.4); } to { transform: scale(1); } }
+    .scramble-slots.win .letter-slot { background: linear-gradient(180deg, #bbf7d0, #4ade80); border-color: #15803d; box-shadow: 0 3px 0 #15803d; color: #064e3b; animation: vzWave .5s ease both; }
+    .scramble-slots.win .letter-slot:nth-child(2) { animation-delay: .06s; } .scramble-slots.win .letter-slot:nth-child(3) { animation-delay: .12s; }
+    .scramble-slots.win .letter-slot:nth-child(4) { animation-delay: .18s; } .scramble-slots.win .letter-slot:nth-child(5) { animation-delay: .24s; }
+    .scramble-slots.win .letter-slot:nth-child(6) { animation-delay: .3s; } .scramble-slots.win .letter-slot:nth-child(n+7) { animation-delay: .36s; }
+    @keyframes vzWave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .scramble-slots.lose .letter-slot { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); box-shadow: none; animation: shakeAnim .4s ease; }
+    .vz-fly-tile { position: fixed; z-index: 9999; pointer-events: none; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(180deg, #fff6dc, #f3d79a); color: #4a2c0a; font-weight: 800; font-size: 1.35rem; box-shadow: 0 10px 20px rgba(0,0,0,.3); transition: transform .32s cubic-bezier(.4,1.3,.6,1); }
+
+    /* صاعقهٔ سرعت: حلقهٔ شمارش معکوس */
+    .vz-speed-top { display: flex; align-items: center; justify-content: center; gap: 14px; position: relative; }
+    .vz-ring { position: relative; width: 64px; height: 64px; flex: none; }
+    .vz-ring svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+    .vz-ring .bg { fill: none; stroke: var(--bg-secondary); stroke-width: 6; }
+    .vz-ring .fg { fill: none; stroke: #f5b942; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 1s linear, stroke .3s; }
+    .vz-ring.low .fg { stroke: var(--danger); }
+    .vz-ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 900 1.25rem 'Lalezar', 'Vazirmatn', sans-serif; color: var(--text-primary); }
+    .vz-ring.low b { color: var(--danger); animation: vzBump 1s ease-in-out infinite; }
+    .vz-speed-q { font-size: 1.2rem; color: var(--text-primary); margin: 8px 0 2px; position: relative; }
+    .vz-speed-q strong { color: var(--accent-primary); }
+    .vz-tf-grid { grid-template-columns: 1fr 1fr !important; }
+    .vz-tf { justify-content: center !important; font-size: 1.1rem !important; font-weight: 800 !important; padding: 18px !important; gap: 10px !important; }
+    .vz-tf svg { width: 26px; height: 26px; flex: none; }
+    .vz-tf.yes { border-color: var(--success) !important; box-shadow: 0 4px 0 var(--success) !important; }
+    .vz-tf.no { border-color: var(--danger) !important; box-shadow: 0 4px 0 var(--danger) !important; }
+    .vz-tf kbd { font: 700 .72rem 'Vazirmatn', sans-serif; padding: 1px 6px; border-radius: 6px; background: var(--bg-glass); border: 1px solid var(--border-color); color: var(--text-muted); }
+    .vz-flash-ok .quiz-prompt-box { animation: vzFlashOk .45s ease; }
+    .vz-flash-bad .quiz-prompt-box { animation: shakeAnim .35s ease, vzFlashBad .6s ease; }
+    @keyframes vzFlashBad { 0%, 60% { border-color: var(--danger); } }
+    @keyframes vzFlashOk { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.7); } 100% { box-shadow: 0 0 0 18px rgba(34,197,94,0); } }
+    .vz-bolt { position: absolute; top: -6px; inset-inline-end: 10px; width: 34px; height: 46px; opacity: .9; }
+    .vz-flash-ok .vz-bolt { animation: vzBolt .45s ease; }
+    @keyframes vzBolt { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 10px #fde047) brightness(1.4); } }
+
+    /* میلیونر: صحنهٔ نورپردازی‌شده و گزینه‌های شش‌گوش */
+    .vz-mil { position: relative; border-radius: 22px; padding: 16px; overflow: hidden; color: #f8fafc;
+      background: radial-gradient(70% 60% at 50% 0%, rgba(99,102,241,.55), transparent 70%), radial-gradient(40% 50% at 50% 100%, rgba(245,185,66,.25), transparent 70%), linear-gradient(180deg, #0b0a2a, #1a1150 60%, #0b0a2a); border: 1px solid rgba(245,185,66,.4); }
+    .vz-mil::before { content: ""; position: absolute; inset: -40% -10% auto; height: 120%; background: conic-gradient(from 180deg at 50% 0%, transparent 0 40%, rgba(255,255,255,.07) 44%, transparent 48% 52%, rgba(255,255,255,.07) 56%, transparent 60%); animation: vzSpot 9s ease-in-out infinite alternate; pointer-events: none; }
+    @keyframes vzSpot { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+    .vz-mil-grid { display: grid; grid-template-columns: 1fr 190px; gap: 14px; position: relative; }
+    .vz-mil .millionaire-ladder { flex-direction: column-reverse; flex-wrap: nowrap; gap: 4px; margin: 0; }
+    .vz-mil .ladder-step { display: flex; justify-content: space-between; gap: 6px; background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.08); color: #a5b4fc; font-weight: 700; padding: 4px 10px; transition: all .3s; }
+    .vz-mil .ladder-step.milestone { color: #fde68a; }
+    .vz-mil .ladder-step.passed { background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.5); color: #86efac; }
+    .vz-mil .ladder-step.current { background: linear-gradient(90deg, #f5b942, #f97316); color: #1a0f30; border-color: #fde68a; transform: scale(1.05); box-shadow: 0 0 16px rgba(245,185,66,.6); animation: vzNextStep 1.2s ease-in-out infinite alternate; }
+    @keyframes vzNextStep { from { box-shadow: 0 0 6px rgba(245,185,66,.4); } to { box-shadow: 0 0 20px rgba(245,185,66,.9); } }
+    .vz-mil .quiz-prompt-box { background: linear-gradient(180deg, rgba(30,27,75,.92), rgba(15,12,50,.92)); border: 2px solid rgba(165,180,252,.5); border-radius: 18px; padding: 20px 6%; }
+    .vz-mil .quiz-target-word { color: #fde68a; }
+    .vz-mil .vz-prompt-label, .vz-mil .vz-q-count { color: #c7d2fe; }
+    .vz-mil .quiz-options-grid { grid-template-columns: 1fr 1fr; }
+    .vz-mil .quiz-option-btn { --hex: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%); background: rgba(165,180,252,.6); color: #f8fafc; border: none; clip-path: var(--hex); border-radius: 0; padding: 14px 30px; box-shadow: none; isolation: isolate; }
+    .vz-mil .quiz-option-btn::before { content: ""; position: absolute; inset: 2px; clip-path: var(--hex); background: linear-gradient(180deg, #1e1b4b, #12103a); z-index: -1; transition: background .2s; }
+    .vz-mil .quiz-option-btn:hover:not(:disabled) { background: #fde68a; }
+    .vz-mil .quiz-option-btn:hover:not(:disabled)::before { background: linear-gradient(180deg, #312e81, #1e1b4b); }
+    .vz-mil .quiz-option-btn.correct::before { background: linear-gradient(180deg, #16a34a, #15803d); }
+    .vz-mil .quiz-option-btn.wrong::before { background: linear-gradient(180deg, #dc2626, #991b1b); }
+    .vz-mil .vz-opt-key { background: transparent; border: none; color: #f5b942; width: auto; font-family: 'Lalezar', 'Vazirmatn', sans-serif; font-size: 1.1rem; }
+    .vz-mil .quiz-option-btn.correct { background: #bbf7d0 !important; color: #fff !important; box-shadow: none; }
+    .vz-mil .quiz-option-btn.wrong { background: #fecaca !important; color: #fff !important; }
+    .vz-mil .vz-lifelines .btn { background: rgba(255,255,255,.08); color: #e0e7ff; border: 1.5px solid rgba(165,180,252,.5); }
+    .vz-mil .vz-lifelines .btn:disabled { opacity: .35; text-decoration: line-through; }
+    .vz-mil-prize { display: inline-flex; align-items: center; gap: 6px; font-weight: 900; color: #fde68a; }
+    .vz-mil-prize svg { width: 18px; height: 18px; }
+
+    /* ⚖️ ترازوی مترادف و متضاد */
+    .vz-scale { position: relative; max-width: 420px; margin: 0 auto 10px; }
+    .vz-scale-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .vz-sc-base, .vz-sc-post { fill: #a16207; }
+    .vz-sc-pivot { fill: #f5b942; stroke: #7c2d12; stroke-width: 2; }
+    .vz-sc-beam rect { fill: #ca8a04; }
+    .vz-sc-beam circle { fill: #7c2d12; }
+    .vz-sc-str { stroke: #a8a29e; stroke-width: 1.5; fill: none; }
+    .vz-sc-dish { stroke-width: 2; }
+    .pan-r .vz-sc-dish { fill: rgba(34,197,94,.35); stroke: #16a34a; }
+    .pan-l .vz-sc-dish { fill: rgba(239,68,68,.3); stroke: #dc2626; }
+    .vz-sc-lbl { font: 800 14px 'Vazirmatn', sans-serif; text-anchor: middle; fill: var(--text-secondary); }
+    .vz-sc-beam, .vz-sc-pan { transition: transform .7s cubic-bezier(.3,1.5,.5,1); }
+    .vz-sc-beam { transform-origin: 180px 51px; animation: vzSway 3s ease-in-out infinite alternate; }
+    @keyframes vzSway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+    .vz-scale[data-tilt="syn"] .vz-sc-beam { animation: none; transform: rotate(9deg); }
+    .vz-scale[data-tilt="syn"] .pan-r { transform: translateY(19px); }
+    .vz-scale[data-tilt="syn"] .pan-l { transform: translateY(-19px); }
+    .vz-scale[data-tilt="ant"] .vz-sc-beam { animation: none; transform: rotate(-9deg); }
+    .vz-scale[data-tilt="ant"] .pan-l { transform: translateY(19px); }
+    .vz-scale[data-tilt="ant"] .pan-r { transform: translateY(-19px); }
+    .vz-scale-chip { position: absolute; left: 50%; top: 0; transform: translate(-50%, -6px); max-width: 60%; padding: 8px 16px; border-radius: 14px; background: var(--gradient-accent); color: var(--btn-text-on-accent); font: 900 1.25rem 'Lalezar', 'Vazirmatn', sans-serif; box-shadow: 0 8px 18px rgba(0,0,0,.25); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: vzChipIn .6s cubic-bezier(.3,1.6,.5,1) both, vzChipFloat 2.4s ease-in-out .6s infinite alternate; transition: left .6s cubic-bezier(.4,1.2,.5,1), top .6s cubic-bezier(.4,1.2,.5,1), transform .6s, font-size .6s; }
+    @keyframes vzChipIn { from { opacity: 0; transform: translate(-50%, -40px) scale(.6); } to { opacity: 1; transform: translate(-50%, -6px); } }
+    @keyframes vzChipFloat { to { transform: translate(-50%, 2px); } }
+    .vz-scale-chip.to-syn { left: 83.3%; top: 50%; animation: none; transform: translate(-50%, 0) scale(.82); }
+    .vz-scale-chip.to-ant { left: 16.7%; top: 50%; animation: none; transform: translate(-50%, 0) scale(.82); }
+    .vz-scale[data-tilt="syn"] .vz-scale-chip.to-syn { top: 60%; }
+    .vz-scale[data-tilt="ant"] .vz-scale-chip.to-ant { top: 60%; }
+    .vz-scale-chip.ok { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
+    .vz-scale-chip.bad { background: linear-gradient(135deg, #f87171, #b91c1c); color: #fff; }
+    .vz-scale-actions { grid-template-columns: 1fr 1fr !important; }
+    .vz-scale-btn.syn { border-color: rgba(34,197,94,.6); }
+    .vz-scale-btn.ant { border-color: rgba(239,68,68,.6); }
+    .vz-new-badge { background: linear-gradient(135deg, #ef4444, #f97316) !important; color: #fff !important; animation: vzBump 1.6s ease-in-out infinite; }
+
+    /* پایان بازی: جام و ستاره‌های متحرک */
+    .vz-end { text-align: center; padding: 10px 10px 18px; }
+    .vz-trophy { width: 120px; height: 120px; margin: 0 auto -4px; display: block; animation: vzTrophy .8s cubic-bezier(.3,1.6,.5,1) both; }
+    .vz-trophy .shine { animation: vzTrophyShine 2.4s ease-in-out .8s infinite; }
+    @keyframes vzTrophy { from { opacity: 0; transform: translateY(30px) scale(.4) rotate(-12deg); } to { opacity: 1; transform: none; } }
+    @keyframes vzTrophyShine { 0%, 60%, 100% { opacity: 0; } 70% { opacity: .9; } }
+    .vz-stars { display: flex; justify-content: center; gap: 6px; margin: 4px 0 6px; }
+    .vz-stars svg { width: 46px; height: 46px; animation: vzStarIn .55s cubic-bezier(.3,1.8,.5,1) both; }
+    .vz-stars svg:nth-child(1) { animation-delay: .35s; } .vz-stars svg:nth-child(2) { animation-delay: .55s; width: 58px; height: 58px; margin-top: -8px; } .vz-stars svg:nth-child(3) { animation-delay: .75s; }
+    @keyframes vzStarIn { from { opacity: 0; transform: scale(0) rotate(-90deg); } to { opacity: 1; transform: none; } }
+    .vz-end-title { font-size: 1.8rem; color: var(--accent-primary); font-family: 'Lalezar', 'Vazirmatn', sans-serif; }
+    .vz-stat-card { animation: vzStageIn .5s ease both; }
+    .vz-stat-card:nth-child(2) { animation-delay: .1s; } .vz-stat-card:nth-child(3) { animation-delay: .2s; }
+
+    @media (max-width: 640px) {
+      .vz-journey { height: 104px; }
+      .vz-hud .hud-stat { font-size: .8rem; padding: 5px 9px; }
+      .vz-mil-grid { grid-template-columns: 1fr; }
+      .vz-mil .quiz-options-grid { grid-template-columns: 1fr; }
+      .vz-mil { padding: 10px; }
+      .vz-mil .millionaire-ladder { flex-direction: row; overflow-x: auto; padding: 6px 2px; scrollbar-width: thin; }
+      .vz-mil .ladder-step { flex: none; }
+      .vz-mil .ladder-step:not(.current):not(.passed) .vz-lp { display: none; }
+      .vz-tf { font-size: 1rem !important; padding: 14px 8px !important; }
+      .vz-tf kbd { display: none; }
+      .vz-sentence { font-size: 1.12rem; }
+      .vz-scale-chip { font-size: 1.05rem; }
+      .letter-tile, .letter-slot { width: 42px; height: 48px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vz-cloud, .vz-j-road, .vz-carpet-body, .vz-carpet-rug, .vz-sc-beam, .vz-mil::before, .vz-hud-streak.hot svg, .vz-blank { animation: none !important; }
+      .vz-fly-tile { display: none; }
+    }
+    html[data-motion="reduced"] .vz-cloud, html[data-motion="reduced"] .vz-j-road, html[data-motion="reduced"] .vz-carpet-body,
+    html[data-motion="reduced"] .vz-carpet-rug, html[data-motion="reduced"] .vz-sc-beam, html[data-motion="reduced"] .vz-mil::before,
+    html[data-motion="reduced"] .vz-hud-streak.hot svg, html[data-motion="reduced"] .vz-blank { animation: none !important; }
+    html[data-motion="reduced"] .vz-fly-tile { display: none; }
+
     /* ═══════════════════════════════════════════════════════════════════
        🎓 گواهی‌نامه هوشمند موفقیت (طلایی، نقره‌ای، برنزی)
        ═══════════════════════════════════════════════════════════════════ */
@@ -2358,6 +2696,28 @@
     .vz-game-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 16px; padding: 0; }
     .vz-game-tags li { font-size: .72rem; padding: 3px 9px; border-radius: 999px; color: var(--text-primary); background: color-mix(in srgb, var(--g1) 16%, transparent); border: 1px solid color-mix(in srgb, var(--g1) 42%, transparent); }
     .vz-game-play { margin: 4px 16px 0; width: calc(100% - 32px); justify-content: center; }
+    .vz-tone-scale { --g1: #f5b942; --g2: #0f766e; }
+    .vz-feat-art { display: none; }
+    .vz-game-featured { grid-column: 1 / -1; }
+    .vz-feat-beam { transform-origin: 110px 33px; animation: vzFeatTilt 4s ease-in-out infinite; }
+    .vz-feat-pan { animation: vzFeatPan 4s ease-in-out infinite; }
+    .vz-feat-pan.l { animation-name: vzFeatPanL; }
+    @keyframes vzFeatTilt { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+    @keyframes vzFeatPan { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+    @keyframes vzFeatPanL { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+    .vz-feat-pan.r { transform-origin: 182px 33px; } .vz-feat-pan.l { transform-origin: 38px 33px; }
+    @media (min-width: 1101px) {
+      .game-select-card.vz-game.vz-game-featured { display: grid; grid-template-columns: 210px minmax(0, 1fr) 240px; grid-template-rows: auto auto auto auto; align-content: center; column-gap: 8px; row-gap: 8px; padding: 18px 0; }
+      .game-select-card.vz-game.vz-game-featured::before { inset: 0 0 0 auto; width: 210px; height: auto; }
+      .vz-game-featured .vz-game-top { grid-column: 1; grid-row: 1 / span 4; height: auto; flex-direction: column-reverse; align-items: center; justify-content: center; gap: 12px; padding: 0; }
+      .vz-game-featured .game-icon-circle { align-self: center; margin: 0; width: 84px; height: 84px; font-size: 2.6rem; }
+      .vz-game-featured .vz-game-title { grid-column: 2; margin: 0 12px; font-size: 1.25rem; }
+      .vz-game-featured .vz-game-desc, .vz-game-featured .vz-game-tags { grid-column: 2; margin: 0 12px; }
+      .vz-game-featured .vz-game-play { grid-column: 2; width: auto; justify-self: start; margin: 4px 12px 0; padding-inline: 28px; }
+      .vz-feat-art { display: block; grid-column: 3; grid-row: 1 / span 4; align-self: center; width: 220px; height: auto; margin-inline-end: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .vz-feat-beam, .vz-feat-pan { animation: none !important; } }
+    html[data-motion="reduced"] .vz-feat-beam, html[data-motion="reduced"] .vz-feat-pan { animation: none !important; }
     .game-select-card.vz-game:hover { border-color: color-mix(in srgb, var(--g1) 70%, transparent); box-shadow: 0 14px 34px color-mix(in srgb, var(--g2) 28%, transparent); }
 
     /* 🏠 دکمهٔ لابی در پایین صفحه */
@@ -2460,7 +2820,7 @@
               <script>(function () { var m = document.getElementById('vzHakimLogo'); if (m && window.HakimLogo) m.innerHTML = window.HakimLogo.horizontal({ label: 'حکیمستان', className: 'vz-hk-logo-svg' }); })();</script>
             </h1>
             <div class="brand-subtitle">
-              <span>آموزش، مرور، فلش‌کارت و ۸ بازی هوشمند واژگان</span>
+              <span>آموزش، مرور، فلش‌کارت و ۹ بازی هوشمند واژگان</span>
               <span class="status-pill" id="networkStatusPill" title="وضعیت اتصال اینترنت">
                 <span class="status-dot" id="networkStatusDot"></span>
                 <span id="networkStatusText">آنلاین</span>
@@ -2579,7 +2939,7 @@
       </button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="games">
         <span>🎮</span><span>بازی‌ها</span>
-        <span class="tab-badge">۸ بازی</span>
+        <span class="tab-badge">۹ بازی</span>
       </button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="notebook">
         <span>🌟</span><span>دفترچه و پیشرفت من</span>
@@ -2714,7 +3074,7 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         【تب ۴】 بازی‌ها (۴ بازی اجباری + ۴ بازی خلاقانه = ۸ بازی کامل)
+         【تب ۴】 بازی‌ها (۴ بازی اجباری + ۵ بازی خلاقانه = ۹ بازی کامل)
          ═══════════════════════════════════════════════════════════════ -->
     <section class="tab-panel" id="panel-games" role="tabpanel">
       <!-- بخش تنظیمات و انتخاب بازی -->
@@ -2725,7 +3085,7 @@
           <div class="vz-cc-body">
             <span class="vz-cc-kicker">گواهی‌نامهٔ رسمی A4 · قابل چاپ و ذخیرهٔ تصویر</span>
             <h2 class="vz-cc-title" id="vzCertTitle">گواهی‌نامهٔ واژه‌ستان</h2>
-            <p class="vz-cc-rule">هر کدام از <b>۸ بازی</b> زیر را با دست‌کم <b>۵۰٪</b> پاسخ درست تمام کنی، گواهی‌نامه‌ای با نام خودت، تاریخ شمسی و شمارهٔ ثبت می‌گیری.</p>
+            <p class="vz-cc-rule">هر کدام از <b>۹ بازی</b> زیر را با دست‌کم <b>۵۰٪</b> پاسخ درست تمام کنی، گواهی‌نامه‌ای با نام خودت، تاریخ شمسی و شمارهٔ ثبت می‌گیری.</p>
             <ul class="vz-cc-tiers" aria-label="درجه‌های گواهی‌نامه">
               <li class="t-gold"><i aria-hidden="true"></i><b>طلایی · تقدیرنامه</b><span>۹۰٪ و بالاتر</span></li>
               <li class="t-silver"><i aria-hidden="true"></i><b>نقره‌ای</b><span>۷۵٪ تا ۸۹٪</span></li>
@@ -2787,18 +3147,18 @@
           </div>
         </div>
 
-        <!-- کارت‌های ۸ بازی متنوع -->
+        <!-- کارت‌های ۹ بازی متنوع -->
         <div class="vz-games-head" id="vzGamesStart">
           <span class="vz-step">گام ۲</span>
           <h3 class="vz-games-title">یک بازی انتخاب کن</h3>
-          <p>چهار بازی اصلی برای یادگیری و چهار بازی خلاقانه برای چالش و سرعت.</p>
+          <p>چهار بازی اصلی برای یادگیری و پنج بازی خلاقانه برای چالش و سرعت؛ در هر بازی قالیچهٔ پرنده با هر پاسخ جلو می‌رود.</p>
         </div>
         <h4 class="vz-group-title"><span>⭐</span> بازی‌های اصلی</h4>
         <div class="games-catalog-grid" id="gamesCatalogGrid">
           <article class="game-select-card vz-game vz-tone-gold">
             <div class="vz-game-top">
               <div class="game-icon-circle" aria-hidden="true">🎯</div>
-              <span class="game-tag-badge">اصلی · ۱</span>
+              <span class="game-tag-badge">اصلی — ۱</span>
             </div>
             <h4 class="vz-game-title">چهارگزینه‌ای هوشمند</h4>
             <p class="vz-game-desc">نمایش کلمه و ۴ گزینه معنی (یا برعکس) به صورت تصادفی همراه با کمک‌حکیم و حذف دو گزینه!</p>
@@ -2808,7 +3168,7 @@
           <article class="game-select-card vz-game vz-tone-teal">
             <div class="vz-game-top">
               <div class="game-icon-circle" aria-hidden="true">🔗</div>
-              <span class="game-tag-badge">اصلی · ۲</span>
+              <span class="game-tag-badge">اصلی — ۲</span>
             </div>
             <h4 class="vz-game-title">تطبیق کلمه و معنی</h4>
             <p class="vz-game-desc">دو ستون کلمه و معنی؛ روی کلمه و سپس معنی درستش بزن تا سبز شوند و جرقه بزنند!</p>
@@ -2818,7 +3178,7 @@
           <article class="game-select-card vz-game vz-tone-violet">
             <div class="vz-game-top">
               <div class="game-icon-circle" aria-hidden="true">🃏</div>
-              <span class="game-tag-badge">اصلی · ۳</span>
+              <span class="game-tag-badge">اصلی — ۳</span>
             </div>
             <h4 class="vz-game-title">کارت‌های حافظه جادویی</h4>
             <p class="vz-game-desc">کارت‌های سه‌بعدی را برگردان، جای کلمه‌ها و معنی‌ها را به خاطر بسپار و جفت‌ها را پیدا کن!</p>
@@ -2828,7 +3188,7 @@
           <article class="game-select-card vz-game vz-tone-coral">
             <div class="vz-game-top">
               <div class="game-icon-circle" aria-hidden="true">✍️</div>
-              <span class="game-tag-badge">اصلی · ۴</span>
+              <span class="game-tag-badge">اصلی — ۴</span>
             </div>
             <h4 class="vz-game-title">جای خالی در جمله</h4>
             <p class="vz-game-desc">جمله‌های زیبای فارسی را بخوان و واژه مناسب را برای پر کردن جای خالی انتخاب کن!</p>
@@ -2841,7 +3201,7 @@
           <article class="game-select-card vz-game vz-tone-sky">
             <div class="vz-game-top">
               <div class="game-icon-circle" aria-hidden="true">🫧</div>
-              <span class="game-tag-badge">خلاقانه · ۵</span>
+              <span class="game-tag-badge">خلاقانه — ۵</span>
             </div>
             <h4 class="vz-game-title">حباب‌ترکان دانایی</h4>
             <p class="vz-game-desc">حباب‌های رنگی در آسمان حکیمستان شناورند! حباب حاوی معنی درست را قبل از پرواز بترکان!</p>
@@ -2851,7 +3211,7 @@
           <article class="game-select-card vz-game vz-tone-mint">
             <div class="vz-game-top">
               <div class="game-icon-circle" aria-hidden="true">🧩</div>
-              <span class="game-tag-badge">خلاقانه · ۶</span>
+              <span class="game-tag-badge">خلاقانه — ۶</span>
             </div>
             <h4 class="vz-game-title">مرتب کردن حروف (رمزگشا)</h4>
             <p class="vz-game-desc">معنی کلمه را ببین و حروف به‌هم‌ریخته را به ترتیب درست بچین تا کلمه رمزگشایی شود!</p>
@@ -2861,7 +3221,7 @@
           <article class="game-select-card vz-game vz-tone-amber">
             <div class="vz-game-top">
               <div class="game-icon-circle" aria-hidden="true">⚡</div>
-              <span class="game-tag-badge">خلاقانه · ۷</span>
+              <span class="game-tag-badge">خلاقانه — ۷</span>
             </div>
             <h4 class="vz-game-title">صاعقه سرعت (درست یا غلط)</h4>
             <p class="vz-game-desc">در زمان محدود بیشترین پاسخ درست را به جفت‌های کلمه و معنی بده و رکورد سرعتت را بشکن!</p>
@@ -2871,30 +3231,53 @@
           <article class="game-select-card vz-game vz-tone-royal">
             <div class="vz-game-top">
               <div class="game-icon-circle" aria-hidden="true">👑</div>
-              <span class="game-tag-badge">خلاقانه · ۸</span>
+              <span class="game-tag-badge">خلاقانه — ۸</span>
             </div>
             <h4 class="vz-game-title">میلیونر حکیمستان</h4>
             <p class="vz-game-desc">مسابقه ۱۰ مرحله‌ای تا قله ۱ میلیون سکه دانایی با ۳ کارت کمک (۵۰:۵۰، مشورت با حکیم، تعویض سؤال)!</p>
             <ul class="vz-game-tags"><li>مرحله‌ای</li><li>جایزهٔ بزرگ</li></ul>
             <button type="button" class="btn btn-purple vz-game-play" onclick="App.startGame('millionaire')">▶️ شروع مسابقه میلیونر</button>
           </article>
+          <article class="game-select-card vz-game vz-tone-scale vz-game-featured">
+            <div class="vz-game-top">
+              <div class="game-icon-circle" aria-hidden="true">⚖️</div>
+              <span class="game-tag-badge vz-new-badge">تازه — ۹</span>
+            </div>
+            <h4 class="vz-game-title">ترازوی مترادف و متضاد</h4>
+            <p class="vz-game-desc">یک واژه روی ترازو می‌نشیند؛ بگو هم‌معنیِ واژهٔ اصلی است یا مخالف آن، تا کفهٔ درست پایین برود!</p>
+            <ul class="vz-game-tags"><li>مترادف</li><li>متضاد</li></ul>
+            <button type="button" class="btn btn-purple vz-game-play" onclick="App.startGame('scale')">▶️ شروع ترازوی واژه‌ها</button>
+            <svg class="vz-feat-art" viewBox="0 0 220 130" aria-hidden="true" focusable="false">
+              <path d="M85 124 h50 l-7 -9 h-36z" fill="#a16207"/><rect x="106" y="34" width="8" height="84" rx="3" fill="#a16207"/>
+              <g class="vz-feat-beam"><rect x="30" y="29" width="160" height="8" rx="4" fill="#ca8a04"/>
+                <g class="vz-feat-pan r"><path d="M182 33 L166 76 M182 33 L198 76" stroke="#a8a29e" stroke-width="1.4"/><path d="M160 76 h44 q-4 14 -22 14 q-18 0 -22 -14z" fill="rgba(34,197,94,.45)" stroke="#16a34a" stroke-width="1.6"/><text x="182" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#16a34a">هم‌معنی</text></g>
+                <g class="vz-feat-pan l"><path d="M38 33 L22 76 M38 33 L54 76" stroke="#a8a29e" stroke-width="1.4"/><path d="M16 76 h44 q-4 14 -22 14 q-18 0 -22 -14z" fill="rgba(239,68,68,.4)" stroke="#dc2626" stroke-width="1.6"/><text x="38" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">مخالف</text></g>
+              </g>
+              <circle cx="110" cy="33" r="6.5" fill="#f5b942" stroke="#7c2d12" stroke-width="1.6"/>
+            </svg>
+          </article>
         </div>
       </div>
 
       <div id="gameActiveView" style="display:none;">
         <div class="game-arena-wrap">
-          <div class="arena-hud">
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="hud-stat" id="hudGameTitle">🎯 بازی</span>
+          <div class="arena-hud vz-hud">
+            <div class="vz-hud-row">
+              <span class="hud-stat vz-hud-title" id="hudGameTitle">بازی</span>
               <span class="hud-stat" id="hudQuestionProgress">سؤال ۱ از ۱۰</span>
-              <span class="hud-stat" id="hudTimer">⏱️ ۰۰:۰۰</span>
+              <span class="hud-stat vz-hud-timer" id="hudTimer">۰۰:۰۰</span>
             </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="hud-stat" id="hudScore" style="color:var(--accent-primary);">⭐ امتیاز: ۰</span>
-              <span class="hud-stat" id="hudStreak" style="color:#fb923c;">🔥 زنجیره: ۰</span>
+            <div class="vz-hud-row">
+              <span class="hud-stat vz-hud-score" id="hudScore">امتیاز: ۰</span>
+              <span class="hud-stat vz-hud-streak" id="hudStreak">زنجیره: ۰</span>
               <button type="button" class="btn btn-danger btn-sm" id="btnQuitGame">✖ خروج از بازی</button>
             </div>
           </div>
+
+          <!-- 🧞 سفر قالیچهٔ واژه‌ها: هر پاسخ، قالیچه را یک ایستگاه به «دروازهٔ دانایی» نزدیک‌تر می‌کند -->
+          <div class="vz-journey" id="vzJourney" aria-hidden="true"></div>
+          <div class="vz-progress" id="vzProgress" role="progressbar" aria-label="پیشرفت بازی" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="vzProgressFill"></span></div>
+          <div class="vz-fx-layer" id="vzFxLayer" aria-hidden="true"></div>
 
           <!-- محتوای پویا هر بازی -->
           <div id="gameStageContent"></div>
@@ -3509,7 +3892,7 @@
           <h4 style="color:var(--accent-primary); margin-bottom:4px;">🧑‍🎓 راهنمای دانش‌آموزان عزیز</h4>
           <ul style="padding-right:18px; line-height:1.8;">
             <li><strong>درس به درس:</strong> روی هر درس بزن تا لغات، مترادف، متضاد و جمله‌های آن را ببینی. با 📖 مثال هر واژه را ببین و با ⭐ لغات مهم را به دفترچه‌ات اضافه کن.</li>
-            <li><strong>۸ بازی جذاب:</strong> در تب «بازی‌ها» می‌توانی چهارگزینه‌ای، تطبیق، کارت حافظه، جای خالی، حباب‌ترکان، رمزگشای حروف، صاعقه سرعت و میلیونر حکیمستان را بازی کنی!</li>
+            <li><strong>۹ بازی جذاب:</strong> در تب «بازی‌ها» می‌توانی چهارگزینه‌ای، تطبیق، کارت حافظه، جای خالی، حباب‌ترکان، رمزگشای حروف، صاعقه سرعت، میلیونر حکیمستان و ترازوی مترادف و متضاد را بازی کنی!</li>
             <li><strong>گواهی هوشمند:</strong> اگر در هر بازی حداقل ۵۰٪ امتیاز بگیری، گواهی‌نامه رسمی با نام خودت و تاریخ شمسی دریافت می‌کنی.</li>
             <li><strong>کلیدهای میان‌بر کیبورد:</strong> در بازی چهارگزینه‌ای از کلیدهای <code>1</code> تا <code>4</code> برای انتخاب گزینه و در فلش‌کارت از کلید <code>Space</code> برای چرخش کارت استفاده کن.</li>
           </ul>
@@ -4335,7 +4718,7 @@
         lessons: '📚 در این بخش لغات هر درس را به تفکیک فصل‌های کتاب فارسی پنجم می‌بینی. با دکمه «بازی این درس» یا «فلش‌کارت» همان درس را تمرین کن!',
         alphabet: '🔤 تمام لغات به ترتیب الفبای فارسی مرتب شده‌اند. روی هر حرف کلیک کن تا واژه‌های آن حرف نمایش داده شوند.',
         search: '🔍 هر کلمه، معنی، مترادف یا متضادی را تایپ کنی، بلافاصله نتیجه‌اش را می‌بینی (حروف عربی و فارسی هم خودکار یکسان می‌شوند).',
-        games: '🎮 از بین ۸ بازی متنوع یکی را انتخاب کن! با کسب بالای ۵۰٪ امتیاز، گواهی‌نامه رسمی با تاریخ شمسی می‌گیری.',
+        games: '🎮 از بین ۹ بازی متنوع یکی را انتخاب کن! با کسب بالای ۵۰٪ امتیاز، گواهی‌نامه رسمی با تاریخ شمسی می‌گیری.',
         notebook: '🌟 اینجا دفترچه شخصی توست! لغت روز، مدال‌های افتخار، لغات ستاره‌دار و کلماتی که قبلاً اشتباه زده‌ای اینجا نگهداری می‌شوند.',
         export: '📤 درس‌های دلخواهت را انتخاب کن تا خروجی JSON بگیری یا لغات را مستقیم به سایر بازی‌های حکیمستان بفرستی.',
         add: '➕ (ویژه معلم) لغت جدید را به همراه معنی، مترادف، متضاد و جمله نمونه وارد کنید تا در سرور ذخیره شود.',
@@ -5740,8 +6123,337 @@
           '</div>';
       }
 
+      /* ═══════════════════════════════════════════════════════════════
+         🧞 «سفر قالیچهٔ واژه‌ها» — مسیر حرکت، جلوه‌های پاسخ و انیمیشن صحنه
+         هر پاسخ قالیچهٔ پرنده را یک ایستگاه جلو می‌برد (مثل ماشین ایران‌گردی)؛
+         ایستگاه‌ها با ستارهٔ طلایی (بی‌اشتباه) یا نقطهٔ قرمز (با اشتباه) علامت می‌خورند.
+         ═══════════════════════════════════════════════════════════════ */
+      const VZ_GAME_ICONS = { mcq: '🎯', match: '🔗', memory: '🃏', fillblank: '✍️', bubbles: '🫧', scramble: '🧩', speed: '⚡', millionaire: '👑', scale: '⚖️' };
+      const VZ_ADVANCE_ON_WRONG = { mcq: 1, fillblank: 1, speed: 1, millionaire: 1, scale: 1 };
+      let vzJourney = null;
+
+      function vzReducedMotion() {
+        return document.documentElement.getAttribute('data-motion') === 'reduced' ||
+          !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      }
+      function journeyTotal() {
+        const g = activeGame;
+        if (!g) return vzJourney ? vzJourney.total : 1;
+        switch (g.type) {
+          case 'speed': return Math.max(1, g.items.length * 2);
+          case 'memory': return Math.max(1, Math.min(6, g.items.length));
+          case 'millionaire': return Math.max(1, Math.min(10, g.items.length));
+          default: return Math.max(1, g.items.length);
+        }
+      }
+      /* نمونه‌برداری از منحنی مسیر (بدون وابستگی به getPointAtLength تا در همه‌جا کار کند) */
+      function vzBuildSamples(pts) {
+        const out = [];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1], cx = (b.x - a.x) / 3;
+          for (let s = 0; s < 40; s++) {
+            const t = s / 40, u = 1 - t;
+            const x = u * u * u * a.x + 3 * u * u * t * (a.x + cx) + 3 * u * t * t * (b.x - cx) + t * t * t * b.x;
+            const y = u * u * u * a.y + 3 * u * u * t * a.y + 3 * u * t * t * b.y + t * t * t * b.y;
+            out.push({ x, y });
+          }
+        }
+        out.push(pts[pts.length - 1]);
+        let len = 0;
+        out.forEach((p, i) => { if (i) len += Math.hypot(p.x - out[i - 1].x, p.y - out[i - 1].y); p.l = len; });
+        return { pts: out, len };
+      }
+      function vzPointAt(frac) {
+        const S = vzJourney.samples, target = Math.max(0, Math.min(1, frac)) * S.len;
+        let lo = 0, hi = S.pts.length - 1;
+        while (lo < hi) { const mid = (lo + hi) >> 1; if (S.pts[mid].l < target) lo = mid + 1; else hi = mid; }
+        const b = S.pts[lo], a = S.pts[Math.max(0, lo - 1)];
+        const seg = (b.l - a.l) || 1, t = (target - a.l) / seg;
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+      }
+      function vzSkyline(W, H) {
+        let d = 'M0 ' + H, x = 0, i = 0;
+        while (x < W) {
+          const kind = i % 4, base = H - 10;
+          if (kind === 0) { d += ' L' + x + ' ' + base + ' L' + (x + 4) + ' ' + base + ' L' + (x + 4) + ' ' + (base - 34) + ' L' + (x + 6) + ' ' + (base - 40) + ' L' + (x + 8) + ' ' + (base - 34) + ' L' + (x + 8) + ' ' + base; x += 14; }
+          else if (kind === 1) { d += ' L' + x + ' ' + base + ' L' + x + ' ' + (base - 14) + ' Q' + (x + 15) + ' ' + (base - 40) + ' ' + (x + 30) + ' ' + (base - 14) + ' L' + (x + 30) + ' ' + base; x += 38; }
+          else if (kind === 2) { d += ' L' + x + ' ' + (base - 8) + ' L' + (x + 26) + ' ' + (base - 8) + ' L' + (x + 26) + ' ' + base; x += 34; }
+          else { d += ' L' + x + ' ' + base + ' L' + x + ' ' + (base - 20) + ' Q' + (x + 10) + ' ' + (base - 36) + ' ' + (x + 20) + ' ' + (base - 20) + ' L' + (x + 20) + ' ' + base; x += 46; }
+          i++;
+        }
+        return d + ' L' + W + ' ' + H + ' Z';
+      }
+      const VZ_CARPET_SVG =
+        '<g class="vz-carpet-shadow"><ellipse cx="0" cy="26" rx="26" ry="4"/></g>' +
+        '<g class="vz-carpet-body">' +
+          /* پسرک سوار: پشت به مسیر، رو به مقصد (چپ) */
+          '<g class="vz-rider">' +
+            '<path d="M-6 -4 q0 -14 9 -14 q9 0 9 14 z" fill="#2563eb"/>' +
+            '<rect x="-12" y="-6" width="9" height="6" rx="1.5" fill="#dc2626" transform="rotate(-12 -8 -3)"/>' +
+            '<path d="M-14 -5 l5 -1" stroke="#f1c27d" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="3" cy="-24" r="7" fill="#f1c27d"/>' +
+            '<path d="M-4 -26 q2 -8 9 -6 q5 1 5 6 q-4 -3 -8 -2 q-3 0 -6 2z" fill="#3b2314"/>' +
+            '<circle cx="-1" cy="-24" r="1" fill="#1f2937"/>' +
+            '<path d="M-3 -20.5 q2 1.5 4 0" stroke="#7c2d12" stroke-width="1" fill="none" stroke-linecap="round"/>' +
+            '<path d="M-8 -2 q4 4 18 2" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '</g>' +
+          '<g class="vz-carpet-rug">' +
+            '<path d="M-30 2 L28 2 L32 10 L-26 10 Z" fill="#b91c1c" stroke="#f5b942" stroke-width="1.6" stroke-linejoin="round"/>' +
+            '<path d="M-22 4 L20 4 L23 8 L-19 8 Z" fill="none" stroke="#fcd57a" stroke-width=".8"/>' +
+            '<path d="M1 3.4 l4 2.6 -4 2.6 -4 -2.6z" fill="#fcd57a"/>' +
+            '<path d="M-30 2 l-4 1 M-28 6 l-5 1 M-26 10 l-4 1 M28 2 l4 1 M30 6 l5 1 M32 10 l4 1" stroke="#fcd57a" stroke-width="1" stroke-linecap="round"/>' +
+          '</g>' +
+        '</g>';
+
+      function buildJourney() {
+        const host = document.getElementById('vzJourney');
+        if (!host || !activeGame) return;
+        const W = Math.max(280, Math.round(host.clientWidth || 800));
+        const H = Math.max(96, Math.round(host.clientHeight || 120));
+        const total = journeyTotal();
+        const startX = W - 62, endX = 52, segs = W < 520 ? 3 : 4;
+        const pts = [];
+        for (let i = 0; i <= segs; i++) {
+          pts.push({ x: startX - (startX - endX) * (i / segs), y: H * 0.6 + (i % 2 ? -16 : 12) * (i === 0 || i === segs ? 0.4 : 1) });
+        }
+        const samples = vzBuildSamples(pts);
+        let d = 'M' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1], cx = (b.x - a.x) / 3;
+          d += ' C' + (a.x + cx).toFixed(1) + ' ' + a.y.toFixed(1) + ' ' + (b.x - cx).toFixed(1) + ' ' + b.y.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+        }
+        const prev = vzJourney && vzJourney.gameKey === activeGame.startedAtISO ? vzJourney : null;
+        vzJourney = { W, H, total, samples, gameKey: activeGame.startedAtISO, frac: prev ? prev.frac : 0, marks: prev ? prev.marks : [], raf: 0 };
+        const n = Math.min(total, W < 520 ? 8 : 12);
+        vzJourney.stations = n;
+        let st = '';
+        for (let k = 1; k <= n; k++) {
+          const p = vzPointAt(k / n);
+          st += '<g class="vz-st" data-k="' + k + '" transform="translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')"><circle r="7.5"/><path class="vz-st-star" d="M0 -6 l1.8 3.7 4 .6 -2.9 2.8 .7 4 -3.6 -1.9 -3.6 1.9 .7 -4 -2.9 -2.8 4 -.6z"/></g>';
+        }
+        const s0 = pts[0], e = pts[pts.length - 1];
+        host.innerHTML =
+          '<span class="vz-cloud c1"></span><span class="vz-cloud c2"></span><span class="vz-cloud c3"></span>' +
+          '<svg class="vz-j-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" focusable="false">' +
+            '<path class="vz-j-sky" d="' + vzSkyline(W, H) + '"/>' +
+            '<path class="vz-j-road-glow" d="' + d + '"/>' +
+            '<path class="vz-j-road" d="' + d + '"/>' +
+            '<path class="vz-j-done" id="vzJDone" d="' + d + '" pathLength="1000" stroke-dasharray="0 1000"/>' +
+            '<g class="vz-j-start" transform="translate(' + (s0.x + 30).toFixed(1) + ' ' + (s0.y - 4).toFixed(1) + ')"><path d="M0 10 V-22" /><path class="flag" d="M0 -22 l-16 5 16 5z"/></g>' +
+            '<g class="vz-j-gate" transform="translate(' + e.x.toFixed(1) + ' ' + (e.y + 12).toFixed(1) + ')">' +
+              '<path class="gate-glow" d="M-26 0 V-30 Q-26 -54 0 -60 Q26 -54 26 -30 V0"/>' +
+              '<path class="gate" d="M-22 0 V-30 Q-22 -50 0 -55 Q22 -50 22 -30 V0 H14 V-28 Q14 -42 0 -45 Q-14 -42 -14 -28 V0 Z"/>' +
+              '<circle class="gate-gem" cx="0" cy="-50" r="3"/>' +
+            '</g>' +
+            st +
+            '<g class="vz-j-trail" id="vzJTrail"></g>' +
+            '<g class="vz-carpet" id="vzCarpet">' + VZ_CARPET_SVG + '</g>' +
+          '</svg>' +
+          '<span class="vz-j-label start">شروع سفر</span><span class="vz-j-label end">دروازهٔ دانایی</span>';
+        host.classList.remove('arrived');
+        placeCarpet(vzJourney.frac);
+        paintJourney();
+      }
+      function placeCarpet(frac) {
+        if (!vzJourney) return;
+        const c = document.getElementById('vzCarpet');
+        if (!c) return;
+        const p = vzPointAt(frac), q = vzPointAt(Math.min(1, frac + 0.02)), r = vzPointAt(Math.max(0, frac - 0.02));
+        const ang = Math.atan2(q.y - r.y, r.x - q.x) * 180 / Math.PI;
+        c.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + (p.y - 22).toFixed(1) + ') rotate(' + (-ang * 0.7).toFixed(1) + ')');
+        const done = document.getElementById('vzJDone');
+        if (done) done.setAttribute('stroke-dasharray', (frac * 1000).toFixed(1) + ' 1000');
+      }
+      function paintJourney() {
+        if (!vzJourney) return;
+        const n = vzJourney.stations, total = vzJourney.total, marks = vzJourney.marks;
+        document.querySelectorAll('#vzJourney .vz-st').forEach(el => {
+          const k = Number(el.getAttribute('data-k'));
+          const from = Math.floor((k - 1) * total / n), to = Math.floor(k * total / n);
+          const slice = marks.slice(from, to);
+          el.classList.remove('ok', 'bad', 'next');
+          if (slice.length && slice.length >= to - from) el.classList.add(slice.filter(Boolean).length * 2 >= slice.length ? 'ok' : 'bad');
+          else if (marks.length >= from && marks.length < to) el.classList.add('next');
+        });
+      }
+      function moveCarpetTo(frac) {
+        if (!vzJourney) return;
+        cancelAnimationFrame(vzJourney.raf);
+        const from = vzJourney.frac, to = Math.max(0, Math.min(1, frac));
+        vzJourney.frac = to;
+        const host = document.getElementById('vzJourney');
+        if (vzReducedMotion() || typeof requestAnimationFrame !== 'function') { placeCarpet(to); return; }
+        if (host) host.classList.add('moving');
+        const t0 = performance.now(), dur = 900;
+        let lastTrail = 0;
+        const step = (now) => {
+          const t = Math.min(1, (now - t0) / dur), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const f = from + (to - from) * e;
+          placeCarpet(f);
+          if (now - lastTrail > 70 && t < 0.95) { lastTrail = now; vzTrailSpark(f); }
+          if (t < 1) vzJourney.raf = requestAnimationFrame(step);
+          else if (host) host.classList.remove('moving');
+        };
+        vzJourney.raf = requestAnimationFrame(step);
+      }
+      function vzTrailSpark(f) {
+        const g = document.getElementById('vzJTrail');
+        if (!g || !vzJourney) return;
+        const p = vzPointAt(Math.min(1, f + 0.012));
+        const s = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        s.setAttribute('cx', (p.x + 26 + Math.random() * 6).toFixed(1));
+        s.setAttribute('cy', (p.y - 14 + Math.random() * 10).toFixed(1));
+        s.setAttribute('r', (1.2 + Math.random() * 1.8).toFixed(1));
+        g.appendChild(s);
+        setTimeout(() => s.remove(), 800);
+      }
+      function journeyOnAnswer(isCorrect) {
+        const g = activeGame;
+        if (!g) return;
+        if (!vzJourney || vzJourney.gameKey !== g.startedAtISO) buildJourney();
+        if (!vzJourney) return;
+        vzJourney.total = journeyTotal();
+        if (isCorrect || VZ_ADVANCE_ON_WRONG[g.type]) {
+          vzJourney.marks.push(isCorrect && !g.stepHadWrong);
+          g.stepHadWrong = false;
+          paintJourney();
+          moveCarpetTo(vzJourney.marks.length / vzJourney.total);
+        } else {
+          g.stepHadWrong = true;
+        }
+      }
+      function journeyArrive(percent) {
+        if (!vzJourney) return;
+        moveCarpetTo(1);
+        const host = document.getElementById('vzJourney');
+        if (host) setTimeout(() => { host.classList.add('arrived'); host.classList.toggle('arrived-gold', percent >= 50); }, vzReducedMotion() ? 0 : 900);
+      }
+
+      let vzResizeTimer = 0;
+      window.addEventListener('resize', () => {
+        clearTimeout(vzResizeTimer);
+        vzResizeTimer = setTimeout(() => {
+          const view = document.getElementById('gameActiveView');
+          const host = document.getElementById('vzJourney');
+          if (!vzJourney || !host || !view || view.style.display === 'none') return;
+          if (Math.abs((host.clientWidth || 0) - vzJourney.W) < 8) return;
+          const keepArrived = host.classList.contains('arrived');
+          if (activeGame) buildJourney();
+          else { const saved = vzJourney; activeGame = { startedAtISO: saved.gameKey, type: 'mcq', items: new Array(saved.total) }; buildJourney(); activeGame = null; }
+          if (keepArrived) host.classList.add('arrived');
+        }, 180);
+      });
+
+      /* جلوه‌های پاسخ: امتیاز شناور، لرزش، بنر زنجیره */
+      function vzFx(text, kind) {
+        const layer = document.getElementById('vzFxLayer');
+        if (!layer) return;
+        const el = document.createElement('span');
+        el.className = 'vz-fx-pop ' + (kind || 'good');
+        el.textContent = text;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+      function vzCombo(streak) {
+        const layer = document.getElementById('vzFxLayer');
+        if (!layer || ![3, 5, 8, 12, 16, 20].includes(streak)) return;
+        const msg = streak >= 12 ? 'استادِ واژه‌ها!' : streak >= 8 ? 'شگفت‌انگیز!' : streak >= 5 ? 'آتشین!' : 'عالی!';
+        const el = document.createElement('div');
+        el.className = 'vz-combo';
+        el.innerHTML = '<b>' + toPersianDigits(streak) + '</b><span>پاسخ درستِ پشت‌سرهم · ' + msg + '</span>';
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1900);
+      }
+      function vzBump(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+      }
+      function vzShake(el) {
+        if (!el) return;
+        el.classList.remove('vz-shake'); void el.offsetWidth; el.classList.add('vz-shake');
+        setTimeout(() => el.classList.remove('vz-shake'), 500);
+      }
+      function animateStage(stage) {
+        if (!stage) return;
+        stage.classList.remove('vz-in'); void stage.offsetWidth; stage.classList.add('vz-in');
+      }
+      function vzQuestionTag() {
+        if (!activeGame) return '';
+        return '<span class="vz-q-count">' + toPersianDigits(Math.min(activeGame.currentIndex + 1, journeyTotal())) + ' / ' + toPersianDigits(journeyTotal()) + '</span>';
+      }
+      function vzOptionKeys(i) { return '<span class="vz-opt-key" aria-hidden="true">' + toPersianDigits(i + 1) + '</span>'; }
+
+      /* ⚖️ بازی ۹ (تازه): ترازوی مترادف و متضاد — از ستون‌های «مترادف» و «متضاد» واژه‌نامهٔ کتاب */
+      function splitRelList(s) { return String(s || '').split(/[،,؛;]/).map(x => x.trim()).filter(Boolean); }
+      function renderScaleGame(stage) {
+        const g = activeGame;
+        if (g.currentIndex >= g.items.length) { finishActiveGame(); return; }
+        let src = g.items[g.currentIndex];
+        if (!splitRelList(src.synonym).length && !splitRelList(src.antonym).length) {
+          const alt = shuffleArray(words.filter(w => splitRelList(w.synonym).length || splitRelList(w.antonym).length));
+          const same = alt.find(w => String(w.lesson) === String(src.lesson));
+          src = same || alt[0] || src;
+          g.items[g.currentIndex] = src;
+        }
+        const kinds = [];
+        if (splitRelList(src.synonym).length) kinds.push('syn');
+        if (splitRelList(src.antonym).length) kinds.push('ant');
+        const kind = kinds[Math.floor(Math.random() * kinds.length)] || 'syn';
+        const list = splitRelList(kind === 'syn' ? src.synonym : src.antonym);
+        const cand = list[Math.floor(Math.random() * list.length)] || src.meaning;
+        g.scaleCurrent = { target: src, kind, cand };
+        g.locked = false;
+        stage.innerHTML =
+          '<div class="quiz-prompt-box vz-prompt">' +
+            '<div class="vz-prompt-top"><span class="status-pill">' + getLessonChipLabel(src.lesson) + '</span>' + vzQuestionTag() + '</div>' +
+            '<div class="vz-prompt-label">واژهٔ روی ترازو، <b>هم‌معنیِ</b> این واژه است یا <b>مخالفِ</b> آن؟</div>' +
+            '<div class="quiz-target-word">' + escapeHtml(src.word) + '</div>' +
+          '</div>' +
+          '<div class="vz-scale" id="vzScale" data-tilt="">' +
+            '<svg viewBox="0 0 360 190" class="vz-scale-svg" aria-hidden="true" focusable="false">' +
+              '<path class="vz-sc-base" d="M140 182 h80 l-10 -12 h-60z"/>' +
+              '<rect class="vz-sc-post" x="175" y="52" width="10" height="120" rx="4"/>' +
+              '<g class="vz-sc-pan pan-r"><path class="vz-sc-str" d="M300 52 L272 120 M300 52 L328 120"/><path class="vz-sc-dish" d="M262 120 h76 q-6 22 -38 22 q-32 0 -38 -22z"/><text x="300" y="164" class="vz-sc-lbl">هم‌معنی</text></g>' +
+              '<g class="vz-sc-pan pan-l"><path class="vz-sc-str" d="M60 52 L32 120 M60 52 L88 120"/><path class="vz-sc-dish" d="M22 120 h76 q-6 22 -38 22 q-32 0 -38 -22z"/><text x="60" y="164" class="vz-sc-lbl">مخالف</text></g>' +
+              '<g class="vz-sc-beam" id="vzBeam"><rect x="52" y="46" width="256" height="10" rx="5"/><circle cx="60" cy="51" r="5"/><circle cx="300" cy="51" r="5"/></g>' +
+              '<circle class="vz-sc-pivot" cx="180" cy="51" r="9"/>' +
+            '</svg>' +
+            '<div class="vz-scale-chip" id="vzScaleChip">' + escapeHtml(cand) + '</div>' +
+          '</div>' +
+          '<div class="quiz-options-grid vz-scale-actions" id="mcqOptionsGrid">' +
+            '<button type="button" class="quiz-option-btn vz-scale-btn syn" data-kind="syn" onclick="App.answerScale(\'syn\', this)">' + vzOptionKeys(0) + '<span class="vz-opt-txt">هم‌معنی <small>(مترادف)</small></span><span class="vz-opt-mark" aria-hidden="true"></span></button>' +
+            '<button type="button" class="quiz-option-btn vz-scale-btn ant" data-kind="ant" onclick="App.answerScale(\'ant\', this)">' + vzOptionKeys(1) + '<span class="vz-opt-txt">مخالف <small>(متضاد)</small></span><span class="vz-opt-mark" aria-hidden="true"></span></button>' +
+          '</div>';
+      }
+      function answerScale(kind, btnEl) {
+        const g = activeGame;
+        if (!g || g.type !== 'scale' || g.locked || !g.scaleCurrent) return;
+        g.locked = true;
+        const cur = g.scaleCurrent, isCorrect = kind === cur.kind;
+        const box = document.getElementById('vzScale');
+        if (box) box.setAttribute('data-tilt', kind);
+        const chip = document.getElementById('vzScaleChip');
+        if (chip) chip.classList.add('to-' + kind, isCorrect ? 'ok' : 'bad');
+        document.querySelectorAll('.vz-scale-btn').forEach(b => {
+          b.disabled = true;
+          if (b.getAttribute('data-kind') === cur.kind) b.classList.add('correct');
+        });
+        if (!isCorrect && btnEl) btnEl.classList.add('wrong');
+        const label = k => (k === 'syn' ? 'مترادف' : 'متضاد');
+        recordAnswer(cur.target, cur.cand + ' ← ' + label(kind), cur.cand + ' ← ' + label(cur.kind), isCorrect);
+        if (isCorrect) ConfettiFX.launch(26);
+        else setTimeout(() => { if (box) box.setAttribute('data-tilt', cur.kind); if (chip) { chip.classList.remove('to-syn', 'to-ant'); chip.classList.add('to-' + cur.kind); } }, 650);
+        setTimeout(() => {
+          if (!activeGame || activeGame !== g) return;
+          g.locked = false;
+          g.currentIndex++;
+          renderCurrentGameStage();
+        }, isCorrect ? 1250 : 1750);
+      }
+
       /* ═══════════════════════════════════════════════════════════════════
-         🎮 موتور ۸ بازی آموزشی (۴ بازی اجباری + ۴ بازی خلاقانه)
+         🎮 موتور ۹ بازی آموزشی (۴ بازی اجباری + ۵ بازی خلاقانه)
          ═══════════════════════════════════════════════════════════════════ */
       const GAME_NAMES_MAP = {
         mcq: 'چهارگزینه‌ای هوشمند',
@@ -5751,7 +6463,8 @@
         bubbles: 'حباب‌ترکان دانایی',
         scramble: 'رمزگشای حروف',
         speed: 'صاعقه سرعت',
-        millionaire: 'میلیونر حکیمستان'
+        millionaire: 'میلیونر حکیمستان',
+        scale: 'ترازوی مترادف و متضاد'
       };
 
       let activeGame = null;
@@ -5870,7 +6583,8 @@
             view.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
           }
         });
-        document.getElementById('hudGameTitle').textContent = '🎮 ' + activeGame.gameName;
+        document.getElementById('hudGameTitle').innerHTML = '<span class="vz-gi" aria-hidden="true">' + (VZ_GAME_ICONS[gameType] || '🎮') + '</span>' + escapeHtml(activeGame.gameName);
+        vzJourney = null;
 
         // پیام شروع بازی توسط حکیم (طبق بخش ۹)
         hakimSay(studentState.name + ' جان، ' + toPersianDigits(items.length) + ' سوال منتظر توست. با دقت و تمرکز شروع کن!', 'excited');
@@ -5886,7 +6600,8 @@
           if (!activeGame) return;
           if (activeGame.type === 'speed') {
             activeGame.speedTimeLeft--;
-            if (timerEl) timerEl.textContent = '⏱️ ' + toPersianDigits(Math.max(0, activeGame.speedTimeLeft)) + ' ثانیه';
+            if (timerEl) { timerEl.innerHTML = VZ_ICON.timer + toPersianDigits(Math.max(0, activeGame.speedTimeLeft)) + ' ثانیه'; timerEl.classList.toggle('low', activeGame.speedTimeLeft <= 10); }
+            updateSpeedRing();
             if (activeGame.speedTimeLeft <= 0) {
               finishActiveGame();
             }
@@ -5894,21 +6609,37 @@
             const elapsed = Math.floor((Date.now() - activeGame.startTimeMs) / 1000);
             const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
             const secs = String(elapsed % 60).padStart(2, '0');
-            if (timerEl) timerEl.textContent = '⏱️ ' + toPersianDigits(mins + ':' + secs);
+            if (timerEl) { timerEl.innerHTML = VZ_ICON.timer + toPersianDigits(mins + ':' + secs); timerEl.classList.remove('low'); }
           }
         }, 1000);
       }
 
+      const VZ_ICON = {
+        timer: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 5.6V9l2.2 1.4M6 1.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>',
+        star: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg>',
+        flame: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1c.5 2.6 4.6 4.4 4.6 8.4A4.6 4.6 0 0 1 3.4 9.6C3.4 7.4 5 6.2 5.6 4.6c.9 1.1 1 2.2.9 3.1C7.8 6.3 8.4 3.8 8 1z" fill="currentColor"/><path d="M8 9c.9 1 2 1.7 2 3a2 2 0 0 1-4 0c0-1 .7-1.6 1-2.2.5.4.8.8 1 1.3.2-.7.3-1.4 0-2.1z" fill="#fde68a"/></svg>',
+        flag: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 15V1.5M3 2h9l-2 3 2 3H3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+      };
       function updateHudStats() {
         if (!activeGame) return;
         const progEl = document.getElementById('hudQuestionProgress');
         const scoreEl = document.getElementById('hudScore');
         const streakEl = document.getElementById('hudStreak');
+        const total = journeyTotal();
+        const done = vzJourney && vzJourney.gameKey === activeGame.startedAtISO ? vzJourney.marks.length : 0;
         if (progEl) {
-          progEl.textContent = 'مرحله ' + toPersianDigits(Math.min(activeGame.currentIndex + 1, activeGame.items.length)) + ' از ' + toPersianDigits(activeGame.items.length);
+          progEl.innerHTML = VZ_ICON.flag + 'مرحله ' + toPersianDigits(Math.min(done + 1, total)) + ' از ' + toPersianDigits(total);
         }
-        if (scoreEl) scoreEl.textContent = '⭐ امتیاز: ' + toPersianDigits(activeGame.scorePoints);
-        if (streakEl) streakEl.textContent = '🔥 زنجیره: ' + toPersianDigits(activeGame.streak);
+        if (scoreEl) scoreEl.innerHTML = VZ_ICON.star + 'امتیاز: ' + toPersianDigits(activeGame.scorePoints);
+        if (streakEl) {
+          streakEl.innerHTML = VZ_ICON.flame + 'زنجیره: ' + toPersianDigits(activeGame.streak);
+          streakEl.classList.toggle('hot', activeGame.streak >= 3);
+        }
+        const pct = Math.round(Math.min(1, done / total) * 100);
+        const fill = document.getElementById('vzProgressFill');
+        if (fill) fill.style.width = pct + '%';
+        const bar = document.getElementById('vzProgress');
+        if (bar) { bar.setAttribute('aria-valuenow', String(pct)); bar.setAttribute('aria-valuetext', toPersianDigits(done) + ' از ' + toPersianDigits(total) + ' مرحله'); }
       }
 
       function recordAnswer(targetWordObj, studentAns, correctAns, isCorrect) {
@@ -5920,7 +6651,11 @@
           activeGame.correctCount++;
           activeGame.streak++;
           const mult = activeGame.difficulty === 'سخت' ? 15 : (activeGame.difficulty === 'متوسط' ? 10 : 8);
-          activeGame.scorePoints += mult + Math.min(20, activeGame.streak * 2);
+          const gained = mult + Math.min(20, activeGame.streak * 2);
+          activeGame.scorePoints += gained;
+          vzFx('+' + toPersianDigits(gained), 'good');
+          vzCombo(activeGame.streak);
+          setTimeout(() => vzBump('hudScore'), 0);
           SoundFX.correct();
           addXP(5, '');
           const praise = HAKIM_PRAISES[Math.floor(Math.random() * HAKIM_PRAISES.length)];
@@ -5940,6 +6675,8 @@
             saveStudentState();
           }
           SoundFX.wrong();
+          vzFx(activeGame.type === 'speed' || activeGame.type === 'scale' ? 'نادرست' : 'دوباره فکر کن', 'bad');
+          if (activeGame.type !== 'speed') vzShake(document.querySelector('#gameStageContent .quiz-prompt-box'));
           const enc = HAKIM_ENCOURAGES[Math.floor(Math.random() * HAKIM_ENCOURAGES.length)];
           hakimSay(enc, 'sad');
         }
@@ -5963,7 +6700,9 @@
         } else if (activeGame.sendEachAnswer && navigator.onLine) {
           callAppsScript(logItem, true).catch(() => {});
         }
+        journeyOnAnswer(isCorrect);
         updateHudStats();
+        if (isCorrect && activeGame.streak >= 3) vzBump('hudStreak');
       }
 
       function renderCurrentGameStage() {
@@ -5972,9 +6711,11 @@
           clearInterval(bubbleSpawnTimer);
           bubbleSpawnTimer = null;
         }
+        if (!vzJourney || vzJourney.gameKey !== activeGame.startedAtISO) buildJourney();
         updateHudStats();
         const stage = document.getElementById('gameStageContent');
         if (!stage) return;
+        stage.classList.remove('vz-flash-ok', 'vz-flash-bad');
 
         switch (activeGame.type) {
           case 'mcq': renderMcqGame(stage); break;
@@ -5985,11 +6726,22 @@
           case 'scramble': renderScrambleGame(stage); break;
           case 'speed': renderSpeedGame(stage); break;
           case 'millionaire': renderMillionaireGame(stage); break;
+          case 'scale': renderScaleGame(stage); break;
           default: renderMcqGame(stage);
         }
+        if (activeGame) animateStage(stage);
       }
 
       /* بازی ۱ (اجباری): چهارگزینه‌ای معنی */
+      function vzOptionButtons(options, textOf, keyLabels) {
+        return options.map((opt, idx) =>
+          '<button type="button" class="quiz-option-btn" data-opt-id="' + opt.id + '" onclick="App.answerMcq(\'' + opt.id + '\', this)">' +
+            (keyLabels ? '<span class="vz-opt-key" aria-hidden="true">' + keyLabels[idx] + '</span>' : vzOptionKeys(idx)) +
+            '<span class="vz-opt-txt">' + escapeHtml(textOf(opt)) + '</span>' +
+            '<span class="vz-opt-mark" aria-hidden="true"></span>' +
+          '</button>'
+        ).join('');
+      }
       function renderMcqGame(stage) {
         if (activeGame.currentIndex >= activeGame.items.length) {
           finishActiveGame();
@@ -6008,35 +6760,30 @@
         const promptMain = reverseMode ? target.meaning : target.word;
 
         stage.innerHTML =
-          '<div class="quiz-prompt-box">' +
-            '<span class="status-pill">' + getLessonChipLabel(target.lesson) + '</span>' +
-            '<div style="font-size:0.86rem; color:var(--text-secondary); margin-top:6px;">' + promptLabel + '</div>' +
+          '<div class="quiz-prompt-box vz-prompt">' +
+            '<div class="vz-prompt-top"><span class="status-pill">' + getLessonChipLabel(target.lesson) + '</span>' + vzQuestionTag() + '</div>' +
+            '<div class="vz-prompt-label">' + promptLabel + '</div>' +
             '<div class="quiz-target-word">' + escapeHtml(promptMain) + '</div>' +
-            '<div style="display:flex; justify-content:center; gap:8px; margin-top:8px;">' +
+            '<div class="vz-lifelines">' +
               '<button type="button" class="btn btn-outline btn-sm" id="btnMcq5050" ' + (!activeGame.lifelines.fifty ? 'disabled' : '') + ' onclick="App.useMcq5050()">✂️ حذف ۲ گزینه (۵۰:۵۰)</button>' +
               '<button type="button" class="btn btn-outline btn-sm" onclick="App.useMcqHint()">🧙‍♂️ راهنمایی حکیم</button>' +
             '</div>' +
           '</div>' +
           '<div class="quiz-options-grid" id="mcqOptionsGrid">' +
-            options.map((opt, idx) => {
-              const text = reverseMode ? opt.word : opt.meaning;
-              return (
-                '<button type="button" class="quiz-option-btn" data-opt-id="' + opt.id + '" onclick="App.answerMcq(\'' + opt.id + '\', this)">' +
-                  '<span>' + escapeHtml(text) + '</span>' +
-                  '<span class="status-pill">' + toPersianDigits(idx + 1) + '</span>' +
-                '</button>'
-              );
-            }).join('') +
+            vzOptionButtons(options, opt => (reverseMode ? opt.word : opt.meaning)) +
           '</div>';
       }
 
       function answerMcq(pickedId, btnEl) {
         if (!activeGame || activeGame.locked) return;
-        activeGame.locked = true;
-        const target = activeGame.items[activeGame.currentIndex];
+        const g = activeGame;
+        g.locked = true;
+        const target = g.items[g.currentIndex];
         const isCorrect = pickedId === target.id;
         const pickedObj = words.find(w => w.id === pickedId);
 
+        const grid = document.getElementById('mcqOptionsGrid');
+        if (grid) grid.classList.add('answered');
         const allBtns = document.querySelectorAll('#mcqOptionsGrid .quiz-option-btn');
         allBtns.forEach(b => {
           b.disabled = true;
@@ -6044,7 +6791,7 @@
         });
         if (!isCorrect && btnEl) btnEl.classList.add('wrong');
 
-        const useWordField = activeGame.type === 'fillblank' || !!activeGame.currentReverse;
+        const useWordField = g.type === 'fillblank' || !!g.currentReverse;
         recordAnswer(
           target,
           pickedObj ? (useWordField ? pickedObj.word : pickedObj.meaning) : '',
@@ -6054,11 +6801,11 @@
         if (isCorrect) ConfettiFX.launch(30);
 
         setTimeout(() => {
-          if (!activeGame) return;
-          activeGame.locked = false;
-          activeGame.currentIndex++;
+          if (!activeGame || activeGame !== g) return;
+          g.locked = false;
+          g.currentIndex++;
           renderCurrentGameStage();
-        }, 1050);
+        }, isCorrect ? 1100 : 1500);
       }
 
       function useMcq5050() {
@@ -6071,6 +6818,7 @@
         shuffleArray(wrongBtns).slice(0, 2).forEach(b => {
           b.disabled = true;
           b.style.opacity = '0.25';
+          b.style.transform = 'scale(.96)';
         });
         const btn50 = document.getElementById('btnMcq5050');
         if (btn50) btn50.disabled = true;
@@ -6086,6 +6834,7 @@
       }
 
       /* بازی ۲ (اجباری): تطبیق کلمه و معنی */
+      const VZ_PAIR_COLORS = ['#22c55e', '#0ea5e9', '#a855f7', '#f97316', '#ec4899'];
       function renderMatchGame(stage) {
         const batchSize = 5;
         const start = activeGame.currentIndex;
@@ -6101,12 +6850,12 @@
         activeGame.currentBatchSize = batch.length;
 
         stage.innerHTML =
-          '<div style="text-align:center; margin-bottom:14px; color:var(--text-secondary); font-size:0.9rem;">' +
-            'ابتدا روی یک <strong>واژه</strong> در ستون راست و سپس روی <strong>معنی درست</strong> آن در ستون چپ کلیک کن:' +
+          '<div class="vz-match-head">' +
+            'ابتدا روی یک <strong>واژه</strong> در ستون راست و سپس روی <strong>معنی درست</strong> آن در ستون چپ بزن · ' + vzQuestionTag() +
           '</div>' +
           '<div class="match-columns-grid">' +
             '<div class="match-col" id="matchWordsCol">' +
-              '<div style="text-align:center; font-weight:800; color:var(--accent-primary); margin-bottom:4px;">📖 ستون واژه‌ها</div>' +
+              '<div class="vz-col-title" style="color:var(--accent-primary);">📖 ستون واژه‌ها</div>' +
               batch.map(w =>
                 '<button type="button" class="match-card-btn" data-word-id="' + w.id + '" onclick="App.selectMatchWord(\'' + w.id + '\', this)">' +
                   escapeHtml(w.word) +
@@ -6114,7 +6863,7 @@
               ).join('') +
             '</div>' +
             '<div class="match-col" id="matchMeaningsCol">' +
-              '<div style="text-align:center; font-weight:800; color:var(--accent-secondary); margin-bottom:4px;">💡 ستون معنی‌ها</div>' +
+              '<div class="vz-col-title" style="color:var(--accent-secondary);">💡 ستون معنی‌ها</div>' +
               shuffledMeanings.map(w =>
                 '<button type="button" class="match-card-btn" data-meaning-id="' + w.id + '" onclick="App.selectMatchMeaning(\'' + w.id + '\', this)">' +
                   escapeHtml(w.meaning) +
@@ -6144,28 +6893,37 @@
 
       function checkMatchPair() {
         if (!activeGame || !activeGame.matchSelectedWordId || !activeGame.matchSelectedMeaningId) return;
-        const wId = activeGame.matchSelectedWordId;
-        const mId = activeGame.matchSelectedMeaningId;
+        const g = activeGame;
+        const wId = g.matchSelectedWordId;
+        const mId = g.matchSelectedMeaningId;
         const wBtn = document.querySelector('#matchWordsCol [data-word-id="' + wId + '"]');
         const mBtn = document.querySelector('#matchMeaningsCol [data-meaning-id="' + mId + '"]');
         const wordObj = words.find(w => w.id === wId);
         const meaningObj = words.find(w => w.id === mId);
 
-        activeGame.matchSelectedWordId = null;
-        activeGame.matchSelectedMeaningId = null;
+        g.matchSelectedWordId = null;
+        g.matchSelectedMeaningId = null;
 
         if (wId === mId) {
-          if (wBtn) { wBtn.classList.remove('selected'); wBtn.classList.add('matched'); wBtn.disabled = true; }
-          if (mBtn) { mBtn.classList.remove('selected'); mBtn.classList.add('matched'); mBtn.disabled = true; }
+          const color = VZ_PAIR_COLORS[g.matchedInBatch % VZ_PAIR_COLORS.length];
+          const no = toPersianDigits(g.matchedInBatch + 1);
+          [wBtn, mBtn].forEach(b => {
+            if (!b) return;
+            b.classList.remove('selected');
+            b.classList.add('matched');
+            b.disabled = true;
+            b.style.setProperty('--pair', color);
+            b.setAttribute('data-pair-no', no);
+          });
           recordAnswer(wordObj, meaningObj ? meaningObj.meaning : '', wordObj ? wordObj.meaning : '', true);
-          activeGame.matchedInBatch++;
-          if (activeGame.matchedInBatch >= activeGame.currentBatchSize) {
+          g.matchedInBatch++;
+          if (g.matchedInBatch >= g.currentBatchSize) {
             ConfettiFX.launch(40);
             setTimeout(() => {
-              if (!activeGame) return;
-              activeGame.currentIndex += activeGame.currentBatchSize;
+              if (!activeGame || activeGame !== g) return;
+              g.currentIndex += g.currentBatchSize;
               renderCurrentGameStage();
-            }, 700);
+            }, 900);
           }
         } else {
           recordAnswer(wordObj, meaningObj ? meaningObj.meaning : '', wordObj ? wordObj.meaning : '', false);
@@ -6191,18 +6949,22 @@
         activeGame.memDeck = shuffleArray(deck);
         activeGame.memFlipped = [];
         activeGame.memMatchedCount = 0;
+        activeGame.memMoves = 0;
 
         stage.innerHTML =
-          '<div style="text-align:center; margin-bottom:12px; color:var(--text-secondary); font-size:0.9rem;">' +
-            'کارت‌ها را برگردان و جفت‌های «واژه و معنی» را پیدا کن (' + toPersianDigits(pairCount) + ' جفت):' +
+          '<div class="vz-mem-meta">' +
+            '<span class="status-pill">کارت‌ها را برگردان و جفت‌های «واژه و معنی» را پیدا کن</span>' +
+            '<span class="status-pill" id="vzMemPairs">جفت‌های پیداشده: ۰ از ' + toPersianDigits(pairCount) + '</span>' +
+            '<span class="status-pill" id="vzMemMoves">حرکت‌ها: ۰</span>' +
           '</div>' +
           '<div class="memory-board-grid" id="memoryBoardGrid">' +
             activeGame.memDeck.map((card, idx) =>
-              '<div class="mem-card" role="button" tabindex="0" aria-label="کارت حافظهٔ شماره ' + toPersianDigits(idx + 1) + '" data-idx="' + idx + '" onclick="App.flipMemoryCard(' + idx + ', this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();App.flipMemoryCard(' + idx + ', this);}">' +
-                '<div class="mem-card-inner">' +
-                  '<div class="mem-face mem-front">🧙‍♂️<span style="font-size:0.7rem; margin-top:4px;">حکیمستان</span></div>' +
+              '<div class="mem-card" role="button" tabindex="0" data-idx="' + idx + '" onclick="App.flipMemoryCard(' + idx + ', this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();App.flipMemoryCard(' + idx + ', this);}">' +
+                '<span class="vz-sr">کارت حافظهٔ شماره ' + toPersianDigits(idx + 1) + '</span>' +
+                '<div class="mem-card-inner" aria-hidden="true">' +
+                  '<div class="mem-face mem-front vz-tile-back"><span class="vz-tile-q" aria-hidden="true">؟</span></div>' +
                   '<div class="mem-face mem-back">' +
-                    '<span style="font-size:0.68rem; color:var(--accent-primary); margin-bottom:3px;">' + card.kind + '</span>' +
+                    '<span class="vz-kind' + (card.kind === 'معنی' ? ' m' : '') + '">' + card.kind + '</span>' +
                     '<span>' + escapeHtml(card.text) + '</span>' +
                   '</div>' +
                 '</div>' +
@@ -6211,39 +6973,61 @@
           '</div>';
       }
 
+      function updateMemoryMeta() {
+        const g = activeGame;
+        if (!g) return;
+        const p = document.getElementById('vzMemPairs');
+        const m = document.getElementById('vzMemMoves');
+        if (p) p.textContent = 'جفت‌های پیداشده: ' + toPersianDigits(g.memMatchedCount) + ' از ' + toPersianDigits(g.items.length);
+        if (m) m.textContent = 'حرکت‌ها: ' + toPersianDigits(g.memMoves || 0);
+      }
+
       function flipMemoryCard(idx, el) {
         if (!activeGame || activeGame.memBusy) return;
         if (el.classList.contains('flipped') || el.classList.contains('matched')) return;
+        const g = activeGame;
         SoundFX.flip();
         el.classList.add('flipped');
-        activeGame.memFlipped.push({ idx, el, card: activeGame.memDeck[idx] });
+        const memSr = el.querySelector('.vz-sr');
+        if (memSr) memSr.textContent = 'کارت ' + g.memDeck[idx].kind + ': ' + g.memDeck[idx].text;
+        g.memFlipped.push({ idx, el, card: g.memDeck[idx] });
 
-        if (activeGame.memFlipped.length === 2) {
-          activeGame.memBusy = true;
-          const [first, second] = activeGame.memFlipped;
+        if (g.memFlipped.length === 2) {
+          g.memBusy = true;
+          g.memMoves = (g.memMoves || 0) + 1;
+          const [first, second] = g.memFlipped;
           if (first.card.pairId === second.card.pairId) {
             setTimeout(() => {
+              if (activeGame !== g) return;
               first.el.classList.add('matched');
               second.el.classList.add('matched');
-              activeGame.memFlipped = [];
-              activeGame.memBusy = false;
-              activeGame.memMatchedCount++;
-              activeGame.currentIndex = activeGame.memMatchedCount;
+              g.memFlipped = [];
+              g.memBusy = false;
+              g.memMatchedCount++;
+              g.currentIndex = g.memMatchedCount;
               recordAnswer(first.card.wordObj, second.card.text, first.card.wordObj.meaning, true);
-              if (activeGame.memMatchedCount >= activeGame.items.length) {
+              updateMemoryMeta();
+              if (g.memMatchedCount >= g.items.length) {
                 ConfettiFX.launch(60);
-                setTimeout(() => finishActiveGame(), 700);
+                setTimeout(() => { if (activeGame === g) finishActiveGame(); }, 900);
               }
             }, 420);
           } else {
+            setTimeout(() => { first.el.classList.add('vz-miss'); second.el.classList.add('vz-miss'); }, 380);
             setTimeout(() => {
+              if (activeGame !== g) return;
               recordAnswer(first.card.wordObj, second.card.text, first.card.wordObj.meaning, false);
-              first.el.classList.remove('flipped');
-              second.el.classList.remove('flipped');
-              activeGame.memFlipped = [];
-              activeGame.memBusy = false;
-            }, 950);
+              [first, second].forEach(f => {
+                f.el.classList.remove('flipped', 'vz-miss');
+                const sr = f.el.querySelector('.vz-sr');
+                if (sr) sr.textContent = 'کارت حافظهٔ شماره ' + toPersianDigits(f.idx + 1);
+              });
+              g.memFlipped = [];
+              g.memBusy = false;
+              updateMemoryMeta();
+            }, 1000);
           }
+          updateMemoryMeta();
         }
       }
 
@@ -6254,13 +7038,14 @@
           return;
         }
         const target = activeGame.items[activeGame.currentIndex];
+        const BLANK = '\u0000';
         let sentence = target.example || ('امروز در کلاس درس درباره واژهٔ «' + target.word + '» به معنی ' + target.meaning + ' گفتگو کردیم.');
-        const regex = new RegExp(target.word, 'g');
         if (sentence.includes(target.word)) {
-          sentence = sentence.replace(regex, ' « .......... » ');
+          sentence = sentence.split(target.word).join(BLANK);
         } else {
-          sentence = sentence + ' — واژهٔ مناسب برای مفهوم «' + target.meaning + '» کدام است؟ « .......... »';
+          sentence = sentence + ' — واژهٔ مناسب برای مفهوم «' + target.meaning + '» کدام است؟ ' + BLANK;
         }
+        const sentenceHtml = escapeHtml(sentence).split(BLANK).join('<span class="vz-blank"><span class="vz-sr">جای خالی</span></span>');
 
         const distractors = shuffleArray(words.filter(w => w.id !== target.id)).slice(0, 3);
         const options = shuffleArray([target, ...distractors]);
@@ -6268,37 +7053,48 @@
         activeGame.currentReverse = false;
 
         stage.innerHTML =
-          '<div class="quiz-prompt-box">' +
-            '<span class="status-pill">' + getLessonChipLabel(target.lesson) + ' | معنی راهنما: ' + escapeHtml(target.meaning) + '</span>' +
-            '<div style="font-size:0.86rem; color:var(--text-secondary); margin-top:8px;">کدام واژه برای پر کردن جای خالی جمله زیر مناسب است؟</div>' +
-            '<div style="font-size:1.35rem; font-weight:800; color:var(--text-primary); margin:16px 0; line-height:1.8;">' +
-              escapeHtml(sentence) +
-            '</div>' +
+          '<div class="quiz-prompt-box vz-prompt">' +
+            '<div class="vz-prompt-top"><span class="status-pill">' + getLessonChipLabel(target.lesson) + '</span>' + vzQuestionTag() + '</div>' +
+            '<div class="vz-prompt-label">کدام واژه جای خالی جملهٔ زیر را درست پر می‌کند؟</div>' +
+            '<div class="vz-sentence">' + sentenceHtml + '</div>' +
+            '<span class="vz-hint-meaning">💡 معنی راهنما: ' + escapeHtml(target.meaning) + '</span>' +
           '</div>' +
           '<div class="quiz-options-grid" id="mcqOptionsGrid">' +
-            options.map((opt, idx) =>
-              '<button type="button" class="quiz-option-btn" data-opt-id="' + opt.id + '" onclick="App.answerMcq(\'' + opt.id + '\', this)">' +
-                '<span>' + escapeHtml(opt.word) + '</span>' +
-                '<span class="status-pill">' + toPersianDigits(idx + 1) + '</span>' +
-              '</button>'
-            ).join('') +
+            vzOptionButtons(options, opt => opt.word) +
           '</div>';
       }
 
       /* بازی ۵ (خلاقانه): 🫧 حباب‌ترکان دانایی */
+      const VZ_BUBBLE_HUES = [265, 200, 330, 160, 30, 290];
+      function vzBurstAt(arena, x, y, color) {
+        if (!arena || vzReducedMotion()) return;
+        const b = document.createElement('span');
+        b.className = 'vz-burst';
+        b.style.left = x + 'px';
+        b.style.top = y + 'px';
+        b.style.setProperty('--c', color);
+        let html = '';
+        for (let i = 0; i < 10; i++) html += '<i style="--a:' + (i * 36) + 'deg"></i>';
+        b.innerHTML = html;
+        arena.appendChild(b);
+        setTimeout(() => b.remove(), 700);
+      }
       function renderBubblesGame(stage) {
         if (activeGame.currentIndex >= activeGame.items.length) {
           finishActiveGame();
           return;
         }
-        const target = activeGame.items[activeGame.currentIndex];
+        const g = activeGame;
+        const target = g.items[g.currentIndex];
         const distractors = shuffleArray(words.filter(w => w.id !== target.id)).slice(0, 5);
         const bubbleOptions = shuffleArray([target, ...distractors]);
+        g.bubbleDone = false;
 
         stage.innerHTML =
-          '<div class="quiz-prompt-box" style="padding:16px;">' +
-            '<div style="font-size:0.85rem; color:var(--text-secondary);">حباب حاوی معنی درست این واژه را بترکان:</div>' +
-            '<div class="quiz-target-word" style="margin:2px 0;">🫧 ' + escapeHtml(target.word) + '</div>' +
+          '<div class="quiz-prompt-box vz-prompt" style="padding:16px;">' +
+            '<div class="vz-prompt-top"><span class="status-pill">' + getLessonChipLabel(target.lesson) + '</span>' + vzQuestionTag() + '</div>' +
+            '<div class="vz-prompt-label">حبابی را که معنی درست این واژه در آن است بترکان:</div>' +
+            '<div class="quiz-target-word" style="margin:2px 0;">' + escapeHtml(target.word) + '</div>' +
           '</div>' +
           '<div class="bubble-stage" id="bubbleArena"></div>';
 
@@ -6310,26 +7106,36 @@
           b.type = 'button';
           b.className = 'floating-bubble';
           b.textContent = opt.meaning;
-          const leftPct = 8 + ((i * 15) % 72);
+          const leftPct = 6 + ((i * 15) % 72);
           b.style.left = leftPct + '%';
+          b.style.setProperty('--h', VZ_BUBBLE_HUES[i % VZ_BUBBLE_HUES.length]);
           b.style.animationDuration = (6.5 + (i % 3) * 1.4) + 's';
           b.style.animationDelay = (i * 0.45) + 's';
           b.onclick = function () {
+            if (g.bubbleDone || activeGame !== g) return;
             SoundFX.pop();
             const isCorrect = opt.id === target.id;
+            const ar = arena.getBoundingClientRect(), br = b.getBoundingClientRect();
+            const cx = br.left - ar.left + br.width / 2, cy = br.top - ar.top + br.height / 2;
+            const frozen = getComputedStyle(b).transform;
+            b.style.transform = frozen && frozen !== 'none' ? frozen : '';
             recordAnswer(target, opt.meaning, target.meaning, isCorrect);
             if (isCorrect) {
-              b.style.background = 'var(--success)';
-              b.style.transform = 'scale(1.35)';
+              g.bubbleDone = true;
+              b.classList.add('popped');
+              requestAnimationFrame(() => { b.style.transform = (frozen && frozen !== 'none' ? frozen + ' ' : '') + 'scale(1.5)'; });
+              vzBurstAt(arena, cx, cy, '#86efac');
               ConfettiFX.launch(30);
+              arena.querySelectorAll('.floating-bubble').forEach(o => { if (o !== b) o.style.opacity = '0.35'; });
               setTimeout(() => {
-                if (!activeGame) return;
-                activeGame.currentIndex++;
+                if (!activeGame || activeGame !== g) return;
+                g.currentIndex++;
                 renderCurrentGameStage();
-              }, 550);
+              }, 800);
             } else {
-              b.style.background = 'var(--danger)';
-              setTimeout(() => b.remove(), 300);
+              b.classList.add('bad');
+              vzBurstAt(arena, cx, cy, '#fca5a5');
+              setTimeout(() => b.remove(), 520);
             }
           };
           arena.appendChild(b);
@@ -6351,15 +7157,16 @@
         activeGame.scrambleTargetChars = cleanChars;
         activeGame.scrambleSource = scrambled;
         activeGame.scramblePicked = [];
+        activeGame.scrambleLock = false;
 
         stage.innerHTML =
-          '<div class="quiz-prompt-box">' +
-            '<span class="status-pill">' + getLessonChipLabel(target.lesson) + '</span>' +
-            '<div style="font-size:0.88rem; color:var(--text-secondary); margin-top:6px;">حروف زیر را به ترتیب بچین تا واژهٔ هم‌معنی با عبارت زیر ساخته شود:</div>' +
-            '<div class="quiz-target-word" style="font-size:1.65rem;">💡 «' + escapeHtml(target.meaning) + '»</div>' +
+          '<div class="quiz-prompt-box vz-prompt">' +
+            '<div class="vz-prompt-top"><span class="status-pill">' + getLessonChipLabel(target.lesson) + '</span>' + vzQuestionTag() + '</div>' +
+            '<div class="vz-prompt-label">حروف را به ترتیب بچین تا واژه‌ای با این معنی ساخته شود:</div>' +
+            '<div class="quiz-target-word" style="font-size:1.6rem;">«' + escapeHtml(target.meaning) + '»</div>' +
             '<div class="scramble-slots" id="scrambleSlotsBox"></div>' +
             '<div class="scramble-letters" id="scrambleLettersBox"></div>' +
-            '<div style="display:flex; justify-content:center; gap:8px; margin-top:12px;">' +
+            '<div class="vz-lifelines">' +
               '<button type="button" class="btn btn-outline btn-sm" onclick="App.resetScrambleWord()">🔄 پاک کردن حروف</button>' +
               '<button type="button" class="btn btn-purple btn-sm" onclick="App.hintScrambleLetter()">💡 حرف بعدی (راهنما)</button>' +
             '</div>' +
@@ -6368,62 +7175,89 @@
         updateScrambleUI();
       }
 
-      function updateScrambleUI() {
+      function updateScrambleUI(justIdx) {
         const slotsBox = document.getElementById('scrambleSlotsBox');
         const lettersBox = document.getElementById('scrambleLettersBox');
         if (!slotsBox || !lettersBox || !activeGame) return;
 
         slotsBox.innerHTML = activeGame.scrambleTargetChars.map((_, i) => {
           const picked = activeGame.scramblePicked[i];
-          return '<div class="letter-slot">' + (picked ? escapeHtml(picked.ch) : '') + '</div>';
+          return '<div class="letter-slot' + (picked ? ' filled' : '') + (i === justIdx ? ' just' : '') + '">' + (picked ? escapeHtml(picked.ch) : '') + '</div>';
         }).join('');
 
         lettersBox.innerHTML = activeGame.scrambleSource.map((item, sIdx) => {
           const used = activeGame.scramblePicked.some(p => p.sIdx === sIdx);
           return (
-            '<button type="button" class="letter-tile ' + (used ? 'used' : '') + '" ' + (used ? 'disabled' : '') + ' onclick="App.pickScrambleTile(' + sIdx + ')">' +
+            '<button type="button" class="letter-tile ' + (used ? 'used' : '') + '" ' + (used ? 'disabled' : '') + ' aria-label="حرف ' + escapeHtml(item.ch) + '" onclick="App.pickScrambleTile(' + sIdx + ')">' +
               escapeHtml(item.ch) +
             '</button>'
           );
         }).join('');
       }
 
-      function pickScrambleTile(sIdx) {
-        if (!activeGame) return;
-        SoundFX.click();
-        const item = activeGame.scrambleSource[sIdx];
-        if (!item || activeGame.scramblePicked.some(p => p.sIdx === sIdx)) return;
-        activeGame.scramblePicked.push({ ch: item.ch, sIdx });
-        updateScrambleUI();
+      function vzFlyTile(fromRect, toEl, ch) {
+        if (!fromRect || !toEl || vzReducedMotion()) return;
+        const to = toEl.getBoundingClientRect();
+        const ghost = document.createElement('div');
+        ghost.className = 'vz-fly-tile';
+        ghost.textContent = ch;
+        ghost.style.left = fromRect.left + 'px';
+        ghost.style.top = fromRect.top + 'px';
+        ghost.style.width = fromRect.width + 'px';
+        ghost.style.height = fromRect.height + 'px';
+        document.body.appendChild(ghost);
+        toEl.style.visibility = 'hidden';
+        requestAnimationFrame(() => {
+          ghost.style.transform = 'translate(' + (to.left - fromRect.left) + 'px,' + (to.top - fromRect.top) + 'px) rotate(360deg)';
+        });
+        setTimeout(() => { ghost.remove(); toEl.style.visibility = ''; }, 340);
+      }
 
-        if (activeGame.scramblePicked.length === activeGame.scrambleTargetChars.length) {
-          const built = activeGame.scramblePicked.map(p => p.ch).join('');
-          const expected = activeGame.scrambleTargetChars.join('');
-          const target = activeGame.items[activeGame.currentIndex];
+      function pickScrambleTile(sIdx) {
+        if (!activeGame || activeGame.scrambleLock) return;
+        const g = activeGame;
+        const item = g.scrambleSource[sIdx];
+        if (!item || g.scramblePicked.some(p => p.sIdx === sIdx)) return;
+        SoundFX.click();
+        const tileEl = document.querySelectorAll('#scrambleLettersBox .letter-tile')[sIdx];
+        const fromRect = tileEl ? tileEl.getBoundingClientRect() : null;
+        g.scramblePicked.push({ ch: item.ch, sIdx });
+        const slotIdx = g.scramblePicked.length - 1;
+        updateScrambleUI(slotIdx);
+        vzFlyTile(fromRect, document.querySelectorAll('#scrambleSlotsBox .letter-slot')[slotIdx], item.ch);
+
+        if (g.scramblePicked.length === g.scrambleTargetChars.length) {
+          const built = g.scramblePicked.map(p => p.ch).join('');
+          const expected = g.scrambleTargetChars.join('');
+          const target = g.items[g.currentIndex];
+          const slots = document.getElementById('scrambleSlotsBox');
+          g.scrambleLock = true;
           if (normalizePersian(built) === normalizePersian(expected)) {
+            setTimeout(() => { if (slots) slots.classList.add('win'); }, 300);
             recordAnswer(target, target.word, target.word, true);
             ConfettiFX.launch(35);
             setTimeout(() => {
-              if (!activeGame) return;
-              activeGame.currentIndex++;
+              if (!activeGame || activeGame !== g) return;
+              g.currentIndex++;
               renderCurrentGameStage();
-            }, 800);
+            }, 1200);
           } else {
+            setTimeout(() => { if (slots) slots.classList.add('lose'); }, 300);
             recordAnswer(target, built, target.word, false);
-            setTimeout(() => resetScrambleWord(), 600);
+            setTimeout(() => { if (activeGame === g) { g.scrambleLock = false; resetScrambleWord(); } }, 950);
           }
         }
       }
 
       function resetScrambleWord() {
-        if (!activeGame) return;
+        if (!activeGame || activeGame.scrambleLock) return;
         SoundFX.click();
         activeGame.scramblePicked = [];
         updateScrambleUI();
       }
 
       function hintScrambleLetter() {
-        if (!activeGame) return;
+        if (!activeGame || activeGame.scrambleLock) return;
         const nextPos = activeGame.scramblePicked.length;
         const neededChar = activeGame.scrambleTargetChars[nextPos];
         if (!neededChar) return;
@@ -6434,7 +7268,21 @@
       }
 
       /* بازی ۷ (خلاقانه): ⚡ صاعقه سرعت */
-      function renderSpeedGame(stage) {
+      const VZ_RING_LEN = 175.9;
+      function speedTotalTime() {
+        return activeGame ? (activeGame.difficulty === 'سخت' ? 45 : (activeGame.difficulty === 'آسان' ? 75 : 60)) : 60;
+      }
+      function updateSpeedRing() {
+        const ring = document.getElementById('vzSpeedRing');
+        if (!ring || !activeGame) return;
+        const left = Math.max(0, activeGame.speedTimeLeft), frac = left / speedTotalTime();
+        const fg = ring.querySelector('.fg');
+        if (fg) fg.style.strokeDashoffset = (VZ_RING_LEN * (1 - frac)).toFixed(1);
+        const b = ring.querySelector('b');
+        if (b) b.textContent = toPersianDigits(left);
+        ring.classList.toggle('low', left <= 10);
+      }
+      function renderSpeedGame(stage, flash) {
         const pool = activeGame.items;
         const target = pool[activeGame.currentIndex % pool.length];
         const isTruePair = Math.random() < 0.52;
@@ -6448,16 +7296,25 @@
         activeGame.speedCurrentTarget = target;
         activeGame.speedShownMeaning = shownMeaning;
 
+        const left = Math.max(0, activeGame.speedTimeLeft);
+        stage.classList.remove('vz-flash-ok', 'vz-flash-bad');
         stage.innerHTML =
-          '<div class="quiz-prompt-box">' +
-            '<span class="status-pill">⚡ مسابقه سرعت — زمان باقی‌مانده: ' + toPersianDigits(activeGame.speedTimeLeft) + ' ثانیه</span>' +
-            '<div class="quiz-target-word">' + escapeHtml(target.word) + '</div>' +
-            '<div style="font-size:1.25rem; color:var(--text-primary); margin:10px 0;">آیا معنی آن «<strong style="color:var(--accent-primary);">' + escapeHtml(shownMeaning) + '</strong>» است؟</div>' +
+          '<div class="quiz-prompt-box vz-prompt">' +
+            '<svg class="vz-bolt" viewBox="0 0 34 46" aria-hidden="true" focusable="false"><path d="M20 0 L4 26 h11 l-4 20 L30 16 H18z" fill="#facc15" stroke="#a16207" stroke-width="1.5" stroke-linejoin="round"/></svg>' +
+            '<div class="vz-speed-top">' +
+              '<div class="vz-ring' + (left <= 10 ? ' low' : '') + '" id="vzSpeedRing" role="timer" aria-label="زمان باقی‌مانده">' +
+                '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28" stroke-dasharray="' + VZ_RING_LEN + '" stroke-dashoffset="' + (VZ_RING_LEN * (1 - left / speedTotalTime())).toFixed(1) + '"/></svg>' +
+                '<b>' + toPersianDigits(left) + '</b>' +
+              '</div>' +
+              '<div><div class="vz-prompt-label" style="margin-top:0;">مسابقهٔ سرعت · درست یا نادرست؟</div><div class="quiz-target-word">' + escapeHtml(target.word) + '</div></div>' +
+            '</div>' +
+            '<div class="vz-speed-q">آیا معنی آن «<strong>' + escapeHtml(shownMeaning) + '</strong>» است؟</div>' +
           '</div>' +
-          '<div class="quiz-options-grid" style="grid-template-columns:1fr 1fr;">' +
-            '<button type="button" class="quiz-option-btn" style="justify-content:center; border-color:var(--success);" onclick="App.answerSpeed(true)">✅ بله، درست است (۱)</button>' +
-            '<button type="button" class="quiz-option-btn" style="justify-content:center; border-color:var(--danger);" onclick="App.answerSpeed(false)">❌ نه، نادرست است (۲)</button>' +
+          '<div class="quiz-options-grid vz-tf-grid">' +
+            '<button type="button" class="quiz-option-btn vz-tf yes" onclick="App.answerSpeed(true)"><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="12" fill="#22c55e"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>بله، درست است <kbd>۱</kbd></button>' +
+            '<button type="button" class="quiz-option-btn vz-tf no" onclick="App.answerSpeed(false)"><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="12" fill="#ef4444"/><path d="M8.5 8.5l9 9M17.5 8.5l-9 9" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>نه، نادرست است <kbd>۲</kbd></button>' +
           '</div>';
+        if (flash) { void stage.offsetWidth; stage.classList.add(flash); }
       }
 
       function answerSpeed(userSaidTrue) {
@@ -6473,7 +7330,7 @@
         if (activeGame.currentIndex >= activeGame.items.length * 2) {
           finishActiveGame();
         } else {
-          renderSpeedGame(document.getElementById('gameStageContent'));
+          renderSpeedGame(document.getElementById('gameStageContent'), isCorrect ? 'vz-flash-ok' : 'vz-flash-bad');
         }
       }
 
@@ -6482,6 +7339,7 @@
         '۱۰۰ سکه', '۲۰۰ سکه', '۵۰۰ سکه', '۱,۰۰۰ سکه', '۲,۵۰۰ سکه',
         '۵,۰۰۰ سکه', '۱۰,۰۰۰ سکه', '۲۵,۰۰۰ سکه', '۱۰۰,۰۰۰ سکه', '۱,۰۰۰,۰۰۰ سکه 👑'
       ];
+      const VZ_COIN_SVG = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="8" fill="#f5b942" stroke="#a16207" stroke-width="1.4"/><circle cx="9" cy="9" r="5" fill="none" stroke="#a16207" stroke-width="1"/></svg>';
 
       function renderMillionaireGame(stage) {
         if (activeGame.currentIndex >= 10 || activeGame.currentIndex >= activeGame.items.length) {
@@ -6495,29 +7353,34 @@
         activeGame.currentReverse = false;
 
         stage.innerHTML =
-          '<div class="millionaire-ladder">' +
-            MILLIONAIRE_PRIZES.map((p, idx) => {
-              const cls = idx === activeGame.currentIndex ? 'current' : (idx < activeGame.currentIndex ? 'passed' : '');
-              return '<span class="ladder-step ' + cls + '">' + toPersianDigits(idx + 1) + '. ' + p + '</span>';
-            }).join('') +
-          '</div>' +
-          '<div class="quiz-prompt-box">' +
-            '<span class="status-pill">مرحله جایزه: ' + MILLIONAIRE_PRIZES[activeGame.currentIndex] + '</span>' +
-            '<div class="quiz-target-word">' + escapeHtml(target.word) + '</div>' +
-            '<div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:10px;">' +
-              '<button type="button" class="btn btn-outline btn-sm" id="btnMcq5050" ' + (!activeGame.lifelines.fifty ? 'disabled' : '') + ' onclick="App.useMcq5050()">✂️ ۵۰:۵۰</button>' +
-              '<button type="button" class="btn btn-outline btn-sm" ' + (!activeGame.lifelines.hakim ? 'disabled' : '') + ' onclick="App.useMillionaireHakim(this)">🧙‍♂️ مشورت با حکیم</button>' +
-              '<button type="button" class="btn btn-outline btn-sm" ' + (!activeGame.lifelines.swap ? 'disabled' : '') + ' onclick="App.useMillionaireSwap()">🔄 تعویض سؤال</button>' +
+          '<div class="vz-mil">' +
+            '<div class="vz-mil-grid">' +
+              '<div>' +
+                '<div class="quiz-prompt-box vz-prompt">' +
+                  '<div class="vz-prompt-top"><span class="vz-mil-prize">' + VZ_COIN_SVG + 'جایزهٔ این مرحله: ' + MILLIONAIRE_PRIZES[activeGame.currentIndex] + '</span>' + vzQuestionTag() + '</div>' +
+                  '<div class="vz-prompt-label">معنی درست این واژه کدام است؟</div>' +
+                  '<div class="quiz-target-word">' + escapeHtml(target.word) + '</div>' +
+                '</div>' +
+                '<div class="vz-lifelines" style="margin:0 0 12px;">' +
+                  '<button type="button" class="btn btn-outline btn-sm" id="btnMcq5050" ' + (!activeGame.lifelines.fifty ? 'disabled' : '') + ' onclick="App.useMcq5050()">✂️ ۵۰:۵۰</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" ' + (!activeGame.lifelines.hakim ? 'disabled' : '') + ' onclick="App.useMillionaireHakim(this)">🧙‍♂️ مشورت با حکیم</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" ' + (!activeGame.lifelines.swap ? 'disabled' : '') + ' onclick="App.useMillionaireSwap()">🔄 تعویض سؤال</button>' +
+                '</div>' +
+                '<div class="quiz-options-grid" id="mcqOptionsGrid">' +
+                  vzOptionButtons(options, opt => opt.meaning, ['الف', 'ب', 'ج', 'د']) +
+                '</div>' +
+              '</div>' +
+              '<div class="millionaire-ladder" aria-label="نردبان جایزه‌ها">' +
+                MILLIONAIRE_PRIZES.map((p, idx) => {
+                  const cls = idx === activeGame.currentIndex ? 'current' : (idx < activeGame.currentIndex ? 'passed' : '');
+                  return '<span class="ladder-step ' + cls + (idx === 4 || idx === 9 ? ' milestone' : '') + '"><b>' + toPersianDigits(idx + 1) + '</b><span class="vz-lp">' + p + '</span></span>';
+                }).join('') +
+              '</div>' +
             '</div>' +
-          '</div>' +
-          '<div class="quiz-options-grid" id="mcqOptionsGrid">' +
-            options.map((opt, idx) =>
-              '<button type="button" class="quiz-option-btn" data-opt-id="' + opt.id + '" onclick="App.answerMcq(\'' + opt.id + '\', this)">' +
-                '<span>' + escapeHtml(opt.meaning) + '</span>' +
-                '<span class="status-pill">گزینه ' + toPersianDigits(idx + 1) + '</span>' +
-              '</button>'
-            ).join('') +
           '</div>';
+        const cur = stage.querySelector('.ladder-step.current');
+        const ladder = stage.querySelector('.millionaire-ladder');
+        if (cur && ladder && ladder.scrollWidth > ladder.clientWidth) ladder.scrollLeft = cur.offsetLeft - ladder.clientWidth / 2;
       }
 
       function useMillionaireHakim(btn) {
@@ -6609,22 +7472,33 @@
         sendSessionToTeacherPanel(lastGameResult);
 
         const stage = document.getElementById('gameStageContent');
-        const starsStr = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+        const starSvg = on => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3.1 6.4 7 1-5.1 5 1.2 7L12 17.9l-6.2 3.3 1.2-7-5.1-5 7-1z" fill="' + (on ? '#f5b942' : 'rgba(148,163,184,.35)') + '" stroke="' + (on ? '#b45309' : 'rgba(148,163,184,.6)') + '" stroke-width="1.2" stroke-linejoin="round"/>' + (on ? '<path d="M8.5 8.8l1.6-.3" stroke="#fff7d6" stroke-width="1.4" stroke-linecap="round"/>' : '') + '</svg>';
+        const cupColor = percent >= 90 ? ['#fde68a', '#f5b942', '#b45309'] : (percent >= 70 ? ['#f1f5f9', '#cbd5e1', '#64748b'] : ['#fed7aa', '#d97706', '#7c2d12']);
+        journeyArrive(percent);
         stage.innerHTML =
-          '<div style="text-align:center; padding:18px 10px;">' +
-            '<div style="font-size:2.6rem; margin-bottom:4px;">' + starsStr + '</div>' +
-            '<h3 style="font-size:1.8rem; color:var(--accent-primary);">پایان ' + escapeHtml(lastGameResult.gameName) + '</h3>' +
+          '<div class="vz-end">' +
+            '<svg class="vz-trophy" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+              '<defs><linearGradient id="vzCupG" x1="0" x2="1"><stop offset="0" stop-color="' + cupColor[0] + '"/><stop offset=".55" stop-color="' + cupColor[1] + '"/><stop offset="1" stop-color="' + cupColor[2] + '"/></linearGradient></defs>' +
+              '<path d="M30 22 h60 v14 q0 30 -30 38 q-30 -8 -30 -38z" fill="url(#vzCupG)" stroke="' + cupColor[2] + '" stroke-width="2"/>' +
+              '<path d="M30 28 h-12 q-2 22 18 26 M90 28 h12 q2 22 -18 26" fill="none" stroke="' + cupColor[2] + '" stroke-width="5" stroke-linecap="round"/>' +
+              '<rect x="54" y="74" width="12" height="14" fill="' + cupColor[1] + '" stroke="' + cupColor[2] + '" stroke-width="2"/>' +
+              '<rect x="38" y="88" width="44" height="12" rx="3" fill="#7c2d12"/><rect x="46" y="91" width="28" height="5" rx="2" fill="#fde68a"/>' +
+              '<path class="shine" d="M42 28 q-2 18 8 30" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0"/>' +
+              '<path d="M60 34 l3.5 7 7.7 1.1 -5.6 5.4 1.3 7.7 -6.9 -3.6 -6.9 3.6 1.3 -7.7 -5.6 -5.4 7.7 -1.1z" fill="#fff7d6" opacity=".9"/>' +
+            '</svg>' +
+            '<div class="vz-stars" role="img" aria-label="' + toPersianDigits(stars) + ' ستاره از ۳">' + starSvg(stars >= 1) + starSvg(stars >= 2) + starSvg(stars >= 3) + '</div>' +
+            '<h3 class="vz-end-title">پایان ' + escapeHtml(lastGameResult.gameName) + '</h3>' +
             '<p style="color:var(--text-secondary); margin-bottom:16px;">خسته نباشی قهرمان! نتیجه‌ات در این دستگاه ذخیره شد و برای ثبت در پنل معلم تلاش می‌کنیم.</p>' +
             '<div class="cert-details-grid" style="max-width:620px; margin:0 auto 18px;">' +
-              '<div class="glass-card" style="margin:0; padding:12px;">' +
+              '<div class="glass-card vz-stat-card" style="margin:0; padding:12px;">' +
                 '<div style="font-size:0.78rem; color:var(--text-muted);">درصد امتیاز</div>' +
                 '<div style="font-size:1.6rem; font-weight:900; color:var(--accent-primary);">' + toPersianDigits(percent) + '٪</div>' +
               '</div>' +
-              '<div class="glass-card" style="margin:0; padding:12px;">' +
+              '<div class="glass-card vz-stat-card" style="margin:0; padding:12px;">' +
                 '<div style="font-size:0.78rem; color:var(--text-muted);">پاسخ‌های درست</div>' +
                 '<div style="font-size:1.4rem; font-weight:800; color:var(--success);">' + toPersianDigits(lastGameResult.correct) + ' از ' + toPersianDigits(lastGameResult.total) + '</div>' +
               '</div>' +
-              '<div class="glass-card" style="margin:0; padding:12px;">' +
+              '<div class="glass-card vz-stat-card" style="margin:0; padding:12px;">' +
                 '<div style="font-size:0.78rem; color:var(--text-muted);">مدت زمان واقعی</div>' +
                 '<div style="font-size:1.4rem; font-weight:800;">' + toPersianDigits(durationSec) + ' ثانیه</div>' +
               '</div>' +
@@ -6792,7 +7666,7 @@
         if (nb) {
           nb.innerHTML = list.length
             ? '<ul class="vz-cert-list vz-cert-grid">' + list.map(row).join('') + '</ul>'
-            : '<div class="vz-cc-empty inline"><b>هنوز گواهی‌ای ثبت نشده است.</b><small>در تب «بازی‌ها» یکی از ۸ بازی را با ۵۰٪ یا بیشتر تمام کن.</small>' +
+            : '<div class="vz-cc-empty inline"><b>هنوز گواهی‌ای ثبت نشده است.</b><small>در تب «بازی‌ها» یکی از ۹ بازی را با ۵۰٪ یا بیشتر تمام کن.</small>' +
               '<button type="button" class="btn btn-primary btn-sm" data-vz-cert="goto">🎮 رفتن به بازی‌ها</button></div>';
         }
       }
@@ -7308,7 +8182,7 @@
           { tab: 'lessons', msg: 'گام ۱ از ۶: لغات هر درس را باز کن؛ معنی، مترادف، متضاد و مثال هر واژه را ببین.' },
           { tab: 'alphabet', msg: 'گام ۲ از ۶: در واژه‌نامهٔ الفبایی، هر کلمه را بر اساس حرف آغازین پیدا کن.' },
           { tab: 'search', msg: 'گام ۳ از ۶: هر واژه یا معنی را جستجو کن و نتیجه‌ها را بر اساس درس فیلتر کن.' },
-          { tab: 'games', msg: 'گام ۴ از ۶: هشت بازی جذاب منتظر تو هستند؛ هر بازی را با ۵۰٪ یا بیشتر تمام کنی، گواهی‌نامهٔ رسمی می‌گیری (بالای همین صفحه).' },
+          { tab: 'games', msg: 'گام ۴ از ۶: نُه بازی جذاب منتظر تو هستند؛ هر بازی را با ۵۰٪ یا بیشتر تمام کنی، گواهی‌نامهٔ رسمی می‌گیری (بالای همین صفحه).' },
           { tab: 'notebook', msg: 'گام ۵ از ۶: لغت روز، مدال‌ها، روند امتیازها و دفترچهٔ مرور را در اینجا ببین.' },
           { tab: 'export', msg: 'گام ۶ از ۶: واژه‌ها را به صورت JSON یا CSV ذخیره کن؛ حالا آماده‌ای ماجراجویی را شروع کنی! 🚀' }
         ];
@@ -7806,6 +8680,9 @@
       function quitToGamesLobby() {
         if (gameTimerInterval) clearInterval(gameTimerInterval);
         if (bubbleSpawnTimer) clearInterval(bubbleSpawnTimer);
+        if (vzJourney) cancelAnimationFrame(vzJourney.raf);
+        vzJourney = null;
+        document.querySelectorAll('.vz-fly-tile').forEach(el => el.remove());
         activeGame = null;
         updateMusicVolume();
         document.getElementById('gameActiveView').style.display = 'none';
@@ -7885,6 +8762,7 @@
         answerSpeed,
         useMillionaireHakim,
         useMillionaireSwap,
+        answerScale,
         replayLastGame: () => {
           if (lastGameResult) startGame(lastGameResult.gameType);
         },
