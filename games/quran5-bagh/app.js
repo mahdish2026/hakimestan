@@ -165,13 +165,14 @@
       </section>
       ${askPromise ? `<section class="card bg-promise" aria-labelledby="prTitle"><h3 id="prTitle" style="margin:0 0 6px">🤝 قولِ ${esc(p.date === today() ? 'امروز' : 'قبلی')} تو</h3><p style="margin:0 0 10px">در درس ${fa(p.lesson)} قول دادی: «${esc(p.text)}». به قولت عمل کردی؟</p>
         <div class="row"><button type="button" class="btn-primary" id="prYes">بله، انجامش دادم 🌟</button><button type="button" id="prNo">هنوز نه؛ امروز تلاش می‌کنم</button></div></section>` : ''}
-      ${w ? w.journey(units, { word: 'درس', nextIdx, done, total, title: 'مسیر ۱۲ درس کتاب' }) : ''}
+      ${W() ? W().journey(units, { word: 'درس', nextIdx, done, total, title: 'مسیر ۱۲ درس کتاب' }) : ''}
       <section class="bg-stats">
         <div class="card"><b>🏠 خانه‌های نورانی</b><p>${fa(profile.homes)} بار آیه‌های درس را برای خانواده‌ات خواندی.</p><small class="muted">کتاب می‌گوید: آیه‌های درس را جمله به جمله برای اعضای خانواده بخوان.</small></div>
         <div class="card"><b>⏱️ روان‌خوانی</b><p>${Object.keys(profile.best).length ? 'بهترین زمان‌ها: ' + Object.entries(profile.best).slice(-3).map(([k, v]) => 'درس ' + fa(k.slice(1)) + ' ' + fmtSec(v)).join('، ') : 'هنوز زمانی ثبت نشده.'}</p><small class="muted">هر بار که دوباره بخوانی، با زمان قبلی خودت مقایسه می‌شود.</small></div>
         <div class="card"><b>🤝 قول‌های عمل‌شده</b><p>${fa(profile.kept)} قول قرآنی را در زندگی انجام دادی.</p><small class="muted">پیام قرآنی برای عمل کردن است، نه فقط حفظ کردن.</small></div>
-      </section>`;
-    w?.bind(main, {});
+      </section>
+      ${W() ? W().certBanner({ done, total, word: 'باغچه', taskWord: 'فعالیت', nextIdx }) : ''}`;
+    w?.bind(main, { cert: renderCertificate });
     HC()?.paintFaces(main);
     main.querySelectorAll('[data-open],[data-open-lesson]').forEach((b) => (b.onclick = () => openLesson(Number(b.getAttribute('data-open') ?? b.getAttribute('data-open-lesson')))));
     $('goNext').onclick = () => openLesson(nextIdx);
@@ -233,7 +234,7 @@
     setTimeout(() => w.celebrate({
       key: GAME_ID + ':L' + les.n, word: 'باغچه', title: 'درس ' + fa(les.n) + ': ' + les.title, stars: st, badge: 'گل ' + D.rules[les.rule].name, isFinal: allDone,
       text: allDone ? 'همهٔ دوازده باغچهٔ چهارباغ گل داد! گواهی‌نامه‌ات آماده است.' : 'باغچهٔ این درس گل داد 🌸 یادت نرود آیه‌ها را برای خانواده‌ات هم بخوانی.',
-      onNext: ni > -1 ? () => openLesson(ni) : null, nextLabel: ni > -1 ? 'باغچهٔ بعدی ←' : '', onMap: renderHome, onCert: renderCertificate
+      onNext: ni > -1 ? () => openLesson(ni) : null, nextLabel: ni > -1 ? 'باغچهٔ بعدی ←' : '', onMap: renderHome, onCert: renderCertificate, reviewLabel: 'ماندن در همین درس'
     }), 700);
   }
   function report(les, a, qid, q, ans, correct, ok, attempts) {

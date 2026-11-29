@@ -404,7 +404,7 @@
         </div>
         ${heroArt()}
       </section>
-      ${w ? w.journey(units, { word: 'درس', nextIdx, done, total, title: 'مسیر ۱۹ درس کتاب' }) : ''}
+      ${W() ? W().journey(units, { word: 'درس', nextIdx, done, total, title: 'مسیر ۱۹ درس کتاب' }) : ''}
       <section class="q-grid2">
         <div class="card">
           <h3 style="margin-top:0">🧰 پیش از نوشتن روی کاغذ <small class="muted">(از مقدمهٔ کتاب)</small></h3>
@@ -421,8 +421,9 @@
             <button type="button" class="q-tool" id="toolCert"><span class="ic" aria-hidden="true">🏆</span><b>گواهی‌نامه</b><small>کارنامهٔ ۱۹ درس</small></button>
           </div>
         </div>
-      </section>`;
-    w?.bind(main, {});
+      </section>
+      ${W() ? W().certBanner({ done, total, word: 'درس', taskWord: 'تمرین', nextIdx }) : ''}`;
+    w?.bind(main, { cert: renderCertificate });
     HC()?.paintFaces(main);
     main.querySelectorAll('[data-open-lesson]').forEach((b) => (b.onclick = () => openLesson(Number(b.getAttribute('data-open-lesson')))));
     $('goNext').onclick = () => openLesson(nextIdx);
@@ -668,7 +669,7 @@
     setTimeout(() => w.celebrate({
       key: GAME_ID + ':' + les.id, word: 'درس', title: les.title, stars: st, badge: les.target ? 'استاد اتصال ' + Array.from(les.target).join('، ') : 'الفبای تحریری', isFinal: allDone,
       text: allDone ? 'همهٔ ۱۹ درس کتاب خط تحریری را نوشتی! گواهی‌نامه و تابلوی خطت آماده است.' : 'نوشته‌هایت در دفتر مشق ذخیره شد. فردا دوباره بنویس و با امروز مقایسه کن!',
-      onNext: ni > -1 ? () => openLesson(ni) : null, nextLabel: ni > -1 ? 'درس بعدی ←' : '', onMap: renderMap, onCert: renderCertificate
+      onNext: ni > -1 ? () => openLesson(ni) : null, nextLabel: ni > -1 ? 'درس بعدی ←' : '', onMap: renderMap, onCert: renderCertificate, reviewLabel: 'دیدن مشق‌هایم'
     }), 900);
   }
 

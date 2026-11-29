@@ -274,7 +274,7 @@
       '<div class="hw-cel-actions">' +
       (o.isFinal ? '<button type="button" class="hw-btn-gold" data-act="cert">🏆 دیدن گواهی‌نامه</button>' :
         (o.onNext ? '<button type="button" class="hw-btn-gold" data-act="next">' + esc(o.nextLabel || ((o.word || 'ایستگاه') + ' بعدی ←')) + '</button>' : '')) +
-      '<button type="button" class="hw-btn-ghost" data-act="review">دیدن توضیح پاسخ</button>' +
+      '<button type="button" class="hw-btn-ghost" data-act="review">' + esc(o.reviewLabel || 'دیدن توضیح پاسخ') + '</button>' +
       (o.onMap ? '<button type="button" class="hw-btn-ghost" data-act="map">نقشهٔ سفر</button>' : '') +
       '</div></div>';
     var prevFocus = document.activeElement;
