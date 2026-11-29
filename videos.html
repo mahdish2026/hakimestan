@@ -489,6 +489,67 @@ body[data-theme] .page-hero .cinema-copy h1 { background:none; color:#fff7e6; -w
 .upcoming .soon-pill { color:white; background:#173d40; font-size:.68rem; padding:.15rem .4rem; }
 .upcoming .thumb-ph,.upcoming .soon-icon,.upcoming .card-actions { display:none; }
 @media(max-width:650px){.cinema-marquee {grid-template-columns:1fr;text-align:center;gap:4px}.cinema-copy .hk-folio{margin-inline:auto}.projector{width:165px}.quicknav a{padding-inline:10px}.video-grid{gap:14px}}
+/* ── سرتیتر سینمایی متحرک: قرقره‌های چرخان، پرتو چشمک‌زن، نوشتهٔ هم‌نبض با نور ──
+   همهٔ نبض‌ها یک کلید زمانی مشترک دارند (--flick) تا نور و نوشته با هم کم‌وزیاد شوند. */
+.cinema-marquee { --flick:4.2s; --ignite:1.5s; isolation:isolate; }
+.cinema-copy { position:relative; z-index:2; }
+.projector { position:relative; z-index:1; overflow:visible; }
+.cinema-marquee::before,.cinema-marquee::after { z-index:3; animation:hkFilmRun .55s linear infinite; }
+@keyframes hkFilmRun { to { background-position-x:18px; } }
+.cinema-grain { position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.5; mix-blend-mode:screen;
+  background:
+    linear-gradient(90deg,transparent 0 21%,#fff2d018 21% 21.15%,transparent 21.15% 63%,#fff2d012 63% 63.1%,transparent 63.1%),
+    radial-gradient(ellipse at 50% 50%,transparent 55%,#0006 100%);
+  animation:hkScratch 1.9s steps(1) infinite; }
+@keyframes hkScratch { 0%{background-position:0 0,0 0} 18%{background-position:-140px 0,0 0} 37%{background-position:90px 0,0 0} 52%{background-position:-60px 0,0 0} 71%{background-position:200px 0,0 0} 86%{background-position:-230px 0,0 0} }
+.projector .reel, .projector .crank { transform-origin:0 0; }
+.projector .reel-feed { animation:hkSpin 3.6s linear infinite; }
+.projector .reel-take { animation:hkSpin 2.6s linear infinite; }
+.projector .crank { animation:hkSpin 1.3s linear infinite; }
+@keyframes hkSpin { to { transform:rotate(360deg); } }
+.projector .sprockets { animation:hkSprocket .4s linear infinite; }
+@keyframes hkSprocket { to { stroke-dashoffset:-12; } }
+.projector .beam { mix-blend-mode:screen; animation:hkBeamIgnite var(--ignite) ease-out backwards, hkBeamFlick var(--flick) var(--ignite) linear infinite; }
+.projector .beam-core { animation:hkFlutter .14s steps(2) infinite; }
+.projector .lens-glow, .projector .lamp { animation:hkBeamIgnite var(--ignite) ease-out backwards, hkBeamFlick var(--flick) var(--ignite) linear infinite; }
+.projector .mote { animation:hkMote 7s ease-in-out infinite; }
+@keyframes hkMote { 0%,100%{transform:translate(0,0);opacity:.15} 30%{opacity:.85} 50%{transform:translate(-14px,-9px);opacity:.4} 75%{transform:translate(9px,6px);opacity:.9} }
+@keyframes hkFlutter { 0%{opacity:1} 50%{opacity:.86} }
+/* روشن‌شدن لامپ: دو لرزش آرام و بعد نور کامل */
+@keyframes hkBeamIgnite { 0%{opacity:0} 14%{opacity:.55} 22%{opacity:.12} 38%{opacity:.8} 46%{opacity:.4} 70%,100%{opacity:1} }
+/* نبض نامنظم پروژکتور قدیمی؛ دامنهٔ کم تا چشم را آزار ندهد */
+@keyframes hkBeamFlick { 0%,100%{opacity:1} 7%{opacity:.78} 9%{opacity:.98} 23%{opacity:.9} 31%{opacity:.7} 34%{opacity:1} 52%{opacity:.84} 58%{opacity:.97} 71%{opacity:.74} 74%{opacity:.95} 88%{opacity:.82} }
+body[data-theme] .page-hero .cinema-copy h1.cinema-title { text-shadow:0 0 22px #ffd88a73,0 0 2px #fff3d6;
+  animation:hkTitleIgnite var(--ignite) ease-out backwards, hkTitleFlick var(--flick) var(--ignite) linear infinite; }
+@keyframes hkTitleIgnite { 0%{opacity:.18;text-shadow:none} 14%{opacity:.6} 22%{opacity:.3} 38%{opacity:.85} 46%{opacity:.55} 70%,100%{opacity:1;text-shadow:0 0 22px #ffd88a73,0 0 2px #fff3d6} }
+@keyframes hkTitleFlick {
+  0%,100%{opacity:1;text-shadow:0 0 22px #ffd88a73,0 0 2px #fff3d6;transform:translateY(0)}
+  7%{opacity:.84;text-shadow:0 0 10px #ffd88a33;transform:translateY(.6px)}
+  9%{opacity:.99;text-shadow:0 0 20px #ffd88a6b,0 0 2px #fff3d6;transform:translateY(0)}
+  23%{opacity:.93;text-shadow:0 0 16px #ffd88a55}
+  31%{opacity:.8;text-shadow:0 0 8px #ffd88a2b;transform:translateY(-.5px)}
+  34%{opacity:1;text-shadow:0 0 24px #ffd88a80,0 0 2px #fff3d6;transform:translateY(0)}
+  52%{opacity:.88;text-shadow:0 0 13px #ffd88a44}
+  58%{opacity:.98;text-shadow:0 0 21px #ffd88a6e,0 0 2px #fff3d6}
+  71%{opacity:.82;text-shadow:0 0 9px #ffd88a2e;transform:translateY(.5px)}
+  74%{opacity:.97;text-shadow:0 0 20px #ffd88a6b,0 0 2px #fff3d6;transform:translateY(0)}
+  88%{opacity:.88;text-shadow:0 0 14px #ffd88a4a} }
+.cinema-copy .hk-folio, .cinema-copy > p:last-child { animation:hkCopyIn .9s calc(var(--ignite) * .6) ease-out backwards; }
+@keyframes hkCopyIn { from { opacity:0; transform:translateY(6px); } }
+.cinema-toggle { position:absolute; z-index:4; top:16px; inset-inline-end:16px; width:34px; height:34px; display:grid; place-items:center; padding:0; border-radius:50%; border:1px solid #ffdfa366; background:#0d2c31cc; color:#ffdfa3; cursor:pointer; transition:background .2s,border-color .2s; }
+.cinema-toggle:hover { background:#1b4d50; border-color:#ffdfa3; }
+.cinema-toggle:focus-visible { outline:3px solid #ffdfa3; outline-offset:2px; }
+.cinema-toggle svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.cinema-toggle .i-play { display:none; fill:currentColor; stroke-width:1.5; }
+.cinema-marquee.is-paused .cinema-toggle .i-play { display:block; }
+.cinema-marquee.is-paused .cinema-toggle .i-pause { display:none; }
+/* توقف دستی، بیرون از دید، یا کاهش حرکت: همه چیز در حالت «روشن و آرام» می‌ایستد */
+.cinema-marquee.is-paused *, .cinema-marquee.is-paused::before, .cinema-marquee.is-paused::after,
+.cinema-marquee.is-offscreen *, .cinema-marquee.is-offscreen::before, .cinema-marquee.is-offscreen::after { animation-play-state:paused !important; }
+html.hk-reduce-motion .cinema-toggle, html.hk-reduce-motion .cinema-grain { display:none; }
+@media (prefers-reduced-motion: reduce) { .cinema-toggle, .cinema-grain { display:none; } }
+@media (max-width:650px) { .cinema-toggle { top:12px; inset-inline-end:12px; width:32px; height:32px; } .projector{width:200px} }
+@media print { .cinema-grain, .cinema-toggle { display:none; } .projector .beam { mix-blend-mode:normal; } }
 </style>
 <!-- hakim-meta:start -->
 <meta name="description" content="فیلم‌های آموزشی حکیمستان — مجموعهٔ ویدیوهای درس و کارگاه برای معلمان و دانش‌آموزان، با پخش روان روی موبایل.">
@@ -587,17 +648,48 @@ body[data-theme] .page-hero .cinema-copy h1 { background:none; color:#fff7e6; -w
 
   <!-- ================= قهرمان فشرده ================= -->
   <section class="page-hero" aria-labelledby="hero-title">
-    <div class="wrap"><div class="cinema-marquee">
+    <div class="wrap"><div class="cinema-marquee" id="cinemaMarquee">
+      <div class="cinema-grain" aria-hidden="true"></div>
+      <button type="button" class="cinema-toggle" id="cinemaToggle" aria-pressed="false" aria-label="توقف انیمیشن سرتیتر" title="توقف انیمیشن"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-pause" d="M8 6v12M16 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
       <div class="cinema-copy"><p class="hk-folio">فیلم‌خانه · راهنمای دیداری</p>
-        <h1 id="hero-title">فیلم‌های حکیمستان</h1>
+        <h1 id="hero-title" class="cinema-title">فیلم‌های حکیمستان</h1>
         <p>پیش از ورود به بازی یا ابزار، چند دقیقه آن را در عمل ببین.</p>
       </div>
-      <svg class="projector" viewBox="0 0 330 148" fill="none" aria-hidden="true" focusable="false">
-        <defs><linearGradient id="projection"><stop stop-color="#ffe0a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe0a0" stop-opacity=".07"/></linearGradient><g id="film-reel" stroke="#ffdfa3" stroke-width="2"><circle r="22" fill="#286866"/><circle r="4"/><circle cy="-12" r="4"/><circle cx="11" cy="5" r="4"/><circle cx="-10" cy="6" r="4"/></g></defs>
-        <path d="m146 80 155-59v106L146 91z" fill="url(#projection)"/><path d="m183 65 98-34m-67 80 70 12" stroke="#e1cb93" opacity=".45"/>
-        <g stroke="#a4e1d2" stroke-width="2"><rect x="43" y="61" width="85" height="47" rx="9" fill="#225d5e"/><path d="m128 77 18-7v26l-18-7z" fill="#edbb75"/><path d="m74 109-13 24m36-24 14 24M48 136h82M53 93h31m-31 5h20"/></g>
-        <use href="#film-reel" transform="translate(68 42)"/><use href="#film-reel" transform="translate(111 43) scale(.87)"/>
-        <path d="m219 61 18 12-18 12z" fill="#ffdfa3"/><path d="M175 21h8m-4-4v8m82 63h6m-3-3v6" stroke="#e7d095"/>
+      <svg class="projector" viewBox="0 0 330 210" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="beamSoft" gradientUnits="userSpaceOnUse" x1="204" y1="0" x2="760" y2="0"><stop stop-color="#ffe7b0" stop-opacity=".75"/><stop offset=".35" stop-color="#ffdc96" stop-opacity=".3"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
+          <linearGradient id="beamCore" gradientUnits="userSpaceOnUse" x1="204" y1="0" x2="560" y2="0"><stop stop-color="#fff8e4" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe8b8" stop-opacity=".28"/><stop offset="1" stop-color="#ffe8b8" stop-opacity="0"/></linearGradient>
+          <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f7a76"/><stop offset="1" stop-color="#173f43"/></linearGradient>
+          <radialGradient id="lensGlow"><stop stop-color="#fff9e8"/><stop offset=".35" stop-color="#ffe2a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lampGlow"><stop stop-color="#ffefc4"/><stop offset="1" stop-color="#e9a64f"/></radialGradient>
+        </defs>
+        <!-- پرتو نور: از عدسی به سوی نوشته‌ها -->
+        <g class="beam">
+          <path class="beam-soft" d="M206 124 L900 -60 V330 L206 140 Z" fill="url(#beamSoft)"/>
+          <path class="beam-core" d="M206 127 L640 60 V200 L206 137 Z" fill="url(#beamCore)"/>
+          <g class="motes" fill="#fff3d2"><circle class="mote" cx="250" cy="120" r="1.6" style="animation-delay:-0s"/><circle class="mote" cx="290" cy="140" r="1.1" style="animation-delay:-1.3s"/><circle class="mote" cx="330" cy="112" r="1.4" style="animation-delay:-2.1s"/><circle class="mote" cx="372" cy="150" r="1" style="animation-delay:-0.6s"/><circle class="mote" cx="410" cy="126" r="1.8" style="animation-delay:-1.8s"/><circle class="mote" cx="455" cy="104" r="1.2" style="animation-delay:-2.9s"/><circle class="mote" cx="500" cy="160" r="1.5" style="animation-delay:-0.9s"/><circle class="mote" cx="545" cy="118" r="1.1" style="animation-delay:-2.4s"/><circle class="mote" cx="600" cy="142" r="1.7" style="animation-delay:-1.5s"/><circle class="mote" cx="660" cy="100" r="1.2" style="animation-delay:-3.2s"/><circle class="mote" cx="720" cy="170" r="1.4" style="animation-delay:-0.3s"/><circle class="mote" cx="780" cy="124" r="1.1" style="animation-delay:-2.7s"/></g>
+        </g>
+        <!-- پایه -->
+        <g stroke="#a4e1d2" stroke-width="2" stroke-linecap="round"><path d="M78 172 64 198M140 172l14 26M50 200h120"/></g>
+        <!-- بازوهای قرقره و مسیر فیلم -->
+        <path d="M86 102 70 54M142 102l8-38" stroke="#a4e1d2" stroke-width="3" stroke-linecap="round"/>
+        <g class="film-path"><path d="M94 70C112 84 116 92 118 104M134 104c3-14 16-26 36-36" stroke="#0b2427" stroke-width="6" stroke-linecap="round"/><path class="sprockets" d="M94 70C112 84 116 92 118 104M134 104c3-14 16-26 36-36" stroke="#ffdfa3" stroke-width="1.6" stroke-dasharray="2 4"/></g>
+        <!-- بدنه -->
+        <rect x="56" y="88" width="42" height="16" rx="4" fill="#173f43" stroke="#a4e1d2" stroke-width="2"/><path d="M64 92v8m7-8v8m7-8v8m7-8v8" stroke="#a4e1d2" stroke-opacity=".6"/>
+        <rect x="40" y="102" width="132" height="70" rx="13" fill="url(#bodyFill)" stroke="#a4e1d2" stroke-width="2"/>
+        <rect class="lamp" x="54" y="116" width="34" height="22" rx="5" fill="url(#lampGlow)" stroke="#ffdfa3" stroke-width="1.5"/>
+        <path d="M54 127h34M71 116v22" stroke="#173f43" stroke-opacity=".5"/>
+        <path d="M118 116h40m-40 7h40m-40 7h40" stroke="#a4e1d2" stroke-opacity=".45" stroke-linecap="round"/>
+        <path d="M52 152h44m-44 6h28" stroke="#a4e1d2" stroke-opacity=".7"/>
+        <g transform="translate(140 153)"><g class="crank"><circle r="9" fill="#173f43" stroke="#ffdfa3" stroke-width="1.6"/><path d="M0 0h16" stroke="#ffdfa3" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" r="3" fill="#edbb75"/></g></g>
+        <!-- عدسی -->
+        <path d="M172 118h22v26h-22z" fill="#1d5355" stroke="#a4e1d2" stroke-width="2"/>
+        <path d="M194 115h9v32h-9z" fill="#edbb75" stroke="#ffdfa3" stroke-width="1.6"/>
+        <ellipse cx="204" cy="131" rx="3.5" ry="15" fill="#fff3d2" stroke="#ffdfa3" stroke-width="1.4"/>
+        <circle class="lens-glow" cx="206" cy="131" r="22" fill="url(#lensGlow)"/>
+        <!-- قرقره‌ها -->
+        <g transform="translate(70 54)"><g class="reel reel-feed"><circle r="34" fill="#1d5355" stroke="#ffdfa3" stroke-width="2.4"/><circle r="27.2" fill="#0d2a2e"/><circle r="27.2" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="8.5" stroke-dasharray="1 3"/><circle cx="0.0" cy="-17.0" r="6.8" fill="#2c7471" stroke="#ffdfa3" stroke-width="1.4"/><circle cx="14.7" cy="8.5" r="6.8" fill="#2c7471" stroke="#ffdfa3" stroke-width="1.4"/><circle cx="-14.7" cy="8.5" r="6.8" fill="#2c7471" stroke="#ffdfa3" stroke-width="1.4"/><path d="M0 0L23.0 -13.3" stroke="#ffdfa3" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0L0.0 26.5" stroke="#ffdfa3" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0L-23.0 -13.3" stroke="#ffdfa3" stroke-width="2.2" stroke-linecap="round"/><circle r="5.8" fill="#ffdfa3"/><circle r="2.0" fill="#12393f"/></g></g>
+        <g transform="translate(150 60)"><g class="reel reel-take"><circle r="27" fill="#1d5355" stroke="#ffdfa3" stroke-width="2.4"/><circle r="21.6" fill="#0d2a2e"/><circle r="21.6" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="6.8" stroke-dasharray="1 3"/><circle cx="0.0" cy="-13.5" r="5.4" fill="#2c7471" stroke="#ffdfa3" stroke-width="1.4"/><circle cx="11.7" cy="6.7" r="5.4" fill="#2c7471" stroke="#ffdfa3" stroke-width="1.4"/><circle cx="-11.7" cy="6.7" r="5.4" fill="#2c7471" stroke="#ffdfa3" stroke-width="1.4"/><path d="M0 0L18.2 -10.5" stroke="#ffdfa3" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0L0.0 21.1" stroke="#ffdfa3" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0L-18.2 -10.5" stroke="#ffdfa3" stroke-width="2.2" stroke-linecap="round"/><circle r="4.6" fill="#ffdfa3"/><circle r="1.6" fill="#12393f"/></g></g>
       </svg>
     </div></div>
   </section>
@@ -617,6 +709,27 @@ body[data-theme] .page-hero .cinema-copy h1 { background:none; color:#fff7e6; -w
   </div>
 </main>
 
+<script>
+/* کنترل سرتیتر سینمایی: دکمهٔ توقف/پخش (با حافظه) و توقف خودکار وقتی از دید خارج است */
+(function () {
+  var box = document.getElementById('cinemaMarquee'), btn = document.getElementById('cinemaToggle');
+  if (!box || !btn) return;
+  var KEY = 'hk_cinema_paused';
+  function set(paused, save) {
+    box.classList.toggle('is-paused', paused);
+    btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    btn.setAttribute('aria-label', paused ? 'پخش انیمیشن سرتیتر' : 'توقف انیمیشن سرتیتر');
+    btn.title = paused ? 'پخش انیمیشن' : 'توقف انیمیشن';
+    if (save) { try { localStorage.setItem(KEY, paused ? '1' : '0'); } catch (e) {} }
+  }
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  set(saved === '1', false);
+  btn.addEventListener('click', function () { set(!box.classList.contains('is-paused'), true); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { box.classList.toggle('is-offscreen', !es[0].isIntersecting); }).observe(box);
+  }
+})();
+</script>
 <!-- ╔══════════════════════════════╗ -->
 <!-- ║  MODAL                       ║ -->
 <!-- ╚══════════════════════════════╝ -->
