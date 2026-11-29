@@ -329,3 +329,13 @@ body[data-theme="light"] #game-area .question-card {
 html.hk-reduce-motion .kd-hero-fx, body.hk-reduce-motion .kd-hero-fx { display: none; }
 /* پس از پاسخ، تپش زمان‌سنج می‌ایستد */
 #game-area .question-card:has(.feedback-box.show) .timer-circle.kd-low { animation: none; }
+
+/* ---------- دکمهٔ موسیقی: درست بالای دکمهٔ دسترس‌پذیری ----------
+   دکمهٔ ♿ (‎#a11y-toolbar‎) در گوشهٔ پایین-چپ با فاصلهٔ ۱۴px و اندازهٔ ۴۴px است.
+   دکمهٔ موسیقی فقط بعد از شروع بازی ظاهر می‌شود، یعنی بعد از اینکه hakim-a11y
+   برخوردها را سنجیده؛ پس اگر هر دو در یک گوشه باشند روی هم می‌افتند.
+   این‌جا دکمهٔ موسیقی هم‌محور با ♿ و یک ردیف بالاتر می‌نشیند. */
+.music-toggle {
+  left: 12px !important;
+  bottom: calc(14px + 44px + 12px + env(safe-area-inset-bottom, 0px)) !important;
+}
