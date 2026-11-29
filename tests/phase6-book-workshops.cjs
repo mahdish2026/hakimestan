@@ -1,0 +1,90 @@
+// کارگاه‌های کتاب پایهٔ پنجم: قلمستان (خط تحریری)، باغ آیه‌ها (آموزش قرآن)، داستان‌سرا (نگارش)
+// همان قراردادهای فاز ۵: Hakim Core → همراه حکیم → پوستهٔ جهان‌ها → app، گزارش snake_case، گواهی‌نامه و ثبت در همهٔ نقطه‌های سایت.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const exists = (rel) => fs.existsSync(path.join(root, rel));
+const size = (rel) => fs.statSync(path.join(root, rel)).size;
+function loadData(rel, name) {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(read(rel), sandbox, { filename: rel });
+  assert.ok(sandbox.window[name], rel + ' must expose window.' + name);
+  return sandbox.window[name];
+}
+const GAMES = [
+  { id: 'khat5-qalam', name: 'قلمستان', world: 'qalam', global: 'QalamData', app: 'QalamApp', storage: 'hakim.qalam.v1', music: 'music3.mp3', files: ['data.js', 'app.js'] },
+  { id: 'quran5-bagh', name: 'باغ آیه‌ها', world: 'bagh', global: 'BaghData', app: 'BaghApp', storage: 'hakim.bagh.v1', music: 'music9.mp3', files: ['data.js', 'app.js'] },
+  { id: 'negaresh5-dastan', name: 'داستان‌سرا', world: 'dastan', global: 'DastanData', app: 'DastanApp', storage: 'hakim.dastan.v1', music: 'music4.mp3', files: ['data.js', 'art.js', 'app.js'] }
+];
+const index = read('index.html'), masir = read('masir-yadgiri.html'), teacher = read('panels/teacher.html');
+const judges = read('judges.html'), readme = read('README.md'), sitemap = read('sitemap.xml'), sw = read('sw.js');
+const worldsCss = read('css/hakim-worlds.css');
+for (const g of GAMES) {
+  const html = 'games/' + g.id + '.html', appJs = 'games/' + g.id + '/app.js';
+  const page = read(html);
+  assert.ok(size(html) < 10 * 1024, html + ' shell must stay under 10 KB');
+  assert.match(page, /<html lang="fa" dir="rtl"/, html + ' must be lang=fa dir=rtl');
+  assert.equal((page.match(/<h1[\s>]/g) || []).length, 1, html + ' needs exactly one h1');
+  assert.ok(page.includes('rel="canonical"') && page.includes('Content-Security-Policy'), html + ' needs canonical + CSP meta');
+  assert.ok(page.includes('<main id="main"') && page.includes(`<body data-world="${g.world}">`), html + ' needs main#main and its world skin');
+  assert.ok(page.includes('بازگشت به لابی'), html + ' must offer «بازگشت به لابی»');
+  const at = (s) => page.indexOf(s);
+  assert.ok(at('../hakim-core.js') > 0 && at('../js/hakim-companion.js') > at('../hakim-core.js') && at('../js/hakim-worlds.js') > at('../js/hakim-companion.js') && at(g.id + '/app.js') > at('../js/hakim-worlds.js'), html + ' script order');
+  for (const f of g.files) { assert.ok(page.includes(g.id + '/' + f), html + ' must load ' + f); assert.ok(sw.includes(`'./games/${g.id}/${f}'`), 'sw.js must precache ' + g.id + '/' + f); }
+  assert.ok(sw.includes(`'./games/${g.id}.html'`) && sw.includes(`'./games/${g.id}/style.css'`), 'sw.js must precache ' + g.id);
+  assert.ok(worldsCss.includes(`body[data-world="${g.world}"]`), 'hakim-worlds.css needs the ' + g.world + ' palette');
+  const app = read(appJs);
+  for (const needle of [g.storage, 'window.' + g.app, g.id, 'گواهی‌نامه', `music: '${g.music}'`, 'W().journey(', 'W().certBanner(', 'w.celebrate(', 'HakimCompanion', 'HakimCert']) {
+    assert.ok(app.includes(needle), appJs + ' must contain ' + needle);
+  }
+  assert.ok(/reportStage|reportAnswer/.test(app), appJs + ' must report through HakimCompanion');
+  assert.ok(!/Hakim\s*\.\s*save(Answer|Session)\s*\(/.test(app), appJs + ' must not bypass the telemetry bridge');
+  assert.ok(exists('games/' + g.music), 'missing music ' + g.music);
+  const css = read('games/' + g.id + '/style.css');
+  assert.ok(/@media print/.test(css) && /size:\s*A4/.test(css) && /prefers-reduced-motion/.test(css), g.id + ' CSS needs A4 print + reduced motion');
+  let total = size(html);
+  for (const f of fs.readdirSync(path.join(root, 'games', g.id))) total += size('games/' + g.id + '/' + f);
+  assert.ok(total < 700 * 1024, g.id + ' total weight must stay under 700 KB (got ' + total + ')');
+  for (const f of ['app.js', 'style.css', ...g.files]) for (const m of read('games/' + g.id + '/' + f).matchAll(/data:[a-z/+]+;base64,[A-Za-z0-9+/=]+/g)) assert.ok(m[0].length < 10240, g.id + '/' + f + ' has a data URI over 10 KB');
+  // ثبت در سایت
+  assert.ok(index.includes(`href="games/${g.id}.html"`), 'lobby must link ' + g.id);
+  assert.ok(masir.includes(`{ id: '${g.id}'`) && masir.includes(`'${g.storage}'`), 'passport must stamp ' + g.id);
+  assert.ok(teacher.includes(`'${g.id}':'${g.name}'`) && teacher.includes(`'games/${g.id}.html':'${g.name}'`), 'teacher panel must name ' + g.id);
+  assert.ok(judges.includes('<td>' + g.name + '</td>'), 'judges.html must introduce ' + g.name);
+  assert.ok(readme.includes('`' + g.id + '.html`'), 'README must list ' + g.id);
+  assert.ok(sitemap.includes('/games/' + g.id + '.html'), 'sitemap must list ' + g.id);
+}
+
+// محتوا بر پایهٔ کتاب
+const qalam = loadData('games/khat5-qalam/data.js', 'QalamData');
+const qLessons = qalam.lessons || [];
+assert.ok(qLessons.length >= 15, 'قلمستان must follow the khat book lessons');
+assert.ok(read('games/khat5-qalam/OFL.txt').includes('SIL OPEN FONT LICENSE'), 'IranNastaliq subset must ship its OFL licence');
+
+const bagh = loadData('games/quran5-bagh/data.js', 'BaghData');
+assert.equal(bagh.lessons.length, 12, 'باغ آیه‌ها follows the 12 sessions of the Quran book');
+const baghApp = read('games/quran5-bagh/app.js');
+assert.ok(/اختیاری/.test(baghApp + JSON.stringify(bagh)), 'memorisation must be marked optional, as the book guidance says');
+
+const dastan = loadData('games/negaresh5-dastan/data.js', 'DastanData');
+assert.equal(dastan.lessons.length, 17, 'داستان‌سرا follows the 17 lessons of the negaresh book');
+const warmTypes = new Set();
+dastan.lessons.forEach((l, i) => {
+  assert.equal(l.n, i + 1, 'lessons must be in book order');
+  assert.ok(l.title && l.page && l.chapter, 'lesson ' + l.n + ' needs title, page and chapter');
+  assert.ok(l.warm && l.warm.title && l.warm.ask && l.warm.type, 'lesson ' + l.n + ' needs a warm-up');
+  warmTypes.add(l.warm.type);
+  assert.ok(l.write && dastan.genres[l.write.genre], 'lesson ' + l.n + ' needs a writing genre');
+  assert.ok(Array.isArray(l.write.tips) && l.write.tips.length >= 2, 'lesson ' + l.n + ' needs the book «توجّه» checklist');
+  assert.ok(Array.isArray(l.write.topics) && l.write.topics.length >= 1, 'lesson ' + l.n + ' needs book topics');
+});
+for (const t of ['fill', 'order', 'sort', 'match', 'keep', 'title', 'dice']) assert.ok(warmTypes.has(t), 'warm-up type ' + t + ' unused');
+assert.ok(dastan.lessons.some((l) => l.art && l.art.type === 'comic'), 'lesson 5 «هنر و سرگرمی» needs the comic maker');
+const art = read('games/negaresh5-dastan/art.js');
+for (const s of Object.keys(dastan.scenes)) assert.ok(art.includes(s), 'art.js must draw scene ' + s);
+for (const c of dastan.cast) assert.ok(c.id && c.name && c.shirt && c.hair, 'cast member needs id, name, shirt and hair');
+console.log('phase6 book workshops: OK');
