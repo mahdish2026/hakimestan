@@ -2240,6 +2240,170 @@
     .vz-hk-logo-fallback { font: 800 .85rem 'Vazirmatn', sans-serif; color: var(--text-primary); }
     @media (max-width: 480px) { .vz-hk-logo { height: 48px; padding: 2px 10px; } }
     @media (forced-colors: active) { .vz-hk-logo path[fill="#2a1f52"], .vz-hk-logo path[fill="#8a6420"] { fill: CanvasText; } }
+
+    /* ═══════════════════════════════════════════════════════════════
+       ✨ چیدمان حرفه‌ای واژه‌ستان (نسخهٔ ۲): سربرگ و نوار ابزار، مرکز گواهی‌نامه،
+          کارت‌های بازی رنگی، گام‌های بازی و دکمهٔ لابی در پایین صفحه
+       ═══════════════════════════════════════════════════════════════ */
+    .top-header.vz-head { padding: 14px 18px 12px; border-radius: 24px; border-color: var(--border-highlight); }
+    .vz-head .header-main-row { flex-wrap: nowrap; align-items: center; }
+    .vz-head .brand-box { min-width: 0; }
+    .vz-head .brand-title { font-size: 1.45rem; }
+    .vz-toolbar {
+      flex-wrap: nowrap; gap: 4px; padding: 5px; flex: none;
+      background: color-mix(in srgb, var(--bg-primary) 35%, transparent);
+      border: 1px solid var(--border-color); border-radius: 16px;
+    }
+    .vz-toolbar .hdr-btn { height: 40px; border-radius: 12px; justify-content: center; gap: 7px; box-shadow: none; }
+    .vz-toolbar .hdr-btn:hover { transform: none; box-shadow: none; background: var(--bg-glass); border-color: var(--border-highlight); }
+    .vz-ibtn { width: 40px; padding: 0; background: transparent; border-color: transparent; color: var(--text-secondary); }
+    .vz-ibtn:hover { color: var(--text-primary); }
+    .vz-tbtn { padding: 0 14px; background: var(--bg-card); }
+    .vz-ico { display: inline-flex; width: 20px; height: 20px; flex: none; }
+    .vz-ico svg { width: 20px; height: 20px; display: block; }
+    .vz-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+    .vz-tool-sep { width: 1px; height: 24px; background: var(--border-color); margin: 0 4px; flex: none; }
+    .vz-toolbar .vz-quick { background: var(--gradient-accent); color: var(--btn-text-on-accent); border-color: transparent; font-weight: 800; }
+    .vz-toolbar .vz-quick:hover { background: var(--gradient-accent); filter: brightness(1.06); }
+    .vz-toolbar #btnToggleMusic.music-on { color: #f5b942; background: rgba(245, 185, 66, .14); border-color: rgba(245, 185, 66, .55); }
+    .vz-toolbar .hdr-btn.teacher-active { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .vz-head .student-bar {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px;
+      margin-top: 12px; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 16px;
+      background: color-mix(in srgb, var(--bg-primary) 28%, transparent);
+    }
+    .vz-head .xp-progress-wrap { min-width: 0; }
+    .vz-head .xp-track { height: 9px; }
+    #tabGuideBanner { display: none; } /* همین راهنما را حکیم در حباب گفت‌وگو می‌گوید؛ نسخهٔ تکراری حذف شد */
+    .toast-container { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+
+    .vz-cta.vz-cta-cert { border-color: color-mix(in srgb, #f5b942 55%, var(--border-color)); }
+    .vz-cta.vz-cta-cert.has-cert { background: linear-gradient(135deg, rgba(245, 185, 66, .22), rgba(157, 101, 255, .18)); }
+
+    /* 🎓 مرکز گواهی‌نامه */
+    .vz-cert-center {
+      display: grid; grid-template-columns: auto minmax(0, 1.25fr) minmax(280px, 1fr); gap: 20px; align-items: center;
+      position: relative; overflow: hidden; padding: 20px 22px;
+      background:
+        radial-gradient(70% 140% at 100% 0%, rgba(245, 185, 66, .20), transparent 60%),
+        radial-gradient(60% 120% at 0% 100%, rgba(157, 101, 255, .18), transparent 60%),
+        var(--bg-card);
+      border: 1px solid color-mix(in srgb, #f5b942 45%, var(--border-color));
+    }
+    .vz-cc-art svg { width: 104px; height: 104px; display: block; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .28)); animation: vzMedalFloat 4.5s ease-in-out infinite; }
+    @keyframes vzMedalFloat { 50% { transform: translateY(-6px) rotate(-3deg); } }
+    .vz-cc-kicker { display: inline-block; font-size: .72rem; font-weight: 800; color: var(--accent-primary); padding: 2px 10px; border-radius: 999px; background: var(--bg-glass); border: 1px solid var(--border-color); }
+    .vz-cc-title { font-size: 1.4rem; font-weight: 900; color: var(--text-primary); margin: 6px 0 4px; }
+    .vz-cc-rule { font-size: .9rem; line-height: 1.9; color: var(--text-secondary); }
+    .vz-cc-rule b { color: var(--text-primary); }
+    .vz-cc-tiers { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; }
+    .vz-cc-tiers li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 12px; background: var(--bg-glass); border: 1px solid var(--border-color); font-size: .8rem; }
+    .vz-cc-tiers li span { color: var(--text-muted); font-size: .74rem; }
+    .vz-cc-tiers i, .vz-cert-medal i { display: block; border-radius: 50%; flex: none; }
+    .vz-cc-tiers i { width: 14px; height: 14px; }
+    .t-gold { --t1: #ffe08a; --t2: #c98a1c; } .t-silver { --t1: #f8fafc; --t2: #8b9bb0; } .t-bronze { --t1: #f6c9a0; --t2: #a8602a; }
+    .vz-cc-tiers i, .vz-cert-medal i { background: radial-gradient(circle at 35% 30%, var(--t1), var(--t2)); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45); }
+    .vz-cc-status { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 18px; padding: 12px; min-height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    .vz-cc-count { font-size: .84rem; color: var(--text-secondary); margin: 0 4px 6px; }
+    .vz-cc-count b { color: var(--accent-primary); font-size: 1.05rem; }
+    .vz-cert-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .vz-cert-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+    .vz-cert-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border-color); }
+    .vz-cert-medal i { width: 34px; height: 34px; position: relative; }
+    .vz-cert-medal i::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 2px dashed rgba(0, 0, 0, .25); }
+    .vz-cert-info { display: flex; flex-direction: column; min-width: 0; }
+    .vz-cert-info b { font-size: .86rem; color: var(--text-primary); }
+    .vz-cert-info small { font-size: .74rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .vz-cc-more { margin-top: 8px; background: none; border: 0; color: var(--accent-primary); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; text-align: start; padding: 4px; }
+    .vz-cc-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 6px; }
+    .vz-cc-empty b { font-size: .95rem; color: var(--text-primary); }
+    .vz-cc-empty small { font-size: .8rem; color: var(--text-secondary); line-height: 1.8; max-width: 320px; }
+    .vz-cc-empty .btn { margin-top: 4px; }
+    .vz-cc-empty.inline { align-items: flex-start; text-align: start; }
+    .vz-cc-lock { font-size: 1.4rem; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-glass); border: 1px dashed var(--border-highlight); }
+
+    /* 🎮 گام‌ها و گروه‌بندی بازی‌ها */
+    .vz-step { display: inline-block; font-size: .72rem; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: var(--gradient-purple); color: #fff; margin-bottom: 6px; }
+    .vz-setup { border-top: 3px solid var(--accent-secondary); }
+    .vz-games-head { margin: 26px 4px 4px; }
+    .vz-games-title { font-size: 1.3rem; font-weight: 900; color: var(--text-primary); }
+    .vz-games-head p { font-size: .86rem; color: var(--text-secondary); }
+    .vz-group-title { display: flex; align-items: center; gap: 8px; margin: 18px 4px 10px; font-size: .95rem; font-weight: 800; color: var(--accent-primary); }
+    .vz-group-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to left, var(--border-highlight), transparent); }
+    .vz-group-title.vz-group-alt { color: var(--accent-secondary); }
+    #panel-games .games-catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 0; }
+
+    /* 🃏 کارت بازی رنگی */
+    .vz-tone-gold { --g1: #f5b942; --g2: #ff7a45; } .vz-tone-teal { --g1: #2dd4bf; --g2: #0e8bd6; }
+    .vz-tone-violet { --g1: #b18cff; --g2: #6d28d9; } .vz-tone-coral { --g1: #fb7185; --g2: #ea6a1f; }
+    .vz-tone-sky { --g1: #38bdf8; --g2: #5b5ce6; } .vz-tone-mint { --g1: #34d399; --g2: #0f9f78; }
+    .vz-tone-amber { --g1: #fbbf24; --g2: #e8405f; } .vz-tone-royal { --g1: #c084fc; --g2: #d99a2b; }
+    .game-select-card.vz-game { padding: 0 0 16px; gap: 9px; justify-content: flex-start; border-radius: 22px; background: var(--bg-card); }
+    .game-select-card.vz-game::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 88px; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 120%, rgba(255, 255, 255, .28) 0 22%, transparent 23%),
+        radial-gradient(circle at 92% -20%, rgba(255, 255, 255, .22) 0 18%, transparent 19%),
+        linear-gradient(135deg, var(--g1), var(--g2));
+    }
+    .vz-game > * { position: relative; z-index: 1; }
+    .vz-game-top { display: flex; justify-content: space-between; align-items: flex-start; height: 88px; padding: 12px 16px 0; }
+    .vz-game .game-icon-circle {
+      width: 66px; height: 66px; border-radius: 20px; align-self: flex-end; margin-bottom: -30px; font-size: 2rem;
+      background: var(--bg-card-solid, var(--bg-card)); border: 3px solid color-mix(in srgb, var(--g1) 60%, #fff); box-shadow: 0 10px 22px rgba(0, 0, 0, .28);
+    }
+    .vz-game .game-tag-badge { position: static; background: rgba(15, 8, 40, .38); color: #fff; border: 1px solid rgba(255, 255, 255, .35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .vz-game-title { margin: 36px 16px 0; font-size: 1.1rem; font-weight: 900; color: var(--text-primary); line-height: 1.5; }
+    .vz-game-desc { margin: 0 16px; font-size: .84rem; line-height: 1.85; color: var(--text-secondary); flex: 1; }
+    .vz-game-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 16px; padding: 0; }
+    .vz-game-tags li { font-size: .72rem; padding: 3px 9px; border-radius: 999px; color: var(--text-primary); background: color-mix(in srgb, var(--g1) 16%, transparent); border: 1px solid color-mix(in srgb, var(--g1) 42%, transparent); }
+    .vz-game-play { margin: 4px 16px 0; width: calc(100% - 32px); justify-content: center; }
+    .game-select-card.vz-game:hover { border-color: color-mix(in srgb, var(--g1) 70%, transparent); box-shadow: 0 14px 34px color-mix(in srgb, var(--g2) 28%, transparent); }
+
+    /* 🏠 دکمهٔ لابی در پایین صفحه */
+    .vz-lobby { display: flex; justify-content: center; margin: 20px 0 0; position: relative; z-index: 1; }
+    .vz-lobby .btl-lobby-btn .btl-text { display: inline-block !important; }
+
+    @media (max-width: 1100px) {
+      #panel-games .games-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vz-cert-center { grid-template-columns: auto minmax(0, 1fr); }
+      .vz-cc-status { grid-column: 1 / -1; }
+    }
+    @media (max-width: 980px) {
+      .vz-head .header-main-row { flex-wrap: wrap; }
+      .vz-toolbar { margin-inline-start: auto; }
+    }
+    @media (max-width: 640px) {
+      .top-header.vz-head { padding: 12px; border-radius: 20px; }
+      .vz-head .header-main-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .vz-head .brand-box { align-items: flex-start; }
+      .vz-head .brand-logo { width: 44px; height: 44px; border-radius: 14px; }
+      .vz-head .brand-title { font-size: 1.2rem; }
+      .vz-toolbar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; margin: 0; }
+      .vz-toolbar .hdr-btn { width: 100%; padding: 0; }
+      .vz-toolbar .vz-tlabel, .vz-tool-sep { display: none; }
+      .vz-head .student-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 10px; }
+      .vz-head .xp-progress-wrap { grid-column: 1 / -1; grid-row: 2; }
+      .vz-head .stats-mini-pills { justify-content: flex-end; }
+      .vz-head .mini-pill { padding: 3px 8px; font-size: .74rem; }
+      .vz-cert-center { grid-template-columns: 1fr; padding: 16px; gap: 12px; text-align: center; }
+      .vz-cc-art { justify-self: center; }
+      .vz-cc-art svg { width: 84px; height: 84px; }
+      .vz-cc-tiers { justify-content: center; }
+      .vz-cert-row { text-align: start; }
+      .vz-cert-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      #panel-games .games-catalog-grid { grid-template-columns: 1fr; }
+      .vz-head .stats-mini-pills .mini-pill:first-child { display: none; }
+    }
+    @media (max-width: 480px) {
+      .toast-container { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+      .vz-lobby .btl-lobby-btn { width: auto !important; height: auto !important; min-width: 0 !important; padding: 12px 22px !important; border-radius: 14px !important; gap: 8px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { .vz-cc-art svg { animation: none; } }
+    [data-motion="reduced"] .vz-cc-art svg { animation: none; }
+    @media print { .vz-cert-center, .vz-lobby, .vz-toolbar { display: none !important; } }
   </style>
 <link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
 </head>
@@ -2277,7 +2441,7 @@
     <!-- ═══════════════════════════════════════════════════════════════
          👑 هدر اصلی برنامه
          ═══════════════════════════════════════════════════════════════ -->
-    <header class="top-header">
+    <header class="top-header vz-head">
       <div class="header-main-row">
         <div class="brand-box">
           <div class="brand-logo" aria-hidden="true">
@@ -2308,42 +2472,34 @@
           </div>
         </div>
 
-        <div class="header-actions">
-          <button type="button" class="hdr-btn" id="btnToggleSound" aria-label="قطع یا وصل افکت‌ها" title="افکت‌های صوتی بازی">
-            <span id="soundIcon">🔊</span>
-            <span class="hide-sm" id="soundLabel">صدا</span>
+        <div class="header-actions vz-toolbar" role="toolbar" aria-label="ابزارهای واژه‌ستان">
+          <button type="button" class="hdr-btn vz-ibtn" id="btnToggleSound" aria-label="قطع یا وصل افکت‌ها" title="افکت‌های صوتی بازی">
+            <span class="vz-ico" id="soundIcon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
+            <span class="hide-sm vz-sr" id="soundLabel">صدا</span>
           </button>
-          <button type="button" class="hdr-btn music-off" id="btnToggleMusic" aria-label="قطع یا وصل موسیقی پس‌زمینه" aria-pressed="false" title="موسیقی بی‌کلام پس‌زمینه">
-            <span id="musicIcon">🔇</span>
-            <span class="hide-sm" id="musicLabel">موسیقی</span>
+          <button type="button" class="hdr-btn vz-ibtn music-off" id="btnToggleMusic" aria-label="قطع یا وصل موسیقی پس‌زمینه" aria-pressed="false" title="موسیقی بی‌کلام پس‌زمینه">
+            <span class="vz-ico" id="musicIcon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg></span>
+            <span class="hide-sm vz-sr" id="musicLabel">موسیقی</span>
           </button>
-          <button type="button" class="hdr-btn" id="btnQuickGame" title="شروع فوری یک مسابقهٔ پنج‌سؤالی">
-            <span>⚡</span><span class="hide-sm">بازی سریع</span>
+          <button type="button" class="hdr-btn vz-ibtn" id="btnOpenThemeModal" aria-label="تنظیمات تم و نمایش" title="تم رنگی و دسترس‌پذیری">
+            <span class="vz-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7.2" r="1.2"/><circle cx="14.5" cy="7.2" r="1.2"/></svg></span>
+            <span class="hide-sm vz-sr">تم و نمایش</span>
           </button>
-
-          <button type="button" class="hdr-btn" id="btnOpenThemeModal" aria-label="تنظیمات تم و نمایش" title="تم رنگی و دسترس‌پذیری">
-            <span>🎨</span>
-            <span class="hide-sm">تم و نمایش</span>
+          <button type="button" class="hdr-btn vz-ibtn" id="btnOpenHelpModal" aria-label="راهنمای برنامه" title="راهنمای کامل و تور آموزشی">
+            <span class="vz-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.8"/><path d="M12 17.2h.01"/></svg></span>
+            <span class="hide-sm vz-sr">راهنما</span>
           </button>
-
-          <button type="button" class="hdr-btn" id="btnOpenHelpModal" aria-label="راهنمای برنامه" title="راهنمای کامل و تور آموزشی">
-            <span>❓</span>
-            <span class="hide-sm">راهنما</span>
-          </button>
-
+          <span class="vz-tool-sep" aria-hidden="true"></span>
           <!-- دکمه قفل معلم (طبق بخش ۴: آیکون قفل و نوشته معلم) -->
-          <button type="button" class="hdr-btn" id="btnTeacherLock" aria-label="ورود یا خروج معلم" title="پنل مدیریت معلم">
-            <span id="teacherLockIcon">🔒</span>
-            <span id="teacherLockText">معلم</span>
+          <button type="button" class="hdr-btn vz-tbtn" id="btnTeacherLock" aria-label="ورود یا خروج معلم" title="پنل مدیریت معلم">
+            <span class="vz-ico" id="teacherLockIcon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <span class="vz-tlabel" id="teacherLockText">معلم</span>
           </button>
-          <button type="button" class="hdr-btn teacher-only" id="btnTeacherLogoutHeader" title="خروج امن از حالت معلم" aria-label="خروج از حالت معلم">
-            <span>🚪</span><span class="hide-sm">خروج معلم</span>
+          <button type="button" class="hdr-btn vz-tbtn teacher-only" id="btnTeacherLogoutHeader" title="خروج امن از حالت معلم" aria-label="خروج از حالت معلم">
+            <span class="vz-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></span><span class="hide-sm vz-tlabel">خروج معلم</span>
           </button>
-
-          <!-- دکمه بازگشت به لابی حکیمستان -->
-          <button type="button" class="hdr-btn accent" id="btnBackToLobby" data-lobby-link="../index.html" aria-label="بازگشت به لابی حکیمستان">
-            <span>🏠</span>
-            <span>لابی حکیمستان</span>
+          <button type="button" class="hdr-btn vz-tbtn vz-quick" id="btnQuickGame" aria-label="بازی سریع" title="شروع فوری یک مسابقهٔ پنج‌سؤالی">
+            <span class="vz-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="vz-tlabel">بازی سریع</span>
           </button>
         </div>
       </div>
@@ -2386,7 +2542,7 @@
           <button type="button" class="vz-cta vz-cta-gold" id="vzCtaContinue">📚 ادامهٔ درس</button>
           <button type="button" class="vz-cta" id="vzCtaQuick">⚡ بازی سریع</button>
           <button type="button" class="vz-cta" id="vzCtaFlash">🃏 فلش‌کارت</button>
-          <button type="button" class="vz-cta" id="vzCtaCert" hidden>🎓 گواهی آخرین بازی</button>
+          <button type="button" class="vz-cta vz-cta-cert" id="vzCtaCert">🎓 گواهی‌نامه</button>
         </div>
       </div>
       <div class="vz-hero-ring" role="img" id="vzRingBox" aria-label="پیشرفت یادگیری واژه‌ها">
@@ -2563,10 +2719,27 @@
     <section class="tab-panel" id="panel-games" role="tabpanel">
       <!-- بخش تنظیمات و انتخاب بازی -->
       <div id="gamesLobbyView">
-        <div class="glass-card">
+        <!-- 🎓 مرکز گواهی‌نامه: قانون دریافت + آخرین گواهی‌های کسب‌شده -->
+        <section class="glass-card vz-cert-center" id="vzCertCenter" aria-labelledby="vzCertTitle">
+          <div class="vz-cc-art"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><linearGradient id="vzMedalG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#f5b942"/><stop offset="1" stop-color="#b9781c"/></linearGradient></defs><path d="M38 62 26 108l18-8 10 16 10-42z" fill="#7c4dff"/><path d="M82 62l12 46-18-8-10 16-10-42z" fill="#5b21b6"/><circle cx="60" cy="52" r="38" fill="url(#vzMedalG)" stroke="#fff3c4" stroke-width="3"/><circle cx="60" cy="52" r="28" fill="none" stroke="#9a6416" stroke-width="2" stroke-dasharray="3 4"/><path d="M60 32l6 13 14 1.6-10.5 9.4 3 14L60 63l-12.5 7 3-14L40 46.6 54 45z" fill="#fff8e1" stroke="#9a6416" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <div class="vz-cc-body">
+            <span class="vz-cc-kicker">گواهی‌نامهٔ رسمی A4 · قابل چاپ و ذخیرهٔ تصویر</span>
+            <h2 class="vz-cc-title" id="vzCertTitle">گواهی‌نامهٔ واژه‌ستان</h2>
+            <p class="vz-cc-rule">هر کدام از <b>۸ بازی</b> زیر را با دست‌کم <b>۵۰٪</b> پاسخ درست تمام کنی، گواهی‌نامه‌ای با نام خودت، تاریخ شمسی و شمارهٔ ثبت می‌گیری.</p>
+            <ul class="vz-cc-tiers" aria-label="درجه‌های گواهی‌نامه">
+              <li class="t-gold"><i aria-hidden="true"></i><b>طلایی · تقدیرنامه</b><span>۹۰٪ و بالاتر</span></li>
+              <li class="t-silver"><i aria-hidden="true"></i><b>نقره‌ای</b><span>۷۵٪ تا ۸۹٪</span></li>
+              <li class="t-bronze"><i aria-hidden="true"></i><b>برنزی</b><span>۵۰٪ تا ۷۴٪</span></li>
+            </ul>
+          </div>
+          <div class="vz-cc-status" id="vzCertStatus" aria-live="polite"></div>
+        </section>
+
+        <div class="glass-card vz-setup" id="vzGameSetup">
           <div class="section-header">
             <div>
-              <h2 class="section-title">🎮 شهربازی دانایی حکیمستان (شخصی‌سازی بازی)</h2>
+              <span class="vz-step">گام ۱</span>
+              <h2 class="section-title">🎮 شهربازی دانایی — تنظیم بازی</h2>
               <p style="font-size:0.86rem; color:var(--text-secondary);">قبل از شروع بازی، درس‌ها، تعداد سؤال و درجه سختی را به دلخواهت تنظیم کن.</p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -2615,98 +2788,99 @@
         </div>
 
         <!-- کارت‌های ۸ بازی متنوع -->
+        <div class="vz-games-head" id="vzGamesStart">
+          <span class="vz-step">گام ۲</span>
+          <h3 class="vz-games-title">یک بازی انتخاب کن</h3>
+          <p>چهار بازی اصلی برای یادگیری و چهار بازی خلاقانه برای چالش و سرعت.</p>
+        </div>
+        <h4 class="vz-group-title"><span>⭐</span> بازی‌های اصلی</h4>
         <div class="games-catalog-grid" id="gamesCatalogGrid">
-          <!-- بازی ۱ (اجباری): چهارگزینه‌ای معنی -->
-          <div class="game-select-card">
-            <span class="game-tag-badge">اجباری ۱ ⭐</span>
-            <div>
-              <div class="game-icon-circle">🎯</div>
-              <h3 style="font-size:1.25rem; margin:10px 0 4px; color:var(--accent-primary);">چهارگزینه‌ای هوشمند</h3>
-              <p style="font-size:0.85rem; color:var(--text-secondary);">نمایش کلمه و ۴ گزینه معنی (یا برعکس) به صورت تصادفی همراه با کمک‌حکیم و حذف دو گزینه!</p>
+          <article class="game-select-card vz-game vz-tone-gold">
+            <div class="vz-game-top">
+              <div class="game-icon-circle" aria-hidden="true">🎯</div>
+              <span class="game-tag-badge">اصلی · ۱</span>
             </div>
-            <button type="button" class="btn btn-primary" onclick="App.startGame('mcq')">▶️ شروع بازی چهارگزینه‌ای</button>
-          </div>
-
-          <!-- بازی ۲ (اجباری): تطبیق کلمه و معنی -->
-          <div class="game-select-card">
-            <span class="game-tag-badge">اجباری ۲ ⭐</span>
-            <div>
-              <div class="game-icon-circle">🔗</div>
-              <h3 style="font-size:1.25rem; margin:10px 0 4px; color:var(--accent-primary);">تطبیق کلمه و معنی</h3>
-              <p style="font-size:0.85rem; color:var(--text-secondary);">دو ستون کلمه و معنی؛ روی کلمه و سپس معنی درستش بزن تا سبز شوند و جرقه بزنند!</p>
+            <h4 class="vz-game-title">چهارگزینه‌ای هوشمند</h4>
+            <p class="vz-game-desc">نمایش کلمه و ۴ گزینه معنی (یا برعکس) به صورت تصادفی همراه با کمک‌حکیم و حذف دو گزینه!</p>
+            <ul class="vz-game-tags"><li>۴ گزینه</li><li>کمک حکیم</li></ul>
+            <button type="button" class="btn btn-primary vz-game-play" onclick="App.startGame('mcq')">▶️ شروع بازی چهارگزینه‌ای</button>
+          </article>
+          <article class="game-select-card vz-game vz-tone-teal">
+            <div class="vz-game-top">
+              <div class="game-icon-circle" aria-hidden="true">🔗</div>
+              <span class="game-tag-badge">اصلی · ۲</span>
             </div>
-            <button type="button" class="btn btn-primary" onclick="App.startGame('match')">▶️ شروع بازی تطبیق</button>
-          </div>
-
-          <!-- بازی ۳ (اجباری): حافظه (Memory Match) -->
-          <div class="game-select-card">
-            <span class="game-tag-badge">اجباری ۳ ⭐</span>
-            <div>
-              <div class="game-icon-circle">🃏</div>
-              <h3 style="font-size:1.25rem; margin:10px 0 4px; color:var(--accent-primary);">کارت‌های حافظه جادویی</h3>
-              <p style="font-size:0.85rem; color:var(--text-secondary);">کارت‌های سه‌بعدی را برگردان، جای کلمه‌ها و معنی‌ها را به خاطر بسپار و جفت‌ها را پیدا کن!</p>
+            <h4 class="vz-game-title">تطبیق کلمه و معنی</h4>
+            <p class="vz-game-desc">دو ستون کلمه و معنی؛ روی کلمه و سپس معنی درستش بزن تا سبز شوند و جرقه بزنند!</p>
+            <ul class="vz-game-tags"><li>دو ستون</li><li>جفت‌یابی</li></ul>
+            <button type="button" class="btn btn-primary vz-game-play" onclick="App.startGame('match')">▶️ شروع بازی تطبیق</button>
+          </article>
+          <article class="game-select-card vz-game vz-tone-violet">
+            <div class="vz-game-top">
+              <div class="game-icon-circle" aria-hidden="true">🃏</div>
+              <span class="game-tag-badge">اصلی · ۳</span>
             </div>
-            <button type="button" class="btn btn-primary" onclick="App.startGame('memory')">▶️ شروع بازی حافظه</button>
-          </div>
-
-          <!-- بازی ۴ (اجباری): جای خالی در جمله -->
-          <div class="game-select-card">
-            <span class="game-tag-badge">اجباری ۴ ⭐</span>
-            <div>
-              <div class="game-icon-circle">✍️</div>
-              <h3 style="font-size:1.25rem; margin:10px 0 4px; color:var(--accent-primary);">جای خالی در جمله</h3>
-              <p style="font-size:0.85rem; color:var(--text-secondary);">جمله‌های زیبای فارسی را بخوان و واژه مناسب را برای پر کردن جای خالی انتخاب کن!</p>
+            <h4 class="vz-game-title">کارت‌های حافظه جادویی</h4>
+            <p class="vz-game-desc">کارت‌های سه‌بعدی را برگردان، جای کلمه‌ها و معنی‌ها را به خاطر بسپار و جفت‌ها را پیدا کن!</p>
+            <ul class="vz-game-tags"><li>حافظه</li><li>کارت‌برگردان</li></ul>
+            <button type="button" class="btn btn-primary vz-game-play" onclick="App.startGame('memory')">▶️ شروع بازی حافظه</button>
+          </article>
+          <article class="game-select-card vz-game vz-tone-coral">
+            <div class="vz-game-top">
+              <div class="game-icon-circle" aria-hidden="true">✍️</div>
+              <span class="game-tag-badge">اصلی · ۴</span>
             </div>
-            <button type="button" class="btn btn-primary" onclick="App.startGame('fillblank')">▶️ شروع بازی جای خالی</button>
-          </div>
-
-          <!-- بازی ۵ (خلاقانه): حباب‌ترکان دانایی -->
-          <div class="game-select-card">
-            <span class="game-tag-badge">خلاقانه ۵ 🫧</span>
-            <div>
-              <div class="game-icon-circle">🫧</div>
-              <h3 style="font-size:1.25rem; margin:10px 0 4px; color:var(--accent-primary);">حباب‌ترکان دانایی</h3>
-              <p style="font-size:0.85rem; color:var(--text-secondary);">حباب‌های رنگی در آسمان حکیمستان شناورند! حباب حاوی معنی درست را قبل از پرواز بترکان!</p>
+            <h4 class="vz-game-title">جای خالی در جمله</h4>
+            <p class="vz-game-desc">جمله‌های زیبای فارسی را بخوان و واژه مناسب را برای پر کردن جای خالی انتخاب کن!</p>
+            <ul class="vz-game-tags"><li>جملهٔ کتاب</li><li>کاربرد واژه</li></ul>
+            <button type="button" class="btn btn-primary vz-game-play" onclick="App.startGame('fillblank')">▶️ شروع بازی جای خالی</button>
+          </article>
+        </div>
+        <h4 class="vz-group-title vz-group-alt"><span>✨</span> بازی‌های خلاقانه</h4>
+        <div class="games-catalog-grid" id="gamesCatalogGrid2">
+          <article class="game-select-card vz-game vz-tone-sky">
+            <div class="vz-game-top">
+              <div class="game-icon-circle" aria-hidden="true">🫧</div>
+              <span class="game-tag-badge">خلاقانه · ۵</span>
             </div>
-            <button type="button" class="btn btn-purple" onclick="App.startGame('bubbles')">▶️ شروع حباب‌ترکان</button>
-          </div>
-
-          <!-- بازی ۶ (خلاقانه): رمزگشای حروف به‌هم‌ریخته -->
-          <div class="game-select-card">
-            <span class="game-tag-badge">خلاقانه ۶ 🔤</span>
-            <div>
-              <div class="game-icon-circle">🧩</div>
-              <h3 style="font-size:1.25rem; margin:10px 0 4px; color:var(--accent-primary);">مرتب کردن حروف (رمزگشا)</h3>
-              <p style="font-size:0.85rem; color:var(--text-secondary);">معنی کلمه را ببین و حروف به‌هم‌ریخته را به ترتیب درست بچین تا کلمه رمزگشایی شود!</p>
+            <h4 class="vz-game-title">حباب‌ترکان دانایی</h4>
+            <p class="vz-game-desc">حباب‌های رنگی در آسمان حکیمستان شناورند! حباب حاوی معنی درست را قبل از پرواز بترکان!</p>
+            <ul class="vz-game-tags"><li>سرعت عمل</li><li>حباب‌های رنگی</li></ul>
+            <button type="button" class="btn btn-purple vz-game-play" onclick="App.startGame('bubbles')">▶️ شروع حباب‌ترکان</button>
+          </article>
+          <article class="game-select-card vz-game vz-tone-mint">
+            <div class="vz-game-top">
+              <div class="game-icon-circle" aria-hidden="true">🧩</div>
+              <span class="game-tag-badge">خلاقانه · ۶</span>
             </div>
-            <button type="button" class="btn btn-purple" onclick="App.startGame('scramble')">▶️ شروع رمزگشای حروف</button>
-          </div>
-
-          <!-- بازی ۷ (خلاقانه): نبرد سرعت ۶۰ ثانیه -->
-          <div class="game-select-card">
-            <span class="game-tag-badge">خلاقانه ۷ ⚡</span>
-            <div>
-              <div class="game-icon-circle">⚡</div>
-              <h3 style="font-size:1.25rem; margin:10px 0 4px; color:var(--accent-primary);">صاعقه سرعت (درست یا غلط)</h3>
-              <p style="font-size:0.85rem; color:var(--text-secondary);">در زمان محدود بیشترین پاسخ درست را به جفت‌های کلمه و معنی بده و رکورد سرعتت را بشکن!</p>
+            <h4 class="vz-game-title">مرتب کردن حروف (رمزگشا)</h4>
+            <p class="vz-game-desc">معنی کلمه را ببین و حروف به‌هم‌ریخته را به ترتیب درست بچین تا کلمه رمزگشایی شود!</p>
+            <ul class="vz-game-tags"><li>املا</li><li>چیدن حروف</li></ul>
+            <button type="button" class="btn btn-purple vz-game-play" onclick="App.startGame('scramble')">▶️ شروع رمزگشای حروف</button>
+          </article>
+          <article class="game-select-card vz-game vz-tone-amber">
+            <div class="vz-game-top">
+              <div class="game-icon-circle" aria-hidden="true">⚡</div>
+              <span class="game-tag-badge">خلاقانه · ۷</span>
             </div>
-            <button type="button" class="btn btn-purple" onclick="App.startGame('speed')">▶️ شروع صاعقه سرعت</button>
-          </div>
-
-          <!-- بازی ۸ (خلاقانه): میلیونر حکیمستان -->
-          <div class="game-select-card">
-            <span class="game-tag-badge">خلاقانه ۸ 👑</span>
-            <div>
-              <div class="game-icon-circle">👑</div>
-              <h3 style="font-size:1.25rem; margin:10px 0 4px; color:var(--accent-primary);">میلیونر حکیمستان</h3>
-              <p style="font-size:0.85rem; color:var(--text-secondary);">مسابقه ۱۰ مرحله‌ای تا قله ۱ میلیون سکه دانایی با ۳ کارت کمک (۵۰:۵۰، مشورت با حکیم، تعویض سؤال)!</p>
+            <h4 class="vz-game-title">صاعقه سرعت (درست یا غلط)</h4>
+            <p class="vz-game-desc">در زمان محدود بیشترین پاسخ درست را به جفت‌های کلمه و معنی بده و رکورد سرعتت را بشکن!</p>
+            <ul class="vz-game-tags"><li>درست یا غلط</li><li>زمان‌دار</li></ul>
+            <button type="button" class="btn btn-purple vz-game-play" onclick="App.startGame('speed')">▶️ شروع صاعقه سرعت</button>
+          </article>
+          <article class="game-select-card vz-game vz-tone-royal">
+            <div class="vz-game-top">
+              <div class="game-icon-circle" aria-hidden="true">👑</div>
+              <span class="game-tag-badge">خلاقانه · ۸</span>
             </div>
-            <button type="button" class="btn btn-purple" onclick="App.startGame('millionaire')">▶️ شروع مسابقه میلیونر</button>
-          </div>
+            <h4 class="vz-game-title">میلیونر حکیمستان</h4>
+            <p class="vz-game-desc">مسابقه ۱۰ مرحله‌ای تا قله ۱ میلیون سکه دانایی با ۳ کارت کمک (۵۰:۵۰، مشورت با حکیم، تعویض سؤال)!</p>
+            <ul class="vz-game-tags"><li>مرحله‌ای</li><li>جایزهٔ بزرگ</li></ul>
+            <button type="button" class="btn btn-purple vz-game-play" onclick="App.startGame('millionaire')">▶️ شروع مسابقه میلیونر</button>
+          </article>
         </div>
       </div>
 
-      <!-- صحنه اجرای بازی فعال -->
       <div id="gameActiveView" style="display:none;">
         <div class="game-arena-wrap">
           <div class="arena-hud">
@@ -2738,6 +2912,17 @@
 
         <!-- کارت چالش روزانه و تکلیف معلم -->
         <div class="glass-card" id="dailyChallengeCard"></div>
+      </div>
+
+      <!-- 🎓 گواهی‌نامه‌های من -->
+      <div class="glass-card vz-cert-notebook" id="vzCertNotebook">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🎓 گواهی‌نامه‌های من</h2>
+            <p style="font-size:0.85rem; color:var(--text-secondary);">هر بازی که با ۵۰٪ یا بیشتر تمام کنی، گواهی‌اش اینجا می‌ماند تا هر وقت خواستی دوباره ببینی، چاپ کنی یا تصویرش را ذخیره کنی.</p>
+          </div>
+        </div>
+        <div id="vzCertNotebookList" aria-live="polite"></div>
       </div>
 
       <!-- دستاوردها و مدال‌های دانش‌آموز -->
@@ -2984,6 +3169,11 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- 🏠 بازگشت به لابی حکیمستان — پایین صفحه -->
+  <div class="vz-lobby">
+    <a class="btl-lobby-btn" id="btnBackToLobby" href="../index.html" data-lobby-link="../index.html" aria-label="بازگشت به لابی حکیمستان" title="بازگشت به لابی"><svg class="btl-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 11 10-8 10 8M5 10v10h14V10M10 20v-5a2 2 0 0 1 4 0v5"/></svg><span class="btl-text">بازگشت به لابی</span></a>
   </div>
 
   <!-- 🌱 پانوشت برند: اعتبار طراح و شعار برنامه -->
@@ -3364,6 +3554,20 @@
     const SETTINGS_KEY = 'hk_farsi5_ui_settings_v1';
     const WORD_STATS_MIGRATION_KEY = 'hk_farsi5_word_stats_id_migration_v1';
     const MUSIC_SETTING_KEY = 'hk_farsi5_music_setting';
+    const CERT_STORE_KEY = 'hk_farsi5_certs_v1';
+
+    /* 🎛️ آیکون‌های خطی نوار ابزار (SVG درون‌خطی؛ روی همهٔ دستگاه‌ها یکسان دیده می‌شوند) */
+    const VZ_ICON_PATHS = {
+      soundOn: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+      soundOff: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/>',
+      musicOn: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+      musicOff: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.8"/>'
+    };
+    function vzIcon(name) {
+      return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (VZ_ICON_PATHS[name] || '') + '</svg>';
+    }
 
     // واژگان کامل کتاب فارسی پنجم ابتدایی — چاپ ۱۴۰۴ (نسخهٔ کامل‌تر)
     // هر لغت به‌ازای هر درسی که در آن آمده یک‌بار تکرار شده است؛ lesson عدد است و فیلد خالی = ''
@@ -4380,12 +4584,12 @@
 
         if (active) {
           btn.classList.add('teacher-active');
-          icon.textContent = '🔓';
+          icon.innerHTML = vzIcon('unlock');
           txt.textContent = 'معلم (' + (teacherAuth.name || teacherAuth.username || 'فعال') + ')';
           if (infoPill) infoPill.textContent = '👩‍🏫 خوش آمدید: ' + (teacherAuth.name || teacherAuth.username || 'معلم');
         } else {
           btn.classList.remove('teacher-active');
-          icon.textContent = '🔒';
+          icon.innerHTML = vzIcon('lock');
           txt.textContent = 'معلم';
           // اگر روی تب معلم بودیم، برگرد به تب درس‌ها
           const activeTabBtn = document.querySelector('.tab-btn.active');
@@ -4610,7 +4814,14 @@
         const box = document.getElementById('vzRingBox');
         if (box) box.setAttribute('aria-label', 'پیشرفت یادگیری: ' + toPersianDigits(easy) + ' واژه از ' + toPersianDigits(total) + ' واژه را بلدی (' + toPersianDigits(pct) + ' درصد)');
         const certBtn = document.getElementById('vzCtaCert');
-        if (certBtn) { let ok = false; try { ok = !!(lastGameResult && lastGameResult.percent >= 50); } catch (e) { ok = false; } certBtn.hidden = !ok; }
+        if (certBtn) {
+          const n = loadCertStore().length;
+          certBtn.hidden = false;
+          certBtn.textContent = n ? '🎓 گواهی‌نامهٔ من' : '🎓 گواهی‌نامه';
+          certBtn.title = n ? 'دیدن و چاپ آخرین گواهی‌نامه' : 'چطور گواهی‌نامه بگیرم؟';
+          certBtn.classList.toggle('has-cert', n > 0);
+        }
+        renderCertCenter();
         if (total) {
           const d = new Date();
           const dayKey = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
@@ -6364,6 +6575,11 @@
           finishedAt: finishedAtISO,
           answerLogs: activeGame.answerLogs
         };
+        if (percent >= 50) {
+          lastGameResult.certSerial = makeCertSerial();
+          lastGameResult.certDate = getShamsiDateString(new Date());
+          saveCertToStore(lastGameResult);
+        }
 
         studentState.history.push({
           date: getShamsiDateString(new Date()),
@@ -6524,8 +6740,97 @@
       /* ─────────────────────────────────────────────────────────────────
          🎓 بخش ۷ — تولید، نمایش و دانلود تصویر گواهی هوشمند
          ───────────────────────────────────────────────────────────────── */
-      function openCertificateModal() {
-        if (!lastGameResult || lastGameResult.percent < 50) {
+      /* 🎓 شمارهٔ ثبت ثابت برای هر گواهی (یک‌بار هنگام پایان بازی ساخته و ذخیره می‌شود) */
+      function makeCertSerial() {
+        const serialYear = getShamsiDateString(new Date()).split(/[\/\-]/)[0].replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit));
+        return 'HK5-' + serialYear + '-' + Date.now().toString(36).toUpperCase() + '-' + String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+      }
+
+      /* 🗂️ بایگانی گواهی‌ها در مرورگر — تا گواهی با بستن صفحه گم نشود */
+      function loadCertStore() {
+        try {
+          const list = JSON.parse(localStorage.getItem(CERT_STORE_KEY) || '[]');
+          return Array.isArray(list) ? list.filter(x => x && typeof x.percent === 'number' && x.percent >= 50).slice(0, 12) : [];
+        } catch (e) { return []; }
+      }
+      function saveCertToStore(result) {
+        const slim = {};
+        ['studentName', 'gameType', 'gameName', 'correct', 'total', 'percent', 'stars', 'duration', 'lessons', 'wrongWords', 'wrongWordIds', 'difficulty', 'startedAt', 'finishedAt', 'certSerial', 'certDate']
+          .forEach(k => { if (result[k] !== undefined) slim[k] = result[k]; });
+        const list = [slim].concat(loadCertStore().filter(x => x.certSerial !== slim.certSerial)).slice(0, 12);
+        try { localStorage.setItem(CERT_STORE_KEY, JSON.stringify(list)); } catch (e) { /* حافظهٔ مرورگر پر یا غیرفعال است */ }
+        renderCertCenter();
+      }
+      function certTierInfo(p) {
+        if (p >= 90) return { key: 'gold', label: 'تقدیرنامهٔ طلایی', medal: '🏆' };
+        if (p >= 75) return { key: 'silver', label: 'گواهی نقره‌ای', medal: '🥈' };
+        return { key: 'bronze', label: 'گواهی برنزی', medal: '🥉' };
+      }
+      function renderCertCenter() {
+        const list = loadCertStore();
+        const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const row = (c, i) => {
+          const t = certTierInfo(c.percent);
+          return '<li class="vz-cert-row t-' + t.key + '">' +
+            '<span class="vz-cert-medal" aria-hidden="true"><i></i></span>' +
+            '<span class="vz-cert-info"><b>' + esc(t.label) + ' · ' + toPersianDigits(c.percent) + '٪</b>' +
+            '<small>' + esc(c.gameName) + ' · ' + esc(c.certDate || '') + '</small></span>' +
+            '<button type="button" class="btn btn-sm ' + (i === 0 ? 'btn-primary' : 'btn-outline') + '" data-vz-cert="' + i + '" aria-label="دیدن گواهی ' + esc(c.gameName) + ' با ' + toPersianDigits(c.percent) + ' درصد">🎓 دیدن و چاپ</button>' +
+            '</li>';
+        };
+        const status = document.getElementById('vzCertStatus');
+        if (status) {
+          status.innerHTML = list.length
+            ? '<div class="vz-cc-count"><b>' + toPersianDigits(list.length) + '</b> گواهی کسب کرده‌ای</div>' +
+              '<ul class="vz-cert-list">' + list.slice(0, 3).map(row).join('') + '</ul>' +
+              (list.length > 3 ? '<button type="button" class="vz-cc-more" data-vz-cert="all">همهٔ گواهی‌ها در «دفترچه و پیشرفت من» ←</button>' : '')
+            : '<div class="vz-cc-empty"><span class="vz-cc-lock" aria-hidden="true">🔒</span>' +
+              '<b>هنوز گواهی‌نامه‌ای نگرفته‌ای</b><small>یک بازی را انتخاب کن و با ۵۰٪ یا بیشتر تمامش کن؛ گواهی‌ات همین‌جا ظاهر می‌شود.</small>' +
+              '<button type="button" class="btn btn-primary btn-sm" data-vz-cert="play">▶️ انتخاب بازی و گرفتن گواهی</button></div>';
+        }
+        const nb = document.getElementById('vzCertNotebookList');
+        if (nb) {
+          nb.innerHTML = list.length
+            ? '<ul class="vz-cert-list vz-cert-grid">' + list.map(row).join('') + '</ul>'
+            : '<div class="vz-cc-empty inline"><b>هنوز گواهی‌ای ثبت نشده است.</b><small>در تب «بازی‌ها» یکی از ۸ بازی را با ۵۰٪ یا بیشتر تمام کن.</small>' +
+              '<button type="button" class="btn btn-primary btn-sm" data-vz-cert="goto">🎮 رفتن به بازی‌ها</button></div>';
+        }
+      }
+      function goToCertCenter(focusGames) {
+        const lobby = document.getElementById('gamesLobbyView');
+        if (lobby && lobby.style.display === 'none') {
+          /* بازی در جریان را قطع نمی‌کنیم؛ بایگانی گواهی‌ها را در دفترچه نشان می‌دهیم */
+          switchTab('notebook');
+          requestAnimationFrame(() => { const el = document.getElementById('vzCertNotebook'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+          return;
+        }
+        switchTab('games');
+        requestAnimationFrame(() => {
+          const el = document.getElementById(focusGames ? 'vzGamesStart' : 'vzCertCenter');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      function handleCertAction(action) {
+        const list = loadCertStore();
+        if (action === 'play') return goToCertCenter(true);
+        if (action === 'goto') return goToCertCenter(false);
+        if (action === 'all') {
+          switchTab('notebook');
+          requestAnimationFrame(() => { const el = document.getElementById('vzCertNotebook'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+          return;
+        }
+        if (action === 'hero') {
+          if (list.length) return openCertificateModal(list[0]);
+          showToast('🎓 هر بازی را با ۵۰٪ یا بیشتر تمام کنی، گواهی‌نامهٔ رسمی می‌گیری!');
+          return goToCertCenter(false);
+        }
+        const c = list[Number(action)];
+        if (c) openCertificateModal(c);
+      }
+
+      function openCertificateModal(result) {
+        const r = (result && typeof result === 'object' && typeof result.percent === 'number') ? result : lastGameResult;
+        if (!r || r.percent < 50) {
           showToast('⚠️ گواهی‌نامه برای امتیازهای بالای ۵۰٪ صادر می‌شود.');
           return;
         }
@@ -6534,10 +6839,10 @@
 
         let gradeText = 'عالی — نشان طلایی 🏆';
         let medalEmoji = '🏆';
-        if (lastGameResult.percent >= 90) {
+        if (r.percent >= 90) {
           gradeText = 'عالی (استاد واژگان - طلایی)';
           medalEmoji = '🏆';
-        } else if (lastGameResult.percent >= 75) {
+        } else if (r.percent >= 75) {
           frame.classList.add('tier-silver');
           gradeText = 'خیلی خوب (نقره‌ای)';
           medalEmoji = '🥈';
@@ -6547,24 +6852,21 @@
           medalEmoji = '🥉';
         }
 
-        const scopeLabel = buildCertificateScopeLabel(lastGameResult.lessons, getAllLessonNumbers());
-        const shamsiDate = getShamsiDateString(new Date());
-        const serialYear = getShamsiDateString(new Date()).split(/[\/\-]/)[0].replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit));
-        const serialNum = 'HK5-' + serialYear + '-' +
-          Date.now().toString(36).toUpperCase() + '-' +
-          String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+        const scopeLabel = buildCertificateScopeLabel(r.lessons, getAllLessonNumbers());
+        const shamsiDate = r.certDate || getShamsiDateString(new Date());
+        const serialNum = r.certSerial || makeCertSerial();
 
         document.getElementById('certMedalEmoji').textContent = medalEmoji;
-        document.getElementById('certStudentName').textContent = lastGameResult.studentName;
-        document.getElementById('certGameName').textContent = lastGameResult.gameName;
+        document.getElementById('certStudentName').textContent = r.studentName;
+        document.getElementById('certGameName').textContent = r.gameName;
         document.getElementById('certScopeLabel').textContent = scopeLabel;
-        document.getElementById('certPercentText').textContent = toPersianDigits(lastGameResult.percent) + '٪';
-        document.getElementById('certScoreText').textContent = toPersianDigits(lastGameResult.correct) + ' از ' + toPersianDigits(lastGameResult.total);
+        document.getElementById('certPercentText').textContent = toPersianDigits(r.percent) + '٪';
+        document.getElementById('certScoreText').textContent = toPersianDigits(r.correct) + ' از ' + toPersianDigits(r.total);
         document.getElementById('certGradeText').textContent = gradeText;
         document.getElementById('certShamsiDate').textContent = shamsiDate;
         document.getElementById('certSerialNum').textContent = serialNum;
 
-        mountVocabCertificate({ gradeText, scopeLabel, shamsiDate, serialNum, medalEmoji });
+        mountVocabCertificate({ gradeText, scopeLabel, shamsiDate, serialNum, medalEmoji, r });
         openModal('certModalBackdrop');
         if (window.HakimCert) setTimeout(() => window.HakimCert.fit(document.getElementById('vocabCertMount')), 60);
       }
@@ -6573,7 +6875,7 @@
       function mountVocabCertificate(info) {
         const mountEl = document.getElementById('vocabCertMount');
         if (!mountEl || !window.HakimCert) return null;
-        const r = lastGameResult;
+        const r = info.r || lastGameResult;
         const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const name = (r.studentName || studentState.name || (window.HakimStudent ? HakimStudent.name('دانش‌آموز دانا') : 'دانش‌آموز دانا')).trim();
         const cls = (studentState.studentClass || '').trim();
@@ -6838,7 +7140,7 @@
         const btn = document.getElementById('btnToggleMusic');
         const icon = document.getElementById('musicIcon');
         const label = document.getElementById('musicLabel');
-        if (icon) icon.textContent = musicEnabled ? '🎵' : '🔇';
+        if (icon) icon.innerHTML = vzIcon(musicEnabled ? 'musicOn' : 'musicOff');
         if (label) label.textContent = 'موسیقی';
         if (btn) {
           btn.classList.toggle('music-on', musicEnabled);
@@ -6927,7 +7229,7 @@
         SoundFX.setEnabled(uiSettings.sound !== false);
         const sIcon = document.getElementById('soundIcon');
         const sLbl = document.getElementById('soundLabel');
-        if (sIcon) sIcon.textContent = uiSettings.sound !== false ? '🔊' : '🔇';
+        if (sIcon) sIcon.innerHTML = vzIcon(uiSettings.sound !== false ? 'soundOn' : 'soundOff');
         if (sLbl) sLbl.textContent = uiSettings.sound !== false ? 'صدا' : 'بی‌صدا';
 
         const fsSel = document.getElementById('fontScaleSelect');
@@ -7006,7 +7308,7 @@
           { tab: 'lessons', msg: 'گام ۱ از ۶: لغات هر درس را باز کن؛ معنی، مترادف، متضاد و مثال هر واژه را ببین.' },
           { tab: 'alphabet', msg: 'گام ۲ از ۶: در واژه‌نامهٔ الفبایی، هر کلمه را بر اساس حرف آغازین پیدا کن.' },
           { tab: 'search', msg: 'گام ۳ از ۶: هر واژه یا معنی را جستجو کن و نتیجه‌ها را بر اساس درس فیلتر کن.' },
-          { tab: 'games', msg: 'گام ۴ از ۶: هشت بازی جذاب منتظر تو هستند؛ دکمهٔ «بازی سریع» هم مسابقهٔ پنج‌سؤالی را فوری شروع می‌کند.' },
+          { tab: 'games', msg: 'گام ۴ از ۶: هشت بازی جذاب منتظر تو هستند؛ هر بازی را با ۵۰٪ یا بیشتر تمام کنی، گواهی‌نامهٔ رسمی می‌گیری (بالای همین صفحه).' },
           { tab: 'notebook', msg: 'گام ۵ از ۶: لغت روز، مدال‌ها، روند امتیازها و دفترچهٔ مرور را در اینجا ببین.' },
           { tab: 'export', msg: 'گام ۶ از ۶: واژه‌ها را به صورت JSON یا CSV ذخیره کن؛ حالا آماده‌ای ماجراجویی را شروع کنی! 🚀' }
         ];
@@ -7104,12 +7406,7 @@
         });
 
         // دکمه بازگشت به لابی — آدرس نسبی تا روی هر میزبانی (دامنهٔ ریشه یا زیرمسیر) درست کار کند
-        const backBtn = document.getElementById('btnBackToLobby');
-        if (backBtn) {
-          backBtn.addEventListener('click', () => {
-            window.location.href = '../index.html';
-          });
-        }
+        // (اکنون یک پیوند واقعی <a href> در پایین صفحه است و به مدیریت کلیک نیاز ندارد)
 
         document.getElementById('btnTeacherLock').addEventListener('click', () => {
           SoundFX.click();
@@ -7180,7 +7477,11 @@
         });
         vzOn('vzCtaQuick', () => { const b = document.getElementById('btnQuickGame'); if (b) b.click(); });
         vzOn('vzCtaFlash', () => { const k = document.getElementById('vzHero').dataset.wodLesson; if (k) App.openFlashcardsForLesson(k); });
-        vzOn('vzCtaCert', () => openCertificateModal());
+        vzOn('vzCtaCert', () => handleCertAction('hero'));
+        document.addEventListener('click', e => {
+          const t = e.target && e.target.closest ? e.target.closest('[data-vz-cert]') : null;
+          if (t) { e.preventDefault(); handleCertAction(t.getAttribute('data-vz-cert')); }
+        });
         vzOn('vzWod', () => { const b = document.getElementById('btnQuickWordOfDay'); if (b) b.click(); });
         const vzWodEl = document.getElementById('vzWod');
         if (vzWodEl) vzWodEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vzWodEl.click(); } });
