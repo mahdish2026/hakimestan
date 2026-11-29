@@ -1197,7 +1197,6 @@ var API_CF    = 'https://hakim-game-worker.mahdisharifian7.workers.dev/ai/chat';
 
   var elTab    = document.getElementById('hkcTab');
   var elBody   = document.getElementById('hkcBody');
-  var elTabHint= document.getElementById('hkcTabHint');
   var elLog    = document.getElementById('hkcLog');
   var elForm   = document.getElementById('hkcForm');
   var elInput  = document.getElementById('hkcInput');
@@ -1434,7 +1433,6 @@ var API_CF    = 'https://hakim-game-worker.mahdisharifian7.workers.dev/ai/chat';
   function setOpen(open, focus){
     box.classList.toggle('open', open);
     elTab.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (elTabHint) elTabHint.textContent = open ? 'برای بستن کلیک کن' : 'برای گفت‌وگو کلیک کن';
     try{ localStorage.setItem(LS_OPEN, open ? '1' : '0'); }catch(e){}
     if (open){
       boot();

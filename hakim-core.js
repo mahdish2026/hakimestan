@@ -745,8 +745,10 @@
     }
 
     if (!panelEl) {
-      const wrapper = document.createElement('div');
-      wrapper.style.cssText = 'max-width:760px;margin:12px auto 0;padding:0 14px;';
+      // نشانهٔ «مکمل» تا صفحه‌خوان پنل حکیم را ناحیه‌ای جدا از محتوای اصلی بشناسد
+      const wrapper = document.createElement('aside');
+      wrapper.setAttribute('aria-label', 'حکیم، همراه تو');
+      wrapper.style.cssText = 'display:block;max-width:760px;margin:12px auto 0;padding:0 14px;';
       wrapper.innerHTML = buildPanelHTML();
       document.body.insertBefore(wrapper, document.body.firstChild);
       panelEl = wrapper.querySelector('.hakim-panel');

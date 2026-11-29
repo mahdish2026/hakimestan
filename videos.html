@@ -762,7 +762,13 @@ function openModal(video, triggerEl) {
     modalLink.style.display = 'none';
     modalLink.hidden = true;
   }
-  modalVideo.poster = 'videos/' + video.id + '.jpg';
+  /* پوستر سبک‌تر WebP؛ اگر مرورگر WebP نخواند، همان JPEG */
+  modalVideo.removeAttribute('poster');
+  const posterProbe = new Image();
+  const setPoster = url => { if (modalVideo.src.indexOf('/' + video.id + '.mp4') !== -1) modalVideo.poster = url; };
+  posterProbe.onload  = () => setPoster(posterProbe.src);
+  posterProbe.onerror = () => setPoster('videos/' + video.id + '.jpg');
+  posterProbe.src = 'videos/optimized/' + video.id + '.webp';
   modalVideo.setAttribute('aria-label', 'پخش ویدیوی ' + video.title);
   modalVideo.src = 'videos/' + video.id + '.mp4';
   modal.classList.add('open');
