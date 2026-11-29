@@ -3308,7 +3308,7 @@ html { scrollbar-gutter: stable; }
 <script src="../hakim-core.js"></script>
 <link rel="stylesheet" href="kohan-diyar/atlas.css">
 <link rel="stylesheet" href="kohan-diyar/march.css"><script src="iran-geography/map-geo.js"></script><script src="kohan-diyar/march.js"></script>
-<link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
+<link rel="stylesheet" href="kohan-diyar/kohan-art.css"><link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
 </head>
 <body>
 <!-- ===== Intro presentation panel ===== -->
@@ -3438,6 +3438,7 @@ html { scrollbar-gutter: stable; }
 <img alt="" aria-hidden="true" class="start-arch-deco right" src="../assets/img/games-kohan-diyar-art-4.png"/>
 <div class="journey-shell">
 <div class="journey-welcome"><header class="journey-hero">
+  <div class="kd-hero-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="journey-hero-copy"><div class="journey-kicker">✦ یک سفر آموزشی در دل تاریخ ✦</div><h2 class="start-title">فتح کهن‌دیار ایران</h2><p class="journey-intro">با دانش تاریخی‌ات سفر را آغاز کن، شهرها را بشناس و نشان‌های افتخار به دست بیاور.</p><div class="journey-meta"><span>📚 پایه پنجم</span><span>◈ دروس ۱۸ تا ۲۱</span><span>⚑ ۶ مرحله</span></div></div>
   <div class="journey-seal"><div aria-hidden="true" class="bismillah">﷽</div><img aria-hidden="true" alt="" class="start-emblem" id="secretLogo" src="../assets/img/games-kohan-diyar-art-3.png"/></div>
 </header>
@@ -4436,7 +4437,7 @@ html { scrollbar-gutter: stable; }
       if (!grid) return;
       grid.innerHTML = Object.values(COMMANDERS).map(c => `
         <button type="button" class="commander-card${selectedCommander === c.id ? ' selected' : ''}" data-id="${c.id}" onclick="selectCommander('${c.id}')" title="انتخاب ${c.name}" aria-pressed="${selectedCommander === c.id}">
-          <div class="commander-card-icon" style="color:${c.color}">${c.icon}</div>
+          <div class="commander-card-icon" style="--cc:${c.color}"><img class="cmd-portrait" src="../assets/img/kohan-cmd-${c.id}.webp" alt="" width="140" height="140" loading="lazy" decoding="async"></div>
           <div class="commander-card-name">${c.name}</div>
           <div class="commander-card-title">${c.title}</div>
           <div class="commander-card-desc">${c.desc}</div>
@@ -4560,7 +4561,9 @@ html { scrollbar-gutter: stable; }
       if (!iconEl || !rankEl || !box) return;
       if (state && state.commander && COMMANDERS[state.commander]) {
         const c = COMMANDERS[state.commander];
-        iconEl.textContent = c.icon;
+        iconEl.innerHTML = '<img class="avatar-portrait" src="../assets/img/kohan-cmd-' + c.id + '.webp" alt="" width="40" height="40">';
+        box.classList.add('has-portrait');
+        box.style.setProperty('--cc', c.color);
         rankEl.textContent = c.name;
         box.title = c.title;
         box.setAttribute('aria-label', c.name);
@@ -6045,6 +6048,9 @@ function animateTravelDot(fromIndex, toIndex) {
       document.getElementById('q-number-label').textContent = `سوال ${toPersianNum(state.currentQ + 1)} از ۲۰`;
       document.getElementById('q-city-badge').textContent = CITIES[q.city].name;
       document.getElementById('question-text').textContent = q.q;
+      // جلوهٔ ورود کارت سؤال (باز شدن طومار)؛ در حالت کاهش حرکت با CSS خاموش است
+      const qCard = document.getElementById('question-card');
+      if (qCard) { qCard.classList.remove('kd-enter'); void qCard.offsetWidth; qCard.classList.add('kd-enter'); }
       updateCityQuestionProgress(q.city);
       document.getElementById('feedbackBox').classList.remove('show');
       document.getElementById('nextBtnWrap').classList.remove('show');
@@ -6116,6 +6122,8 @@ function animateTravelDot(fromIndex, toIndex) {
       if (t > maxTime * 0.6) progress.style.stroke = '#2ecc71';
       else if (t > maxTime * 0.33) progress.style.stroke = '#e67e22';
       else progress.style.stroke = '#e74c3c';
+      const tc = progress.closest('.timer-circle');
+      if (tc) tc.classList.toggle('kd-low', t <= maxTime * 0.33 && t > 0);
     }
 
     function timeUp() { state.answered = true; const q = QUESTIONS[state.currentQ]; const correctText = q.type === 'tf' ? (q.answer ? 'صحیح' : 'غلط') : q.options[q.answer]; totalWrong++; state.cityTotal++; state.combo = 0; reviewList.push({ question: q.q, user: '⏱️ زمان تمام شد', correct: correctText, explain: q.explanation || '' });
