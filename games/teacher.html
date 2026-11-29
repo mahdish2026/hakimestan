@@ -17,7 +17,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>پنل معلم — فتح کهن دیار ایران</title>
 <link rel="canonical" href="https://hakimistan.ir/games/teacher.html">
-<meta name="description" content="بازی معلم کلاس — تجربه مدیریت کلاس و پاسخ‌گویی به پرسش‌های دانش‌آموزان در دنیای بازی حکیمستان.">
+<meta name="description" content="پنل معلم بازی «فتح کهن دیار ایران»: دیدن پیشرفت، امتیاز و شهرهای فتح‌شدهٔ دانش‌آموزان در مطالعات اجتماعی پایهٔ پنجم.">
 <style>
   /* =========================================================
      THEME SYSTEM — چند تم روشن و تیره (فانتزی)
@@ -504,13 +504,13 @@
 </div>
 
 <!-- ===== صفحه رمز ===== -->
-<div id="loginScreen" class="login-screen">
+<div id="loginScreen" class="login-screen" role="main">
   <div class="login-box glow-border">
     <div class="login-icon">🔐</div>
     <div class="login-title">ورود به پنل معلم</div>
     <div class="login-sub">برای دیدن اطلاعات کلاس، رمز عبور رو وارد کن</div>
-    <input type="password" id="loginPassword" class="login-input" placeholder="••••" maxlength="60" onkeydown="if(event.key==='Enter') checkLogin()">
-    <button class="login-btn" onclick="checkLogin()">🔓 ورود</button>
+    <input type="password" id="loginPassword" class="login-input" aria-label="رمز عبور پنل معلم" autocomplete="current-password" placeholder="••••" maxlength="60" onkeydown="if(event.key==='Enter') checkLogin()">
+    <button type="button" class="login-btn" onclick="checkLogin()">🔓 ورود</button>
     <div class="login-error" id="loginError">❌ رمز اشتباهه!</div>
     <div class="login-hint">این پنل مخصوص معلمه</div>
   </div>
@@ -526,7 +526,7 @@
   <div class="subtitle">فتح کهن دیار ایران — مطالعات اجتماعی پایه پنجم</div>
 </header>
 
-    <div id="content">
+    <div id="content" role="main">
       <div class="loading">در حال بارگذاری اطلاعات کلاس...</div>
     </div>
 

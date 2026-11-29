@@ -162,7 +162,7 @@ a{color:inherit}
   <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
 </defs></svg>
 
-<div id="loginView" class="login-wrap">
+<div id="loginView" class="login-wrap" role="main">
   <div class="login-brand"><a href="../index.html" class="login-wordmark" aria-label="بازگشت به حکیمستان"><div class="brand-mark"><svg class="icon xl"><use href="#i-book"/></svg></div><span>حکیمستان<small>فضای تدریس شما</small></span></a><span class="eyebrow">برای فردای روشنِ یک کلاس</span><h2 class="login-headline">هر روز،<br>فرصتی برای <em>شکفتن.</em></h2><p>از پرورش یک ایده تا دیدن نتیجهٔ یادگیری؛<br>ابزارهای کلاس، اینجا کنار شما هستند.</p><img class="teacher-login-art" src="../assets/teacher/learning-garden.svg" width="520" height="430" alt="" aria-hidden="true"><div class="teacher-login-caption">پنل معلم حکیمستان <span aria-hidden="true">✦</span> آموزش، با نگاهی تازه</div></div>
   <div class="card login-card">
     <span class="teacher-login-badge"><svg class="icon"><use href="#i-lock"/></svg></span><p class="teacher-kicker">به اتاق کارتان خوش آمدید</p><h2>آغاز یک روز پُرایده</h2><p class="teacher-login-desc">برای ورود به پنل معلم، رمز عبورتان را وارد کنید.</p>
@@ -281,7 +281,7 @@ a{color:inherit}
             <select id="vStatus"><option value="">همه</option><option>جدید</option><option>برگشتی</option></select>
           </div>
           <div class="filter-btn">
-            <button id="btnClearFilters" class="btn ghost" style="width:100%"><svg class="icon sm"><use href="#i-close"/></svg> پاک کردن فیلتر</button>
+            <button id="btnClearVisitFilters" type="button" class="btn ghost" style="width:100%"><svg class="icon sm"><use href="#i-close"/></svg> پاک کردن فیلتر</button>
           </div>
         </div>
         <div id="visitsInfo" class="results-info"></div>
@@ -993,7 +993,7 @@ async function resetStats(){
   const vs=$('vSearch'); if(vs) vs.oninput=applyVisitFilters;
   const vd=$('vDevice'); if(vd) vd.onchange=applyVisitFilters;
   const vst=$('vStatus'); if(vst) vst.onchange=applyVisitFilters;
-  const cl=$('btnClearFilters');
+  const cl=$('btnClearVisitFilters');
   if(cl) cl.onclick=()=>{$('vSearch').value='';$('vDevice').value='';$('vStatus').value='';applyVisitFilters()};
   const ex=$('btnExportVisits'); if(ex) ex.onclick=exportVisitsCSV;
 })();

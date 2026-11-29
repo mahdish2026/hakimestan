@@ -240,8 +240,10 @@
     }
     if (existing) return;
     if (!document.body) return;
-    var wrap = document.createElement('div');
+    /* درون نشانهٔ nav تا برای صفحه‌خوان‌ها در یک ناحیهٔ مشخص قرار بگیرد */
+    var wrap = document.createElement('nav');
     wrap.id = 'btl-fallback';
+    wrap.setAttribute('aria-label', 'بازگشت به لابی حکیمستان');
     wrap.style.cssText = 'text-align:center;padding:6px 10px 26px';
     wrap.appendChild(buildLobbyButton());
     document.body.appendChild(wrap);

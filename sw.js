@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.145';
+const VERSION = 'hakim-v1.5.146';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -127,6 +127,7 @@ const PREFETCH_PAGES = [
   './games/math-learning-1.html',
   './games/math-time-mission.html',
   './games/kohan-diyar.html',
+  './games/teacher.html',
   './games/kohan-diyar/march.js',
   './games/kohan-diyar/march.css',
   './games/kohan-diyar/atlas.css',
