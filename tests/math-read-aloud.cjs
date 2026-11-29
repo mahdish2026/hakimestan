@@ -7,8 +7,15 @@ const { JSDOM } = require('jsdom');
 const helper = fs.readFileSync(path.join(__dirname, '../js/hakim-read-aloud.js'), 'utf8');
 const games = ['math-learning-1', 'math-olgoha', 'math-nesbat'];
 const faslHtml = fs.readFileSync(path.join(__dirname, '../games/math-fasl2.html'), 'utf8');
-const faslClip = faslHtml.match(/<template id="hakimGuideAudioData">([A-Za-z0-9+/=]+)<\/template>/);
-assert.ok(faslClip && Buffer.from(faslClip[1], 'base64').subarray(0, 3).toString() === 'ID3', 'math-fasl2: embedded male Hakim guide audio missing or invalid');
+// صدای راهنمای حکیم دیگر به‌صورت base64 در HTML نیست؛ فایل جدا با preload=none (فقط هنگام پخش دانلود می‌شود) و در sw پیش‌بارگذاری آرام دارد.
+const guideOk = (game, html) => {
+  assert.doesNotMatch(html, /hakimGuideAudioData|data:audio\/mpeg;base64/, game + ': guide audio must not be inlined as base64');
+  const clip = fs.readFileSync(path.join(__dirname, '../games/audio/guide-' + game + '.mp3'));
+  assert.ok(clip.subarray(0, 3).toString() === 'ID3' && clip.length > 50000, game + ': male Hakim guide audio file missing or invalid');
+  assert.ok(html.includes('audio.src="audio/guide-' + game + '.mp3"'), game + ': guide player must point at its MP3 file');
+  assert.ok(fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8').includes("'./games/audio/guide-" + game + ".mp3'"), game + ': sw must prefetch the guide for offline use');
+};
+guideOk('math-fasl2', faslHtml);
 assert.match(faslHtml, /<audio id="hakimGuideAudio" controls preload="none" aria-label="[^"]*صدای مرد/);
 assert.match(faslHtml, /<details><summary>خواندن متن راهنمای صوتی<\/summary><p lang="fa-IR">[\s\S]{100,}?<\/p><\/details>/, 'math-fasl2: a transcript must accompany the recording');
 
@@ -17,8 +24,7 @@ for (const game of games) {
   html = html
     .replace(/<script src="\.\.\/hakim-core\.js"><\/script>/g, '')
     .replace(/<script src="\.\.\/js\/hakim-read-aloud\.js" defer><\/script>/g, '');
-  const guideClip = html.match(/<template id="hakimGuideAudioData">([A-Za-z0-9+/=]+)<\/template>/);
-  assert.ok(guideClip && Buffer.from(guideClip[1], 'base64').subarray(0, 3).toString() === 'ID3', `${game}: embedded male Hakim guide audio missing or invalid`);
+  guideOk(game, html);
   assert.match(html, /<audio id="hakimGuideAudio" controls preload="none" aria-label="[^"]*صدای مرد/);
   assert.match(html, /<details><summary>خواندن متن راهنمای صوتی<\/summary><p lang="fa-IR">[\s\S]{100,}?<\/p><\/details>/, `${game}: a text transcript must accompany the recording`);
 
@@ -45,7 +51,7 @@ for (const game of games) {
   try {
     const { document } = dom.window;
     const guidePlayer = document.getElementById('hakimGuideAudio');
-    assert.ok(guidePlayer && guidePlayer.src.startsWith('data:audio/mpeg;base64,'), `${game}: guide audio should be wired for offline playback`);
+    assert.ok(guidePlayer && guidePlayer.src.endsWith('/games/audio/guide-' + game + '.mp3') && guidePlayer.preload === 'none', `${game}: guide audio should load lazily from its file`);
     let voices = [];
     let voicesChanged;
     const spoken = [];

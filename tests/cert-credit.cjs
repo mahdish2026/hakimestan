@@ -24,7 +24,8 @@ const CREDIT = 'طراحی و توسعه: مهدی شریفیان';
   assert.equal(dev.textContent.trim(), CREDIT);
   assert.ok(/\.hk-a4-sign \.hk-a4-dev\s*\{/.test(read('css/hakim-cert.css')), 'hk-a4-dev style missing');
   for (const f of ['games/farsi5-hamava/app.js', 'games/iran-geography/app.js', 'games/math-decimals/app.js',
-    'games/math-geometry/app.js', 'games/math-measurement/app.js', 'games/math-stats/app.js', 'games/farsi5-vocab.html']) {
+    'games/math-geometry/app.js', 'games/math-measurement/app.js', 'games/math-stats/app.js', 'games/farsi5-vocab.html',
+    'games/khat5-qalam/app.js', 'games/quran5-bagh/app.js', 'games/negaresh5-dastan/app.js', 'games/hediyeh5-mehr/app.js']) {
     const src = read(f);
     assert.match(src, /HakimCert\??\.(mount|render)\(/, f + ' no longer uses HakimCert');
     assert.doesNotMatch(src, /credit\s*:\s*['"`]\s*['"`]/, f + ' blanks the designer credit');

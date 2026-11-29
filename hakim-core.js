@@ -1249,6 +1249,35 @@
     return sendTelemetryPayload(payload);
   }
 
+  // ═══════════════════════════════════════════════════════════
+  //  🧠 بانک مرور هوشمند — پاسخ‌های نادرست همهٔ بازی‌ها روی همین دستگاه
+  //  (کلید hakim_review_v1؛ صفحهٔ morur.html هر روز ۵ دقیقه آن‌ها را با جعبهٔ لایتنر مرور می‌کند)
+  // ═══════════════════════════════════════════════════════════
+  var REVIEW_KEY = 'hakim_review_v1';
+  function reviewText(v, max){ v = String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); return v.length > max ? '' : v; }
+  function recordReview(p){
+    try {
+      if (!p || !p.game_id || p.game_id === 'hakim-morur' || p.game_id === 'unknown') return;
+      var q = reviewText(p.question_text, 300), a = reviewText(p.correct_answer, 160);
+      if (q.length < 4 || !a || a === '—' || a === '-') return;
+      if (String(p.student_answer || '').length > 200) return; // نوشتهٔ بلند (انشا) کارت مرور نمی‌شود
+      var list = readStorageJson(REVIEW_KEY);
+      var k = p.game_id + '|' + (p.question_id || q.slice(0, 80));
+      var hit = null;
+      for (var i = 0; i < list.length; i++) if (list[i] && list[i].k === k) { hit = list[i]; break; }
+      if (p.is_correct) return;
+      var day = new Date().toISOString().slice(0, 10);
+      if (hit) {
+        hit.miss = (hit.miss || 1) + 1; hit.box = 0; hit.due = day; hit.at = new Date().toISOString();
+        hit.w = reviewText(p.student_answer, 160) || hit.w; hit.q = q; hit.a = a;
+        list.splice(list.indexOf(hit), 1); list.push(hit);
+      } else {
+        list.push({ k: k, g: p.game_id, st: reviewText(p.stage, 120), q: q, a: a, w: reviewText(p.student_answer, 160), d: reviewText(p.diagnostic, 60), miss: 1, box: 0, due: day, at: new Date().toISOString() });
+      }
+      writeStorageJson(REVIEW_KEY, list, 160);
+    } catch (_) {}
+  }
+
   function saveAnswer(data){
     data = data || {};
     var payload = {
@@ -1266,6 +1295,7 @@
     if (data.stage) payload.stage = String(data.stage);
     if (data.attempts != null) payload.attempts = Number(data.attempts) || 1;
     if (data.diagnostic) payload.diagnostic = String(data.diagnostic);
+    recordReview(payload);
     return sendTelemetryPayload(payload);
   }
 

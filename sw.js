@@ -6,7 +6,7 @@
  *   • پوستهٔ برنامه (HTML/CSS/JS/آیکون) → Precache + Stale-While-Revalidate
  *   • ناوبری صفحه      → Network-First با فالبک آفلاین (offline.html)
  *   • تصاویر          → Cache-First با سقف تعداد
- *   • ویدیو و صدا      → شبکه؛ استثنا: صوت‌های آمادهٔ نقشستان و ممیزستان با کش و Range
+ *   • ویدیو و صدا      → شبکه؛ استثنا: صوت‌های آمادهٔ نقشستان، ممیزستان و راهنمای حکیم با کش و Range
  *   • منابع بیرونی     → مستقیم از شبکه، بدون کش برنامه
  *
  * امنیت: درخواست‌های غیر-GET و مبدأهای ناشناس هرگز کش نمی‌شوند.
@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.148';
+const VERSION = 'hakim-v1.5.149';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -163,6 +163,26 @@ const PREFETCH_PAGES = [
   './games/farsi5-hamava/audio/ch5-he-ayn.mp3',
   './games/farsi5-hamava/audio/ch6-editor.mp3',
   './games/farsi5-hamava/app.js',
+  './games/khat5-qalam.html',
+  './games/khat5-qalam/style.css',
+  './games/khat5-qalam/data.js',
+  './games/khat5-qalam/app.js',
+  './games/khat5-qalam/qalam-nastaliq.woff2',
+  './games/khat5-qalam/OFL.txt',
+  './games/quran5-bagh.html',
+  './games/quran5-bagh/style.css',
+  './games/quran5-bagh/data.js',
+  './games/quran5-bagh/app.js',
+  './games/negaresh5-dastan.html',
+  './games/negaresh5-dastan/style.css',
+  './games/negaresh5-dastan/data.js',
+  './games/negaresh5-dastan/art.js',
+  './games/negaresh5-dastan/app.js',
+  './games/hediyeh5-mehr.html',
+  './games/hediyeh5-mehr/style.css',
+  './games/hediyeh5-mehr/data.js',
+  './games/hediyeh5-mehr/art.js',
+  './games/hediyeh5-mehr/app.js',
   './games/iran-geography.html',
   './cert-studio.html',
   './games/iran-geography/style.css',
@@ -180,6 +200,12 @@ const PREFETCH_PAGES = [
   './games/iran-geography/app.js',
   './kelasyar.html',
   './masir-yadgiri.html',
+  './morur.html',
+  './gozaresh-khanevadeh.html',
+  './css/hakim-family.css',
+  './js/hakim-family.js',
+  './js/morur.js',
+  './js/gozaresh.js',
   './azmoon-saz.html',
   './daftar.html',
   './tarh-dars.html',
@@ -218,6 +244,10 @@ const LAB_APPS = [
   './games/audio/mission-time-stage-6.mp3',
   './games/audio/mission-time-stage-7.mp3',
   './games/audio/mission-time-stage-8.mp3',
+  './games/audio/guide-math-fasl2.mp3',
+  './games/audio/guide-math-learning-1.mp3',
+  './games/audio/guide-math-nesbat.mp3',
+  './games/audio/guide-math-olgoha.mp3',
   './assets/audio/games-lab2d-voice-1.mp3',
   './assets/audio/games-lab2d-voice-2.mp3',
   './assets/audio/games-lab2d-voice-3.mp3',
@@ -539,7 +569,7 @@ function isDecimalAudio(url) {
 }
 function isTimeMissionAudio(url) {
   const prefix=new URL('games/audio/',self.registration.scope);
-  return url.origin===prefix.origin&&url.pathname.startsWith(prefix.pathname)&&/^mission-time-stage-[1-8]\.mp3$/.test(url.pathname.slice(prefix.pathname.length));
+  return url.origin===prefix.origin&&url.pathname.startsWith(prefix.pathname)&&/^(?:mission-time-stage-[1-8]|guide-math-(?:fasl2|learning-1|nesbat|olgoha))\.mp3$/.test(url.pathname.slice(prefix.pathname.length));
 }
 function isExtractedAudio(url) {
   const prefix=new URL('assets/audio/',self.registration.scope);
