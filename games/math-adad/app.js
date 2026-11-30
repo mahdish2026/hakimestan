@@ -239,7 +239,7 @@
     const hw = W() ? W().card(solved, s.tasks.length, idx, nextIdx, locked) : null;
     return `<article class="station-card ${complete ? 'done' : ''} ${hw ? 'hw-card' : ''}" ${hw ? hw.attrs : ''}>
       <div class="station-top">
-        <span class="station-icon" aria-hidden="true">${s.icon}${hw ? hw.num : ''}</span>
+        <span class="station-icon" aria-hidden="true">${K.icon(s.id, s.icon)}${hw ? hw.num : ''}</span>
         <span class="station-stars" aria-label="${fa(stars)} از ۳ ستاره">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</span>
       </div>
       <span class="station-pages">ایستگاه ${fa(idx + 1)} – ${esc(s.pages)}</span>
@@ -306,7 +306,7 @@
 
       ${W() ? W().journey(D.stages.map((u, i) => ({ title: u.title, solved: stageSolvedCount(u), total: u.tasks.length, locked: isLocked(i) })), { word: 'ایستگاه', attr: 'data-open-lesson', nextIdx, done, total: allTasks.length }) : ''}
 
-      <h2 id="stationsHeading" class="hw-section-title map-heading">🗺️ نقشهٔ ${fa(D.stages.length)} ایستگاه عددستان</h2>
+      <h2 id="stationsHeading" class="hw-section-title map-heading"><span class="map-heading-ic">${K.icon('map')}</span>نقشهٔ ${fa(D.stages.length)} ایستگاه عددستان</h2>
       ${partHtml}
 
       ${W() ? W().certBanner({ done, total: allTasks.length, word: 'ایستگاه', taskWord: 'تمرین', attr: 'data-open-lesson', nextIdx }) : ''}
@@ -337,7 +337,7 @@
       <div class="stage-shell">
         <aside class="stage-side">
           <div class="side-head">
-            <span class="station-icon" aria-hidden="true">${s.icon}</span>
+            <span class="station-icon" aria-hidden="true">${K.icon(s.id, s.icon)}</span>
             <div>
               <small>ایستگاه ${fa(si + 1)} از ${fa(D.stages.length)}</small>
               <h2>${esc(s.title)}</h2>

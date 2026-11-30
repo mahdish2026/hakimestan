@@ -33,6 +33,7 @@ let choicePos = [0, 0, 0];
 for (const s of D.stages) {
   for (const f of ['id', 'icon', 'badge', 'title', 'topic', 'pages', 'demoKind']) assert.ok(s[f], `${s.id}: ${f} missing`);
   for (const f of ['story', 'formula', 'worked', 'trap']) assert.ok(String(s.lesson[f] || '').length > 40, `${s.id}: lesson.${f} too short`);
+  assert.ok(/^<svg class="ak-icon" viewBox="0 0 48 48" aria-hidden="true"/.test(K.icon(s.id)), `${s.id}: needs a dedicated SVG station icon`);
   assert.ok(K.types.includes(s.demoKind), `${s.id}: lesson demo ${s.demoKind} has no interactive tool`);
   assert.ok(s.tasks.length >= 5, `${s.id}: needs at least five tasks`);
   for (const t of s.tasks) {

@@ -377,6 +377,17 @@ html[data-theme="night"] .hero-kicker { color: var(--primary-2); }
   flex-shrink: 0;
 }
 html[data-theme="night"] .station-icon { color: var(--primary-2); }
+/* آیکون‌های SVG اختصاصی ایستگاه‌ها */
+.station-icon .ak-icon { width: 76%; height: 76%; display: block; overflow: visible; filter: drop-shadow(0 1.5px 0 rgba(30, 42, 74, .16)); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), filter .3s ease; }
+.station-card:hover .station-icon .ak-icon,
+.station-card:focus-within .station-icon .ak-icon { transform: translateY(-2px) rotate(-6deg) scale(1.08); }
+.hw-card[data-state="current"] .station-icon .ak-icon { animation: ak-icon-bob 2.8s ease-in-out infinite; }
+.hw-card[data-state="locked"] .station-icon .ak-icon { filter: grayscale(1) opacity(.5); }
+.stage-side .station-icon .ak-icon { animation: ak-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
+.map-heading-ic { display: inline-grid; vertical-align: -0.3em; width: 1.6em; height: 1.6em; margin-inline-end: 8px; }
+.map-heading-ic .ak-icon { width: 100%; height: 100%; }
+@keyframes ak-icon-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px) rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .station-icon .ak-icon { animation: none !important; transition: none; } }
 .station-stars { color: #b58900; font-size: 1.05rem; letter-spacing: 2px; }
 html[data-theme="night"] .station-stars { color: var(--gold); }
 .station-card h3 { margin: 0; font-size: 1.05rem; line-height: 1.45; }
