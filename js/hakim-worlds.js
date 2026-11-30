@@ -195,6 +195,30 @@
         '<g transform="translate(58 62) scale(.82)"><circle r="34" fill="#25b9cc"/><path d="M0 0 L0 -34 A34 34 0 0 1 32.3 10.5 Z" fill="#ffcf5a"/>' +
         '<path d="M0 0 L32.3 10.5 A34 34 0 0 1 -20 27.5 Z" fill="#f0567a"/><circle r="10" fill="#fff"/></g></svg>';
     },
+    adad: function () {
+      var cls = [['میلیارد', '#f0567a', '۱'], ['میلیون', '#ff9f43', '۰۰۰'], ['هزار', '#2f9df4', '۰۰۰'], ['یکان', '#22a596', '۰۰۰']];
+      var board = cls.map(function (c, i) {
+        var x = 30 + i * 89;
+        return '<g transform="translate(' + x + ' 196)"><rect width="82" height="30" rx="9" fill="' + c[1] + '"/>' +
+          '<text x="41" y="21" text-anchor="middle" class="hw-svg-cap" style="fill:#fff">' + c[0] + '</text>' +
+          '<rect y="36" width="82" height="58" rx="12" fill="#fff" stroke="' + c[1] + '" stroke-width="3"/>' +
+          '<text x="41" y="78" text-anchor="middle" class="hw-adad-dg" fill="' + c[1] + '">' + c[2] + '</text></g>';
+      }).join('');
+      return '<svg class="hw-scene" direction="rtl" viewBox="0 0 410 340" role="img" aria-label="تصویر جدول ارزش مکانی با رده‌های یکان، هزار، میلیون و میلیارد، مکعب‌های ده‌تایی و موشک ضرب در ده">' +
+        '<rect x="8" y="8" width="394" height="300" rx="22" class="hw-paper"/>' +
+        '<text x="205" y="50" class="hw-svg-title" text-anchor="middle">یک میلیارد = ۱۰۰۰ تا یک میلیون</text>' +
+        isoCubes(1, 1, 1, 24, 64, 102, ['#ffe79a', '#e6a417', '#b97a07', '#7a5200']) +
+        isoCubes(4, 1, 1, 16, 150, 104, ['#9fdcff', '#2f9df4', '#1a6fb3', '#0d3f6b']) +
+        isoCubes(3, 3, 1, 13, 262, 96, ['#c9b8ff', '#7c5cff', '#5338c4', '#2e1d7a']) +
+        '<text x="64" y="172" class="hw-svg-cap" text-anchor="middle">۱</text>' +
+        '<text x="118" y="150" class="hw-svg-cap" text-anchor="middle">×۱۰</text>' +
+        '<text x="160" y="172" class="hw-svg-cap" text-anchor="middle">۱۰</text>' +
+        '<text x="222" y="150" class="hw-svg-cap" text-anchor="middle">×۱۰</text>' +
+        '<text x="262" y="172" class="hw-svg-cap" text-anchor="middle">۱۰۰</text>' +
+        '<g transform="translate(352 118) rotate(-35)"><path d="M0 -34 C14 -20 14 10 8 22 H-8 C-14 10 -14 -20 0 -34 Z" fill="#fff" stroke="#f0567a" stroke-width="3"/>' +
+        '<circle cy="-8" r="6" fill="#2f9df4"/><path d="M-8 14 L-18 28 L-8 24 Z M8 14 L18 28 L8 24 Z" fill="#f0567a"/><path d="M-5 24 L0 40 L5 24 Z" fill="#ffd56b"/></g>' +
+        board + '</svg>';
+    },
     hamava: function () {
       var tiles = [['ز', 46, 70, -10, '#ffd56b'], ['ذ', 92, 36, 8, '#fff2d4'], ['ض', 352, 54, 12, '#ffd56b'], ['ظ', 380, 120, -8, '#fff2d4'],
         ['ص', 30, 160, 6, '#fff2d4'], ['ث', 372, 214, -14, '#ffd56b'], ['ط', 58, 250, 10, '#ffd56b'], ['ح', 330, 276, 6, '#fff2d4']];

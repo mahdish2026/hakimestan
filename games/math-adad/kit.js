@@ -1,0 +1,498 @@
+/* عددستان — ابزارهای تعاملی (بدون وابستگی)
+   ابزارهای تمرین:  pv (جدول ارزش مکانی) · shift (ماشین ×۱۰) · axis (محور) · cards (کارت‌های رقم) · cut (قیچی تقریب)
+   نمایش‌های درسنامه: hex (بازی مهره‌ها) · addcol · zeros · cubes · classes · bigaxis · bar
+   AdadKit.mount(el, type, cfg, onChange) ← { value(), destroy() } */
+(function (root) {
+  'use strict';
+
+  const FA = '۰۱۲۳۴۵۶۷۸۹';
+  const fa = (v) => String(v ?? '').replace(/\d/g, (d) => FA[d]);
+  const fmt = (n) => fa(Math.round(Number(n) || 0).toLocaleString('en-US').replace(/,/g, '٬'));
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduce = () => root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ───── عدد به حروف فارسی (تا صدها میلیارد) ───── */
+  const ONES = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
+  const TEENS = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];
+  const TENS = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+  const HUNDS = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+  const CLASS = ['', 'هزار', 'میلیون', 'میلیارد'];
+  function three(n) {
+    const out = [];
+    const h = Math.floor(n / 100), r = n % 100;
+    if (h) out.push(HUNDS[h]);
+    if (r >= 10 && r < 20) out.push(TEENS[r - 10]);
+    else {
+      if (Math.floor(r / 10)) out.push(TENS[Math.floor(r / 10)]);
+      if (r % 10) out.push(ONES[r % 10]);
+    }
+    return out.join(' و ');
+  }
+  function words(n) {
+    n = Math.floor(Math.abs(Number(n) || 0));
+    if (n === 0) return 'صفر';
+    const parts = [];
+    let c = 0;
+    while (n > 0 && c < CLASS.length) {
+      const g = n % 1000;
+      if (g) parts.unshift(three(g) + (CLASS[c] ? ' ' + CLASS[c] : ''));
+      n = Math.floor(n / 1000);
+      c++;
+    }
+    return parts.join(' و ');
+  }
+
+  /* ───── جدول ارزش مکانی ───── */
+  const LETTER = ['ی', 'د', 'ص'];
+  const PLACE = ['یکان', 'دهگان', 'صدگان', 'یکانِ هزار', 'دهگانِ هزار', 'صدگانِ هزار', 'یکانِ میلیون', 'دهگانِ میلیون', 'صدگانِ میلیون', 'یکانِ میلیارد', 'دهگانِ میلیارد', 'صدگانِ میلیارد'];
+  const PLACE_VALUE = ['یک', 'ده', 'صد', 'هزار', 'ده‌هزار', 'صدهزار', 'یک میلیون', 'ده میلیون', 'صد میلیون', 'یک میلیارد', 'ده میلیارد', 'صد میلیارد'];
+  const CLASS_NAME = ['یکان', 'هزار', 'میلیون', 'میلیارد'];
+  const digitsOf = (n, cols) => { const d = []; let v = Math.floor(n); for (let i = 0; i < cols; i++) { d.push(v % 10); v = Math.floor(v / 10); } return d; };
+  const valueOf = (d) => d.reduce((s, x, i) => s + x * Math.pow(10, i), 0);
+  const lead = (d) => { let k = d.length - 1; while (k > 0 && d[k] === 0) k--; return k; };
+
+  /* cells(i) → محتوای خانهٔ ستون i ؛ ستون ۰ (یکان) سمت راست می‌نشیند */
+  function pvTable(cols, cells, opts) {
+    opts = opts || {};
+    const classes = Math.ceil(cols / 3);
+    let head = '';
+    for (let c = 0; c < classes; c++) {
+      const span = Math.min(3, cols - c * 3);
+      head += `<div class="ak-cls ak-cls-${c}" style="grid-column:span ${span}">${CLASS_NAME[c]}</div>`;
+    }
+    let letters = '', row = '';
+    for (let i = 0; i < cols; i++) {
+      letters += `<div class="ak-let ak-c${Math.floor(i / 3)}" title="${PLACE[i]}">${LETTER[i % 3]}</div>`;
+      row += `<div class="ak-cell ak-c${Math.floor(i / 3)} ${opts.cellClass ? opts.cellClass(i) : ''}" data-col="${i}">${cells(i)}</div>`;
+    }
+    return `<div class="ak-pv" style="--cols:${cols}" role="group" aria-label="${esc(opts.label || 'جدول ارزش مکانی')}">
+      <div class="ak-pv-row ak-pv-head">${head}</div>
+      <div class="ak-pv-row">${letters}</div>
+      <div class="ak-pv-row ak-pv-digits">${row}</div>
+    </div>`;
+  }
+  const readout = (n, extra) => `<div class="ak-readout"><b class="ak-num" dir="ltr">${fmt(n)}</b><span class="ak-words">${esc(words(n))}</span>${extra || ''}</div>`;
+
+  /* ───────────── ابزارها ───────────── */
+  const W = {};
+
+  /* pv: جدول ارزش مکانیِ قابل ساختن */
+  W.pv = function (el, cfg, emit) {
+    const cols = cfg.cols || 7;
+    let d = digitsOf(cfg.start || 0, cols);
+    function draw(flash) {
+      el.innerHTML = pvTable(cols, (i) => `
+        <button type="button" class="ak-step" data-up="${i}" aria-label="افزایش ${PLACE[i]}">▲</button>
+        <button type="button" class="ak-digit${flash === i ? ' ak-pop' : ''}" data-up="${i}" aria-label="${PLACE[i]}: ${fa(d[i])}">${fa(d[i])}</button>
+        <button type="button" class="ak-step" data-down="${i}" aria-label="کاهش ${PLACE[i]}">▼</button>`, { label: 'جدول ارزش مکانی برای ساختن عدد', cellClass: (i) => (d[i] ? 'ak-on' : '') }) +
+        readout(valueOf(d)) +
+        `<div class="ak-tools"><button type="button" class="btn-soft" data-clear>↺ پاک کردن جدول</button></div>`;
+      el.querySelectorAll('[data-up]').forEach((b) => (b.onclick = () => { const i = +b.dataset.up; d[i] = (d[i] + 1) % 10; draw(i); emit(); }));
+      el.querySelectorAll('[data-down]').forEach((b) => (b.onclick = () => { const i = +b.dataset.down; d[i] = (d[i] + 9) % 10; draw(i); emit(); }));
+      el.querySelector('[data-clear]').onclick = () => { d = d.map(() => 0); draw(); emit(); };
+    }
+    draw();
+    return { value: () => valueOf(d), lock() { el.querySelectorAll('button').forEach((b) => (b.disabled = true)); } };
+  };
+
+  /* shift: ماشین ×۱۰ و ÷۱۰ */
+  W.shift = function (el, cfg, emit) {
+    const cols = cfg.cols || 10;
+    const start = cfg.start || 25;
+    let v = start, moves = 0, last = '', msg = '';
+    function draw() {
+      const d = digitsOf(v, cols), top = lead(d);
+      el.innerHTML = pvTable(cols, (i) => i > top ? '<span class="ak-blank"></span>' : `<span class="ak-dg ${last ? 'ak-from-' + last : ''}" style="--i:${i}">${fa(d[i])}</span>`, { label: 'جدول ارزش مکانی ماشین ضرب', cellClass: (i) => (i <= top ? 'ak-on' : '') }) +
+        (cfg.readout === false ? '' : readout(v)) +
+        `<div class="ak-tools">
+          <button type="button" class="btn-primary" data-x>✖️ × ۱۰ (یک خانه به چپ)</button>
+          <button type="button" class="btn-gold" data-d>➗ ÷ ۱۰ (یک خانه به راست)</button>
+          <button type="button" class="btn-soft" data-r>↺ شروع از ${fmt(start)}</button>
+        </div>
+        <p class="ak-note" role="status">${msg || (moves ? `تا اینجا ${fa(Math.abs(moves))} بار ${moves > 0 ? '× ۱۰' : '÷ ۱۰'} زده‌ای؛ یعنی ${moves > 0 ? '× ' : '÷ '}${fmt(Math.pow(10, Math.abs(moves)))}.` : 'دکمهٔ × ۱۰ یا ÷ ۱۰ را بزن و حرکت رقم‌ها را ببین.')}</p>`;
+      el.querySelector('[data-x]').onclick = () => {
+        if (v * 10 >= Math.pow(10, cols)) { msg = 'جدول پر شد! از این بزرگ‌تر در جدول جا نمی‌شود.'; last = ''; draw(); return; }
+        v *= 10; moves++; last = 'r'; msg = ''; draw(); emit();
+      };
+      el.querySelector('[data-d]').onclick = () => {
+        if (v % 10 !== 0) { msg = 'رقم یکان صفر نیست؛ در این درس فقط عددهایی را بر ۱۰ تقسیم می‌کنیم که به صفر ختم می‌شوند.'; last = ''; draw(); return; }
+        v /= 10; moves--; last = 'l'; msg = ''; draw(); emit();
+      };
+      el.querySelector('[data-r]').onclick = () => { v = start; moves = 0; last = ''; msg = ''; draw(); emit(); };
+    }
+    draw();
+    return { value: () => v, lock() { el.querySelectorAll('button').forEach((b) => (b.disabled = true)); } };
+  };
+
+  /* axis: محور با نشانگرِ کشیدنی */
+  function axisLabel(v, unit) {
+    if (unit === 'million') return fa(v / 1e6) + ' میلیون';
+    if (unit === 'billion') return fa(v / 1e9) + ' میلیارد';
+    return fmt(v);
+  }
+  W.axis = function (el, cfg, emit) {
+    const min = cfg.min || 0, step = cfg.step || 1, n = cfg.n || 10, snap = cfg.snap || step;
+    const max = min + step * n;
+    const X0 = 40, X1 = 600;
+    const labels = cfg.labels || [0, 1];
+    let v = cfg.startAt != null ? cfg.startAt : min;
+    let shown = cfg.readout === true, locked = false;
+    const xOf = (val) => X0 + ((val - min) / (max - min)) * (X1 - X0);
+    const clampSnap = (val) => Math.max(min, Math.min(max, min + Math.round((val - min) / snap) * snap));
+    const valText = () => (cfg.unit ? axisLabel(v, cfg.unit) + ' = ' + fmt(v) : fmt(v));
+    let ticks = '';
+    for (let i = 0; i <= n; i++) {
+      const x = xOf(min + i * step);
+      ticks += `<line x1="${x}" y1="58" x2="${x}" y2="80" class="ak-tick"/>`;
+      if (labels.includes(i)) ticks += `<text x="${x}" y="${cfg.unit && labels.indexOf(i) % 2 ? 120 : 102}" text-anchor="middle" class="ak-tlab">${esc(axisLabel(min + i * step, cfg.unit))}</text>`;
+      if (snap < step && i < n) for (let s2 = snap; s2 < step - 1e-9; s2 += snap) { const xm = xOf(min + i * step + s2); ticks += `<line x1="${xm}" y1="63" x2="${xm}" y2="75" class="ak-tick-m"/>`; }
+    }
+    el.innerHTML = `<div class="ak-axis-wrap"><svg viewBox="0 0 640 130" class="ak-axis" dir="ltr" role="slider" tabindex="0" aria-label="نشانگر محور؛ با کشیدن یا کلیدهای جهت جابه‌جا کن" aria-valuemin="${min}" aria-valuemax="${max}">
+        <line x1="${X0 - 18}" y1="69" x2="${X1 + 26}" y2="69" class="ak-axis-line"/>
+        <path d="M${X1 + 26} 69 l-11 -7 v14 z" class="ak-axis-arrow"/>
+        ${ticks}
+        <g class="ak-pointer"><path d="M0 52 L-11 30 H11 Z"/><line x1="0" y1="52" x2="0" y2="86"/></g>
+        <text y="22" text-anchor="middle" class="ak-pval"></text>
+        <rect x="0" y="0" width="640" height="130" fill="transparent" class="ak-hit"/>
+      </svg></div>
+      <div class="ak-tools">
+        <button type="button" class="btn-soft" data-l aria-label="یک گام به چپ">◀ کمتر</button>
+        <button type="button" class="btn-soft" data-g aria-label="یک گام به راست">بیشتر ▶</button>
+        ${cfg.readout === 'toggle' ? '<button type="button" class="btn-gold" data-show></button>' : ''}
+      </div>`;
+    const svg = el.querySelector('svg'), ptr = svg.querySelector('.ak-pointer'), pval = svg.querySelector('.ak-pval'), sh = el.querySelector('[data-show]');
+    function paint() {
+      const px = xOf(v);
+      ptr.setAttribute('transform', `translate(${px.toFixed(1)} 0)`);
+      pval.setAttribute('x', String(Math.max(80, Math.min(560, px))));
+      pval.textContent = shown ? valText() : '';
+      svg.setAttribute('aria-valuenow', String(v));
+      svg.setAttribute('aria-valuetext', shown ? valText() : 'نشانگر روی محور');
+      if (sh) sh.textContent = shown ? '🙈 پنهان کردن عدد' : '👁️ نشانم بده چه عددی است';
+    }
+    function set(val) { if (locked) return; const nv = clampSnap(val); if (nv !== v) { v = nv; paint(); emit(); } }
+    const fromEvent = (e) => { const r = svg.getBoundingClientRect(); return min + ((((e.clientX - r.left) / r.width) * 640 - X0) / (X1 - X0)) * (max - min); };
+    let drag = false;
+    svg.addEventListener('pointerdown', (e) => { if (locked) return; drag = true; try { svg.setPointerCapture(e.pointerId); } catch (_) {} set(fromEvent(e)); });
+    svg.addEventListener('pointermove', (e) => { if (drag) set(fromEvent(e)); });
+    svg.addEventListener('pointerup', () => { drag = false; });
+    svg.addEventListener('pointercancel', () => { drag = false; });
+    svg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); set(v + snap); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); set(v - snap); }
+    });
+    el.querySelector('[data-l]').onclick = () => set(v - snap);
+    el.querySelector('[data-g]').onclick = () => set(v + snap);
+    if (sh) sh.onclick = () => { shown = !shown; paint(); };
+    paint();
+    return { value: () => v, reveal() { shown = true; paint(); }, lock() { locked = true; el.querySelectorAll('button').forEach((x) => (x.disabled = true)); svg.classList.add('ak-locked'); } };
+  };
+
+  /* cards: کارت‌های رقم برای ساختن دو عدد دورقمی */
+  W.cards = function (el, cfg, emit) {
+    const digits = cfg.digits || [1, 4, 7, 9];
+    let slots = [null, null, null, null]; // [دهگان اول، یکان اول، دهگان دوم، یکان دوم] — مقدار = اندیس کارت
+    const num = (a, b) => (slots[a] == null || slots[b] == null ? null : digits[slots[a]] * 10 + digits[slots[b]]);
+    const product = () => { const A = num(0, 1), B = num(2, 3); return A == null || B == null ? null : A * B; };
+    function slot(i, label) {
+      const has = slots[i] != null;
+      return `<button type="button" class="ak-slot${has ? ' full' : ''}" data-slot="${i}" aria-label="${label}${has ? ': ' + fa(digits[slots[i]]) + ' (برای برداشتن بزن)' : ' خالی'}">${has ? fa(digits[slots[i]]) : '?'}</button>`;
+    }
+    function draw() {
+      const used = new Set(slots.filter((x) => x != null));
+      const A = num(0, 1), B = num(2, 3), P = product();
+      el.innerHTML = `<div class="ak-cards" role="group" aria-label="کارت‌های رقم">${digits.map((dg, i) => `<button type="button" class="ak-card" data-card="${i}" ${used.has(i) ? 'disabled' : ''} aria-label="کارت ${fa(dg)}">${fa(dg)}</button>`).join('')}</div>
+        <div class="ak-mult" dir="ltr">
+          <span class="ak-pair">${slot(0, 'دهگان عدد اول')}${slot(1, 'یکان عدد اول')}</span>
+          <b>×</b>
+          <span class="ak-pair">${slot(2, 'دهگان عدد دوم')}${slot(3, 'یکان عدد دوم')}</span>
+          <b>=</b>
+          <output class="ak-prod">${P == null ? '…' : fmt(P)}</output>
+        </div>
+        <p class="ak-note" role="status">${P == null ? 'روی کارت‌ها بزن تا به ترتیب در خانه‌ها بنشینند؛ برای برداشتن کارت، روی خانه‌اش بزن.' : `${fa(A)} × ${fa(B)} = ${fmt(P)} — می‌توانی جای کارت‌ها را عوض کنی و حاصل‌ها را مقایسه کنی.`}</p>`;
+      el.querySelectorAll('[data-card]').forEach((b) => (b.onclick = () => { const k = slots.indexOf(null); if (k < 0) return; slots[k] = +b.dataset.card; draw(); emit(); }));
+      el.querySelectorAll('[data-slot]').forEach((b) => (b.onclick = () => { slots[+b.dataset.slot] = null; draw(); emit(); }));
+    }
+    draw();
+    return { value: product, lock() { el.querySelectorAll('button').forEach((b) => (b.disabled = true)); } };
+  };
+
+  /* cut: قیچی تقریب با حذف رقم‌ها */
+  W.cut = function (el, cfg, emit) {
+    const orig = cfg.number || 78420000;
+    const cols = Math.max(3, Math.ceil(String(orig).length / 3) * 3);
+    let at = -1;
+    const cur = () => (at < 0 ? orig : Math.floor(orig / Math.pow(10, at)) * Math.pow(10, at));
+    function draw() {
+      const d = digitsOf(cur(), cols), od = digitsOf(orig, cols), top = lead(od);
+      el.innerHTML = `<div class="ak-scis" style="--cols:${cols}" dir="rtl">${Array.from({ length: cols }, (_, i) => i > top || i === 0 ? '<span></span>' : `<button type="button" class="ak-scis-btn${at === i ? ' on' : ''}" data-cut="${i}" aria-label="تقریب ${PLACE_VALUE[i]}" title="تقریب ${PLACE_VALUE[i]}">✂️</button>`).join('')}</div>` +
+        pvTable(cols, (i) => i > top ? '<span class="ak-blank"></span>' : `<span class="ak-dg${at > i ? ' ak-zeroed' : ''}">${fa(d[i])}</span>`, { label: 'جدول عدد برای تقریب', cellClass: (i) => (i <= top ? (at > i ? 'ak-cutcell' : 'ak-on') : '') }) +
+        readout(cur(), at > 0 ? `<span class="ak-badge">✂️ تقریب ${PLACE_VALUE[at]}</span>` : '') +
+        `<div class="ak-tools"><button type="button" class="btn-soft" data-undo>↺ برگرداندن عدد اصلی</button></div>`;
+      el.querySelectorAll('[data-cut]').forEach((b) => (b.onclick = () => { at = +b.dataset.cut; draw(); emit(); }));
+      el.querySelector('[data-undo]').onclick = () => { at = -1; draw(); emit(); };
+    }
+    draw();
+    return { value: cur, lock() { el.querySelectorAll('button').forEach((b) => (b.disabled = true)); } };
+  };
+
+  /* ───────────── نمایش‌های درسنامه ───────────── */
+
+  /* hex: بازی دو نفرهٔ صفحهٔ ۱۲ — ۸ مهره روی صفحهٔ شش‌ضلعی */
+  W.hex = function (el, cfg, emit) {
+    const INNER = [10, 100, 1000, 10000, 100000, 1000000];
+    const OUTER = [1000000, 10, 100000, 100, 10000, 1000];
+    const MAX = 8;
+    let drops = [];
+    const C = 150;
+    const P = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)];
+    const ang = (k) => (Math.PI / 3) * k - Math.PI / 2 - Math.PI / 6;
+    const poly = (pts) => pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+    function regions() {
+      const R0 = 36, R1 = 88, R2 = 140, out = [];
+      out.push({ v: 1, pts: [0, 1, 2, 3, 4, 5].map((k) => P(R0, ang(k))), c: P(0, 0) });
+      for (let k = 0; k < 6; k++) {
+        out.push({ v: INNER[k], pts: [P(R0, ang(k)), P(R0, ang(k + 1)), P(R1, ang(k + 1)), P(R1, ang(k))], c: P((R0 + R1) / 2, ang(k + 0.5)) });
+        out.push({ v: OUTER[k], pts: [P(R1, ang(k)), P(R1, ang(k + 1)), P(R2, ang(k + 1)), P(R2, ang(k))], c: P((R1 + R2) / 2, ang(k + 0.5)) });
+      }
+      return out;
+    }
+    const REG = regions();
+    const hexLabel = (v) => (v >= 1e6 ? '۱ میلیون' : v >= 1e4 ? fa(v / 1000) + ' هزار' : fmt(v));
+    const counts = () => { const d = [0, 0, 0, 0, 0, 0, 0]; drops.forEach((x) => { d[Math.round(Math.log10(x.v))]++; }); return d; };
+    function draw(fresh) {
+      const d = counts();
+      const total = d.reduce((s, x, i) => s + x * Math.pow(10, i), 0);
+      el.innerHTML = `<div class="ak-hex-wrap">
+        <svg viewBox="0 0 300 300" class="ak-hex" role="group" aria-label="صفحهٔ بازی مهره‌ها؛ روی هر خانه بزن تا یک مهره بیفتد">
+          <polygon points="${poly([0, 1, 2, 3, 4, 5].map((k) => P(146, ang(k))))}" class="ak-hex-frame"/>
+          ${REG.map((r, i) => `<g class="ak-hex-cell ak-hv${Math.round(Math.log10(r.v))}" data-reg="${i}" role="button" tabindex="0" aria-label="انداختن مهره روی ${fmt(r.v)}"><polygon points="${poly(r.pts)}"/><text x="${r.c[0].toFixed(1)}" y="${(r.c[1] + 4).toFixed(1)}" text-anchor="middle">${hexLabel(r.v)}</text></g>`).join('')}
+          ${drops.map((x, i) => `<circle cx="${x.x.toFixed(1)}" cy="${x.y.toFixed(1)}" r="7.5" class="ak-chip${fresh && i >= fresh ? ' ak-drop' : ''}" style="--dl:${fresh && i >= fresh ? (i - fresh) * 0.12 : 0}s"/>`).join('')}
+        </svg>
+        <div class="ak-hex-side">
+          <p class="ak-note"><b>مهره‌ها: ${fa(drops.length)} از ${fa(MAX)}</b></p>
+          ${pvTable(7, (i) => `<span class="ak-dg">${fa(d[i])}</span>`, { label: 'جدول ارزش مکانی بازی مهره‌ها', cellClass: (i) => (d[i] ? 'ak-on' : '') })}
+          ${readout(total)}
+          <div class="ak-tools">
+            <button type="button" class="btn-gold" data-throw ${drops.length >= MAX ? 'disabled' : ''}>🎲 بینداز!</button>
+            <button type="button" class="btn-soft" data-sample>📘 نمونهٔ کتاب</button>
+            <button type="button" class="btn-soft" data-reset>↺ دوباره</button>
+          </div>
+        </div>
+      </div>`;
+      const dropAt = (i) => {
+        if (drops.length >= MAX) return;
+        const r = REG[i];
+        const jit = () => (Math.random() - 0.5) * 18;
+        const before = drops.length;
+        drops.push({ v: r.v, x: r.c[0] + jit(), y: r.c[1] + jit() });
+        draw(before); emit();
+      };
+      el.querySelectorAll('[data-reg]').forEach((g) => {
+        g.onclick = () => dropAt(+g.dataset.reg);
+        g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dropAt(+g.dataset.reg); } };
+      });
+      el.querySelector('[data-throw]').onclick = () => {
+        const before = drops.length;
+        while (drops.length < MAX) { const r = REG[Math.floor(Math.random() * REG.length)]; drops.push({ v: r.v, x: r.c[0] + (Math.random() - 0.5) * 20, y: r.c[1] + (Math.random() - 0.5) * 20 }); }
+        draw(before); emit();
+      };
+      el.querySelector('[data-sample]').onclick = () => {
+        const want = [1000000, 100000, 100000, 100000, 10000, 10000, 10, 1];
+        drops = want.map((v, k) => { const opts = REG.filter((r) => r.v === v); const r = opts[k % opts.length]; return { v, x: r.c[0] + ((k % 3) - 1) * 9, y: r.c[1] + ((k % 2) - 0.5) * 9 }; });
+        draw(0); emit();
+      };
+      el.querySelector('[data-reset]').onclick = () => { drops = []; draw(); emit(); };
+    }
+    draw();
+    return { value: () => counts().reduce((s, x, i) => s + x * Math.pow(10, i), 0) };
+  };
+
+  /* addcol: جمع و تفریق ذهنی در جدول */
+  W.addcol = function (el, cfg, emit) {
+    const OPS = [[300, '+ ۳۰۰'], [400, '+ ۴۰۰'], [-1, '− ۱'], [-600, '− ۶۰۰'], [20, '+ ۲۰'], [-100, '− ۱۰۰']];
+    let v = 527, hist = ['۵۲۷'], hi = -1;
+    function draw() {
+      const d = digitsOf(v, 4);
+      el.innerHTML = pvTable(4, (i) => `<span class="ak-dg${hi === i ? ' ak-pop' : ''}">${i > lead(d) ? '' : fa(d[i])}</span>`, { label: 'جدول جمع و تفریق ذهنی', cellClass: (i) => (hi === i ? 'ak-hi' : i <= lead(d) ? 'ak-on' : '') }) +
+        `<div class="ak-readout"><b class="ak-num" dir="ltr">${fmt(v)}</b><span class="ak-words">${esc(hist.join(' '))}</span></div>
+        <div class="ak-tools">${OPS.map(([k, l]) => `<button type="button" class="${k > 0 ? 'btn-primary' : 'btn-gold'}" data-op="${k}" ${v + k < 0 || v + k > 9999 ? 'disabled' : ''}>${l}</button>`).join('')}<button type="button" class="btn-soft" data-r>↺ ۵۲۷</button></div>
+        <p class="ak-note" role="status">${hi >= 0 ? `فقط ستون «${PLACE[hi]}» عوض شد؛ بقیهٔ رقم‌ها ثابت ماندند.` : 'یک دکمه را بزن.'}</p>`;
+      el.querySelectorAll('[data-op]').forEach((b) => (b.onclick = () => {
+        const k = +b.dataset.op;
+        const a = digitsOf(v, 4), nv = v + k, bb = digitsOf(nv, 4);
+        const changed = bb.map((x, i) => (x !== a[i] ? i : -1)).filter((i) => i >= 0);
+        hi = changed.length === 1 ? changed[0] : Math.round(Math.log10(Math.abs(k)));
+        hist.push((k > 0 ? '+ ' : '− ') + fa(Math.abs(k)));
+        hist.push('= ' + fmt(nv));
+        if (hist.length > 7) hist = hist.slice(-7);
+        v = nv; draw(); emit();
+      }));
+      el.querySelector('[data-r]').onclick = () => { v = 527; hist = ['۵۲۷']; hi = -1; draw(); emit(); };
+    }
+    draw();
+    return { value: () => v };
+  };
+
+  /* zeros: ۸۰۰ مهره در ۲۰ دسته (صفحهٔ ۱۵) */
+  W.zeros = function (el, cfg, emit) {
+    const STEPS = [
+      { groups: 1, each: 800, text: '۸۰۰ مهره داریم و می‌خواهیم آنها را به ۲۰ دستهٔ مساوی تقسیم کنیم.' },
+      { groups: 10, each: 80, text: 'گام ۱: اول ۸۰۰ را به ۱۰ دسته تقسیم می‌کنیم: ۸۰۰ ÷ ۱۰ = ۸۰ مهره در هر دسته (یک صفر کنار رفت).' },
+      { groups: 20, each: 40, text: 'گام ۲: حالا هر دسته را نصف می‌کنیم: ۸۰ ÷ ۲ = ۴۰. پس ۸۰۰ ÷ ۲۰ = ۴۰ ؛ یعنی ۲۰ دستهٔ ۴۰تایی!' }
+    ];
+    let s = 0;
+    function draw() {
+      const st = STEPS[s];
+      const dots = Math.min(st.each / 10, 80);
+      const box = (k) => `<div class="ak-bag${s === 2 && k % 2 ? ' ak-half' : ''}" style="--dl:${(k * 0.03).toFixed(2)}s"><div class="ak-beads">${'<i></i>'.repeat(dots)}</div><b>${fa(st.each)}</b></div>`;
+      el.innerHTML = `<div class="ak-bags ak-bags-${st.groups}">${Array.from({ length: st.groups }, (_, k) => box(k)).join('')}</div>
+        <p class="ak-note"><small>(هر نقطه = ۱۰ مهره)</small></p>
+        <div class="ak-explain" role="status">${esc(st.text)}</div>
+        <div class="ak-tools"><button type="button" class="btn-primary" data-n ${s === 2 ? 'disabled' : ''}>گام بعد ←</button><button type="button" class="btn-soft" data-r>↺ از اول</button></div>`;
+      el.querySelector('[data-n]').onclick = () => { if (s < 2) { s++; draw(); emit(); } };
+      el.querySelector('[data-r]').onclick = () => { s = 0; draw(); emit(); };
+    }
+    draw();
+    return { value: () => s };
+  };
+
+  /* cubes: از یک مکعب تا یک میلیارد (صفحهٔ ۱۸) */
+  W.cubes = function (el, cfg, emit) {
+    let k = 0;
+    const COLORS = [['#ffd56b', '#e6a417', '#b97a07'], ['#7fd6ff', '#2f9df4', '#1a6fb3'], ['#b39bff', '#7c5cff', '#5338c4'], ['#ff9fbf', '#f0567a', '#b8304f']];
+    function iso(nx, ny, nz, s, ox, oy, col) {
+      const P = (i, j, kk) => [ox + (i - j) * s * 0.866, oy + (i + j) * s * 0.5 - kk * s];
+      const pts = (a) => a.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      const cubes = [];
+      for (let z = 0; z < nz; z++) for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) cubes.push([i, j, z]);
+      cubes.sort((a, b) => a[2] - b[2] || (a[0] + a[1]) - (b[0] + b[1]));
+      return cubes.map(([i, j, z]) => `<polygon points="${pts([P(i, j + 1, z), P(i + 1, j + 1, z), P(i + 1, j + 1, z + 1), P(i, j + 1, z + 1)])}" fill="${col[1]}"/><polygon points="${pts([P(i + 1, j, z), P(i + 1, j + 1, z), P(i + 1, j + 1, z + 1), P(i + 1, j, z + 1)])}" fill="${col[2]}"/><polygon points="${pts([P(i, j, z + 1), P(i + 1, j, z + 1), P(i + 1, j + 1, z + 1), P(i, j + 1, z + 1)])}" fill="${col[0]}"/>`).join('');
+    }
+    const NAME = ['یکی', 'ده‌تایی', 'صدتایی', 'هزارتایی', 'ده‌هزارتایی', 'صدهزارتایی', 'یک میلیون', 'ده میلیون', 'صد میلیون', 'یک میلیارد'];
+    const NAME2 = ['یکی', 'ده‌تایی', 'صدتایی', 'هزارتایی', 'ده‌هزارتایی', 'صدهزارتایی', 'یک‌میلیونی', 'ده‌میلیونی', 'صدمیلیونی', 'یک میلیارد'];
+    function shape() {
+      const tier = k === 0 ? 0 : Math.floor((k - 1) / 3);
+      const col = COLORS[k === 0 ? 0 : tier + 1], f = k === 0 ? -1 : k % 3;
+      const body = f === -1 ? iso(1, 1, 1, 40, 150, 70, col) : f === 1 ? iso(10, 1, 1, 18, 150, 64, col) : f === 2 ? iso(10, 10, 1, 13, 150, 40, col) : iso(10, 10, 10, 7.2, 150, 34, col);
+      const unit = ['یک', 'هزار', 'یک میلیون'][tier];
+      return `<svg viewBox="0 0 300 214" class="ak-cube-svg" aria-hidden="true"><g class="ak-grow">${body}</g>${k > 0 ? `<text x="150" y="208" text-anchor="middle" class="ak-cap">هر مکعب کوچک = ${unit}</text>` : ''}</svg>`;
+    }
+    function draw() {
+      const v = Math.pow(10, k);
+      el.innerHTML = `<div class="ak-cube-stage">${shape()}</div>
+        <div class="ak-chain" aria-hidden="true">${NAME.map((nm, i) => `<span class="${i === k ? 'on' : i < k ? 'past' : ''}">${nm}</span>`).join('<i>×۱۰</i>')}</div>
+        ${readout(v, `<span class="ak-badge">${fa(k)} صفر</span>`)}
+        <div class="ak-explain" role="status">${k === 0 ? 'این یک مکعب واحد است. دکمهٔ × ۱۰ را بزن!' : `۱۰ تا ${NAME2[k - 1]} می‌شود ${NAME[k]}${k === 9 ? ' 🎉 یعنی ۱۰۰۰ تا یک میلیون!' : '.'}`}</div>
+        <div class="ak-tools"><button type="button" class="btn-primary" data-x ${k >= 9 ? 'disabled' : ''}>× ۱۰ ← بزرگ‌تر</button><button type="button" class="btn-gold" data-d ${k <= 0 ? 'disabled' : ''}>÷ ۱۰</button><button type="button" class="btn-soft" data-end>🚀 پرش به یک میلیارد</button></div>`;
+      el.querySelector('[data-x]').onclick = () => { if (k < 9) { k++; draw(); emit(); } };
+      el.querySelector('[data-d]').onclick = () => { if (k > 0) { k--; draw(); emit(); } };
+      el.querySelector('[data-end]').onclick = () => { k = 9; draw(); emit(); };
+    }
+    draw();
+    return { value: () => Math.pow(10, k) };
+  };
+
+  /* classes: رده‌های عدد و خواندن جمعیت‌ها (صفحهٔ ۱۹) */
+  W.classes = function (el, cfg, emit) {
+    const NUMS = [['🌍 کرهٔ زمین', 7296543570], ['🌏 آسیا', 4164252000], ['🕌 مسلمانان جهان', 1600000000], ['🇮🇷 ایران', 78420000], ['🏙️ تهران', 12550000]];
+    let sel = 0;
+    function colored(n) {
+      const parts = [];
+      let c = 0, v = n;
+      while (v > 0) { const g = v % 1000; if (g) parts.unshift(`<span class="ak-w ak-c${c}">${esc(three(g))}${CLASS[c] ? ' <b>' + CLASS[c] + '</b>' : ''}</span>`); v = Math.floor(v / 1000); c++; }
+      return parts.join(' و ');
+    }
+    function draw() {
+      const n = NUMS[sel][1], d = digitsOf(n, 12), top = lead(d);
+      el.innerHTML = `<div class="ak-chips" role="group" aria-label="عددهای جمعیت صفحهٔ ۱۹">${NUMS.map(([l, v], i) => `<button type="button" class="ak-chip-btn${i === sel ? ' on' : ''}" data-n="${i}" aria-pressed="${i === sel}">${l}<small dir="ltr">${fmt(v)}</small></button>`).join('')}</div>` +
+        pvTable(12, (i) => `<span class="ak-dg">${i > top ? '' : fa(d[i])}</span>`, { label: 'جدول ارزش مکانی تا میلیارد', cellClass: (i) => (i <= top ? 'ak-on' : '') }) +
+        `<div class="ak-readout"><b class="ak-num" dir="ltr">${fmt(n)}</b><span class="ak-words ak-words-c">${colored(n)}</span></div>
+        <div class="ak-tools"><button type="button" class="btn-gold" data-say>🔊 بخوان</button></div>`;
+      el.querySelectorAll('[data-n]').forEach((b) => (b.onclick = () => { sel = +b.dataset.n; draw(); emit(); }));
+      el.querySelector('[data-say]').onclick = () => { try { if (root.speechSynthesis) { root.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(words(n)); u.lang = 'fa-IR'; u.rate = 0.9; root.speechSynthesis.speak(u); } } catch (_) {} };
+    }
+    draw();
+    return { value: () => NUMS[sel][1] };
+  };
+
+  /* bigaxis: نزدیک‌تر به کدام؟ (صفحهٔ ۲۰) */
+  W.bigaxis = function (el, cfg, emit) {
+    const PAIRS = [[4900000000, 5000000000, 4975000000, 5000000], [7380000000, 7390000000, 7384000000, 1000000]];
+    let p = 0, v = PAIRS[0][2];
+    const mil = (x) => fa(Math.round(x / 1e6).toLocaleString('en-US').replace(/,/g, '٬')) + ' میلیون';
+    const X0 = 50, X1 = 590, mid = (X0 + X1) / 2;
+    function build() {
+      const [A, B] = PAIRS[p];
+      el.innerHTML = `<div class="ak-axis-wrap"><svg viewBox="0 0 640 150" class="ak-axis" dir="ltr" role="slider" tabindex="0" aria-label="نشانگر بین ${fmt(A)} و ${fmt(B)}" aria-valuemin="${A}" aria-valuemax="${B}">
+        <line x1="${X0}" y1="80" x2="${X1}" y2="80" class="ak-axis-line"/>
+        <line x1="${X0}" y1="66" x2="${X0}" y2="94" class="ak-tick"/><line x1="${X1}" y1="66" x2="${X1}" y2="94" class="ak-tick"/><line x1="${mid}" y1="72" x2="${mid}" y2="88" class="ak-tick-m"/>
+        <text x="${X0 + 6}" y="118" text-anchor="middle" class="ak-tlab">${fmt(A)}</text><text x="${X1 - 6}" y="118" text-anchor="middle" class="ak-tlab">${fmt(B)}</text><text x="${mid}" y="140" text-anchor="middle" class="ak-cap">وسط</text>
+        <line y1="58" y2="58" x1="${X0}" class="ak-dist ak-dist-a"/><line y1="50" y2="50" x2="${X1}" class="ak-dist ak-dist-b"/>
+        <g class="ak-pointer"><path d="M0 76 L-11 54 H11 Z"/></g>
+        <text y="24" text-anchor="middle" class="ak-pval"></text>
+        <rect x="0" y="0" width="640" height="150" fill="transparent"/>
+      </svg></div>
+      <div class="ak-explain" role="status"></div>
+      <div class="ak-tools"><button type="button" class="btn-soft" data-l aria-label="به چپ">◀</button><button type="button" class="btn-soft" data-g aria-label="به راست">▶</button><button type="button" class="btn-gold" data-p>🔁 مثال ${p === 0 ? 'دوم' : 'اول'} کتاب</button></div>`;
+      const svg = el.querySelector('svg');
+      const set = (nv) => { const snap = PAIRS[p][3]; nv = Math.max(A, Math.min(B, A + Math.round((nv - A) / snap) * snap)); if (nv !== v) { v = nv; paint(); emit(); } };
+      const from = (e) => { const r = svg.getBoundingClientRect(); return A + ((((e.clientX - r.left) / r.width) * 640 - X0) / (X1 - X0)) * (B - A); };
+      let drag = false;
+      svg.addEventListener('pointerdown', (e) => { drag = true; try { svg.setPointerCapture(e.pointerId); } catch (_) {} set(from(e)); });
+      svg.addEventListener('pointermove', (e) => { if (drag) set(from(e)); });
+      svg.addEventListener('pointerup', () => { drag = false; });
+      svg.addEventListener('pointercancel', () => { drag = false; });
+      svg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); set(v + PAIRS[p][3]); } if (e.key === 'ArrowLeft') { e.preventDefault(); set(v - PAIRS[p][3]); } });
+      el.querySelector('[data-l]').onclick = () => set(v - PAIRS[p][3]);
+      el.querySelector('[data-g]').onclick = () => set(v + PAIRS[p][3]);
+      el.querySelector('[data-p]').onclick = () => { p = 1 - p; v = PAIRS[p][2]; build(); emit(); };
+      paint();
+    }
+    function paint() {
+      const [A, B] = PAIRS[p];
+      const x = X0 + ((v - A) / (B - A)) * (X1 - X0);
+      const svg = el.querySelector('svg');
+      svg.querySelector('.ak-dist-a').setAttribute('x2', x.toFixed(1));
+      svg.querySelector('.ak-dist-b').setAttribute('x1', x.toFixed(1));
+      svg.querySelector('.ak-pointer').setAttribute('transform', `translate(${x.toFixed(1)} 0)`);
+      const pv = svg.querySelector('.ak-pval'); pv.setAttribute('x', String(Math.max(100, Math.min(540, x)))); pv.textContent = fmt(v);
+      svg.setAttribute('aria-valuenow', String(v)); svg.setAttribute('aria-valuetext', fmt(v));
+      const dA = v - A, dB = B - v;
+      el.querySelector('.ak-explain').innerHTML = `فاصله تا ${fmt(A)}: <b class="ak-ta">${mil(dA)}</b> · فاصله تا ${fmt(B)}: <b class="ak-tb">${mil(dB)}</b><br>${dA === dB ? 'درست وسط است! فاصله‌ها برابرند.' : `پس به <b>${fmt(dA < dB ? A : B)}</b> نزدیک‌تر است.`}`;
+    }
+    build();
+    return { value: () => v };
+  };
+
+  /* bar: مدل نواری هزینهٔ مدرسه (صفحهٔ ۲۱) */
+  W.bar = function (el, cfg, emit) {
+    let clinic = false;
+    function draw() {
+      const total = clinic ? 1000 : 870, have = 700, need = total - have;
+      const pHave = (have / 1000) * 100, pNeed = (need / 1000) * 100;
+      el.innerHTML = `<div class="ak-bar-box">
+        <div class="ak-bar-total" style="width:${(total / 1000) * 100}%"><span>${clinic ? 'مدرسه + درمانگاه: یک میلیارد = ۱۰۰۰ میلیون تومان' : 'هزینهٔ مدرسه: ۸۷۰ میلیون تومان'}</span></div>
+        <div class="ak-bar">
+          <div class="ak-bar-have" style="width:${pHave}%"><span>اهدای خیّران: ۷۰۰ میلیون</span></div>
+          <div class="ak-bar-need" style="width:${pNeed}%"><span>؟ ${fa(need)} میلیون</span></div>
+        </div>
+        <div class="ak-bar-scale" dir="ltr">${[0, 200, 400, 600, 800, 1000].map((x) => `<span style="left:${x / 10}%">${fa(x)}</span>`).join('')}</div>
+      </div>
+      <div class="ak-explain" role="status">${clinic ? '۱۰۰۰ میلیون − ۷۰۰ میلیون = <b>۳۰۰ میلیون</b> تومان دیگر لازم است.' : '۸۷۰ میلیون − ۷۰۰ میلیون = <b>۱۷۰ میلیون</b> تومان دیگر لازم است.'}</div>
+      <div class="ak-tools"><button type="button" class="btn-gold" data-c>${clinic ? '↩ فقط مدرسه' : '🏥 درمانگاه را هم اضافه کن'}</button></div>`;
+      el.querySelector('[data-c]').onclick = () => { clinic = !clinic; draw(); emit(); };
+    }
+    draw();
+    return { value: () => (clinic ? 300000000 : 170000000) };
+  };
+
+  function mount(el, type, cfg, onChange) {
+    if (!el || !W[type]) return null;
+    el.classList.add('ak-root', 'ak-t-' + type);
+    const api = W[type](el, cfg || {}, () => { try { onChange && onChange(api ? api.value() : null); } catch (_) {} });
+    return api;
+  }
+
+  root.AdadKit = { mount, words, fmt, fa, pvTable, digitsOf, PLACE, PLACE_VALUE, types: Object.keys(W), reduce };
+})(typeof window !== 'undefined' ? window : globalThis);
