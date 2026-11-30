@@ -28,7 +28,8 @@ const GAMES = [
   { id: 'math-measurement', name: 'پیمانه‌ستان', global: 'MeasurementData', app: 'PeymanestanApp', storage: 'hakim.measurement.v1' },
   { id: 'math-stats', name: 'آمارستان', global: 'StatsData', app: 'AmarestanApp', storage: 'hakim.stats.v1' },
   { id: 'farsi5-hamava', name: 'هم‌آواستان', global: 'HamavaData', app: 'HamavaApp', storage: 'hakim.hamava.v1' },
-  { id: 'iran-geography', name: 'ایران‌گرد کوچک', global: 'IranGeoData', app: 'IranGeoApp', storage: 'hakim.irangeo.v1' }
+  { id: 'iran-geography', name: 'ایران‌گرد کوچک', global: 'IranGeoData', app: 'IranGeoApp', storage: 'hakim.irangeo.v1' },
+  { id: 'math-adad', name: 'عددستان', global: 'AdadData', app: 'AdadApp', storage: 'hakim.adad.v1' }
 ];
 const NEW_ROOT_PAGES = ['kelasyar.html', 'masir-yadgiri.html'];
 
@@ -180,7 +181,7 @@ assert.ok(kelasyar.includes('getUserMedia'), 'کلاس‌یار calm meter uses 
 
 const masir = read('masir-yadgiri.html');
 const masirGames = [...masir.matchAll(/\{ id: '([a-z0-9-]+)', title: '[^']+', cat: '[^']+', icon: '[^']+', href: '([^']+)'/g)];
-assert.equal(masirGames.length, 25, 'passport must stamp all 25 student games');
+assert.equal(masirGames.length, 27, 'passport must stamp all 27 student games');
 for (const [, id, href] of masirGames) {
   assert.ok(exists(href), `passport links to a missing game: ${href}`);
   assert.equal(href, `games/${id}.html`, `passport id/href mismatch for ${id}`);
@@ -245,7 +246,7 @@ for (const rel of ['games/farsi5-hamava.html', 'games/iran-geography.html', 'kel
   assert.ok(lobbyHrefs.includes(rel), `index.html must link ${rel}`);
 }
 const heroStats = lobby.querySelector('.hero-stats').textContent;
-assert.match(heroStats, /۲۵\s*بازی تعاملی/);
+assert.match(heroStats, /۲۷\s*بازی تعاملی/);
 assert.match(heroStats, /۸\s*ابزار معلم/);
 const toolCount = lobby.querySelector('[data-count-for="grid-tools"]').textContent.trim();
 assert.equal(toolCount, '۸', 'tools kicker must say ۸');
@@ -290,7 +291,7 @@ for (const field of ['game_id', 'student_name', 'is_correct', 'experiment_id']) 
 }
 assert.ok(/pointer-events\s*:\s*none/.test(companion), 'companion panel must not block game buttons');
 assert.ok(/function mountMusic/.test(companion) && /preload = 'none'/.test(companion), 'companion must offer opt-in background music without preloading');
-for (const [appJs, track] of [['games/math-measurement/app.js', 'music9.mp3'], ['games/math-stats/app.js', 'music7.mp3'], ['games/farsi5-hamava/app.js', 'music6.mp3'], ['games/iran-geography/app.js', 'music8.mp3']]) {
+for (const [appJs, track] of [['games/math-measurement/app.js', 'music9.mp3'], ['games/math-stats/app.js', 'music7.mp3'], ['games/farsi5-hamava/app.js', 'music6.mp3'], ['games/iran-geography/app.js', 'music8.mp3'], ['games/math-adad/app.js', 'music8.mp3']]) {
   assert.ok(read(appJs).includes("music: '" + track + "'"), appJs + ' must mount background music ' + track);
   assert.ok(exists('games/' + track), 'missing music file games/' + track);
 }

@@ -14,9 +14,10 @@ const parse = html => new JSDOM(html, { url: 'https://hakimistan.ir/' }).window.
 const schoolSource = read('math-learning.html');
 const school = parse(schoolSource);
 const cards = [...school.querySelectorAll('main.games-grid > a.game-card')];
-assert.equal(cards.length, 9, 'school page must show exactly nine game cards');
+assert.equal(cards.length, 10, 'school page must show exactly ten game cards');
 const hrefs = cards.map(card => card.getAttribute('href'));
 assert.deepEqual(hrefs, [
+  'games/math-adad.html',
   'games/math-learning-1.html',
   'games/math-time-mission.html',
   'games/math-olgoha.html',
@@ -31,7 +32,7 @@ for (const href of hrefs) {
   assert.ok(fs.existsSync(path.join(root, href)), `broken card link: ${href}`);
 }
 
-const ks = cards[3];
+const ks = cards[4];
 assert.ok(ks.classList.contains('kasrestan-card'), 'کسرستان card has no dedicated class');
 assert.equal(ks.getAttribute('data-game'), 'math-fasl2');
 assert.match(ks.getAttribute('aria-label') || '', /کسرستان/);
@@ -64,7 +65,8 @@ assert.match(schoolSource, /\.game-card::before\s*\{/);
 assert.doesNotMatch(schoolSource, /(?:kasrestan|nesbat)-(?:ribbon|note)/);
 assert.match(schoolSource, /\.game-card \.card-icon\s*\{/);
 assert.match(schoolSource, /body:is\(\[data-theme="night"\].*?\) \.game-card/, 'dark themes not covered');
-assert.match(schoolSource, /نُه بازی/, 'subtitle/meta do not mention nine games');
+assert.match(schoolSource, /ده بازی/, 'subtitle/meta do not mention ten games');
+assert.doesNotMatch(schoolSource, /نُه بازی/, 'stale nine-game wording remains');
 assert.doesNotMatch(schoolSource, /هفت بازی/, 'stale seven-game wording remains');
 
 // ---- 2) detailed description page ---------------------------------------
@@ -85,7 +87,8 @@ const schoolSection = [...judges.querySelectorAll('section')]
   .find(sec => sec.textContent.includes('🧮 مدرسه ریاضی'));
 assert.ok(schoolSection, 'math-school section is missing');
 const features = [...schoolSection.querySelectorAll('.feature-list > li')];
-assert.equal(features.length, 9, 'math-school section must list nine games');
+assert.equal(features.length, 10, 'math-school section must list ten games');
+assert.ok(features.some(li => li.textContent.includes('عددستان')));
 assert.ok(features.some(li => li.textContent.includes('پیمانه‌ستان')));
 assert.ok(features.some(li => li.textContent.includes('آمارستان')));
 assert.ok(features.some(li => li.textContent.includes('کسرستان')));
@@ -97,9 +100,9 @@ assert.ok(schoolSection.querySelector('a[href="games/math-fasl2.html"]'), 'link 
 assert.doesNotMatch(judgesSource, /\.ks-spotlight\s*\{/);
 
 // Stale, contradictory counts used to say ۱۳ / ۱۲ / ۱۳ / ۱۷.
-assert.match(judgesSource, /<strong>۲۵ بازی آموزشی<\/strong>/);
-assert.match(judgesSource, /پلتفرمی کامل با ۲۵ بازی آموزشی/);
-assert.match(judgesSource, /<span class="num">۲۵<\/span><span class="label">بازی تعاملی/);
+assert.match(judgesSource, /<strong>۲۷ بازی آموزشی<\/strong>/);
+assert.match(judgesSource, /پلتفرمی کامل با ۲۷ بازی آموزشی/);
+assert.match(judgesSource, /<span class="num">۲۷<\/span><span class="label">بازی تعاملی/);
 assert.ok(!/۱۷ بازی آموزشی|۱۴ بازی آموزشی|۱۳ بازی آموزشی|۱۲ بازی آموزشی|<span class="num">۱[47]<\/span>/.test(judgesSource),
   'stale game counts remain');
 
@@ -108,7 +111,7 @@ const lobby = parse(read('index.html'));
 const schoolBento = [...lobby.querySelectorAll('a.bento-card')]
   .find(a => a.getAttribute('href') === 'math-learning.html');
 assert.ok(schoolBento, 'lobby link to math school missing');
-assert.match(schoolBento.textContent, /نُه بازی/);
+assert.match(schoolBento.textContent, /ده بازی/);
 
 const sw = read('sw.js');
 const cacheVersion=sw.match(/const VERSION = '(hakim-v1\.5\.(\d+))'/);
@@ -123,7 +126,7 @@ for (const rel of ['games/math-learning-1.html', 'games/math-olgoha.html', 'game
 assert.ok(read('js/hakim-read-aloud.js').includes('SpeechSynthesisUtterance'), 'read-aloud speech fallback missing');
 
 const readme = read('README.md');
-for (const rel of ['math-fasl2.html', 'math-learning-1.html', 'math-time-mission.html', 'math-olgoha.html', 'math-measurement.html', 'math-stats.html']) {
+for (const rel of ['math-adad.html', 'math-fasl2.html', 'math-learning-1.html', 'math-time-mission.html', 'math-olgoha.html', 'math-measurement.html', 'math-stats.html']) {
   assert.ok(readme.includes('`' + rel + '`'), `README is missing ${rel}`);
 }
 assert.ok(readme.includes('math-learning.html'), 'README does not mention the school page');

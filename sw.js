@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.160';
+const VERSION = 'hakim-v1.5.164';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -74,6 +74,7 @@ const SHELL_ASSETS = [
   './js/hakim-cert.js',
   './js/hakim-map-motion.js',
   './js/hakim-play-motion.js',
+  './js/hakim-visit.js',
   './css/hakim-cert.css',
   './assets/img/hakimestan-logo.svg',
   './assets/img/hakimestan-logo-light.svg',
@@ -151,6 +152,12 @@ const PREFETCH_PAGES = [
   './games/math-stats/data.js',
   './games/math-stats/app.js',
   './games/math-stats/wheel.js',
+  './games/math-adad.html',
+  './games/math-adad/style.css',
+  './games/math-adad/data.js',
+  './games/math-adad/kit.js',
+  './games/math-adad/arcade.js',
+  './games/math-adad/app.js',
   './games/farsi5-hamava.html',
   './games/farsi5-hamava/style.css',
   './games/farsi5-hamava/data.js',
@@ -201,6 +208,15 @@ const PREFETCH_PAGES = [
   './games/iran-geography/audio/m5-governance.mp3',
   './games/iran-geography/audio/m6-neighbors.mp3',
   './games/iran-geography/app.js',
+  './games/jahan-gard.html',
+  './games/jahan-gard/style.css',
+  './games/jahan-gard/world.js',
+  './games/jahan-gard/data.js',
+  './games/jahan-gard/art.js',
+  './games/jahan-gard/scenes12.js',
+  './games/jahan-gard/scenes13.js',
+  './games/jahan-gard/arcade.js',
+  './games/jahan-gard/app.js',
   './kelasyar.html',
   './masir-yadgiri.html',
   './morur.html',

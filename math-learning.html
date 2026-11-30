@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مدرسه ریاضی | حکیمستان</title>
 <link rel="canonical" href="https://hakimistan.ir/math-learning.html">
-<meta name="description" content="مدرسهٔ ریاضی حکیمستان — نُه بازی آموزشی برای هر ۷ فصل ریاضی پایهٔ پنجم: تقسیم چکشی، مأموریت زمان، الگوستان، کسرستان، نسبتستان، نقشستان، ممیزستان، پیمانه‌ستان (اندازه‌گیری) و آمارستان (آمار و احتمال).">
+<meta name="description" content="مدرسهٔ ریاضی حکیمستان — ده بازی آموزشی برای هر ۷ فصل ریاضی پایهٔ پنجم: عددستان (عددنویسی و میلیارد)، تقسیم چکشی، مأموریت زمان، الگوستان، کسرستان، نسبتستان، نقشستان، ممیزستان، پیمانه‌ستان (اندازه‌گیری) و آمارستان (آمار و احتمال).">
 
 <!-- PWA Meta -->
 <meta name="theme-color" content="#fbf8f1">
@@ -172,6 +172,7 @@ body {
 .decimals-card { --chalk:#536b2e; --pastel:#d0e998; }
 .measurement-card { --chalk:#0b6460; --pastel:#93e5db; }
 .stats-card { --chalk:#51389e; --pastel:#d5c4ff; }
+.adad-card { --chalk:#1d4fa8; --pastel:#b9d3ff; }
 .game-card {
   position:relative; overflow:hidden; --lesson-ink:var(--chalk);
   background:radial-gradient(ellipse at 5% 0%,color-mix(in srgb,var(--pastel) 23%,transparent),transparent 65%),var(--surface);
@@ -661,7 +662,7 @@ body[data-theme="kashi"] .tag.educational{
       <div class="board-copy">
         <span class="board-label"><svg class="class-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-4v-3a5 5 0 0 0-10 0v3zm5 2a2 2 0 0 0 4 0M12 3V1M3 6l-2-2m20 2 2-2"/></svg> زنگ بازی · پایهٔ پنجم</span>
         <h1 class="page-title"><span class="board-title-ink">مدرسه ریاضی</span></h1>
-        <p class="page-subtitle">زنگ ریاضی است! از میان نُه بازی و هر هفت فصل کتاب پنجم، درس امروزت را انتخاب کن.</p>
+        <p class="page-subtitle">زنگ ریاضی است! از میان ده بازی و هر هفت فصل کتاب پنجم، درس امروزت را انتخاب کن.</p>
         <svg class="board-axis" viewBox="0 0 182 25" fill="none" aria-hidden="true" focusable="false">
           <path d="M5 17h170l-5-3m5 3-5 3M13 13v8m32-8v8m32-8v8m32-8v8m32-8v8" stroke="#a5daca" stroke-width="1.5" stroke-linecap="round"/>
           <path d="M13 14q16-21 32 0m0 0q16-21 32 0m0 0q16-21 32 0" stroke="#ffda84" stroke-dasharray="3 2"/><circle cx="109" cy="17" r="3" fill="#ffda84"/>
@@ -713,6 +714,30 @@ body[data-theme="kashi"] .tag.educational{
     <!-- Games Grid -->
     <main class="games-grid has-heading" id="main" aria-labelledby="lessonList">
     <div class="lesson-heading" id="lessonList"><span class="class-register" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="m5 8 4 1m6 0 4-1m-14 4 4 1m6 0 4-1"/></svg></span>کلاس امروزت را انتخاب کن</div>
+      <!-- Game 0: عددستان — جدول ارزش مکانی و معرفی میلیارد (فصل اول) -->
+      <a href="games/math-adad.html" class="game-card adad-card" data-game="math-adad" aria-label="ورود به عددستان؛ جدول ارزش مکانی، ماشین ضرب در ده و معرفی میلیارد در ده ایستگاه">
+        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="22" height="22" rx="4"/><rect x="29" y="12" width="22" height="22" rx="4"/><rect x="54" y="12" width="22" height="22" rx="4"/><path d="M4 7h72" stroke-dasharray="2 4"/><path d="M10 40h60" /><path d="m64 36 6 4-6 4"/></svg></div><span class="lesson-stamp" aria-hidden="true">۱٬۰۰۰٬۰۰۰٬۰۰۰</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <rect x="5" y="14" width="11" height="20" rx="3"/>
+              <rect x="18.5" y="14" width="11" height="20" rx="3"/>
+              <rect x="32" y="14" width="11" height="20" rx="3"/>
+              <path d="M8 40h32M35 37l5 3-5 3"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-name">عددستان</h2>
+            <p class="card-desc">با جدول ارزش مکانی، ماشین ×۱۰، محور اعداد و قیچی تقریب، عددها را از یکان تا میلیارد بساز و بخوان. اول درسنامهٔ تعاملی، بعد تمرین گام‌به‌گام و در پایان گواهی‌نامه.</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <div class="topic-row"><span class="topic">ارزش مکانی</span><span class="topic">میلیارد</span></div>
+          <span class="tag">۱۰ ایستگاه، ۵۹ تمرین</span>
+        </div>
+        <span class="card-cta">ورود به عددستان <span class="arrow" aria-hidden="true">←</span>
+        </span>
+      </a>
+
       <!-- Game 1: تقسیم چکشی -->
       <a href="games/math-learning-1.html" class="game-card division-card">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h25m9 0h25" stroke-dasharray="3 4"/><g fill="currentColor" stroke="none"><circle cx="15" cy="16" r="2.5"/><circle cx="15" cy="30" r="2.5"/><circle cx="26" cy="16" r="2.5"/><circle cx="26" cy="30" r="2.5"/><circle cx="49" cy="16" r="2.5"/><circle cx="49" cy="30" r="2.5"/><circle cx="60" cy="16" r="2.5"/><circle cx="60" cy="30" r="2.5"/></g><rect x="7" y="8" width="27" height="30" rx="5"/><rect x="41" y="8" width="27" height="30" rx="5"/></svg></div><span class="lesson-stamp" aria-hidden="true">۸ ÷ ۲</span>

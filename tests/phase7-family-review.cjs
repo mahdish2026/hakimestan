@@ -53,7 +53,7 @@ function boot(page, seed) {
   const F = w.HakimFamily;
   const masirIds = [...read('masir-yadgiri.html').matchAll(/\{ id: '([^']+)', title:/g)].map((m) => m[1]);
   assert.equal(JSON.stringify(F.GAMES.map((g) => g.id)), JSON.stringify(masirIds), 'catalogue mirrors the passport (masir-yadgiri) game list');
-  assert.equal(F.GAMES.length, 25);
+  assert.equal(F.GAMES.length, 27);
   const today = F.dayStr();
   w.localStorage.setItem('hakim_review_v1', JSON.stringify([
     { k: 'a', g: 'math-fasl2', q: 'سؤال یک', a: '۱', box: 0, due: today, miss: 1 },
@@ -202,7 +202,7 @@ function boot(page, seed) {
   assert.ok(d.querySelectorAll('.hm-grid .hm-d').length > 200, 'year heatmap covers Mehr to Ordibehesht');
   assert.ok(d.querySelector('.hm-d.today.l2'), 'today shows two sessions on the heatmap');
   d.querySelector('[data-view="passport"]').click();
-  assert.equal(d.querySelectorAll('.pps').length, 25, 'one stamp slot per game');
+  assert.equal(d.querySelectorAll('.pps').length, 27, 'one stamp slot per game');
   assert.equal(d.querySelectorAll('.pps.on').length, 3, 'played games are stamped (sessions or saved progress)');
   const kasr = [...d.querySelectorAll('.pps.on')].find((a) => /کسرستان/.test(a.textContent));
   assert.match(kasr.textContent, /۲ جلسه/); assert.ok(kasr.querySelector('.pps-stars'), 'best stars on the stamp');
@@ -314,7 +314,7 @@ function boot(page, seed) {
   assert.match(rep, /پیامتان دیده شد/, 'opening morur shows the family note, so the report card reports it as seen');
   assert.equal(cards[0].querySelectorAll('.fc-bars i').length, 7, '7-day mini chart');
   assert.match(pri, /آمار بازدید: خاموش/); assert.match(pri, /روی همین دستگاه/); assert.match(pri, /(بایت|کیلوبایت)/);
-  assert.match(pas, /۲ از ۲۵ مهر/);
+  assert.match(pas, /۲ از ۲۷ مهر/);
   for (const a of cards) { const t = a.getAttribute('aria-labelledby'); assert.ok(t && d.getElementById(t).textContent.trim(), 'each card is named by its title'); }
   assert.doesNotMatch(d.querySelector('main').innerHTML, /<p class="fam-foot">/, 'the old text-only footer links are gone');
   assert.match(read('morur.html'), /<noscript>[^]*href="privacy\.html"[^]*<\/noscript>/, 'no-JS fallback keeps the links');
