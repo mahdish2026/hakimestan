@@ -33,7 +33,14 @@ const BASE = 'http://localhost:8000/';
       P.pause = function () { clearTimeout(this.__t); Object.defineProperty(this, 'paused', { value: true, configurable: true }); };
     });
     await page.goto(BASE + 'games/quran5-bagh.html', { waitUntil: 'networkidle0' });
-    await page.evaluate(() => window.BaghApp.openLesson(1, 0)); // درس ۲: لقمان ۱۶ و ۱۷ (سطرهای بخشی از آیه)
+    // ۰) دکمهٔ «ادامه» صفحهٔ اول در موبایل زیر دایرهٔ تزئینی پنهان نماند و با کلیک واقعی درس را باز کند
+    await page.waitForSelector('#goNext');
+    const top = await page.$eval('#goNext', (b) => { b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); const t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return t === b || b.contains(t); });
+    assert.ok(top, '#goNext must be the top element at its centre (not covered by decoration)');
+    await page.click('#goNext');
+    await page.waitForSelector('.bg-lines li', { timeout: 5000 });
+    assert.ok(await page.$eval('.bg-lines li[data-i="4"] .bg-lref', (x) => x.textContent.includes('رعد')), 'lesson 1 shows the book line from Ra\'d 28 with its surah tag');
+    await page.evaluate(() => window.BaghApp.openLesson(1, 0)); // درس ۲: لقمان ۱۶ تا ۱۹ (سطرهای بخشی از آیه)
     await page.waitForSelector('.bg-lines [data-say]');
     const n = await page.$$eval('.bg-lines li', (x) => x.length);
     assert.equal(await page.$$eval('.bg-lines [data-say]', (x) => x.length), n, 'every reading line needs its own listen button');
