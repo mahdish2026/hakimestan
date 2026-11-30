@@ -11,7 +11,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0a1f">
-<meta name="description" content="حریم خصوصی در حکیمستان: چه چیزی روی دستگاه می‌ماند، چه چیزی برای پنل معلم فرستاده می‌شود و چگونه آمار بازدید را خاموش کنید.">
+<meta name="description" content="حریم خصوصی در حکیمستان: چه چیزی روی دستگاه می‌ماند، چه چیزی برای پنل معلم فرستاده می‌شود، چگونه آمار بازدید را خاموش کنید و از داده‌های این دستگاه پشتیبان بگیرید یا پاکشان کنید.">
 <title>حریم خصوصی | حکیمستان</title>
 <link rel="canonical" href="https://hakimistan.ir/privacy.html">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -20,11 +20,12 @@
 <link rel="stylesheet" href="css/fonts.css">
 <style>
 :root{
-  --bg:#0d0a1f; --gold:#f5c76a; --gold-light:#ffd98a; --teal:#5eead4;
-  --ink:#f1ecff; --muted:#c3b8e3; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.14);
+  --bg:#0d0a1f; --gold:#f5c76a; --gold-light:#ffd98a; --teal:#5eead4; --violet:#a78bfa; --rose:#fda4af;
+  --ink:#f1ecff; --muted:#c3b8e3; --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.085); --line:rgba(255,255,255,.14);
   --font:'Vazirmatn','Vazir',Tahoma,'Segoe UI',Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#0d0a1f}
 body{
   margin:0; font-family:var(--font); color:var(--ink); line-height:1.95;
   background:
@@ -33,80 +34,278 @@ body{
     linear-gradient(180deg,#0d0a1f,#151033 50%,#0d0a1f);
   min-height:100vh;
 }
-.wrap{max-width:860px; margin:0 auto; padding:30px 18px 70px}
-header{text-align:center; margin-bottom:26px}
-header .kicker{display:inline-block; font-size:.8rem; font-weight:800; color:var(--teal); border:1px solid rgba(94,234,212,.35); border-radius:99px; padding:2px 14px}
-h1{font-size:clamp(1.5rem,4.6vw,2.2rem); margin:.4em 0 .2em; color:var(--gold-light)}
-header p{color:var(--muted); margin:0 auto; max-width:620px}
-section{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 20px; margin:14px 0}
-h2{font-size:1.08rem; margin:0 0 .5em; color:var(--gold)}
+.wrap{max-width:920px; margin:0 auto; padding:26px 18px 70px}
+.top{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px}
+.brand{display:flex; align-items:center; gap:8px; font-weight:800; color:var(--gold-light); text-decoration:none}
+.brand i{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; font-style:normal; background:linear-gradient(135deg,#fbbf24,#f59e0b); color:#3b2300}
+.back{font-weight:800; font-size:.88rem; color:var(--ink); text-decoration:none; border:1px solid var(--line); border-radius:12px; padding:6px 14px; background:var(--card)}
+.back:hover,.back:focus-visible{background:var(--card2)}
+
+/* سربرگ */
+.hero{position:relative; display:grid; grid-template-columns:1fr auto; gap:22px; align-items:center; padding:26px 28px; border-radius:28px; overflow:hidden;
+  background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(20,184,166,.18)); border:1px solid rgba(167,139,250,.35); box-shadow:0 24px 60px -30px rgba(124,58,237,.8)}
+.hero::before{content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px)}
+.kicker{display:inline-block; font-size:.8rem; font-weight:800; color:var(--teal); border:1px solid rgba(94,234,212,.35); border-radius:99px; padding:2px 14px; background:rgba(13,10,31,.35)}
+h1{font-size:clamp(1.7rem,5vw,2.5rem); margin:.3em 0 .15em; color:var(--gold-light); line-height:1.4}
+.hero p{color:#e4dcff; margin:0; max-width:560px}
+.hero .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.chip{font-size:.78rem; font-weight:800; padding:2px 12px; border-radius:99px; background:rgba(255,255,255,.1); border:1px solid var(--line)}
+.shield{width:150px; height:170px; position:relative}
+.shield svg{width:100%; height:100%; display:block; overflow:visible}
+.shield .glow{animation:pulse 3.2s ease-in-out infinite; transform-origin:75px 85px}
+.shield .lock{animation:bob 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35; transform:scale(.94)}50%{opacity:.7; transform:scale(1.04)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* نگاه سریع */
+.glance{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0 6px}
+.gl{position:relative; padding:16px 16px 14px; border-radius:22px; background:var(--card); border:1px solid var(--line); overflow:hidden}
+.gl::before{content:''; position:absolute; inset:0 0 auto; height:4px; background:var(--c); pointer-events:none}
+.gl .ico{width:46px; height:46px; border-radius:15px; display:grid; place-items:center; background:color-mix(in srgb,var(--c) 22%,transparent); color:var(--c)}
+.gl .ico svg{width:26px; height:26px}
+.gl h2{font-size:1rem; margin:.5em 0 .2em; color:var(--ink)}
+.gl p{margin:0; font-size:.86rem; color:var(--muted); line-height:1.8}
+.gl.c1{--c:#5eead4} .gl.c2{--c:#fbbf24} .gl.c3{--c:#fb7185}
+
+/* فهرست */
+.toc{position:sticky; top:0; z-index:5; display:flex; gap:6px; overflow-x:auto; padding:10px 2px; margin:8px 0 4px; background:linear-gradient(180deg,#110d28 70%,rgba(17,13,40,0)); scrollbar-width:thin}
+.toc a{flex:none; font-size:.82rem; font-weight:800; color:var(--ink); text-decoration:none; padding:5px 14px; border-radius:99px; border:1px solid var(--line); background:var(--card)}
+.toc a:hover,.toc a:focus-visible{border-color:var(--gold); color:var(--gold-light)}
+
+section.box{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:20px 22px; margin:14px 0; scroll-margin-top:64px}
+.sh{display:flex; gap:12px; align-items:center; margin-bottom:8px}
+.sh .n{flex:none; width:40px; height:40px; border-radius:13px; display:grid; place-items:center; background:var(--bc,rgba(245,199,106,.16)); color:var(--bt,var(--gold-light))}
+.sh .n svg{width:22px; height:22px}
+h2{font-size:1.1rem; margin:0; color:var(--gold)}
+.sh small{display:block; color:var(--muted); font-size:.78rem; font-weight:400; line-height:1.4}
 ul{margin:.2em 0; padding-inline-start:1.3em}
-li{margin:.15em 0}
+li{margin:.25em 0}
+li::marker{color:var(--teal)}
 p{margin:.35em 0}
-.muted{color:var(--muted); font-size:.92rem}
-code{font-family:inherit; background:rgba(255,255,255,.08); border-radius:6px; padding:0 .35em; direction:ltr; unicode-bidi:embed}
-.ctrl{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px}
-.btn{font:inherit; font-weight:800; min-height:44px; padding:8px 18px; border-radius:12px; cursor:pointer; border:1px solid rgba(245,199,106,.55); background:rgba(245,199,106,.14); color:var(--gold-light)}
+.muted{color:var(--muted); font-size:.9rem}
+code{font-family:inherit; background:rgba(255,255,255,.08); border-radius:6px; padding:0 .35em; direction:ltr; unicode-bidi:embed; font-size:.85em}
+a{color:var(--teal)}
+.note{display:flex; gap:10px; align-items:flex-start; margin-top:10px; padding:10px 14px; border-radius:14px; background:rgba(94,234,212,.08); border:1px solid rgba(94,234,212,.25); font-size:.88rem}
+
+/* جدول ارسال */
+.tbl{overflow-x:auto; margin-top:10px; border-radius:16px; border:1px solid var(--line)}
+.tbl:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+table{width:100%; border-collapse:collapse; font-size:.86rem; min-width:620px}
+th,td{padding:9px 12px; text-align:start; vertical-align:top; border-bottom:1px solid var(--line)}
+th{background:rgba(255,255,255,.06); color:var(--gold-light); font-size:.8rem}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink)}
+.tag{display:inline-block; font-size:.72rem; font-weight:800; padding:0 9px; border-radius:99px; white-space:nowrap}
+.tag.y{background:rgba(134,239,172,.14); color:#86efac}
+.tag.n{background:rgba(253,164,175,.14); color:#fda4af}
+.tag.m{background:rgba(253,230,138,.14); color:#fde68a}
+.nots{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:6px}
+.nots div{padding:12px; border-radius:16px; background:rgba(251,113,133,.07); border:1px solid rgba(251,113,133,.25); font-size:.88rem; text-align:center}
+.nots b{display:block; font-size:1.25rem; line-height:1.5; color:#fb7185; font-weight:900}
+
+/* کنترل‌ها */
+.ctrl-card{display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; padding:14px 16px; border-radius:18px; background:var(--card2); border:1px solid var(--line); margin-top:10px}
+.ctrl-card h3{margin:0; font-size:.98rem}
+.ctrl-card p{margin:2px 0 0; font-size:.84rem; color:var(--muted)}
+.switch{display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:6px 12px 6px 8px; border-radius:99px; cursor:pointer; font:inherit; font-weight:800; color:var(--ink); background:rgba(255,255,255,.06); border:1px solid var(--line)}
+.switch .tr{position:relative; width:52px; height:30px; border-radius:99px; background:#22c55e; transition:background .2s; flex:none}
+.switch .tr::after{content:''; position:absolute; top:3px; inset-inline-start:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.35); transition:inset-inline-start .2s}
+.switch[aria-pressed="false"] .tr::after{inset-inline-start:25px}
+.switch[aria-pressed="true"] .tr{background:#64748b}
+.switch:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.status{font-weight:800; padding:2px 12px; border-radius:99px; background:rgba(255,255,255,.08); font-size:.82rem}
+.status.off{color:#fca5a5} .status.on{color:#86efac}
+.btn{font:inherit; font-weight:800; min-height:44px; padding:8px 18px; border-radius:12px; cursor:pointer; border:1px solid rgba(245,199,106,.55); background:rgba(245,199,106,.14); color:var(--gold-light); display:inline-flex; align-items:center; gap:8px; justify-content:center}
 .btn:hover,.btn:focus-visible{background:rgba(245,199,106,.26)}
 .btn.alt{border-color:rgba(94,234,212,.45); background:rgba(94,234,212,.10); color:var(--teal)}
-.status{font-weight:800; padding:4px 12px; border-radius:99px; background:rgba(255,255,255,.08)}
-.status.off{color:#fca5a5} .status.on{color:#86efac}
-a{color:var(--teal)}
+.btn.alt:hover,.btn.alt:focus-visible{background:rgba(94,234,212,.2)}
+.btn.danger{border-color:rgba(251,113,133,.55); background:rgba(251,113,133,.12); color:#fecdd3}
+.btn.danger:hover,.btn.danger:focus-visible{background:rgba(251,113,133,.24)}
+.btn.sm{min-height:36px; padding:4px 12px; font-size:.8rem; border-radius:10px}
+.msg{min-height:1.6em; margin:8px 0 0; font-size:.88rem; font-weight:700; color:#86efac}
+.msg.err{color:#fda4af}
+
+/* داده‌های این دستگاه */
+.dv-sum{display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; margin-top:10px}
+.dv-ring{width:108px; height:108px; position:relative}
+.dv-ring svg{width:100%; height:100%; transform:rotate(-90deg)}
+.dv-ring .v{position:absolute; inset:0; display:grid; place-items:center; text-align:center; line-height:1.25; font-weight:800}
+.dv-ring .v small{display:block; font-size:.68rem; color:var(--muted); font-weight:400}
+.dv-bar{display:flex; height:14px; border-radius:99px; overflow:hidden; background:rgba(255,255,255,.07)}
+.dv-bar i{display:block; height:100%}
+.dv-legend{display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:8px; font-size:.8rem; color:var(--muted)}
+.dv-legend span::before{content:''; display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--c); margin-inline-end:5px; vertical-align:-1px}
+.dv-groups{display:grid; gap:8px; margin-top:14px}
+.dv-g{border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.035); overflow:hidden}
+.dv-g summary{display:grid; grid-template-columns:auto 1fr auto auto; gap:10px; align-items:center; padding:10px 14px; cursor:pointer; list-style:none}
+.dv-g summary::-webkit-details-marker{display:none}
+.dv-g summary::after{content:'›'; font-size:1.3rem; line-height:1; color:var(--muted); transition:transform .2s; transform:rotate(90deg)}
+.dv-g[open] summary::after{transform:rotate(-90deg)}
+.dv-g summary:focus-visible{outline:3px solid var(--gold); outline-offset:-3px; border-radius:16px}
+.dv-g .dot{width:12px; height:12px; border-radius:4px; background:var(--c)}
+.dv-g .t b{display:block; font-size:.92rem}
+.dv-g .t small{color:var(--muted); font-size:.76rem}
+.dv-g .sz{font-size:.8rem; font-weight:800; color:var(--muted); white-space:nowrap}
+.dv-g .in{padding:4px 14px 12px}
+.dv-keys{list-style:none; margin:0 0 8px; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.dv-keys li{margin:0; font-size:.74rem; padding:1px 8px; border-radius:8px; background:rgba(255,255,255,.07); direction:ltr; unicode-bidi:embed}
+.dv-keys li span{color:var(--muted); margin-inline-start:6px}
+.dv-empty{padding:18px; text-align:center; border:2px dashed var(--line); border-radius:16px; color:var(--muted)}
+.dv-act{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+.sr-only{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+dialog{border:1px solid rgba(251,113,133,.45); border-radius:22px; background:#1a1438; color:var(--ink); padding:22px; max-width:min(440px,92vw); box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(5,3,15,.7)}
+dialog h2{color:#fecdd3; margin-bottom:6px}
+dialog .row{display:flex; gap:10px; justify-content:flex-end; margin-top:16px; flex-wrap:wrap}
+
 footer{text-align:center; color:var(--muted); font-size:.85rem; margin-top:26px}
+
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr; text-align:center; justify-items:center; padding:22px 18px}
+  .hero .meta{justify-content:center}
+  .shield{width:110px; height:124px; order:-1}
+  .glance,.nots{grid-template-columns:1fr}
+  .ctrl-card{grid-template-columns:1fr}
+  .dv-g summary{grid-template-columns:auto 1fr auto}
+  .dv-g summary .sz{grid-column:2; grid-row:2}
+}
+@media (max-width:420px){
+  .dv-sum{grid-template-columns:1fr; justify-items:center}
+  .dv-sum>div:last-child{width:100%}
+  section.box{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  body{background:#fff; color:#111}
+  .toc,.top,.dv-act,.ctrl-card .switch,#forgetId,dialog,.shield{display:none!important}
+  .hero,section.box,.gl{background:#fff; border-color:#bbb; box-shadow:none; color:#111}
+  h1,h2,.gl h2{color:#111}
+  .hero p,.muted,.gl p{color:#333}
+}
 </style>
 </head>
 <body>
 <main class="wrap" id="main">
-  <header>
-    <span class="kicker">حکیمستان · شفافیت</span>
-    <h1>حریم خصوصی</h1>
-    <p>حکیمستان برای یادگیری ساخته شده، نه برای جمع‌کردن اطلاعات. این صفحه به زبان ساده می‌گوید چه چیزی روی دستگاه شما می‌ماند و چه چیزی فرستاده می‌شود.</p>
+  <div class="top">
+    <a class="brand" href="index.html"><i aria-hidden="true">✦</i>حکیمستان</a>
+    <a class="back" href="index.html">← بازگشت به لابی</a>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="kicker">حکیمستان · شفافیت</span>
+      <h1>حریم خصوصی</h1>
+      <p>حکیمستان برای یادگیری ساخته شده، نه برای جمع‌کردن اطلاعات. این صفحه به زبان ساده می‌گوید چه چیزی روی دستگاه شما می‌ماند، چه چیزی فرستاده می‌شود و چطور همه‌چیز را در دست خودتان نگه دارید.</p>
+      <div class="meta"><span class="chip">🗓️ آخرین بازبینی: آذر ۱۴۰۵</span><span class="chip">⏱️ خواندن: ۳ دقیقه</span><span class="chip">🚫 بدون تبلیغ و ردیاب</span></div>
+    </div>
+    <div class="shield" aria-hidden="true">
+      <svg viewBox="0 0 150 170">
+        <defs>
+          <linearGradient id="shG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+          <linearGradient id="shL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#f5b942"/></linearGradient>
+          <radialGradient id="shR"><stop offset="0" stop-color="#a78bfa" stop-opacity=".9"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle class="glow" cx="75" cy="85" r="76" fill="url(#shR)"/>
+        <path d="M75 8 L136 30 V82 C136 122 108 148 75 162 C42 148 14 122 14 82 V30 Z" fill="url(#shG)" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
+        <path d="M75 20 L125 38 V82 C125 114 103 136 75 149 C47 136 25 114 25 82 V38 Z" fill="rgba(13,10,31,.35)"/>
+        <g class="lock">
+          <path d="M58 78 V66 a17 17 0 0 1 34 0 V78" fill="none" stroke="#ffe7a3" stroke-width="7" stroke-linecap="round"/>
+          <rect x="48" y="76" width="54" height="44" rx="10" fill="url(#shL)"/>
+          <circle cx="75" cy="94" r="6" fill="#7c4a03"/><rect x="72" y="96" width="6" height="12" rx="3" fill="#7c4a03"/>
+        </g>
+      </svg>
+    </div>
   </header>
 
-  <section aria-labelledby="h-local">
-    <h2 id="h-local">۱) آنچه فقط روی دستگاه شما می‌ماند</h2>
+  <div class="glance">
+    <div class="gl c1"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><h2>بیشترِ داده‌ها روی دستگاه</h2><p>پیشرفت بازی‌ها، مرور هوشمند، گزارش خانواده و ابزارهای معلم در همین مرورگر می‌مانند.</p></div>
+    <div class="gl c2"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5H7z"/><path d="M12 15V10M9.8 12.2 12 10l2.2 2.2"/></svg></span><h2>کمی فرستاده می‌شود</h2><p>نتیجهٔ بازی برای پنل معلم و یک آمار بازدیدِ بی‌نام که می‌توانید خاموشش کنید.</p></div>
+    <div class="gl c3"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><h2>هرگز</h2><p>تبلیغ، ردیاب تبلیغاتی، فروش داده یا اجبار به ثبت‌نام و شماره تلفن.</p></div>
+  </div>
+
+  <nav class="toc" aria-label="فهرست این صفحه">
+    <a href="#s-local">📱 روی دستگاه</a><a href="#s-sent">☁️ فرستاده‌ها</a><a href="#s-not">🚫 انجام نمی‌دهیم</a><a href="#s-ctrl">🎛️ کنترل</a><a href="#s-data">🗂️ داده‌های این دستگاه</a><a href="#s-contact">✉️ پرسش</a>
+  </nav>
+
+  <section class="box" id="s-local" aria-labelledby="h-local">
+    <div class="sh" style="--bc:rgba(94,234,212,.14);--bt:#5eead4"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><h2 id="h-local">۱) آنچه فقط روی دستگاه شما می‌ماند<small>در حافظهٔ مرورگر همین دستگاه؛ به هیچ‌جا فرستاده نمی‌شود</small></h2></div>
     <ul>
       <li>پیشرفت بازی‌ها، ستاره‌ها، تنظیمات (تم، صدا، اندازهٔ نوشته) و نامی که در بازی می‌نویسید، در حافظهٔ مرورگر همین دستگاه ذخیره می‌شود.</li>
+      <li>کارت‌های «مرور هوشمند»، مهرهای چالش روزانه، «گذرنامهٔ یادگیری»، «گزارش خانواده» و پیامی که والدین برای فرزندشان می‌نویسند، فقط روی همین دستگاه ساخته و نگه‌داری می‌شوند.</li>
       <li>آزمون‌ها، طرح درس‌ها، لوح‌ها و یادداشت‌های ابزارهای معلم (آزمون‌ساز، طرح درس، لوح‌نگار، دفتر) هم روی همین دستگاه می‌مانند، مگر خودتان فایلی دانلود یا ارسال کنید.</li>
-      <li>برای پاک کردن همهٔ این‌ها کافی است «داده‌های سایت» حکیمستان را از تنظیمات مرورگر پاک کنید.</li>
+      <li>برای دیدن، پشتیبان‌گیری یا پاک کردن این داده‌ها از بخش <a href="#s-data">«داده‌های این دستگاه»</a> در پایین همین صفحه استفاده کنید؛ پاک کردن «داده‌های سایت» از تنظیمات مرورگر هم همین کار را می‌کند.</li>
     </ul>
   </section>
 
-  <section aria-labelledby="h-sent">
-    <h2 id="h-sent">۲) آنچه هنگام اتصال به اینترنت فرستاده می‌شود</h2>
+  <section class="box" id="s-sent" aria-labelledby="h-sent">
+    <div class="sh" style="--bc:rgba(251,191,36,.14);--bt:#fbbf24"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5H7z"/><path d="M12 15V10M9.8 12.2 12 10l2.2 2.2"/></svg></span><h2 id="h-sent">۲) آنچه هنگام اتصال به اینترنت فرستاده می‌شود<small>فقط همین موارد، فقط برای همین کارها</small></h2></div>
     <p>این داده‌ها به سرویس حکیمستان روی <b>Google Apps Script</b> (و جدول‌های Google Sheets پنل معلم) فرستاده می‌شود:</p>
     <ul>
       <li><b>آمار بازدید:</b> یک شناسهٔ تصادفی و بی‌نام (مثل <code>hk_ab12cd34e</code>) که روی دستگاه ساخته می‌شود، نام صفحه، نوع دستگاه (موبایل/تبلت/دسکتاپ)، نوع مرورگر و سیستم‌عامل، زبان مرورگر، منبع ورود (مستقیم، داخلی، گوگل، ایتا، شاد یا سایر) و اینکه بازدید اول است یا نه. نام، شماره یا نشانی دقیق اینترنتی در این آمار نوشته نمی‌شود.</li>
-      <li><b>نتیجهٔ بازی‌ها برای پنل معلم:</b> نامی که دانش‌آموز در بازی نوشته، نام بازی و مرحله، امتیاز، ستاره، مدت بازی و کامل شدن یا نشدن. معلم این نتایج را در پنل معلم می‌بیند.</li>
+      <li><b>نتیجهٔ بازی‌ها برای پنل معلم:</b> نامی که دانش‌آموز در بازی نوشته، نام بازی و مرحله، امتیاز، ستاره، مدت بازی و کامل شدن یا نشدن (جلسه‌های مرور هوشمند هم مثل یک بازی ثبت می‌شوند). معلم این نتایج را در پنل معلم می‌بیند.</li>
       <li><b>پیام‌رسان و بازی‌های آنلاین:</b> پیام‌ها، نام نمایشی و حرکت‌های بازی برای رساندن به دیگر شرکت‌کنندگان فرستاده می‌شود. تصویرهایی که در پیام‌رسان می‌فرستید در سرویس <b>imgbb</b> بارگذاری می‌شوند.</li>
       <li><b>آزمون آنلاین:</b> نتیجهٔ آزمون خودکار فرستاده نمی‌شود؛ دانش‌آموز فایل نتیجه را دانلود می‌کند و خودش برای دبیر می‌فرستد.</li>
     </ul>
+    <div class="tbl" tabindex="0" role="region" aria-label="جدول خلاصهٔ داده‌های فرستاده‌شده">
+      <table>
+        <caption class="sr-only">چه داده‌ای، به کجا، برای چه و آیا می‌توان خاموشش کرد</caption>
+        <thead><tr><th scope="col">داده</th><th scope="col">به کجا</th><th scope="col">برای چه</th><th scope="col">نام دانش‌آموز؟</th><th scope="col">قابل خاموش‌کردن؟</th></tr></thead>
+        <tbody>
+          <tr><td><b>آمار بازدید</b></td><td>Google Apps Script</td><td>دانستن اینکه کدام صفحه‌ها به کار می‌آیند</td><td><span class="tag y">ندارد</span></td><td><span class="tag y">بله، در بخش کنترل</span></td></tr>
+          <tr><td><b>نتیجهٔ بازی و مرور</b></td><td>Google Sheets پنل معلم</td><td>دیدن پیشرفت کلاس به‌دست معلم</td><td><span class="tag m">نامی که خودش نوشته</span></td><td><span class="tag m">با ننوشتن نام</span></td></tr>
+          <tr><td><b>پیام و حرکت‌های آنلاین</b></td><td>Google Apps Script، imgbb</td><td>رساندن پیام و حرکت به هم‌بازی‌ها</td><td><span class="tag m">نام نمایشی</span></td><td><span class="tag m">با بازی نکردن آنلاین</span></td></tr>
+          <tr><td><b>گزارش خانواده، مرور، گذرنامه</b></td><td>هیچ‌جا</td><td>—</td><td><span class="tag y">روی دستگاه</span></td><td><span class="tag y">فرستاده نمی‌شود</span></td></tr>
+          <tr><td><b>آزمون آنلاین</b></td><td>هیچ‌جا (فایل را خودتان می‌فرستید)</td><td>—</td><td><span class="tag y">در دست شما</span></td><td><span class="tag y">فرستاده نمی‌شود</span></td></tr>
+        </tbody>
+      </table>
+    </div>
     <p class="muted">Google و imgbb به‌عنوان میزبان ممکن است اطلاعات فنی (مانند نشانی اینترنتی) را طبق سیاست‌های خودشان ثبت کنند.</p>
   </section>
 
-  <section aria-labelledby="h-not">
-    <h2 id="h-not">۳) آنچه انجام نمی‌دهیم</h2>
+  <section class="box" id="s-not" aria-labelledby="h-not">
+    <div class="sh" style="--bc:rgba(251,113,133,.14);--bt:#fb7185"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><h2 id="h-not">۳) آنچه انجام نمی‌دهیم<small>تعهد حکیمستان به دانش‌آموزان و خانواده‌ها</small></h2></div>
+    <div class="nots" aria-hidden="true"><div><b>صفر</b>تبلیغ و ردیاب</div><div><b>صفر</b>فروش داده</div><div><b>صفر</b>ثبت‌نام اجباری</div></div>
     <ul>
       <li>تبلیغ، ابزار ردیابی شرکت‌های تبلیغاتی یا کوکی‌های بازاریابی نداریم.</li>
       <li>داده‌ها فروخته یا با کسی برای تبلیغات به اشتراک گذاشته نمی‌شود.</li>
       <li>برای استفاده از بازی‌ها نیازی به ثبت‌نام، شماره تلفن یا ایمیل نیست.</li>
     </ul>
-    <p class="muted">پیشنهاد به معلمان: از دانش‌آموزان بخواهید فقط نام کوچک یا نام مستعار بنویسند.</p>
+    <p class="note"><span aria-hidden="true">💡</span><span>پیشنهاد به معلمان: از دانش‌آموزان بخواهید فقط نام کوچک یا نام مستعار بنویسند.</span></p>
   </section>
 
-  <section aria-labelledby="h-ctrl">
-    <h2 id="h-ctrl">۴) کنترل در دست شماست</h2>
+  <section class="box" id="s-ctrl" aria-labelledby="h-ctrl">
+    <div class="sh" style="--bc:rgba(167,139,250,.16);--bt:#c4b5fd"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span><h2 id="h-ctrl">۴) کنترل در دست شماست<small>تنظیم‌ها فقط روی همین دستگاه اثر دارند</small></h2></div>
     <p>می‌توانید ارسال <b>آمار بازدید</b> را روی همین دستگاه خاموش کنید. بازی‌ها و نتایج پنل معلم مثل قبل کار می‌کنند.</p>
-    <div class="ctrl">
-      <span>وضعیت آمار بازدید: <span class="status" id="statsStatus" aria-live="polite">…</span></span>
-      <button type="button" class="btn" id="statsToggle">…</button>
+    <div class="ctrl-card">
+      <div><h3>📊 آمار بازدید بی‌نام <span class="status" id="statsStatus" aria-live="polite">…</span></h3><p>شناسهٔ تصادفی، نام صفحه و نوع دستگاه؛ بدون نام و شماره.</p></div>
+      <button type="button" class="switch" id="statsToggle" aria-pressed="false"><span class="tr" aria-hidden="true"></span><span id="statsLabel">…</span></button>
+    </div>
+    <div class="ctrl-card">
+      <div><h3>🪪 شناسهٔ بی‌نام این دستگاه</h3><p>با پاک کردنش، دستگاه شما برای آمار مثل یک دستگاه تازه دیده می‌شود. <span id="uidInfo"></span></p></div>
       <button type="button" class="btn alt" id="forgetId">پاک کردن شناسهٔ بی‌نام این دستگاه</button>
     </div>
-    <p class="muted" id="forgetMsg" aria-live="polite"></p>
+    <p class="msg" id="forgetMsg" aria-live="polite"></p>
   </section>
 
-  <section aria-labelledby="h-contact">
-    <h2 id="h-contact">۵) پرسش و درخواست</h2>
+  <section class="box" id="s-data" aria-labelledby="h-data">
+    <div class="sh" style="--bc:rgba(94,234,212,.14);--bt:#5eead4"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></span><h2 id="h-data">۵) داده‌های این دستگاه<small>ببینید چه چیزی ذخیره شده، پشتیبان بگیرید یا پاک کنید</small></h2></div>
+    <p class="muted">فقط <b>نام</b> و <b>اندازهٔ</b> هر بخش نمایش داده می‌شود، نه محتوای آن. پشتیبان یک فایل روی دستگاه خودتان است و به جایی فرستاده نمی‌شود؛ با آن می‌توانید پیشرفت را به مرورگر یا دستگاه دیگری ببرید.</p>
+    <div id="dvBody" aria-live="polite"></div>
+    <div class="dv-act">
+      <button type="button" class="btn alt" id="dvExport">⬇️ دانلود پشتیبان</button>
+      <button type="button" class="btn" id="dvImportBtn">⬆️ بازگردانی از پشتیبان</button>
+      <input type="file" id="dvImport" accept=".json,application/json" class="sr-only" tabindex="-1" aria-hidden="true">
+      <button type="button" class="btn danger" id="dvClear">🗑️ پاک کردن همهٔ داده‌ها</button>
+    </div>
+    <p class="msg" id="dvMsg" role="status"></p>
+  </section>
+
+  <section class="box" id="s-contact" aria-labelledby="h-contact">
+    <div class="sh" style="--bc:rgba(245,199,106,.16);--bt:#ffd98a"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h2 id="h-contact">۶) پرسش و درخواست</h2></div>
     <p>اگر می‌خواهید نتیجه‌ای از پنل معلم حذف شود، به معلم کلاس یا طراح حکیمستان بگویید.</p>
   </section>
 
@@ -115,32 +314,156 @@ footer{text-align:center; color:var(--muted); font-size:.85rem; margin-top:26px}
   </footer>
 </main>
 
+<dialog id="cfm" aria-labelledby="cfmT" aria-describedby="cfmD">
+  <h2 id="cfmT">مطمئنید؟</h2>
+  <p id="cfmD"></p>
+  <div class="row"><button type="button" class="btn" id="cfmNo">نه، منصرف شدم</button><button type="button" class="btn danger" id="cfmYes">بله، انجام بده</button></div>
+</dialog>
+
 <script>
 (function () {
   var KEY = 'hk_no_stats';
-  var st = document.getElementById('statsStatus');
-  var tg = document.getElementById('statsToggle');
-  var fg = document.getElementById('forgetId');
-  var msg = document.getElementById('forgetMsg');
+  var $ = function (id) { return document.getElementById(id); };
+  var st = $('statsStatus'), tg = $('statsToggle'), fg = $('forgetId'), msg = $('forgetMsg');
+  var FA = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(x) { return String(x).replace(/\d/g, function (d) { return FA[d]; }).replace(/\./g, '٫'); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function render() {
     var off = get(KEY) === '1';
     st.textContent = off ? 'خاموش' : 'روشن';
     st.className = 'status ' + (off ? 'off' : 'on');
-    tg.textContent = off ? 'روشن کردن آمار بازدید' : 'خاموش کردن آمار بازدید';
+    $('statsLabel').textContent = off ? 'روشن کردن آمار بازدید' : 'خاموش کردن آمار بازدید';
     tg.setAttribute('aria-pressed', String(off));
+    var uid = get('hk_uid');
+    $('uidInfo').textContent = uid ? 'شناسهٔ فعلی: ' + uid.slice(0, 6) + '…' : 'فعلاً شناسه‌ای ساخته نشده است.';
   }
   tg.addEventListener('click', function () {
     try {
       if (get(KEY) === '1') localStorage.removeItem(KEY); else localStorage.setItem(KEY, '1');
-    } catch (e) { msg.textContent = 'مرورگر اجازهٔ ذخیره نمی‌دهد.'; }
-    render();
+      msg.className = 'msg'; msg.textContent = get(KEY) === '1' ? 'آمار بازدید روی این دستگاه خاموش شد.' : 'آمار بازدید دوباره روشن شد.';
+    } catch (e) { msg.className = 'msg err'; msg.textContent = 'مرورگر اجازهٔ ذخیره نمی‌دهد.'; }
+    render(); renderData();
   });
   fg.addEventListener('click', function () {
     try { localStorage.removeItem('hk_uid'); localStorage.removeItem('hakim.decimals.v1.visitor'); } catch (e) {}
-    msg.textContent = 'شناسهٔ بی‌نام این دستگاه پاک شد.';
+    msg.className = 'msg'; msg.textContent = 'شناسهٔ بی‌نام این دستگاه پاک شد.';
+    render(); renderData();
   });
-  render();
+
+  /* ── داده‌های این دستگاه ── */
+  var GROUPS = [
+    { id: 'id', name: 'شناسه و آمار', desc: 'شناسهٔ بی‌نام و تنظیم آمار بازدید', c: '#fbbf24', re: /^hk_uid$|^hk_no_stats$|visitor/i },
+    { id: 'name', name: 'نام دانش‌آموز', desc: 'نامی که در بازی‌ها نوشته شده', c: '#f472b6', re: /student_?name|studentName/i },
+    { id: 'family', name: 'مرور، گذرنامه و خانواده', desc: 'کارت‌های مرور، مهرها، تاریخچهٔ جلسه‌ها و پیام خانواده', c: '#5eead4', re: /^hakim_(review|daily|family|local_progress)/ },
+    { id: 'teacher', name: 'ابزارهای معلم', desc: 'آزمون‌ساز، طرح درس، لوح‌نگار، دفتر و استودیو', c: '#60a5fa', re: /teacher|daftar|lohnegar|azmoon|quiz|tarh|darsgah|studio|hqf|exam|workspace/i },
+    { id: 'settings', name: 'تنظیمات و ظاهر', desc: 'تم، صدا، دسترس‌پذیری', c: '#c4b5fd', re: /theme|sfx|a11y|font|sound|music|mute|setting|contrast|motion/i },
+    { id: 'games', name: 'پیشرفت بازی‌ها', desc: 'مرحله‌ها، ستاره‌ها، رکوردها و ذخیرهٔ بازی‌ها', c: '#34d399', re: /./ }
+  ];
+  function allKeys() { var out = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k != null) out.push(k); } } catch (e) { /* */ } return out.sort(); }
+  function sizeOf(k) { var v = get(k) || ''; return (k.length + v.length) * 2; }
+  function kb(b) { return b < 1024 ? fa(b) + ' بایت' : b < 1048576 ? fa((b / 1024).toFixed(b < 10240 ? 1 : 0)) + ' کیلوبایت' : fa((b / 1048576).toFixed(2)) + ' مگابایت'; }
+  function groupOf(k) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].re.test(k)) return GROUPS[i]; return GROUPS[GROUPS.length - 1]; }
+  function collect() {
+    var by = {}, total = 0;
+    GROUPS.forEach(function (g) { by[g.id] = { g: g, keys: [], size: 0 }; });
+    allKeys().forEach(function (k) { var g = groupOf(k), s = sizeOf(k); by[g.id].keys.push({ k: k, s: s }); by[g.id].size += s; total += s; });
+    return { by: by, total: total };
+  }
+  function renderData() {
+    var D = collect(), body = $('dvBody'), QUOTA = 5 * 1048576;
+    var used = GROUPS.filter(function (g) { return D.by[g.id].keys.length; });
+    if (!used.length) { body.innerHTML = '<div class="dv-empty">🌱 هیچ داده‌ای از حکیمستان روی این دستگاه ذخیره نشده است.</div>'; $('dvClear').disabled = true; $('dvExport').disabled = true; return; }
+    $('dvClear').disabled = false; $('dvExport').disabled = false;
+    var pct = Math.min(100, D.total / QUOTA * 100), C = 2 * Math.PI * 44;
+    var nKeys = used.reduce(function (a, g) { return a + D.by[g.id].keys.length; }, 0);
+    var h = '<div class="dv-sum"><div class="dv-ring" role="img" aria-label="' + esc('حدود ' + kb(D.total) + ' از نزدیک ۵ مگابایت جای مرورگر') + '"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9"/><circle cx="50" cy="50" r="44" fill="none" stroke="#5eead4" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - Math.max(pct, 1.5) / 100)).toFixed(1) + '"/></svg><span class="v" aria-hidden="true"><span>' + kb(D.total).replace(' ', '<small>') + '</small></span></span></div>' +
+      '<div><p style="margin:0 0 6px"><b>' + fa(nKeys) + '</b> مورد ذخیره‌شده در <b>' + fa(used.length) + '</b> دسته — حدود <b>' + (pct < 1 ? 'کمتر از ۱' : fa(Math.round(pct))) + '٪</b> از جای مرورگر.</p>' +
+      '<div class="dv-bar" aria-hidden="true">' + used.map(function (g) { return '<i style="background:' + g.c + ';width:' + Math.max(1.5, 100 * D.by[g.id].size / D.total).toFixed(1) + '%"></i>'; }).join('') + '</div>' +
+      '<div class="dv-legend" aria-hidden="true">' + used.map(function (g) { return '<span style="--c:' + g.c + '">' + g.name + '</span>'; }).join('') + '</div></div></div>';
+    h += '<div class="dv-groups">' + used.map(function (g) {
+      var G = D.by[g.id], keys = G.keys.slice().sort(function (a, b) { return b.s - a.s; });
+      return '<details class="dv-g" style="--c:' + g.c + '"><summary><span class="dot" aria-hidden="true"></span><span class="t"><b>' + g.name + '</b><small>' + g.desc + ' — ' + fa(G.keys.length) + ' مورد</small></span><span class="sz">' + kb(G.size) + '</span></summary>' +
+        '<div class="in"><ul class="dv-keys" aria-label="نام موردهای ذخیره‌شده">' + keys.slice(0, 40).map(function (x) { return '<li>' + esc(x.k) + '<span>' + esc(kb(x.s)) + '</span></li>'; }).join('') + (keys.length > 40 ? '<li>+' + fa(keys.length - 40) + '</li>' : '') + '</ul>' +
+        '<button type="button" class="btn danger sm" data-clear="' + g.id + '">پاک کردن «' + g.name + '»</button></div></details>';
+    }).join('') + '</div>';
+    var open = {}; Array.prototype.forEach.call(body.querySelectorAll('details[open] [data-clear]'), function (b) { open[b.getAttribute('data-clear')] = 1; });
+    body.innerHTML = h;
+    Array.prototype.forEach.call(body.querySelectorAll('[data-clear]'), function (b) { if (open[b.getAttribute('data-clear')]) b.closest('details').open = true; });
+  }
+  var dvMsg = $('dvMsg');
+  function say(t, err) { dvMsg.className = 'msg' + (err ? ' err' : ''); dvMsg.textContent = t; }
+
+  var dlg = $('cfm'), pending = null, lastFocus = null;
+  function confirmBox(text, yes, cb) {
+    if (!dlg || typeof dlg.showModal !== 'function') { if (window.confirm(text)) cb(); return; }
+    $('cfmD').textContent = text; $('cfmYes').textContent = yes; pending = cb; lastFocus = document.activeElement;
+    dlg.showModal(); $('cfmNo').focus();
+  }
+  function closeDlg() { try { dlg.close(); } catch (e) { /* */ } if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  if (dlg) {
+    $('cfmNo').addEventListener('click', function () { pending = null; closeDlg(); });
+    $('cfmYes').addEventListener('click', function () { var f = pending; pending = null; closeDlg(); if (f) f(); });
+    dlg.addEventListener('cancel', function () { pending = null; });
+  }
+
+  function removeKeys(keys) {
+    var keepNoStats = get(KEY) === '1', n = 0;
+    keys.forEach(function (k) { try { localStorage.removeItem(k); n++; } catch (e) { /* */ } });
+    if (keepNoStats) try { localStorage.setItem(KEY, '1'); } catch (e) { /* */ }
+    return n;
+  }
+  $('dvBody').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-clear]'); if (!b) return;
+    var id = b.getAttribute('data-clear'), D = collect(), G = D.by[id]; if (!G) return;
+    confirmBox('همهٔ «' + G.g.name + '» (' + fa(G.keys.length) + ' مورد) از این دستگاه پاک شود؟ این کار برگشت‌پذیر نیست؛ اگر لازم دارید، اول «دانلود پشتیبان» را بزنید.', 'بله، پاک کن', function () {
+      var n = removeKeys(G.keys.map(function (x) { return x.k; }));
+      say('✓ ' + fa(n) + ' مورد از «' + G.g.name + '» پاک شد.'); render(); renderData();
+    });
+  });
+  $('dvClear').addEventListener('click', function () {
+    var keys = allKeys();
+    confirmBox('همهٔ داده‌های حکیمستان روی این دستگاه (' + fa(keys.length) + ' مورد: پیشرفت بازی‌ها، مرور، نام، ابزارهای معلم و تنظیمات) پاک شود؟ این کار برگشت‌پذیر نیست. اگر آمار بازدید را خاموش کرده‌اید، خاموش می‌ماند.', 'بله، همه را پاک کن', function () {
+      var n = removeKeys(keys);
+      try { sessionStorage.clear(); } catch (e) { /* */ }
+      say('✓ ' + fa(n) + ' مورد پاک شد. حکیمستان روی این دستگاه از نو شروع می‌شود.'); render(); renderData();
+    });
+  });
+
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  $('dvExport').addEventListener('click', function () {
+    var data = {}; allKeys().forEach(function (k) { var v = get(k); if (v != null) data[k] = v; });
+    var file = { app: 'hakimestan', kind: 'local-backup', v: 1, at: new Date().toISOString(), host: location.host, count: Object.keys(data).length, data: data };
+    try {
+      var blob = new Blob([JSON.stringify(file, null, 1)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'hakimestan-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      say('✓ فایل پشتیبان با ' + fa(file.count) + ' مورد دانلود شد. آن را مثل یک فایل شخصی نگه دارید.');
+    } catch (e) { say('دانلود پشتیبان در این مرورگر ممکن نشد.', true); }
+  });
+  $('dvImportBtn').addEventListener('click', function () { $('dvImport').value = ''; $('dvImport').click(); });
+  $('dvImport').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    if (f.size > 6 * 1048576) { say('این فایل بیش از اندازه بزرگ است.', true); return; }
+    var rd = new FileReader();
+    rd.onload = function () {
+      var obj = null; try { obj = JSON.parse(String(rd.result || '')); } catch (e) { obj = null; }
+      if (!obj || obj.app !== 'hakimestan' || obj.kind !== 'local-backup' || !obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) { say('این فایل، پشتیبان حکیمستان نیست.', true); return; }
+      var keys = Object.keys(obj.data).filter(function (k) { return typeof obj.data[k] === 'string' && k.length < 200; });
+      if (!keys.length) { say('در این فایل داده‌ای برای بازگردانی نیست.', true); return; }
+      confirmBox(fa(keys.length) + ' مورد از پشتیبانِ ' + (obj.at ? new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(obj.at)) : 'بی‌تاریخ') + ' بازگردانی شود؟ موردهای هم‌نام روی این دستگاه جایگزین می‌شوند.', 'بله، بازگردانی کن', function () {
+        var n = 0, fail = 0;
+        keys.forEach(function (k) { try { localStorage.setItem(k, obj.data[k]); n++; } catch (e) { fail++; } });
+        say(fail ? fa(n) + ' مورد بازگردانی شد و ' + fa(fail) + ' مورد جا نشد.' : '✓ ' + fa(n) + ' مورد بازگردانی شد. بازی‌ها از همان‌جا ادامه می‌یابند.', !!fail);
+        render(); renderData();
+      });
+    };
+    rd.onerror = function () { say('خواندن فایل ممکن نشد.', true); };
+    rd.readAsText(f);
+  });
+  window.addEventListener('storage', function () { render(); renderData(); });
+  render(); renderData();
+  window.PrivacyApp = { renderData: renderData, collect: collect, groupOf: function (k) { return groupOf(k).id; } };
 })();
 </script>
 <!-- hakim-core:start -->
