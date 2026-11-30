@@ -104,8 +104,23 @@ const BASE = 'http://localhost:8000/';
     await page.focus('[data-rc="minshawi"]'); await page.keyboard.press('ArrowLeft');
     assert.equal(await page.evaluate(() => window.BaghApp.getState().reciter), 'abdulbaset', 'arrow keys move between reciters');
 
+    // ۶ب) خواندن روزانهٔ قرآن (اعراف ۱–۷، با سطر بسم‌الله) و قرآن در تابستان: هر آیه صدای خودش را دارد
+    await page.evaluate(() => { const L = window.BaghData.lessons[1]; window.BaghApp.openLesson(1, window.BaghApp.actsOf(L).indexOf('daily')); });
+    await page.waitForSelector('.bg-lines li[data-i] [data-say]');
+    const dl = await page.$$eval('.bg-lines li[data-i]', (x) => x.length);
+    assert.equal(dl, 8, 'Araf 1–7 plus the basmala line');
+    await page.click('.bg-lines li[data-i="0"] [data-say]');
+    assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/abdulbaset/L01-0.mp3', 'basmala line reuses the lesson-1 basmala recitation');
+    await page.click('.bg-lines li[data-i="1"] [data-say]');
+    assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/abdulbaset/L02-d0.mp3', 'verse 1 of the daily reading');
+    await page.evaluate(() => window.BaghApp.renderSummer(1));
+    await page.waitForSelector('.bg-lines li[data-i] [data-say]');
+    assert.equal(await page.$$eval('.bg-lines li[data-i]', (x) => x.length), 20, 'Infitar: basmala + 19 verses');
+    await page.click('.bg-lines li[data-i="19"] [data-say]');
+    assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/abdulbaset/S2-18.mp3');
+
     // ۷) فایل‌های صوتی واقعاً سرو می‌شوند
-    for (const f of ['afasy/L01-0', 'husary/L02-1', 'minshawi/L07-3', 'abdulbaset/L12-m']) {
+    for (const f of ['afasy/L01-0', 'husary/L02-1', 'minshawi/L07-3', 'abdulbaset/L12-m', 'afasy/L01-d3', 'husary/S1-21', 'minshawi/S3-24']) {
       const r = await page.evaluate(async (u) => { const x = await fetch(u); return [x.status, (await x.arrayBuffer()).byteLength]; }, '/games/quran5-bagh/audio/' + f + '.mp3');
       assert.equal(r[0], 200); assert.ok(r[1] > 15000, f + ' size');
     }

@@ -92,8 +92,8 @@
 
   /* ───────── خانه: نقشهٔ سفر ───────── */
   function vanSvg(flip) {
-    const wheel = (x) => `<g transform="translate(${x} 8)"><g class="mh-wheel"><circle r="7.5" fill="#2b2b2b"/><circle r="3.6" fill="#d9d9d9"/><path d="M-3.6 0 H3.6 M0 -3.6 V3.6" stroke="#777" stroke-width="1.4"/></g></g>`;
-    return `<g transform="scale(${flip ? -1 : 1} 1)"><g class="mh-van"><circle class="mh-puff" cx="-36" cy="4" r="4" fill="#cfd8dc"/><circle class="mh-puff" style="animation-delay:-.7s" cx="-36" cy="4" r="3" fill="#cfd8dc"/>
+    const wheel = (x) => `<g transform="translate(${x} 8)"><g class="mh-wh"><circle r="7.5" fill="#2b2b2b"/><circle r="3.6" fill="#d9d9d9"/><path d="M-3.6 0 H3.6 M0 -3.6 V3.6" stroke="#777" stroke-width="1.4"/></g></g>`;
+    return `<g class="mh-vflip" transform="scale(${flip ? -1 : 1} 1)"><g class="mh-van"><circle class="mh-puff" cx="-36" cy="4" r="4" fill="#cfd8dc"/><circle class="mh-puff" style="animation-delay:-.7s" cx="-36" cy="4" r="3" fill="#cfd8dc"/>
       <ellipse cx="0" cy="16" rx="30" ry="4" fill="#000" opacity=".15"/>
       <path d="M-32 6 V-14 Q-32 -26 -20 -26 H18 Q26 -26 30 -16 L33 -6 V6z" fill="#ffca28" stroke="#8d6e00" stroke-width="2"/>
       <path d="M-32 -2 H33" stroke="#ff8f00" stroke-width="3"/><path d="M-26 -24 Q0 -30 20 -24" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/>
@@ -105,16 +105,11 @@
   }
   function mapHtml() {
     const pts = ART.roadPoints(D.stops.length), ni = nextIdx();
-    const d = 'M' + pts.map((p) => p[0] + ' ' + p[1]).join(' L');
-    const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
-    const tot = seg.reduce((a, b) => a + b, 0);
-    const frac = (k) => seg.slice(0, k).reduce((a, b) => a + b, 0) / tot;
+    const d = ART.smoothPath(pts);
     const from = Math.max(0, Math.min(ni, profile.lastAt >= 0 ? profile.lastAt : ni));
-    const fx = frac(from), tx = frac(ni);
-    const vflip = Math.floor(ni / 6) % 2 === 0; // ردیف‌های زوج نقشه از راست به چپ می‌روند؛ ون رو به مسیر باشد
-    const motion = reduceMotion() || fx === tx
-      ? `<g transform="translate(${pts[ni][0]} ${pts[ni][1] - 62})">${vanSvg(vflip)}</g>`
-      : `<g>${vanSvg(vflip)}<animateMotion path="${d}" keyPoints="${fx.toFixed(4)};${tx.toFixed(4)}" keyTimes="0;1" calcMode="linear" dur="2.6s" begin="0.4s" fill="freeze"/><set attributeName="transform" to="translate(0 -62)"/></g>`;
+    // ون با جاوااسکریپت روی همین جادهٔ منحنی رانده می‌شود (driveVan)؛ اینجا فقط در ایستگاه شروع گذاشته می‌شود
+    const vflip = from < ni ? Math.floor(from / 6) % 2 === 0 : Math.floor(ni / 6) % 2 === 0;
+    const motion = `<g id="mhVan" data-from="${from}" data-to="${ni}" transform="translate(${pts[from][0]} ${pts[from][1] - 54})"><g class="mh-vtilt">${vanSvg(vflip)}</g></g>`;
     profile.lastAt = ni; save(true);
     // تزئین زندهٔ نقشه: ابرهای روان، درخت‌های تاب‌خور، برکه با موج، گل‌ها و پرنده‌ها
     const flowers = [[210, 170], [228, 182], [470, 318], [486, 330], [120, 446], [530, 448], [600, 300]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="4.5" fill="${['#ec407a', '#ffd54f', '#ab47bc', '#ff7043'][i % 4]}"/><circle cx="${x}" cy="${y}" r="1.6" fill="#fff8e1"/>`).join('');
@@ -128,8 +123,8 @@
         <rect width="640" height="470" rx="18" fill="url(#mhMeadow)"/>${deco}
         <path d="${d}" fill="none" stroke="#c9a46a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="${d}" fill="none" stroke="#e8cf9a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="12 12" opacity=".9"/>
-        <path d="${d}" fill="none" stroke="#f4b400" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${(frac(Math.max(0, doneCount())) * tot).toFixed(1)} 4000" opacity=".9" class="mh-progress"/>
+        <path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="12 12" opacity=".9" id="mhRoad"/>
+        <path d="${d}" fill="none" stroke="#f4b400" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 4000" opacity=".9" class="mh-progress" id="mhProg" data-done="${doneCount()}"/>
         ${motion}
       </svg>
       ${D.stops.map((s, i) => {
@@ -140,11 +135,80 @@
       <div class="mh-legend" aria-label="حوزه‌های کتاب">${Object.values(D.areas).map((a) => `<span><i style="background:${a.color}"></i>${esc(a.name)}</span>`).join('')}</div>
     </section>`;
   }
+  // رانندگی دقیق ون: طول جاده تا هر ایستگاه اندازه گرفته می‌شود، ون با شتاب نرم (ease-in-out) راه می‌افتد و ترمز می‌کند،
+  // در پیچ‌ها هم‌جهت جاده کج می‌شود، چرخ‌ها به اندازهٔ مسافتِ واقعی می‌چرخند و در مقصد با یک پرش کوچک بالای ایستگاه می‌نشیند.
+  let vanRaf = 0;
+  function driveVan() {
+    cancelAnimationFrame(vanRaf);
+    const road = $('mhRoad'), van = $('mhVan'), prog = $('mhProg');
+    if (!road || !van || !road.getTotalLength) return;
+    const pts = ART.roadPoints(D.stops.length), total = road.getTotalLength();
+    // طول کمان تا هر ایستگاه (منحنی دقیقاً از ایستگاه‌ها می‌گذرد؛ نزدیک‌ترین نقطه را با نمونه‌برداری ۱ واحدی پیدا می‌کنیم)
+    const L = [0]; let l = 0;
+    for (let i = 1; i < pts.length; i++) {
+      let best = Infinity, at = l;
+      for (let x = l; x <= Math.min(total, l + 260); x += 1) { const q = road.getPointAtLength(x), dd = (q.x - pts[i][0]) ** 2 + (q.y - pts[i][1]) ** 2; if (dd < best) { best = dd; at = x; } }
+      L.push(at); l = at;
+    }
+    const done = Number(prog.getAttribute('data-done')) || 0;
+    prog.setAttribute('stroke-dasharray', (done >= pts.length ? total : L[Math.min(done, pts.length - 1)]).toFixed(1) + ' ' + Math.ceil(total + 10));
+    const from = Number(van.getAttribute('data-from')), to = Number(van.getAttribute('data-to'));
+    const flip = van.querySelector('.mh-vflip'), tilt = van.querySelector('.mh-vtilt'), body = van.querySelector('.mh-van'), wheels = van.querySelectorAll('.mh-wh');
+    const place = (len, lift, ang, dir) => {
+      const q = road.getPointAtLength(len);
+      van.setAttribute('transform', `translate(${q.x.toFixed(2)} ${(q.y - lift).toFixed(2)})`);
+      tilt.setAttribute('transform', `rotate(${ang.toFixed(2)})`);
+      if (dir) flip.setAttribute('transform', `scale(${dir < 0 ? -1 : 1} 1)`);
+      const spin = ((len / 7.5) * 180 / Math.PI) * (dir < 0 ? -1 : 1);
+      wheels.forEach((w) => w.setAttribute('transform', `rotate(${spin.toFixed(1)})`));
+    };
+    if (reduceMotion() || from === to) { place(L[to], 54, 0, 0); return; }
+    const a = L[from], b = L[to], dist = b - a, dur = Math.max(1300, Math.min(4200, 700 + dist * 2.4));
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    let t0 = 0, ang = 0;
+    body.classList.add('moving');
+    const lift0 = 54, liftRoad = 16;
+    const frame = (now) => {
+      if (!van.isConnected) return;
+      if (!t0) t0 = now;
+      const e = Math.min(1, (now - t0) / (dur + 700));
+      // ۰ تا ۱۸٪: از بالای ایستگاه پایین می‌آید روی جاده؛ ۱۸ تا ۸۵٪: رانندگی؛ ۸۵ تا ۱۰۰٪: پرش و نشستن بالای ایستگاه مقصد
+      const k1 = 0.16, k2 = 0.84;
+      let len, lift;
+      if (e < k1) { const u = ease(e / k1); len = a; lift = lift0 + (liftRoad - lift0) * u; }
+      else if (e < k2) { len = a + dist * ease((e - k1) / (k2 - k1)); lift = liftRoad; }
+      else { const u = (e - k2) / (1 - k2); len = b; lift = liftRoad + (lift0 - liftRoad) * (1 - Math.pow(1 - u, 3)) + Math.sin(u * Math.PI) * 16; }
+      const q1 = road.getPointAtLength(Math.max(0, len - 2)), q2 = road.getPointAtLength(Math.min(total, len + 2));
+      const dx = q2.x - q1.x, dy = q2.y - q1.y, dir = Math.abs(dx) > 0.15 ? Math.sign(dx) : 0;
+      let target = Math.atan2(dy, Math.abs(dx) < 0.001 ? 0.001 : Math.abs(dx)) * 180 / Math.PI * (dir < 0 ? -1 : 1);
+      target = Math.max(-28, Math.min(28, target)) * (e < k1 || e >= k2 ? 0 : 1);
+      ang += (target - ang) * 0.18; // نرم شدن کج‌شدن در پیچ
+      place(len, lift, ang, dir);
+      if (e < 1) vanRaf = requestAnimationFrame(frame);
+      else { body.classList.remove('moving'); place(b, lift0, 0, 0); body.classList.add('arrived'); const st = main.querySelector(`.mh-stop[data-open="${to}"]`); st && st.classList.add('arrive'); }
+    };
+    vanRaf = requestAnimationFrame(frame);
+  }
+
+  // لایه‌های تصویر آغاز با حرکت موشواره کمی جابه‌جا می‌شوند (عمق/پارالاکس)؛ با میرایی نرم، نه پرش
+  function heroParallax() {
+    const box = main.querySelector('.mh-hero-art');
+    if (!box || reduceMotion() || !matchMedia('(pointer:fine)').matches) return;
+    const layers = [...box.querySelectorAll('[data-depth]')];
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const tick = () => {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      layers.forEach((g) => { const k = Number(g.getAttribute('data-depth')); g.setAttribute('transform', `translate(${(cx * k).toFixed(2)} ${(cy * k * 0.6).toFixed(2)})`); });
+      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002 ? requestAnimationFrame(tick) : 0;
+    };
+    box.addEventListener('pointermove', (e) => { const r = box.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - 0.5) * -2; ty = ((e.clientY - r.top) / r.height - 0.5) * -2; if (!raf) raf = requestAnimationFrame(tick); });
+    box.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
+  }
   function heroArt() {
     const boys = ['mobin', 'mostafa', 'mohammad'].map((id) => D.cast.find((c) => c.id === id));
-    return `<div class="mh-hero-art" aria-hidden="true"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">${ART.scene('garden')}${ART.glow(540, 80, 30)}${ART.prop('lantern')}
-      ${boys.map((c, i) => ART.person(c, 230 + i * 110, 236, 1.2, i === 2, i === 1 ? 'wow' : '', [1, 2, 0][i])).join('')}
-      ${[[300, 230, 0, '#ff6b8b'], [350, 250, 1.6, '#ff8fab'], [400, 236, 3.2, '#e64980'], [270, 250, 2.4, '#ffa8c5']].map(([x, y, d, c]) => `<g transform="translate(${x} ${y})"><path class="mh-rise" style="animation-delay:-${d}s" d="M0 6 C-9 0 -7 -8 0 -4 C7 -8 9 0 0 6z" fill="${c}"/></g>`).join('')}</svg><span class="mh-hakim" data-hk-face="happy"></span></div>`;
+    return `<div class="mh-hero-art" aria-hidden="true"><svg viewBox="-24 -14 688 388" preserveAspectRatio="xMidYMid slice"><g data-depth="3">${ART.scene('garden')}${ART.glow(540, 80, 30)}</g><g data-depth="7">${ART.prop('lantern')}</g>
+      <g data-depth="12">${boys.map((c, i) => ART.person(c, 230 + i * 110, 236, 1.2, i === 2, i === 1 ? 'wow' : '', [1, 2, 0][i])).join('')}
+      ${[[300, 230, 0, '#ff6b8b'], [350, 250, 1.6, '#ff8fab'], [400, 236, 3.2, '#e64980'], [270, 250, 2.4, '#ffa8c5']].map(([x, y, d, c]) => `<g transform="translate(${x} ${y})"><path class="mh-rise" style="animation-delay:-${d}s" d="M0 6 C-9 0 -7 -8 0 -4 C7 -8 9 0 0 6z" fill="${c}"/></g>`).join('')}</g></svg><span class="mh-hakim" data-hk-face="happy"></span></div>`;
   }
   function renderHome() {
     stopAll();
@@ -170,6 +234,7 @@
     $('goNext').onclick = () => openStop(ni);
     $('goBag').onclick = renderBag;
     if ($('bagMore')) $('bagMore').onclick = renderBag;
+    driveVan(); heroParallax();
     main.focus({ preventScroll: true });
   }
   function bagStrip() {
@@ -251,25 +316,40 @@
   }
 
   /* ───────── ۱) قصهٔ تصویری ───────── */
+  // متن هر تصویر کلمه به کلمه آشکار می‌شود (فقط نمایشی؛ متن کامل برای صفحه‌خوان یکجا در دسترس است)
+  function capWords(text) {
+    const words = String(text).split(/\s+/).filter(Boolean), step = Math.min(0.045, 1.4 / Math.max(1, words.length));
+    return `<span class="sr-only">${esc(text)}</span><span aria-hidden="true">${words.map((w, i) => `<span class="mh-w" style="--d:${(0.32 + i * step).toFixed(3)}s">${esc(w)}</span>`).join(' ')}</span>`;
+  }
   function renderStory(s) {
     const p = P(s), n = s.story.length;
     const onSee = slide >= n;
+    // تصویر قبلی را نگه می‌داریم تا تصویر تازه رویش «حل» شود، نه اینکه صفحه یک لحظه خالی شود
+    const oldArt = main.querySelector('.mh-story .mh-slide-art > svg, .mh-story .mh-see-art > svg');
+    // شناسه‌های داخل تصویر قدیمی (گرادیان آسمان) تغییر نام می‌گیرند تا رنگِ آسمانِ تصویر تازه را نگیرند
+    const ghost = oldArt && !reduceMotion() ? oldArt.outerHTML.replace(/\sid="([^"]+)"/g, ' id="$1-g"').replace(/url\(#([^)]+)\)/g, 'url(#$1-g)').replace(/\srole="img"|\saria-label="[^"]*"/g, '') : '';
+    const oldBar = main.querySelector('.mh-sbar i');
+    const barFrom = oldBar ? oldBar.style.width : '0%', barTo = (((Math.min(slide, n) + 1) / (n + 1)) * 100).toFixed(1) + '%';
     main.innerHTML = head(s) + `<section class="card mh-story" aria-labelledby="stT">
       <h3 id="stT" class="sr-only">قصهٔ ایستگاه</h3>
-      ${onSee ? `<div class="mh-see"><div class="mh-see-art">${ART.panel(s.story[n - 1], D.cast, 'تصویر پایانی قصه')}</div>
+      <div class="mh-sbar" aria-hidden="true"><i style="width:${barFrom}"></i></div>
+      ${onSee ? `<div class="mh-see"><div class="mh-see-art">${ghost ? `<div class="mh-ghost ${slideDir < 0 ? 'back' : 'fwd'}" aria-hidden="true">${ghost}</div>` : ''}${ART.panel(s.story[n - 1], D.cast, 'تصویر پایانی قصه')}</div>
         <div><h3 style="margin-top:0">👀 ببین و بگو</h3><p class="mh-ask">${esc(s.see)}</p>
         <label class="mh-lbl" for="seeTxt">نظرت را بنویس یا برای خانواده و هم‌کلاسی‌هایت بگو (نمره ندارد):</label>
         <textarea id="seeTxt" rows="3" placeholder="من فکر می‌کنم…">${esc(p.see)}</textarea>
         <p class="muted mh-small">در کتاب، «ببین و بگو» برای گفت‌وگوست؛ جواب درست و غلط ندارد.</p></div></div>`
       : `<figure class="mh-slide" aria-roledescription="اسلاید" aria-label="تصویر ${fa(slide + 1)} از ${fa(n)}">
-          <div class="mh-slide-art ${slideDir < 0 ? 'back' : 'fwd'}">${ART.panel(s.story[slide], D.cast, 'تصویر ' + fa(slide + 1) + ' قصه')}</div>
-          <figcaption class="mh-cap" aria-live="polite">${esc(s.story[slide].text)}</figcaption></figure>`}
+          <div class="mh-slide-art ${slideDir < 0 ? 'back' : 'fwd'}${ghost ? ' has-ghost' : ''}">${ghost ? `<div class="mh-ghost ${slideDir < 0 ? 'back' : 'fwd'}" aria-hidden="true">${ghost}</div>` : ''}${ART.panel(s.story[slide], D.cast, 'تصویر ' + fa(slide + 1) + ' قصه')}</div>
+          <figcaption class="mh-cap" aria-live="polite">${capWords(s.story[slide].text)}</figcaption></figure>`}
       <div class="row mh-slidenav no-print"><button type="button" id="sPrev" ${slide === 0 ? 'disabled' : ''}>→ قبلی</button>
         <div class="mh-dots" role="group" aria-label="تصویرهای قصه">${s.story.map((_, i) => `<button type="button" data-sl="${i}" aria-label="تصویر ${fa(i + 1)}" aria-current="${i === slide}"></button>`).join('')}<button type="button" data-sl="${n}" aria-label="ببین و بگو" aria-current="${onSee}" class="see">👀</button></div>
         ${onSee ? '' : '<button type="button" id="sRead" class="btn-soft">🔊 بخوان</button>'}
         <button type="button" id="sNext" class="btn-primary">${onSee ? 'رفتیم سراغ انتخاب ←' : slide === n - 1 ? 'ببین و بگو ←' : 'بعدی ←'}</button></div>
     </section>`;
     bindHead();
+    const bar = main.querySelector('.mh-sbar i');
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (bar) bar.style.width = barTo; }));
+    main.querySelectorAll('.mh-ghost').forEach((g) => g.addEventListener('animationend', () => g.remove(), { once: true }));
     const goSlide = (k) => { slideDir = k < slide ? -1 : 1; slide = Math.max(0, Math.min(n, k)); if (slide > p.story) { p.story = Math.min(n, slide); save(true); } renderStory(s); HC()?.paintFaces(main); };
     $('sPrev').onclick = () => goSlide(slide - 1);
     main.querySelectorAll('[data-sl]').forEach((b) => (b.onclick = () => goSlide(Number(b.getAttribute('data-sl')))));
@@ -288,7 +368,7 @@
     main.innerHTML = head(s) + `<section class="card mh-choice" aria-labelledby="chT">
       <div class="mh-choice-art">${ART.panel({ scene: dl.scene, cast: dl.cast, prop: 'none', mood: '' }, D.cast, dl.title)}<span class="mh-q" aria-hidden="true">؟</span></div>
       <div><h3 id="chT" style="margin-top:0">🤔 ${esc(dl.title)}</h3><p class="mh-ask">${esc(dl.ask)}</p>
-      <div class="mh-opts" role="group" aria-label="گزینه‌ها">${opts.map((o) => `<button type="button" class="mh-opt" data-o="${o.i}"${p.choice === o.i ? ' aria-pressed="true"' : ''}>${esc(o.t)}</button>`).join('')}</div>
+      <div class="mh-opts" role="group" aria-label="گزینه‌ها">${opts.map((o, k) => `<button type="button" class="mh-opt" style="--i:${k}" data-o="${o.i}"${p.choice === o.i ? ' aria-pressed="true"' : ''}>${esc(o.t)}</button>`).join('')}</div>
       ${fbHtml()}<p class="muted mh-small">این‌جا نمره‌ای در کار نیست؛ فقط فکر کن اگر خودت جای او بودی، کدام کار را انتخاب می‌کردی.</p>
       ${nextBtn('برویم سراغ کارگاه ←', p.choice == null)}</div></section>`;
     bindHead();

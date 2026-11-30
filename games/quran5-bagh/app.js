@@ -21,7 +21,7 @@
   const fmtSec = (s) => fa(Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0'));
 
   /* ───────── وضعیت ───────── */
-  function blank() { return { name: '', xp: 0, act: {}, firstTry: {}, best: {}, homes: 0, homeLog: {}, promise: null, kept: 0, sound: false }; }
+  function blank() { return { name: '', xp: 0, act: {}, firstTry: {}, best: {}, homes: 0, homeLog: {}, promise: null, kept: 0, sound: false, daily: {} }; }
   function loadState() {
     const base = blank();
     try { const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); if (raw && typeof raw === 'object') Object.assign(base, raw); } catch { /* */ }
@@ -42,7 +42,8 @@
     rule: { icon: '🎯', label: 'قاعدهٔ درس' },
     unread: { icon: '🔍', label: 'ناخوانا و فلش' },
     message: { icon: '💡', label: 'پیام قرآنی' },
-    story: { icon: '📚', label: 'قصهٔ آیه‌ها' }
+    story: { icon: '📚', label: 'قصهٔ آیه‌ها' },
+    daily: { icon: '📜', label: 'خواندن روزانه' }
   };
   function actsOf(les) {
     const a = ['read'];
@@ -67,6 +68,7 @@
     $('hudStars').textContent = '⭐ ' + fa(totalStars()) + ' / ' + fa(D.lessons.length * 3);
     $('hudFlowers').textContent = '🌸 ' + fa(D.lessons.filter((l) => lessonDone(l) === actsOf(l).length).length) + ' / ۱۲ گل';
     $('hudHomes').textContent = '🏠 ' + fa(profile.homes) + ' خانهٔ نورانی';
+    if ($('hudDaily')) $('hudDaily').textContent = '📜 ' + fa(Object.keys(profile.daily || {}).length) + ' / ۱۵ خواندن روزانه';
   }
   const nextLessonIdx = () => { const i = D.lessons.findIndex((l) => lessonDone(l) < actsOf(l).length); return i < 0 ? D.lessons.length - 1 : i; };
 
@@ -88,8 +90,8 @@
 
   /* ───────── چهارباغ ───────── */
   const BEDS = [ // [x, y, scale] — شش باغچه در هر سوی جوی
-    [400, 300, 0.62], [300, 300, 0.62], [372, 392, 0.8], [238, 392, 0.8], [338, 500, 1], [160, 500, 1],
-    [600, 300, 0.62], [700, 300, 0.62], [628, 392, 0.8], [762, 392, 0.8], [662, 500, 1], [840, 500, 1]
+    [400, 300, 0.62], [300, 300, 0.62], [372, 392, 0.8], [250, 392, 0.8], [345, 500, 1], [195, 500, 1],
+    [600, 300, 0.62], [700, 300, 0.62], [628, 392, 0.8], [750, 392, 0.8], [655, 500, 1], [805, 500, 1]
   ];
   function plantSvg(x, y, s, stage, color, i) {
     const soil = `<ellipse cx="${x}" cy="${y}" rx="${46 * s}" ry="${15 * s}" fill="#7a4a26"/><ellipse cx="${x}" cy="${y - 2 * s}" rx="${40 * s}" ry="${11 * s}" fill="#9a6235"/>` +
@@ -109,40 +111,78 @@
     }
     return soil + `<g class="bg-sway" style="--d:${(i % 6) * 0.35}s;transform-origin:${x}px ${y}px">${g}</g>`;
   }
-  function gardenSvg() {
-    const cypress = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-8" width="6" height="12" fill="#5a3418"/><path d="M0 -120 C 16 -80 18 -30 10 -6 L -10 -6 C -18 -30 -16 -80 0 -120z" fill="#1f5d3a"/><path d="M0 -120 C 8 -80 9 -30 4 -6 L 0 -6z" fill="#2c7a4b"/></g>`;
+  // چهارباغ زنده: سپیده‌دم، درِ ایوان که باز می‌شود و نور بیرون می‌ریزد، جوی روان، فواره، گلبرگ‌های معلّق و ذره‌های نور
+  function gardenSvg(intro) {
+    const cypress = (x, y, s, k) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="4" rx="16" ry="4" fill="#1d4a22" opacity=".28"/><g class="bg-cyp" style="--d:${(k % 5) * 0.7}s"><rect x="-3" y="-8" width="6" height="12" fill="#5a3418"/><path d="M0 -120 C 16 -80 18 -30 10 -6 L -10 -6 C -18 -30 -16 -80 0 -120z" fill="#1f5d3a"/><path d="M0 -120 C 8 -80 9 -30 4 -6 L 0 -6z" fill="#2c7a4b"/><path d="M-6 -70 q6 -6 10 0 M-8 -42 q8 -7 14 0" stroke="#174a2d" stroke-width="2" fill="none" opacity=".6"/></g></g>`;
     let beds = '';
     D.lessons.forEach((les, i) => {
       const [x, y, s] = BEDS[i]; const acts = actsOf(les); const d = lessonDone(les);
       const stage = d === acts.length ? 4 : Math.min(3, Math.round((d / acts.length) * 4));
-      beds += plantSvg(x, y, s, stage, D.flowers[i], i);
+      beds += `<g class="bg-bedg" style="--i:${i}">${plantSvg(x, y, s, stage, D.flowers[i], i)}</g>`;
     });
-    return `<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    const petals = Array.from({ length: 14 }, (_, k) => `<g transform="translate(${(k * 71 + 40) % 1000} -20)"><g class="bg-petal" style="--d:${-(k * 1.37) % 14}s;--t:${11 + (k % 5) * 1.6}s;--x:${(k % 2 ? 1 : -1) * (40 + (k % 4) * 25)}px"><ellipse rx="5" ry="3.2" fill="${D.flowers[k % 12]}" opacity=".9"/></g></g>`).join('');
+    const motes = Array.from({ length: 12 }, (_, k) => `<circle class="bg-mote" cx="${452 + (k * 37) % 96}" cy="${236 - (k * 13) % 30}" r="${k % 3 ? 1.8 : 2.6}" fill="#fff6c8" style="--d:${-(k * 0.83) % 6}s;--t:${5 + (k % 4)}s"/>`).join('');
+    const tufts = [[120, 590], [250, 560], [380, 590], [620, 590], [760, 560], [900, 595], [60, 440], [940, 450], [200, 450], [800, 450]].map(([x, y], k) => `<g transform="translate(${x} ${y})"><g class="bg-tuft" style="--d:${-(k * 0.6) % 3}s"><path d="M0 0 q-3 -10 -7 -16 M0 0 q0 -12 1 -19 M0 0 q4 -9 8 -14" stroke="#4c8a2e" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>${k % 3 === 0 ? `<circle cx="9" cy="-4" r="3.2" fill="${D.flowers[(k * 5) % 12]}"/>` : ''}</g>`).join('');
+    const cloud = (x, y, s, k) => `<g class="bg-cloud" style="--t:${46 + k * 14}s;--d:${-k * 11}s"><g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><ellipse cx="0" cy="6" rx="58" ry="14" fill="#f6efe6"/><ellipse cx="-18" cy="0" rx="28" ry="18"/><ellipse cx="14" cy="-8" rx="30" ry="22"/><ellipse cx="40" cy="2" rx="22" ry="14"/></g></g>`;
+    return `<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" class="${intro ? 'bg-intro' : ''}">
       <defs>
-        <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f5"/><stop offset=".6" stop-color="#fde7c2"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient>
-        <linearGradient id="bgWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc6e8"/><stop offset="1" stop-color="#1f8fc0"/></linearGradient>
-        <linearGradient id="bgGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccf6a"/><stop offset="1" stop-color="#5d9e3c"/></linearGradient>
+        <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ef"/><stop offset=".55" stop-color="#cfe9f5"/><stop offset=".8" stop-color="#fde7c2"/><stop offset="1" stop-color="#ffd59e"/></linearGradient>
+        <linearGradient id="bgWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd3ee"/><stop offset="1" stop-color="#1b84b8"/></linearGradient>
+        <linearGradient id="bgGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6d86f"/><stop offset=".5" stop-color="#7dbb4e"/><stop offset="1" stop-color="#4f8f33"/></linearGradient>
+        <radialGradient id="bgSunG"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+        <radialGradient id="bgDoorG" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#fff8d6"/><stop offset=".5" stop-color="#ffd97a"/><stop offset="1" stop-color="#e9a93a"/></radialGradient>
+        <radialGradient id="bgHalo"><stop offset="0" stop-color="#fff3c0" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="bgShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
         <pattern id="bgTile" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#1e88a8"/><path d="M9 1 L17 9 L9 17 L1 9z" fill="#2fb3c9"/><circle cx="9" cy="9" r="2.5" fill="#f7d774"/></pattern>
+        <pattern id="bgTile2" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#14607a"/><path d="M7 0 L14 7 L7 14 L0 7z" fill="#1e88a8"/><path d="M7 4 L10 7 L7 10 L4 7z" fill="#f7d774"/></pattern>
+        <clipPath id="bgStreamClip"><path d="M486 242 L514 242 L560 600 L440 600z"/></clipPath>
       </defs>
       <rect width="1000" height="600" fill="url(#bgSky)"/>
-      <circle cx="820" cy="90" r="46" fill="#fff3c4" class="bg-sun"/><circle cx="820" cy="90" r="34" fill="#ffe28a"/>
-      <path d="M0 210 L120 130 L210 190 L330 110 L450 200 L560 120 L690 190 L800 140 L1000 210 V260 H0z" fill="#a99ac9" opacity=".7"/>
+      <g class="bg-dawn"><circle cx="820" cy="96" r="120" fill="url(#bgSunG)"/>
+        <g transform="translate(820 96)"><g class="bg-rays">${Array.from({ length: 16 }, (_, k) => `<path d="M0 -58 L5 -92 L-5 -92z" fill="#fff1b8" opacity=".55" transform="rotate(${k * 22.5})"/>`).join('')}</g></g>
+        <circle cx="820" cy="96" r="40" fill="#fff6cf" class="bg-sun"/><circle cx="820" cy="96" r="30" fill="#ffe28a"/></g>
+      ${cloud(140, 70, 0.9, 0)}${cloud(600, 46, 0.7, 1)}${cloud(330, 120, 0.55, 2)}
+      <path d="M0 210 L120 130 L210 190 L330 110 L450 200 L560 120 L690 190 L800 140 L1000 210 V260 H0z" fill="#b3a6d3" opacity=".7"/>
+      <path d="M330 110 l22 24 l-12 -4 l-10 10 l-10 -10 l-12 4z M560 120 l20 22 l-10 -3 l-10 9 l-10 -9 l-10 3z" fill="#fff" opacity=".75"/>
       <path d="M0 230 L160 170 L300 220 L420 160 L560 230 L700 175 L860 225 L1000 190 V270 H0z" fill="#8a7bb5" opacity=".6"/>
-      <g class="bg-birds"><path d="M120 80 q8 -8 16 0 q8 -8 16 0" stroke="#4a3b5c" stroke-width="2.5" fill="none"/><path d="M170 60 q6 -6 12 0 q6 -6 12 0" stroke="#4a3b5c" stroke-width="2" fill="none"/></g>
+      <g class="bg-birds"><g class="bg-flap"><path d="M120 80 q8 -8 16 0 q8 -8 16 0" stroke="#4a3b5c" stroke-width="2.5" fill="none"/></g><g class="bg-flap" style="animation-delay:-.2s"><path d="M170 60 q6 -6 12 0 q6 -6 12 0" stroke="#4a3b5c" stroke-width="2" fill="none"/></g><g class="bg-flap" style="animation-delay:-.35s"><path d="M150 100 q5 -5 10 0 q5 -5 10 0" stroke="#4a3b5c" stroke-width="1.8" fill="none"/></g></g>
       <rect x="0" y="236" width="1000" height="364" fill="url(#bgGrass)"/>
-      <rect x="0" y="214" width="1000" height="28" fill="#d9b48a"/><rect x="0" y="210" width="1000" height="6" fill="#b88a5c"/>
+      <path d="M0 300 Q250 280 500 300 T1000 296 V600 H0z" fill="#000" opacity=".04"/>
+      <rect x="0" y="214" width="1000" height="28" fill="#d9b48a"/><rect x="0" y="210" width="1000" height="6" fill="#b88a5c"/><rect x="0" y="238" width="1000" height="4" fill="#a87a4c" opacity=".5"/>
       ${Array.from({ length: 34 }, (_, k) => `<rect x="${k * 30 + 4}" y="200" width="16" height="12" fill="#d9b48a"/>`).join('')}
-      <g><rect x="430" y="140" width="140" height="102" fill="#e9cfa4"/><path d="M452 242 V185 Q500 128 548 185 V242z" fill="url(#bgTile)" stroke="#f7d774" stroke-width="4"/>
-      <path d="M470 242 V196 Q500 160 530 196 V242z" fill="#0d4f63"/><rect x="424" y="132" width="152" height="12" fill="#c49a6c"/><circle cx="500" cy="122" r="12" fill="#2fb3c9"/></g>
+      <g class="bg-gate">
+        <circle cx="500" cy="205" r="92" fill="url(#bgHalo)" class="bg-halo"/>
+        <rect x="422" y="132" width="156" height="110" fill="#e9cfa4"/><rect x="422" y="132" width="156" height="110" fill="url(#bgTile2)" opacity=".18"/>
+        <path d="M446 242 V182 Q500 116 554 182 V242z" fill="url(#bgTile)" stroke="#f7d774" stroke-width="4"/>
+        <path d="M468 242 V194 Q500 156 532 194 V242z" fill="url(#bgDoorG)"/>
+        <g class="bg-door bg-door-r"><path d="M500 242 V164 Q518 168 532 194 V242z" fill="#7a4520" stroke="#4e2a10" stroke-width="2"/><circle cx="506" cy="212" r="2.4" fill="#f7d774"/><path d="M506 236 V200 M520 236 V202" stroke="#5e3416" stroke-width="2"/></g>
+        <g class="bg-door bg-door-l"><path d="M500 242 V164 Q482 168 468 194 V242z" fill="#7a4520" stroke="#4e2a10" stroke-width="2"/><circle cx="494" cy="212" r="2.4" fill="#f7d774"/><path d="M494 236 V200 M480 236 V202" stroke="#5e3416" stroke-width="2"/></g>
+        <rect x="416" y="124" width="168" height="12" rx="2" fill="#c49a6c"/><rect x="430" y="114" width="140" height="10" rx="2" fill="url(#bgTile2)"/>
+        <path d="M486 114 Q500 84 514 114z" fill="#2fb3c9" stroke="#f7d774" stroke-width="2"/><circle cx="500" cy="84" r="4" fill="#f7d774"/>
+        <rect x="412" y="132" width="12" height="110" fill="url(#bgTile2)"/><rect x="576" y="132" width="12" height="110" fill="url(#bgTile2)"/>
+        ${motes}
+      </g>
       <path d="M486 242 L514 242 L560 600 L440 600z" fill="url(#bgWater)"/>
-      <path class="bg-ripple" d="M492 270 L508 270 M484 330 L516 330 M474 400 L526 400 M462 480 L538 480 M450 560 L550 560" stroke="#d8f5ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 14"/>
-      <path d="M440 430 L560 430 L590 470 L560 510 L440 510 L410 470z" fill="#e9cfa4"/><path d="M450 438 L550 438 L576 470 L550 502 L450 502 L424 470z" fill="url(#bgWater)"/>
-      <circle cx="500" cy="470" r="9" fill="#d8f5ff" class="bg-fountain"/><circle cx="500" cy="470" r="18" fill="none" stroke="#d8f5ff" stroke-width="2" class="bg-ring"/>
-      ${cypress(470, 300, 0.55)}${cypress(530, 300, 0.55)}${cypress(452, 400, 0.75)}${cypress(548, 400, 0.75)}${cypress(70, 330, 0.9)}${cypress(930, 330, 0.9)}${cypress(40, 560, 1.15)}${cypress(960, 560, 1.15)}
+      <g clip-path="url(#bgStreamClip)"><g class="bg-flow">${Array.from({ length: 8 }, (_, k) => `<path d="M${470 + (k % 3) * 18} ${250 + k * 46} q8 -3 16 0" stroke="#e6fbff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>`).join('')}${Array.from({ length: 8 }, (_, k) => `<path d="M${470 + (k % 3) * 18} ${618 + k * 46} q8 -3 16 0" stroke="#e6fbff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>`).join('')}</g>
+        <rect x="430" y="240" width="60" height="370" fill="url(#bgShine)" class="bg-glint"/></g>
+      <path d="M484 242 L440 600 M516 242 L560 600" stroke="#c9a77a" stroke-width="5"/>
+      <path d="M440 430 L560 430 L590 470 L560 510 L440 510 L410 470z" fill="#e9cfa4" stroke="#c9a77a" stroke-width="3"/><path d="M450 438 L550 438 L576 470 L550 502 L450 502 L424 470z" fill="url(#bgWater)"/>
+      <g class="bg-jets"><path d="M500 466 Q486 432 470 462" stroke="#e6fbff" stroke-width="3" fill="none" stroke-linecap="round" class="bg-jet"/><path d="M500 466 Q514 432 530 462" stroke="#e6fbff" stroke-width="3" fill="none" stroke-linecap="round" class="bg-jet" style="animation-delay:-.4s"/><path d="M500 466 Q500 422 500 444" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" class="bg-jet" style="animation-delay:-.8s"/></g>
+      <circle cx="500" cy="470" r="9" fill="#d8f5ff" class="bg-fountain"/><circle cx="500" cy="470" r="18" fill="none" stroke="#d8f5ff" stroke-width="2" class="bg-ring"/><circle cx="500" cy="470" r="18" fill="none" stroke="#d8f5ff" stroke-width="1.6" class="bg-ring" style="animation-delay:-1.2s"/>
+      ${tufts}
+      ${cypress(470, 300, 0.55, 0)}${cypress(530, 300, 0.55, 1)}${cypress(452, 400, 0.75, 2)}${cypress(548, 400, 0.75, 3)}${cypress(70, 330, 0.9, 4)}${cypress(930, 330, 0.9, 5)}${cypress(40, 560, 1.15, 6)}${cypress(960, 560, 1.15, 7)}
       ${beds}
+      <g class="bg-petals">${petals}</g>
     </svg>`;
   }
 
+  let introShown = false;
+  // نگارهٔ کوچک هر سورهٔ تابستان: بروج (آسمان پر از برج و ستاره)، انفطار (آسمان شکافته و ستاره‌های پراکنده)، انشقاق (شفق و ماه)
+  function summerArt(i) {
+    if (i === 0) return `<svg viewBox="0 0 120 80"><rect width="120" height="80" rx="12" fill="#1b2a5e"/>${[[18, 18], [34, 30], [52, 14], [70, 26], [88, 12], [104, 30], [26, 52], [60, 46], [96, 56]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="${k % 3 ? 1.6 : 2.6}" fill="#fff6c8" class="bg-tw" style="--d:${k * 0.4}s"/>`).join('')}<path d="M18 18 L34 30 L52 14 L70 26 L88 12 M26 52 L60 46 L96 56" stroke="#9fb4ff" stroke-width="1" opacity=".6" fill="none"/><path d="M0 68 Q30 60 60 66 T120 64 V80 H0z" fill="#26386f"/></svg>`;
+    if (i === 1) return `<svg viewBox="0 0 120 80"><rect width="120" height="80" rx="12" fill="#0b4f5c"/><path d="M60 0 L54 22 L64 34 L56 52 L62 80" stroke="#bff3ff" stroke-width="2.4" fill="none" class="bg-crack"/>${[[22, 20], [36, 44], [90, 18], [98, 48], [80, 64], [28, 66]].map(([x, y], k) => `<path d="M${x} ${y - 4} L${x + 1.2} ${y - 1} L${x + 4} ${y} L${x + 1.2} ${y + 1} L${x} ${y + 4} L${x - 1.2} ${y + 1} L${x - 4} ${y} L${x - 1.2} ${y - 1}z" fill="#fff3b0" class="bg-scatter" style="--d:${k * 0.5}s;--dx:${x < 60 ? -6 : 6}px"/>`).join('')}</svg>`;
+    return `<svg viewBox="0 0 120 80"><defs><linearGradient id="bgShafaq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f6b"/><stop offset=".6" stop-color="#c2537a"/><stop offset="1" stop-color="#ffb26b"/></linearGradient></defs><rect width="120" height="80" rx="12" fill="url(#bgShafaq)"/><circle cx="88" cy="24" r="11" fill="#fff6d6" class="bg-moon"/><circle cx="93" cy="20" r="9" fill="#3b3a78" opacity=".9"/><path d="M0 64 Q30 56 60 62 T120 58 V80 H0z" fill="#3a2a4f"/><path d="M14 64 l6 -14 l6 14z M98 60 l5 -10 l5 10z" fill="#2a1f3b"/></svg>`;
+  }
   function renderHome() {
     stopRecite();
     const w = W();
@@ -151,26 +191,42 @@
     const done = units.reduce((a, u) => a + u.solved, 0), total = units.reduce((a, u) => a + u.total, 0);
     const p = profile.promise;
     const askPromise = p && !p.resolved && p.date !== today();
+    const intro = !introShown; introShown = true;
+    const flowers = D.lessons.filter((l) => lessonDone(l) === actsOf(l).length).length;
+    const dailyN = D.lessons.filter((l) => dailyDone('L' + l.n)).length, summerN = D.summer.filter((x) => dailyDone(x.id)).length;
     main.innerHTML = `
-      <section class="bg-hero" aria-labelledby="gardenTitle">
-        <div class="bg-garden">${gardenSvg()}
-          ${D.lessons.map((les, i) => { const [x, y] = BEDS[i]; const d = lessonDone(les), t = actsOf(les).length; return `<button type="button" class="bg-bed${i === nextIdx && d < t ? ' next' : ''}" style="left:${x / 10}%;top:${(y - 40) / 6}%" data-open="${i}" aria-label="باغچهٔ درس ${fa(les.n)}: ${esc(les.title)} — ${d === t ? 'گل داده' : fa(d) + ' از ' + fa(t) + ' فعالیت'}"><span>${fa(les.n)}</span></button>`; }).join('')}
-          <span class="bg-gate-hakim" data-hk-face="happy" aria-hidden="true"></span>
+      <section class="bg-hero${intro ? ' intro' : ''}" aria-labelledby="gardenTitle">
+        <div class="bg-garden"><div class="bg-stage">${gardenSvg(intro)}
+          ${D.lessons.map((les, i) => { const [x, y] = BEDS[i]; const d = lessonDone(les), t = actsOf(les).length; return `<button type="button" class="bg-bed${i === nextIdx && d < t ? ' next' : ''}${d === t ? ' full' : ''}${dailyDone('L' + les.n) ? ' has-daily' : ''}" style="left:${x / 10}%;top:${(y - 40) / 6}%;--i:${i}" data-open="${i}" aria-label="باغچهٔ درس ${fa(les.n)}: ${esc(les.title)} — ${d === t ? 'گل داده' : fa(d) + ' از ' + fa(t) + ' فعالیت'}${dailyDone('L' + les.n) ? '، خواندن روزانه انجام شده' : ''}"><span>${fa(les.n)}</span></button>`; }).join('')}
+          <span class="bg-gate-hakim" data-hk-face="happy" aria-hidden="true"></span></div>
+          <span class="bg-garden-tag" aria-hidden="true">🌸 ${fa(flowers)} / ۱۲</span>
         </div>
         <div class="bg-hero-copy card">
+          <svg class="bg-shamseh" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><g>${Array.from({ length: 16 }, (_, k) => `<path d="M0 -46 L6 -24 L0 -18 L-6 -24z" fill="${k % 2 ? '#1e88a8' : '#d8a336'}" transform="rotate(${k * 22.5})"/>`).join('')}<circle r="20" fill="none" stroke="#d8a336" stroke-width="2"/><circle r="14" fill="#1e88a8" opacity=".18"/><path d="M0 -12 L3.5 -3.5 L12 0 L3.5 3.5 L0 12 L-3.5 3.5 L-12 0 L-3.5 -3.5z" fill="#d8a336"/></g></svg>
+          <p class="bg-bism ar" lang="ar">${esc(BISM.ar)}</p>
           <p class="eyebrow">چهارباغ قرآن — پایهٔ پنجم</p>
-          <h2 id="gardenTitle">سلام ${esc(profile.name)}! به باغ آیه‌ها خوش آمدی 🌷</h2>
-          <p>هر باغچه یک درس از کتاب قرآن پنجم است. با روان‌خواندن آیه‌ها، تمرین قاعدهٔ هر درس و آوردن پیام قرآنی به زندگی‌ات، باغچه‌ها جوانه می‌زنند و گل می‌دهند.</p>
-          <div class="row"><button type="button" class="btn-primary" id="goNext">${done ? '🌱 ادامه: درس ' + fa(nextIdx + 1) : '🌱 شروع از درس اول'}</button><button type="button" class="btn-soft" id="goCert">🏆 گواهی‌نامه</button></div>
+          <h2 id="gardenTitle">سلام ${esc(profile.name)}! به <span class="bg-title-hl">باغ آیه‌ها</span> خوش آمدی</h2>
+          <p>هر باغچه یک درس از کتاب قرآن پنجم است: آیه‌ها را با تلاوت قاری بشنو و روان بخوان، قاعدهٔ درس را تمرین کن، پیام قرآن را به زندگی‌ات بیاور و با «خواندن روزانه» درس را کامل کن تا باغچه گل بدهد.</p>
+          <ul class="bg-hero-meter" aria-label="پیشرفت تو">
+            <li><b>${fa(flowers)}<small>/۱۲</small></b><span>باغچهٔ گل‌داده</span></li>
+            <li><b>${fa(dailyN)}<small>/۱۲</small></b><span>خواندن روزانه</span></li>
+            <li><b>${fa(summerN)}<small>/۳</small></b><span>سورهٔ تابستان</span></li>
+          </ul>
+          <div class="row bg-hero-btns"><button type="button" class="btn-primary bg-cta" id="goNext">${done ? '🌱 ادامه: درس ' + fa(nextIdx + 1) : '🌱 شروع از درس اول'}</button><button type="button" class="btn-soft" id="goSummer">☀️ قرآن در تابستان</button><button type="button" class="btn-soft" id="goCert">🏆 گواهی‌نامه</button></div>
         </div>
+      </section>
+      <section class="bg-summer card" id="summerBox" aria-labelledby="sumT">
+        <div class="bg-summer-top"><div><p class="eyebrow">درس پایانی کتاب</p><h3 id="sumT">☀️ قرآن در تابستان</h3></div><p class="muted">کتاب می‌گوید این سه سوره را در تابستان و در طول سال بخوان تا روان‌خوانی‌ات بهتر شود. هر آیه را بشنو و بعد خودت بخوان؛ حفظ کردنشان اختیاری است.</p></div>
+        <div class="bg-sum-cards">${D.summer.map((x, i) => `<button type="button" class="bg-sum-card${dailyDone(x.id) ? ' done' : ''}" data-summer="${i}" style="--sc:${x.color}"><span class="bg-sum-art" aria-hidden="true">${summerArt(i)}</span><span class="bg-sum-txt"><b>سورهٔ ${esc(x.surah)}</b><small>${fa(x.lines.length)} آیه${dailyDone(x.id) ? ' — ✓ خوانده‌ای' : ''}</small></span></button>`).join('')}</div>
       </section>
       ${askPromise ? `<section class="card bg-promise" aria-labelledby="prTitle"><h3 id="prTitle" style="margin:0 0 6px">🤝 قولِ ${esc(p.date === today() ? 'امروز' : 'قبلی')} تو</h3><p style="margin:0 0 10px">در درس ${fa(p.lesson)} قول دادی: «${esc(p.text)}». به قولت عمل کردی؟</p>
         <div class="row"><button type="button" class="btn-primary" id="prYes">بله، انجامش دادم 🌟</button><button type="button" id="prNo">هنوز نه؛ امروز تلاش می‌کنم</button></div></section>` : ''}
       ${W() ? W().journey(units, { word: 'درس', nextIdx, done, total, title: 'مسیر ۱۲ درس کتاب' }) : ''}
       <section class="bg-stats">
         <div class="card"><b>🏠 خانه‌های نورانی</b><p>${fa(profile.homes)} بار آیه‌های درس را برای خانواده‌ات خواندی.</p><small class="muted">کتاب می‌گوید: آیه‌های درس را جمله به جمله برای اعضای خانواده بخوان.</small></div>
-        <div class="card"><b>⏱️ روان‌خوانی</b><p>${Object.keys(profile.best).length ? 'بهترین زمان‌ها: ' + Object.entries(profile.best).slice(-3).map(([k, v]) => 'درس ' + fa(k.slice(1)) + ' ' + fmtSec(v)).join('، ') : 'هنوز زمانی ثبت نشده.'}</p><small class="muted">هر بار که دوباره بخوانی، با زمان قبلی خودت مقایسه می‌شود.</small></div>
+        <div class="card"><b>⏱️ روان‌خوانی</b><p>${Object.keys(profile.best).length ? 'بهترین زمان‌ها: ' + Object.entries(profile.best).filter(([k]) => k[0] === 'L').slice(-3).map(([k, v]) => 'درس ' + fa(k.slice(1)) + ' ' + fmtSec(v)).join('، ') : 'هنوز زمانی ثبت نشده.'}</p><small class="muted">هر بار که دوباره بخوانی، با زمان قبلی خودت مقایسه می‌شود.</small></div>
         <div class="card"><b>🤝 قول‌های عمل‌شده</b><p>${fa(profile.kept)} قول قرآنی را در زندگی انجام دادی.</p><small class="muted">پیام قرآنی برای عمل کردن است، نه فقط حفظ کردن.</small></div>
+        <div class="card"><b>📜 خواندن روزانه</b><p>${fa(dailyN)} درس از ۱۲ درس و ${fa(summerN)} سوره از ۳ سورهٔ تابستان را خواندی.</p><small class="muted">کتاب می‌گوید: هر روز چند آیه از قرآن کامل بخوان.</small></div>
       </section>
       ${W() ? W().certBanner({ done, total, word: 'باغچه', taskWord: 'فعالیت', nextIdx }) : ''}`;
     w?.bind(main, { cert: renderCertificate });
@@ -178,6 +234,8 @@
     main.querySelectorAll('[data-open],[data-open-lesson]').forEach((b) => (b.onclick = () => openLesson(Number(b.getAttribute('data-open') ?? b.getAttribute('data-open-lesson')))));
     $('goNext').onclick = () => openLesson(nextIdx);
     $('goCert').onclick = renderCertificate;
+    $('goSummer').onclick = () => { const b = $('summerBox'); b.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); b.querySelector('[data-summer]')?.focus({ preventScroll: true }); };
+    main.querySelectorAll('[data-summer]').forEach((b) => (b.onclick = () => renderSummer(Number(b.getAttribute('data-summer')))));
     if ($('prYes')) $('prYes').onclick = () => { profile.promise.resolved = true; profile.kept++; profile.xp += 10; save(); tone('bloom'); HC()?.say('آفرین ' + profile.name + '! عمل به پیام قرآن، باغ دلت را سبزتر می‌کند 🌿', 'happy'); renderHome(); };
     if ($('prNo')) $('prNo').onclick = () => { profile.promise.date = today(); save(); HC()?.say('اشکالی ندارد؛ امروز فرصت خوبی است. فردا دوباره از تو می‌پرسم!', 'wise'); renderHome(); };
     main.focus({ preventScroll: true });
@@ -200,7 +258,7 @@
         ${L > 0 ? '<button type="button" id="prevL">→ درس قبل</button>' : ''}${L < D.lessons.length - 1 ? '<button type="button" id="nextL">درس بعد ←</button>' : ''}</div>
       <div class="bg-lhead"><div><p class="eyebrow">درس ${fa(les.n)} از ۱۲ — سورهٔ ${esc(les.surah)}، ${esc(les.ayat)}</p><h2>${esc(les.title)}</h2></div>
         <span class="bg-rule-chip" title="قاعدهٔ روخوانی این درس"><span aria-hidden="true">${rule.icon}</span> ${esc(rule.name)}</span></div>
-      ${w ? w.steps(acts.map((x) => ACT[x].icon + ' ' + ACT[x].label), A, Math.max(A, Math.min(acts.length - 1, seen))) : ''}`;
+      ${w ? w.steps(acts.concat(les.daily ? ['daily'] : []).map((x) => ACT[x].icon + ' ' + ACT[x].label), A, Math.max(A, Math.min(acts.length - 1, seen))).replace('data-hw-step="' + acts.length + '" disabled', 'data-hw-step="' + acts.length + '"' + (dailyDone('L' + les.n) ? ' data-daily-done="1"' : '')) : ''}`;
   }
   function bindHead() {
     $('backHome').onclick = renderHome;
@@ -210,9 +268,9 @@
   }
   function renderAct() {
     stopRec(); stopRecite();
-    const les = D.lessons[L], a = actsOf(les)[A];
+    const les = D.lessons[L], a = actsOf(les)[A] || (les.daily ? 'daily' : actsOf(les)[0]);
     HC()?.taskStart();
-    ({ read: renderRead, rule: renderRule, unread: renderUnread, message: renderMessage, story: renderStory })[a](les);
+    ({ read: renderRead, rule: renderRule, unread: renderUnread, message: renderMessage, story: renderStory, daily: renderDaily })[a](les);
     main.focus({ preventScroll: true });
   }
   function finishAct(les, a, firstTryRatio) {
@@ -221,7 +279,7 @@
     save();
     const acts = actsOf(les);
     const nextBtn = $('actNext');
-    if (nextBtn) { nextBtn.hidden = false; nextBtn.focus(); nextBtn.onclick = () => { if (A < acts.length - 1) { A++; renderAct(); } else renderHome(); }; nextBtn.textContent = A < acts.length - 1 ? 'فعالیت بعدی: ' + ACT[acts[A + 1]].label + ' ←' : '🌳 بازگشت به باغ'; }
+    if (nextBtn) { nextBtn.hidden = false; nextBtn.focus(); nextBtn.onclick = () => { if (A < acts.length - 1 || les.daily) { A++; renderAct(); } else renderHome(); }; nextBtn.textContent = A < acts.length - 1 ? 'فعالیت بعدی: ' + ACT[acts[A + 1]].label + ' ←' : les.daily ? 'بخش پایانی درس: 📜 خواندن روزانه ←' : '🌳 بازگشت به باغ'; }
     if (first && lessonDone(les) === acts.length) bloom(les);
   }
   function bloom(les) {
@@ -331,38 +389,43 @@
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRecite(); });
 
-  /* ───────── ۱) روان‌خوانی ───────── */
-  function renderRead(les) {
+  /* ───────── ۱) روان‌خوانی (و «خواندن روزانه» و «قرآن در تابستان» با همین خواننده) ───────── */
+  // شمارهٔ آیه با علامت پایان آیه «۝» و رقم‌های عربی؛ قلم امیری آن را داخل گل آیه می‌نشاند
+  const ayahEnd = (n) => n ? ' \u06DD' + String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : '';
+  function readerView(o) {
     let cur = 0, t0 = 0;
-    const prev = profile.best['L' + les.n];
-    main.innerHTML = head(les) + `
-      <section class="card" aria-labelledby="rdT">
-        <h3 id="rdT" style="margin-top:0">📖 روان‌خوانی: بشنو، بعد خودت بلند و شمرده بخوان</h3>
-        <p class="muted" style="margin:0 0 10px">کتاب می‌گوید: آیه‌ها را جمله به جمله و با دقت در حرکت‌ها و علامت‌ها بخوان. کنار هر سطر دکمهٔ «🔊 گوش بده» هست تا تلاوت درست همان سطر را بشنوی. هر سطر را که خواندی، روی «خواندم» بزن. ترجمه برای فهم بهتر است و حفظ کردنش لازم نیست.</p>
+    const prev = o.timeKey ? profile.best[o.timeKey] : 0;
+    const lines = o.lines;
+    main.innerHTML = o.headHtml + `
+      <section class="card bg-reader${o.cls ? ' ' + o.cls : ''}" aria-labelledby="rdT">
+        <h3 id="rdT" style="margin-top:0">${o.title}</h3>
+        <p class="muted" style="margin:0 0 10px">${o.intro}</p>
         <div class="bg-listen">
           ${reciterPicker()}
           <button type="button" class="btn-soft" id="rdAll" aria-pressed="false">🎧 گوش دادن به همهٔ آیه‌ها</button>
           <label class="bg-follow"><input type="checkbox" id="rdFollow" ${profile.follow !== false ? 'checked' : ''}> همراه قاری: با رسیدن به هر سطر، صدایش خودکار پخش شود</label>
         </div>
         <div class="row" style="margin-bottom:8px"><button type="button" class="btn-primary" id="rdStart">▶ شروع خواندن (زمان‌سنج)</button><span class="bg-timer" id="rdTime" aria-live="off">${fmtSec(0)}</span>${prev ? `<span class="muted">بهترین زمان قبلی‌ات: ${fmtSec(prev)}</span>` : ''}</div>
-        <ol class="bg-lines">${les.read.map((r, i) => `<li data-i="${i}">${r.ref ? `<span class="bg-lref">سورهٔ ${esc(r.ref)}</span>` : ''}<p class="ar" lang="ar">${esc(r.ar)}</p>
-          <div class="row"><details><summary>ترجمه</summary><p class="tr">${esc(r.fa)}</p></details><span class="spacer"></span>${hasClip(les, i) ? sayBtn(i, 'تلاوت سطر ' + fa(i + 1)) : ''}<button type="button" class="bg-did" data-did="${i}" disabled>خواندم ✓</button></div></li>`).join('')}</ol>
-        ${reciteCredit()}
+        <ol class="bg-lines${o.numbered ? ' numbered' : ''}">${lines.map((r, i) => `<li data-i="${i}"${o.numbered ? ` data-n="${r.n ? fa(r.n) : '﷽'}"${r.n ? '' : ' class="bism"'}` : ''}>${r.ref ? `<span class="bg-lref">سورهٔ ${esc(r.ref)}</span>` : ''}<p class="ar" lang="ar">${esc(r.ar)}${o.numbered ? `<span class="bg-ayno" aria-hidden="true">${ayahEnd(r.n)}</span>` : ''}</p>
+          <div class="row"><details><summary>ترجمه</summary><p class="tr">${esc(r.fa)}</p></details><span class="spacer"></span>${o.clip(i) ? sayBtn(i, (r.n ? 'تلاوت آیهٔ ' + fa(r.n) : 'تلاوت سطر ' + fa(i + 1))) : ''}<button type="button" class="bg-did" data-did="${i}" disabled>خواندم ✓</button></div></li>`).join('')}</ol>
+        ${reciteCredit()}${o.trCredit ? `<p class="bg-credit">📝 ${esc(o.trCredit)}</p>` : ''}
         ${recorderHtml('صدای خواندنم را ضبط کن')}
-        <div class="bg-home" id="homeBox" hidden><h4 style="margin:0 0 4px">🏠 خانه‌های نورانی</h4><p style="margin:0 0 8px">آیه‌های این درس را جمله به جمله برای اعضای خانواده‌ات بخوان و به ترجمه‌اش هم دقت کن.</p>
-          <button type="button" id="homeDone" aria-pressed="${profile.homeLog['L' + les.n] ? 'true' : 'false'}">${profile.homeLog['L' + les.n] ? '✓ برای خانواده‌ام خواندم' : 'برای خانواده‌ام هم خواندم ✨'}</button></div>
+        ${o.homeBox ? `<div class="bg-home" id="homeBox" hidden><h4 style="margin:0 0 4px">🏠 خانه‌های نورانی</h4><p style="margin:0 0 8px">آیه‌های این درس را جمله به جمله برای اعضای خانواده‌ات بخوان و به ترجمه‌اش هم دقت کن.</p>
+          <button type="button" id="homeDone" aria-pressed="${profile.homeLog[o.homeKey] ? 'true' : 'false'}">${profile.homeLog[o.homeKey] ? '✓ برای خانواده‌ام خواندم' : 'برای خانواده‌ام هم خواندم ✨'}</button></div>` : ''}
         <div class="q-feedback" id="fb" role="status"></div>
-        <div class="row" style="margin-top:10px"><span class="spacer"></span><button type="button" class="btn-gold" id="actNext" hidden>ادامه ←</button></div>
+        <div class="row" style="margin-top:10px">${o.extraBtns || ''}<span class="spacer"></span><button type="button" class="btn-gold" id="actNext" hidden>ادامه ←</button></div>
       </section>`;
-    bindHead(); bindRecorder(); bindReciterPicker();
+    o.bind();
+    bindRecorder(); bindReciterPicker();
     const lis = main.querySelectorAll('.bg-lines li');
     let timer = 0;
     let followUsed = false;
     const paint = () => lis.forEach((li, i) => { li.classList.toggle('cur', i === cur && t0 > 0); li.classList.toggle('done', i < cur); const b = li.querySelector('.bg-did'); b.disabled = !(i === cur && t0 > 0); });
     const follow = () => $('rdFollow').checked;
-    const sayLine = (i) => hasClip(les, i) ? playRecite(clipSrc(les, i), lis[i]) : Promise.resolve(false);
+    const sayLine = (i) => o.clip(i) ? playRecite(o.clip(i), lis[i]) : Promise.resolve(false);
     const paintAll = (on) => { const b = $('rdAll'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '⏹ توقف تلاوت' : '🎧 گوش دادن به همهٔ آیه‌ها'; };
     let allOn = false;
+    const scrollTo = (li) => li.scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
     main.querySelectorAll('.bg-lines [data-say]').forEach((b) => (b.onclick = () => {
       const i = Number(b.getAttribute('data-say'));
       if (allOn) { allOn = false; paintAll(false); }
@@ -373,7 +436,7 @@
       if (allOn) { allOn = false; paintAll(false); stopRecite(); return; }
       allOn = true; paintAll(true);
       for (let i = 0; i < lis.length && allOn; i++) {
-        lis[i].scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
+        scrollTo(lis[i]);
         const ok = await sayLine(i);
         if (!ok || !allOn) break;
         await new Promise((r) => setTimeout(r, 450));
@@ -387,31 +450,116 @@
       cur = 0; t0 = performance.now(); paint(); clearInterval(timer);
       if (followUsed) sayLine(0);
       timer = setInterval(() => { if (!document.contains($('rdTime'))) return clearInterval(timer); $('rdTime').textContent = fmtSec((performance.now() - t0) / 1000); }, 250);
-      $('rdStart').textContent = '↻ از اول'; lis[0].scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
+      $('rdStart').textContent = '↻ از اول'; scrollTo(lis[0]);
     };
     main.querySelectorAll('[data-did]').forEach((b) => (b.onclick = () => {
       cur++; tone('tick'); paint();
       if (follow()) followUsed = true;
-      if (cur < lis.length) { lis[cur].scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' }); if (follow()) sayLine(cur); else stopRecite(); return; }
+      if (cur < lis.length) { scrollTo(lis[cur]); if (follow()) sayLine(cur); else stopRecite(); return; }
       clearInterval(timer); stopRecite();
       const sec = (performance.now() - t0) / 1000;
-      const k = 'L' + les.n, old = profile.best[k];
+      const k = o.timeKey, old = k ? profile.best[k] : 0;
       const el = $('fb'); el.className = 'q-feedback show ok';
       if (followUsed) {
         el.textContent = 'آفرین! همهٔ آیه‌ها را همراه قاری خواندی 🌿 برای ثبت زمان روان‌خوانی‌ات، «همراه قاری» را خاموش کن و یک بار هم خودت تنها بخوان.';
       } else {
-        if (!old || sec < old) profile.best[k] = Math.max(1, Math.round(sec));
+        if (k && (!old || sec < old)) profile.best[k] = Math.max(1, Math.round(sec));
         el.textContent = 'آفرین! همهٔ آیه‌ها را در ' + fmtSec(sec) + ' خواندی.' + (old ? (sec < old ? ' از دفعهٔ قبل روان‌تر شدی 🌟' : ' دفعهٔ قبل ' + fmtSec(old) + ' بود؛ با تمرین روان‌تر می‌شوی.') : '');
       }
-      $('homeBox').hidden = false;
-      HC()?.say(les.n === 1 ? 'قرآن را نیکو و زیبا بخوان؛ آرام، شمرده و با دقت در حرکت‌ها.' : 'خیلی خوب خواندی! حالا آیه‌ها را برای خانواده‌ات هم بخوان؛ خانه‌ات نورانی می‌شود.', 'happy');
-      finishAct(les, 'read');
+      if ($('homeBox')) $('homeBox').hidden = false;
+      main.querySelector('.bg-reader')?.classList.add('all-done');
+      o.finish();
     }));
-    $('homeDone').onclick = () => {
-      const k = 'L' + les.n;
+    if ($('homeDone')) $('homeDone').onclick = () => {
+      const k = o.homeKey;
       if (!profile.homeLog[k]) { profile.homeLog[k] = today(); profile.homes++; profile.xp += 10; save(); tone('win'); }
       $('homeDone').textContent = '✓ برای خانواده‌ام خواندم'; $('homeDone').setAttribute('aria-pressed', 'true');
     };
+  }
+  function renderRead(les) {
+    readerView({
+      headHtml: head(les), bind: bindHead, lines: les.read, timeKey: 'L' + les.n, homeBox: true, homeKey: 'L' + les.n,
+      title: '📖 روان‌خوانی: بشنو، بعد خودت بلند و شمرده بخوان',
+      intro: 'کتاب می‌گوید: آیه‌ها را جمله به جمله و با دقت در حرکت‌ها و علامت‌ها بخوان. کنار هر سطر دکمهٔ «🔊 گوش بده» هست تا تلاوت درست همان سطر را بشنوی. هر سطر را که خواندی، روی «خواندم» بزن. ترجمه برای فهم بهتر است و حفظ کردنش لازم نیست.',
+      clip: (i) => hasClip(les, i) ? clipSrc(les, i) : null,
+      finish: () => {
+        HC()?.say(les.n === 1 ? 'قرآن را نیکو و زیبا بخوان؛ آرام، شمرده و با دقت در حرکت‌ها.' : 'خیلی خوب خواندی! حالا آیه‌ها را برای خانواده‌ات هم بخوان؛ خانه‌ات نورانی می‌شود.', 'happy');
+        finishAct(les, 'read');
+      }
+    });
+  }
+
+  /* ───────── 📜 خواندن روزانهٔ قرآن (بخش پایانی هر درس کتاب: خواندن از قرآن کامل) ───────── */
+  const BISM = { ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحیمِ', fa: 'به نام خداوند بخشندهٔ مهربان' };
+  const pad2 = (n) => String(n).padStart(2, '0');
+  // صدای بسمله همان تلاوت سطر نخست درس ۱ است؛ صدای هر آیه: LNN-dK.mp3 (درس) و SK-i.mp3 (تابستان)
+  const setLines = (set) => (set.bism ? [Object.assign({ bism: true }, BISM)] : []).concat(set.lines);
+  function setClip(set, key, i) {
+    const off = set.bism ? 1 : 0, rc = reciter();
+    if (set.bism && i === 0) return hasClip(D.lessons[0], 0) ? clipSrc(D.lessons[0], 0) : null;
+    const d = rc.daily && rc.daily[key];
+    if (!d || d[i - off] == null) return null;
+    return 'quran5-bagh/audio/' + rc.id + '/' + (key[0] === 'S' ? key + '-' + (i - off) : 'L' + pad2(key.slice(1)) + '-d' + (i - off)) + '.mp3';
+  }
+  const dailyDone = (key) => !!(profile.daily && profile.daily[key]);
+  function markDaily(key, label) {
+    profile.daily = profile.daily || {};
+    const first = !profile.daily[key];
+    if (first) { profile.daily[key] = today(); profile.xp += 10; }
+    save();
+    if (first) { tone('bloom'); HC()?.answer?.(true); }
+    HC()?.say('آفرین! ' + label + ' را خواندی 📜 کتاب می‌گوید هر روز کمی از قرآن کامل بخوان تا روان‌تر شوی.', 'happy');
+  }
+  function renderDaily(les) {
+    const set = les.daily, key = 'L' + les.n;
+    readerView({
+      headHtml: head(les), bind: bindHead, lines: setLines(set), numbered: true, cls: 'bg-daily', timeKey: 'D' + les.n,
+      title: '📜 خواندن روزانهٔ قرآن: سورهٔ ' + esc(set.surah) + '، ' + esc(set.ayat),
+      intro: 'در پایان هر درس، کتاب از تو می‌خواهد چند آیه را از <b>قرآن کامل</b> بخوانی. اول تلاوت هر آیه را بشنو، بعد خودت آیه به آیه، شمرده و با دقت در حرکت‌ها بخوان. قاعده‌هایی که یاد گرفته‌ای این‌جا هم به کار می‌آیند. ترجمه فقط برای فهم بهتر است.',
+      trCredit: D.dailyCredit,
+      clip: (i) => setClip(set, key, i),
+      extraBtns: dailyDone(key) ? '<span class="bg-daily-ok">✓ خواندن روزانهٔ این درس را انجام داده‌ای</span>' : '',
+      finish: () => {
+        markDaily(key, 'آیه‌های خواندن روزانهٔ درس ' + fa(les.n));
+        const nb = $('actNext');
+        nb.hidden = false; nb.focus();
+        const ni = L < D.lessons.length - 1 ? L + 1 : -1;
+        nb.textContent = ni > -1 ? 'درس بعد: ' + D.lessons[ni].title + ' ←' : '🌳 بازگشت به باغ';
+        nb.onclick = () => (ni > -1 ? openLesson(ni) : renderHome());
+      }
+    });
+  }
+
+  /* ───────── ☀️ قرآن در تابستان: سوره‌های بروج، انفطار و انشقاق (درس پایانی کتاب) ───────── */
+  function renderSummer(i) {
+    stopRec(); stopRecite();
+    const set = D.summer[i], key = set.id;
+    const headHtml = `<div class="row no-print" style="margin-bottom:10px"><button type="button" id="backHome">🌳 بازگشت به باغ</button><span class="spacer"></span>
+        ${i > 0 ? '<button type="button" id="prevS">→ سورهٔ قبل</button>' : ''}${i < D.summer.length - 1 ? '<button type="button" id="nextS">سورهٔ بعد ←</button>' : ''}</div>
+      <div class="bg-lhead bg-summer-head" style="--sc:${set.color}"><div><p class="eyebrow">درس پایانی کتاب — قرآن در تابستان (${fa(i + 1)} از ${fa(D.summer.length)})</p><h2>سورهٔ ${esc(set.surah)}</h2><p class="bg-sh-sub">${esc(set.about)}</p></div>
+        <span class="bg-rule-chip" title="تعداد آیه‌ها"><span aria-hidden="true">☀️</span> ${fa(set.lines.length)} آیه</span></div>`;
+    readerView({
+      headHtml, lines: setLines(set), numbered: true, cls: 'bg-daily', timeKey: key,
+      bind: () => {
+        $('backHome').onclick = renderHome;
+        if ($('prevS')) $('prevS').onclick = () => renderSummer(i - 1);
+        if ($('nextS')) $('nextS').onclick = () => renderSummer(i + 1);
+      },
+      title: '☀️ سورهٔ ' + esc(set.surah) + ': بشنو و آیه به آیه بخوان',
+      intro: 'کتاب می‌گوید این بخش فقط برای تابستان نیست؛ در طول سال هم سوره‌ها را بخوان تا روان‌خوانی‌ات بهتر شود و با قرآن انس بگیری. هر آیه را بشنو، بعد خودت بخوان. حفظ کردن این سوره‌ها اختیاری است.',
+      trCredit: D.dailyCredit,
+      clip: (k) => setClip(set, key, k),
+      extraBtns: dailyDone(key) ? '<span class="bg-daily-ok">✓ این سوره را کامل خوانده‌ای</span>' : '',
+      finish: () => {
+        markDaily(key, 'سورهٔ ' + set.surah);
+        const nb = $('actNext');
+        nb.hidden = false; nb.focus();
+        const ni = i < D.summer.length - 1 ? i + 1 : -1;
+        nb.textContent = ni > -1 ? 'سورهٔ بعد: ' + D.summer[ni].surah + ' ←' : '🌳 بازگشت به باغ';
+        nb.onclick = () => (ni > -1 ? renderSummer(ni) : renderHome());
+      }
+    });
+    main.focus({ preventScroll: true });
   }
 
   /* ───────── ۲) قاعدهٔ درس ───────── */
@@ -744,5 +892,5 @@
   HC()?.mount({ gameId: GAME_ID, music: 'music9.mp3', name: profile.name, intro: 'سلام! من حکیمم. به باغ آیه‌ها خوش آمدی. تلاوت هر آیه را بشنو، بعد خودت بخوان، قاعدهٔ هر درس را تمرین کن و پیام قرآن را به زندگی‌ات بیاور تا باغچه‌ها گل بدهند.' });
   renderHome();
 
-  window.BaghApp = { getState: () => profile, stopRecite, openLesson, renderHome, renderCertificate, parseUnread, actsOf };
+  window.BaghApp = { getState: () => profile, stopRecite, openLesson, renderHome, renderCertificate, renderSummer, parseUnread, actsOf };
 })();
