@@ -240,24 +240,40 @@
 
   /* hex: بازی دو نفرهٔ صفحهٔ ۱۲ — ۸ مهره روی صفحهٔ شش‌ضلعی */
   W.hex = function (el, cfg, emit) {
-    const INNER = [10, 100, 1000, 10000, 100000, 1000000];
-    const OUTER = [1000000, 10, 100000, 100, 10000, 1000];
+    /* چیدمان دقیق کتاب (رأس بالا؛ از بالا-راست ساعت‌گرد): حلقهٔ داخلی ۱۰/۱۰۰/۱۰۰۰ و حلقهٔ بیرونی ۱ میلیون/۱۰۰ هزار/۱۰ هزار، هر کدام دو بار */
+    const INNER = [10, 100, 1000, 10, 100, 1000];
+    const OUTER = [1000000, 100000, 10000, 1000000, 100000, 10000];
+    /* مهرهٔ بیرون‌افتاده = «۱» (قانون کتاب)؛ جای نمایشش گوشه‌های بیرون شش‌ضلعی است */
+    const OUTSIDE = [[22, 26], [278, 26], [22, 274], [278, 274], [34, 150], [266, 150]];
     const MAX = 8;
     let drops = [];
     const C = 150;
     const P = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)];
-    const ang = (k) => (Math.PI / 3) * k - Math.PI / 2 - Math.PI / 6;
+    const ang = (k) => (Math.PI / 3) * k - Math.PI / 2;
     const poly = (pts) => pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
     function regions() {
       const R0 = 36, R1 = 88, R2 = 140, out = [];
-      out.push({ v: 1, pts: [0, 1, 2, 3, 4, 5].map((k) => P(R0, ang(k))), c: P(0, 0) });
+      out.push({ v: 1, pts: [0, 1, 2, 3, 4, 5].map((k) => P(R0, ang(k))), c: P(0, 0), rot: 0, ring: 0 });
       for (let k = 0; k < 6; k++) {
-        out.push({ v: INNER[k], pts: [P(R0, ang(k)), P(R0, ang(k + 1)), P(R1, ang(k + 1)), P(R1, ang(k))], c: P((R0 + R1) / 2, ang(k + 0.5)) });
-        out.push({ v: OUTER[k], pts: [P(R1, ang(k)), P(R1, ang(k + 1)), P(R2, ang(k + 1)), P(R2, ang(k))], c: P((R1 + R2) / 2, ang(k + 0.5)) });
+        /* مرکز هر خانه روی «سهم» (apothem) است، نه شعاع رأس؛ وگرنه برچسب‌ها به لبه می‌چسبند */
+        const a = ang(k + 0.5), COS30 = Math.cos(Math.PI / 6);
+        /* زاویهٔ متن در امتداد حلقه، همیشه در بازهٔ [−۹۰، ۹۰) تا هیچ برچسبی وارونه نشود */
+        const rot = ((((a * 180) / Math.PI + 90 + 90) % 180) + 180) % 180 - 90;
+        out.push({ v: INNER[k], pts: [P(R0, ang(k)), P(R0, ang(k + 1)), P(R1, ang(k + 1)), P(R1, ang(k))], c: P(((R0 + R1) / 2) * COS30, a), a, rot, ring: 1 });
+        out.push({ v: OUTER[k], pts: [P(R1, ang(k)), P(R1, ang(k + 1)), P(R2, ang(k + 1)), P(R2, ang(k))], c: P(((R1 + R2) / 2) * COS30, a), a, rot, ring: 2 });
       }
       return out;
     }
     const REG = regions();
+    /* جای مهره: کنار برچسب در امتداد حلقه (هرگز روی متن)؛ مهره‌های بعدیِ همان خانه در ردیف‌های بالا/پایین می‌نشینند */
+    function spot(r, n) {
+      const side = n % 2 ? -1 : 1, layer = Math.floor(n / 2) % 4;
+      if (r.ring === 0) { const t = Math.PI / 2 + n * 1.26; return { x: r.c[0] + (n ? 16 * Math.cos(t) : 0), y: r.c[1] + (n ? 16 * Math.sin(t) : 17) }; }
+      const tang = (r.ring === 2 ? 34 : 21) + (layer ? 8 : 0) + (layer === 3 ? 6 : 0), rad = [0, 15, -15, 0][layer];
+      const ux = Math.cos(r.a), uy = Math.sin(r.a); /* شعاعی */
+      const vx = -uy, vy = ux; /* مماسی */
+      return { x: r.c[0] + vx * tang * side + ux * rad, y: r.c[1] + vy * tang * side + uy * rad };
+    }
     const hexLabel = (v) => (v >= 1e6 ? '۱ میلیون' : v >= 1e4 ? fa(v / 1000) + ' هزار' : fmt(v));
     const counts = () => { const d = [0, 0, 0, 0, 0, 0, 0]; drops.forEach((x) => { d[Math.round(Math.log10(x.v))]++; }); return d; };
     function draw(fresh) {
@@ -266,11 +282,11 @@
       el.innerHTML = `<div class="ak-hex-wrap">
         <svg viewBox="0 0 300 300" class="ak-hex" role="group" aria-label="صفحهٔ بازی مهره‌ها؛ روی هر خانه بزن تا یک مهره بیفتد">
           <polygon points="${poly([0, 1, 2, 3, 4, 5].map((k) => P(146, ang(k))))}" class="ak-hex-frame"/>
-          ${REG.map((r, i) => `<g class="ak-hex-cell ak-hv${Math.round(Math.log10(r.v))}" data-reg="${i}" role="button" tabindex="0" aria-label="انداختن مهره روی ${fmt(r.v)}"><polygon points="${poly(r.pts)}"/><text x="${r.c[0].toFixed(1)}" y="${(r.c[1] + 4).toFixed(1)}" text-anchor="middle">${hexLabel(r.v)}</text></g>`).join('')}
-          ${drops.map((x, i) => `<circle cx="${x.x.toFixed(1)}" cy="${x.y.toFixed(1)}" r="7.5" class="ak-chip${fresh && i >= fresh ? ' ak-drop' : ''}" style="--dl:${fresh && i >= fresh ? (i - fresh) * 0.12 : 0}s"/>`).join('')}
+          ${REG.map((r, i) => `<g class="ak-hex-cell ak-hv${Math.round(Math.log10(r.v))}" data-reg="${i}" role="button" tabindex="0" aria-label="انداختن مهره روی ${fmt(r.v)}"><polygon points="${poly(r.pts)}"/><text x="${r.c[0].toFixed(1)}" y="${(r.c[1] + 4).toFixed(1)}" text-anchor="middle" transform="rotate(${r.rot.toFixed(0)} ${r.c[0].toFixed(1)} ${r.c[1].toFixed(1)})">${hexLabel(r.v)}</text></g>`).join('')}
+          ${drops.map((x, i) => `<circle cx="${x.x.toFixed(1)}" cy="${x.y.toFixed(1)}" r="7.5" class="ak-chip${x.out ? ' ak-chip-out' : ''}${fresh && i >= fresh ? ' ak-drop' : ''}" style="--dl:${fresh && i >= fresh ? (i - fresh) * 0.12 : 0}s"/>`).join('')}
         </svg>
         <div class="ak-hex-side">
-          <p class="ak-note"><b>مهره‌ها: ${fa(drops.length)} از ${fa(MAX)}</b></p>
+          <p class="ak-note"><b>مهره‌ها: ${fa(drops.length)} از ${fa(MAX)}</b>${drops.some((x) => x.out) ? ' — مهرهٔ بیرون‌افتاده «۱» حساب شد.' : ''}</p>
           ${pvTable(7, (i) => `<span class="ak-dg">${fa(d[i])}</span>`, { label: 'جدول ارزش مکانی بازی مهره‌ها', cellClass: (i) => (d[i] ? 'ak-on' : '') })}
           ${readout(total)}
           <div class="ak-tools">
@@ -283,9 +299,8 @@
       const dropAt = (i) => {
         if (drops.length >= MAX) return;
         const r = REG[i];
-        const jit = () => (Math.random() - 0.5) * 18;
         const before = drops.length;
-        drops.push({ v: r.v, x: r.c[0] + jit(), y: r.c[1] + jit() });
+        drops.push(Object.assign({ v: r.v }, spot(r, drops.filter((x) => x.v === r.v).length)));
         draw(before); emit();
       };
       el.querySelectorAll('[data-reg]').forEach((g) => {
@@ -294,12 +309,16 @@
       });
       el.querySelector('[data-throw]').onclick = () => {
         const before = drops.length;
-        while (drops.length < MAX) { const r = REG[Math.floor(Math.random() * REG.length)]; drops.push({ v: r.v, x: r.c[0] + (Math.random() - 0.5) * 20, y: r.c[1] + (Math.random() - 0.5) * 20 }); }
+        while (drops.length < MAX) {
+          if (Math.random() < 0.1) { const o = OUTSIDE[drops.length % OUTSIDE.length]; drops.push({ v: 1, out: true, x: o[0], y: o[1] }); continue; }
+          const r = REG[Math.floor(Math.random() * REG.length)]; drops.push(Object.assign({ v: r.v }, spot(r, drops.filter((x) => x.v === r.v).length)));
+        }
         draw(before); emit();
       };
       el.querySelector('[data-sample]').onclick = () => {
         const want = [1000000, 100000, 100000, 100000, 10000, 10000, 10, 1];
-        drops = want.map((v, k) => { const opts = REG.filter((r) => r.v === v); const r = opts[k % opts.length]; return { v, x: r.c[0] + ((k % 3) - 1) * 9, y: r.c[1] + ((k % 2) - 0.5) * 9 }; });
+        drops = [];
+        want.forEach((v) => { const r = REG.filter((x) => x.v === v)[0]; drops.push(Object.assign({ v }, spot(r, drops.filter((x) => x.v === v).length))); });
         draw(0); emit();
       };
       el.querySelector('[data-reset]').onclick = () => { drops = []; draw(); emit(); };
@@ -494,5 +513,69 @@
     return api;
   }
 
-  root.AdadKit = { mount, words, fmt, fa, pvTable, digitsOf, PLACE, PLACE_VALUE, types: Object.keys(W), reduce };
+
+  /* ───────────── آیکون‌های اختصاصی ایستگاه‌ها (SVG یکدست؛ مستقل از ایموجیِ دستگاه) ───────────── */
+  const IC_INK = '#1e2a4a';
+  const icSvg = (body) => `<svg class="ak-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="${IC_INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  const cubeGrid = () => {
+    const L = [];
+    for (const t of [1 / 3, 2 / 3]) {
+      L.push([24 + 16 * t, 6 + 9 * t, 8 + 16 * t, 15 + 9 * t], [24 - 16 * t, 6 + 9 * t, 40 - 16 * t, 15 + 9 * t]);
+      L.push([8 + 16 * t, 15 + 9 * t, 8 + 16 * t, 33 + 9 * t], [8, 15 + 18 * t, 24, 24 + 18 * t]);
+      L.push([24 + 16 * t, 24 - 9 * t, 24 + 16 * t, 42 - 9 * t], [24, 24 + 18 * t, 40, 15 + 18 * t]);
+    }
+    return L.map(([a, b, c, d]) => `<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}"/>`).join('');
+  };
+  const ICONS = {
+    'pv-table': () => icSvg(`<polygon points="24,4.5 40.9,14.25 40.9,33.75 24,43.5 7.1,33.75 7.1,14.25" fill="#dbeafe"/>
+      <polygon points="24,15 31.8,19.5 31.8,28.5 24,33 16.2,28.5 16.2,19.5" fill="#93c5fd"/>
+      <g stroke-width="1.6"><line x1="24" y1="4.5" x2="24" y2="15"/><line x1="40.9" y1="14.25" x2="31.8" y2="19.5"/><line x1="40.9" y1="33.75" x2="31.8" y2="28.5"/><line x1="24" y1="43.5" x2="24" y2="33"/><line x1="7.1" y1="33.75" x2="16.2" y2="28.5"/><line x1="7.1" y1="14.25" x2="16.2" y2="19.5"/></g>
+      <circle cx="24" cy="24" r="3.8" fill="#fbbf24"/><circle cx="30.4" cy="13.6" r="3.2" fill="#f472b6"/><circle cx="11.8" cy="24" r="3.2" fill="#2dd4bf"/>`),
+    'times-ten': () => icSvg(`<rect x="19" y="5" width="10" height="6" rx="2" fill="#fbbf24"/>
+      <rect x="10" y="11" width="28" height="26" rx="6" fill="#c7d2fe"/>
+      <text x="24" y="29" text-anchor="middle" direction="ltr" style="unicode-bidi:bidi-override;direction:ltr" font-size="12.5" font-weight="900" fill="${IC_INK}" stroke="none" font-family="Vazirmatn, Tahoma, sans-serif">×۱۰</text>
+      <path d="M2.5 24h6"/><circle cx="3.5" cy="24" r="1.6" fill="${IC_INK}"/>
+      <path d="M38 24h8m-3.5-4 3.5 4-3.5 4" stroke-width="2.6"/>
+      <path d="M15 37v4m18-4v4" stroke-width="2.6"/>`),
+    'bundles-axis': () => icSvg(`${[14.5, 19, 23.5, 28, 32.5].map((x) => `<rect x="${x - 1.9}" y="6" width="3.8" height="24" rx="1.9" fill="#fbbf24" stroke-width="1.6"/>`).join('')}
+      <rect x="11.5" y="15.5" width="25" height="5.5" rx="2" fill="#f472b6"/>
+      <path d="M4 39.5h40m-3.5-3.2 3.5 3.2-3.5 3.2"/>
+      <path d="M9 36.5v6M19 36.5v6M29 36.5v6" stroke-width="1.8"/><circle cx="29" cy="39.5" r="2.6" fill="#2dd4bf"/>`),
+    'add-compare': () => icSvg(`<path d="M24 10v29"/><rect x="15" y="39" width="18" height="4.5" rx="2.2" fill="#c7d2fe"/>
+      <path d="M8 13.5 40 11.5" stroke-width="2.6"/><circle cx="24" cy="12.5" r="3.2" fill="#fbbf24"/>
+      <path d="M8 13.5 3 28M8 13.5 13 28M40 11.5 35 26M40 11.5 45 26" stroke-width="1.5"/>
+      <path d="M2 28h12a6 4.2 0 0 1-12 0Z" fill="#2dd4bf"/><path d="M34 26h12a6 4.2 0 0 1-12 0Z" fill="#f472b6"/>`),
+    'zeros': () => icSvg(`<rect x="6" y="7" width="36" height="34" rx="5" fill="#fef3c7"/>
+      <path d="M6 16h36M6 24h36M6 32h36" stroke-width="1.6"/>
+      ${[[12, 16, '#f472b6'], [18, 16, '#f472b6'], [35, 16, '#93c5fd'], [12, 24, '#2dd4bf'], [29, 24, '#93c5fd'], [35, 24, '#93c5fd'], [12, 32, '#fbbf24'], [18, 32, '#fbbf24'], [24, 32, '#fbbf24']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="3.1" fill="${c}" stroke-width="1.6"/>`).join('')}
+      <path d="M11 41v3.5M37 41v3.5" stroke-width="2.6"/>`),
+    'billion': () => icSvg(`<polygon points="24,6 40,15 24,24 8,15" fill="#bfdbfe"/><polygon points="8,15 24,24 24,42 8,33" fill="#60a5fa"/><polygon points="24,24 40,15 40,33 24,42" fill="#93c5fd"/>
+      <g stroke-width="1" stroke="${IC_INK}" opacity=".55">${cubeGrid()}</g>
+      <polygon points="24,6 40,15 40,33 24,42 8,33 8,15" fill="none"/><path d="M8 15l16 9 16-9M24 24v18"/>
+      <path d="M41.5 2.5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2Z" fill="#fbbf24" stroke-width="1.2"/>`),
+    'read-write': () => icSvg(`<circle cx="24" cy="24" r="18" fill="#bae6fd"/>
+      <path d="M13 13.5c3 1 5.5-.5 8 1.2 2 1.4.6 4.2-1.6 5-2.4.9-2.6 3.4-5.2 3.6-2.2.2-4.4-1.6-5.6-3.6 1-2.4 2.6-4.6 4.4-6.2ZM27 26c2.6-.6 5.2.2 6.4 2.4 1 1.9-.4 4.2-2.2 5.6-1.6 1.2-1.8 3.6-3.6 4.6-1.8-.8-2-3.2-1.6-5.2.4-2.2-1.6-3.6-1.4-5.2.2-1 1.4-1.9 2.4-2.2ZM30 9.5c2.8.6 5.6 2.4 7.2 4.8-1.6.8-3.8.4-5.2-.8-1-.9-2.2-2.4-2-4Z" fill="#34d399" stroke-width="1.5"/>
+      <ellipse cx="24" cy="24" rx="7.5" ry="18" stroke-width="1.3" opacity=".6"/><path d="M6 24h36" stroke-width="1.3" opacity=".6"/>
+      <circle cx="24" cy="24" r="18"/>`),
+    'compare-axis': () => icSvg(`<path d="M3 36h42M6.5 32.8 3 36l3.5 3.2M41.5 32.8 45 36l-3.5 3.2"/>
+      <path d="M10 33v6M18 33v6M26 33v6M34 33v6" stroke-width="1.8"/>
+      <path d="M30 31s-8.5-8.6-8.5-14.4a8.5 8.5 0 0 1 17 0C38.5 22.4 30 31 30 31Z" fill="#f472b6"/><circle cx="30" cy="16.6" r="3.3" fill="#fff"/>
+      <rect x="5" y="8" width="11" height="9" rx="3" fill="#fbbf24"/><path d="M12.4 10.2 8.8 12.5l3.6 2.3" stroke-width="1.8"/>`),
+    'rounding': () => icSvg(`<path d="M3 44h42" stroke-dasharray="3 3.4" stroke-width="1.8"/>
+      <path d="M18.4 30.6 31.2 5.4l3.2 2.2-12.2 24.6Z" fill="#e2e8f0"/><path d="M29.6 30.6 16.8 5.4l-3.2 2.2 12.2 24.6Z" fill="#cbd5e1"/>
+      <circle cx="14.5" cy="35.5" r="6" fill="#f472b6"/><circle cx="33.5" cy="35.5" r="6" fill="#f472b6"/><circle cx="14.5" cy="35.5" r="2.4" fill="#fff"/><circle cx="33.5" cy="35.5" r="2.4" fill="#fff"/>
+      <circle cx="24" cy="19.8" r="2.2" fill="#fbbf24"/>`),
+    'problems': () => icSvg(`<path d="M24 12V3"/><path d="M24 3.5h9.5l-2.4 3 2.4 3H24" fill="#2dd4bf" stroke-width="1.8"/>
+      <rect x="8.5" y="22" width="31" height="20" fill="#fde68a"/><polygon points="5.5,23.5 24,12 42.5,23.5" fill="#f472b6"/>
+      <circle cx="24" cy="19" r="2.4" fill="#fff" stroke-width="1.6"/>
+      <rect x="12" y="26.5" width="6" height="5" rx="1" fill="#93c5fd" stroke-width="1.6"/><rect x="30" y="26.5" width="6" height="5" rx="1" fill="#93c5fd" stroke-width="1.6"/>
+      <path d="M20 42v-8.5a4 4 0 0 1 8 0V42" fill="#93c5fd"/><path d="M3 42h42"/>`)
+  };
+  const UI_ICONS = {
+    map: () => icSvg(`<path d="M5 12l12-5 14 5 12-5v29l-12 5-14-5-12 5Z" fill="#dbeafe"/><path d="M17 7v29M31 12v29" stroke-width="1.8"/><path d="M31 12l12-5v29l-12 5Z" fill="#bfdbfe"/>
+      <path d="M8 31c4-1 6-6 10-6s6 4 10 3" stroke-dasharray="2.6 3" stroke-width="1.8"/><path d="M36 26s-5-5-5-8.6a5 5 0 0 1 10 0C41 21 36 26 36 26Z" fill="#f472b6" stroke-width="1.8"/><circle cx="36" cy="17.6" r="1.8" fill="#fff" stroke-width="1.2"/>`)
+  };
+  const icon = (id, fallback = '') => (UI_ICONS[id] ? UI_ICONS[id]() : ICONS[id] ? ICONS[id]() : fallback);
+
+  root.AdadKit = { mount, icon, ICON_IDS: Object.keys(ICONS), words, fmt, fa, pvTable, digitsOf, PLACE, PLACE_VALUE, types: Object.keys(W), reduce };
 })(typeof window !== 'undefined' ? window : globalThis);

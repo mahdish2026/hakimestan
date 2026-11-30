@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.160';
+const VERSION = 'hakim-v1.5.162';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -156,6 +156,7 @@ const PREFETCH_PAGES = [
   './games/math-adad/style.css',
   './games/math-adad/data.js',
   './games/math-adad/kit.js',
+  './games/math-adad/arcade.js',
   './games/math-adad/app.js',
   './games/farsi5-hamava.html',
   './games/farsi5-hamava/style.css',
