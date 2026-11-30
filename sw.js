@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.159';
+const VERSION = 'hakim-v1.5.160';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -74,6 +74,7 @@ const SHELL_ASSETS = [
   './js/hakim-cert.js',
   './js/hakim-map-motion.js',
   './js/hakim-play-motion.js',
+  './js/hakim-visit.js',
   './css/hakim-cert.css',
   './assets/img/hakimestan-logo.svg',
   './assets/img/hakimestan-logo-light.svg',
@@ -151,6 +152,11 @@ const PREFETCH_PAGES = [
   './games/math-stats/data.js',
   './games/math-stats/app.js',
   './games/math-stats/wheel.js',
+  './games/math-adad.html',
+  './games/math-adad/style.css',
+  './games/math-adad/data.js',
+  './games/math-adad/kit.js',
+  './games/math-adad/app.js',
   './games/farsi5-hamava.html',
   './games/farsi5-hamava/style.css',
   './games/farsi5-hamava/data.js',

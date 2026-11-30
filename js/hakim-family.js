@@ -7,6 +7,7 @@
 (function (global) {
   'use strict';
   var GAMES = [
+    { id: 'math-adad', title: 'عددستان (عددنویسی و معرفی میلیارد)', cat: 'ریاضی پنجم', icon: '🔢', href: 'games/math-adad.html', keys: ['hakim.adad.v1'] },
     { id: 'math-learning-1', title: 'تقسیم چکشی (تقسیم و بخش‌پذیری)', cat: 'ریاضی پنجم', icon: '➗', href: 'games/math-learning-1.html', keys: ['tagsim-game-v1'] },
     { id: 'math-time-mission', title: 'مأموریت زمان (ثانیه و ساعت)', cat: 'ریاضی پنجم', icon: '⏱️', href: 'games/math-time-mission.html', keys: ['mission-time-entry-progress-v1'] },
     { id: 'math-olgoha', title: 'الگوستان (الگوهای عددی و هندسی)', cat: 'ریاضی پنجم', icon: '🔷', href: 'games/math-olgoha.html', keys: ['hakimestan_olgo_v1'] },

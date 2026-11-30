@@ -48,7 +48,15 @@
       svg: '<rect x="4" y="6" width="32" height="30" rx="6" fill="#fff" stroke="#7c3aed" stroke-width="2"/>' +
         '<g class="hk-pm-bars"><rect class="b1" x="9" y="20" width="5" height="12" rx="1.4" fill="#f59e0b"/><rect class="b2" x="17.5" y="14" width="5" height="18" rx="1.4" fill="#22c55e"/><rect class="b3" x="26" y="24" width="5" height="8" rx="1.4" fill="#0ea5e9"/></g>' +
         '<path d="M8 32.5 H32" stroke="#4c1d95" stroke-width="1.6" stroke-linecap="round"/>' +
-        '<circle cx="15" cy="11" r="1.3" fill="#4c1d95"/><circle cx="25" cy="11" r="1.3" fill="#4c1d95"/>' }
+        '<circle cx="15" cy="11" r="1.3" fill="#4c1d95"/><circle cx="25" cy="11" r="1.3" fill="#4c1d95"/>' },
+    /* عددستان: سه خانهٔ جدول ارزش مکانی که مثل واگن‌های قطار عدد پشت هم می‌آیند */
+    adad: { name: 'جادهٔ عددستان', glyphs: ['۱۰۰۰', '×۱۰', '۷٬۰۰۰', 'میلیون', 'میلیارد'], mods: ['hop'], deco: 'board', path: 'road', color: '#1d4fa8',
+      svg: '<rect x="3" y="11" width="11" height="17" rx="3" fill="#dbeafe" stroke="#1d4fa8" stroke-width="2"/>' +
+        '<rect x="14.5" y="11" width="11" height="17" rx="3" fill="#fff" stroke="#1d4fa8" stroke-width="2"/>' +
+        '<rect x="26" y="11" width="11" height="17" rx="3" fill="#fde68a" stroke="#1d4fa8" stroke-width="2"/>' +
+        '<text x="8.5" y="23.5" font-size="9" font-weight="700" text-anchor="middle" fill="#1e3a8a">۱</text><text x="20" y="23.5" font-size="9" font-weight="700" text-anchor="middle" fill="#1e3a8a">۰</text><text x="31.5" y="23.5" font-size="9" font-weight="700" text-anchor="middle" fill="#1e3a8a">۰</text>' +
+        '<circle cx="9" cy="32" r="2.6" fill="#1d4fa8"/><circle cx="31" cy="32" r="2.6" fill="#1d4fa8"/>' +
+        '<circle cx="16.5" cy="7" r="1.2" fill="#1e3a8a"/><circle cx="23.5" cy="7" r="1.2" fill="#1e3a8a"/>' }
   };
   var FALLBACK_SVG = '<circle cx="20" cy="20" r="15" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/><path d="M13 21l5 5 9-11" stroke="#b45309" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   function riderSvg(theme) {
