@@ -345,7 +345,7 @@
           <label class="bg-follow"><input type="checkbox" id="rdFollow" ${profile.follow !== false ? 'checked' : ''}> همراه قاری: با رسیدن به هر سطر، صدایش خودکار پخش شود</label>
         </div>
         <div class="row" style="margin-bottom:8px"><button type="button" class="btn-primary" id="rdStart">▶ شروع خواندن (زمان‌سنج)</button><span class="bg-timer" id="rdTime" aria-live="off">${fmtSec(0)}</span>${prev ? `<span class="muted">بهترین زمان قبلی‌ات: ${fmtSec(prev)}</span>` : ''}</div>
-        <ol class="bg-lines">${les.read.map((r, i) => `<li data-i="${i}"><p class="ar" lang="ar">${esc(r.ar)}</p>
+        <ol class="bg-lines">${les.read.map((r, i) => `<li data-i="${i}">${r.ref ? `<span class="bg-lref">سورهٔ ${esc(r.ref)}</span>` : ''}<p class="ar" lang="ar">${esc(r.ar)}</p>
           <div class="row"><details><summary>ترجمه</summary><p class="tr">${esc(r.fa)}</p></details><span class="spacer"></span>${hasClip(les, i) ? sayBtn(i, 'تلاوت سطر ' + fa(i + 1)) : ''}<button type="button" class="bg-did" data-did="${i}" disabled>خواندم ✓</button></div></li>`).join('')}</ol>
         ${reciteCredit()}
         ${recorderHtml('صدای خواندنم را ضبط کن')}

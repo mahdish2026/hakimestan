@@ -88,7 +88,8 @@ h2, h3 { line-height: 1.5; }
 @keyframes bgPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(216, 163, 54, .7); } 50% { box-shadow: 0 0 0 10px rgba(216, 163, 54, 0); } }
 .bg-gate-hakim { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); width: 58px; height: 58px; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .3)); }
 .bg-hero-copy { display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
-.bg-hero-copy::before { content: ''; position: absolute; inset: auto -40px -40px auto; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(30, 136, 168, .15), transparent 70%); }
+.bg-hero-copy::before { content: ''; position: absolute; pointer-events: none; z-index: 0; inset: auto -40px -40px auto; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(30, 136, 168, .15), transparent 70%); }
+.bg-hero-copy > * { position: relative; z-index: 1; }
 .bg-hero-copy h2 { margin: 4px 0 8px; font-size: clamp(1.35rem, 3vw, 1.9rem); color: var(--primary-2); }
 .bg-hero-copy p { margin: 0 0 12px; color: var(--muted); }
 .bg-sway { animation: bgSway 4.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
@@ -128,6 +129,7 @@ h2, h3 { line-height: 1.5; }
 .bg-lines li { position: relative; background: linear-gradient(180deg, #fffef8, #fbf7e8); border: 1px solid #e8dfc2; border-radius: 16px; padding: 8px 54px 8px 14px; transition: border-color .25s ease, box-shadow .25s ease, opacity .25s ease; counter-increment: ay; }
 .bg-lines li::before { content: counter(ay); position: absolute; right: 10px; top: 14px; width: 34px; height: 34px; display: grid; place-items: center; font-weight: 900; font-size: .85rem; color: var(--primary-2); background: radial-gradient(circle, #fff 55%, transparent 56%), conic-gradient(var(--gold) 0 12.5%, var(--tile) 0 25%, var(--gold) 0 37.5%, var(--tile) 0 50%, var(--gold) 0 62.5%, var(--tile) 0 75%, var(--gold) 0 87.5%, var(--tile) 0); border-radius: 50%; }
 .bg-lines li .ar { font-size: clamp(1.45rem, 4vw, 2.05rem); margin: 0; }
+.bg-lines .bg-lref { display: inline-block; margin: 2px 0 0; padding: 1px 10px; border-radius: 999px; background: #eef6ff; border: 1px solid #cfe2f7; color: var(--lapis); font-size: .78rem; font-weight: 800; }
 .bg-lines li.cur { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(216, 163, 54, .25), var(--shadow); }
 .bg-lines li.done { opacity: .72; border-color: #a5dcbc; }
 .bg-lines li.done::after { content: '✓'; position: absolute; left: 12px; top: 10px; color: var(--ok); font-weight: 900; }
