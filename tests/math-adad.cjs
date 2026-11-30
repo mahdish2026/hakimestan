@@ -1,6 +1,6 @@
 // Run with: npm install --no-save --package-lock=false jsdom@26 && node tests/math-adad.cjs
 // «عددستان» — فصل اول ریاضی پنجم: یادآوری عددنویسی و محاسبات عددی (ص ۱۲ تا ۱۷) و معرفی میلیارد (ص ۱۸ تا ۲۴).
-// درسنامه اول، بعد تمرین گام‌به‌گام؛ ابزارهای تعاملی واقعاً مقدار درست می‌سازند و پاسخ‌های بانک سؤال درست‌اند.
+// درس کوتاه اول، بعد بازی ایستگاه (آرکید) و در آخر سه سؤال طلایی کتاب؛ ابزارها مقدار درست می‌سازند و بازی‌ها سؤال درست تولید می‌کنند.
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -35,7 +35,7 @@ for (const s of D.stages) {
   for (const f of ['story', 'formula', 'worked', 'trap']) assert.ok(String(s.lesson[f] || '').length > 40, `${s.id}: lesson.${f} too short`);
   assert.ok(/^<svg class="ak-icon" viewBox="0 0 48 48" aria-hidden="true"/.test(K.icon(s.id)), `${s.id}: needs a dedicated SVG station icon`);
   assert.ok(K.types.includes(s.demoKind), `${s.id}: lesson demo ${s.demoKind} has no interactive tool`);
-  assert.ok(s.tasks.length >= 5, `${s.id}: needs at least five tasks`);
+  assert.equal(s.tasks.length, 3, `${s.id}: exactly three golden book questions (only the key parts of the book)`);
   for (const t of s.tasks) {
     assert.ok(!ids.has(t.id), 'duplicate task id ' + t.id);
     ids.add(t.id);
@@ -58,8 +58,8 @@ for (const s of D.stages) {
     if (t.kind === 'lab') assert.ok(LAB_TYPES.includes(t.lab.type), t.id + ': lab type ' + t.lab.type);
   }
 }
-assert.ok(choicePos.every((n) => n >= 3), 'correct choice positions must be spread out: ' + choicePos);
-assert.ok(ids.size >= 55, 'at least 55 tasks');
+assert.ok(choicePos.every((n) => n >= 1), 'correct choice positions must be spread out: ' + choicePos);
+assert.equal(ids.size, 30, 'thirty golden questions');
 
 // ---- 2) عدد به حروف -------------------------------------------------------
 assert.equal(K.words(7296543570), 'هفت میلیارد و دویست و نود و شش میلیون و پانصد و چهل و سه هزار و پانصد و هفتاد');
@@ -120,17 +120,20 @@ assert.equal(K.fmt(1000000000), '۱٬۰۰۰٬۰۰۰٬۰۰۰');
 const html = read('games/math-adad.html');
 assert.ok(Buffer.byteLength(html) < 10 * 1024, 'light shell');
 assert.match(html, /<body data-world="adad">/);
-for (const f of ['style.css', 'data.js', 'kit.js', 'app.js']) {
+for (const f of ['style.css', 'data.js', 'kit.js', 'arcade.js', 'app.js']) {
   assert.ok(html.includes(`math-adad/${f}`), 'shell loads ' + f);
   assert.ok(read('sw.js').includes(`'./games/math-adad/${f}'`), 'sw precaches ' + f);
 }
-assert.ok(html.indexOf('math-adad/kit.js') < html.indexOf('math-adad/app.js'), 'kit before app');
+assert.ok(html.indexOf('math-adad/kit.js') < html.indexOf('math-adad/arcade.js') && html.indexOf('math-adad/arcade.js') < html.indexOf('math-adad/app.js'), 'kit → arcade → app');
 const app = read('games/math-adad/app.js');
 assert.ok(app.includes("music: 'music8.mp3'"), 'background music');
 assert.ok(!/music[123]\.mp3/.test(app + html), 'music1–3 are exclusive to Fath-e Kohan');
 assert.ok(app.includes('hakim.adad.v1') && app.includes('window.AdadApp'));
 assert.ok(/stepsShown\+\+/.test(app), 'tasks reveal guidance one step at a time');
 assert.ok(/openTask\(stageIndex, taskIndex\) \{[\s\S]{0,400}profile\.lessons\[us\.id\][\s\S]{0,200}openLesson\(stageIndex\)/.test(app), 'tasks open only after the lesson');
+assert.ok(/function openGame\(stageIndex, autoStart\) \{[\s\S]{0,400}profile\.lessons\[s\.id\][\s\S]{0,200}openLesson\(stageIndex\)/.test(app), 'the station game opens only after the lesson');
+assert.ok(/'🎮 یاد گرفتم! بریم سراغ بازی ←'/.test(app) && /openGame\(si, true\)/.test(app), 'the lesson leads straight into the game');
+assert.ok(/solved: gameWon\(st\) \? stageTotal\(st\)/.test(app), 'winning the station game unlocks the next station');
 assert.match(read('css/hakim-worlds.css'), /body\[data-world="adad"\]\s*\{[^}]*--hw-d1/);
 assert.match(read('js/hakim-worlds.js'), /adad: function \(\)/, 'adad hero scene');
 assert.ok(read('math-learning.html').includes('href="games/math-adad.html"'));
@@ -146,6 +149,63 @@ assert.ok(read('sw.js').includes("'./js/hakim-visit.js'"), 'sw precaches the vis
 assert.ok(html.indexOf('../hakim-core.js') < html.indexOf('../js/hakim-companion.js'), 'Hakim Core before the companion');
 assert.ok(/HC\(\)\?\.reportAnswer\(/.test(app) && /hc\.reportStage\(/.test(app), 'answers and stage sessions reach the teacher panel');
 assert.ok(/HC\(\)\?\.mount\(\{ gameId: GAME_ID/.test(app) && /HC\(\)\?\.answer\(/.test(app), 'Hakim character reacts to answers');
+// ---- 5) بازی‌های ایستگاه (آرکید) -------------------------------------------
+{
+  const dom = new JSDOM('<!doctype html><div id="g"></div>', { runScripts: 'outside-only', pretendToBeVisual: true });
+  const w = dom.window;
+  w.setTimeout = (fn) => { fn(); return 0; };
+  w.eval(read('games/math-adad/kit.js'));
+  w.eval(read('games/math-adad/arcade.js'));
+  const A = w.AdadArcade;
+  assert.equal(JSON.stringify([...A.ids].sort()), JSON.stringify(D.stages.map((s) => s.id).sort()), 'every station has its own game');
+  for (const id of A.ids) {
+    const G = A.GAMES[id];
+    assert.ok(G.title && G.rule.length > 40, id + ': game title and rule');
+    for (let r = 0; r < 300; r++) {
+      const q = G.gen(r % 8);
+      assert.ok(q.prompt && q.explain && Array.isArray(q.options) && q.options.length >= 2, id + ': question shape');
+      assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, id + ': answer index');
+      assert.equal(new Set(q.options).size, q.options.length, id + ': options are distinct ' + q.options.join(' / '));
+      assert.ok(!/NaN|undefined|Infinity/.test(q.prompt + q.explain + q.options.join('') + (q.visual || '')), id + ': no broken values');
+    }
+  }
+  const play = (stage, wrongAt) => {
+    const el = w.document.createElement('div');
+    w.document.body.appendChild(el);
+    let result = null;
+    const sounds = [];
+    const api = A.mount(el, stage, { sound: (k) => sounds.push(k), onFinish: (r) => (result = r), extra: () => [{ label: 'سؤال‌های طلایی', fn: () => {} }] });
+    assert.ok(el.querySelector('#arStart'), stage.id + ': intro screen with a start button');
+    el.querySelector('#arStart').click();
+    for (let round = 0; round < 8 && !result; round++) {
+      const qText = el.querySelector('#arQ').textContent;
+      assert.ok(qText.length > 3, stage.id + ': question visible');
+      const btns = [...el.querySelectorAll('[data-ans]')];
+      // پاسخ درست را از روی شمارهٔ گزینه‌ای که بعد از کلیک سبز می‌شود پیدا نمی‌کنیم؛ از خود موتور می‌پرسیم
+      const right = btns.findIndex((b) => b.dataset.ans === String(A._last?.answer));
+      const pickBtn = wrongAt.includes(round) ? btns[(right + 1) % btns.length] : btns[right];
+      pickBtn.click();
+      if (wrongAt.includes(round)) { assert.ok(el.querySelector('#arExplain').textContent.length > 20, stage.id + ': wrong answers get an explanation'); el.querySelector('#arGo').click(); }
+    }
+    api.destroy();
+    return { result, sounds, el };
+  };
+  for (const s of D.stages) {
+    const win = play(s, []);
+    assert.ok(win.result && win.result.won && win.result.stars === 3 && win.result.correct === 8, s.id + ': a perfect run wins with 3 stars');
+    assert.ok(win.result.score >= 80, s.id + ': coins are awarded');
+    assert.ok(win.el.querySelector('.ar-chest.is-open') && win.el.querySelectorAll('.ar-star.on').length === 3, s.id + ': chest opens and 3 stars light up');
+    assert.ok(win.el.querySelector('[data-extra]'), s.id + ': end screen leads to the golden questions');
+    assert.ok(win.sounds.includes('coin') && win.sounds.includes('fanfare'), s.id + ': game sounds');
+  }
+  const two = play(D.stages[1], [0, 3]);
+  assert.ok(two.result.won && two.result.stars === 1, 'two mistakes still win, with one star');
+  const lose = play(D.stages[2], [0, 1, 2]);
+  assert.ok(lose.result && !lose.result.won && lose.result.stars === 0, 'three mistakes end the game');
+  assert.ok(lose.el.querySelector('.ar-end.is-lose') && lose.sounds.includes('lose'), 'losing screen invites another try');
+  dom.window.close();
+}
+
 const teacherSrc = read('panels/teacher.html');
 assert.ok(teacherSrc.includes("'math-adad':'عددستان'") && teacherSrc.includes("'games/math-adad.html':'عددستان'") && teacherSrc.includes('<option value="math-adad">'), 'teacher panel names results and visits');
 

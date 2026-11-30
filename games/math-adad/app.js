@@ -1,4 +1,4 @@
-/* عددستان — موتور درسنامهٔ تعاملی، تمرین‌های گام‌به‌گام، آزمایشگاه عدد و گواهی‌نامه
+/* عددستان — موتور درسنامهٔ تعاملی، بازی ایستگاه (آرکید)، سؤال‌های طلایی کتاب، آزمایشگاه عدد و گواهی‌نامه
    فصل اول ریاضی پنجم: یادآوری عددنویسی و محاسبات عددی + معرفی میلیارد */
 (function () {
   'use strict';
@@ -21,7 +21,7 @@
 
   /* ───────────── وضعیت و ذخیره ───────────── */
   function defaultState() {
-    return { version: 1, name: DEFAULT_NAME, done: {}, lessons: {}, xp: 0, combo: 0, bestCombo: 0, sound: false, theme: 'light', scale: 1, daily: {} };
+    return { version: 1, name: DEFAULT_NAME, done: {}, lessons: {}, games: {}, xp: 0, combo: 0, bestCombo: 0, sound: false, theme: 'light', scale: 1, daily: {} };
   }
   function loadState() {
     try {
@@ -33,6 +33,14 @@
         for (const t of allTasks) if (raw.done[t.id]?.ok) base.done[t.id] = { ok: true, guided: Boolean(raw.done[t.id].guided) };
       }
       if (raw.lessons && typeof raw.lessons === 'object') for (const s of D.stages) if (raw.lessons[s.id]) base.lessons[s.id] = true;
+      if (raw.games && typeof raw.games === 'object') {
+        for (const s of D.stages) {
+          const g = raw.games[s.id];
+          if (!g || typeof g !== 'object') continue;
+          const n = (v, max) => (Number.isFinite(v) ? Math.max(0, Math.min(max, Math.round(v))) : 0);
+          base.games[s.id] = { won: Boolean(g.won), stars: g.won ? Math.max(1, n(g.stars, 3)) : 0, best: n(g.best, 9999), plays: n(g.plays, 99999) };
+        }
+      }
       base.xp = Number.isFinite(raw.xp) ? Math.max(0, Math.min(99999, Math.round(raw.xp))) : 0;
       base.bestCombo = Number.isFinite(raw.bestCombo) ? Math.max(0, Math.min(999, Math.round(raw.bestCombo))) : 0;
       base.sound = Boolean(raw.sound);
@@ -41,7 +49,7 @@
       if (raw.daily && typeof raw.daily === 'object') {
         Object.keys(raw.daily).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().slice(-60).forEach((d) => {
           const v = Number(raw.daily[d]);
-          if (Number.isInteger(v) && v > 0) base.daily[d] = Math.min(v, allTasks.length);
+          if (Number.isInteger(v) && v > 0) base.daily[d] = Math.min(v, 999);
         });
       }
       return base;
@@ -84,7 +92,7 @@
   window.HakimPlay && HakimPlay.track({
     theme: 'adad',
     before: '#main .task-prompt-box',
-    progress: () => (document.querySelector('#main .task-prompt-box') && D.stages[si] ? { done: stageSolvedCount(D.stages[si]), total: D.stages[si].tasks.length, key: si } : null)
+    progress: () => (document.querySelector('#main .task-prompt-box') && D.stages[si] ? { done: stageSolvedCount(D.stages[si]), total: D.stages[si].tasks.length, key: 'q' + si } : null)
   });
 
   function saveState() {
@@ -111,28 +119,40 @@
     }
   }
 
+  /* صداهای کوتاه بازی با WebAudio (بدون فایل): [فرکانس، شروع، مدت، نوع موج، بلندی] */
+  const SFX = {
+    tap: [[460, 0, 0.12, 'sine', 0.05]],
+    step: [[392, 0, 0.14, 'sine', 0.06], [494, 0.08, 0.16, 'sine', 0.06]],
+    win: [[523.25, 0, 0.16, 'sine', 0.06], [659.25, 0.08, 0.16, 'sine', 0.06], [783.99, 0.16, 0.2, 'sine', 0.06]],
+    err: [[250, 0, 0.16, 'sine', 0.06], [210, 0.08, 0.18, 'sine', 0.06]],
+    coin: [[988, 0, 0.08, 'square', 0.035], [1319, 0.07, 0.22, 'square', 0.035]],
+    combo: [[988, 0, 0.07, 'square', 0.035], [1319, 0.06, 0.07, 'square', 0.035], [1760, 0.12, 0.24, 'square', 0.03]],
+    fanfare: [[523.25, 0, 0.14, 'triangle', 0.08], [659.25, 0.12, 0.14, 'triangle', 0.08], [783.99, 0.24, 0.14, 'triangle', 0.08], [1046.5, 0.36, 0.5, 'triangle', 0.09], [783.99, 0.36, 0.5, 'sine', 0.04]],
+    lose: [[392, 0, 0.2, 'triangle', 0.07], [330, 0.18, 0.2, 'triangle', 0.07], [262, 0.36, 0.42, 'triangle', 0.07]]
+  };
   function playTone(kind) {
     if (!profile.sound) return;
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
     try {
       const ctx = playTone._ctx || (playTone._ctx = new Ctx());
+      if (ctx.state === 'suspended') ctx.resume();
       const now = ctx.currentTime;
-      const notes = kind === 'win' ? [523.25, 659.25, 783.99] : kind === 'err' ? [250, 210] : kind === 'step' ? [392, 494] : [460];
-      notes.forEach((freq, idx) => {
+      (SFX[kind] || SFX.tap).forEach(([freq, at, dur, type, vol]) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = 'sine';
+        osc.type = type;
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.06, now + idx * 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.16);
+        gain.gain.setValueAtTime(vol, now + at);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + at + dur);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start(now + idx * 0.08);
-        osc.stop(now + idx * 0.08 + 0.17);
+        osc.start(now + at);
+        osc.stop(now + at + dur + 0.02);
       });
-    } catch {}
+    } catch { /* صدا اختیاری است */ }
   }
+
 
   function speakText(txt) {
     if (!txt) return;
@@ -147,17 +167,19 @@
     } catch {}
   }
 
-  const stageSolvedCount = (stage) => stage.tasks.filter((t) => profile.done[t.id]?.ok).length;
-  const totalSolved = () => allTasks.filter((t) => profile.done[t.id]?.ok).length;
-  function stageStars(stage) {
-    const c = stageSolvedCount(stage), tot = stage.tasks.length;
-    if (c === tot) return 3;
-    if (c >= Math.ceil(tot * 0.6)) return 2;
-    return c >= 1 ? 1 : 0;
-  }
+  /* پیشرفت هر ایستگاه = بردن بازی ایستگاه + سؤال‌های طلایی کتاب؛ ستاره‌ها از بازی می‌آیند (جان‌های باقی‌مانده) */
+  const tasksSolved = (stage) => stage.tasks.filter((t) => profile.done[t.id]?.ok).length;
+  const gameOf = (stage) => profile.games[stage.id] || null;
+  const gameWon = (stage) => Boolean(gameOf(stage)?.won);
+  const stageSolvedCount = (stage) => tasksSolved(stage) + (gameWon(stage) ? 1 : 0);
+  const stageTotal = (stage) => stage.tasks.length + 1;
+  const stageComplete = (stage) => stageSolvedCount(stage) === stageTotal(stage);
+  const GRAND_TOTAL = D.stages.reduce((sum, st) => sum + stageTotal(st), 0);
+  const totalSolved = () => D.stages.reduce((sum, st) => sum + stageSolvedCount(st), 0);
+  const stageStars = (stage) => (gameWon(stage) ? Math.max(1, Math.min(3, gameOf(stage).stars || 1)) : 0);
   const totalStars = () => D.stages.reduce((sum, s) => sum + stageStars(s), 0);
   function rankTitle() {
-    const pct = (totalSolved() / allTasks.length) * 100;
+    const pct = (totalSolved() / GRAND_TOTAL) * 100;
     if (pct >= 100) return 'فرمانروای میلیاردها 👑';
     if (pct >= 70) return 'استاد ردهٔ میلیون 🌟';
     if (pct >= 35) return 'سوار ماشین ×۱۰ 🚀';
@@ -179,14 +201,14 @@
     if (!hc) return;
     const solved = stageSolvedCount(unit);
     const guided = unit.tasks.filter((x) => profile.done[x.id]?.guided).length;
-    const stars = solved === unit.tasks.length ? (guided === 0 ? 3 : guided <= 2 ? 2 : 1) : solved > 0 ? 1 : 0;
-    hc.reportStage({ gameId: GAME_ID, name: profile.name, stage: unit.title, stageId: unit.id, solved, total: unit.tasks.length, stars, guided, xp: profile.xp, durationSec: (Date.now() - stageStartedAt) / 1000, startedAt: stageStartedAt });
+    const stars = stageStars(unit);
+    hc.reportStage({ gameId: GAME_ID, name: profile.name, stage: unit.title, stageId: unit.id, solved, total: stageTotal(unit), stars, guided, xp: profile.xp, durationSec: (Date.now() - stageStartedAt) / 1000, startedAt: stageStartedAt });
   }
   function companionAfterSolve(unit, wasSolvedBefore) {
-    if (stageSolvedCount(unit) !== unit.tasks.length) return;
+    if (!stageComplete(unit)) return;
     const hc = HC();
-    const perfect = unit.tasks.every((x) => profile.done[x.id]?.ok && !profile.done[x.id].guided);
-    const allDone = totalSolved() === allTasks.length;
+    const perfect = stageStars(unit) === 3 && unit.tasks.every((x) => profile.done[x.id]?.ok && !profile.done[x.id].guided);
+    const allDone = totalSolved() === GRAND_TOTAL;
     if (hc) {
       if (allDone) hc.finish('آفرین ' + profile.name + '! همهٔ ایستگاه‌های عددستان را فتح کردی؛ گواهی‌نامه‌ات آماده است 🏆');
       else hc.stageDone(unit.title, perfect);
@@ -194,9 +216,8 @@
     }
     const w = W();
     if (!w || wasSolvedBefore) return;
-    const guided = unit.tasks.filter((x) => profile.done[x.id]?.guided).length;
-    const stars = guided === 0 ? 3 : guided <= 2 ? 2 : 1;
-    const nextIdx = D.stages.findIndex((u) => u.tasks.some((x) => !profile.done[x.id]?.ok));
+    const stars = stageStars(unit);
+    const nextIdx = D.stages.findIndex((u) => !stageComplete(u));
     const word = 'ایستگاه';
     setTimeout(() => w.celebrate({
       key: GAME_ID + ':' + unit.id,
@@ -206,8 +227,8 @@
       badge: unit.badge || '',
       isFinal: allDone,
       text: allDone ? 'همهٔ ایستگاه‌ها را کامل کردی؛ حالا عددهای میلیاردی را مثل آب خوردن می‌خوانی و می‌نویسی!' :
-        stars === 3 ? 'بی‌نقص! همهٔ سؤال‌های این ایستگاه را بدون باز کردن گام‌های راهنما حل کردی.' :
-        'آفرین! این ایستگاه را کامل کردی. اگر با گام‌های کمتری حل کنی، ستاره‌های بیشتری می‌گیری.',
+        stars === 3 ? 'بی‌نقص! بازی را با هر سه جان بردی و سؤال‌های طلایی کتاب را هم حل کردی.' :
+        'آفرین! این ایستگاه را کامل کردی. بازی را دوباره با جان‌های بیشتر ببر تا ستاره‌هایت کامل شود.',
       onNext: nextIdx > -1 ? () => openLesson(nextIdx) : null,
       nextLabel: nextIdx > -1 ? word + ' بعدی ←' : '',
       onMap: () => renderMap(),
@@ -217,7 +238,8 @@
 
   /* ───────────── قفل ایستگاه‌ها ───────────── */
   function unitsInfo() {
-    return D.stages.map((st) => ({ solved: stageSolvedCount(st), total: st.tasks.length, seen: Boolean(profile.lessons[st.id]) }));
+    /* بردن بازی ایستگاه، ایستگاه بعدی را باز می‌کند (سؤال‌های طلایی برای ستاره و نشان‌اند) */
+    return D.stages.map((st) => ({ solved: gameWon(st) ? stageTotal(st) : stageSolvedCount(st), total: stageTotal(st), seen: Boolean(profile.lessons[st.id]) }));
   }
   function isLocked(idx) {
     const u = unitsInfo();
@@ -233,10 +255,11 @@
   function stationCard(s, idx, nextIdx) {
     const solved = stageSolvedCount(s);
     const stars = stageStars(s);
-    const complete = solved === s.tasks.length;
+    const complete = stageComplete(s);
+    const won = gameWon(s);
     const locked = isLocked(idx);
     const seen = Boolean(profile.lessons[s.id]) || solved > 0;
-    const hw = W() ? W().card(solved, s.tasks.length, idx, nextIdx, locked) : null;
+    const hw = W() ? W().card(solved, stageTotal(s), idx, nextIdx, locked) : null;
     return `<article class="station-card ${complete ? 'done' : ''} ${hw ? 'hw-card' : ''}" ${hw ? hw.attrs : ''}>
       <div class="station-top">
         <span class="station-icon" aria-hidden="true">${K.icon(s.id, s.icon)}${hw ? hw.num : ''}</span>
@@ -248,11 +271,12 @@
       <p class="station-topic">${esc(s.topic)}</p>
       ${hw ? hw.bar : ''}
       <div class="station-foot">
-        <small><b>${fa(solved)}</b> از <b>${fa(s.tasks.length)}</b> تمرین ${profile.lessons[s.id] ? '· 📖 درس دیده شد' : ''}</small>
+        <small class="station-progress"><span>🎮 بازی: <b>${won ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : 'هنوز نبردی'}</b></span><span>⭐ سؤال طلایی: <b>${fa(tasksSolved(s))}/${fa(s.tasks.length)}</b></span></small>
         <div class="station-btns">
           ${locked ? `<button type="button" class="btn-soft" data-open-lesson="${idx}" aria-label="ایستگاه ${fa(idx + 1)} قفل است؛ اول ایستگاه قبلی را کامل کن">🔒 قفل</button>` :
-            seen ? `<button type="button" class="btn-soft" data-open-lesson="${idx}">📖 درسنامه</button>
-          <button type="button" class="btn-primary" data-open-tasks="${idx}">${complete ? 'مرور تمرین‌ها' : '🎯 تمرین‌ها ←'}</button>` :
+            seen ? `<button type="button" class="btn-soft" data-open-lesson="${idx}">📖 درس</button>
+          <button type="button" class="btn-soft" data-open-tasks="${idx}">⭐ سؤال‌ها</button>
+          <button type="button" class="btn-primary" data-open-game="${idx}">🎮 ${won ? 'دوباره بازی' : 'بازی ←'}</button>` :
             `<button type="button" class="btn-primary" data-open-lesson="${idx}">📖 شروع با درسنامه ←</button>`}
         </div>
       </div>
@@ -263,8 +287,8 @@
     view = 'map';
     destroyTools();
     const done = totalSolved();
-    const pct = Math.round((done / allTasks.length) * 100);
-    const nextIdx = Math.max(0, D.stages.findIndex((s) => stageSolvedCount(s) < s.tasks.length));
+    const pct = Math.round((done / GRAND_TOTAL) * 100);
+    const nextIdx = Math.max(0, D.stages.findIndex((s) => !stageComplete(s)));
     const partHtml = D.parts.map((p) => {
       const list = D.stages.map((s, i) => [s, i]).filter(([s]) => s.part === p.n);
       return `<section class="part-block" aria-labelledby="part${p.n}Title">
@@ -278,15 +302,15 @@
         <div>
           <span class="hero-kicker">فصل اول ریاضی پنجم – عدد و الگوهای عددی</span>
           <h2 class="hero-title">به سرزمین <span class="hw-accent">«عددستان»</span> خوش آمدی!</h2>
-          <p class="hero-sub">از جدول ارزش مکانی و ماشین ×۱۰ شروع می‌کنیم و قدم‌به‌قدم تا «یک میلیارد» بالا می‌رویم. در هر ایستگاه اول درسنامهٔ تعاملی را با دست خودت آزمایش کن، بعد تمرین‌ها را گام‌به‌گام حل کن.</p>
+          <p class="hero-sub">از جدول ارزش مکانی و ماشین ×۱۰ شروع می‌کنیم و قدم‌به‌قدم تا «یک میلیارد» بالا می‌رویم. در هر ایستگاه اول درس کوتاه را با دست خودت امتحان کن، بعد بازی ایستگاه را ببر و رکورد بزن؛ آخر هم سه سؤال طلایی کتاب!</p>
           <div class="hero-actions">
-            <button type="button" class="btn-primary" id="btnStartNext">🚀 ${done === 0 ? 'شروع از ایستگاه اول' : done === allTasks.length ? 'مرور ایستگاه‌ها' : 'ادامهٔ مسیر یادگیری'}</button>
+            <button type="button" class="btn-primary" id="btnStartNext">🚀 ${done === 0 ? 'شروع از ایستگاه اول' : done === GRAND_TOTAL ? 'مرور ایستگاه‌ها' : 'ادامهٔ مسیر یادگیری'}</button>
             <button type="button" class="btn-soft" id="btnOpenStudio">🧪 آزمایشگاه آزاد عدد</button>
             <button type="button" class="btn-gold" id="btnOpenCert">🏆 گواهی‌نامهٔ من</button>
           </div>
           <p class="hero-note">بقیهٔ فصل اول هم بازی خودش را دارد: <a href="math-learning-1.html">تقسیم چکشی</a> – <a href="math-time-mission.html">عددهای مرکب</a> – <a href="math-olgoha.html">الگوها</a></p>
         </div>
-        ${W() ? W().art('adad', { chips: ['🔢 ' + fa(D.stages.length) + ' ایستگاه', '🎯 ' + fa(allTasks.length) + ' تمرین', '🏅 ' + fa(D.stages.length) + ' نشان'] }) : ''}
+        ${W() ? W().art('adad', { chips: ['🔢 ' + fa(D.stages.length) + ' ایستگاه', '🎮 ' + fa(D.stages.length) + ' بازی', '⭐ ' + fa(allTasks.length) + ' سؤال طلایی'] }) : ''}
       </section>
 
       <section class="profile-bar" aria-label="پروفایل و پیشرفت قهرمان">
@@ -298,18 +322,18 @@
         <div class="progress-meter-wrap">
           <div class="progress-meter-label">
             <span>رتبه: ${esc(rankTitle())}</span>
-            <span>${fa(done)} از ${fa(allTasks.length)} تمرین (${fa(pct)}٪)</span>
+            <span>${fa(done)} از ${fa(GRAND_TOTAL)} مرحله (${fa(pct)}٪)</span>
           </div>
           <div class="progress-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="پیشرفت کل عددستان"><span style="width:${pct}%"></span></div>
         </div>
       </section>
 
-      ${W() ? W().journey(D.stages.map((u, i) => ({ title: u.title, solved: stageSolvedCount(u), total: u.tasks.length, locked: isLocked(i) })), { word: 'ایستگاه', attr: 'data-open-lesson', nextIdx, done, total: allTasks.length }) : ''}
+      ${W() ? W().journey(D.stages.map((u, i) => ({ title: u.title, solved: stageSolvedCount(u), total: stageTotal(u), locked: isLocked(i) })), { word: 'ایستگاه', attr: 'data-open-lesson', nextIdx, done, total: GRAND_TOTAL }) : ''}
 
       <h2 id="stationsHeading" class="hw-section-title map-heading"><span class="map-heading-ic">${K.icon('map')}</span>نقشهٔ ${fa(D.stages.length)} ایستگاه عددستان</h2>
       ${partHtml}
 
-      ${W() ? W().certBanner({ done, total: allTasks.length, word: 'ایستگاه', taskWord: 'تمرین', attr: 'data-open-lesson', nextIdx }) : ''}
+      ${W() ? W().certBanner({ done, total: GRAND_TOTAL, word: 'ایستگاه', taskWord: 'مرحله', attr: 'data-open-lesson', nextIdx }) : ''}
     `;
 
     $('btnStartNext').onclick = () => openLesson(nextIdx);
@@ -324,14 +348,30 @@
       renderMap();
     };
     main.querySelectorAll('[data-open-lesson]').forEach((b) => (b.onclick = () => openLesson(Number(b.dataset.openLesson))));
-    main.querySelectorAll('[data-open-tasks]').forEach((b) => (b.onclick = () => openTask(Number(b.dataset.openTasks), 0)));
+    main.querySelectorAll('[data-open-tasks]').forEach((b) => (b.onclick = () => { const k = Number(b.dataset.openTasks); openTask(k, Math.max(0, D.stages[k].tasks.findIndex((t) => !profile.done[t.id]?.ok))); }));
+    main.querySelectorAll('[data-open-game]').forEach((b) => (b.onclick = () => openGame(Number(b.dataset.openGame))));
   }
 
   /* ───────────── پوستهٔ ایستگاه ───────────── */
-  function renderStageShell(innerHtml, activeTab) {
-    const s = D.stages[si];
+  const tabGameLabel = (s) => `🎮 ۲. بازی کن ${gameWon(s) ? '★'.repeat(stageStars(s)) : ''}`;
+  const tabTasksLabel = (s) => `⭐ ۳. سؤال‌های طلایی (${fa(tasksSolved(s))}/${fa(s.tasks.length)})`;
+  function sideLiveHtml(s) {
     const solved = stageSolvedCount(s);
     const stars = stageStars(s);
+    return `<div class="progress-bar" aria-hidden="true"><span style="width:${Math.round((solved / stageTotal(s)) * 100)}%"></span></div>
+          <div class="side-row"><span>پیشرفت: <b>${fa(solved)} / ${fa(stageTotal(s))}</b></span><span aria-label="${fa(stars)} ستاره از ۳">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</span></div>
+          <div class="lesson-card-box side-badge"><b>🏅 نشان این ایستگاه:</b><br>${esc(s.badge)} ${stageComplete(s) ? '✅ باز شد!' : '(با بردن بازی و حل سؤال‌های طلایی باز می‌شود)'}</div>`;
+  }
+  /** بعد از پایان بازی، پنل کناری و برچسب زبانه‌ها را بدون ساختن دوبارهٔ صفحه تازه می‌کند. */
+  function refreshStageSide() {
+    const s = D.stages[si];
+    if ($('sideLive')) $('sideLive').innerHTML = sideLiveHtml(s);
+    if ($('tabGame')) $('tabGame').textContent = tabGameLabel(s);
+    if ($('tabTasks')) $('tabTasks').textContent = tabTasksLabel(s);
+    updateHud();
+  }
+  function renderStageShell(innerHtml, activeTab) {
+    const s = D.stages[si];
     const part = D.parts.find((p) => p.n === s.part);
     return `
       <div class="stage-shell">
@@ -344,16 +384,15 @@
             </div>
           </div>
           <p class="side-meta">${esc(part ? part.title : '')} – ${esc(s.pages)}</p>
-          <div class="progress-bar" aria-hidden="true"><span style="width:${Math.round((solved / s.tasks.length) * 100)}%"></span></div>
-          <div class="side-row"><span>پیشرفت: <b>${fa(solved)} / ${fa(s.tasks.length)}</b></span><span>${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</span></div>
-          <div class="lesson-card-box side-badge"><b>🏅 نشان این ایستگاه:</b><br>${esc(s.badge)} ${solved === s.tasks.length ? '✅ باز شد!' : '(با حل همهٔ تمرین‌ها باز می‌شود)'}</div>
+          <div id="sideLive">${sideLiveHtml(s)}</div>
           <button type="button" id="sideBackMap">🗺️ بازگشت به نقشهٔ ایستگاه‌ها</button>
           <button type="button" class="btn-soft" id="sideStudio">🧪 آزمایشگاه آزاد عدد</button>
         </aside>
         <section class="stage-paper">
           <div class="mode-tabs" role="tablist" aria-label="بخش‌های ایستگاه">
-            <button type="button" role="tab" class="mode-tab" id="tabLesson" aria-selected="${activeTab === 'lesson'}">📖 ۱. درسنامهٔ تعاملی (اول یاد بگیر)</button>
-            <button type="button" role="tab" class="mode-tab" id="tabTasks" aria-selected="${activeTab === 'task'}">🎯 ۲. تمرین گام‌به‌گام (${fa(solved)}/${fa(s.tasks.length)})</button>
+            <button type="button" role="tab" class="mode-tab" id="tabLesson" aria-selected="${activeTab === 'lesson'}">📖 ۱. یاد بگیر</button>
+            <button type="button" role="tab" class="mode-tab mode-tab-game" id="tabGame" aria-selected="${activeTab === 'game'}">${tabGameLabel(s)}</button>
+            <button type="button" role="tab" class="mode-tab" id="tabTasks" aria-selected="${activeTab === 'task'}">${tabTasksLabel(s)}</button>
           </div>
           ${innerHtml}
         </section>
@@ -363,11 +402,15 @@
     if ($('sideBackMap')) $('sideBackMap').onclick = renderMap;
     if ($('sideStudio')) $('sideStudio').onclick = renderStudio;
     if ($('tabLesson')) $('tabLesson').onclick = () => openLesson(si);
-    if ($('tabTasks')) $('tabTasks').onclick = () => openTask(si, qi);
+    if ($('tabTasks')) $('tabTasks').onclick = () => openTask(si, view === 'task' ? qi : Math.max(0, D.stages[si].tasks.findIndex((t) => !profile.done[t.id]?.ok)));
+    if ($('tabGame')) $('tabGame').onclick = () => openGame(si);
   }
+  let arcadeApi = null;
   function destroyTools() {
     labApi = null;
     demoApi = null;
+    arcadeApi?.destroy();
+    arcadeApi = null;
   }
 
   /* ───────────── درسنامه (۳ گام) ───────────── */
@@ -401,6 +444,7 @@
     si = stageIndex;
     view = 'lesson';
     lessonStep = 0;
+    trapOpen = false;
     stageStartedAt = Date.now();
     drawLesson();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -412,73 +456,162 @@
     return parts.length > 1 ? `<ol class="worked-steps">${parts.map((p, i) => `<li style="--d:${(i * 0.12).toFixed(2)}s">${esc(p)}</li>`).join('')}</ol>` : `<p class="worked-one">${esc(text)}</p>`;
   }
 
+  const KEY_SVG = '<svg viewBox="0 0 32 32" width="26" height="26"><circle cx="10" cy="16" r="6.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M16 16h13M24 16v5M28 16v4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>';
+  const LOCK_SVG = '<svg viewBox="0 0 32 32" width="24" height="24"><rect x="7" y="14" width="18" height="13" rx="3" fill="currentColor"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+  const PAD_SVG = '<svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 10h14a6 6 0 0 1 6 6l1 6a3.5 3.5 0 0 1-6.3 2.1L21 21H11l-2.7 3.1A3.5 3.5 0 0 1 2 22l1-6a6 6 0 0 1 6-6z" fill="#fff"/><path d="M8 14v5M5.5 16.5h5" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"/><circle cx="22" cy="15" r="1.6" fill="#f43f5e"/><circle cx="25" cy="18" r="1.6" fill="#eab308"/></svg>';
+  let trapOpen = false;
   function drawLesson() {
     const s = D.stages[si];
     destroyTools();
     let stepHtml = '';
     if (lessonStep === 0) {
       stepHtml = `
-        <div class="lesson-card-box lesson-story">
-          <h3>🎬 گام اول: داستان و کشف با دست خودت</h3>
-          <p>${esc(s.lesson.story)}</p>
+        <div class="lz-hakim">
+          <span class="lz-face" data-hk-face="wise" aria-hidden="true"></span>
+          <div class="lz-bubble">
+            <b class="lz-who">حکیم تعریف می‌کند…</b>
+            <p>${esc(s.lesson.story)}</p>
+            <button type="button" class="lz-speak" id="btnSpeakLesson">🔊 برایم بخوان</button>
+          </div>
         </div>
-        <div class="lesson-visual-box">
-          <p class="demo-hint">${esc(DEMO_HINT[s.demoKind] || '')}</p>
+        <div class="lesson-visual-box lz-mission-box">
+          <p class="lz-mission"><span class="lz-tag">🎯 مأموریت</span>${esc((DEMO_HINT[s.demoKind] || '').replace(/^👆\s*/, ''))}</p>
           <div id="demoMount" class="demo-mount"></div>
-          <div class="lesson-controls"><button type="button" class="btn-soft" id="btnSpeakLesson">🔊 شنیدن درسنامه</button></div>
         </div>`;
     } else if (lessonStep === 1) {
       stepHtml = `
+        <div class="lz-rule">
+          <span class="lz-rule-tag">🔑 قانون طلایی</span>
+          <p class="lz-rule-text">${esc(s.lesson.formula)}</p>
+          <button type="button" class="lz-speak" id="btnSpeakLesson">🔊 برایم بخوان</button>
+        </div>
         <div class="lesson-card-box">
-          <h3>🔑 گام دوم: قانون طلایی و نمونهٔ کتاب</h3>
-          <div class="formula-badge">${esc(s.lesson.formula)}</div>
           <h4 class="worked-title">📘 نمونهٔ کتاب، گام‌به‌گام:</h4>
           ${workedSteps(s.lesson.worked)}
         </div>
-        <div class="lesson-visual-box">
-          <p class="demo-hint">ابزار را دوباره امتحان کن و نمونهٔ کتاب را خودت بساز.</p>
+        <div class="lesson-visual-box lz-mission-box">
+          <p class="lz-mission"><span class="lz-tag">🎯 مأموریت</span>نمونهٔ کتاب را با همین ابزار خودت بساز.</p>
           <div id="demoMount" class="demo-mount"></div>
-          <div class="lesson-controls"><button type="button" class="btn-soft" id="btnSpeakLesson">🔊 شنیدن قانون و مثال</button></div>
         </div>`;
     } else {
       stepHtml = `
-        <div class="trap-box">
-          <h3>⚠️ گام سوم: حواست به این دام امتحانی باشد!</h3>
-          <p>${esc(s.lesson.trap)}</p>
+        <div class="lz-trap ${trapOpen ? 'is-open' : ''}">
+          <div class="lz-hakim lz-hakim-sm">
+            <span class="lz-face" data-hk-face="${trapOpen ? 'surprised' : 'thinking'}" aria-hidden="true"></span>
+            <div class="lz-bubble"><b class="lz-who">🪤 حکیم یک تله پنهان کرده!</b><p>خیلی از بچه‌ها توی امتحان همین‌جا اشتباه می‌کنند. اول خودت فکر کن تله کجاست، بعد دکمه را بزن.</p></div>
+          </div>
+          ${trapOpen
+            ? `<div class="lz-trap-reveal" role="status"><b>⚠️ تله این است:</b><p>${esc(s.lesson.trap)}</p></div>`
+            : '<button type="button" class="lz-trap-btn" id="btnTrap">🔍 تله را نشانم بده</button>'}
         </div>
-        <div class="lesson-card-box">
-          <b>📌 خلاصهٔ سریع قبل از تمرین:</b><br><span>${esc(s.lesson.formula)}</span>
+        <div class="lz-rule lz-rule-sm">
+          <span class="lz-rule-tag">📌 خلاصه در یک خط</span>
+          <p class="lz-rule-text">${esc(s.lesson.formula)}</p>
         </div>
         <div class="lesson-card-box ready-box">
-          <b>🧭 در تمرین‌ها چه خبر است؟</b>
+          <b>🧭 حالا نوبت بازی است!</b>
           <ul>
-            <li>${fa(s.tasks.length)} تمرین داری: ${fa(s.tasks.filter((t) => t.kind === 'lab').length)} کار با ابزار، ${fa(s.tasks.filter((t) => t.kind === 'number').length)} پاسخ عددی و ${fa(s.tasks.filter((t) => t.kind === 'choice').length)} چندگزینه‌ای.</li>
-            <li>هر جا گیر کردی، دکمهٔ «💡 گام بعدی راهنما» را بزن؛ گام‌ها یکی‌یکی باز می‌شوند.</li>
-            <li>بدون باز کردن گام‌ها، ۳ ستاره و امتیاز بیشتر می‌گیری.</li>
+            <li>🎮 <b>بازی «${esc(window.AdadArcade?.GAMES[s.id]?.title || 'ایستگاه')}»</b>: ۸ مرحله تا صندوق جایزه، با ۳ جان. هر بار سؤال‌های تازه، پس می‌توانی رکوردت را بشکنی!</li>
+            <li>🔓 بردن بازی، ایستگاه بعدی را باز می‌کند؛ هر جانِ سالم یعنی یک ستاره.</li>
+            <li>⭐ بعد از بازی، ${fa(s.tasks.length)} سؤال طلایی از خود کتاب داری؛ با راهنمای گام‌به‌گام.</li>
           </ul>
         </div>`;
     }
 
     main.innerHTML = renderStageShell(`
+      <div class="lz-keys" aria-label="کلیدهای جمع‌شده: ${fa(Math.min(lessonStep, 3))} از ۳">
+        ${[0, 1, 2].map((i) => `<span class="lz-key ${i < lessonStep ? 'on' : ''} ${i === lessonStep - 1 ? 'is-new' : ''}" aria-hidden="true">${KEY_SVG}</span>`).join('')}
+        <span class="lz-door ${lessonStep >= 2 ? 'near' : ''}" aria-hidden="true">${lessonStep >= 2 ? PAD_SVG : LOCK_SVG}</span>
+        <small>${lessonStep < 2 ? `هر گام = یک کلید؛ با ۳ کلید درِ بازی باز می‌شود!` : 'کلید آخر را با دکمهٔ بازی بگیر!'}</small>
+      </div>
       <div class="lesson-stepper" role="group" aria-label="گام‌های درسنامه">
-        ${['۱. کشف تعاملی', '۲. قانون و مثال کتاب', '۳. نکتهٔ امتحانی'].map((l, i) => `<button type="button" class="step-pill ${lessonStep === i ? 'active' : ''} ${lessonStep > i ? 'past' : ''}" data-lstep="${i}" aria-current="${lessonStep === i ? 'step' : 'false'}">${l}</button>`).join('<span class="step-line" aria-hidden="true"></span>')}
+        ${['۱. ماجرا', '۲. قانون طلایی', '۳. تلهٔ امتحان'].map((l, i) => `<button type="button" class="step-pill ${lessonStep === i ? 'active' : ''} ${lessonStep > i ? 'past' : ''}" data-lstep="${i}" aria-current="${lessonStep === i ? 'step' : 'false'}">${l}</button>`).join('<span class="step-line" aria-hidden="true"></span>')}
       </div>
       ${stepHtml}
       <div class="action-row">
         <button type="button" id="btnPrevLesson" ${lessonStep === 0 ? 'disabled' : ''}>→ گام قبلی</button>
-        <button type="button" class="btn-primary" id="btnNextLesson">${lessonStep < 2 ? 'گام بعدی درسنامه ←' : '🎯 یاد گرفتم! شروع تمرین‌های ایستگاه ←'}</button>
+        <button type="button" class="btn-primary" id="btnNextLesson">${lessonStep < 2 ? 'گام بعدی درسنامه ←' : '🎮 یاد گرفتم! بریم سراغ بازی ←'}</button>
       </div>`, 'lesson');
 
     bindShellButtons();
+    window.HakimCompanion?.paintFaces?.(main);
+    if ($('btnTrap')) $('btnTrap').onclick = () => { trapOpen = true; playTone('coin'); drawLesson(); $('btnNextLesson')?.focus(); };
     if ($('demoMount')) demoApi = K.mount($('demoMount'), s.demoKind, DEMO_CFG[s.demoKind] || {}, () => playTone('tap'));
     main.querySelectorAll('[data-lstep]').forEach((b) => (b.onclick = () => { lessonStep = Number(b.dataset.lstep); drawLesson(); }));
     if ($('btnSpeakLesson')) $('btnSpeakLesson').onclick = () => speakText(lessonStep === 0 ? s.lesson.story : `${s.lesson.formula}. ${s.lesson.worked}`);
     $('btnPrevLesson').onclick = () => { if (lessonStep > 0) { lessonStep--; drawLesson(); } };
     $('btnNextLesson').onclick = () => {
-      if (lessonStep < 2) { lessonStep++; playTone('step'); drawLesson(); return; }
+      if (lessonStep < 2) { lessonStep++; playTone('coin'); drawLesson(); return; }
       if (!profile.lessons[s.id]) { profile.lessons[s.id] = true; profile.xp += 15; saveState(); }
-      openTask(si, Math.max(0, s.tasks.findIndex((t) => !profile.done[t.id]?.ok)));
+      openGame(si, true);
     };
+  }
+
+  /* ───────────── بازی ایستگاه (آرکید) ───────────── */
+  function openGame(stageIndex, autoStart) {
+    if (isLocked(stageIndex)) { lockedNotice(stageIndex); renderMap(); return; }
+    const s = D.stages[stageIndex];
+    if (!profile.lessons[s.id] && stageSolvedCount(s) === 0) {
+      W()?.toast?.('اول درس کوتاه این ایستگاه را ببین؛ بعد بازی باز می‌شود 📖');
+      openLesson(stageIndex);
+      return;
+    }
+    si = stageIndex;
+    destroyTools();
+    view = 'game';
+    const startedAt = Date.now();
+    main.innerHTML = renderStageShell('<div id="arcadeMount" class="arcade-mount"></div>', 'game');
+    bindShellButtons();
+    if (!window.AdadArcade) { $('arcadeMount').innerHTML = '<p class="feedback-box">بازی بارگذاری نشد؛ صفحه را دوباره باز کن.</p>'; return; }
+    const title = window.AdadArcade.GAMES[s.id]?.title || s.title;
+    arcadeApi = window.AdadArcade.mount($('arcadeMount'), s, {
+      best: gameOf(s)?.best || 0,
+      sound: playTone,
+      soundOn: () => profile.sound,
+      toggleSound: () => { profile.sound = !profile.sound; applyPrefs(); saveState(); if (profile.sound) playTone('coin'); return profile.sound; },
+      onAnswer: (ok) => {
+        profile.combo = ok ? profile.combo + 1 : 0;
+        if (profile.combo > profile.bestCombo) profile.bestCombo = profile.combo;
+        updateHud();
+      },
+      onFinish: (r) => {
+        const wasComplete = stageComplete(s);
+        const g = gameOf(s) || { won: false, stars: 0, best: 0, plays: 0 };
+        const firstWin = r.won && !g.won;
+        g.plays += 1;
+        if (r.won) { g.won = true; g.stars = Math.max(g.stars, r.stars); }
+        g.best = Math.max(g.best, r.score);
+        profile.games[s.id] = g;
+        profile.xp += Math.round(r.score / 2) + (firstWin ? 30 : 0);
+        if (r.won) {
+          const d = new Date();
+          const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          profile.daily[day] = (profile.daily[day] || 0) + 1;
+        }
+        saveState();
+        refreshStageSide();
+        HC()?.reportStage({ gameId: GAME_ID, name: profile.name, stage: s.title + ' — بازی «' + title + '»', stageId: s.id + ':game', solved: r.correct, total: r.total, stars: r.stars, guided: 0, xp: profile.xp, durationSec: (Date.now() - startedAt) / 1000, startedAt });
+        if (firstWin && !wasComplete && stageComplete(s)) companionAfterSolve(s, false);
+        else if (firstWin) HC()?.say?.(si < D.stages.length - 1 ? 'آفرین! بازی را بردی و ایستگاه بعدی باز شد. سه سؤال طلایی کتاب هم منتظرت هستند ⭐' : 'آفرین! بازی آخر را هم بردی. سؤال‌های طلایی را حل کن تا گواهی‌نامه‌ات کامل شود 🏆', 'happy');
+        else if (!r.won) HC()?.say?.('اشکالی ندارد! توضیح‌ها را با دقت بخوان و دوباره بازی کن؛ هر بار سؤال‌ها تازه‌اند.', 'thinking');
+      },
+      extra: (won) => {
+        const firstUnsolved = s.tasks.findIndex((t) => !profile.done[t.id]?.ok);
+        const hasNext = si < D.stages.length - 1;
+        const items = [];
+        if (won) {
+          if (firstUnsolved > -1) items.push({ label: '⭐ سؤال‌های طلایی کتاب ←', fn: () => openTask(si, firstUnsolved) });
+          if (hasNext) items.push({ label: '🚀 ایستگاه بعدی ←', fn: () => openLesson(si + 1) });
+          else if (firstUnsolved === -1) items.push({ label: '🏆 گواهی‌نامه', fn: renderCertificate });
+        } else {
+          items.push({ label: '📖 مرور درس', fn: () => openLesson(si) });
+        }
+        items.push({ label: '🗺️ نقشه', fn: renderMap });
+        return items;
+      }
+    });
+    if (autoStart) arcadeApi?.start();
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /* ───────────── تمرین ───────────── */
@@ -538,12 +671,12 @@
     const t = s.tasks[qi];
     labApi = null;
     main.innerHTML = renderStageShell(`
-      <nav class="task-dots" aria-label="فهرست تمرین‌های ایستگاه">
+      <nav class="task-dots" aria-label="فهرست سؤال‌های طلایی ایستگاه">
         ${s.tasks.map((item, idx) => `<button type="button" class="task-dot ${profile.done[item.id]?.ok ? 'solved' : ''}" data-goto-task="${idx}" aria-current="${idx === qi ? 'step' : 'false'}">${profile.done[item.id]?.ok ? '✓ ' : ''}سؤال ${fa(idx + 1)}</button>`).join('')}
       </nav>
       <div class="task-prompt-box">
         <div class="task-meta">
-          <small>تمرین ${fa(qi + 1)} از ${fa(s.tasks.length)} – ${KIND_LABEL[t.kind]}</small>
+          <small>سؤال طلایی ${fa(qi + 1)} از ${fa(s.tasks.length)} – ${KIND_LABEL[t.kind]}</small>
           <button type="button" class="btn-soft btn-mini" id="btnReadPrompt">🔊 خواندن صورت سؤال</button>
         </div>
         <h2 id="taskPromptText">${esc(t.prompt)}</h2>
@@ -605,7 +738,7 @@
     box.innerHTML = `
       <button type="button" class="btn-primary" id="btnCheckTask" ${taskSolved ? 'disabled' : ''}>✓ بررسی پاسخ</button>
       <button type="button" class="btn-soft" id="btnHintTask" ${taskSolved || stepsShown >= total ? 'disabled' : ''}>💡 ${stepsShown === 0 ? 'راهنمایی: گام اول' : stepsShown >= total ? 'همهٔ گام‌ها باز شد' : 'گام بعدی راهنما'} (${fa(stepsShown)} از ${fa(total)})</button>
-      ${taskSolved ? `<button type="button" class="btn-gold" id="btnNextTask">${qi < s.tasks.length - 1 ? 'تمرین بعدی ←' : si < D.stages.length - 1 ? '🎉 ایستگاه بعدی ←' : '🏆 مشاهدهٔ گواهی‌نامه!'}</button>` : ''}`;
+      ${taskSolved ? `<button type="button" class="btn-gold" id="btnNextTask">${qi < s.tasks.length - 1 ? 'سؤال بعدی ←' : !gameWon(s) ? '🎮 حالا بازی ایستگاه ←' : si < D.stages.length - 1 ? '🎉 ایستگاه بعدی ←' : '🏆 مشاهدهٔ گواهی‌نامه!'}</button>` : ''}`;
     $('btnCheckTask').onclick = handleCheckTask;
     $('btnHintTask').onclick = () => {
       if (stepsShown >= total) return;
@@ -618,6 +751,7 @@
     if ($('btnNextTask')) {
       $('btnNextTask').onclick = () => {
         if (qi < s.tasks.length - 1) openTask(si, qi + 1);
+        else if (!gameWon(s)) openGame(si);
         else {
           reportUnit(s);
           if (si < D.stages.length - 1) openLesson(si + 1);
@@ -807,9 +941,12 @@
     view = 'cert';
     destroyTools();
     const done = totalSolved();
-    const pct = Math.round((done / allTasks.length) * 100);
+    const pct = Math.round((done / GRAND_TOTAL) * 100);
     const stars = totalStars();
-    const mastered = D.stages.filter((s) => stageSolvedCount(s) === s.tasks.length).length;
+    const mastered = D.stages.filter((s) => stageComplete(s)).length;
+    const gamesWon = D.stages.filter((s) => gameWon(s)).length;
+    const golden = D.stages.reduce((sum, s) => sum + tasksSolved(s), 0);
+    const finished = done === GRAND_TOTAL;
     const certCode = `HK-M1A-${fa(done)}-${fa(stars)}`;
     main.innerHTML = `
       <div class="action-row no-print cert-actions">
@@ -820,22 +957,22 @@
     window.HakimCert?.mount($('hkCertMount'), {
       world: 'عددستان',
       program: 'مدرسهٔ ریاضی پایهٔ پنجم',
-      subtitle: done === allTasks.length ? 'استادی عددنویسی و معرفی میلیارد — فصل اول ریاضی پنجم' : 'پیشرفت یادگیری عددنویسی و میلیارد — فصل اول ریاضی پنجم',
+      subtitle: finished ? 'استادی عددنویسی و معرفی میلیارد — فصل اول ریاضی پنجم' : 'پیشرفت یادگیری عددنویسی و میلیارد — فصل اول ریاضی پنجم',
       name: profile.name,
       number: certCode,
       accent: '#1d4fa8', accent2: '#a0671a',
       course: 'دورهٔ آموزشی تعاملی «عددستان» (فصل اول ریاضی پنجم: یادآوری عددنویسی و محاسبات عددی، معرفی میلیارد)',
-      achievement: done === allTasks.length ? 'همهٔ ' + fa(allTasks.length) + ' تمرین آن را با موفقیت به پایان رسانده' : fa(done) + ' تمرین از ' + fa(allTasks.length) + ' تمرین آن (' + fa(pct) + '٪) را با موفقیت حل کرده',
+      achievement: finished ? 'همهٔ ' + fa(D.stages.length) + ' بازی و ' + fa(allTasks.length) + ' سؤال طلایی آن را با موفقیت به پایان رسانده' : fa(gamesWon) + ' بازی از ' + fa(D.stages.length) + ' بازی و ' + fa(golden) + ' سؤال طلایی از ' + fa(allTasks.length) + ' سؤال آن (' + fa(pct) + '٪) را با موفقیت پشت سر گذاشته',
       stats: [
-        { value: fa(done) + ' / ' + fa(allTasks.length), label: 'تمرین حل‌شده (' + fa(pct) + '٪)' },
+        { icon: '🎮', value: fa(gamesWon) + ' / ' + fa(D.stages.length), label: 'بازی برده‌شده' },
+        { value: fa(golden) + ' / ' + fa(allTasks.length), label: 'سؤال طلایی کتاب' },
         { icon: '⭐', value: fa(stars) + ' / ' + fa(D.stages.length * 3), label: 'ستارهٔ مهارت' },
         { icon: '🏅', value: fa(mastered) + ' / ' + fa(D.stages.length), label: 'نشان ایستگاه' },
-        { icon: '🔥', value: fa(profile.bestCombo), label: 'رکورد کمبوی پیاپی' }
       ],
       skillsTitle: 'کارنامهٔ مهارت‌های عددستان',
-      skills: D.stages.map((s) => { const c = stageSolvedCount(s); return { title: s.title, sub: s.topic + ' — ' + fa(c) + ' از ' + fa(s.tasks.length) + ' تمرین', done: c === s.tasks.length }; }),
-      quote: done === allTasks.length ? 'آفرین عددشناس! از یکان تا میلیارد، همهٔ رده‌ها را خواندی، نوشتی، مقایسه کردی و تقریب زدی.' : 'هر ایستگاهی که کامل شود، یک نشان 🏅 کنار مهارتش می‌نشیند. اول درسنامه، بعد تمرین گام‌به‌گام؛ ادامه بده!',
-      seal: { label: 'عددستان', sub: done === allTasks.length ? 'مهر استادی' : 'مهر پیشرفت' }
+      skills: D.stages.map((s) => { const c = tasksSolved(s); return { title: s.title, sub: s.topic + ' — بازی: ' + (gameWon(s) ? '★'.repeat(stageStars(s)) : 'نبرده') + '، سؤال طلایی ' + fa(c) + ' از ' + fa(s.tasks.length), done: stageComplete(s) }; }),
+      quote: finished ? 'آفرین عددشناس! از یکان تا میلیارد، همهٔ رده‌ها را خواندی، نوشتی، مقایسه کردی و تقریب زدی.' : 'هر ایستگاهی که کامل شود، یک نشان 🏅 کنار مهارتش می‌نشیند. اول درس کوتاه، بعد بازی ایستگاه و سؤال‌های طلایی؛ ادامه بده!',
+      seal: { label: 'عددستان', sub: finished ? 'مهر استادی' : 'مهر پیشرفت' }
     });
     W()?.bind(main, {});
     $('certBackMap').onclick = renderMap;
@@ -863,14 +1000,14 @@
     baseHome();
     const hc = HC();
     if (!hc) return;
-    const total = allTasks.length;
+    const total = GRAND_TOTAL;
     const done = totalSolved();
-    const next = D.stages.find((u) => u.tasks.some((x) => !profile.done[x.id]?.ok));
+    const next = D.stages.find((u) => !stageComplete(u));
     const msg = done === 0
-      ? 'از ایستگاه اول شروع کن؛ اول با ابزار درسنامه بازی کن، بعد تمرین‌ها را گام‌به‌گام حل کن. هر جا گیر کردی، گام بعدی راهنما را باز کن!'
+      ? 'از ایستگاه اول شروع کن! اول درس کوتاه را با ابزارها امتحان کن، بعد بازی ایستگاه را ببر تا ایستگاه بعدی باز شود. هر بار سؤال‌های بازی تازه‌اند!'
       : done >= total
-        ? 'همهٔ ' + fa(total) + ' تمرین را حل کرده‌ای! گواهی‌نامه‌ات را چاپ کن و به دوستانت هم یاد بده.'
-        : fa(done) + ' تمرین از ' + fa(total) + ' را حل کرده‌ای. ادامهٔ سفر: «' + (next ? next.title : '') + '».';
+        ? 'همهٔ بازی‌ها و سؤال‌های طلایی را تمام کرده‌ای! گواهی‌نامه‌ات را چاپ کن و رکورد بازی‌ها را بشکن.'
+        : fa(done) + ' مرحله از ' + fa(total) + ' را پشت سر گذاشته‌ای. ادامهٔ سفر: «' + (next ? next.title : '') + '».';
     hc.decorateHome(main, msg);
   };
   const baseOpenTask = openTask;
@@ -885,6 +1022,7 @@
     getState: () => profile,
     openLesson,
     openTask,
+    openGame: (a, b) => openGame(a, b),
     renderMap: () => renderMap(),
     renderStudio,
     renderCertificate,
