@@ -584,8 +584,8 @@
       setTimeout(() => { qi++; tries = 0; clearFb(); if (qi >= items.length) done(); else draw(); }, ok ? 1100 : 0);
     }
     function draw() {
-      $('prog').textContent = 'تمرین ' + fa(qi + 1) + ' از ' + fa(items.length);
       const it = items[qi];
+      $('prog').textContent = 'تمرین ' + fa(qi + 1) + ' از ' + fa(items.length) + (it.p ? ' · تمرین کتاب، صفحهٔ ' + it.p : ' · از آیه‌های درس');
       if (type === 'muq') return drawMuq(it);
       if (type === 'madd') return drawMadd(it);
       const isNun = type === 'nun';
@@ -633,7 +633,7 @@
     }
     function drawMadd(it) {
       $('qBox').innerHTML = `<p class="muted">کلمه را بلند بخوان و هم‌زمان دکمه را <b>نگه دار</b>؛ هر جا صدایت تمام شد، رها کن. اگر علامت مدّ «ـٓ» دارد، صدا را بیشتر بکش!</p>
-        <p class="ar bg-big" lang="ar">${esc(it.w)}</p>
+        <p class="ar bg-big" lang="ar">${esc(it.w)}${it.ref ? ' <small class="bg-qref">(' + esc(it.ref) + ')</small>' : ''}</p>
         <div class="bg-meter" aria-hidden="true"><span class="z1">کشش معمولی</span><span class="z2">کشش مدّ</span><i id="mFill"></i></div>
         <button type="button" class="btn-primary bg-hold" id="hold">🎵 نگه دار و بخوان</button>`;
       const btn = $('hold'), fill = $('mFill'); let t0 = 0, raf = 0;
@@ -686,20 +686,25 @@
     let qi = 0, firstOk = 0, mistakes = 0;
     main.innerHTML = head(les) + `<section class="card" aria-labelledby="unT"><h3 id="unT" style="margin-top:0">🔍 حروف ناخوانا و فلش‌ها</h3>
       <div class="bg-rulebox"><span class="ic" aria-hidden="true">🔍</span><div><b>تمرین کتاب</b><p>${arHtml(D.rules.unread.explain)}</p></div></div>
+      <ol class="bg-steps" aria-label="مرحله‌ها"><li id="unS1" class="on">پیدا کردن حروف ناخوانا</li><li id="unS2">کشیدن فلش</li></ol>
       <p class="muted" id="unHint" style="margin:6px 0">۱) روی حرف‌های ناخوانا بزن. ۲) سپس حرکتِ پیش از آن‌ها را با فلش به ساکن یا تشدیدِ بعدی وصل کن.</p>
       <div class="bg-unwrap"><p class="ar bg-big bg-un" lang="ar" id="unText"></p><svg class="bg-arrows" id="unSvg" aria-hidden="true"></svg></div>
+      <p class="bg-zoomcap" id="unCap"><span aria-hidden="true">🔎</span> ذره‌بین حروف: هر حرفِ جمله در یک خانهٔ بزرگ است؛ روی خانهٔ حرف بزن.</p>
+      <div class="bg-tilebox" id="unTiles" role="group" aria-labelledby="unCap"></div>
       <div class="q-feedback" id="fb" role="status"></div>
       <div class="row" style="margin-top:10px"><span class="bg-prog" id="prog"></span><span class="spacer"></span><button type="button" class="btn-gold" id="actNext" hidden>ادامه ←</button></div></section>`;
     bindHead();
     const fb = (cls, html) => { const el = $('fb'); el.className = 'q-feedback show ' + cls; el.innerHTML = html; };
     let arrows = [];
+    const both = (k) => main.querySelectorAll('[data-k="' + k + '"]');
+    const mark = (k, cls, on = true) => both(k).forEach((e) => e.classList.toggle(cls, on));
     function drawArrows() {
       const svg = $('unSvg'), wrap = svg && svg.parentNode; if (!svg) return;
       const r0 = wrap.getBoundingClientRect();
       svg.setAttribute('viewBox', '0 0 ' + r0.width + ' ' + r0.height); svg.style.width = r0.width + 'px'; svg.style.height = r0.height + 'px';
       svg.innerHTML = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#1d6fa5"/></marker></defs>' +
         arrows.map(([a, b]) => {
-          const ea = main.querySelector('[data-k="' + a + '"]'), eb = main.querySelector('[data-k="' + b + '"]'); if (!ea || !eb) return '';
+          const ea = $('unText').querySelector('[data-k="' + a + '"]'), eb = $('unText').querySelector('[data-k="' + b + '"]'); if (!ea || !eb) return '';
           const ra = ea.getBoundingClientRect(), rb = eb.getBoundingClientRect();
           const x1 = ra.left + ra.width / 2 - r0.left, x2 = rb.left + rb.width / 2 - r0.left, y = Math.min(ra.top, rb.top) - r0.top + 6;
           const top = y - Math.max(30, Math.abs(x2 - x1) * 0.4);
@@ -707,46 +712,108 @@
         }).join('');
     }
     window.addEventListener('resize', drawArrows);
+    /* شکلِ چسبیدهٔ هر حرف را با کشیده (ـ) نگه می‌داریم تا خانهٔ جدا، همان شکلی را نشان دهد که حرف در کلمه دارد (ـبـ، بـ، ـب). */
+    const ZWJ = '\u0640', RJ = 'اأإآٱدذرزژوؤةۀ';
+    const isJoin = (c) => !!c && !c.sp && /[\u0620-\u064A\u066E-\u06D3]/.test(c.c[0]) && c.c[0] !== 'ء';
+    const isDual = (c) => isJoin(c) && !RJ.includes(c.c[0]);
+    function reasonFor(P, k) {
+      const c = P.cl[k];
+      if (/[\u064B-\u0652\u0670\u0653\u06E4]/.test(c.c.slice(1))) return 'حرکت، ساکن، تشدید یا علامت دارد';
+      const w = P.words[P.wordOf[k]];
+      if (les.rule === 'muq' && P.wordOf[k] === 0 && w.every((i) => !/[\u064B-\u0652]/.test(P.cl[i].c))) return 'نامِ یکی از حروف مقطّعه است و جدا جدا خوانده می‌شود';
+      if ('اوی'.includes(c.c[0])) return 'صدای کشیده است (مثل «ـا»، «ـو»، «ـی»)';
+      return 'با صدای کشیدهٔ بعد از خودش خوانده می‌شود';
+    }
     function draw() {
-      $('prog').textContent = 'جمله ' + fa(qi + 1) + ' از ' + fa(items.length) + (items[qi].ref ? ' — ' + items[qi].ref : '');
-      const P = parseUnread(items[qi].u); arrows = [];
-      let phase = 1, found = 0, gi = 0, tries = 0;
+      const it = items[qi];
+      $('prog').textContent = 'جمله ' + fa(qi + 1) + ' از ' + fa(items.length) + (it.ref ? ' — ' + it.ref : '') + (it.p ? ' · تمرین کتاب، صفحهٔ ' + it.p : ' · از آیه‌های درس');
+      const P = parseUnread(it.u); arrows = [];
+      P.words = []; P.wordOf = {};
+      P.cl.forEach((c, i) => { if (c.sp) { if (P.words.length && P.words[P.words.length - 1].length) P.words.push([]); return; } if (!P.words.length) P.words.push([]); P.words[P.words.length - 1].push(i); P.wordOf[i] = P.words.length - 1; });
+      P.words = P.words.filter((w) => w.length);
+      P.words.forEach((w, wi) => w.forEach((i) => (P.wordOf[i] = wi)));
+      let phase = 1, found = 0, gi = 0, tries = 0, stepErr = 0;
       const unreadCount = P.cl.filter((c) => c.u).length;
       const arrowGroups = P.groups.filter((g) => g.arrow);
-      $('unText').innerHTML = P.cl.map((c, i) => c.sp ? ' ' : `<span class="bg-l" data-k="${i}" tabindex="0" role="button" aria-label="حرف ${esc(c.c.replace(MARK, ''))}">${esc(c.c)}</span>`).join('');
-      $('unHint').innerHTML = '۱) روی <b>' + fa(unreadCount) + '</b> حرف ناخوانای این جمله بزن.';
+      $('unText').innerHTML = P.cl.map((c, i) => c.sp ? ' ' : `<span class="bg-l" data-k="${i}" data-w="${P.wordOf[i]}">${esc(c.c)}</span>`).join('');
+      $('unTiles').innerHTML = P.words.map((w, wi) => `<div class="bg-word" data-w="${wi}">` + w.map((i, j) => {
+        const c = P.cl[i], pv = j > 0 ? P.cl[w[j - 1]] : null, nx = j < w.length - 1 ? P.cl[w[j + 1]] : null;
+        const shape = (isDual(pv) && isJoin(c) ? ZWJ : '') + c.c + (isDual(c) && isJoin(nx) ? ZWJ : '');
+        return `<button type="button" class="bg-lt" data-k="${i}" aria-label="حرف ${esc(c.c[0])}${c.c.length > 1 ? ' با علامت' : ' بی‌علامت'}، کلمهٔ ${fa(wi + 1)}"><span class="ar" lang="ar">${esc(shape)}</span></button>`;
+      }).join('') + '</div>').join('');
+      $('unS1').className = 'on'; $('unS2').className = '';
+      $('unHint').innerHTML = '۱) روی <b>' + fa(unreadCount) + '</b> حرف ناخوانای این جمله بزن (در ذره‌بین پایین).';
       drawArrows();
-      const setPulse = () => { main.querySelectorAll('.bg-l.pulse').forEach((x) => x.classList.remove('pulse')); if (phase === 2 && arrowGroups[gi]) { const e = main.querySelector('[data-k="' + arrowGroups[gi].prev + '"]'); e && e.classList.add('pulse'); } };
+      const setPulse = () => {
+        main.querySelectorAll('.pulse').forEach((x) => x.classList.remove('pulse'));
+        if (phase === 2 && arrowGroups[gi]) mark(arrowGroups[gi].prev, 'pulse');
+      };
+      const hintWord = () => {
+        main.querySelectorAll('.bg-word.hint').forEach((x) => x.classList.remove('hint'));
+        if (stepErr < 2) return;
+        let k = null;
+        if (phase === 1) { const t = P.cl.findIndex((c, i) => c.u && !$('unTiles').querySelector('[data-k="' + i + '"]').classList.contains('found')); if (t >= 0) k = t; }
+        else if (phase === 2 && arrowGroups[gi]) k = arrowGroups[gi].next;
+        if (k != null) { const wEl = $('unTiles').querySelector('.bg-word[data-w="' + P.wordOf[k] + '"]'); wEl && wEl.classList.add('hint'); }
+      };
       function enterPhase2() {
         if (!arrowGroups.length) return finishItem();
-        phase = 2; gi = 0; setPulse();
-        $('unHint').innerHTML = '۲) حرکتِ حرفِ چشمک‌زن را به <b>ساکن یا تشدیدِ</b> بعد از حروف ناخوانا وصل کن: روی آن حرف بزن.';
+        phase = 2; gi = 0; stepErr = 0; setPulse(); hintWord();
+        $('unS1').className = 'done'; $('unS2').className = 'on';
+        $('unHint').innerHTML = '۲) حرفِ <b class="bg-from-ic">چشمک‌زن</b> حرکت دارد. فلش را از آن به <b>اولین حرفِ ساکن یا مشدّد</b> بعد از حروف ناخوانا بکش: روی همان حرف بزن.';
       }
       function finishItem() {
-        phase = 3; setPulse(); tone('win');
+        phase = 3; setPulse(); tone('win'); hintWord();
+        $('unS1').className = 'done'; $('unS2').className = arrowGroups.length ? 'done' : 'skip';
+        main.querySelectorAll('.bg-lt').forEach((b) => (b.disabled = true));
         if (tries === 0) firstOk++;
-        report(les, 'unread', qi, 'حروف ناخوانا: ' + items[qi].u.replace(/[{}[\]]/g, ''), tries ? 'با ' + tries + ' خطا' : 'بی‌خطا', 'همهٔ حروف ناخوانا و فلش‌ها', tries === 0, tries + 1);
-        fb('ok', 'آفرین! این جمله را این‌طور می‌خوانیم: پس از حرکت، مستقیم به ساکن یا تشدید بعدی می‌رویم.');
-        setTimeout(() => { qi++; $('fb').className = 'q-feedback'; if (qi >= items.length) allDone(); else draw(); }, 1400);
+        report(les, 'unread', qi, 'حروف ناخوانا: ' + it.u.replace(/[{}[\]]/g, ''), tries ? 'با ' + tries + ' خطا' : 'بی‌خطا', 'همهٔ حروف ناخوانا و فلش‌ها', tries === 0, tries + 1);
+        fb('ok', arrowGroups.length ? 'آفرین! این جمله را این‌طور می‌خوانیم: پس از حرکت، مستقیم به ساکن یا تشدید بعدی می‌رویم.' : 'آفرین! این جمله فلش ندارد، چون بعد از این حروف ناخوانا ساکن یا تشدیدی نیامده است.');
+        setTimeout(() => { qi++; $('fb').className = 'q-feedback'; if (qi >= items.length) allDone(); else draw(); }, 1500);
       }
-      main.querySelectorAll('.bg-l').forEach((el) => {
-        const act = () => {
-          const k = Number(el.getAttribute('data-k')), c = P.cl[k];
-          if (phase === 1) {
-            if (c.u && !el.classList.contains('found')) { el.classList.add('found'); found++; tone('tick'); if (found === unreadCount) { fb('info', 'همهٔ حروف ناخوانا را پیدا کردی!'); enterPhase2(); } }
-            else if (!c.u) { tries++; mistakes++; el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 500); tone('err'); fb('err', 'این حرف خوانده می‌شود؛ چون ' + (/[\u064E-\u0652\u064B-\u064D\u0670]/.test(c.c) ? 'حرکت، ساکن یا تشدید دارد' : 'صدای کشیده است') + '. دنبال حرفی بگرد که هیچ علامتی ندارد.'); }
-          } else if (phase === 2) {
-            const g = arrowGroups[gi];
-            if (k === g.next) { arrows.push([g.prev, g.next]); drawArrows(); tone('tick'); gi++; if (gi >= arrowGroups.length) finishItem(); else setPulse(); }
-            else { tries++; mistakes++; tone('err'); el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 500); fb('err', 'فلش باید به اولین حرفِ دارای ساکن یا تشدید، بعد از حروف ناخوانا برسد.'); }
-          }
+      const wrong = (k, msg) => {
+        tries++; mistakes++; stepErr++; tone('err');
+        both(k).forEach((e) => { e.classList.add('shake'); setTimeout(() => e.classList.remove('shake'), 500); });
+        fb('err', msg + (stepErr >= 2 ? ' <b>کلمه‌ای که دورش رنگی شده را نگاه کن.</b>' : ''));
+        hintWord();
+      };
+      function act(k) {
+        const c = P.cl[k];
+        if (phase === 1) {
+          if (c.u && !$('unTiles').querySelector('[data-k="' + k + '"]').classList.contains('found')) {
+            mark(k, 'found'); found++; stepErr = 0; hintWord(); tone('tick');
+            if (found === unreadCount) { fb('info', 'همهٔ حروف ناخوانا را پیدا کردی!'); enterPhase2(); }
+            else fb('info', 'درست! ' + fa(unreadCount - found) + ' حرف ناخوانای دیگر مانده است.');
+          } else if (!c.u) wrong(k, 'این حرف خوانده می‌شود؛ چون ' + reasonFor(P, k) + '. دنبال حرفی بگرد که هیچ علامتی ندارد و صدای کشیده هم نیست.');
+        } else if (phase === 2) {
+          const g = arrowGroups[gi];
+          if (k === g.next) {
+            arrows.push([g.prev, g.next]); mark(g.prev, 'from'); mark(g.next, 'to'); drawArrows(); tone('tick'); gi++; stepErr = 0; hintWord();
+            if (gi >= arrowGroups.length) finishItem(); else { setPulse(); fb('info', 'فلش کشیده شد! حالا فلش بعدی.'); }
+          } else if (k === g.prev) fb('info', 'فلش از همین حرفِ چشمک‌زن شروع می‌شود؛ حالا حرفِ مقصد را بزن.');
+          else wrong(k, c.u ? 'این حرف ناخواناست؛ فلش از روی حروف ناخوانا می‌پرد و به حرفِ ساکن یا مشدّدِ بعد از آن‌ها می‌رسد.' : 'فلش باید به اولین حرفِ دارای ساکن یا تشدید، بعد از حروف ناخوانا برسد.');
+        }
+      }
+      const tiles = [...$('unTiles').querySelectorAll('.bg-lt')];
+      tiles.forEach((el, ti) => {
+        el.onclick = () => act(Number(el.getAttribute('data-k')));
+        el.onkeydown = (e) => {
+          const step = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : e.key === 'Home' ? -ti : e.key === 'End' ? tiles.length - 1 - ti : 0;
+          if (!step) return; e.preventDefault(); const t = tiles[Math.max(0, Math.min(tiles.length - 1, ti + step))]; t && t.focus();
         };
-        el.onclick = act; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } };
       });
+      /* زدن روی جملهٔ بزرگ بالا: کلمه در ذره‌بین پیدا و برجسته می‌شود (انتخاب دقیق در خانه‌های بزرگ انجام می‌شود). */
+      $('unText').onclick = (e) => {
+        const s = e.target.closest('[data-w]'); if (!s) return;
+        const wEl = $('unTiles').querySelector('.bg-word[data-w="' + s.getAttribute('data-w') + '"]'); if (!wEl) return;
+        wEl.classList.remove('peek'); void wEl.offsetWidth; wEl.classList.add('peek');
+        wEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        const first = wEl.querySelector('.bg-lt:not(:disabled)'); first && first.focus({ preventScroll: true });
+      };
     }
     function allDone() {
       window.removeEventListener('resize', drawArrows);
-      $('unText').innerHTML = '<span style="font-family:inherit">🌿</span>'; $('unSvg').innerHTML = '';
+      $('unText').innerHTML = '<span style="font-family:inherit">🌿</span>'; $('unSvg').innerHTML = ''; $('unTiles').innerHTML = '';
       $('unHint').textContent = 'همهٔ جمله‌ها انجام شد.';
       fb('ok', 'عالی! ' + fa(firstOk) + ' جمله از ' + fa(items.length) + ' را بی‌خطا انجام دادی.');
       finishAct(les, 'unread', firstOk / items.length);
