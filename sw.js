@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.163';
+const VERSION = 'hakim-v1.5.164';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -186,6 +186,7 @@ const PREFETCH_PAGES = [
   './games/negaresh5-dastan/style.css',
   './games/negaresh5-dastan/data.js',
   './games/negaresh5-dastan/art.js',
+  './games/negaresh5-dastan/book.js',
   './games/negaresh5-dastan/app.js',
   './games/hediyeh5-mehr.html',
   './games/hediyeh5-mehr/style.css',

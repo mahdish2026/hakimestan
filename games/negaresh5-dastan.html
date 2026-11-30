@@ -7,9 +7,10 @@
 <!-- hakim-csp:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5b3a8c">
-<meta name="description" content="داستان‌سرا — کارگاه نویسندگی همراه کتاب نگارش فارسی پنجم: گرم کردن با تمرین‌های کتاب، ایده، نقشهٔ نوشته، نوشتن، بازبینی با فهرست توجّه، انتشار با تصویر، کمیک‌ساز و تاس قصه.">
+<meta name="description" content="داستان‌سرا — کارگاه نویسندگی همراه کتاب نگارش فارسی پنجم: املا و واژه‌آموزی، درک متن و هنر و سرگرمی کتاب، ایده، نقشهٔ نوشته، نوشتن، بازبینی با فهرست توجّه، انتشار با تصویر، کمیک‌ساز و تاس قصه.">
 <title>داستان‌سرا | کارگاه نویسندگی نگارش فارسی پنجم</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/iran-nastaliq-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- hakim-core:start -->
 <link rel="stylesheet" href="../css/a11y.css">
 <!-- hakim-core:end -->
@@ -22,7 +23,7 @@
 <meta property="og:site_name" content="حکیمستان">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="داستان‌سرا | کارگاه نویسندگی نگارش فارسی پنجم">
-<meta property="og:description" content="داستان‌سرا — کارگاه نویسندگی همراه کتاب نگارش فارسی پنجم: گرم کردن با تمرین‌های کتاب، ایده، نقشهٔ نوشته، نوشتن، بازبینی با فهرست توجّه، انتشار با تصویر، کمیک‌ساز و تاس قصه.">
+<meta property="og:description" content="داستان‌سرا — کارگاه نویسندگی همراه کتاب نگارش فارسی پنجم: املا و واژه‌آموزی، درک متن و هنر و سرگرمی کتاب، ایده، نقشهٔ نوشته، نوشتن، بازبینی با فهرست توجّه، انتشار با تصویر، کمیک‌ساز و تاس قصه.">
 <meta property="og:url" content="https://hakimistan.ir/games/negaresh5-dastan.html">
 <meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <meta property="og:image:width" content="1280">
@@ -30,7 +31,7 @@
 <meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="داستان‌سرا | کارگاه نویسندگی نگارش فارسی پنجم">
-<meta name="twitter:description" content="داستان‌سرا — کارگاه نویسندگی همراه کتاب نگارش فارسی پنجم: گرم کردن با تمرین‌های کتاب، ایده، نقشهٔ نوشته، نوشتن، بازبینی با فهرست توجّه، انتشار با تصویر، کمیک‌ساز و تاس قصه.">
+<meta name="twitter:description" content="داستان‌سرا — کارگاه نویسندگی همراه کتاب نگارش فارسی پنجم: املا و واژه‌آموزی، درک متن و هنر و سرگرمی کتاب، ایده، نقشهٔ نوشته، نوشتن، بازبینی با فهرست توجّه، انتشار با تصویر، کمیک‌ساز و تاس قصه.">
 <meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <!-- hakim-meta:end -->
 </head>
@@ -61,6 +62,7 @@
   <div class="hud-pills">
     <span class="hud-pill" id="hudStars">⭐ ۰ / ۵۱</span>
     <span class="hud-pill" id="hudBooks">📖 ۰ / ۱۷ نوشته</span>
+    <span class="hud-pill" id="hudEx">🧩 ۰ تمرین کتاب</span>
     <span class="hud-pill" id="hudWords">✍️ ۰ واژه</span>
   </div>
   <span id="saveStatus" role="status">ذخیرهٔ خودکار روی این دستگاه فعال است</span>
@@ -77,7 +79,7 @@
     <h2 id="helpDialogTitle" style="margin:0;font-size:1.15rem">راهنمای «داستان‌سرا»</h2>
     <button type="button" id="closeHelpBtn" aria-label="بستن راهنما">✕</button>
   </div>
-  <p>هر درس کتاب نگارش یک «کتاب» در قفسه است. گام‌ها همان روش کتاب‌اند: <b>🧩 گرم کردن</b> با تمرین واژه‌آموزی و درک متنِ همان درس، <b>💡 ایده</b> (موضوع‌های خود کتاب)، <b>🗺️ نقشهٔ نوشته</b>، <b>✍️ نوشتن</b> با واژه‌های کمکی و شمارندهٔ بند و واژه، <b>🔍 بازبینی</b> با فهرست «توجّه» کتاب و ذره‌بین حکیم، و <b>📖 انتشار</b> با تصویر در «کتاب من».</p>
+  <p>هر درس کتاب نگارش یک «کتاب» در قفسه است و گام‌هایش درست به ترتیب صفحه‌های کتاب‌اند: <b>🔤 املا و واژه‌آموزی</b> و <b>📖 درک متن</b> (همان تمرین‌های کتاب، به شکل کار دستی: چیدن کارت، رنگ کردن جدول، نشانه‌گذاری، واژه‌سازی…)، سپس <b>✍️ نگارش</b>: 💡 ایده (موضوع‌های خود کتاب)، 🗺️ نقشهٔ نوشته، ✍️ نوشتن، 🔍 بازبینی با فهرست «توجّه» کتاب و 📕 انتشار با تصویر. در پایان هر فصل هم <b>🎨 هنر و سرگرمی</b> هست: رونویسی سرمشق خوش‌نویسی روی صفحه، جدول‌ها و کمیک گفت‌وگو. شمارهٔ صفحهٔ کتاب کنار هر تمرین نوشته شده است.</p>
   <p>ذره‌بین حکیم فقط راهنماست؛ داور اصلی نوشته، خودت و معلّمت هستید. «کتاب من» را می‌توانی برای معلّم چاپ کنی. نوشته‌ها فقط روی همین دستگاه ذخیره می‌شوند و خلاصه‌ای از آن‌ها در گزارش معلّم ثبت می‌شود.</p>
 </dialog>
 
@@ -88,6 +90,7 @@
 <script src="../js/hakim-cert.js"></script>
 <script src="negaresh5-dastan/data.js"></script>
 <script src="negaresh5-dastan/art.js"></script>
+<script src="negaresh5-dastan/book.js"></script>
 <script src="negaresh5-dastan/app.js"></script>
 <!-- hakim-core:start -->
 <script src="../js/hakim-read-aloud.js" defer></script>
