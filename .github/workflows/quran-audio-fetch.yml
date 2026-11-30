@@ -1,6 +1,5 @@
 name: Quran audio fetch (temporary)
-# موقت: صدای آیه‌های «باغ آیه‌ها» و زمان‌بندی کلمه‌به‌کلمه را از quran.com می‌گیرد و در همین شاخه ثبت می‌کند.
-# پیش از ادغام حذف می‌شود.
+# موقت: صدای آیه‌های «باغ آیه‌ها» (حصری، مرتّل) و زمان‌بندی کلمه‌به‌کلمه را می‌گیرد و در همین شاخه ثبت می‌کند. پیش از ادغام حذف می‌شود.
 on:
   push:
     branches: ['arena/11c567c5-hakimestan']
@@ -10,87 +9,81 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
-      - name: Probe sources (short timeouts)
+      - name: Install ffmpeg
+        run: sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Fetch + cut
         run: |
-          for u in \
-            "https://api.quran.com/api/v4/verses/by_key/31:16?words=true&audio=7" \
-            "https://api.qurancdn.com/api/qdc/verses/by_key/31:16?words=true&audio=7" \
-            "https://api.quran.com/api/v4/chapter_recitations/6/31" \
-            "https://api.qurancdn.com/api/qdc/audio/reciters/6/audio_files?chapter=31&segments=true" \
-            "https://verses.quran.com/Husary/mp3/031016.mp3" \
-            "https://everyayah.com/data/Parhizgar_48kbps/031016.mp3" \
-            "https://everyayah.com/data/Husary_64kbps/031016.mp3" \
-            "https://cdn.islamic.network/quran/audio/64/ar.parhizgar/3485.mp3" \
-            "https://api.alquran.cloud/v1/ayah/31:16/ar.parhizgar" ; do
-            r=$(curl -sS -L -m 15 -A "Mozilla/5.0" -o /tmp/p.out -w "%{http_code} %{size_download}B %{time_total}s" "$u" 2>&1); b=$(head -c 160 /tmp/p.out | tr -d '\0\r\n' | LC_ALL=C tr -c '[:print:]' '.'); echo "::notice title=probe::$r $u :: $b"
-          done
-      - name: Fetch verse audio + word segments
-        run: |
-          mkdir -p tmp-quran-fetch
+          mkdir -p tmp-quran-fetch/ayah tmp-quran-fetch/parhizgar
           cat > /tmp/fetch.py <<'PY'
-          import json, os, urllib.request, time, traceback
+          import json, os, subprocess, urllib.request, time
           OUT = 'tmp-quran-fetch'
-          KEYS = ['1:1','31:1','31:2','31:3','31:4','17:9','31:16','31:17','55:1','55:2','7:142','7:143','7:204','2:285',
+          KEYS = ['31:1','31:2','31:3','31:4','17:9','31:16','31:17','55:1','55:2','7:142','7:204','2:285',
                   '17:34','17:35','17:37','12:1','12:2','12:3','5:2','2:259','14:24','14:25','14:7','16:90','16:91',
-                  '15:1','15:9','8:1','39:73','39:74','39:75','25:61','25:62','25:63','16:43','21:7']
-          log = []
-          def get(u, tries=3):
+                  '15:1','15:9','8:1','39:73','39:74','25:61','25:63','16:43','21:7']
+          def get(u, tries=2):
+              err = None
               for t in range(tries):
                   try:
-                      req = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (hakimestan edu fetch)', 'Accept': '*/*'})
-                      return urllib.request.urlopen(req, timeout=60).read()
+                      req = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
+                      return urllib.request.urlopen(req, timeout=20).read()
                   except Exception as e:
-                      err = e; time.sleep(2 + t * 3)
+                      err = e; time.sleep(2)
               raise err
-          def save(name, data):
-              with open(os.path.join(OUT, name), 'wb') as f: f.write(data)
-          try:
-              recs = get('https://api.quran.com/api/v4/resources/recitations?language=en'); save('recitations.json', recs)
-              recs = json.loads(recs)['recitations']
-          except Exception as e:
-              recs = []; log.append('recitations: ' + repr(e))
-          log.append(json.dumps(recs, ensure_ascii=False))
-          want = []
-          for r in recs:
-              n = (r.get('reciter_name') or '') + ' ' + (r.get('style') or '')
-              if 'Husary' in n or 'Husari' in n: want.append(r['id'])
-          if not want: want = [6, 12]
-          for rid in want:
-              d = os.path.join(OUT, 'r%d' % rid); os.makedirs(d, exist_ok=True)
-              for k in KEYS:
-                  s, a = k.split(':')
-                  try:
-                      j = get('https://api.quran.com/api/v4/verses/by_key/%s?words=true&word_fields=text_uthmani,text_imlaei_simple,text_indopak&audio=%d' % (k, rid))
-                      with open(os.path.join(d, '%03d%03d.json' % (int(s), int(a))), 'wb') as f: f.write(j)
-                      v = json.loads(j)['verse']; au = (v.get('audio') or {}).get('url')
-                      if au:
-                          url = au if au.startswith('http') else 'https://verses.quran.com/' + au.lstrip('/')
-                          with open(os.path.join(d, '%03d%03d.mp3' % (int(s), int(a))), 'wb') as f: f.write(get(url))
-                      else:
-                          log.append('no audio url %d %s' % (rid, k))
-                  except Exception as e:
-                      log.append('fail %d %s %r' % (rid, k, e))
-          # ترتیل استاد پرهیزگار (فقط آیه‌ای، بدون زمان‌بندی کلمه) برای مقایسه
-          d = os.path.join(OUT, 'parhizgar'); os.makedirs(d, exist_ok=True)
-          for k in KEYS:
-              s, a = k.split(':')
+          meta = {'reciter': 6, 'ayat': {}, 'log': []}
+          chapters = sorted({int(k.split(':')[0]) for k in KEYS})
+          for ch in chapters:
+              t0 = time.time()
               try:
-                  with open(os.path.join(d, '%03d%03d.mp3' % (int(s), int(a))), 'wb') as f:
-                      f.write(get('https://everyayah.com/data/Parhizgar_48kbps/%03d%03d.mp3' % (int(s), int(a))))
+                  j = json.loads(get(f'https://api.qurancdn.com/api/qdc/audio/reciters/6/audio_files?chapter={ch}&segments=true'))
+                  af = j['audio_files'][0]
+                  url = af['audio_url']
+                  src = f'/tmp/ch{ch}.mp3'
+                  subprocess.run(['curl', '-sS', '-L', '-m', '300', '-o', src, url], check=True)
+                  vt = {v['verse_key']: v for v in af['verse_timings']}
+                  print('chapter', ch, url, os.path.getsize(src), round(time.time() - t0, 1), flush=True)
+                  if ch == 31:
+                      v1 = vt['31:1']
+                      meta['basmala_ms'] = [0, v1['timestamp_from']]
+                      subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '0', '-to', str(v1['timestamp_from'] / 1000), '-i', src,
+                                      '-ac', '1', '-b:a', '64k', f'{OUT}/ayah/basmala.mp3'], check=True)
+                  for k in KEYS:
+                      if int(k.split(':')[0]) != ch: continue
+                      v = vt[k]
+                      a, b = v['timestamp_from'], v['timestamp_to']
+                      name = '%03d%03d' % tuple(map(int, k.split(':')))
+                      subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(a / 1000), '-to', str(b / 1000), '-i', src,
+                                      '-ac', '1', '-b:a', '64k', f'{OUT}/ayah/{name}.mp3'], check=True)
+                      try:
+                          w = json.loads(get(f'https://api.quran.com/api/v4/verses/by_key/{k}?words=true&word_fields=text_uthmani,text_imlaei&fields=text_uthmani'))['verse']
+                          words = [{'p': x['position'], 't': x.get('text_uthmani'), 'type': x.get('char_type_name')} for x in w['words']]
+                          text = w.get('text_uthmani')
+                      except Exception as e:
+                          words, text = [], None; meta['log'].append(f'words {k}: {e!r}')
+                      meta['ayat'][k] = {'file': name, 'from': a, 'to': b,
+                                         'segments': [[s[0], s[1] - a, s[2] - a] for s in v.get('segments', []) if len(s) >= 3],
+                                         'text': text, 'words': words}
+                  os.remove(src)
               except Exception as e:
-                  log.append('parhizgar fail %s %r' % (k, e))
-          save('log.txt', '\n'.join(log).encode())
+                  meta['log'].append(f'chapter {ch}: {e!r}'); print('ERR', ch, repr(e), flush=True)
+              with open(f'{OUT}/meta.json', 'w') as f: json.dump(meta, f, ensure_ascii=False, indent=1)
+          for k in KEYS:
+              name = '%03d%03d' % tuple(map(int, k.split(':')))
+              try:
+                  with open(f'{OUT}/parhizgar/{name}.mp3', 'wb') as f: f.write(get(f'https://everyayah.com/data/Parhizgar_48kbps/{name}.mp3'))
+              except Exception as e:
+                  meta['log'].append(f'parhizgar {k}: {e!r}')
+          with open(f'{OUT}/meta.json', 'w') as f: json.dump(meta, f, ensure_ascii=False, indent=1)
+          print('done', len(meta['ayat']), meta['log'], flush=True)
           PY
-          echo skip-fetch-for-probe
-          du -sh tmp-quran-fetch/* || true
-          tail -c 3000 tmp-quran-fetch/log.txt || true
-      - name: Commit fetched files to this branch
+          python3 -u /tmp/fetch.py
+      - name: Commit
+        if: always()
         run: |
-          git config user.name "hakimestan-bot"
-          git config user.email "hakimestan-bot@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tmp-quran-fetch
-          git commit -m "موقت: صدای آیه‌ها و زمان‌بندی کلمه‌ای (برای پردازش محلی)" || echo "nothing to commit"
-          git push origin HEAD:${GITHUB_REF_NAME}
+          git commit -m "موقت: داده‌های صوتی دریافت‌شده" || exit 0
+          git push
