@@ -54,12 +54,20 @@
       <h1 id="mrTitle">مرور هوشمند و چالش روزانه</h1>
       <p id="mrDate">امروز</p>
       <p class="fam-say" id="mrSay" aria-live="polite">سلام! من حکیمم. هر پرسشی که در بازی‌ها اشتباه شود، این‌جا در جعبهٔ مرور می‌نشیند تا با هم دوباره یادش بگیریم.</p>
+      <p class="mr-tip" id="mrTip"><b>💡 رمز یادگیری امروز:</b> <span id="mrTipText">کمی مرورِ هر روز، از یک مرور طولانی بهتر است.</span></p>
     </div>
-    <div class="fam-flame" id="mrFlame">
-      <span class="ic" aria-hidden="true">🔥</span>
+    <div class="fam-flame" id="mrFlame" role="img">
+      <svg class="mr-flame" viewBox="0 0 64 80" aria-hidden="true"><defs>
+        <radialGradient id="mrFl1" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#fff7c2"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#ea580c"/></radialGradient>
+        <radialGradient id="mrFl2" cx=".5" cy=".9" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fde68a"/></radialGradient></defs>
+        <g class="mr-fl-outer"><path d="M32 4C36 18 52 26 52 48a20 20 0 0 1-40 0c0-10 5-16 9-21 1 7 4 10 7 11C26 26 27 14 32 4z" fill="url(#mrFl1)"/></g>
+        <g class="mr-fl-inner"><path d="M32 34c3 7 10 10 10 18a10 10 0 0 1-20 0c0-6 4-9 6-13 1 3 2 4 4 5-1-4-1-7 0-10z" fill="url(#mrFl2)"/></g>
+      </svg>
       <span class="big" id="mrStreak">۰</span>
       <small>روز پیاپی</small>
       <small id="mrBest">رکورد: ۰</small>
+      <span class="mr-next" aria-hidden="true"><i id="mrNextBar"></i></span>
+      <small class="mr-next-t" id="mrNextTxt"></small>
     </div>
   </section>
 
@@ -85,7 +93,13 @@
 
     <section class="fam-card" aria-labelledby="calTitle">
       <h2 id="calTitle">📅 تقویم مهرها <span class="pill" id="calPill">۴ هفتهٔ اخیر</span></h2>
+      <div class="wk" id="wkGoal" aria-labelledby="wkTitle">
+        <div class="wk-head"><b id="wkTitle">🎯 هدف این هفته</b><span id="wkTxt" class="fam-muted"></span></div>
+        <ol class="wk-days" id="wkDays"></ol>
+      </div>
+      <div class="cal-head" aria-hidden="true"><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span></div>
       <div class="cal" id="calGrid" role="list" aria-label="روزهای چهار هفتهٔ اخیر"></div>
+      <p class="cal-stats fam-muted" id="calStats"></p>
       <div class="cal-legend"><span><i style="background:rgba(252,211,77,.55)"></i>مهر طلایی</span><span><i style="background:rgba(94,234,212,.35)"></i>بازی یا مرور کرده</span><span><i style="background:rgba(255,255,255,.08)"></i>استراحت</span></div>
       <div class="badges" id="mrBadges" aria-label="نشان‌های روزهای پیاپی"></div>
     </section>
@@ -96,6 +110,10 @@
     <p class="fam-muted">هر اشتباهِ بازی‌ها یک کارت می‌شود و در خانهٔ اول می‌نشیند. درست جواب بدهی، به خانهٔ بعد می‌رود و دیرتر برمی‌گردد (۱، ۲، ۴، ۷ و ۱۵ روز بعد). از خانهٔ پنجم که بگذرد، «یاد گرفته‌شده» است. اشتباه کنی، با مهربانی به خانهٔ اول برمی‌گردد.</p>
     <div class="boxes" id="rvBoxes"></div>
     <div id="rvBody"></div>
+    <div class="fc" id="rvForecast" aria-labelledby="fcTitle">
+      <h3 id="fcTitle">🔭 پیش‌بینی هفتهٔ مرور <small class="fam-muted">چند کارت در هر روز برمی‌گردد</small></h3>
+      <div class="fc-bars" id="fcBars"></div>
+    </div>
   </section>
 
   <section class="fam-card" aria-labelledby="msTitle" style="margin-top:18px">
@@ -118,6 +136,7 @@
       <span class="rv-timer" id="rvTimer" role="timer" aria-label="زمان باقی‌مانده">⏳ <span id="rvClock">۵:۰۰</span></span>
       <span class="rv-prog" aria-hidden="true"><i id="rvProg"></i></span>
       <span id="rvCount" class="fam-muted">۰/۰</span>
+      <span class="rv-combo" id="rvCombo" aria-live="polite" hidden></span>
       <button type="button" class="rv-close" id="rvClose" aria-label="بستن جلسهٔ مرور">✕</button>
     </div>
     <div id="rvCard"></div>

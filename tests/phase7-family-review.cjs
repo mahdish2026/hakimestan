@@ -139,6 +139,82 @@ function boot(page, seed) {
   console.log('PASS morur.html: full 5-minute review session (' + kinds.join(',') + ')');
 }
 
+/* ── ۳ب. پیش‌بینی هفته، هدف هفته، مرور یک بازی و رمز روز ── */
+{
+  const now = new Date(); const day = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const plus = (n) => { const d = new Date(day + 'T12:00:00'); d.setDate(d.getDate() + n); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const { w, d } = boot('morur.html', (w) => {
+    w.localStorage.setItem('hakim_review_v1', JSON.stringify([
+      { k: 'a1', g: 'math-fasl2', q: 'نصف ۱/۲ چند است؟', a: '۱/۴', w: '۱', box: 0, due: day, miss: 1 },
+      { k: 'a2', g: 'math-fasl2', q: 'حاصل ۱/۳ + ۱/۳ چیست؟', a: '۲/۳', box: 1, due: day, miss: 1 },
+      { k: 'b1', g: 'farsi5-vocab', q: 'معنی واژهٔ «نیاکان» چیست؟', a: 'پدران و اجداد', box: 0, due: day, miss: 1 },
+      { k: 'c1', g: 'math-fasl2', q: 'کسر مساوی ۲/۴؟', a: '۱/۲', box: 2, due: plus(1), miss: 1 },
+      { k: 'c2', g: 'math-fasl2', q: 'کسر مساوی ۳/۶؟', a: '۱/۲', box: 3, due: plus(3), miss: 1 },
+      { k: 'm1', g: 'math-fasl2', q: 'یاد گرفته', a: '۱', box: 5, due: plus(9), miss: 1, mastered: day }
+    ]));
+    w.localStorage.setItem('hakim_daily_v1', JSON.stringify({ days: { [day]: { stamp: true } } }));
+  });
+  const bars = [...d.querySelectorAll('#fcBars .fc-bar b')].map((b) => b.textContent);
+  assert.equal(bars.length, 7, 'seven-day review forecast');
+  assert.equal(bars.slice(0, 4).join(), '۳,۱,۰,۱', 'forecast counts today (with overdue), tomorrow and later days');
+  assert.match(d.getElementById('fcBars').getAttribute('aria-label'), /فردا ۱ کارت/);
+  assert.equal(d.querySelectorAll('#wkDays .wd').length, 7, 'week goal shows Saturday to Friday');
+  assert.ok(d.querySelector('#wkDays .wd.today.stamp'), 'today is stamped in the week goal');
+  assert.match(d.getElementById('wkTxt').textContent, /از ۵ روز/);
+  assert.equal(d.querySelectorAll('#calGrid .d').length, 28, 'calendar keeps 28 days');
+  const pads = d.querySelectorAll('#calGrid .pad').length;
+  assert.ok(pads >= 0 && pads < 7, 'calendar is aligned to the Persian week');
+  assert.ok(d.getElementById('mrTipText').textContent.length > 10, 'Hakim tip of the day');
+  assert.ok(d.getElementById('mrNextTxt').textContent.length > 3, 'next streak milestone');
+  const only = d.querySelector('#rvBody [data-act="review-g"][data-g="farsi5-vocab"]');
+  assert.ok(only, 'one-game review buttons appear when several games have cards');
+  only.click();
+  assert.ok(d.getElementById('rvStage').classList.contains('on'));
+  assert.equal(d.getElementById('rvCount').textContent, '۰/۱', 'one-game session holds only that game\'s cards');
+  assert.match(d.querySelector('#rvCard .rv-src').textContent, /واژه‌ستان/);
+  w.MorurApp.finish();
+  d.querySelector('#rvCard [data-act="close"]').click();
+  assert.match(d.getElementById('msBody').textContent, /کسرستان/, 'mastered cards show their game');
+  console.log('PASS morur.html: forecast, week goal, Persian-week calendar, one-game review, tip of the day');
+}
+
+/* ── ۳ج. گذرنامهٔ دفترچه‌ای و نقشهٔ روزهای سال (masir-yadgiri) ── */
+{
+  const html = read('masir-yadgiri.html').replace(/<script src="js\/hakim-(security|a11y|sw-register|read-aloud)\.js" defer><\/script>/g, '');
+  const dom = new JSDOM(html, { url: 'https://hakimistan.test/masir-yadgiri.html', runScripts: 'outside-only', pretendToBeVisual: true });
+  const w = dom.window, d = w.document;
+  w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {} });
+  w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true }) });
+  w.scrollTo = () => {}; w.print = () => {};
+  w.localStorage.setItem('hakimestan_student_name', 'مصطفی');
+  const now = new Date().toISOString();
+  w.localStorage.setItem('hakim_local_progress_v1', JSON.stringify([
+    { game_id: 'math-fasl2', experiment_id: 'L1', completed: true, stars: 2, duration: 300, finished_at: now },
+    { game_id: 'math-fasl2', experiment_id: 'L2', completed: true, stars: 3, duration: 240, finished_at: now },
+    { game_id: 'quran5-bagh', experiment_id: 'L1', completed: true, stars: 3, duration: 200, finished_at: now }
+  ]));
+  w.localStorage.setItem('hakim.irangeo.v1', '{"stars":{"a":1}}');
+  for (const src of ['hakim-core.js', 'js/hakim-family.js']) w.eval(read(src));
+  const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((c) => c.includes("LS_KEY = 'hakimestan_masir_v1'"));
+  w.eval(inline);
+  assert.equal(d.getElementById('heroNameInput').value, 'مصطفی', 'passport uses the site-wide student name');
+  assert.ok(d.querySelector('.yr .yr-van') && d.querySelectorAll('.yr-ms').length === 8, 'school-year road with 8 month milestones');
+  assert.ok(d.querySelectorAll('.hm-grid .hm-d').length > 200, 'year heatmap covers Mehr to Ordibehesht');
+  assert.ok(d.querySelector('.hm-d.today.l2'), 'today shows two sessions on the heatmap');
+  d.querySelector('[data-view="passport"]').click();
+  assert.equal(d.querySelectorAll('.pps').length, 25, 'one stamp slot per game');
+  assert.equal(d.querySelectorAll('.pps.on').length, 3, 'played games are stamped (sessions or saved progress)');
+  const kasr = [...d.querySelectorAll('.pps.on')].find((a) => /کسرستان/.test(a.textContent));
+  assert.match(kasr.textContent, /۲ جلسه/); assert.ok(kasr.querySelector('.pps-stars'), 'best stars on the stamp');
+  assert.match(d.querySelector('.pp-fields').textContent, /مصطفی/);
+  assert.match(d.querySelector('.pp-fields').textContent, /HK5-\d{6}/);
+  assert.equal(d.querySelectorAll('.pp-ring').length, 6, 'six subject rings');
+  assert.equal(d.querySelectorAll('.md').length, 9, 'nine medals');
+  assert.ok(d.getElementById('btnPrintPassport'), 'printable passport');
+  console.log('PASS masir-yadgiri.html: year road, heatmap, booklet passport with stamps, rings and medals');
+  dom.window.close();
+}
+
 /* ── ۴. گزارش خانواده ── */
 {
   const { d, w } = boot('gozaresh-khanevadeh.html', (w) => {
