@@ -134,7 +134,9 @@ assert.ok(/duckMusic/.test(baghApp) && /function duckMusic/.test(read('js/hakim-
     for (const it of l.items) { assert.ok(/[{[]/.test(it.u), 'unread item must mark at least one unread letter: ' + it.u); }
   }
   assert.ok(!JSON.stringify(bagh.lessons).includes('انعام ۵۴'), 'the misattributed «الذین آمنوا بآیاتنا — انعام ۵۴» line is gone');
-  assert.ok(/class="bg-lt"/.test(baghApp) && /bg-tilebox/.test(read('games/quran5-bagh/style.css')), 'unread letters are picked in big separate tiles');
+  assert.ok(exists('games/quran5-bagh/tazhib.js') && /quran5-bagh\/tazhib\.js/.test(read('games/quran5-bagh.html')) && /quran5-bagh\/tazhib\.js/.test(sw), 'the illuminated Quran certificate art is loaded and cached offline');
+  assert.ok(/theme: body \? 'tazhib'/.test(baghApp), 'bagh certificate uses its own tazhib theme');
+  assert.ok(/class=\"bg-lt\"/.test(baghApp) && /bg-tilebox/.test(read('games/quran5-bagh/style.css')), 'unread letters are picked in big separate tiles');
 }
 assert.ok(/quran5-bagh\\\/audio/.test(sw), 'sw.js must cache bagh recitation clips with Range support');
 

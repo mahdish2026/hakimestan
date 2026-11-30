@@ -433,3 +433,50 @@ h2, h3 { line-height: 1.5; }
   .topbar, .status-strip, .site-footer, .no-print, #hkCompanion, .hk-companion, .hk-music, .a11y-toolbar, .hakim-a11y-btn { display: none !important; }
   main { padding: 0; max-width: none; }
 }
+
+/* ───── گواهی‌نامهٔ ویژهٔ قرآن: تذهیب لاجورد و طلا (games/quran5-bagh/tazhib.js) ───── */
+.hk-a4.hk-a4--tazhib {
+  --hk-ink: #1d1a33; --hk-gold: #c09034;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(255, 253, 244, .96), rgba(255, 250, 236, 0) 60%),
+    radial-gradient(circle at 12% 8%, rgba(214, 176, 92, .16), transparent 34%),
+    radial-gradient(circle at 88% 94%, rgba(214, 176, 92, .16), transparent 34%),
+    #fbf4e0;
+  box-shadow: 0 1.4em 3.2em -1.2em rgba(12, 31, 77, .55), 0 0 0 1px rgba(150, 110, 30, .35);
+  animation: tzIn .9s ease both;
+}
+@keyframes tzIn { from { opacity: 0; transform: translateY(1.2em) scale(.985); } }
+.hk-a4--tazhib .hk-a4-art { position: absolute; inset: 0; pointer-events: none; }
+.hk-a4--tazhib .hk-a4-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hk-a4.hk-a4--tazhib .hk-a4-in { inset: 6.15em 6.1em 5.7em; }
+.hk-a4--tazhib .hk-a4-box { background: rgba(255, 251, 238, .92); border-color: rgba(192, 144, 52, .7); }
+.hk-a4--tazhib .hk-a4-box-t { color: #14306e; border-bottom-color: rgba(192, 144, 52, .7); }
+.hk-a4--tazhib .hk-a4-sub { color: #8a5d14; }
+.hk-a4--tazhib .hk-a4-name { color: #14306e; border-bottom: .12em double #c09034; }
+.hk-a4--tazhib .hk-a4-rule::before { border-top: .1em double #c09034; border-top-width: .22em; }
+.hk-a4--tazhib .hk-a4-rule::after { width: .8em; height: .8em; border-radius: .1em; background: #14306e; box-shadow: 0 0 0 .14em #e3b448; transform: translate(-50%, -50%) rotate(45deg); }
+.hk-a4--tazhib .hk-a4-stat { background: rgba(255, 250, 234, .93); border-color: rgba(192, 144, 52, .5); }
+.hk-a4--tazhib .hk-a4-skills h3 { color: #14306e; }
+.hk-a4--tazhib .hk-a4-skills li { background: rgba(255, 253, 245, .8); border-color: rgba(192, 144, 52, .35); }
+.hk-a4--tazhib .hk-a4-skills li.done { background: rgba(236, 246, 238, .9); border-color: rgba(30, 122, 90, .35); }
+.hk-a4--tazhib .hk-a4-quote { background: rgba(255, 249, 230, .94); border-inline-start-color: #14306e; }
+.hk-a4--tazhib .hk-a4-sign .hk-a4-dev { color: #14306e; }
+.hk-a4--tazhib .hk-a4-foot { gap: 2.2em; }
+.hk-a4--tazhib .tz-seal { width: 7.6em; }
+.hk-a4--tazhib .tz-seal svg { width: 6.6em; filter: drop-shadow(0 .15em .25em rgba(12, 31, 77, .3)); }
+.hk-a4--tazhib .tz-seal small { color: #14306e; }
+/* کتیبهٔ آیه */
+.tz-verse {
+  display: flex; align-items: center; justify-content: center; gap: .7em;
+  width: fit-content; max-width: 94%; margin: .1em auto .6em; padding: .25em 1.1em .3em;
+  background: radial-gradient(120% 160% at 50% 0%, #2453ad 0%, #14306e 70%);
+  border: .13em solid #e3b448; border-radius: 3em;
+  box-shadow: 0 0 0 .2em #fbf4e0, 0 0 0 .32em #c09034, 0 .35em .9em -.3em rgba(12, 31, 77, .5);
+}
+.tz-verse blockquote { margin: 0; text-align: center; }
+.tz-v-ar { margin: 0; font-family: 'BaghAmiri', 'Amiri', serif; font-size: 1.75em; line-height: 1.6; color: #fff1c9; text-shadow: 0 .04em 0 rgba(0, 0, 0, .25); direction: rtl; }
+.tz-verse figcaption { font-size: .8em; line-height: 1.5; color: #f6d98a; font-weight: 700; }
+.tz-verse figcaption small { color: #e8edf9; font-weight: 600; }
+.tz-v-orn { width: 2.1em; height: 2.1em; flex: none; display: block; }
+@media (prefers-reduced-motion: reduce) { .hk-a4.hk-a4--tazhib { animation: none; } }
+@media print { .hk-a4.hk-a4--tazhib { animation: none; box-shadow: none; } }

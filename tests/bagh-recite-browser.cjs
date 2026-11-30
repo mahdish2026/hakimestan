@@ -140,6 +140,23 @@ const BASE = 'http://localhost:8000/';
     for (const k of un.nexts) await page.click(`#unTiles .bg-lt[data-k="${k}"]`);
     assert.equal(await page.$$eval('#unSvg path.bg-arc', (x) => x.length), un.nexts.length, 'each arrow is drawn on the big sentence');
 
+    // ۶د) گواهی‌نامهٔ ویژهٔ قرآن: تذهیب لاجورد و طلا، کتیبهٔ نخستین آیهٔ کتاب، مهر شمسه و چاپ تک‌برگ A4
+    await page.evaluate(() => window.BaghApp.renderCertificate());
+    await page.waitForSelector('.hk-a4.hk-a4--tazhib .hk-a4-art svg.tz-svg');
+    const cert = await page.$eval('.hk-a4--tazhib', (a) => ({
+      verse: a.querySelector('.tz-v-ar')?.textContent, ref: a.querySelector('.tz-verse figcaption')?.textContent,
+      seal: !!a.querySelector('.hk-a4-foot .tz-seal svg[role="img"]'), credit: a.textContent.includes('طراحی و توسعه: مهدی شریفیان'),
+      defaultFrame: !!a.querySelector('.hk-a4-frame'), bands: a.querySelectorAll('.tz-svg pattern[id^="tzBand"]').length,
+      fits: a.querySelector('.hk-a4-in').scrollHeight <= a.querySelector('.hk-a4-in').clientHeight + 1, ratio: a.offsetHeight / a.offsetWidth
+    }));
+    assert.equal(cert.verse, await page.evaluate(() => window.BaghData.lessons[0].message.ar), 'the inscription is the textbook lesson-1 Quranic message');
+    assert.match(cert.ref, /اسراء، آیهٔ ۹/);
+    assert.ok(cert.seal && cert.credit && !cert.defaultFrame && cert.bands === 4 && cert.fits, JSON.stringify(cert));
+    assert.ok(Math.abs(cert.ratio - 297 / 210) < 0.01, 'A4 proportions');
+    await page.evaluate(() => window.HakimCert.preparePrint());
+    assert.ok(await page.evaluate(() => !!document.querySelector('[data-hk-print-target].hk-a4-wrap .hk-a4--tazhib')), 'print targets the illuminated sheet');
+    await page.evaluate(() => window.HakimCert.cleanupPrint());
+
     // ۷) فایل‌های صوتی واقعاً سرو می‌شوند
     for (const f of ['afasy/L01-0', 'husary/L02-1', 'minshawi/L07-3', 'abdulbaset/L12-m', 'afasy/L01-d3', 'husary/S1-21', 'minshawi/S3-24']) {
       const r = await page.evaluate(async (u) => { const x = await fetch(u); return [x.status, (await x.arrayBuffer()).byteLength]; }, '/games/quran5-bagh/audio/' + f + '.mp3');
