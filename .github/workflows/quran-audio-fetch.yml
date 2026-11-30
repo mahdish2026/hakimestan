@@ -20,9 +20,7 @@ jobs:
           cat > /tmp/fetch.py <<'PY'
           import json, os, subprocess, urllib.request, time
           OUT = 'tmp-quran-fetch'
-          KEYS = ['31:1','31:2','31:3','31:4','17:9','31:16','31:17','55:1','55:2','7:142','7:204','2:285',
-                  '17:34','17:35','17:37','12:1','12:2','12:3','5:2','2:259','14:24','14:25','14:7','16:90','16:91',
-                  '15:1','15:9','8:1','39:73','39:74','25:61','25:63','16:43','21:7']
+          KEYS = ['1:1','31:1','31:2','31:3','31:4','31:16','31:17']
           def get(u, tries=2):
               err = None
               for t in range(tries):
@@ -32,7 +30,7 @@ jobs:
                   except Exception as e:
                       err = e; time.sleep(2)
               raise err
-          meta = {'reciter': 6, 'ayat': {}, 'log': []}
+          meta = json.load(open(f'{OUT}/meta.json')); meta['log'] = []
           chapters = sorted({int(k.split(':')[0]) for k in KEYS})
           for ch in chapters:
               t0 = time.time()
@@ -44,11 +42,6 @@ jobs:
                   subprocess.run(['curl', '-sS', '-L', '-m', '300', '-o', src, url], check=True)
                   vt = {v['verse_key']: v for v in af['verse_timings']}
                   print('chapter', ch, url, os.path.getsize(src), round(time.time() - t0, 1), flush=True)
-                  if ch == 31:
-                      v1 = vt['31:1']
-                      meta['basmala_ms'] = [0, v1['timestamp_from']]
-                      subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '0', '-to', str(v1['timestamp_from'] / 1000), '-i', src,
-                                      '-ac', '1', '-b:a', '64k', f'{OUT}/ayah/basmala.mp3'], check=True)
                   for k in KEYS:
                       if int(k.split(':')[0]) != ch: continue
                       v = vt[k]
@@ -69,7 +62,7 @@ jobs:
               except Exception as e:
                   meta['log'].append(f'chapter {ch}: {e!r}'); print('ERR', ch, repr(e), flush=True)
               with open(f'{OUT}/meta.json', 'w') as f: json.dump(meta, f, ensure_ascii=False, indent=1)
-          for k in KEYS:
+          for k in ['1:1']:
               name = '%03d%03d' % tuple(map(int, k.split(':')))
               try:
                   with open(f'{OUT}/parhizgar/{name}.mp3', 'wb') as f: f.write(get(f'https://everyayah.com/data/Parhizgar_48kbps/{name}.mp3'))
