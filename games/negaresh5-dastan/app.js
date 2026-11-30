@@ -1,5 +1,6 @@
 /* داستان‌سرا — کارگاه نویسندگی همراه کتاب «نگارش فارسی پنجم» (حکیمستان)
-   هر درس: 🧩 گرم کردن (از تمرین‌های کتاب) ← 💡 ایده ← 🗺️ نقشهٔ نوشته ← ✍️ نوشتن ← 🔍 بازبینی با «توجّه» کتاب ← 📖 انتشار در «کتاب من». */
+   هر درس به ترتیب صفحه‌های کتاب: 🔤 املا و واژه‌آموزی ← 📖 درک متن (و کتاب‌خوانی) ← 💡 ایده ← 🗺️ نقشه ← ✍️ نوشتن ← 🔍 بازبینی با «توجّه» کتاب ← 📕 انتشار
+   و در پایان هر فصل 🎨 «هنر و سرگرمی و جمع‌بندی آموخته‌ها». تمرین‌ها در book.js کارگاهی ساخته می‌شوند. */
 (function () {
   'use strict';
   const D = window.DastanData, ART = window.DastanArt;
@@ -16,10 +17,13 @@
   const today = () => new Date().toISOString().slice(0, 10);
 
   /* ───────── وضعیت ───────── */
-  function blank() { return { name: '', xp: 0, warm: {}, drafts: {}, done: {}, comics: {}, sound: false }; }
+  function blank() { return { name: '', xp: 0, ex: {}, ans: {}, drafts: {}, done: {}, comics: {}, sound: false }; }
   function loadState() {
     const base = blank();
     try { const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); if (raw && typeof raw === 'object') Object.assign(base, raw); } catch { /* */ }
+    // نسخه‌های قدیمی «گرم کردن» داشتند؛ تمرین‌های کتاب حالا در ex/ans نگه داشته می‌شوند.
+    delete base.warm; delete base.book;
+    for (const f of ['ex', 'ans', 'drafts', 'done', 'comics']) if (!base[f] || typeof base[f] !== 'object') base[f] = {};
     const HS = window.HakimStudent;
     base.name = (HS && HS.get && HS.get()) || String(base.name || '').trim() || (HS ? HS.name('نویسنده') : 'نویسنده');
     return base;
@@ -64,8 +68,9 @@
   function starsFor(les) {
     const d = draft(les), an = analyse(les, d);
     const r = an.filter((x) => x.ok).length / an.length;
-    const w = profile.warm['L' + les.n] ?? 1;
-    const s = r * 0.7 + w * 0.3;
+    const ks = les.book.map((e, i) => exKey(les, e.sec === 'imla' ? 'imla' : 'read', i)).filter((k) => profile.ex[k] != null);
+    const b = ks.length ? ks.reduce((a, k) => a + profile.ex[k], 0) / les.book.length : (les.book.length ? 0 : r);
+    const s = r * 0.6 + b * 0.4;
     return s >= 0.85 ? 3 : s >= 0.6 ? 2 : 1;
   }
 
@@ -87,105 +92,200 @@
 
   /* ───────── HUD ───────── */
   const lessonDone = (les) => !!profile.done['L' + les.n];
-  const STEPS = ['warm', 'idea', 'plan', 'write', 'review', 'publish'];
-  const STEP_LABEL = { warm: '🧩 گرم کردن', idea: '💡 ایده', plan: '🗺️ نقشه', write: '✍️ نوشتن', review: '🔍 بازبینی', publish: '📖 انتشار', comic: '🎭 کمیک‌ساز' };
-  function stepsOf(les) { return les.art ? STEPS.concat('comic') : STEPS; }
-  function progressOf(les) {
-    const d = profile.drafts['L' + les.n];
-    let p = 0;
-    if (profile.warm['L' + les.n] != null) p++;
-    if (d && d.topic) p++;
-    if (d && Object.values(d.plan || {}).filter((v) => String(v).trim()).length >= 2) p++;
-    if (d && words(d.text || '') >= 15) p++;
-    if (d && d.checks && d.checks.length >= les.write.tips.length) p++;
-    if (lessonDone(les)) p++;
-    if (les.art && profile.comics['L' + les.n]) p++;
-    return p;
+  const STEP_LABEL = { imla: '🔤 املا و واژه‌آموزی', read: '📖 درک متن', idea: '💡 ایده', plan: '🗺️ نقشه', write: '✍️ نوشتن', review: '🔍 بازبینی', publish: '📕 انتشار', art: '🎨 هنر و سرگرمی' };
+  /* گام‌ها به ترتیب صفحه‌های کتاب: واژه‌آموزی/املا ← درک متن (و کتاب‌خوانی) ← نگارش ← (پایان فصل) هنر و سرگرمی */
+  function stepsOf(les) {
+    const s = [];
+    if (les.book.some((e) => e.sec === 'imla')) s.push('imla');
+    if (les.book.some((e) => e.sec !== 'imla')) s.push('read');
+    s.push('idea', 'plan', 'write', 'review', 'publish');
+    if (les.art) s.push('art');
+    return s;
   }
+  const exKey = (les, key, i) => 'L' + les.n + ':' + key + ':' + i;
+  function exList(les, key) {
+    if (key === 'art') return les.art.ex.map((ex, i) => ({ ex: Object.assign({ p: les.art.p, sec: 'art' }, ex), k: exKey(les, 'art', i) }));
+    return les.book.map((ex, i) => ({ ex, k: exKey(les, ex.sec === 'imla' ? 'imla' : 'read', i) })).filter((x) => (key === 'imla' ? x.ex.sec === 'imla' : x.ex.sec !== 'imla'));
+  }
+  const exDone = (k) => profile.ex[k] != null;
+  const stepComplete = (les, key) => {
+    const d = profile.drafts['L' + les.n];
+    if (key === 'imla' || key === 'read' || key === 'art') return exList(les, key).every((x) => exDone(x.k));
+    if (key === 'idea') return !!(d && d.topic);
+    if (key === 'plan') return !!(d && Object.values(d.plan || {}).filter((v) => String(v).trim()).length >= 2);
+    if (key === 'write') return !!(d && words(d.text || '') >= 15);
+    if (key === 'review') return !!(d && d.checks && d.checks.length >= les.write.tips.length);
+    if (key === 'publish') return lessonDone(les);
+    return false;
+  };
+  const progressOf = (les) => stepsOf(les).filter((k) => stepComplete(les, k)).length;
+  const lessonFull = (les) => progressOf(les) === stepsOf(les).length;
+  const allEx = () => D.lessons.reduce((a, l) => a.concat(stepsOf(l).filter((k) => k === 'imla' || k === 'read' || k === 'art').flatMap((k) => exList(l, k))), []);
   const totalStars = () => D.lessons.reduce((a, l) => a + (profile.done['L' + l.n] ? profile.done['L' + l.n].stars : 0), 0);
   const totalWords = () => D.lessons.reduce((a, l) => a + (profile.done['L' + l.n] ? words((profile.drafts['L' + l.n] || {}).text || '') : 0), 0);
   function hud() {
     $('hudStars').textContent = '⭐ ' + fa(totalStars()) + ' / ' + fa(D.lessons.length * 3);
     $('hudBooks').textContent = '📖 ' + fa(D.lessons.filter(lessonDone).length) + ' / ۱۷ نوشته';
+    const ax = allEx(); $('hudEx').textContent = '🧩 ' + fa(ax.filter((x) => exDone(x.k)).length) + ' / ' + fa(ax.length) + ' تمرین کتاب';
     $('hudWords').textContent = '✍️ ' + fa(totalWords()) + ' واژه';
   }
-  const nextLessonIdx = () => { const i = D.lessons.findIndex((l) => !lessonDone(l)); return i < 0 ? D.lessons.length - 1 : i; };
+  const nextLessonIdx = () => { const i = D.lessons.findIndex((l) => !lessonFull(l)); return i < 0 ? D.lessons.length - 1 : i; };
+
+  /* ───────── صحنهٔ آغاز: کتاب قصه‌ای که باز می‌شود، قلمی که «داستان‌سرا» را می‌نویسد و حروفی که پرواز می‌کنند ───────── */
+  const SPINE = ['#c0392b', '#2471a3', '#1e8449', '#b9770e', '#7d3c98', '#117a65', '#a04000', '#1f618d', '#943126', '#196f3d', '#6c3483', '#b03a2e', '#21618c', '#9a7d0a', '#0e6655', '#784212', '#5b2c6f'];
+  const INTRO_KEY = 'hakim.dastan.intro';
+  let introShown = false;
+  try { introShown = sessionStorage.getItem(INTRO_KEY) === '1'; } catch { /* */ }
+  function stageSvg() {
+    const rnd = (i, m) => ((i * 9301 + 49297) % 233280) / 233280 * m;
+    const stars = Array.from({ length: 46 }, (_, i) => `<circle cx="${Math.round(rnd(i + 3, 1200))}" cy="${Math.round(rnd(i * 7 + 11, 250)) + 6}" r="${i % 5 === 0 ? 2.4 : i % 2 ? 1.1 : 1.6}" style="--d:${(rnd(i * 13, 4)).toFixed(2)}s"/>`).join('');
+    const LET = ['ب', 'ق', 'ا', 'م', 'س', 'گ', 'ر', 'د', 'ن', 'ک', 'ه', 'ت', 'ش', 'ج', 'و', 'ی', 'پ', 'چ'];
+    const COL = ['#ffe08a', '#ffffff', '#ffb3c7', '#9be7e0', '#ffd36b', '#d7c4ff'];
+    const letters = LET.map((l, i) => {
+      const side = i % 2 ? 1 : -1, x = side * (90 + rnd(i * 17 + 5, 400)), y = -60 - rnd(i * 29 + 7, 170);
+      return `<g class="fly" style="--x:${Math.round(x)}px;--y:${Math.round(y)}px;--d:${(1.9 + i * 0.12).toFixed(2)}s;--b:${(rnd(i * 31, 3) + 3).toFixed(1)}s"><text class="bob" x="600" y="292" fill="${COL[i % COL.length]}" font-size="${Math.round(22 + rnd(i * 41, 22))}">${l}</text></g>`;
+    }).join('');
+    let x = 70; const spines = SPINE.map((c, i) => { const w = 13 + (i % 3) * 2, h = 66 + ((i * 37) % 34), r = `<g class="sp" style="--d:${(0.2 + i * 0.07).toFixed(2)}s"><rect x="${x}" y="${372 - h}" width="${w}" height="${h}" rx="2" fill="${c}"/><rect x="${x}" y="${372 - h + 9}" width="${w}" height="3" fill="#f5d27a" opacity=".8"/><rect x="${x}" y="${372 - 16}" width="${w}" height="3" fill="#f5d27a" opacity=".6"/></g>`; x += w + 2; return r; }).join('');
+    const pageL = 'M0 -6 C-72 -28 -160 -28 -238 -12 L-238 -190 C-160 -206 -72 -206 0 -184 Z';
+    const pageR = 'M0 -6 C72 -28 160 -28 238 -12 L238 -190 C160 -206 72 -206 0 -184 Z';
+    const lines = (side) => Array.from({ length: 7 }, (_, i) => { const y = -160 + i * 19; return side < 0 ? `<path class="ln" style="--d:${(3.4 + i * 0.18).toFixed(2)}s" d="M-28 ${y + 2} C-90 ${y - 8} -150 ${y - 8} ${i === 6 ? -150 : -212} ${y + 2}"/>` : ''; }).join('');
+    return `<svg class="ds-stage-svg" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="کتاب قصه‌ای باز می‌شود، قلم «داستان‌سرا» را می‌نویسد و حروف از دل کتاب پرواز می‌کنند">
+      <defs>
+        <linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#110826"/><stop offset=".55" stop-color="#2c1660"/><stop offset="1" stop-color="#5d3290"/></linearGradient>
+        <radialGradient id="stGlow"><stop offset="0" stop-color="#fff6d2"/><stop offset=".35" stop-color="#ffd877" stop-opacity=".75"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="stPageL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#e9d6b0"/><stop offset=".12" stop-color="#fff9ec"/><stop offset="1" stop-color="#f6ead0"/></linearGradient>
+        <linearGradient id="stPageR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d6b0"/><stop offset=".12" stop-color="#fffdf6"/><stop offset="1" stop-color="#f3e4c4"/></linearGradient>
+        <linearGradient id="stCover" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c3346"/><stop offset="1" stop-color="#5a1424"/></linearGradient>
+        <linearGradient id="stWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a22"/><stop offset="1" stop-color="#3b220f"/></linearGradient>
+        <linearGradient id="stGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#f2c45a"/><stop offset="1" stop-color="#b9801f"/></linearGradient>
+        <filter id="stBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <rect width="1200" height="440" fill="url(#stSky)"/>
+      <g class="st-stars" fill="#fff">${stars}</g>
+      <g class="st-moon" transform="translate(1068 84)"><circle r="58" fill="#fff4c9" opacity=".12"/><path d="M14 -38 A40 40 0 1 0 14 38 A31 31 0 1 1 14 -38Z" fill="#fff1bf"/></g>
+      <path class="st-city" fill="#21103f" d="M0 372 V330 H40 V312 H58 V330 H96 C100 300 136 300 140 330 H190 V300 h6 v-12 h4 v12 h6 V330 H262 C268 286 322 286 328 330 H372 V318 H404 V330 H820 V316 H852 V330 H880 C886 292 934 292 940 330 H990 V296 h6 v-14 h4 v14 h6 V330 H1060 C1064 304 1096 304 1100 330 H1150 V314 H1170 V330 H1200 V372Z"/>
+      <rect y="372" width="1200" height="68" fill="url(#stWood)"/><rect y="370" width="1200" height="5" fill="#a26a35"/>
+      <g class="st-shelf">${spines}</g>
+      <g class="st-desk" transform="translate(960 372)">
+        <ellipse cx="0" cy="-2" rx="30" ry="6" fill="#1b1030" opacity=".5"/><path d="M-22 0 C-26 -26 -18 -36 0 -36 C18 -36 26 -26 22 0Z" fill="#20304f"/><rect x="-10" y="-44" width="20" height="10" rx="3" fill="#33496f"/>
+        <g class="st-feather"><path d="M2 -40 C-4 -86 18 -128 52 -150 C44 -112 32 -78 6 -40Z" fill="#f5efe3"/><path d="M4 -40 C14 -80 30 -116 50 -146" stroke="#c9b28a" stroke-width="1.5" fill="none"/></g>
+        <g transform="translate(70 0)"><rect x="-9" y="-58" width="18" height="58" rx="3" fill="#f3e7cf"/><rect x="-16" y="-4" width="32" height="6" rx="3" fill="#c79b4a"/>
+          <ellipse class="st-halo" cx="0" cy="-74" rx="34" ry="34" fill="url(#stGlow)" opacity=".7"/><path class="st-flame" d="M0 -88 C9 -76 8 -64 0 -60 C-8 -64 -9 -76 0 -88Z" fill="#ffcf5a"/></g>
+      </g>
+      <g transform="translate(600 290)"><g class="st-rays">${Array.from({ length: 12 }, (_, i) => `<polygon points="-10,0 10,0 0,-300" fill="#ffe7a3" opacity=".22" transform="rotate(${i * 30})"/>`).join('')}</g></g>
+      <circle class="st-glow" cx="600" cy="292" r="180" fill="url(#stGlow)"/>
+      <g transform="translate(600 378) scale(.84)"><g class="st-book">
+        <ellipse cx="0" cy="2" rx="270" ry="14" fill="#1b0e2e" opacity=".55"/>
+        <path d="M0 2 C-80 -18 -170 -18 -252 -2 L-252 -196 C-170 -214 -80 -214 0 -194 Z" fill="url(#stCover)"/>
+        <path d="M0 2 C80 -18 170 -18 252 -2 L252 -196 C170 -214 80 -214 0 -194 Z" fill="url(#stCover)"/>
+        <path d="M0 -2 C-74 -24 -162 -24 -244 -7 L-244 -192 M0 -2 C74 -24 162 -24 244 -7 L244 -192" stroke="#e8d3a8" stroke-width="3" fill="none"/>
+        <path d="${pageL}" fill="url(#stPageL)"/><path d="${pageR}" fill="url(#stPageR)"/>
+        <g class="st-lines" stroke="#6b4a9a" stroke-width="3" stroke-linecap="round" fill="none">${lines(-1)}</g>
+        <g class="st-pic" transform="translate(120 -100)">
+          <circle class="pc" cx="40" cy="-46" r="16" fill="#ffd35a" style="--d:3.6s"/>
+          <path class="pc" d="M-90 40 C-50 0 -10 6 20 26 C50 4 80 6 100 30 L100 50 L-90 50Z" fill="#8bc58f" style="--d:3.9s"/>
+          <g class="pc" style="--d:4.2s"><rect x="-52" y="4" width="8" height="26" fill="#8a5a2b"/><circle cx="-48" cy="-6" r="20" fill="#3f9b5a"/></g>
+          <path class="pc" d="M-14 -40 q8 -8 16 0 q8 -8 16 0" stroke="#5b3a8c" stroke-width="2.5" fill="none" style="--d:4.5s"/>
+        </g>
+        <rect x="-4" y="-196" width="8" height="196" fill="#c9a26b" opacity=".55"/>
+        <g class="st-flip f3"><path d="${pageR}" fill="#fffaf0" stroke="#e5d2ad"/></g>
+        <g class="st-flip f2"><path d="${pageR}" fill="#fffaf0" stroke="#e5d2ad"/></g>
+        <g class="st-flip f1"><path d="${pageR}" fill="#fffaf0" stroke="#e5d2ad"/></g>
+        <g class="st-cover"><path d="M0 2 C80 -18 170 -18 252 -2 L252 -196 C170 -214 80 -214 0 -194 Z" fill="url(#stCover)" stroke="#3e0d18" stroke-width="2"/>
+          <path d="M22 -20 C90 -36 160 -36 232 -22 L232 -176 C160 -192 90 -192 22 -174 Z" fill="none" stroke="url(#stGold)" stroke-width="3"/>
+          <circle cx="127" cy="-104" r="34" fill="none" stroke="url(#stGold)" stroke-width="3"/><path d="M127 -128 l8 16 18 3 -13 12 3 18 -16 -9 -16 9 3 -18 -13 -12 18 -3z" fill="url(#stGold)"/></g>
+      </g></g>
+      <g class="st-sparks" fill="#fff6c9">${[[420, 230], [790, 214], [500, 150], [720, 140], [370, 320], [840, 316], [610, 70]].map(([sx, sy], i) => `<g transform="translate(${sx} ${sy})"><path style="--d:${(i * 0.43).toFixed(2)}s" d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2Z"/></g>`).join('')}</g>
+      <g class="st-letters" font-family="DastanNastaliq, Vazirmatn, sans-serif" text-anchor="middle">${letters}</g>
+      <g class="st-title">
+        <text class="st-title-glow" x="600" y="116" text-anchor="middle" filter="url(#stBlur)">داستان‌سرا</text>
+        <text class="st-title-t" x="600" y="116" text-anchor="middle">داستان‌سرا</text>
+        <text class="st-sub" x="600" y="174" text-anchor="middle">کارگاه نویسندگی همراه کتاب نگارش فارسی پنجم</text>
+      </g>
+      <g class="st-quill"><g class="qi"><path d="M0 0 C-6 -46 16 -88 50 -110 C42 -72 30 -38 4 0Z" fill="#fffaf0" stroke="#d2bb8f"/><path d="M2 0 C12 -40 28 -76 48 -106" stroke="#c9b28a" stroke-width="1.5" fill="none"/><path d="M0 0 l3 8 3 -8z" fill="#2a1650"/></g></g>
+    </svg>`;
+  }
+  function heroHtml() {
+    const intro = !introShown && !reduceMotion();
+    return `<section class="ds-stage ${intro ? 'intro' : 'idle'}" id="dsStage" aria-label="صحنهٔ آغاز داستان‌سرا">
+      ${stageSvg()}
+      <span class="ds-hakim" data-hk-face="happy" aria-hidden="true"></span>
+      <p class="ds-bubble" aria-hidden="true">بیا با هم بنویسیم! ✍️</p>
+      <button type="button" class="ds-replay" id="replayIntro" aria-label="تماشای دوبارهٔ صحنهٔ آغاز">✨ دوباره ببین</button>
+    </section>`;
+  }
+  function replayIntro() {
+    const st = $('dsStage'); if (!st || reduceMotion()) return;
+    st.classList.remove('intro', 'idle'); void st.offsetWidth; st.classList.add('intro'); tone('page');
+  }
 
   /* ───────── خانه: کتابخانهٔ نویسنده ───────── */
-  const SPINE = ['#c0392b', '#2471a3', '#1e8449', '#b9770e', '#7d3c98', '#117a65', '#a04000', '#1f618d', '#943126', '#196f3d', '#6c3483', '#b03a2e', '#21618c', '#9a7d0a', '#0e6655', '#784212', '#5b2c6f'];
-  function heroArt() {
-    return `<div class="ds-hero-art" aria-hidden="true"><svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice">
-      <defs><linearGradient id="dsWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a52"/><stop offset="1" stop-color="#6a4c8c"/></linearGradient>
-      <linearGradient id="dsPage" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3e6cc"/></linearGradient></defs>
-      <rect width="420" height="300" fill="url(#dsWall)"/>
-      <g class="ds-stars">${Array.from({ length: 18 }, (_, i) => `<circle cx="${(i * 71) % 420}" cy="${(i * 37) % 120 + 8}" r="${i % 3 ? 1.4 : 2.2}" fill="#fff" opacity=".8"/>`).join('')}</g>
-      <circle cx="350" cy="56" r="26" fill="#fff3c4"/><circle cx="360" cy="48" r="24" fill="#3b2a52"/>
-      <rect x="0" y="210" width="420" height="90" fill="#8d5a2b"/><rect x="0" y="206" width="420" height="10" fill="#a8723e"/>
-      <g transform="translate(120 150)"><path d="M0 60 L90 40 L90 -20 L0 0z" fill="url(#dsPage)" stroke="#c9a26b"/><path d="M180 60 L90 40 L90 -20 L180 0z" fill="#fffdf6" stroke="#c9a26b"/>
-        <path class="ds-line" d="M14 14 L80 0 M14 26 L80 12 M14 38 L70 26" stroke="#5b3a8c" stroke-width="2.5" stroke-linecap="round"/>
-        <path class="ds-line ds-line2" d="M100 0 L166 14 M100 12 L166 26 M100 24 L150 34" stroke="#5b3a8c" stroke-width="2.5" stroke-linecap="round"/>
-        <g class="ds-pen"><path d="M150 -60 L172 -6 L166 -2 L144 -56z" fill="#f0c25b" stroke="#8a5a14"/><path d="M166 -2 L172 -6 L172 4z" fill="#333"/></g></g>
-      <g transform="translate(330 200)"><rect x="-14" y="-24" width="28" height="26" rx="6" fill="#2c3e50"/><rect x="-10" y="-30" width="20" height="8" rx="3" fill="#34495e"/></g>
-      <g class="ds-letters" fill="#ffe08a" font-family="Vazirmatn, sans-serif" font-weight="900"><text x="60" y="120" font-size="26">الف</text><text x="290" y="130" font-size="22">ب</text><text x="230" y="90" font-size="18">ق</text><text x="110" y="70" font-size="20">د</text></g>
-    </svg><span class="ds-hakim" data-hk-face="happy"></span></div>`;
-  }
   function renderHome() {
     const nextIdx = nextLessonIdx();
-    const units = D.lessons.map((l) => ({ title: 'درس ' + fa(l.n) + ': ' + l.title, solved: lessonDone(l) ? 1 : 0, total: 1, locked: false }));
-    const done = units.reduce((a, u) => a + u.solved, 0), total = units.length;
+    const units = D.lessons.map((l) => ({ title: 'درس ' + fa(l.n) + ': ' + l.title, solved: progressOf(l), total: stepsOf(l).length, locked: false }));
+    const done = D.lessons.filter(lessonFull).length, total = units.length, pub = D.lessons.filter(lessonDone).length;
     const chapters = [...new Set(D.lessons.map((l) => l.chapter))];
-    main.innerHTML = `
-      <section class="ds-hero">
-        <div class="card ds-hero-copy">
-          <p class="eyebrow">کارگاه نویسندگی — نگارش فارسی پنجم</p>
-          <h2>سلام ${esc(profile.name)}! امروز چه می‌نویسیم؟ ✍️</h2>
-          <p>این‌جا مثل یک نویسندهٔ واقعی کار می‌کنی: با تمرین‌های کتاب ذهنت را گرم می‌کنی، ایده پیدا می‌کنی، نقشهٔ نوشته می‌کشی، می‌نویسی، با فهرست «توجّه» کتاب بازبینی می‌کنی و نوشته‌ات را با تصویر در «کتاب من» منتشر می‌کنی.</p>
-          <div class="row"><button type="button" class="btn-primary" id="goNext">${done ? '✍️ ادامه: درس ' + fa(nextIdx + 1) : '✍️ شروع از درس اوّل'}</button><button type="button" class="btn-soft" id="goLib">📚 کتاب من (${fa(done)})</button><button type="button" class="btn-soft" id="goDice">🎲 تاس قصه</button></div>
+    const ax = allEx(), axDone = ax.filter((x) => exDone(x.k)).length;
+    const arts = D.lessons.filter((l) => l.art), artDone = arts.filter((l) => stepComplete(l, 'art')).length;
+    const pct = Math.round(((D.lessons.reduce((a, l) => a + progressOf(l), 0)) / D.lessons.reduce((a, l) => a + stepsOf(l).length, 0)) * 100);
+    const started = D.lessons.some((l) => progressOf(l) > 0);
+    main.innerHTML = `${heroHtml()}
+      <section class="ds-desk">
+        <div class="card ds-hello">
+          <p class="eyebrow">کارگاه نویسندگی — همراه صفحه‌به‌صفحهٔ کتاب نگارش فارسی پنجم</p>
+          <h2>سلام ${esc(profile.name)}! امروز چه می‌نویسیم؟</h2>
+          <p>هر درس همان ترتیب کتاب را دارد: <b>🔤 املا و واژه‌آموزی</b>، <b>📖 درک متن</b>، <b>✍️ نگارش</b> (ایده، نقشه، نوشتن، بازبینی با «توجّه» کتاب و انتشار) و در پایان هر فصل <b>🎨 هنر و سرگرمی</b>.</p>
+          <div class="row"><button type="button" class="btn-primary ds-cta" id="goNext">${started ? '✍️ ادامه: درس ' + fa(nextIdx + 1) : '✍️ شروع از درس اوّل'}</button><button type="button" class="btn-soft" id="goLib">📕 کتاب من (${fa(pub)})</button></div>
         </div>
-        ${heroArt()}
+        <div class="card ds-meterbox" aria-label="پیشرفت من">
+          <div class="ds-ring" style="--p:${pct}"><b>${fa(pct)}٪</b><small>پیشرفت</small></div>
+          <ul class="ds-stats">
+            <li><span aria-hidden="true">📚</span><b>${fa(done)} / ۱۷</b> درسِ کامل</li>
+            <li><span aria-hidden="true">📕</span><b>${fa(pub)} / ۱۷</b> نوشتهٔ منتشرشده</li>
+            <li><span aria-hidden="true">🧩</span><b>${fa(axDone)} / ${fa(ax.length)}</b> تمرین کتاب</li>
+            <li><span aria-hidden="true">🎨</span><b>${fa(artDone)} / ${fa(arts.length)}</b> هنر و سرگرمی</li>
+          </ul>
+        </div>
       </section>
       <section class="card ds-shelfwrap" aria-labelledby="shelfT">
-        <h3 id="shelfT" style="margin-top:0">📚 قفسهٔ ۱۷ درس کتاب</h3>
-        <p class="muted" style="margin:0 0 10px">هر کتاب یک درس است؛ وقتی نوشتهٔ آن درس را منتشر کنی، کتابش طلایی می‌شود.</p>
-        <div class="ds-shelves">${chapters.map((ch) => `<div class="ds-shelf"><span class="ds-shelf-label">فصل: ${esc(ch)}</span><div class="ds-books">${D.lessons.filter((l) => l.chapter === ch).map((l) => {
-          const i = l.n - 1, st = profile.done['L' + l.n], pr = progressOf(l), tt = stepsOf(l).length;
-          return `<button type="button" class="ds-book${st ? ' done' : ''}${i === nextIdx && !st ? ' next' : ''}" style="--c:${SPINE[i]}" data-open="${i}" aria-label="درس ${fa(l.n)}: ${esc(l.title)} — ${st ? 'منتشر شده، ' + fa(st.stars) + ' ستاره' : fa(pr) + ' از ' + fa(tt) + ' گام'}">
-            <span class="n">${fa(l.n)}</span><span class="t">${esc(l.title)}</span><span class="g" aria-hidden="true">${D.genres[l.write.genre].icon}</span>${st ? `<span class="s" aria-hidden="true">${'★'.repeat(st.stars)}</span>` : `<span class="p" aria-hidden="true"><i style="width:${(pr / tt) * 100}%"></i></span>`}</button>`;
+        <h3 id="shelfT" style="margin-top:0">📚 قفسهٔ ۱۷ درس کتاب — شش فصل</h3>
+        <p class="muted" style="margin:0 0 10px">هر کتاب یک درس است. نوار پایین هر کتاب پیشرفت گام‌هایش را نشان می‌دهد و وقتی همهٔ گام‌ها تمام شود، کتاب طلایی می‌شود.</p>
+        <div class="ds-shelves">${chapters.map((ch, ci) => `<div class="ds-shelf"><span class="ds-shelf-label">فصل ${fa(ci + 1)}: ${esc(ch)}</span><div class="ds-books">${D.lessons.filter((l) => l.chapter === ch).map((l) => {
+          const i = l.n - 1, st = profile.done['L' + l.n], pr = progressOf(l), tt = stepsOf(l).length, full = pr === tt;
+          return `<button type="button" class="ds-book${full ? ' done' : ''}${i === nextIdx && !full ? ' next' : ''}" style="--c:${SPINE[i]};--i:${i}" data-open="${i}" aria-label="درس ${fa(l.n)}: ${esc(l.title)} — ${fa(pr)} از ${fa(tt)} گام${st ? '، نوشته منتشر شده با ' + fa(st.stars) + ' ستاره' : ''}">
+            <span class="n">${fa(l.n)}</span><span class="t">${esc(l.title)}</span><span class="g" aria-hidden="true">${D.genres[l.write.genre].icon}${l.art ? '🎨' : ''}</span>${st ? `<span class="s" aria-hidden="true">${'★'.repeat(st.stars)}</span>` : ''}<span class="p" aria-hidden="true"><i style="width:${(pr / tt) * 100}%"></i></span></button>`;
         }).join('')}</div></div>`).join('')}</div>
       </section>
       ${W() ? W().journey(units, { word: 'درس', nextIdx, done, total, title: 'مسیر ۱۷ درس نگارش' }) : ''}
-      ${W() ? W().certBanner({ done, total, word: 'نوشته', taskWord: 'نوشته', nextIdx }) : ''}`;
+      ${W() ? W().certBanner({ done: pub, total, word: 'نوشته', taskWord: 'نوشته', nextIdx }) : ''}`;
     W()?.bind(main, { cert: renderCertificate });
     HC()?.paintFaces(main);
     main.querySelectorAll('[data-open],[data-open-lesson]').forEach((b) => (b.onclick = () => openLesson(Number(b.getAttribute('data-open') ?? b.getAttribute('data-open-lesson')))));
     $('goNext').onclick = () => openLesson(nextIdx);
     $('goLib').onclick = renderLibrary;
-    $('goDice').onclick = renderDiceTool;
+    $('replayIntro').onclick = replayIntro;
+    if (!introShown) { introShown = true; try { sessionStorage.setItem(INTRO_KEY, '1'); } catch { /* */ } if (!reduceMotion()) setTimeout(() => tone('page'), 900); }
     main.focus({ preventScroll: true });
   }
 
   /* ───────── درس ───────── */
   let L = 0, S = 0, stageStartedAt = Date.now();
+  const EXI = {};
   function openLesson(i, step) {
     L = Math.max(0, Math.min(D.lessons.length - 1, i));
-    const les = D.lessons[L], d = draft(les);
-    if (step == null) {
-      if (lessonDone(les)) step = les.art && !profile.comics['L' + les.n] ? stepsOf(les).indexOf('comic') : 5;
-      else if (profile.warm['L' + les.n] == null) step = 0;
-      else if (!d.topic) step = 1;
-      else if (Object.values(d.plan).filter((v) => String(v).trim()).length < 2) step = 2;
-      else if (words(d.text) < les.write.words) step = 3;
-      else step = 4;
-    }
+    const les = D.lessons[L], st = stepsOf(les);
+    if (typeof step === 'string') step = Math.max(0, st.indexOf(step));
+    if (step == null) { step = st.findIndex((k) => !stepComplete(les, k)); if (step < 0) step = st.indexOf('publish'); }
     S = step; stageStartedAt = stageStartedAt || Date.now();
     renderStep();
   }
   function head(les) {
     const st = stepsOf(les), g = D.genres[les.write.genre];
+    const seen = Math.max(S, st.reduce((m, k, i) => (stepComplete(les, k) ? i + 1 : m), 0));
     return `<div class="row no-print" style="margin-bottom:10px"><button type="button" id="backHome">📚 بازگشت به قفسه</button><span class="spacer"></span>
         ${L > 0 ? '<button type="button" id="prevL">→ درس قبل</button>' : ''}${L < D.lessons.length - 1 ? '<button type="button" id="nextL">درس بعد ←</button>' : ''}</div>
-      <div class="ds-lhead no-print"><div><p class="eyebrow">درس ${fa(les.n)} از ۱۷ — فصل ${esc(les.chapter)} — صفحهٔ ${fa(les.page)} کتاب</p><h2>${esc(les.title)}</h2></div><span class="ds-genre"><span aria-hidden="true">${g.icon}</span> ${esc(g.name)}</span></div>
-      <div class="no-print">${W() ? W().steps(st.map((x) => STEP_LABEL[x]), S, Math.min(st.length - 1, Math.max(S, progressOf(les)))) : ''}</div>`;
+      <div class="ds-lhead no-print" style="--c:${SPINE[L]}"><div class="ds-lhead-n" aria-hidden="true">${fa(les.n)}</div><div><p class="eyebrow">درس ${fa(les.n)} از ۱۷ — فصل ${esc(les.chapter)} — صفحهٔ ${fa(les.page)} کتاب${les.free ? ' — درس آزاد (فرهنگ بومی)' : ''}</p><h2>${esc(les.title)}</h2></div><span class="ds-genre"><span aria-hidden="true">${g.icon}</span> ${esc(g.name)}</span></div>
+      <div class="no-print">${W() ? W().steps(st.map((x) => STEP_LABEL[x] + (stepComplete(les, x) ? ' ✓' : '')), S, Math.min(st.length - 1, seen)) : ''}</div>`;
   }
   function bindHead() {
     $('backHome').onclick = () => { stopAll(); renderHome(); };
@@ -193,13 +293,15 @@
     if ($('nextL')) $('nextL').onclick = () => openLesson(L + 1);
     main.querySelectorAll('[data-hw-step]').forEach((b) => (b.onclick = () => { S = Number(b.getAttribute('data-hw-step')); renderStep(); }));
   }
-  function stopAll() { clearInterval(diceTimer); }
-  function go(step) { S = step; renderStep(); window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); }
+  function stopAll() { /* */ }
+  function go(step) { S = typeof step === 'string' ? stepsOf(D.lessons[L]).indexOf(step) : step; renderStep(); window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); }
+  function nextStepOf(les, key) { const st = stepsOf(les), i = st.indexOf(key); return st[i + 1] || null; }
   function renderStep() {
     stopAll();
     const les = D.lessons[L], key = stepsOf(les)[S];
     HC()?.taskStart();
-    ({ warm: renderWarm, idea: renderIdea, plan: renderPlan, write: renderWrite, review: renderReview, publish: renderPublish, comic: renderComic })[key](les);
+    if (key === 'imla' || key === 'read' || key === 'art') renderBook(les, key);
+    else ({ idea: renderIdea, plan: renderPlan, write: renderWrite, review: renderReview, publish: renderPublish })[key](les);
     main.focus({ preventScroll: true });
   }
   function report(les, qid, q, ans, correct, ok, attempts) {
@@ -210,149 +312,51 @@
   const fb = (cls, html) => { const el = $('fb'); if (!el) return; el.className = 'q-feedback show ' + cls; el.innerHTML = html; };
   const navRow = (nextLabel) => `<div class="row" style="margin-top:14px"><span class="spacer"></span><button type="button" class="btn-gold" id="stepNext" ${nextLabel ? '' : 'hidden'}>${nextLabel || 'ادامه ←'}</button></div>`;
 
-  /* ───────── ۱) گرم کردن ───────── */
-  function warmDone(les, ratio) {
-    const k = 'L' + les.n, first = profile.warm[k] == null;
-    if (first) { profile.warm[k] = Math.round(ratio * 100) / 100; profile.xp += 10; }
-    save(); tone('win');
-    const b = $('stepNext'); b.hidden = false; b.textContent = 'برویم سراغ ایده ←'; b.onclick = () => go(1); b.focus();
-  }
-  function renderWarm(les) {
-    const w = les.warm;
-    main.innerHTML = head(les) + `<section class="card" aria-labelledby="wmT"><h3 id="wmT" style="margin-top:0">🧩 گرم کردن: ${esc(w.title)}</h3>
-      <p class="ds-ask">${esc(w.ask)}</p><div id="wBox"></div>${fbHtml}${navRow('')}</section>`;
+  /* ───────── تمرین‌های کتاب: املا و واژه‌آموزی / درک متن و کتاب‌خوانی / هنر و سرگرمی ───────── */
+  const NEXT_LABEL = { read: 'برویم سراغ درک متن ←', idea: 'برویم سراغ نگارش ←', art: '' };
+  function renderBook(les, key) {
+    const list = exList(les, key), ek = 'L' + les.n + key;
+    if (EXI[ek] == null || EXI[ek] >= list.length) { const f = list.findIndex((x) => !exDone(x.k)); EXI[ek] = f < 0 ? 0 : f; }
+    const cur = EXI[ek], { ex, k } = list[cur], B = window.DastanBook;
+    const secOf = (e) => D.SEC[e.sec] || D.SEC.read;
+    const isArt = key === 'art', nDone = list.filter((x) => exDone(x.k)).length;
+    main.innerHTML = head(les) + `<section class="card ds-bookstep${isArt ? ' art' : ''}" aria-labelledby="bkT">
+      ${isArt ? `<div class="ds-artbanner"><span aria-hidden="true">🎨</span><div><b>هنر و سرگرمی و جمع‌بندی آموخته‌ها</b><small>پایان فصل «${esc(les.art.chapter)}» — صفحهٔ ${fa(les.art.p)} کتاب</small></div></div>` : ''}
+      <div class="ds-bs-top"><h3 id="bkT">${isArt ? '🎨 کارهای پایان فصل' : key === 'imla' ? '🔤 املا و واژه‌آموزی' : '📖 درک متن' + (list.some((x) => x.ex.sec === 'kb') ? ' و کتاب‌خوانی' : '')}</h3><span class="ds-bs-count">${fa(nDone)} از ${fa(list.length)} انجام شد</span></div>
+      <div class="ds-extabs" role="group" aria-label="تمرین‌های این بخش">${list.map((x, i) => `<button type="button" class="ds-extab${i === cur ? ' cur' : ''}${exDone(x.k) ? ' done' : ''}" data-ex="${i}" ${i === cur ? 'aria-current="step"' : ''}><span class="ic" aria-hidden="true">${B.ICON[x.ex.type] || '🧩'}</span><span class="tt">${fa(i + 1)}. ${esc(x.ex.title)}</span><small>${x.ex.sec === 'kb' ? '📚 کتاب‌خوانی — ' : ''}ص ${fa(x.ex.p)}${exDone(x.k) ? ' ✓' : ''}</small></button>`).join('')}</div>
+      <div class="ds-exask"><span class="ds-pg" title="صفحهٔ کتاب">ص ${fa(ex.p)}</span><div><b class="ds-exsec">${secOf(ex).icon} ${esc(ex.sec === 'kb' ? D.SEC.kb.name : secOf(ex).name)}</b><p>${esc(ex.ask)}</p></div></div>
+      <div id="exBox" class="ds-exbox"></div>${fbHtml}
+      <div class="row ds-exnav"><button type="button" id="exPrev" ${cur ? '' : 'hidden'}>→ تمرین قبل</button><span class="spacer"></span><button type="button" class="btn-gold" id="exNext" hidden></button></div>
+    </section>`;
     bindHead();
-    const box = $('wBox');
-    ({ fill: warmFill, order: warmOrder, sort: warmSort, match: warmMatch, keep: warmKeep, title: warmTitle, dice: warmDice })[w.type](les, w, box);
-  }
-  function warmFill(les, w, box) {
-    let i = 0, first = 0, tries = 0;
-    const draw = () => {
-      const it = w.items[i];
-      box.innerHTML = `<p class="ds-prog">جملهٔ ${fa(i + 1)} از ${fa(w.items.length)}</p><p class="ds-sent">${esc(it.t).replace('___', '<span class="ds-blank" id="blank">؟</span>')}</p>
-        <div class="ds-chips" role="group" aria-label="نشانه‌های ربط">${w.opts.map((o) => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
-      box.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => {
-        const o = b.getAttribute('data-o'), ok = it.a.includes(o);
-        report(les, 'warm:' + i, it.t, o, it.a.join(' / '), ok, tries + 1);
-        if (ok) {
-          if (!tries) first++; $('blank').textContent = o; $('blank').classList.add('ok'); box.querySelectorAll('[data-o]').forEach((x) => (x.disabled = true)); tone('tick');
-          fb('ok', 'درست! ' + (it.a.length > 1 ? '«' + it.a.join('» یا «') + '» هر دو درست‌اند.' : ''));
-          setTimeout(() => { i++; tries = 0; $('fb').className = 'q-feedback'; if (i < w.items.length) draw(); else { box.innerHTML = '<p class="ds-done">🌟 همهٔ جمله‌ها کامل شد!</p>'; fb('ok', fa(first) + ' جمله از ' + fa(w.items.length) + ' را در بار اوّل درست پر کردی.'); warmDone(les, first / w.items.length); } }, 1100);
-        } else { tries++; b.disabled = true; b.classList.add('bad'); tone('err'); fb('err', 'به معنای دو بخش جمله فکر کن: آیا با هم مخالف‌اند (امّا/ولی)، دلیل‌اند (چون/زیرا) یا پشت سر هم می‌آیند (سپس/بعد)؟'); }
-      }));
+    main.querySelectorAll('[data-ex]').forEach((b) => (b.onclick = () => { EXI[ek] = Number(b.getAttribute('data-ex')); renderBook(les, key); }));
+    $('exPrev').onclick = () => { EXI[ek] = cur - 1; renderBook(les, key); };
+    const nb = $('exNext');
+    const showNext = () => {
+      nb.hidden = false;
+      if (cur < list.length - 1) { nb.textContent = 'تمرین بعد ←'; nb.onclick = () => { EXI[ek] = cur + 1; renderBook(les, key); window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); }; }
+      else { const nx = nextStepOf(les, key); if (nx) { nb.textContent = NEXT_LABEL[nx] || 'گام بعد ←'; nb.onclick = () => go(nx); } else { const ni = L < D.lessons.length - 1 ? L + 1 : -1; nb.textContent = ni > -1 ? 'درس بعد ←' : 'بازگشت به قفسه'; nb.onclick = () => (ni > -1 ? openLesson(ni) : renderHome()); } }
     };
-    draw();
-  }
-  function warmOrder(les, w, box) {
-    const order = shuffle(w.items.map((_, i) => i)); let placed = [], tries = 0;
-    box.innerHTML = `<ol class="ds-order" id="oList" aria-label="ترتیب ساخته‌شده">${w.items.map((_, i) => `<li class="ds-oslot" data-s="${i}"><span class="num">${fa(i + 1)}</span><span class="tx"></span></li>`).join('')}</ol>
-      <div class="ds-cards" id="oPool">${order.map((i) => `<button type="button" class="ds-card" data-i="${i}">${esc(w.items[i])}</button>`).join('')}</div><div class="row"><button type="button" id="oUndo">↶ برگرداندن</button></div>`;
-    const paint = () => box.querySelectorAll('.ds-oslot').forEach((s, k) => { s.querySelector('.tx').textContent = placed[k] != null ? w.items[placed[k]] : ''; s.classList.toggle('on', placed[k] != null); });
-    box.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => {
-      placed.push(Number(b.getAttribute('data-i'))); b.disabled = true; b.classList.add('used'); tone('tick'); paint();
-      if (placed.length === w.items.length) {
-        const ok = placed.every((v, k) => v === k);
-        report(les, 'warm:order', w.title, placed.map((x) => x + 1).join('-'), w.items.map((_, k) => k + 1).join('-'), ok, tries + 1);
-        if (ok) { box.querySelectorAll('.ds-oslot').forEach((s) => s.classList.add('good')); fb('ok', 'آفرین! ترتیب درست است.'); warmDone(les, tries === 0 ? 1 : tries === 1 ? 0.7 : 0.4); }
-        else {
-          tries++; tone('err'); const bad = placed.findIndex((v, k) => v !== k);
-          fb('err', 'از جملهٔ ' + fa(bad + 1) + ' به بعد ترتیب درست نیست. فکر کن اوّل چه اتفاقی افتاد و بعد چه شد.');
-          setTimeout(() => { placed.splice(bad).forEach((i) => { const x = box.querySelector('[data-i="' + i + '"]'); x.disabled = false; x.classList.remove('used'); }); paint(); }, 900);
-        }
+    if (exDone(k)) showNext();
+    const ctx = {
+      fb, tone, say: (t, m) => HC()?.say(t, m || 'wise'),
+      report: (qid, q, a, c, ok, att) => report(les, key + (cur + 1) + ':' + qid, ex.title + ' — ' + q, a, c, ok, att),
+      saved: profile.ans[k], keep: (o) => { profile.ans[k] = o; saveSoon(); },
+      done: (ratio, open, msg) => {
+        const first = !exDone(k);
+        if (first) { profile.ex[k] = Math.round(ratio * 100) / 100; profile.xp += open ? 6 : 4 + Math.round(ratio * 6); }
+        save(); tone('win'); fb('ok', (msg || 'آفرین!') + (first ? ' <span class="ds-xp">+' + fa(open ? 6 : 4 + Math.round(ratio * 6)) + ' امتیاز</span>' : ''));
+        const tab = main.querySelector('[data-ex="' + cur + '"]'); if (tab) { tab.classList.add('done', 'pop'); tab.querySelector('small').textContent = 'ص ' + fa(ex.p) + ' ✓'; }
+        const cnt = main.querySelector('.ds-bs-count'); if (cnt) cnt.textContent = fa(list.filter((x) => exDone(x.k)).length) + ' از ' + fa(list.length) + ' انجام شد';
+        if (first && list.every((x) => exDone(x.k))) {
+          HC()?.say(isArt ? 'پایان فصل را با هنر و سرگرمی جشن گرفتیم! 🎨' : key === 'imla' ? 'واژه‌ها آماده‌اند؛ حالا متن‌ها را با دقّت بخوانیم.' : 'درک متن تمام شد؛ حالا نوبت نوشتن خودت است!', 'happy');
+          if (isArt) HC()?.reportStage({ gameId: GAME_ID, name: profile.name, stage: 'هنر و سرگرمی فصل ' + les.art.chapter, stageId: 'A' + les.n, solved: list.length, total: list.length, stars: 3, guided: 0, xp: profile.xp, durationSec: (Date.now() - stageStartedAt) / 1000, startedAt: stageStartedAt });
+        } else if (ratio < 0.6) HC()?.say('اشکال ندارد؛ هر اشتباه یعنی یک چیز تازه یاد گرفتی.', 'wise');
+        showNext(); nb.focus({ preventScroll: true });
       }
-    }));
-    $('oUndo').onclick = () => { const i = placed.pop(); if (i != null) { const x = box.querySelector('[data-i="' + i + '"]'); x.disabled = false; x.classList.remove('used'); paint(); } };
-  }
-  function warmSort(les, w, box) {
-    const items = shuffle(w.items.map((x, i) => Object.assign({ i }, x))); let sel = null, left = items.length, wrong = 0;
-    box.innerHTML = `<p class="muted" style="margin:0 0 6px">اوّل روی کارت بزن، بعد روی سبد درست.</p><div class="ds-cards" id="sPool">${items.map((it) => `<button type="button" class="ds-card" data-i="${it.i}" aria-pressed="false">${esc(it.t)}</button>`).join('')}</div>
-      <div class="ds-bins" style="--n:${w.bins.length}">${w.bins.map((b, k) => `<button type="button" class="ds-bin" data-b="${k}"><b>${esc(b)}</b><span class="in" id="bin${k}"></span></button>`).join('')}</div>`;
-    box.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => { box.querySelectorAll('[data-i]').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); sel = b; tone('tick'); }));
-    box.querySelectorAll('[data-b]').forEach((bin) => (bin.onclick = () => {
-      if (!sel) { fb('info', 'اوّل یکی از کارت‌ها را انتخاب کن.'); return; }
-      const it = w.items[Number(sel.getAttribute('data-i'))], k = Number(bin.getAttribute('data-b')), ok = it.b === k;
-      report(les, 'warm:' + sel.getAttribute('data-i'), it.t, w.bins[k], w.bins[it.b], ok);
-      if (ok) {
-        const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = it.t; $('bin' + k).appendChild(chip);
-        sel.remove(); sel = null; left--; tone('tick'); fb('ok', 'درست!');
-        if (!left) { fb('ok', 'همهٔ کارت‌ها در سبد درست قرار گرفت. ' + (wrong ? fa(wrong) + ' بار اشتباه کردی.' : 'بدون اشتباه! 🌟')); warmDone(les, Math.max(0.3, 1 - wrong / w.items.length)); }
-      } else { wrong++; tone('err'); bin.classList.add('shake'); setTimeout(() => bin.classList.remove('shake'), 450); fb('err', '«' + esc(it.t) + '» به این سبد تعلّق ندارد؛ دوباره فکر کن.'); }
-    }));
-  }
-  function warmMatch(les, w, box) {
-    const right = shuffle(w.pairs.map((p, i) => i)); let sel = null, left = w.pairs.length, wrong = 0;
-    box.innerHTML = `<div class="ds-match"><div class="col">${w.pairs.map((p, i) => `<button type="button" class="ds-m l" data-l="${i}" aria-pressed="false">${esc(p[0])}</button>`).join('')}</div>
-      <div class="col">${right.map((i) => `<button type="button" class="ds-m r" data-r="${i}">${esc(w.pairs[i][1])}</button>`).join('')}</div></div>`;
-    box.querySelectorAll('[data-l]').forEach((b) => (b.onclick = () => { box.querySelectorAll('[data-l]').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); sel = Number(b.getAttribute('data-l')); tone('tick'); }));
-    const hue = ['#e3f2fd', '#e8f5e9', '#fff3e0', '#f3e5f5', '#fce4ec', '#e0f7fa'];
-    box.querySelectorAll('[data-r]').forEach((b) => (b.onclick = () => {
-      if (sel == null) { fb('info', 'اوّل از ستون راست یکی را انتخاب کن.'); return; }
-      const r = Number(b.getAttribute('data-r')), ok = r === sel;
-      report(les, 'warm:' + sel, w.pairs[sel][0], w.pairs[r][1], w.pairs[sel][1], ok);
-      if (ok) {
-        const lb = box.querySelector('[data-l="' + sel + '"]'); [lb, b].forEach((x) => { x.disabled = true; x.classList.add('paired'); x.style.background = hue[sel % hue.length]; });
-        lb.setAttribute('aria-pressed', 'false'); sel = null; left--; tone('tick'); fb('ok', 'درست!');
-        if (!left) { fb('ok', 'همهٔ جفت‌ها پیدا شد! ' + (wrong ? '' : 'بدون اشتباه 🌟')); warmDone(les, Math.max(0.3, 1 - wrong / w.pairs.length)); }
-      } else { wrong++; tone('err'); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 450); fb('err', 'این دو با هم جور نیستند؛ دوباره بخوان.'); }
-    }));
-  }
-  function warmKeep(les, w, box) {
-    let left = w.items.length, wrong = 0;
-    box.innerHTML = `<div class="ds-keep">${w.items.map((it, i) => `<div class="ds-kcard" data-k="${i}"><p>${esc(it.t)}</p><div class="row"><button type="button" data-v="1">✅ لازم است</button><button type="button" data-v="0">✂️ اضافه است</button></div></div>`).join('')}</div>`;
-    box.querySelectorAll('.ds-kcard').forEach((c) => c.querySelectorAll('[data-v]').forEach((b) => (b.onclick = () => {
-      const it = w.items[Number(c.getAttribute('data-k'))], v = b.getAttribute('data-v') === '1', ok = v === it.keep;
-      report(les, 'warm:' + c.getAttribute('data-k'), it.t, v ? 'لازم' : 'اضافه', it.keep ? 'لازم' : 'اضافه', ok);
-      if (ok) { c.classList.add(it.keep ? 'kept' : 'cut'); c.querySelectorAll('button').forEach((x) => (x.disabled = true)); left--; tone('tick'); if (!left) { fb('ok', 'آفرین! حالا می‌دانی چه چیزی مهم است و چه چیزی اضافه.'); warmDone(les, Math.max(0.3, 1 - wrong / w.items.length)); } }
-      else { wrong++; tone('err'); c.classList.add('shake'); setTimeout(() => c.classList.remove('shake'), 450); fb('err', it.keep ? 'این جمله بخشی از رویداد اصلی است.' : 'این جمله جزئیاتی است که به اصل موضوع کمکی نمی‌کند.'); }
-    })));
-  }
-  function warmTitle(les, w, box) {
-    let i = 0, first = 0, tries = 0;
-    const draw = () => {
-      const it = w.items[i], opts = shuffle(it.opts);
-      box.innerHTML = `<p class="ds-prog">${fa(i + 1)} از ${fa(w.items.length)}</p><blockquote class="ds-quote">${esc(it.t)}</blockquote><div class="ds-opts">${opts.map((o) => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
-      box.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => {
-        const o = b.getAttribute('data-o'), ok = o === it.opts[0];
-        report(les, 'warm:' + i, it.t, o, it.opts[0], ok, tries + 1);
-        if (ok) { if (!tries) first++; b.classList.add('ok'); box.querySelectorAll('[data-o]').forEach((x) => (x.disabled = true)); tone('tick'); fb('ok', 'درست!'); setTimeout(() => { i++; tries = 0; $('fb').className = 'q-feedback'; if (i < w.items.length) draw(); else { box.innerHTML = '<p class="ds-done">🌟 آفرین!</p>'; warmDone(les, first / w.items.length); } }, 1000); }
-        else { tries++; b.disabled = true; b.classList.add('bad'); tone('err'); fb('err', 'گزینه‌ای را انتخاب کن که همهٔ متن را در بر بگیرد و جذّاب باشد.'); }
-      }));
     };
-    draw();
-  }
-  let diceTimer = 0;
-  function diceHtml() {
-    return `<div class="ds-dice"><div class="die" id="dWho"><small>شخصیت</small><b>?</b></div><div class="die" id="dWhere"><small>مکان</small><b>?</b></div><div class="die" id="dWhat"><small>اتفاق</small><b>?</b></div></div>
-      <div class="row" style="justify-content:center"><button type="button" class="btn-primary" id="roll">🎲 تاس بینداز</button></div>`;
-  }
-  function bindDice(onRoll) {
-    $('roll').onclick = () => {
-      const pick = (a) => a[Math.floor(Math.random() * a.length)];
-      let k = 0; clearInterval(diceTimer);
-      main.querySelectorAll('.die').forEach((d) => d.classList.add('spin'));
-      diceTimer = setInterval(() => {
-        $('dWho').querySelector('b').textContent = pick(D.dice.who); $('dWhere').querySelector('b').textContent = pick(D.dice.where); $('dWhat').querySelector('b').textContent = pick(D.dice.what);
-        if (++k > (reduceMotion() ? 1 : 10)) { clearInterval(diceTimer); main.querySelectorAll('.die').forEach((d) => d.classList.remove('spin')); tone('win'); onRoll && onRoll(); }
-      }, 90);
-    };
-  }
-  function warmDice(les, w, box) {
-    box.innerHTML = diceHtml() + `<label class="ds-lab" for="diceTxt">سه جملهٔ کوتاه با این سه تاس بنویس:</label><textarea id="diceTxt" rows="4" class="ds-ta" placeholder="مثلاً: مبین در کوچهٔ بارانی راه می‌رفت. ناگهان باد چترش را برد. …"></textarea>
-      <div class="row"><button type="button" id="diceOk">نوشتم ✓</button></div>`;
-    bindDice(() => $('diceTxt').focus());
-    $('diceOk').onclick = () => {
-      const t = $('diceTxt').value; const n = sentences(t);
-      if (n < 3) { fb('info', 'دست‌کم سه جمله بنویس و پایان هر جمله نقطه بگذار. (' + fa(n) + ' جمله)'); return; }
-      fb('ok', 'ذهنت گرم شد! حالا یکی از متن‌های ناتمام کتاب را ادامه بده.'); warmDone(les, 1);
-    };
-  }
-  function renderDiceTool() {
-    main.innerHTML = `<div class="row" style="margin-bottom:10px"><button type="button" id="backHome">📚 بازگشت به قفسه</button></div>
-      <section class="card"><h2 style="margin-top:0">🎲 تاس قصه</h2><p class="muted">هر وقت ایده نداشتی، تاس بینداز! شخصیت، مکان و اتفاق را کنار هم بگذار و یک قصهٔ کوتاه بساز. (این ابزار آزاد است و امتیاز ندارد.)</p>
-      ${diceHtml()}<textarea id="diceTxt" rows="6" class="ds-ta" aria-label="قصهٔ کوتاه من"></textarea></section>`;
-    $('backHome').onclick = () => { stopAll(); renderHome(); };
-    bindDice(() => $('diceTxt').focus());
-    main.focus({ preventScroll: true });
+    if (ex.type === 'comic') renderComic(les, ex, $('exBox'), ctx);
+    else B.render(ex, $('exBox'), ctx);
   }
 
   /* ───────── ۲) ایده ───────── */
@@ -374,7 +378,7 @@
     };
     main.querySelectorAll('.ds-topic').forEach((b) => (b.onclick = () => choose(w.topics[Number(b.getAttribute('data-t'))])));
     if ($('ownTopic')) $('ownTopic').onchange = (e) => { const v = e.target.value.trim(); if (v.length > 2) choose(v); };
-    $('stepNext').onclick = () => go(2);
+    $('stepNext').onclick = () => go('plan');
   }
   function tipFor(genre) {
     return ({ picture: 'خوب نگاه کن و گوش بده؛ نویسنده‌ها جزئیات را می‌بینند: رنگ، صدا، نور، حرکت.', poem2story: 'شعر را به قصه تبدیل کن: شخصیت‌ها، زمان و مکان را نگه دار و رویدادها را با جزئیات بگو.', memory: 'خاطره وقتی زنده می‌شود که زمان، مکان و آدم‌هایش را دقیق بگویی.', rewrite: 'اوّل خوب بفهم، بعد با زبان خودت و ساده بنویس.', feeling: 'چشمانت را ببند و صدا را دوباره در ذهنت بشنو. چه حسی داری؟ چرا؟', custom: 'از بزرگ‌ترها بپرس؛ آن‌ها گنجینهٔ رسم‌های محلّی‌اند.', life: 'قهرمان‌ها را با جزئیات معرفی کن: ظاهر، اخلاق و کاری که کردند.', compare: 'دو ستون بکش: گذشته و امروز. شباهت‌ها و تفاوت‌ها را پیدا کن.', bio: 'زندگی‌نامه یعنی نام، زمان و مکان زندگی، تحصیلات، آثار و نقش او.', summary: 'خلاصه یعنی فقط رویدادهای اصلی، به ترتیب، و پیام در پایان.', continue: 'خودت را جای نویسنده بگذار؛ بعد چه شد؟ تخیّلت را آزاد کن!', report: 'گزارش کوتاه است و فقط اصل موضوع را می‌گوید: چه، کجا، کی و جزئیات مهم.', research: 'اوّل بخوان و یادداشت بردار؛ بعد بنویس و منبع‌ها را معرفی کن.' })[genre] || 'آفرین! بیا شروع کنیم.';
@@ -393,7 +397,7 @@
     $('stepNext').onclick = () => {
       const n = Object.values(d.plan).filter((v) => String(v).trim()).length;
       if (n < 2) { fb('info', 'دست‌کم دو بخش از نقشه را کوتاه پر کن تا نوشتن آسان‌تر شود.'); return; }
-      go(3);
+      go('write');
     };
   }
 
@@ -412,7 +416,7 @@
       </div>
       <aside class="card ds-side">
         <h4 style="margin:0 0 6px">🗺️ نقشهٔ من</h4>
-        <dl class="ds-planview">${g.plan.map((f) => d.plan[f.k] ? `<dt>${esc(f.l)}</dt><dd>${esc(d.plan[f.k])}</dd>` : '').join('') || '<dd class="muted">نقشه خالی است.</dd>'}</dl>
+        <dl class="ds-planview">${g.plan.map((f) => d.plan[f.k] ? `<dt>${esc(f.l)}</dt><dd>${esc(d.plan[f.k])}</dd>` : '').join('') || '<dt class="sr">نقشه</dt><dd class="muted">نقشه خالی است.</dd>'}</dl>
         <h4 style="margin:12px 0 6px">✅ کتاب گفته توجّه کنیم:</h4>
         <ul class="ds-tips">${w.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       </aside></section>
@@ -435,7 +439,7 @@
     meter();
     $('stepNext').onclick = () => {
       if (words(ta.value) < 15) { fb('info', 'هنوز خیلی کم نوشته‌ای؛ دست‌کم چند جمله بنویس.'); return; }
-      save(); go(4);
+      save(); go('review');
     };
   }
 
@@ -453,12 +457,12 @@
       <div class="row" style="margin-top:12px"><button type="button" id="backEdit">✏️ برگرد و ویرایش کن</button><span class="spacer"></span><button type="button" class="btn-gold" id="stepNext">منتشر کن ←</button></div>${fbHtml}</section>`;
     bindHead();
     main.querySelectorAll('[data-c]').forEach((c) => (c.onchange = () => { const i = Number(c.getAttribute('data-c')); d.checks = c.checked ? [...new Set(d.checks.concat(i))] : d.checks.filter((x) => x !== i); save(true); }));
-    $('backEdit').onclick = () => go(3);
+    $('backEdit').onclick = () => go('write');
     $('stepNext').onclick = () => {
       if (d.checks.length < w.tips.length) { fb('info', 'همهٔ موارد فهرست «توجّه» را بررسی کن؛ اگر موردی را رعایت نکرده‌ای، برگرد و درستش کن.'); return; }
       const miss = an.filter((x) => !x.ok);
       if (miss.length > 1 && !$('fb').dataset.warned) { $('fb').dataset.warned = '1'; fb('info', 'حکیم هنوز ' + fa(miss.length) + ' نکته پیدا کرده است. می‌خواهی برگردی و بهترش کنی؟ اگر نه، دوباره «منتشر کن» را بزن.'); HC()?.say('نویسنده‌های بزرگ هم چند بار بازنویسی می‌کنند!', 'wise'); return; }
-      go(5);
+      go('publish');
     };
   }
 
@@ -483,7 +487,7 @@
         <div class="row" style="margin-top:12px">${done ? '' : '<button type="button" class="btn-gold" id="pubBtn">📖 منتشر کن</button>'}<button type="button" class="btn-primary" id="printBtn">🖨️ چاپ برگهٔ نوشته (A4)</button><button type="button" id="editBtn">✏️ ویرایش متن</button></div>
         ${fbHtml}</div>
       <div id="pagePrev">${pageHtml(les, d, true)}</div></section>
-      <div class="row no-print" style="margin-top:12px"><span class="spacer"></span><button type="button" class="btn-gold" id="stepNext" ${done ? '' : 'hidden'}>${les.art ? 'هنر و سرگرمی: کمیک‌ساز ←' : (L < D.lessons.length - 1 ? 'درس بعد ←' : '📚 کتاب من')}</button></div>`;
+      <div class="row no-print" style="margin-top:12px"><span class="spacer"></span><button type="button" class="btn-gold" id="stepNext" ${done ? '' : 'hidden'}>${les.art ? '🎨 هنر و سرگرمی پایان فصل ←' : (L < D.lessons.length - 1 ? 'درس بعد ←' : '📚 کتاب من')}</button></div>`;
     bindHead();
     const repaint = () => { $('pagePrev').innerHTML = pageHtml(les, d, true); save(true); };
     main.querySelectorAll('[data-sc]').forEach((b) => (b.onclick = () => { d.scene = b.getAttribute('data-sc'); main.querySelectorAll('[data-sc]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); repaint(); tone('tick'); }));
@@ -493,8 +497,8 @@
       main.querySelectorAll('[data-cast]').forEach((x) => x.setAttribute('aria-pressed', String(d.cast.includes(x.getAttribute('data-cast'))))); repaint(); tone('tick');
     }));
     $('printBtn').onclick = () => window.print();
-    $('editBtn').onclick = () => go(3);
-    const next = () => { if (les.art) go(stepsOf(les).indexOf('comic')); else if (L < D.lessons.length - 1) openLesson(L + 1); else renderLibrary(); };
+    $('editBtn').onclick = () => go('write');
+    const next = () => { if (les.art) go('art'); else if (L < D.lessons.length - 1) openLesson(L + 1); else renderLibrary(); };
     $('stepNext').onclick = next;
     if ($('pubBtn')) $('pubBtn').onclick = () => {
       const stars = starsFor(les), an = analyse(les, d);
@@ -510,20 +514,18 @@
       const w = W();
       if (w) setTimeout(() => w.celebrate({ key: GAME_ID + ':L' + les.n, word: 'نوشته', title: 'درس ' + fa(les.n) + ': ' + les.title, stars, badge: D.genres[les.write.genre].name, isFinal: allDone,
         text: allDone ? 'هر هفده نوشتهٔ کتاب منتشر شد! حالا یک نویسندهٔ واقعی هستی.' : 'نوشته‌ات با تصویرش در «کتاب من» نشست. می‌توانی آن را چاپ کنی و به معلّم و خانواده‌ات نشان بدهی.',
-        onNext: les.art ? () => go(stepsOf(les).indexOf('comic')) : (ni > -1 ? () => openLesson(ni) : null), nextLabel: les.art ? 'کمیک‌ساز ←' : (ni > -1 ? 'نوشتهٔ بعدی ←' : ''), onMap: renderHome, onCert: renderCertificate, reviewLabel: 'دیدن نوشته‌ام' }), 600);
+        onNext: les.art ? () => go('art') : (ni > -1 ? () => openLesson(ni) : null), nextLabel: les.art ? 'هنر و سرگرمی ←' : (ni > -1 ? 'نوشتهٔ بعدی ←' : ''), onMap: renderHome, onCert: renderCertificate, reviewLabel: 'دیدن نوشته‌ام' }), 600);
     };
   }
 
   /* ───────── کمیک‌ساز (هنر و سرگرمی درس ۵: گفت‌وگوی دو نفره) ───────── */
-  function renderComic(les) {
+  function renderComic(les, art, box, ctx) {
     const k = 'L' + les.n;
-    const cm = profile.comics[k] || { topic: les.art.topics[0], panels: [0, 1, 2].map((i) => ({ scene: i === 0 ? 'home' : i === 1 ? 'road' : 'bazaar', a: 'mobin', b: 'mostafa', ta: '', tb: '' })) };
-    main.innerHTML = head(les) + `<section class="card"><h3 style="margin-top:0">🎭 کمیک‌ساز: گفت‌وگوی دو نفره</h3>
-      <p class="ds-ask">${esc(les.art.ask)}</p>
-      <div class="row no-print">${les.art.topics.map((t) => `<button type="button" data-ct="${esc(t)}" aria-pressed="${cm.topic === t}">${esc(t)}</button>`).join('')}</div>
+    const cm = profile.comics[k] || { topic: art.topics[0], panels: [0, 1, 2].map((i) => ({ scene: i === 0 ? 'home' : i === 1 ? 'road' : 'bazaar', a: 'mobin', b: 'mostafa', ta: '', tb: '' })) };
+    box.innerHTML = `<div class="ds-comicwrap"><p class="muted dsb-hint">🎭 کمیک‌ساز: موضوع را انتخاب کن، در هر قاب صحنه و دو شخصیت را بچین و حرف هر کدام را بنویس.</p>
+      <div class="row no-print" role="group" aria-label="موضوع گفت‌وگو">${art.topics.map((t) => `<button type="button" data-ct="${esc(t)}" aria-pressed="${cm.topic === t}">${esc(t)}</button>`).join('')}</div>
       <div class="ds-comic" id="comic"></div>
-      <div class="row no-print" style="margin-top:10px"><button type="button" class="btn-primary" id="cPrint">🖨️ چاپ کمیک</button><span class="spacer"></span><button type="button" class="btn-gold" id="cSave">ذخیرهٔ کمیک ✓</button></div>${fbHtml}</section>`;
-    bindHead();
+      <div class="row no-print" style="margin-top:10px"><button type="button" class="btn-primary" id="cPrint">🖨️ چاپ کمیک</button><span class="spacer"></span><button type="button" class="btn-gold" id="cSave">ذخیرهٔ گفت‌وگو ✓</button></div></div>`;
     const castOpts = (sel) => D.cast.map((c) => `<option value="${c.id}" ${c.id === sel ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
     const draw = () => {
       $('comic').innerHTML = cm.panels.map((p, i) => {
@@ -538,14 +540,14 @@
       $('comic').querySelectorAll('input').forEach((s) => (s.onchange = () => { cm.panels[Number(s.getAttribute('data-p'))][s.getAttribute('data-k')] = s.value; draw(); }));
     };
     draw();
-    main.querySelectorAll('[data-ct]').forEach((b) => (b.onclick = () => { cm.topic = b.getAttribute('data-ct'); main.querySelectorAll('[data-ct]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
+    box.querySelectorAll('[data-ct]').forEach((b) => (b.onclick = () => { cm.topic = b.getAttribute('data-ct'); box.querySelectorAll('[data-ct]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
     $('cPrint').onclick = () => window.print();
     $('cSave').onclick = () => {
       const filled = cm.panels.filter((p) => p.ta.trim() && p.tb.trim()).length;
       if (filled < 3) { fb('info', 'در هر سه قاب، حرف هر دو نفر را بنویس تا گفت‌وگو کامل شود. (' + fa(filled) + ' از ۳)'); return; }
-      const first = !profile.comics[k]; profile.comics[k] = cm; if (first) profile.xp += 15; save(); tone('win');
-      report(les, 'comic', 'گفت‌وگوی دو نفره دربارهٔ ' + cm.topic, cm.panels.map((p) => p.ta + ' / ' + p.tb).join(' | ').slice(0, 600), 'گفت‌وگوی کامل در سه قاب', true);
-      fb('ok', 'کمیک گفت‌وگوی تو ذخیره شد! می‌توانی چاپش کنی.');
+      profile.comics[k] = cm; save(true);
+      ctx.report('comic', 'گفت‌وگوی دو نفره دربارهٔ ' + cm.topic, cm.panels.map((p) => p.ta + ' / ' + p.tb).join(' | ').slice(0, 600), 'گفت‌وگوی کامل در سه قاب', true);
+      ctx.done(1, true, 'کمیک گفت‌وگوی تو ذخیره شد! می‌توانی چاپش کنی.');
     };
   }
 
@@ -557,7 +559,7 @@
       ${pub.length ? `<div class="ds-lib">${pub.map((l) => `<div class="ds-lib-item">${pageHtml(l, draft(l))}<div class="row no-print"><button type="button" data-ed="${l.n - 1}">✏️ ویرایش</button></div></div>`).join('')}</div>` : '<p class="card">هنوز نوشته‌ای منتشر نکرده‌ای. از قفسه یک درس را شروع کن!</p>'}`;
     $('backHome').onclick = renderHome;
     if ($('printAll')) $('printAll').onclick = () => window.print();
-    main.querySelectorAll('[data-ed]').forEach((b) => (b.onclick = () => openLesson(Number(b.getAttribute('data-ed')), 3)));
+    main.querySelectorAll('[data-ed]').forEach((b) => (b.onclick = () => openLesson(Number(b.getAttribute('data-ed')), 'write')));
     main.focus({ preventScroll: true });
   }
 
@@ -571,10 +573,10 @@
       subtitle: pub === 17 ? 'نویسندهٔ کوچک — نگارش فارسی پایهٔ پنجم' : 'پیشرفت در نگارش — فارسی پایهٔ پنجم',
       name: profile.name, number: 'HK-DS-' + fa(pub) + '-' + fa(stars), accent: '#5b3a8c', accent2: '#c0392b',
       course: 'کارگاه تعاملی «داستان‌سرا» (کتاب نگارش فارسی پنجم)',
-      achievement: pub === 17 ? 'هر هفده نوشتهٔ کتاب را با گام‌های ایده، نقشه، نوشتن، بازبینی و انتشار به پایان رسانده' : fa(pub) + ' نوشته از ۱۷ نوشتهٔ کتاب را منتشر کرده',
-      stats: [{ icon: '📖', value: fa(pub) + ' / ۱۷', label: 'نوشتهٔ منتشرشده' }, { icon: '⭐', value: fa(stars) + ' / ۵۱', label: 'ستاره' }, { icon: '✍️', value: fa(totalWords()), label: 'واژهٔ نوشته‌شده' }, { icon: '🎭', value: fa(Object.keys(profile.comics).length), label: 'کمیک' }],
+      achievement: pub === 17 ? 'هر هفده نوشتهٔ کتاب را با گام‌های ایده، نقشه، نوشتن، بازبینی و انتشار به پایان رسانده و تمرین‌های املا، درک متن و هنر و سرگرمی کتاب را انجام داده' : fa(pub) + ' نوشته از ۱۷ نوشتهٔ کتاب را منتشر کرده',
+      stats: [{ icon: '📖', value: fa(pub) + ' / ۱۷', label: 'نوشتهٔ منتشرشده' }, { icon: '⭐', value: fa(stars) + ' / ۵۱', label: 'ستاره' }, { icon: '✍️', value: fa(totalWords()), label: 'واژهٔ نوشته‌شده' }, { icon: '🧩', value: fa(allEx().filter((x) => exDone(x.k)).length) + ' / ' + fa(allEx().length), label: 'تمرین کتاب' }],
       skillsTitle: 'کارنامهٔ نوشته‌ها',
-      skills: D.lessons.map((l) => ({ title: 'درس ' + fa(l.n) + ': ' + l.title, sub: D.genres[l.write.genre].name + (profile.done['L' + l.n] ? ' — ' + '★'.repeat(profile.done['L' + l.n].stars) : ''), done: lessonDone(l) })),
+      skills: D.lessons.map((l) => ({ title: 'درس ' + fa(l.n) + ': ' + l.title, sub: D.genres[l.write.genre].name + ' — ' + fa(progressOf(l)) + '/' + fa(stepsOf(l).length) + ' گام' + (profile.done['L' + l.n] ? ' — ' + '★'.repeat(profile.done['L' + l.n].stars) : ''), done: lessonDone(l) })),
       quote: pub === 17 ? 'نوشتن یعنی دیدن، اندیشیدن و گفتن. آفرین بر قلمت!' : 'هر نوشته که منتشر کنی، این‌جا ثبت می‌شود. هر روز کمی بنویس!',
       seal: { label: 'داستان‌سرا', sub: pub === 17 ? 'مهر نویسندهٔ کوچک' : 'مهر پیشرفت' }
     });

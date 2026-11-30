@@ -18,7 +18,7 @@ function loadData(rel, name) {
 const GAMES = [
   { id: 'khat5-qalam', name: 'قلمستان', world: 'qalam', global: 'QalamData', app: 'QalamApp', storage: 'hakim.qalam.v1', music: 'music4.mp3', files: ['data.js', 'app.js'] },
   { id: 'quran5-bagh', name: 'باغ آیه‌ها', world: 'bagh', global: 'BaghData', app: 'BaghApp', storage: 'hakim.bagh.v1', music: 'music9.mp3', files: ['data.js', 'app.js'] },
-  { id: 'negaresh5-dastan', name: 'داستان‌سرا', world: 'dastan', global: 'DastanData', app: 'DastanApp', storage: 'hakim.dastan.v1', music: 'music4.mp3', files: ['data.js', 'art.js', 'app.js'] },
+  { id: 'negaresh5-dastan', name: 'داستان‌سرا', world: 'dastan', global: 'DastanData', app: 'DastanApp', storage: 'hakim.dastan.v1', music: 'music4.mp3', files: ['data.js', 'art.js', 'book.js', 'app.js'] },
   { id: 'hediyeh5-mehr', name: 'سفر مهربانی', world: 'mehr', global: 'MehrData', app: 'MehrApp', storage: 'hakim.mehr.v1', music: 'music5.mp3', files: ['data.js', 'art.js', 'app.js'] }
 ];
 const index = read('index.html'), masir = read('masir-yadgiri.html'), teacher = read('panels/teacher.html');
@@ -142,18 +142,34 @@ assert.ok(/quran5-bagh\\\/audio/.test(sw), 'sw.js must cache bagh recitation cli
 
 const dastan = loadData('games/negaresh5-dastan/data.js', 'DastanData');
 assert.equal(dastan.lessons.length, 17, 'داستان‌سرا follows the 17 lessons of the negaresh book');
-const warmTypes = new Set();
+const dastanBook = (() => { const sb = { window: {} }; vm.runInNewContext(read('games/negaresh5-dastan/book.js'), sb); return sb.window.DastanBook; })();
+const bookKinds = new Set(dastanBook.kinds());
+const toc = [8, 12, 18, 23, 27, 34, 38, 40, 48, 53, 57, 62, 68, 73, 77, 84, 89];
+let dsLastPage = 0;
 dastan.lessons.forEach((l, i) => {
   assert.equal(l.n, i + 1, 'lessons must be in book order');
-  assert.ok(l.title && l.page && l.chapter, 'lesson ' + l.n + ' needs title, page and chapter');
-  assert.ok(l.warm && l.warm.title && l.warm.ask && l.warm.type, 'lesson ' + l.n + ' needs a warm-up');
-  warmTypes.add(l.warm.type);
+  assert.equal(l.page, toc[i], 'lesson ' + l.n + ' starts on its book page');
+  assert.ok(l.title && l.chapter, 'lesson ' + l.n + ' needs title and chapter');
+  assert.ok(!l.warm, 'lesson ' + l.n + ': the old self-made warm-up is replaced by the book exercises');
   assert.ok(l.write && dastan.genres[l.write.genre], 'lesson ' + l.n + ' needs a writing genre');
   assert.ok(Array.isArray(l.write.tips) && l.write.tips.length >= 2, 'lesson ' + l.n + ' needs the book «توجّه» checklist');
   assert.ok(Array.isArray(l.write.topics) && l.write.topics.length >= 1, 'lesson ' + l.n + ' needs book topics');
+  if (l.n !== 7 && l.n !== 12) assert.ok(Array.isArray(l.book) && l.book.length >= 1, 'lesson ' + l.n + ' needs its املا/درک متن exercises');
+  for (const ex of [...(l.book || []), ...(l.art ? l.art.ex : [])]) {
+    assert.ok(bookKinds.has(ex.type) || ex.type === 'comic', 'lesson ' + l.n + ': unknown exercise type ' + ex.type);
+    assert.ok(ex.title && ex.ask, 'lesson ' + l.n + ' exercise needs a title and the book instruction');
+  }
+  for (const ex of l.book || []) {
+    assert.ok(['imla', 'read', 'kb'].includes(ex.sec), 'lesson ' + l.n + ' exercise section ' + ex.sec);
+    assert.ok(ex.p >= l.page && ex.p < (toc[i + 1] || 97), 'lesson ' + l.n + ' exercise page ' + ex.p + ' must be inside the lesson');
+    assert.ok(ex.p >= dsLastPage, 'exercises follow book page order (lesson ' + l.n + ', page ' + ex.p + ')'); dsLastPage = ex.p;
+  }
 });
-for (const t of ['fill', 'order', 'sort', 'match', 'keep', 'title', 'dice']) assert.ok(warmTypes.has(t), 'warm-up type ' + t + ' unused');
-assert.ok(dastan.lessons.some((l) => l.art && l.art.type === 'comic'), 'lesson 5 «هنر و سرگرمی» needs the comic maker');
+assert.equal(dastan.lessons.filter((l) => l.art).map((l) => l.n).join(), '2,5,8,12,15,17', 'every chapter ends with its «هنر و سرگرمی» page');
+assert.ok(dastan.lessons[4].art.ex.some((e) => e.type === 'comic'), 'lesson 5 «هنر و سرگرمی» keeps the comic maker');
+assert.ok(dastan.lessons[1].art.ex.some((e) => e.type === 'oddone') && dastan.lessons[14].art.ex.some((e) => e.type === 'crossword'), 'p16 word flowers and p82 crossword are playable');
+assert.ok(JSON.stringify(dastan.lessons[16].art.ex).includes('به قدر یک نفس پرواز'), 'p94 calligraphy model is copied from the book');
+assert.ok(/negaresh5-dastan\/book\.js/.test(read('games/negaresh5-dastan.html')) && /negaresh5-dastan\/book\.js/.test(sw), 'book exercises engine is loaded and cached offline');
 const art = read('games/negaresh5-dastan/art.js');
 for (const s of Object.keys(dastan.scenes)) assert.ok(art.includes(s), 'art.js must draw scene ' + s);
 for (const c of dastan.cast) assert.ok(c.id && c.name && c.shirt && c.hair, 'cast member needs id, name, shirt and hair');
