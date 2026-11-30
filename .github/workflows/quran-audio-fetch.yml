@@ -34,7 +34,8 @@ jobs:
           open(f'{OUT}/reciters.json', 'w').write(json.dumps(recs, ensure_ascii=False, indent=1))
           def nm(r): return ((r.get('name') or '') + ' ' + ((r.get('translated_name') or {}).get('name') or '')).lower()
           def sty(r): return ((r.get('style') or {}).get('name') or '').lower()
-          WANT = [('abdulbaset', lambda r: r['id'] == 2)]
+          WANT = [('afasy', lambda r: r['id'] == 7), ('husary', lambda r: r['id'] == 6),
+                  ('minshawi', lambda r: r['id'] == 9), ('abdulbaset', lambda r: r['id'] == 2)]
           chosen = []
           for slug, f in WANT:
               m = [r for r in recs if f(r)]
@@ -76,8 +77,10 @@ jobs:
           def snap(f, b, kind):
               sil, fr = anal(f)
               for s0, s1 in sil:
-                  if s1 > b-800 and s0 < b+800 and s0 > 50:
-                      return (s1-100) if kind == 'start' else min(s1, s0+220)
+                  if kind == 'start' and s1 > b-800 and s0 < b+800 and s1 > 120:
+                      return max(0, s1-100)
+                  if kind == 'end' and s1 > b-800 and s0 < b+800 and s0 > 300:
+                      return min(s1, s0+220)
               lo, hi = int(max(0, b-200)/10), int(min(len(fr)*10-1, b+250)/10)
               return min(range(lo, hi+1), key=lambda i: sum(fr[i:i+3])) * 10
           report = {}
@@ -92,13 +95,14 @@ jobs:
                       vt = {v['verse_key']: v for v in af['verse_timings']}
                       for k in KEYS:
                           if int(k.split(':')[0]) != ch: continue
-                          v = vt[k]; a, b = v['timestamp_from'], v['timestamp_to']
+                          v = vt[k]; a0, b0 = v['timestamp_from'], v['timestamp_to']
+                          a = max(0, a0 - 900); b = b0 + 700   # حاشیه: زمان‌بندی گاهی چند صد میلی‌ثانیه دیر/زود است
                           f = f'{ad}/{k.replace(":", "_")}.mp3'
                           run(['ffmpeg','-loglevel','error','-y','-ss',str(a/1000),'-to',str(b/1000),'-i',src,'-ac','1','-b:a','96k',f])
                           segs = []
                           for s in v.get('segments') or []:
                               if len(s) >= 3: segs.append((int(s[-3]), s[-2]-a, s[-1]-a))
-                          ay[k] = {'f': f, 'segs': segs}
+                          ay[k] = {'f': f, 'segs': segs, 'a': a0 - a, 'b': b0 - a}
                       os.remove(src)
                   except Exception as e:
                       log.append(f'ch{ch}: {e!r}')
@@ -118,14 +122,14 @@ jobs:
                           if not ks: continue
                           p0, p1 = words[ks[0]][1], words[ks[-1]][1]
                           nw = max(p for p, _ in WORDS[k])
-                          if p0 == 1: start = 0
+                          if p0 == 1: start = snap(f, A['a'], 'start')
                           else:
                               if not segs: raise Exception('no segments')
-                              ends = [s[2] for s in segs if s[0] == p1] if p1 != nw else [D]
+                              ends = [s[2] for s in segs if s[0] == p1] if p1 != nw else [A['b']]
                               e0 = max(ends) if ends else D
                               starts = [s[1] for s in segs if s[0] == p0 and s[1] < e0]
                               start = snap(f, max(starts), 'start') if starts else 0
-                          if p1 == nw: end = D
+                          if p1 == nw: end = min(D, snap(f, A['b'], 'end'))
                           else:
                               if not segs: raise Exception('no segments')
                               ends = [s[2] for s in segs if s[0] == p1]
@@ -146,7 +150,7 @@ jobs:
                       log.append(f'{lid}: {e!r}')
               report[slug] = {'id': rid, 'name': nm(r), 'style': sty(r), 'clips': clips, 'log': log, 'sec': round(time.time()-t0)}
               print(slug, len(clips), log, round(time.time()-t0), flush=True)
-              open(f'{OUT}/report2.json', 'w').write(json.dumps(report, ensure_ascii=False, indent=1))
+              open(f'{OUT}/report.json', 'w').write(json.dumps(report, ensure_ascii=False, indent=1))
           PY
           python3 -u /tmp/build.py
       - name: Commit
