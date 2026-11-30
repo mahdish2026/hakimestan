@@ -1,0 +1,94 @@
+// Serve the repo on localhost:8000. Install puppeteer-core and @sparticuz/chromium, or supply CHROME_PATH.
+// باغ آیه‌ها: کنار هر سطر روان‌خوانی «🔊 گوش بده» هست و همان سطر را پخش می‌کند؛ «گوش دادن به همهٔ آیه‌ها» سطرها را
+// پشت سر هم با برجسته‌سازی پخش می‌کند؛ «همراه قاری» با رسیدن به هر سطر صدایش را خودکار پخش می‌کند؛ پیام قرآنی هم صدا دارد.
+'use strict';
+const assert = require('node:assert/strict');
+const BASE = 'http://localhost:8000/';
+
+(async () => {
+  const pup = require('puppeteer-core');
+  const pkg = process.env.CHROME_PATH ? null : require('@sparticuz/chromium');
+  const chrome = pkg?.default || pkg;
+  const browser = await pup.launch({ executablePath: process.env.CHROME_PATH || await chrome.executablePath(), args: [...(chrome?.args || ['--no-sandbox']), '--autoplay-policy=no-user-gesture-required'], protocolTimeout: 120000 });
+  try {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.setViewport({ width: 390, height: 800 });
+    await page.setBypassServiceWorker(true);
+    await page.evaluateOnNewDocument(() => {
+      localStorage.setItem('hakimestan_student_name', 'مبین');
+      localStorage.setItem('hk_no_stats', '1');
+      // پخش واقعی در Chromium بی‌سر کُند/بی‌صداست؛ پخش را شبیه‌سازی می‌کنیم و منبع هر پخش را ثبت می‌کنیم.
+      window.__plays = [];
+      const P = HTMLMediaElement.prototype;
+      P.play = function () {
+        window.__plays.push(this.src.replace(location.origin, ''));
+        Object.defineProperty(this, 'paused', { value: false, configurable: true });
+        clearTimeout(this.__t);
+        const self = this;
+        this.__t = setTimeout(() => { Object.defineProperty(self, 'paused', { value: true, configurable: true }); self.onended && self.onended(); }, window.__clipMs || 60);
+        return Promise.resolve();
+      };
+      P.pause = function () { clearTimeout(this.__t); Object.defineProperty(this, 'paused', { value: true, configurable: true }); };
+    });
+    await page.goto(BASE + 'games/quran5-bagh.html', { waitUntil: 'networkidle0' });
+    await page.evaluate(() => window.BaghApp.openLesson(1, 0)); // درس ۲: لقمان ۱۶ و ۱۷ (سطرهای بخشی از آیه)
+    await page.waitForSelector('.bg-lines [data-say]');
+    const n = await page.$$eval('.bg-lines li', (x) => x.length);
+    assert.equal(await page.$$eval('.bg-lines [data-say]', (x) => x.length), n, 'every reading line needs its own listen button');
+
+    // ۱) یک سطر: دکمهٔ «گوش بده» همان سطر را پخش و برجسته می‌کند
+    await page.evaluate(() => { window.__clipMs = 400; });
+    await page.click('.bg-lines li[data-i="2"] [data-say]');
+    assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/L02-2.mp3');
+    assert.ok(await page.$eval('.bg-lines li[data-i="2"]', (li) => li.classList.contains('reciting') && li.querySelector('[data-say]').getAttribute('aria-pressed') === 'true'));
+    await page.click('.bg-lines li[data-i="2"] [data-say]'); // دوباره = توقف
+    assert.equal(await page.$$eval('.reciting', (x) => x.length), 0, 'second press stops the recitation');
+
+    // ۲) گوش دادن به همهٔ آیه‌ها: پشت سر هم، به ترتیب سطرها
+    await page.evaluate(() => { window.__plays = []; window.__clipMs = 50; });
+    await page.click('#rdAll');
+    await page.waitForFunction((k) => window.__plays.length >= k && document.getElementById('rdAll').getAttribute('aria-pressed') === 'false', { timeout: 15000 }, n);
+    assert.deepEqual(await page.evaluate(() => window.__plays.slice()), Array.from({ length: n }, (_, i) => '/games/quran5-bagh/audio/L02-' + i + '.mp3'));
+
+    // ۳) همراه قاری: با شروع و هر «خواندم»، صدای سطر جاری پخش می‌شود؛ زمانِ همراه قاری به‌عنوان رکورد ثبت نمی‌شود
+    assert.equal(await page.$eval('#rdFollow', (x) => x.checked), true, 'follow-the-reciter is on by default');
+    await page.evaluate(() => { window.__plays = []; window.__clipMs = 3000; });
+    await page.click('#rdStart');
+    for (let i = 0; i < n; i++) {
+      assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/L02-' + i + '.mp3', 'line ' + i + ' plays when reached');
+      assert.ok(await page.$eval(`.bg-lines li[data-i="${i}"]`, (li) => li.classList.contains('cur') && li.classList.contains('reciting')));
+      await page.click(`.bg-lines li[data-i="${i}"] [data-did]`);
+    }
+    assert.equal(await page.$$eval('.reciting', (x) => x.length), 0, 'recitation stops when reading is finished');
+    assert.match(await page.$eval('#fb', (x) => x.textContent), /همراه قاری/);
+    assert.equal(await page.evaluate(() => window.BaghApp.getState().best.L2), undefined, 'times with the reciter are not saved as reading records');
+
+    // ۴) بدون همراه قاری: صدایی خودکار پخش نمی‌شود و زمان ثبت می‌شود
+    await page.click('#rdFollow');
+    await page.evaluate(() => { window.__plays = []; });
+    await page.click('#rdStart');
+    for (let i = 0; i < n; i++) await page.click(`.bg-lines li[data-i="${i}"] [data-did]`);
+    assert.equal(await page.evaluate(() => window.__plays.length), 0);
+    assert.ok(await page.evaluate(() => window.BaghApp.getState().best.L2 >= 1));
+    assert.equal(await page.evaluate(() => window.BaghApp.getState().follow), false, 'the follow choice is remembered');
+
+    // ۵) پیام قرآنی هم صدای خودش را دارد
+    await page.evaluate(() => { const L = window.BaghData.lessons[1]; window.BaghApp.openLesson(1, window.BaghApp.actsOf(L).indexOf('message')); });
+    await page.waitForSelector('#msgBox [data-say]');
+    await page.click('#msgBox [data-say]');
+    assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/L02-m.mp3');
+    assert.match(await page.$eval('.bg-credit', (x) => x.textContent), /حُصَری/);
+
+    // ۶) فایل‌های صوتی واقعاً سرو می‌شوند
+    for (const f of ['L01-0', 'L02-1', 'L07-3', 'L12-m']) {
+      const r = await page.evaluate(async (u) => { const x = await fetch(u); return [x.status, (await x.arrayBuffer()).byteLength]; }, '/games/quran5-bagh/audio/' + f + '.mp3');
+      assert.equal(r[0], 200); assert.ok(r[1] > 15000, f + ' size');
+    }
+    assert.deepEqual(errors, [], 'no page errors');
+    console.log('bagh recite browser: OK');
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => { console.error(e); process.exit(1); });

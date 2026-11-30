@@ -145,6 +145,18 @@
     return state.music;
   }
 
+  // وقتی صدای آموزشی (مثل تلاوت قاری) پخش می‌شود، موسیقی پس‌زمینه موقتاً ساکت می‌شود و بعد ادامه می‌یابد.
+  function duckMusic(on) {
+    var m = state.music;
+    if (!m || !m.audio) return;
+    if (on) {
+      if (!m.audio.paused) { m.ducked = true; try { m.audio.pause(); } catch (_) {} }
+    } else if (m.ducked) {
+      m.ducked = false;
+      try { var p = m.audio.play(); if (p && typeof p.catch === 'function') p.catch(function () {}); } catch (_) {}
+    }
+  }
+
   function mount(opts) {
     opts = opts || {};
     state.gameId = opts.gameId || state.gameId;
@@ -323,6 +335,7 @@
   global.HakimCompanion = {
     mount: mount,
     mountMusic: mountMusic,
+    duckMusic: duckMusic,
     say: say,
     setName: setName,
     taskStart: taskStart,

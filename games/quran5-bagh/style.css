@@ -134,6 +134,19 @@ h2, h3 { line-height: 1.5; }
 .bg-lines details summary { cursor: pointer; color: var(--lapis); font-weight: 700; font-size: .86rem; }
 .bg-lines .tr { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
 .bg-did { min-height: 38px; padding: 4px 12px; font-size: .85rem; }
+/* تلاوت قاری */
+.bg-listen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(110deg, #eaf7f1, #f3fbff); border: 1px solid #bfe3d3; }
+.bg-follow { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 700; color: #1e5a46; cursor: pointer; }
+.bg-follow input { width: 20px; height: 20px; accent-color: var(--primary, #1e7a5a); }
+.bg-say { min-height: 38px; padding: 4px 12px; font-size: .85rem; margin-inline-end: 6px; border-radius: 999px; background: #eef8ff; border: 1px solid #a9d4ec; color: #145c80; font-weight: 800; }
+.bg-say[aria-pressed="true"] { background: #145c80; color: #fff; border-color: #145c80; }
+.bg-lines li.reciting, .bg-msg.reciting { border-color: #2fb3c9; box-shadow: 0 0 0 4px rgba(47, 179, 201, .28), var(--shadow); }
+.bg-lines li.reciting .ar, .bg-msg.reciting .ar { color: #0d5f74; }
+.bg-lines li.reciting::after { content: ''; position: absolute; left: 12px; top: 14px; width: 26px; height: 14px; background: linear-gradient(90deg, #2fb3c9 0 3px, transparent 3px 6px, #2fb3c9 6px 9px, transparent 9px 12px, #2fb3c9 12px 15px, transparent 15px 18px, #2fb3c9 18px 21px, transparent 21px); -webkit-mask: linear-gradient(#000 0 0); animation: bgWave .9s ease-in-out infinite alternate; transform-origin: bottom; }
+@keyframes bgWave { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+.bg-msg-foot { margin-top: 4px; align-items: center; }
+.bg-credit { margin: 8px 0 0; font-size: .78rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .bg-lines li.reciting::after { animation: none; } }
 .bg-lines li.cur .bg-did { background: linear-gradient(180deg, #26936d, var(--primary-2)); color: #fff; border-color: var(--primary-2); }
 .bg-rec { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
 .bg-rec audio { height: 36px; vertical-align: middle; max-width: 100%; }
