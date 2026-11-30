@@ -1,0 +1,21 @@
+name: book-fetch (temporary)
+on:
+  push:
+    branches: ['arena/14250f3a-hakimestan']
+    paths: ['.github/workflows/book-fetch.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          mkdir -p .book
+          for u in https://dl.daneshchi.ir/file/chap-school/Negaresh-5_Daneshchi.iR.pdf https://pdf.paytakhteketab.com/ketab-darsi/ketab-darsi-negaresh-5-dabestan.pdf https://pdf.paytakhteketab.com/ketab-darsi/ketab-darsi-negaresh-farsi-5-dabestan.pdf; do
+            curl -sSL -A "Mozilla/5.0" --max-time 120 -o .book/n5.pdf "$u" && file .book/n5.pdf | grep -q PDF && { echo "OK $u"; echo "$u" > .book/src.txt; break; } || echo "fail $u"
+          done
+          ls -la .book
+      - run: |
+          git config user.name book-bot; git config user.email book-bot@users.noreply.github.com
+          git add .book && git commit -m "temp: negaresh5 book" && git push
