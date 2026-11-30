@@ -219,6 +219,37 @@
         '<circle cy="-8" r="6" fill="#2f9df4"/><path d="M-8 14 L-18 28 L-8 24 Z M8 14 L18 28 L8 24 Z" fill="#f0567a"/><path d="M-5 24 L0 40 L5 24 Z" fill="#ffd56b"/></g>' +
         board + '</svg>';
     },
+    /* جهان‌گرد کوچک: زمینِ چرخان با استوا، خورشید، زحل و ماهی که دور زمین می‌گردد */
+    jahan: function () {
+      var M = global.JahanWorld, A = global.JahanArt;
+      var reduce = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var cx = 226, cy = 182, r = 100, sd = 13, stars = '';
+      var rnd = function () { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
+      for (var i = 0; i < 48; i++) stars += '<circle class="hw-jh-tw" cx="' + (14 + rnd() * 382).toFixed(1) + '" cy="' + (14 + rnd() * 296).toFixed(1) + '" r="' + (0.6 + rnd() * 1.3).toFixed(1) + '" style="animation-delay:' + (rnd() * 3).toFixed(1) + 's"/>';
+      var sc = (2 * r / 360).toFixed(4);
+      var land = M ? '<g clip-path="url(#hwJhC)"><g transform="translate(' + cx + ' ' + cy + ') scale(' + sc + ')"><g transform="translate(0 -180)"><g class="hw-jh-strip">' +
+        '<path d="' + M.equirect + '" fill="#4cbb6c"/><path d="' + M.equirect + '" fill="#4cbb6c" transform="translate(720 0)"/></g></g></g></g>' : '';
+      var lat = [30, 60, -30, -60].map(function (l) { var y = cy - r * Math.sin(l * Math.PI / 180), h = r * Math.cos(l * Math.PI / 180); return '<path d="M' + (cx - h).toFixed(1) + ' ' + y.toFixed(1) + 'H' + (cx + h).toFixed(1) + '"/>'; }).join('');
+      var orbit = 'M' + (cx - 168) + ' ' + cy + 'A168 42 0 1 0 ' + (cx + 168) + ' ' + cy + 'A168 42 0 1 0 ' + (cx - 168) + ' ' + cy;
+      var moon = '<g><circle r="10" fill="#e2e8f0"/><circle cx="-3" cy="-2" r="2.4" fill="#cbd5e1"/><circle cx="3.5" cy="3" r="1.8" fill="#cbd5e1"/>' +
+        (reduce ? '' : '<animateMotion dur="14s" repeatCount="indefinite" path="' + orbit + '"/><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;.62;.65;.85;.88;1"/>') + '</g>';
+      return '<svg class="hw-scene" direction="rtl" viewBox="0 0 410 340" role="img" aria-label="تصویر کرهٔ زمین که دور خودش می‌چرخد، با خط استوا، خورشید، زحل و ماه">' +
+        '<defs><linearGradient id="hwJhBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1140"/><stop offset="1" stop-color="#123a8a"/></linearGradient>' +
+        '<radialGradient id="hwJhOc" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#6cc6ff"/><stop offset=".72" stop-color="#1e6fd8"/><stop offset="1" stop-color="#0b347d"/></radialGradient>' +
+        '<linearGradient id="hwJhNt" x1="0" y1="0" x2="1" y2="0"><stop offset=".45" stop-color="#020617" stop-opacity="0"/><stop offset=".7" stop-color="#020617" stop-opacity=".5"/><stop offset="1" stop-color="#020617" stop-opacity=".72"/></linearGradient>' +
+        '<radialGradient id="hwJhHi" cx="30%" cy="28%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+        '<clipPath id="hwJhC"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath></defs>' +
+        '<rect x="8" y="8" width="394" height="310" rx="22" fill="url(#hwJhBg)"/><g fill="#fff">' + stars + '</g>' +
+        '<g transform="rotate(-10 ' + cx + ' ' + cy + ')"><path class="hw-jh-orbit" d="' + orbit + '" fill="none" stroke="#fbbf24" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="5 6"/></g>' +
+        (A ? A.sun(72, 76, 30, { face: true }) + '<g transform="translate(356 62)">' + A.planet(A.PLANETS[5], 13) + '</g>' : '<circle cx="72" cy="76" r="30" fill="#ffd84d"/>') +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 12) + '" fill="#7dd3fc" opacity=".16"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#hwJhOc)"/>' + land +
+        '<g clip-path="url(#hwJhC)" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2">' + lat + '</g>' +
+        '<path d="M' + (cx - r) + ' ' + cy + 'H' + (cx + r) + '" stroke="#f43f5e" stroke-width="2.6" stroke-dasharray="7 4"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#hwJhNt)"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#hwJhHi)"/>' +
+        '<text x="' + (cx - r - 6) + '" y="' + (cy + 5) + '" text-anchor="start" class="hw-jh-tag" fill="#fda4af">استوا</text>' +
+        '<g transform="rotate(-10 ' + cx + ' ' + cy + ')">' + moon + '</g></svg>';
+    },
     hamava: function () {
       var tiles = [['ز', 46, 70, -10, '#ffd56b'], ['ذ', 92, 36, 8, '#fff2d4'], ['ض', 352, 54, 12, '#ffd56b'], ['ظ', 380, 120, -8, '#fff2d4'],
         ['ص', 30, 160, 6, '#fff2d4'], ['ث', 372, 214, -14, '#ffd56b'], ['ط', 58, 250, 10, '#ffd56b'], ['ح', 330, 276, 6, '#fff2d4']];

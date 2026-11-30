@@ -31,6 +31,7 @@ body[data-world="bagh"] { --hw-d1: #0a3b2c; --hw-d2: #145c43; --hw-d3: #1e88a8; 
 body[data-world="dastan"] { --hw-d1: #22143a; --hw-d2: #3f2668; --hw-d3: #5b3a8c; --hw-acc: #ffd56b; --hw-acc-2: #ffb3c7; --hw-glow: rgba(255, 179, 199, .35); }
 body[data-world="mehr"] { --hw-d1: #06332a; --hw-d2: #0b5c4c; --hw-d3: #117a65; --hw-acc: #ffd56b; --hw-acc-2: #ff9fbf; --hw-glow: rgba(255, 213, 107, .35); }
 body[data-world="adad"] { --hw-d1: #071d45; --hw-d2: #0f3a86; --hw-d3: #1d63c9; --hw-acc: #ffd56b; --hw-acc-2: #7fe0ff; --hw-glow: rgba(127, 224, 255, .35); }
+body[data-world="jahan"] { --hw-d1: #050b2e; --hw-d2: #0b2a6b; --hw-d3: #0b5cad; --hw-acc: #ffd56b; --hw-acc-2: #7dd3fc; --hw-glow: rgba(125, 211, 252, .38); }
 
 body[data-world] {
   background:
@@ -752,6 +753,18 @@ html[data-theme="night"] .hw-node button { border-color: var(--surface); }
 .hw-art-geo .hw-chip-3 { inset-inline-start: 24%; }
 .hw-adad-dg { font: 900 30px Vazirmatn, Tahoma, sans-serif; }
 .hw-art-stats .hw-chip-1 { top: auto; bottom: -3%; inset-inline-end: 6%; }
+
+/* جهان‌گرد کوچک: زمینِ چرخان، خورشید و ماهِ در مدار */
+.hw-art-jahan .hw-scene-wrap { transform: rotate(-2deg); }
+.hw-jh-strip { animation: hwJhSpin 36s linear infinite; }
+@keyframes hwJhSpin { from { transform: translateX(-900px); } to { transform: translateX(-180px); } }
+.hw-jh-tw { animation: hwJhTw 3.4s ease-in-out infinite; }
+@keyframes hwJhTw { 50% { opacity: .2; } }
+.hw-jh-orbit { animation: hwJhMarch 2.4s linear infinite; }
+@keyframes hwJhMarch { to { stroke-dashoffset: -22; } }
+.hw-jh-tag { font: 900 13px 'Vazirmatn', Tahoma, sans-serif; paint-order: stroke; stroke: #050b2e; stroke-width: 4px; }
+.hw-art-jahan .hw-chip-1 { top: auto; bottom: -2%; inset-inline-end: 8%; }
+@media (prefers-reduced-motion: reduce) { .hw-jh-strip, .hw-jh-tw, .hw-jh-orbit { animation: none !important; } }
 
 /* ==========================================================================
    مسیر «اول درسنامه» · قفل مرحله‌ای · گام‌شمار · گفتار حکیم · گواهی‌نامهٔ طلایی

@@ -56,7 +56,14 @@
         '<rect x="26" y="11" width="11" height="17" rx="3" fill="#fde68a" stroke="#1d4fa8" stroke-width="2"/>' +
         '<text x="8.5" y="23.5" font-size="9" font-weight="700" text-anchor="middle" fill="#1e3a8a">۱</text><text x="20" y="23.5" font-size="9" font-weight="700" text-anchor="middle" fill="#1e3a8a">۰</text><text x="31.5" y="23.5" font-size="9" font-weight="700" text-anchor="middle" fill="#1e3a8a">۰</text>' +
         '<circle cx="9" cy="32" r="2.6" fill="#1d4fa8"/><circle cx="31" cy="32" r="2.6" fill="#1d4fa8"/>' +
-        '<circle cx="16.5" cy="7" r="1.2" fill="#1e3a8a"/><circle cx="23.5" cy="7" r="1.2" fill="#1e3a8a"/>' }
+        '<circle cx="16.5" cy="7" r="1.2" fill="#1e3a8a"/><circle cx="23.5" cy="7" r="1.2" fill="#1e3a8a"/>' },
+    /* جهان‌گرد کوچک: کرهٔ زمین با خط استوا که در مدار آسمان می‌چرخد */
+    jahan: { name: 'مدار جهان‌گرد', glyphs: ['۲۴ ساعت', '۳۶۵ روز', 'استوا', '۰°', 'قاره'], mods: ['spin'], deco: 'night', path: 'air', color: '#0b5cad',
+      svg: '<circle cx="20" cy="20" r="15" fill="#2f86e0" stroke="#0b3f8a" stroke-width="2"/>' +
+        '<path d="M9 14q4-4 9-2t5 5-4 6-6 1-4-4Z M24 22q4-1 6 2t-2 6-5-2Z" fill="#4cbb6c"/>' +
+        '<path d="M5.5 20H34.5" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="3 2"/>' +
+        '<ellipse cx="20" cy="20" rx="19" ry="6" fill="none" stroke="#fbbf24" stroke-width="1.6" transform="rotate(-18 20 20)"/>' +
+        '<circle cx="16" cy="17" r="1.3" fill="#0b1437"/><circle cx="24" cy="17" r="1.3" fill="#0b1437"/><path d="M16.5 25q3.5 3 7 0" stroke="#0b1437" stroke-width="1.4" fill="none" stroke-linecap="round"/>' }
   };
   var FALLBACK_SVG = '<circle cx="20" cy="20" r="15" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/><path d="M13 21l5 5 9-11" stroke="#b45309" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   function riderSvg(theme) {
