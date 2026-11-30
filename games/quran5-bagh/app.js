@@ -271,9 +271,12 @@
   }
 
   /* ───────── تلاوت قاری: الگوی شنیداری هر سطر و هر پیام ───────── */
-  const RC = D.recite || { clips: {} };
-  const clipSrc = (les, key) => 'quran5-bagh/audio/L' + String(les.n).padStart(2, '0') + '-' + key + '.mp3';
-  const hasClip = (les, key) => { const c = RC.clips[les.n]; return !!c && (key === 'm' ? c.message != null : c.lines[key] != null); };
+  const RC = D.recite || { reciters: [] };
+  const RECITERS = RC.reciters || [];
+  // قاری انتخاب‌شده (روی همین دستگاه ذخیره می‌شود)؛ پیش‌فرض: نخستین قاری فهرست
+  const reciter = () => RECITERS.find((r) => r.id === profile.reciter) || RECITERS[0] || { id: '', clips: {} };
+  const clipSrc = (les, key) => 'quran5-bagh/audio/' + reciter().id + '/L' + String(les.n).padStart(2, '0') + '-' + key + '.mp3';
+  const hasClip = (les, key) => { const c = reciter().clips[les.n]; return !!c && (key === 'm' ? c.message != null : c.lines[key] != null); };
   const recite = { a: null, el: null, token: 0 };
   const SAY_IDLE = '🔊 گوش بده', SAY_BUSY = '⏸ توقف';
   function paintRecite(el) {
@@ -309,7 +312,23 @@
     });
   }
   const sayBtn = (key, sr) => `<button type="button" class="bg-say" data-say="${key}" data-sr="${esc(sr)}" aria-pressed="false">${SAY_IDLE} <span class="sr-only">${esc(sr)}</span></button>`;
-  const reciteCredit = () => `<p class="bg-credit">🎧 تلاوت: ${esc(RC.reciter || '')}، ${esc(RC.style || '')} — منبع صوت: ${esc(RC.source || '')}</p>`;
+  const reciteCredit = () => `<p class="bg-credit" data-credit>🎧 تلاوت: استاد ${esc(reciter().name || '')}، ${esc(reciter().style || '')} — منبع صوت: ${esc(RC.source || '')}</p>`;
+  // انتخاب قاری: دکمه‌های رادیویی؛ با تغییر، پخش جاری قطع و انتخاب ذخیره می‌شود
+  const reciterPicker = () => RECITERS.length < 2 ? '' : `<div class="bg-reciters" role="radiogroup" aria-label="انتخاب قاری"><span class="bg-rc-label">🎙️ قاری:</span>${RECITERS.map((r) => `<button type="button" role="radio" class="bg-rc" data-rc="${esc(r.id)}" aria-checked="${r.id === reciter().id}" title="${esc(r.name + ' — ' + r.style)}">${esc(r.short || r.name)}</button>`).join('')}</div>`;
+  function bindReciterPicker() {
+    const btns = [...main.querySelectorAll('[data-rc]')];
+    const paint = () => { btns.forEach((b) => b.setAttribute('aria-checked', String(b.getAttribute('data-rc') === reciter().id))); main.querySelectorAll('[data-credit]').forEach((c) => (c.outerHTML = reciteCredit())); };
+    btns.forEach((b, i) => {
+      b.onclick = () => {
+        const id = b.getAttribute('data-rc'); if (id === reciter().id) return;
+        const again = recite.el; stopRecite(); profile.reciter = id; save(); paint();
+        tone('tick'); HC()?.say('قاری عوض شد: استاد ' + reciter().name + '. روی «🔊 گوش بده» بزن.', 'happy');
+        if (again) again.querySelector('[data-say]')?.click();
+      };
+      b.onkeydown = (e) => { const d = e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowRight' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return; e.preventDefault(); const nb = btns[(i + d + btns.length) % btns.length]; nb.focus(); nb.click(); };
+      b.tabIndex = b.getAttribute('data-rc') === reciter().id ? 0 : -1;
+    });
+  }
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRecite(); });
 
   /* ───────── ۱) روان‌خوانی ───────── */
@@ -321,6 +340,7 @@
         <h3 id="rdT" style="margin-top:0">📖 روان‌خوانی: بشنو، بعد خودت بلند و شمرده بخوان</h3>
         <p class="muted" style="margin:0 0 10px">کتاب می‌گوید: آیه‌ها را جمله به جمله و با دقت در حرکت‌ها و علامت‌ها بخوان. کنار هر سطر دکمهٔ «🔊 گوش بده» هست تا تلاوت درست همان سطر را بشنوی. هر سطر را که خواندی، روی «خواندم» بزن. ترجمه برای فهم بهتر است و حفظ کردنش لازم نیست.</p>
         <div class="bg-listen">
+          ${reciterPicker()}
           <button type="button" class="btn-soft" id="rdAll" aria-pressed="false">🎧 گوش دادن به همهٔ آیه‌ها</button>
           <label class="bg-follow"><input type="checkbox" id="rdFollow" ${profile.follow !== false ? 'checked' : ''}> همراه قاری: با رسیدن به هر سطر، صدایش خودکار پخش شود</label>
         </div>
@@ -334,7 +354,7 @@
         <div class="q-feedback" id="fb" role="status"></div>
         <div class="row" style="margin-top:10px"><span class="spacer"></span><button type="button" class="btn-gold" id="actNext" hidden>ادامه ←</button></div>
       </section>`;
-    bindHead(); bindRecorder();
+    bindHead(); bindRecorder(); bindReciterPicker();
     const lis = main.querySelectorAll('.bg-lines li');
     let timer = 0;
     let followUsed = false;
@@ -595,7 +615,7 @@
     main.innerHTML = head(les) + `<section class="card" aria-labelledby="msT">
       <h3 id="msT" style="margin-top:0">💡 پیام قرآنی</h3>
       <div class="bg-msg" id="msgBox"><p class="ar bg-big" lang="ar">${esc(m.ar)}</p><p class="bg-msg-fa">${esc(m.fa)}</p><div class="row bg-msg-foot"><small class="muted">سورهٔ ${esc(m.ref)}</small>${hasClip(les, 'm') ? '<span class="spacer"></span>' + sayBtn('m', 'تلاوت پیام قرآنی') : ''}</div></div>
-      ${hasClip(les, 'm') ? reciteCredit() : ''}
+      ${hasClip(les, 'm') ? reciterPicker() + reciteCredit() : ''}
       <h4 style="margin:14px 0 4px">🌿 این پیام در زندگی من</h4>
       <p class="muted" style="margin:0 0 8px">کدام کار با پیام این آیه هماهنگ است؟ برای هر کارت یکی را انتخاب کن.</p>
       <div class="bg-life">${cards.map((c) => `<div class="bg-lcard" data-c="${c.i}"><p>${esc(c.t)}</p><div class="row"><button type="button" data-v="1" aria-label="هماهنگ با پیام: ${esc(c.t)}">🌸 هماهنگ</button><button type="button" data-v="0" aria-label="ناهماهنگ با پیام: ${esc(c.t)}">🥀 ناهماهنگ</button></div></div>`).join('')}</div>
@@ -614,6 +634,7 @@
       <div class="q-feedback" id="fb" role="status"></div>
       <div class="row" style="margin-top:10px"><span class="spacer"></span><button type="button" class="btn-gold" id="actNext" hidden>ادامه ←</button></div></section>`;
     bindHead();
+    bindReciterPicker();
     if ($('msgBox').querySelector('[data-say]')) $('msgBox').querySelector('[data-say]').onclick = () => { if (recite.el === $('msgBox')) stopRecite(); else playRecite(clipSrc(les, 'm'), $('msgBox')); };
     const fb = (cls, html) => { const el = $('fb'); el.className = 'q-feedback show ' + cls; el.innerHTML = html; };
     main.querySelectorAll('.bg-lcard').forEach((card) => card.querySelectorAll('[data-v]').forEach((b) => (b.onclick = () => {
