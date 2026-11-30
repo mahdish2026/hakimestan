@@ -4,14 +4,25 @@ window.MehrArt = (function () {
   'use strict';
   const W = 640, H = 360;
   const sky = (a, b) => `<defs><linearGradient id="mhSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#mhSky)"/>`;
-  const cloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".92"><ellipse cx="0" cy="0" rx="34" ry="16"/><ellipse cx="24" cy="-8" rx="24" ry="16"/><ellipse cx="-22" cy="-4" rx="18" ry="12"/></g>`;
-  const tree = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="0" width="12" height="46" rx="4" fill="#7a4a24"/><circle cx="0" cy="-10" r="32" fill="${c || '#3fa45b'}"/><circle cx="-22" cy="4" r="20" fill="${c || '#3fa45b'}"/><circle cx="22" cy="4" r="20" fill="${c || '#3fa45b'}"/></g>`;
+  // ابرها آرام در آسمان می‌لغزند (کلاس روی گروه بیرونی بدون transform تا CSS جای transform را نگیرد)
+  let cloudN = 0;
+  const cloud = (x, y, s) => { const k = cloudN++ % 4; return `<g class="mh-cloud" style="animation-duration:${22 + k * 6}s;animation-delay:-${k * 5}s"><g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".94"><ellipse cx="0" cy="4" rx="40" ry="14" fill="#e3f0fb"/><ellipse cx="0" cy="0" rx="34" ry="16"/><ellipse cx="24" cy="-8" rx="24" ry="16"/><ellipse cx="-22" cy="-4" rx="18" ry="12"/><ellipse cx="6" cy="-14" rx="16" ry="12"/></g></g>`; };
+  const tree = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="46" rx="34" ry="6" fill="#000" opacity=".1"/><rect x="-6" y="0" width="12" height="46" rx="4" fill="#7a4a24"/><g class="mh-leaf"><circle cx="0" cy="-10" r="32" fill="${c || '#3fa45b'}"/><circle cx="-22" cy="4" r="20" fill="${c || '#3fa45b'}"/><circle cx="22" cy="4" r="20" fill="${c || '#3fa45b'}"/><circle cx="-10" cy="-22" r="12" fill="#fff" opacity=".14"/></g></g>`;
+  // پرنده‌ای که بال می‌زند و از آسمان می‌گذرد
+  const bird = (x, y, s, d, col) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="mh-flyby" style="animation-delay:-${d}s"><g class="mh-flap" style="animation-delay:-${d / 3}s"><path d="M-10 0 Q-5 -7 0 0 Q5 -7 10 0" stroke="${col || '#4a4a5a'}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g></g>`;
+  // پروانه‌ای که دور گل‌ها می‌چرخد
+  const butterfly = (x, y, c, d, sc) => `<g transform="translate(${x} ${y}) scale(${sc || 1})"><g class="mh-wander" style="animation-delay:-${d}s"><g class="mh-wing" style="animation-delay:-${d / 4}s"><ellipse cx="-6" cy="-3" rx="7" ry="9" fill="${c}"/><ellipse cx="6" cy="-3" rx="7" ry="9" fill="${c}"/><ellipse cx="-5" cy="6" rx="4.5" ry="5" fill="${c}" opacity=".85"/><ellipse cx="5" cy="6" rx="4.5" ry="5" fill="${c}" opacity=".85"/></g><rect x="-1.2" y="-8" width="2.4" height="16" rx="1.2" fill="#3b2b2b"/></g></g>`;
+  // ذره‌های نور معلّق برای فضای داخل (کلاس، مسجد، تالار)
+  const motes = (n, col, y0, y1) => Array.from({ length: n }, (_, i) => `<circle class="mh-mote" cx="${(i * 137 + 40) % W}" cy="${y0 + ((i * 71) % Math.max(1, y1 - y0))}" r="${i % 3 ? 1.8 : 3}" fill="${col}" style="animation-delay:-${(i * 0.9) % 6}s;animation-duration:${5 + (i % 4)}s"/>`).join('');
+  // پرتوهای چرخان خورشید
+  const rays = (x, y, r, col) => `<g transform="translate(${x} ${y})"><g class="mh-spin">${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${-r - 6} L4 ${-r - 20} L-4 ${-r - 20}z" fill="${col || '#ffe082'}" opacity=".75" transform="rotate(${i * 30})"/>`).join('')}</g></g>`;
+  const grass = (xs, y, col) => xs.map((x, i) => `<g transform="translate(${x} ${y})"><g class="mh-blade" style="animation-delay:-${(i * 0.7) % 3}s"><path d="M0 0 Q-3 -10 -6 -18 M0 0 Q0 -12 1 -22 M0 0 Q4 -9 8 -16" stroke="${col || '#558b2f'}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g>`).join('');
   const stars = (n, h) => Array.from({ length: n }, (_, i) => `<circle class="mh-tw" cx="${(i * 97) % W}" cy="${(i * 53) % h + 10}" r="${i % 3 ? 1.3 : 2.2}" fill="#fff" style="animation-delay:${(i % 5) * 0.6}s"/>`).join('');
   const SC = {
     garden: () => sky('#9fd8ff', '#e6f7ff') + cloud(120, 60, 1) + cloud(500, 46, .8) + `<circle cx="560" cy="70" r="30" fill="#ffd54f" class="mh-sun"/><path d="M0 240 Q160 200 320 228 T640 220 V360 H0z" fill="#8bc34a"/><rect y="270" width="${W}" height="90" fill="#7cb342"/>` + tree(70, 214, 1.1) + tree(590, 214, 1, '#5cb85c') + [60, 150, 460, 540, 610].map((x, i) => `<circle cx="${x}" cy="${300 + (i % 2) * 18}" r="5" fill="${['#e91e63', '#fff176', '#ff7043', '#ba68c8', '#fff176'][i]}"/>`).join(''),
     street: () => sky('#bde3ff', '#f2f9ff') + cloud(200, 50, .9) + `<rect x="20" y="120" width="130" height="150" fill="#e8c9a0"/><rect x="40" y="150" width="34" height="34" fill="#9ad0f5"/><rect x="96" y="150" width="34" height="34" fill="#9ad0f5"/><rect x="70" y="214" width="34" height="56" fill="#8d5a2b"/><rect x="490" y="100" width="140" height="170" fill="#d7b98e"/><rect x="510" y="130" width="38" height="38" fill="#9ad0f5"/><rect x="570" y="130" width="38" height="38" fill="#9ad0f5"/><rect y="270" width="${W}" height="90" fill="#b0a69a"/><rect y="266" width="${W}" height="8" fill="#d6cfc4"/>` + tree(300, 220, .8),
     school: () => sky('#cfe9ff', '#f5fbff') + `<rect x="0" y="60" width="${W}" height="210" fill="#f6efe2"/><rect x="200" y="84" width="240" height="120" rx="6" fill="#2e5d43" stroke="#8d5a2b" stroke-width="8"/><text x="320" y="150" text-anchor="middle" font-family="Vazirmatn,sans-serif" font-size="24" fill="#fff" opacity=".8">به نام خدا</text><rect x="40" y="96" width="110" height="80" fill="#9ad0f5" stroke="#fff" stroke-width="6"/><rect x="500" y="96" width="110" height="80" fill="#9ad0f5" stroke="#fff" stroke-width="6"/><rect y="270" width="${W}" height="90" fill="#c8a272"/><rect x="60" y="250" width="140" height="16" rx="4" fill="#8d5a2b"/><rect x="440" y="250" width="140" height="16" rx="4" fill="#8d5a2b"/>`,
-    home: () => `<rect width="${W}" height="${H}" fill="#fbefdc"/><rect x="40" y="70" width="140" height="110" fill="#bfe3ff" stroke="#fff" stroke-width="8"/><path d="M110 70 V180 M40 125 H180" stroke="#fff" stroke-width="5"/><circle cx="520" cy="96" r="22" fill="#fff" stroke="#6d4c41" stroke-width="4"/><path d="M520 96 V82 M520 96 L530 102" stroke="#6d4c41" stroke-width="3"/><rect x="420" y="190" width="170" height="70" rx="12" fill="#b03a48"/><rect x="430" y="176" width="150" height="26" rx="10" fill="#c94c5a"/><rect y="270" width="${W}" height="90" fill="#c9a074"/><path d="M0 300 H640" stroke="#b58a5e" stroke-width="3" stroke-dasharray="20 14"/>`,
+    home: () => `<rect width="${W}" height="${H}" fill="#fbefdc"/><rect x="40" y="70" width="140" height="110" fill="#bfe3ff" stroke="#fff" stroke-width="8"/><path d="M110 70 V180 M40 125 H180" stroke="#fff" stroke-width="5"/><circle cx="520" cy="96" r="22" fill="#fff" stroke="#6d4c41" stroke-width="4"/><path d="M520 96 L530 102" stroke="#6d4c41" stroke-width="3" stroke-linecap="round"/><rect x="420" y="190" width="170" height="70" rx="12" fill="#b03a48"/><rect x="430" y="176" width="150" height="26" rx="10" fill="#c94c5a"/><rect y="270" width="${W}" height="90" fill="#c9a074"/><path d="M0 300 H640" stroke="#b58a5e" stroke-width="3" stroke-dasharray="20 14"/>`,
     night: () => sky('#141b3d', '#3a3f7a') + stars(26, 200) + `<circle cx="540" cy="70" r="28" fill="#fff6cc"/><circle cx="552" cy="62" r="25" fill="#1c2450"/><path d="M0 250 L60 210 L120 250 L190 200 L260 250 L340 205 L420 250 L500 215 L570 250 L640 220 V360 H0z" fill="#1e2348"/><rect y="270" width="${W}" height="90" fill="#262b52"/>` + [80, 210, 450, 560].map((x) => `<rect x="${x}" y="226" width="44" height="44" fill="#2d3363"/><rect x="${x + 14}" y="236" width="14" height="14" fill="#ffd56b" opacity=".85"/>`).join(''),
     hall: () => `<rect width="${W}" height="${H}" fill="#e8eef5"/><rect y="40" width="${W}" height="150" fill="#bcd8f0"/>` + [0, 160, 320, 480].map((x) => `<rect x="${x + 6}" y="44" width="148" height="142" fill="#d7ecfb" stroke="#9fb7cc" stroke-width="4"/>`).join('') + `<path d="M380 120 l60 -8 l14 -12 l6 2 l-8 14 l40 -4 l8 -8 l5 2 l-4 10 l-14 6 l-48 8 l-10 14 l-6 0 l4 -14 l-40 6z" fill="#fff"/><rect y="270" width="${W}" height="90" fill="#cfd8e3"/><rect x="30" y="236" width="580" height="16" rx="6" fill="#5d7a99"/>`,
     temple: () => `<rect width="${W}" height="${H}" fill="#f3e3c3"/>` + [40, 200, 360, 520].map((x) => `<path d="M${x} 270 V130 Q${x + 40} 70 ${x + 80} 130 V270" fill="#e8d1a4" stroke="#c49a5a" stroke-width="5"/>`).join('') + `<rect y="270" width="${W}" height="90" fill="#d6b98a"/><path d="M0 270 H640" stroke="#b08850" stroke-width="5"/>` + [80, 240, 400, 560].map((x) => `<path d="M${x} 290 l20 0 l-10 20z" fill="#c49a5a" opacity=".5"/>`).join(''),
@@ -22,19 +33,55 @@ window.MehrArt = (function () {
     stage: () => `<rect width="${W}" height="${H}" fill="#2b1b3d"/><path d="M0 0 H640 V40 H0z" fill="#8e1b2e"/><path d="M0 0 V300 Q40 160 30 0z M640 0 V300 Q600 160 610 0z" fill="#b0243b"/><ellipse cx="320" cy="300" rx="300" ry="40" fill="#6b4226"/><rect y="290" width="${W}" height="70" fill="#5a3720"/><ellipse cx="320" cy="250" rx="180" ry="90" fill="#fff6c9" opacity=".08"/>`,
     city: () => sky('#bfe6ff', '#f0fbff') + `<path d="M0 200 L80 110 L150 180 L240 90 L330 170 L420 100 L520 180 L640 120 V270 H0z" fill="#8fa9c2"/><path d="M240 90 l20 24 l-40 0z M420 100 l18 20 l-36 0z" fill="#fff"/><rect y="250" width="${W}" height="110" fill="#9ccc65"/>` + [380, 430, 480].map((x, i) => `<rect x="${x}" y="${190 - i * 20}" width="40" height="${60 + i * 20}" fill="#e3e9ef"/>`).join('')
   };
-  function scene(id) { return (SC[id] || SC.garden)(); }
+  // جان‌بخشی هر صحنه: پرنده، پروانه، ماشین، ذره‌های نور، شهاب، ماهی و نورافکن
+  const AMB = {
+    garden: () => rays(560, 70, 30) + grass([30, 110, 200, 420, 500, 620], 300) + butterfly(170, 250, '#ff8a65', 0) + butterfly(470, 230, '#ba68c8', 3) + bird(260, 70, .9, 2) + bird(300, 90, .7, 5),
+    street: () => bird(380, 70, .9, 1) + bird(420, 88, .7, 4) + `<g class="mh-car"><g transform="translate(-80 300)"><rect x="-34" y="-20" width="68" height="22" rx="8" fill="#e74c3c"/><path d="M-20 -20 L-12 -34 H14 L24 -20z" fill="#c0392b"/><rect x="-10" y="-31" width="10" height="10" rx="2" fill="#d6eefc"/><rect x="3" y="-31" width="10" height="10" rx="2" fill="#d6eefc"/><g transform="translate(-20 2)"><g class="mh-wheel"><circle r="8" fill="#2c3e50"/><path d="M-5 0 H5 M0 -5 V5" stroke="#bbb" stroke-width="2"/></g></g><g transform="translate(20 2)"><g class="mh-wheel"><circle r="8" fill="#2c3e50"/><path d="M-5 0 H5 M0 -5 V5" stroke="#bbb" stroke-width="2"/></g></g></g></g>`,
+    school: () => `<g class="mh-glow"><path d="M60 100 L160 100 L250 270 L130 270z" fill="#fffbe0" opacity=".25"/><path d="M520 100 L620 100 L560 270 L440 270z" fill="#fffbe0" opacity=".22"/></g>` + motes(14, '#fff8c4', 100, 260),
+    home: () => `<g transform="translate(520 96)"><g class="mh-tick"><path d="M0 0 V-15" stroke="#6d4c41" stroke-width="2.4" stroke-linecap="round"/></g><circle r="2.6" fill="#6d4c41"/></g><g transform="translate(110 262)"><rect x="-26" y="-8" width="52" height="8" rx="3" fill="#8d5a2b"/></g><g transform="translate(110 252)"><path d="M-7 0 h14 l-2 -14 h-10z" fill="#fff" opacity=".85" stroke="#c49a5a" stroke-width="1.5"/><path d="M-6 -6 h12 l-1 -6 h-10z" fill="#c0392b" opacity=".8"/>${[0, 1, 2].map((i) => `<path class="mh-steam" style="animation-delay:-${i * 0.8}s" d="M${-4 + i * 4} -18 q-4 -6 0 -12 q4 -6 0 -12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>`).join('')}</g>`,
+    night: () => `<g class="mh-glow"><circle cx="540" cy="70" r="46" fill="#fff6cc" opacity=".12"/></g><path class="mh-shoot" d="M120 40 l-70 30" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>` + Array.from({ length: 9 }, (_, i) => `<circle class="mh-fly" cx="${50 + i * 68}" cy="${250 + (i % 3) * 22}" r="2.6" fill="#fff59d" style="animation-delay:-${i * 0.7}s"/>`).join(''),
+    hall: () => motes(12, '#ffffff', 60, 230) + bird(140, 110, .8, 2, '#7d8fa3') + bird(560, 90, .7, 6, '#7d8fa3'),
+    temple: () => `<g class="mh-glow">${[80, 240, 400, 560].map((x) => `<path d="M${x - 14} 120 L${x + 14} 120 L${x + 40} 270 L${x - 40} 270z" fill="#fff6d8" opacity=".3"/>`).join('')}</g>` + motes(16, '#ffe9a8', 110, 260),
+    bazaar: () => `<g transform="translate(0 66)"><g class="mh-garland"><path d="M0 0 Q160 30 320 0 T640 0" stroke="#8d5a2b" stroke-width="2" fill="none"/>${Array.from({ length: 15 }, (_, i) => { const x = 20 + i * 43, y = Math.sin((x / 640) * Math.PI * 2) * -10 + 12 * Math.sin((x / 320) * Math.PI) ** 2; return `<path d="M${x - 8} ${y} h16 l-8 14z" fill="${['#e74c3c', '#f1c40f', '#27ae60', '#3498db'][i % 4]}"/>`; }).join('')}</g></g>` + motes(8, '#fff3c4', 120, 260),
+    mosque: () => `<g class="mh-glow"><circle cx="320" cy="150" r="92" fill="#fff" opacity=".18"/></g>` + bird(200, 120, .9, 0, '#6d6d7d') + bird(240, 100, .7, 3, '#6d6d7d') + bird(430, 130, .8, 6, '#6d6d7d'),
+    desert: () => rays(120, 80, 40, '#ffd166') + `<path class="mh-windline" d="M40 300 h70 M220 318 h90 M420 296 h60 M520 326 h80" stroke="#fff3d6" stroke-width="3" stroke-linecap="round" stroke-dasharray="30 60" opacity=".8"/>` + bird(360, 90, .9, 1, '#8a5a2b') + bird(400, 110, .7, 4, '#8a5a2b'),
+    river: () => `<g transform="translate(330 276)"><g class="mh-fish"><path d="M-12 0 Q0 -9 12 0 Q0 9 -12 0z M12 0 l8 -6 v12z" fill="#ff8a3d"/><circle cx="-6" cy="-1.5" r="1.4" fill="#222"/></g></g>${[180, 470].map((x, i) => `<ellipse class="mh-ripple" style="animation-delay:-${i * 1.2}s" cx="${x}" cy="${280 + i * 6}" rx="16" ry="4" fill="none" stroke="#e3f4ff" stroke-width="2"/>`).join('')}` + bird(200, 80, .8, 2, '#6b5a4a'),
+    stage: () => `<g transform="translate(140 0)"><g class="mh-spot"><path d="M-8 0 L8 0 L90 300 L-60 300z" fill="#fff6c9" opacity=".12"/></g></g><g transform="translate(500 0)"><g class="mh-spot" style="animation-delay:-2.5s"><path d="M-8 0 L8 0 L60 300 L-90 300z" fill="#fff6c9" opacity=".12"/></g></g>` + motes(14, '#ffe08a', 60, 280),
+    city: () => cloud(140, 60, .8) + cloud(520, 44, .7) + bird(300, 70, .9, 1) + bird(340, 86, .7, 4) + bird(250, 96, .6, 7)
+  };
+  function scene(id) { return (SC[id] || SC.garden)() + (AMB[id] || AMB.garden)(); }
 
-  function person(c, x, y, s, flip, mood) {
-    const sk = '#f2c9a0';
-    const mouth = mood === 'sad' ? 'M-6 6 Q0 1 6 6' : mood === 'wow' ? 'M-3 4 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0' : 'M-6 3 Q0 9 6 3';
-    const hair = c.old ? `<path d="M-15 -8 Q-14 -20 0 -20 Q14 -20 15 -8 Q10 -14 0 -14 Q-10 -14 -15 -8z" fill="${c.hair}"/><path d="M-10 10 Q0 24 10 10" fill="${c.hair}"/>` : `<path d="M-16 -4 Q-17 -22 0 -22 Q17 -22 16 -4 Q12 -14 0 -13 Q-8 -14 -16 -4z" fill="${c.hair}"/>`;
+  // شخصیت‌ها: نفس می‌کشند، پلک می‌زنند، سر تکان می‌دهند، دست تکان می‌دهند یا از شوق بالا می‌پرند.
+  // انیمیشن CSS فقط روی گروه‌های تودرتوی بدون transform است تا جای‌گذاری شخصیت به هم نریزد.
+  function person(c, x, y, s, flip, mood, idx) {
+    const i = idx || 0, sk = '#f2c9a0', skd = '#e2b38a';
+    const mouth = mood === 'sad' ? '<path d="M-5 8 Q0 4 5 8" stroke="#7a3b2e" stroke-width="2" fill="none" stroke-linecap="round"/>'
+      : mood === 'wow' ? '<ellipse cx="0" cy="7" rx="3.6" ry="4.2" fill="#7a3b2e"/><ellipse cx="0" cy="9" rx="2.2" ry="1.6" fill="#e57373"/>'
+      : '<path d="M-6 4 Q0 11 6 4 Q0 7 -6 4z" fill="#7a3b2e"/><path d="M-3.4 7.4 Q0 9 3.4 7.4" stroke="#e57373" stroke-width="1.6" fill="none"/>';
+    const hair = c.old
+      ? `<path d="M-17 -6 Q-17 -22 0 -22 Q17 -22 17 -6 Q12 -15 0 -15 Q-12 -15 -17 -6z" fill="${c.hair}"/>` + (c.id === 'dad' || c.id === 'grandpa' || c.id === 'teacher' ? `<path d="M-14 6 Q-14 20 0 22 Q14 20 14 6 Q10 12 6 12 Q0 15 -6 12 Q-10 12 -14 6z" fill="${c.hair}"/>` : '')
+      : `<path d="M-18 -2 Q-20 -24 0 -24 Q20 -24 18 -2 Q16 -12 10 -14 Q4 -10 -2 -15 Q-8 -10 -14 -13 Q-17 -8 -18 -2z" fill="${c.hair}"/><path d="M-8 -20 Q-2 -23 6 -20" stroke="#fff" stroke-width="2" opacity=".22" fill="none" stroke-linecap="round"/>`;
     const k = c.tall ? 1.18 : 1;
-    return `<g class="mh-person" transform="translate(${x} ${y}) scale(${(flip ? -s : s) * k} ${s * k})">` +
-      `<rect x="-14" y="22" width="28" height="40" rx="10" fill="${c.shirt}"/>` +
+    const kid = !c.old;
+    const anim = kid ? ['', 'wave', 'hop'][i % 3] : (c.cane ? 'slow' : '');
+    const d = (i * 0.83) % 3;
+    // دستی که سلام می‌کند جلوی بدن کشیده می‌شود تا وقتی بالا می‌رود پشت سر پنهان نشود
+    const armR = `<g class="mh-arm mh-arm-r ${anim === 'wave' ? 'wave' : ''}" style="animation-delay:-${d}s"><rect x="13" y="26" width="9" height="28" rx="4.5" fill="${c.shirt}" transform="rotate(-12 18 26)"/><circle cx="12" cy="54" r="4.6" fill="${sk}"/></g>`;
+    return `<g transform="translate(${x} ${y}) scale(${(flip ? -s : s) * k} ${s * k})"><g class="mh-in" style="animation-delay:${0.15 + i * 0.14}s">` +
+      `<ellipse class="mh-shadow ${anim}" style="animation-delay:-${d}s" cx="0" cy="86" rx="22" ry="5" fill="#000" opacity=".16"/>` +
+      `<g class="mh-person mh-p ${anim}" style="animation-delay:-${d}s">` +
       `<rect x="-12" y="58" width="10" height="26" rx="4" fill="#34495e"/><rect x="2" y="58" width="10" height="26" rx="4" fill="#34495e"/>` +
-      `<rect x="-22" y="26" width="9" height="28" rx="4" fill="${c.shirt}" transform="rotate(12 -18 26)"/><rect x="13" y="26" width="9" height="28" rx="4" fill="${c.shirt}" transform="rotate(-12 18 26)"/>` +
-      `<circle cy="0" r="18" fill="${sk}"/>${hair}<circle cx="-6" cy="-2" r="2.2" fill="#222"/><circle cx="6" cy="-2" r="2.2" fill="#222"/><path d="${mouth}" stroke="#7a3b2e" stroke-width="2" fill="${mood === 'wow' ? '#7a3b2e' : 'none'}" stroke-linecap="round"/>` +
-      (c.cane ? '<path d="M18 30 L26 84" stroke="#6d4c2f" stroke-width="3.5" stroke-linecap="round"/>' : '') + `</g>`;
+      `<ellipse cx="-8" cy="85" rx="8" ry="4" fill="#3b2b2b"/><ellipse cx="8" cy="85" rx="8" ry="4" fill="#3b2b2b"/>` +
+      `<g class="mh-arm mh-arm-l" style="animation-delay:-${d}s"><rect x="-22" y="26" width="9" height="28" rx="4.5" fill="${c.shirt}" transform="rotate(12 -18 26)"/><circle cx="-12" cy="54" r="4.6" fill="${sk}"/></g>` +
+      (anim === 'wave' ? '' : armR) +
+      `<path d="M-15 30 Q-15 21 -6 20 L6 20 Q15 21 15 30 L14 62 Q0 66 -14 62z" fill="${c.shirt}"/><path d="M-14 50 L14 50 L14 62 Q0 66 -14 62z" fill="#000" opacity=".1"/><path d="M-6 20 L0 28 L6 20" fill="#fff" opacity=".85"/>` +
+      `<rect x="-4" y="14" width="8" height="8" rx="3" fill="${skd}"/>` +
+      (anim === 'wave' ? armR : '') +
+      `<g class="mh-head" style="animation-delay:-${d}s"><circle cx="-18" cy="1" r="4.6" fill="${skd}"/><circle cx="18" cy="1" r="4.6" fill="${skd}"/><circle cy="0" r="18" fill="${sk}"/>${hair}` +
+      `<path d="M-10 -8 Q-6 -10 -2 -8 M2 -8 Q6 -10 10 -8" stroke="${c.old ? '#555' : '#3b2414'}" stroke-width="1.6" fill="none" stroke-linecap="round"/>` +
+      `<g class="mh-eyes" style="animation-delay:-${(i * 1.7) % 4}s"><ellipse cx="-6" cy="-2" rx="2.4" ry="2.8" fill="#222"/><ellipse cx="6" cy="-2" rx="2.4" ry="2.8" fill="#222"/><circle cx="-5.2" cy="-3" r=".9" fill="#fff"/><circle cx="6.8" cy="-3" r=".9" fill="#fff"/></g>` +
+      `<ellipse cx="-11" cy="5" rx="3.6" ry="2.2" fill="#ff8a80" opacity=".4"/><ellipse cx="11" cy="5" rx="3.6" ry="2.2" fill="#ff8a80" opacity=".4"/>${mouth}</g>` +
+      (c.cane ? '<path d="M18 30 L26 84" stroke="#6d4c2f" stroke-width="3.5" stroke-linecap="round"/>' : '') + `</g></g></g>`;
   }
 
   const glow = (x, y, r) => `<g class="mh-glow"><circle cx="${x}" cy="${y}" r="${r * 1.8}" fill="#fff3b0" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r * 1.2}" fill="#fff3b0" opacity=".45"/><circle cx="${x}" cy="${y}" r="${r * .7}" fill="#fffbe6"/></g>`;
@@ -87,7 +134,7 @@ window.MehrArt = (function () {
     const people = (p.cast || []).map((id) => castList.find((c) => c.id === id)).filter(Boolean);
     const n = people.length, gap = n > 1 ? Math.min(150, 420 / (n - 1)) : 0;
     const x0 = 320 - (gap * (n - 1)) / 2;
-    const ppl = people.map((c, i) => person(c, x0 + i * gap, 236, 1.15, i >= n / 2 && n > 1, p.mood)).join('');
+    const ppl = people.map((c, i) => person(c, x0 + i * gap, 236, 1.15, i >= n / 2 && n > 1, p.mood, i)).join('');
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || ''}" preserveAspectRatio="xMidYMid slice">${scene(p.scene)}${prop(p.prop)}${ppl}</svg>`;
   }
 
@@ -118,5 +165,5 @@ window.MehrArt = (function () {
     return `<svg viewBox="0 0 320 170" role="img" aria-label="گل صدبرگ: ${Math.round(f * 100)} درصد شکوفا"><rect width="320" height="170" rx="16" fill="#fff5f8"/><g transform="translate(160 86)">${Array.from({ length: petals }, (_, i) => `<ellipse rx="10" ry="${i % 2 ? 44 : 34}" cy="${i % 2 ? -36 : -28}" fill="${i < on ? (i % 2 ? '#ec407a' : '#f48fb1') : '#f3e5ea'}" transform="rotate(${i * 18})" class="${i < on ? 'mh-pop' : ''}"/>`).join('')}<circle r="20" fill="#ffd54f"/><text y="6" text-anchor="middle" font-family="Vazirmatn,sans-serif" font-size="13" font-weight="900" fill="#7a4a00">${Math.round(f * 100)}٪</text></g></svg>`;
   }
 
-  return { scene, prop, person, panel, roadPoints, growArt, glow };
+  return { scene, prop, person, panel, roadPoints, growArt, glow, cloud, tree, bird, butterfly };
 })();
