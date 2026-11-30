@@ -1,0 +1,21 @@
+name: Bagh daily audio fetch (temporary)
+on:
+  push:
+    branches: [arena/fb3d085d-hakimestan]
+    paths: [tools/_bagh/fetch.py]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: python3 tools/_bagh/fetch.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add games/quran5-bagh/audio tools/_bagh/out.json
+          git commit -m "باغ آیه‌ها: صدای خواندن روزانه و قرآن در تابستان (موقت)"
+          git push
