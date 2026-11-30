@@ -700,6 +700,8 @@ dialog::backdrop { background: rgba(16, 12, 32, 0.58); }
 @media (max-width: 860px) {
   .hero-card { grid-template-columns: 1fr; }
   .stage-shell { grid-template-columns: 1fr; }
+  /* موبایل: اول درسنامه/تمرین، بعد کارت ایستگاه (نقشه از نوار بالا در دسترس است) */
+  .stage-shell .stage-side { order: 2; }
   .cert-stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cert-skills-grid { grid-template-columns: 1fr; }
 }
@@ -806,7 +808,7 @@ dialog::backdrop { background: rgba(16, 12, 32, 0.58); }
 .cert-actions { justify-content: space-between; margin-bottom: 16px; }
 
 /* ═════════ ابزارها (kit.js) ═════════ */
-.ak-root { --c0: #12867a; --c1: #2563eb; --c2: #d97706; --c3: #db2777; }
+.ak-root { --c0: #0f766e; --c1: #2563eb; --c2: #b45309; --c3: #be185d; }
 html[data-theme="night"] .ak-root { --c0: #5eead4; --c1: #93c5fd; --c2: #fbbf24; --c3: #f9a8d4; }
 .ak-pv { --cols: 7; overflow-x: auto; padding-bottom: 4px; }
 .ak-pv-row { display: grid; grid-template-columns: repeat(var(--cols), minmax(40px, 1fr)); gap: 4px; min-width: calc(var(--cols) * 44px); }
@@ -885,6 +887,7 @@ html[data-theme="night"] .ak-cls { color: #08111f; }
 .ak-hv0 polygon { fill: #ffffff; } .ak-hv1 polygon { fill: #bfe7e1; } .ak-hv2 polygon { fill: #8fd3c8; } .ak-hv3 polygon { fill: #b9d3ff; }
 .ak-hv4 polygon { fill: #8db6ff; } .ak-hv5 polygon { fill: #ffd98a; } .ak-hv6 polygon { fill: #ffb3c9; }
 .ak-chip { fill: #ef4444; stroke: #7f1d1d; stroke-width: 2; pointer-events: none; }
+.ak-chip.ak-chip-out { fill: #f59e0b; stroke: #78350f; stroke-dasharray: 3 2; }
 .ak-chip.ak-drop { animation: ak-drop .45s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: var(--dl, 0s); transform-box: fill-box; transform-origin: center; }
 .ak-hex-side .ak-note { margin: 0 0 6px; }
 
@@ -921,12 +924,14 @@ html[data-theme="night"] .ak-cls { color: #08111f; }
 .ak-chip-btn.on small { color: inherit; }
 
 /* نوار */
-.ak-bar-box { max-width: 600px; margin: 0 auto; padding: 4px 0 18px; position: relative; }
+.ak-bar-box { max-width: 600px; margin: 0 auto; padding: 4px 16px 18px; position: relative; }
 .ak-bar-total { height: 30px; border: 2px solid var(--primary); border-bottom: 0; border-radius: 10px 10px 0 0; display: grid; place-items: center; font-size: .8rem; font-weight: 800; margin-bottom: 4px; transition: width .5s ease; white-space: nowrap; overflow: visible; }
 .ak-bar { display: flex; height: 54px; border-radius: 12px; overflow: hidden; border: 2px solid var(--line); background: var(--surface); }
 .ak-bar > div { display: grid; place-items: center; font-size: .82rem; font-weight: 900; transition: width .5s ease; overflow: hidden; white-space: nowrap; }
 .ak-bar-have { background: var(--c0); color: #fff; }
 .ak-bar-need { background: repeating-linear-gradient(45deg, var(--gold-soft) 0 10px, var(--gold) 10px 12px); color: var(--gold-ink); }
+.ak-bar > div.ak-bar-need { overflow: visible; position: relative; z-index: 1; }
+.ak-bar-need span { background: var(--surface); color: var(--ink); padding: 2px 6px; border-radius: 8px; font-size: .74rem; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 .ak-bar-scale { position: relative; height: 18px; font-size: .72rem; color: var(--muted); }
 .ak-bar-scale span { position: absolute; transform: translateX(-50%); top: 2px; }
 html[data-theme="night"] .ak-bar-have { color: #04201c; }

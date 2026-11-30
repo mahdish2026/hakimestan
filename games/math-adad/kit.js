@@ -240,24 +240,40 @@
 
   /* hex: بازی دو نفرهٔ صفحهٔ ۱۲ — ۸ مهره روی صفحهٔ شش‌ضلعی */
   W.hex = function (el, cfg, emit) {
-    const INNER = [10, 100, 1000, 10000, 100000, 1000000];
-    const OUTER = [1000000, 10, 100000, 100, 10000, 1000];
+    /* چیدمان دقیق کتاب (رأس بالا؛ از بالا-راست ساعت‌گرد): حلقهٔ داخلی ۱۰/۱۰۰/۱۰۰۰ و حلقهٔ بیرونی ۱ میلیون/۱۰۰ هزار/۱۰ هزار، هر کدام دو بار */
+    const INNER = [10, 100, 1000, 10, 100, 1000];
+    const OUTER = [1000000, 100000, 10000, 1000000, 100000, 10000];
+    /* مهرهٔ بیرون‌افتاده = «۱» (قانون کتاب)؛ جای نمایشش گوشه‌های بیرون شش‌ضلعی است */
+    const OUTSIDE = [[22, 26], [278, 26], [22, 274], [278, 274], [34, 150], [266, 150]];
     const MAX = 8;
     let drops = [];
     const C = 150;
     const P = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)];
-    const ang = (k) => (Math.PI / 3) * k - Math.PI / 2 - Math.PI / 6;
+    const ang = (k) => (Math.PI / 3) * k - Math.PI / 2;
     const poly = (pts) => pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
     function regions() {
       const R0 = 36, R1 = 88, R2 = 140, out = [];
-      out.push({ v: 1, pts: [0, 1, 2, 3, 4, 5].map((k) => P(R0, ang(k))), c: P(0, 0) });
+      out.push({ v: 1, pts: [0, 1, 2, 3, 4, 5].map((k) => P(R0, ang(k))), c: P(0, 0), rot: 0, ring: 0 });
       for (let k = 0; k < 6; k++) {
-        out.push({ v: INNER[k], pts: [P(R0, ang(k)), P(R0, ang(k + 1)), P(R1, ang(k + 1)), P(R1, ang(k))], c: P((R0 + R1) / 2, ang(k + 0.5)) });
-        out.push({ v: OUTER[k], pts: [P(R1, ang(k)), P(R1, ang(k + 1)), P(R2, ang(k + 1)), P(R2, ang(k))], c: P((R1 + R2) / 2, ang(k + 0.5)) });
+        /* مرکز هر خانه روی «سهم» (apothem) است، نه شعاع رأس؛ وگرنه برچسب‌ها به لبه می‌چسبند */
+        const a = ang(k + 0.5), COS30 = Math.cos(Math.PI / 6);
+        /* زاویهٔ متن در امتداد حلقه، همیشه در بازهٔ [−۹۰، ۹۰) تا هیچ برچسبی وارونه نشود */
+        const rot = ((((a * 180) / Math.PI + 90 + 90) % 180) + 180) % 180 - 90;
+        out.push({ v: INNER[k], pts: [P(R0, ang(k)), P(R0, ang(k + 1)), P(R1, ang(k + 1)), P(R1, ang(k))], c: P(((R0 + R1) / 2) * COS30, a), a, rot, ring: 1 });
+        out.push({ v: OUTER[k], pts: [P(R1, ang(k)), P(R1, ang(k + 1)), P(R2, ang(k + 1)), P(R2, ang(k))], c: P(((R1 + R2) / 2) * COS30, a), a, rot, ring: 2 });
       }
       return out;
     }
     const REG = regions();
+    /* جای مهره: کنار برچسب در امتداد حلقه (هرگز روی متن)؛ مهره‌های بعدیِ همان خانه در ردیف‌های بالا/پایین می‌نشینند */
+    function spot(r, n) {
+      const side = n % 2 ? -1 : 1, layer = Math.floor(n / 2) % 4;
+      if (r.ring === 0) { const t = Math.PI / 2 + n * 1.26; return { x: r.c[0] + (n ? 16 * Math.cos(t) : 0), y: r.c[1] + (n ? 16 * Math.sin(t) : 17) }; }
+      const tang = (r.ring === 2 ? 34 : 21) + (layer ? 8 : 0) + (layer === 3 ? 6 : 0), rad = [0, 15, -15, 0][layer];
+      const ux = Math.cos(r.a), uy = Math.sin(r.a); /* شعاعی */
+      const vx = -uy, vy = ux; /* مماسی */
+      return { x: r.c[0] + vx * tang * side + ux * rad, y: r.c[1] + vy * tang * side + uy * rad };
+    }
     const hexLabel = (v) => (v >= 1e6 ? '۱ میلیون' : v >= 1e4 ? fa(v / 1000) + ' هزار' : fmt(v));
     const counts = () => { const d = [0, 0, 0, 0, 0, 0, 0]; drops.forEach((x) => { d[Math.round(Math.log10(x.v))]++; }); return d; };
     function draw(fresh) {
@@ -266,11 +282,11 @@
       el.innerHTML = `<div class="ak-hex-wrap">
         <svg viewBox="0 0 300 300" class="ak-hex" role="group" aria-label="صفحهٔ بازی مهره‌ها؛ روی هر خانه بزن تا یک مهره بیفتد">
           <polygon points="${poly([0, 1, 2, 3, 4, 5].map((k) => P(146, ang(k))))}" class="ak-hex-frame"/>
-          ${REG.map((r, i) => `<g class="ak-hex-cell ak-hv${Math.round(Math.log10(r.v))}" data-reg="${i}" role="button" tabindex="0" aria-label="انداختن مهره روی ${fmt(r.v)}"><polygon points="${poly(r.pts)}"/><text x="${r.c[0].toFixed(1)}" y="${(r.c[1] + 4).toFixed(1)}" text-anchor="middle">${hexLabel(r.v)}</text></g>`).join('')}
-          ${drops.map((x, i) => `<circle cx="${x.x.toFixed(1)}" cy="${x.y.toFixed(1)}" r="7.5" class="ak-chip${fresh && i >= fresh ? ' ak-drop' : ''}" style="--dl:${fresh && i >= fresh ? (i - fresh) * 0.12 : 0}s"/>`).join('')}
+          ${REG.map((r, i) => `<g class="ak-hex-cell ak-hv${Math.round(Math.log10(r.v))}" data-reg="${i}" role="button" tabindex="0" aria-label="انداختن مهره روی ${fmt(r.v)}"><polygon points="${poly(r.pts)}"/><text x="${r.c[0].toFixed(1)}" y="${(r.c[1] + 4).toFixed(1)}" text-anchor="middle" transform="rotate(${r.rot.toFixed(0)} ${r.c[0].toFixed(1)} ${r.c[1].toFixed(1)})">${hexLabel(r.v)}</text></g>`).join('')}
+          ${drops.map((x, i) => `<circle cx="${x.x.toFixed(1)}" cy="${x.y.toFixed(1)}" r="7.5" class="ak-chip${x.out ? ' ak-chip-out' : ''}${fresh && i >= fresh ? ' ak-drop' : ''}" style="--dl:${fresh && i >= fresh ? (i - fresh) * 0.12 : 0}s"/>`).join('')}
         </svg>
         <div class="ak-hex-side">
-          <p class="ak-note"><b>مهره‌ها: ${fa(drops.length)} از ${fa(MAX)}</b></p>
+          <p class="ak-note"><b>مهره‌ها: ${fa(drops.length)} از ${fa(MAX)}</b>${drops.some((x) => x.out) ? ' — مهرهٔ بیرون‌افتاده «۱» حساب شد.' : ''}</p>
           ${pvTable(7, (i) => `<span class="ak-dg">${fa(d[i])}</span>`, { label: 'جدول ارزش مکانی بازی مهره‌ها', cellClass: (i) => (d[i] ? 'ak-on' : '') })}
           ${readout(total)}
           <div class="ak-tools">
@@ -283,9 +299,8 @@
       const dropAt = (i) => {
         if (drops.length >= MAX) return;
         const r = REG[i];
-        const jit = () => (Math.random() - 0.5) * 18;
         const before = drops.length;
-        drops.push({ v: r.v, x: r.c[0] + jit(), y: r.c[1] + jit() });
+        drops.push(Object.assign({ v: r.v }, spot(r, drops.filter((x) => x.v === r.v).length)));
         draw(before); emit();
       };
       el.querySelectorAll('[data-reg]').forEach((g) => {
@@ -294,12 +309,16 @@
       });
       el.querySelector('[data-throw]').onclick = () => {
         const before = drops.length;
-        while (drops.length < MAX) { const r = REG[Math.floor(Math.random() * REG.length)]; drops.push({ v: r.v, x: r.c[0] + (Math.random() - 0.5) * 20, y: r.c[1] + (Math.random() - 0.5) * 20 }); }
+        while (drops.length < MAX) {
+          if (Math.random() < 0.1) { const o = OUTSIDE[drops.length % OUTSIDE.length]; drops.push({ v: 1, out: true, x: o[0], y: o[1] }); continue; }
+          const r = REG[Math.floor(Math.random() * REG.length)]; drops.push(Object.assign({ v: r.v }, spot(r, drops.filter((x) => x.v === r.v).length)));
+        }
         draw(before); emit();
       };
       el.querySelector('[data-sample]').onclick = () => {
         const want = [1000000, 100000, 100000, 100000, 10000, 10000, 10, 1];
-        drops = want.map((v, k) => { const opts = REG.filter((r) => r.v === v); const r = opts[k % opts.length]; return { v, x: r.c[0] + ((k % 3) - 1) * 9, y: r.c[1] + ((k % 2) - 0.5) * 9 }; });
+        drops = [];
+        want.forEach((v) => { const r = REG.filter((x) => x.v === v)[0]; drops.push(Object.assign({ v }, spot(r, drops.filter((x) => x.v === v).length))); });
         draw(0); emit();
       };
       el.querySelector('[data-reset]').onclick = () => { drops = []; draw(); emit(); };
