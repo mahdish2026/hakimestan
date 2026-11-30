@@ -929,18 +929,29 @@
     const stars = totalStars();
     main.innerHTML = `<div class="no-print" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px">
         <button type="button" id="certBack">🌳 بازگشت به باغ</button><button type="button" class="btn-primary" id="btnPrintCert">🖨️ چاپ استاندارد A4 / ذخیرهٔ PDF</button></div><div id="hkCertMount"></div>`;
-    window.HakimCert?.mount($('hkCertMount'), {
+    const TZ = window.BaghTazhib;
+    const achieve = full === 12 ? 'هر دوازده باغچهٔ چهارباغ را با روان‌خوانی آیات، قاعده‌های روخوانی و پیام‌های قرآنی به گل نشانده' : fa(done) + ' فعالیت از ' + fa(allActs) + ' فعالیت را انجام داده';
+    /* گواهی ویژهٔ قرآن: تذهیب لاجورد و طلا + کتیبهٔ «پیام قرآنی» درس ۱ کتاب (اسراء ۹)، مستقیم از داده‌های کتاب */
+    const msg = (D.lessons[0] && D.lessons[0].message) || null;
+    const body = TZ && msg ? TZ.verse(msg.ar, msg.fa, msg.ref, esc) +
+      '<p class="hk-a4-salute">با سلام و احترام،</p>' +
+      '<p>بدین‌وسیله گواهی می‌شود دانش‌آموز گرامی <b class="hk-a4-name">' + esc(profile.name || 'دانش‌آموز مهمان') + '</b>، پایهٔ پنجم دبستان، در دورهٔ تعاملی «باغ آیه‌ها» (کتاب آموزش قرآن پایهٔ پنجم) شرکت نموده و ' + esc(achieve) + ' است.</p>' +
+      '<p>این گواهی‌نامه به پاس انس با قرآن کریم، روان‌خوانی آیات نورانی و به‌کار بستن پیام‌های قرآنی در زندگی، صادر و تقدیم می‌گردد. امید است همواره با قرآن همراه و در پرتو آن سربلند باشند.</p>' : '';
+    const sheet = window.HakimCert?.mount($('hkCertMount'), {
+      theme: body ? 'tazhib' : '', artHtml: body ? TZ.sheet() : '', sealHtml: body ? TZ.seal(full === 12) : '', bodyHtml: body,
       world: 'باغ آیه‌ها', program: 'چهارباغ قرآن پایهٔ پنجم',
       subtitle: full === 12 ? 'روان‌خوانی و انس با قرآن — قرآن پایهٔ پنجم' : 'پیشرفت در روان‌خوانی و انس با قرآن — پایهٔ پنجم',
-      name: profile.name, number: 'HK-QB-' + fa(done) + '-' + fa(stars), accent: '#1e7a5a', accent2: '#1e88a8',
+      name: profile.name, number: 'HK-QB-' + fa(done) + '-' + fa(stars), accent: TZ ? '#14306e' : '#1e7a5a', accent2: TZ ? '#9b6a1d' : '#1e88a8',
       course: 'دورهٔ تعاملی «باغ آیه‌ها» (کتاب آموزش قرآن پایهٔ پنجم)',
-      achievement: full === 12 ? 'هر دوازده باغچهٔ چهارباغ را با روان‌خوانی، قاعده‌های روخوانی و پیام‌های قرآنی به گل نشانده' : fa(done) + ' فعالیت از ' + fa(allActs) + ' فعالیت را انجام داده',
+      achievement: achieve,
       stats: [{ icon: '🌸', value: fa(full) + ' / ۱۲', label: 'باغچهٔ گل‌داده' }, { icon: '⭐', value: fa(stars) + ' / ۳۶', label: 'ستاره' }, { icon: '🏠', value: fa(profile.homes), label: 'خانهٔ نورانی' }, { icon: '🤝', value: fa(profile.kept), label: 'قول عمل‌شده' }],
       skillsTitle: 'کارنامهٔ درس‌ها و قاعده‌های روخوانی',
       skills: D.lessons.map((l) => ({ title: 'درس ' + fa(l.n) + ': ' + l.title, sub: D.rules[l.rule].name + ' — ' + fa(lessonDone(l)) + ' از ' + fa(actsOf(l).length) + ' فعالیت', done: lessonDone(l) === actsOf(l).length })),
       quote: full === 12 ? 'قرآن را نیکو و زیبا بخوان و پیام‌هایش را در زندگی‌ات به کار ببند. آفرین!' : 'هر باغچه که گل بدهد، نشانش این‌جا می‌نشیند. هر روز کمی قرآن بخوان!',
       seal: { label: 'باغ آیه‌ها', sub: full === 12 ? 'مهر انس با قرآن' : 'مهر پیشرفت' }
     });
+    /* درخشش آرام طلا فقط روی صفحه؛ با «کاهش حرکت» خاموش است */
+    if (sheet && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) sheet.querySelectorAll('.tz-anim').forEach((a) => a.remove());
     $('certBack').onclick = renderHome;
     $('btnPrintCert').onclick = () => (window.HakimCert ? window.HakimCert.print() : window.print());
     main.focus({ preventScroll: true });
