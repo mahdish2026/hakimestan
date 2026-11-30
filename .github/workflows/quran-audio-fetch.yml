@@ -34,10 +34,7 @@ jobs:
           open(f'{OUT}/reciters.json', 'w').write(json.dumps(recs, ensure_ascii=False, indent=1))
           def nm(r): return ((r.get('name') or '') + ' ' + ((r.get('translated_name') or {}).get('name') or '')).lower()
           def sty(r): return ((r.get('style') or {}).get('name') or '').lower()
-          WANT = [('husary', lambda r: r['id'] == 6),
-                  ('afasy', lambda r: 'afasy' in nm(r)),
-                  ('abdulbaset', lambda r: 'basit' in nm(r) and 'murattal' in sty(r)),
-                  ('minshawi', lambda r: 'minshawi' in nm(r) and 'murattal' in sty(r))]
+          WANT = [('abdulbaset', lambda r: r['id'] == 2)]
           chosen = []
           for slug, f in WANT:
               m = [r for r in recs if f(r)]
@@ -149,7 +146,7 @@ jobs:
                       log.append(f'{lid}: {e!r}')
               report[slug] = {'id': rid, 'name': nm(r), 'style': sty(r), 'clips': clips, 'log': log, 'sec': round(time.time()-t0)}
               print(slug, len(clips), log, round(time.time()-t0), flush=True)
-              open(f'{OUT}/report.json', 'w').write(json.dumps(report, ensure_ascii=False, indent=1))
+              open(f'{OUT}/report2.json', 'w').write(json.dumps(report, ensure_ascii=False, indent=1))
           PY
           python3 -u /tmp/build.py
       - name: Commit
