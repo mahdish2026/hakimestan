@@ -398,13 +398,22 @@
     else if (F.bank().length) say(hi + ' ' + who + '! کارت‌های امروز تمام شده‌اند' + (s.now ? ' و شعلهٔ ' + fa(s.now) + ' روزه‌ات روشن است 🔥' : '') + '. حالا نوبت بازی روز است.', 'happy');
     else say(hi + ' ' + who + '! من حکیمم. هر پرسشی که در بازی‌ها اشتباه شود، این‌جا کارت مرور می‌شود تا با هم دوباره یادش بگیریم.', 'wise');
   }
-  function refreshAll() { renderDaily(false); renderBoxes(); greet(); }
+  /* پیام خانواده از «گزارش خانواده»؛ با دیدنش، والدین در گزارش «دیده شد» را می‌بینند */
+  function renderFamilyNote() {
+    var box = $('mrFamNote'); if (!box) return;
+    var n = null; try { n = JSON.parse(localStorage.getItem('hakim_family_note_v1') || 'null'); } catch (e) { n = null; }
+    if (!n || !n.text) { box.hidden = true; return; }
+    $('mrFamNoteText').textContent = String(n.text).slice(0, 140);
+    box.hidden = false;
+    if (!n.seen) { n.seen = true; n.seenAt = new Date().toISOString(); try { localStorage.setItem('hakim_family_note_v1', JSON.stringify(n)); } catch (e) { /* */ } }
+  }
+  function refreshAll() { renderDaily(false); renderBoxes(); greet(); renderFamilyNote(); }
 
   $('mrDate').textContent = persianDate();
   $('mrTipText').textContent = TIPS[Math.floor(Date.now() / 864e5) % TIPS.length];
   face($('mrFace'), 'wise');
   refreshAll();
   if (location.hash === '#review' && F.dueItems().length) { /* فقط اسکرول؛ شروع با کلیک کاربر */ var rv = $('review'); if (rv) setTimeout(function () { rv.scrollIntoView(); }, 200); }
-  window.addEventListener('storage', function (e) { if (!S && e.key && /hakim_(review|local_progress|daily)/.test(e.key)) refreshAll(); });
+  window.addEventListener('storage', function (e) { if (!S && e.key && /hakim_(review|local_progress|daily|family_note)/.test(e.key)) refreshAll(); });
   window.MorurApp = { start: startSession, refresh: refreshAll, finish: finish };
 })();

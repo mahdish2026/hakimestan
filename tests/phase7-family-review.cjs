@@ -244,6 +244,53 @@ function boot(page, seed) {
   console.log('PASS gozaresh-khanevadeh.html: KPIs, chart, subjects, hard questions, book-aligned tips');
 }
 
+/* ── ۴ب. گزارش خانواده — نسخهٔ حرفه‌ای: مقایسه با دورهٔ قبل، هدف روزانه، سهم درس‌ها، گفت‌وگو و پیام خانواده ── */
+{
+  const day = (n) => new Date(Date.now() - n * 864e5).toISOString();
+  const { d, w } = boot('gozaresh-khanevadeh.html', (w) => {
+    w.localStorage.setItem('hakim_local_progress_v1', JSON.stringify([
+      { game_id: 'quran5-bagh', experiment_id: 'L1', completed: true, stars: 3, duration: 1500, finished_at: day(0) },
+      { game_id: 'math-fasl2', experiment_id: 'L2', completed: true, stars: 2, duration: 600, finished_at: day(1) },
+      { game_id: 'math-fasl2', experiment_id: 'L1', completed: true, stars: 2, duration: 300, finished_at: day(9) }
+    ]));
+  });
+  const kp = [...d.querySelectorAll('.rp-kpi')];
+  assert.match(kp[0].querySelector('.dl').textContent, /▲ ۱ روز نسبت به هفتهٔ قبل/, 'active days are compared with the previous week');
+  assert.ok(d.querySelector('.rp-chart svg line.goal'), 'chart draws the daily goal line');
+  assert.ok([...d.querySelectorAll('.rp-chart text.ax')].every((t) => t.getAttribute('text-anchor') === 'start'), 'axis labels sit inside the viewBox');
+  assert.equal(d.querySelectorAll('.rp-chart rect.bar.hit').length, 1, 'only the 25-minute day meets the default 20-minute goal');
+  d.querySelector('[data-goal="15"]').click();
+  assert.equal(JSON.parse(w.localStorage.getItem('hakim_family_goal_v1')).min, 15);
+  assert.equal(d.querySelector('[data-goal="15"]').getAttribute('aria-pressed'), 'true');
+  assert.match(d.querySelector('.rp-goal').textContent, /۱ روز از ۷ روز به هدف ۱۵ دقیقه/);
+  const legend = d.querySelector('.rp-legend').textContent;
+  assert.match(legend, /قرآن و هدیه‌های آسمان/); assert.match(legend, /ریاضی پنجم/);
+  assert.match(d.querySelector('.rp-donut svg').getAttribute('aria-label'), /سهم هر درس/);
+  assert.equal(d.querySelectorAll('.rp-tod > div').length, 4, 'time-of-day breakdown');
+  const talk = [...d.querySelectorAll('.rp-talk .tk')];
+  assert.equal(talk.length, 3, 'three conversation prompts');
+  assert.ok(talk.every((t) => /ریاضی پنجم|قرآن و هدیه‌های آسمان/.test(t.textContent)), 'prompts come from subjects practised in this range');
+  // پیام خانواده ← مرور هوشمند ← «دیده شد»
+  d.getElementById('rpNoteIn').value = '  آفرین پسرم،   به تلاشت افتخار می‌کنیم!  ';
+  d.getElementById('rpNoteSave').click();
+  let note = JSON.parse(w.localStorage.getItem('hakim_family_note_v1'));
+  assert.equal(note.text, 'آفرین پسرم، به تلاشت افتخار می‌کنیم!'); assert.equal(note.seen, false);
+  assert.match(d.getElementById('rpNoteSt').textContent, /ذخیره شد/);
+  assert.match(d.querySelector('.rp-note-print').textContent, /آفرین پسرم/, 'the note is printed with the report');
+  const m = boot('morur.html', (mw) => mw.localStorage.setItem('hakim_family_note_v1', JSON.stringify(note)));
+  assert.equal(m.d.getElementById('mrFamNote').hidden, false, 'the child sees the note on the review page');
+  assert.equal(m.d.getElementById('mrFamNoteText').textContent, 'آفرین پسرم، به تلاشت افتخار می‌کنیم!');
+  note = JSON.parse(m.w.localStorage.getItem('hakim_family_note_v1'));
+  assert.equal(note.seen, true);
+  w.localStorage.setItem('hakim_family_note_v1', JSON.stringify(note)); w.GozareshApp.render();
+  assert.match(d.getElementById('rpNoteSt').textContent, /مبین پیام را دید/);
+  assert.equal(boot('morur.html').d.getElementById('mrFamNote').hidden, true, 'no note → no banner');
+  d.getElementById('rpNoteDel').click();
+  assert.equal(w.localStorage.getItem('hakim_family_note_v1'), null);
+  assert.ok(!/\bfetch\b|sendTelemetry/.test(read('js/gozaresh.js')), 'the family report never sends data');
+  console.log('PASS gozaresh pro: period deltas, goal line, subject share, time of day, talk prompts, family note → morur');
+}
+
 /* ── ۵. ثبت در سایت ── */
 {
   const sw = read('sw.js'), sitemap = read('sitemap.xml'), index = read('index.html'), css = read('css/hakim-family.css');

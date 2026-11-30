@@ -101,6 +101,46 @@ function addCodec(win) { win.TextEncoder = TextEncoder; win.TextDecoder = TextDe
   for (const f of trackers) assert.match(read(f), /hk_no_stats/, f + ': visit tracker ignores the privacy opt-out');
 }
 
+// ── 4b) Privacy page tools: stats switch, local-data viewer, backup, clear (keeps the opt-out) ──
+{
+  const html = read('privacy.html').replace(/<script src="js\/[^"]+" defer><\/script>/g, '');
+  assert.doesNotMatch(html.replace(/<link rel="canonical"[^>]+>/, ""), /<(script|link|img)[^>]+(src|href)="https?:\/\//, 'privacy page loads nothing external');
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
+  const dom = new JSDOM(html, { url: 'https://hakimistan.test/privacy.html', runScripts: 'dangerously', beforeParse(w) {
+    w.localStorage.setItem('hk_uid', 'hk_ab12cd34e');
+    w.localStorage.setItem('hakimestan_student_name', 'مبین');
+    w.localStorage.setItem('hakim_review_v1', '[]');
+    w.localStorage.setItem('hakim.bagh.v1', '{"x":1}');
+    w.localStorage.setItem('hakim_snake_theme', 'day');
+    w.localStorage.setItem('hakimestan_daftar_v1', '{}');
+  } });
+  const w = dom.window, d = w.document, A = w.PrivacyApp;
+  assert.deepEqual(['hk_uid', 'hk_no_stats', 'hakimestan_student_name', 'hakim_review_v1', 'hakim_family_note_v1', 'hakim.bagh.v1', 'hakim_snake_theme', 'hakimestan_daftar_v1'].map(A.groupOf),
+    ['id', 'id', 'name', 'family', 'family', 'games', 'settings', 'teacher']);
+  assert.equal(d.querySelectorAll('.dv-g').length, 6, 'all six non-empty groups are listed');
+  assert.match(d.getElementById('dvBody').textContent, /۶ مورد ذخیره‌شده/);
+  assert.doesNotMatch(d.getElementById('dvBody').textContent, /مبین/, 'values are never shown, only key names and sizes');
+  const tbl = d.querySelector('.tbl');
+  assert.equal(tbl.getAttribute('tabindex'), '0'); assert.ok(tbl.getAttribute('role') && tbl.getAttribute('aria-label'), 'scrollable table region is focusable and labelled');
+  // stats switch
+  const tg = d.getElementById('statsToggle');
+  assert.equal(tg.getAttribute('aria-pressed'), 'false'); tg.click();
+  assert.equal(w.localStorage.getItem('hk_no_stats'), '1'); assert.equal(d.getElementById('statsStatus').textContent, 'خاموش');
+  // clear one group (dialog falls back to confirm in jsdom)
+  w.HTMLDialogElement && (w.HTMLDialogElement.prototype.showModal = undefined);
+  w.confirm = () => true;
+  d.querySelector('[data-clear="games"]').click();
+  assert.equal(w.localStorage.getItem('hakim.bagh.v1'), null); assert.equal(w.localStorage.getItem('hakim_review_v1'), '[]');
+  // clear all keeps the opt-out
+  d.getElementById('dvClear').click();
+  assert.deepEqual(Object.keys(w.localStorage), ['hk_no_stats'], 'clear-all wipes everything but keeps stats switched off');
+  assert.match(d.getElementById('dvMsg').textContent, /پاک شد/);
+  // backup format is validated on import
+  assert.match(html, /app: 'hakimestan', kind: 'local-backup', v: 1/);
+  assert.match(html, /obj\.app !== 'hakimestan' \|\| obj\.kind !== 'local-backup'/);
+  for (const id of ['h-local', 'h-sent', 'h-not', 'h-ctrl', 'h-data', 'h-contact']) assert.ok(d.getElementById(id), id);
+}
+
 // ── 5) Canonical URLs ──────────────────────────────────────────────────────
 {
   const files = [];
