@@ -49,7 +49,7 @@
     </a>
     <nav class="top-nav" aria-label="ابزارها و ناوبری بازی">
       <a class="top-link" href="../index.html">← بازگشت به لابی</a>
-      <button type="button" id="homeNavBtn">📚 قفسه</button>
+      <button type="button" id="homeNavBtn">🗺️ نقشه</button>
       <button type="button" id="libNavBtn">📖 کتاب من</button>
       <button type="button" id="certNavBtn">🏆 گواهی‌نامه</button>
       <button type="button" id="soundBtn" aria-pressed="false">🔇 صدا: خاموش</button>
@@ -60,6 +60,7 @@
 
 <div class="status-strip" role="region" aria-label="وضعیت امتیاز و ذخیره">
   <div class="hud-pills">
+    <span class="hud-pill ds-inkpill" id="hudInk">💧 ۰ جوهر</span>
     <span class="hud-pill" id="hudStars">⭐ ۰ / ۵۱</span>
     <span class="hud-pill" id="hudBooks">📖 ۰ / ۱۷ نوشته</span>
     <span class="hud-pill" id="hudEx">🧩 ۰ تمرین کتاب</span>
@@ -79,7 +80,9 @@
     <h2 id="helpDialogTitle" style="margin:0;font-size:1.15rem">راهنمای «داستان‌سرا»</h2>
     <button type="button" id="closeHelpBtn" aria-label="بستن راهنما">✕</button>
   </div>
-  <p>هر درس کتاب نگارش یک «کتاب» در قفسه است و گام‌هایش درست به ترتیب صفحه‌های کتاب‌اند: <b>🔤 املا و واژه‌آموزی</b> و <b>📖 درک متن</b> (همان تمرین‌های کتاب، به شکل کار دستی: چیدن کارت، رنگ کردن جدول، نشانه‌گذاری، واژه‌سازی…)، سپس <b>✍️ نگارش</b>: 💡 ایده (موضوع‌های خود کتاب)، 🗺️ نقشهٔ نوشته، ✍️ نوشتن، 🔍 بازبینی با فهرست «توجّه» کتاب و 📕 انتشار با تصویر. در پایان هر فصل هم <b>🎨 هنر و سرگرمی</b> هست: رونویسی سرمشق خوش‌نویسی روی صفحه، جدول‌ها و کمیک گفت‌وگو. شمارهٔ صفحهٔ کتاب کنار هر تمرین نوشته شده است.</p>
+  <p><b>🗺️ ماجرا:</b> جوهر جادویی سرزمین قصه‌ها پخش شده و شش سرزمینش (شش فصل کتاب) بی‌رنگ مانده‌اند. روی هر ایستگاه نقشه بزن تا مبین تا آن‌جا برود و درس باز شود. وقتی همهٔ درس‌های یک سرزمین تمام شود، رنگ‌هایش برمی‌گردد.</p>
+  <p><b>📚 هر درس</b> به ترتیب صفحه‌های کتاب است: <b>🔤 املا و واژه‌آموزی</b> و <b>📖 درک متن</b> (تمرین‌های کتاب به شکل بازی: چیدن کارت، رنگ کردن جدول، نشانه‌گذاری، واژه‌سازی…)، سپس <b>✍️ نگارش</b>: 💡 ایده، 🗺️ نقشهٔ نوشته، ✍️ نوشتن، 🔍 بازبینی با فهرست «توجّه» کتاب و 📕 انتشار با تصویر. پایان هر فصل یک <b>🎁 گنج «هنر و سرگرمی»</b> است: سرمشق خوش‌نویسی، جدول رمز، گل واژه‌ها و کمیک.</p>
+  <p><b>💧 جوهر:</b> هر پاسخ درست جوهر می‌دهد و چند پاسخ درست پشت سر هم جوهر بیشتری دارد. با جوهر در <b>🎒 کمد مبین</b> کلاه، شال، قلم و همراه بخر. <b>🫧 حباب‌های املا</b> هم بازی سرعتی با واژه‌های املایی هر فصل است.</p>
   <p>ذره‌بین حکیم فقط راهنماست؛ داور اصلی نوشته، خودت و معلّمت هستید. «کتاب من» را می‌توانی برای معلّم چاپ کنی. نوشته‌ها فقط روی همین دستگاه ذخیره می‌شوند و خلاصه‌ای از آن‌ها در گزارش معلّم ثبت می‌شود.</p>
 </dialog>
 
@@ -91,6 +94,9 @@
 <script src="negaresh5-dastan/data.js"></script>
 <script src="negaresh5-dastan/art.js"></script>
 <script src="negaresh5-dastan/book.js"></script>
+<script src="negaresh5-dastan/fx.js"></script>
+<script src="negaresh5-dastan/map.js"></script>
+<script src="negaresh5-dastan/arcade.js"></script>
 <script src="negaresh5-dastan/app.js"></script>
 <!-- hakim-core:start -->
 <script src="../js/hakim-read-aloud.js" defer></script>
