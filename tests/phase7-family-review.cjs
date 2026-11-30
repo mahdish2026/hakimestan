@@ -291,6 +291,45 @@ function boot(page, seed) {
   console.log('PASS gozaresh pro: period deltas, goal line, subject share, time of day, talk prompts, family note → morur');
 }
 
+/* ── ۴پ. گوشهٔ خانواده: کارت‌های زنده به‌جای پیوندهای متنی ── */
+{
+  const day = (n) => new Date(Date.now() - n * 864e5).toISOString();
+  const seed = (w) => {
+    w.localStorage.setItem('hk_no_stats', '1');
+    w.localStorage.setItem('hakim_local_progress_v1', JSON.stringify([
+      { game_id: 'quran5-bagh', experiment_id: 'L1', completed: true, stars: 3, duration: 600, finished_at: day(0) },
+      { game_id: 'math-fasl2', experiment_id: 'L2', completed: true, stars: 2, duration: 300, finished_at: day(2) }
+    ]));
+    w.localStorage.setItem('hakim_family_note_v1', JSON.stringify({ text: 'آفرین', seen: false }));
+  };
+  const { d } = boot('morur.html', seed);
+  const corner = d.getElementById('famCorner');
+  assert.ok(corner.classList.contains('fc-wrap'));
+  assert.equal(corner.getAttribute('aria-labelledby'), 'famCornerT');
+  assert.match(d.getElementById('famCornerT').textContent, /گوشهٔ خانواده/);
+  const cards = [...corner.querySelectorAll('a.fc-card')];
+  assert.deepEqual(cards.map((a) => a.getAttribute('href')), ['gozaresh-khanevadeh.html', 'privacy.html', 'masir-yadgiri.html'], 'morur shows report, privacy and passport cards');
+  const rep = cards[0].textContent, pri = cards[1].textContent, pas = cards[2].textContent;
+  assert.match(rep, /۲ روز فعال این هفته/); assert.match(rep, /۱۵ دقیقه/);
+  assert.match(rep, /پیامتان دیده شد/, 'opening morur shows the family note, so the report card reports it as seen');
+  assert.equal(cards[0].querySelectorAll('.fc-bars i').length, 7, '7-day mini chart');
+  assert.match(pri, /آمار بازدید: خاموش/); assert.match(pri, /روی همین دستگاه/); assert.match(pri, /(بایت|کیلوبایت)/);
+  assert.match(pas, /۲ از ۲۵ مهر/);
+  for (const a of cards) { const t = a.getAttribute('aria-labelledby'); assert.ok(t && d.getElementById(t).textContent.trim(), 'each card is named by its title'); }
+  assert.doesNotMatch(d.querySelector('main').innerHTML, /<p class="fam-foot">/, 'the old text-only footer links are gone');
+  assert.match(read('morur.html'), /<noscript>[^]*href="privacy\.html"[^]*<\/noscript>/, 'no-JS fallback keeps the links');
+  const g = boot('gozaresh-khanevadeh.html', seed);
+  const gc = g.d.getElementById('famCorner');
+  assert.ok(gc.classList.contains('no-print'), 'the corner is not printed with the report');
+  assert.deepEqual([...gc.querySelectorAll('a.fc-card')].map((a) => a.getAttribute('href')), ['morur.html', 'masir-yadgiri.html', 'privacy.html']);
+  const masir = read('masir-yadgiri.html');
+  assert.match(masir, /<section class="fc-wrap" id="famCorner">/); assert.match(masir, /HakimFamily\.corner\(\$\('famCorner'\), \['morur', 'report', 'privacy'\]/);
+  for (const f of ['morur.html', 'gozaresh-khanevadeh.html', 'masir-yadgiri.html']) assert.match(read(f), /<link rel="stylesheet" href="css\/hakim-family-corner\.css">/, f + ' loads the corner styles');
+  assert.ok(read('sw.js').includes("'./css/hakim-family-corner.css'"), 'sw precaches the corner styles');
+  assert.match(read('css/hakim-family-corner.css'), /prefers-reduced-motion/);
+  console.log('PASS family corner: live report/privacy/passport/review cards replace the text links');
+}
+
 /* ── ۵. ثبت در سایت ── */
 {
   const sw = read('sw.js'), sitemap = read('sitemap.xml'), index = read('index.html'), css = read('css/hakim-family.css');

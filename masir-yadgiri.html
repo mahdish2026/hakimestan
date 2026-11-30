@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/a11y.css">
 <link rel="stylesheet" href="css/hakim-worlds.css">
 <link rel="stylesheet" href="css/hakim-tazhib.css">
+<link rel="stylesheet" href="css/hakim-family-corner.css">
 <!-- hakim-core:end -->
 <style>
 @font-face {
@@ -679,6 +680,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
   </div>
 
   <section id="viewContainer" aria-live="polite"></section>
+  <section class="fc-wrap" id="famCorner"><noscript><p class="fc-foot"><a href="gozaresh-khanevadeh.html">گزارش خانواده</a> · <a href="masir-yadgiri.html">گذرنامهٔ قهرمان</a> · <a href="morur.html">مرور هوشمند</a> · <a href="privacy.html">حریم خصوصی</a></p></noscript></section>
 </main>
 
 <footer class="site-footer">
@@ -1309,6 +1311,9 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
   try { window.HakimCompanion && window.HakimCompanion.mount({ gameId: 'masir-yadgiri', name: state.name !== 'پژوهشگر حکیمستان' ? state.name : '' }); } catch (e) {}
   renderAll();
   renderAll._mounted = true;
+  const renderCorner = () => { try { window.HakimFamily && window.HakimFamily.corner($('famCorner'), ['morur', 'report', 'privacy'], { title: '👨‍👩‍👦 گوشهٔ خانواده', sub: 'مرور روزانه برای تو؛ گزارش و حریم خصوصی برای پدر و مادر' }); } catch (e) {} };
+  renderCorner();
+  window.addEventListener('storage', renderCorner);
 })();
 </script>
 <!-- hakim-core:start -->

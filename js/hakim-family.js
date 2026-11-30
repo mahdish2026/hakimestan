@@ -136,11 +136,75 @@
   }
   var STREAK_BADGES = [{ n: 3, icon: '🌱', name: 'سه روز پیاپی' }, { n: 7, icon: '🌿', name: 'یک هفتهٔ کامل' }, { n: 14, icon: '🌳', name: 'دو هفتهٔ پیاپی' }, { n: 30, icon: '🏆', name: 'یک ماه پیوسته' }];
 
+  /* ── گوشهٔ خانواده: کارت‌های زندهٔ «گزارش خانواده»، «حریم خصوصی»، «گذرنامه» و «مرور» در پایین صفحه‌ها ── */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function storageBytes() { var s = store(), n = 0; if (!s) return 0; try { for (var i = 0; i < s.length; i++) { var k = s.key(i) || ''; n += (k.length + (s.getItem(k) || '').length) * 2; } } catch (e) { /* */ } return n; }
+  function kb(b) { return b < 1024 ? fa(b) + ' بایت' : b < 1048576 ? fa(Math.max(1, Math.round(b / 1024))) + ' کیلوبایت' : fa((b / 1048576).toFixed(1)).replace('.', '٫') + ' مگابایت'; }
+  function cornerData() {
+    var today = dayStr(), ss = sessions(), mins = [], act = {}, totalSec = 0, from = addDays(today, -6), d = daily();
+    for (var i = 6; i >= 0; i--) { var day = addDays(today, -i), sec = 0; ss.forEach(function (x) { if (x.day === day) sec += x.dur; }); mins.push({ day: day, m: Math.round(sec / 60) }); totalSec += sec; }
+    ss.forEach(function (x) { if (x.day >= from) act[x.day] = 1; });
+    Object.keys(d.days).forEach(function (k) { if (k >= from && (d.days[k].stamp || d.days[k].review)) act[k] = 1; });
+    var note = readJson('hakim_family_note_v1', null), s = store(), noStats = false;
+    try { noStats = !!(s && s.getItem('hk_no_stats') === '1'); } catch (e) { /* */ }
+    var tasks = []; try { tasks = tasksFor(today); } catch (e) { /* */ }
+    return {
+      mins: mins, days: Object.keys(act).length, minutes: Math.round(totalSec / 60), note: note && note.text ? note : null,
+      bytes: storageBytes(), noStats: noStats, played: GAMES.filter(function (g) { return touched(g) || ss.some(function (x) { return x.g === g.id; }); }).length,
+      streak: streak(), due: dueItems(today).length, tasksDone: tasks.filter(function (t) { return t.done; }).length
+    };
+  }
+  var CORNER_ART = {
+    report: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="38" rx="5" fill="#fff" opacity=".95"/><rect x="17" y="3" width="14" height="7" rx="3" fill="#c7d2fe"/><rect x="14" y="30" width="4" height="8" rx="1.5" fill="#6366f1"/><rect x="21" y="24" width="4" height="14" rx="1.5" fill="#14b8a6"/><rect x="28" y="19" width="4" height="19" rx="1.5" fill="#f59e0b"/><path d="M14 17h12M14 21h7" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round"/></svg>',
+    privacy: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l17 6v14c0 11-7.5 18.5-17 22C14.5 41.5 7 34 7 23V9z" fill="#fff" opacity=".95"/><path d="M24 8l12 4.3V23c0 8-5.2 13.6-12 16.4C17.2 36.6 12 31 12 23V12.3z" fill="#99f6e4"/><path d="M19 23v-3a5 5 0 0 1 10 0v3" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/><rect x="16.5" y="22" width="15" height="11" rx="3" fill="#0f766e"/><circle cx="24" cy="27.5" r="1.8" fill="#fde68a"/></svg>',
+    passport: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="4" width="30" height="40" rx="5" fill="#fff" opacity=".95"/><rect x="9" y="4" width="6" height="40" rx="3" fill="#fdba74"/><circle cx="27" cy="20" r="7.5" fill="none" stroke="#c2410c" stroke-width="2.4" stroke-dasharray="3 2.2"/><path d="M23.6 20.4l2.4 2.3 4.4-4.6" fill="none" stroke="#c2410c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 33h14M22 37h10" stroke="#fed7aa" stroke-width="2" stroke-linecap="round"/></svg>',
+    morur: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="26" height="30" rx="5" fill="#fbcfe8" transform="rotate(-8 19 27)"/><rect x="14" y="8" width="28" height="32" rx="5" fill="#fff" opacity=".97"/><path d="M28 16a6 6 0 0 1 5.5 8.4L28 33l-5.5-8.6A6 6 0 0 1 28 16z" fill="#db2777"/><circle cx="28" cy="22" r="2.3" fill="#fff"/></svg>'
+  };
+  function cornerCard(kind, D) {
+    var c;
+    if (kind === 'report') {
+      var max = 1; D.mins.forEach(function (m) { max = Math.max(max, m.m); });
+      c = { href: 'gozaresh-khanevadeh.html', kick: 'برای پدر و مادر', title: 'گزارش خانواده', desc: 'یک برگهٔ قابل چاپ با پیشرفت هر درس، پرسش‌های گفت‌وگو و پیامی که حکیم به فرزندتان می‌رساند.',
+        viz: '<span class="fc-bars" aria-hidden="true">' + D.mins.map(function (m, i) { return '<i style="--h:' + (m.m ? Math.max(12, Math.round(100 * m.m / max)) : 6) + '%;--d:' + i + '"' + (m.m ? '' : ' class="z"') + '></i>'; }).join('') + '</span>',
+        chips: ['📅 ' + fa(D.days) + ' روز فعال این هفته', '⏱️ ' + fa(D.minutes) + ' دقیقه', D.note ? (D.note.seen ? '💌 پیامتان دیده شد' : '💌 پیام در راه است') : '💌 پیام بنویسید'], cta: 'دیدن گزارش' };
+    } else if (kind === 'privacy') {
+      c = { href: 'privacy.html', kick: 'شفافیت، پشتیبان و اعتماد', title: 'حریم خصوصی', desc: 'ببینید چه چیزی روی همین دستگاه می‌ماند، آمار بازدید را خاموش کنید و از پیشرفت پشتیبان بگیرید.',
+        viz: '<span class="fc-meter" aria-hidden="true"><b>' + kb(D.bytes) + '</b><small>روی همین دستگاه</small></span>',
+        chips: [D.noStats ? '📊 آمار بازدید: خاموش' : '📊 آمار بازدید: روشن', '🚫 بدون تبلیغ و ردیاب', '⬇️ پشتیبان یک‌کلیکی'], cta: 'مدیریت داده‌ها' };
+    } else if (kind === 'passport') {
+      var C = 2 * Math.PI * 15, p = Math.min(1, D.played / GAMES.length);
+      c = { href: 'masir-yadgiri.html', kick: 'برای تو', title: 'گذرنامهٔ قهرمان', desc: 'هر بازی که تجربه کنی یک مهر می‌خورد؛ تقویم سال، نشان‌ها و لوح حکیمِ جوان این‌جاست.',
+        viz: '<span class="fc-ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - p)).toFixed(1) + '" transform="rotate(-90 18 18)"/></svg><b>' + fa(D.played) + '</b></span>',
+        chips: ['🛂 ' + fa(D.played) + ' از ' + fa(GAMES.length) + ' مهر', '🔥 ' + fa(D.streak.now) + ' روز پیاپی'], cta: 'باز کردن گذرنامه' };
+    } else {
+      c = { href: 'morur.html', kick: 'پنج دقیقه در روز · چالش امروز', title: 'مرور هوشمند', desc: 'پرسش‌هایی که اشتباه شده بودند با جعبهٔ لایتنر برمی‌گردند تا ماندگار شوند؛ با سه قدم، مهر طلایی بگیر.',
+        viz: '<span class="fc-meter" aria-hidden="true"><b>' + fa(D.due) + '</b><small>کارت امروز</small></span>',
+        chips: ['🧠 ' + (D.due ? fa(D.due) + ' کارت منتظر توست' : 'کارت‌های امروز تمام') , '⭐ چالش امروز ' + fa(D.tasksDone) + '/۳'], cta: 'شروع مرور' };
+    }
+    var id = 'fc-' + kind;
+    return '<a class="fc-card fc-' + kind + '" href="' + c.href + '" aria-labelledby="' + id + '-t" aria-describedby="' + id + '-d ' + id + '-s">' +
+      '<span class="fc-top"><span class="fc-art">' + CORNER_ART[kind] + '</span><span class="fc-hd"><small>' + esc(c.kick) + '</small><b id="' + id + '-t">' + esc(c.title) + '</b></span>' + c.viz + '</span>' +
+      '<span class="fc-desc" id="' + id + '-d">' + esc(c.desc) + '</span>' +
+      '<span class="fc-chips" id="' + id + '-s">' + c.chips.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('<span class="sr-only">، </span>') + '</span>' +
+      '<span class="fc-cta" aria-hidden="true">' + esc(c.cta) + ' <span class="ar">←</span></span></a>';
+  }
+  function corner(el, kinds, opts) {
+    if (!el) return;
+    opts = opts || {};
+    var D = cornerData();
+    el.innerHTML = '<div class="fc-head"><h2 id="famCornerT">' + esc(opts.title || '👨‍👩‍👦 گوشهٔ خانواده') + '</h2>' + (opts.sub ? '<p>' + esc(opts.sub) + '</p>' : '') + '</div>' +
+      '<div class="fc-grid">' + kinds.map(function (k) { return cornerCard(k, D); }).join('') + '</div>' +
+      (opts.foot ? '<p class="fc-foot"><span aria-hidden="true">🔒</span> ' + esc(opts.foot) + '</p>' : '');
+    if (!el.getAttribute('aria-labelledby')) el.setAttribute('aria-labelledby', 'famCornerT');
+    return D;
+  }
+
   global.HakimFamily = {
     REVIEW_GAME: REVIEW_GAME, GAMES: GAMES, CATS: CATS, BOX_DAYS: BOX_DAYS, MASTER_BOX: MASTER_BOX, STREAK_BADGES: STREAK_BADGES,
     game: game, shortTitle: shortTitle, fa: fa, dayStr: dayStr, addDays: addDays,
     sessions: sessions, touched: touched,
     bank: bank, dueItems: dueItems, grade: grade, optionsFor: optionsFor,
-    gameOfDay: gameOfDay, daily: daily, tasksFor: tasksFor, refreshDaily: refreshDaily, markReviewDone: markReviewDone, activeDays: activeDays, streak: streak
+    gameOfDay: gameOfDay, daily: daily, tasksFor: tasksFor, refreshDaily: refreshDaily, markReviewDone: markReviewDone, activeDays: activeDays, streak: streak,
+    corner: corner, cornerData: cornerData
   };
 })(typeof window !== 'undefined' ? window : this);

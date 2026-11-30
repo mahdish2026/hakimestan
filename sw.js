@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.155';
+const VERSION = 'hakim-v1.5.156';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -204,6 +204,7 @@ const PREFETCH_PAGES = [
   './morur.html',
   './gozaresh-khanevadeh.html',
   './css/hakim-family.css',
+  './css/hakim-family-corner.css',
   './js/hakim-family.js',
   './js/morur.js',
   './js/gozaresh.js',

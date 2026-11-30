@@ -407,7 +407,8 @@
     box.hidden = false;
     if (!n.seen) { n.seen = true; n.seenAt = new Date().toISOString(); try { localStorage.setItem('hakim_family_note_v1', JSON.stringify(n)); } catch (e) { /* */ } }
   }
-  function refreshAll() { renderDaily(false); renderBoxes(); greet(); renderFamilyNote(); }
+  function renderCorner() { try { F.corner($('famCorner'), ['report', 'privacy', 'passport'], { title: '👨‍👩‍👦 گوشهٔ خانواده', sub: 'برای پدر و مادر، و برای قهرمان کوچک خانه', foot: 'همهٔ این‌ها فقط روی همین دستگاه ذخیره می‌شود و برای هیچ تبلیغی به کار نمی‌رود.' }); } catch (e) { /* */ } }
+  function refreshAll() { renderDaily(false); renderBoxes(); greet(); renderFamilyNote(); renderCorner(); }
 
   $('mrDate').textContent = persianDate();
   $('mrTipText').textContent = TIPS[Math.floor(Date.now() / 864e5) % TIPS.length];
