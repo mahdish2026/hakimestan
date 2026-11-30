@@ -16,7 +16,7 @@ function loadData(rel, name) {
   return sandbox.window[name];
 }
 const GAMES = [
-  { id: 'khat5-qalam', name: 'قلمستان', world: 'qalam', global: 'QalamData', app: 'QalamApp', storage: 'hakim.qalam.v1', music: 'music3.mp3', files: ['data.js', 'app.js'] },
+  { id: 'khat5-qalam', name: 'قلمستان', world: 'qalam', global: 'QalamData', app: 'QalamApp', storage: 'hakim.qalam.v1', music: 'music4.mp3', files: ['data.js', 'app.js'] },
   { id: 'quran5-bagh', name: 'باغ آیه‌ها', world: 'bagh', global: 'BaghData', app: 'BaghApp', storage: 'hakim.bagh.v1', music: 'music9.mp3', files: ['data.js', 'app.js'] },
   { id: 'negaresh5-dastan', name: 'داستان‌سرا', world: 'dastan', global: 'DastanData', app: 'DastanApp', storage: 'hakim.dastan.v1', music: 'music4.mp3', files: ['data.js', 'art.js', 'app.js'] },
   { id: 'hediyeh5-mehr', name: 'سفر مهربانی', world: 'mehr', global: 'MehrData', app: 'MehrApp', storage: 'hakim.mehr.v1', music: 'music5.mp3', files: ['data.js', 'art.js', 'app.js'] }
@@ -45,6 +45,8 @@ for (const g of GAMES) {
   assert.ok(/reportStage|reportAnswer/.test(app), appJs + ' must report through HakimCompanion');
   assert.ok(!/Hakim\s*\.\s*save(Answer|Session)\s*\(/.test(app), appJs + ' must not bypass the telemetry bridge');
   assert.ok(exists('games/' + g.music), 'missing music ' + g.music);
+  // موسیقی‌های music1/2/3 مخصوص بازی «فتح کهن» (kohan-diyar) است و جای دیگری استفاده نمی‌شود.
+  assert.ok(!/music[123]\.mp3/.test(app), appJs + ' must not reuse Fath-e Kohan music (music1/2/3 are exclusive to kohan-diyar)');
   const css = read('games/' + g.id + '/style.css');
   assert.ok(/@media print/.test(css) && /size:\s*A4/.test(css) && /prefers-reduced-motion/.test(css), g.id + ' CSS needs A4 print + reduced motion');
   let total = size(html);

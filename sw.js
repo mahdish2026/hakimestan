@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.153';
+const VERSION = 'hakim-v1.5.154';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -166,6 +166,7 @@ const PREFETCH_PAGES = [
   './games/khat5-qalam.html',
   './games/khat5-qalam/style.css',
   './games/khat5-qalam/data.js',
+  './games/khat5-qalam/hero-script.js',
   './games/khat5-qalam/app.js',
   './games/khat5-qalam/qalam-nastaliq.woff2',
   './games/khat5-qalam/OFL.txt',
