@@ -74,6 +74,7 @@ const SHELL_ASSETS = [
   './js/hakim-cert.js',
   './js/hakim-map-motion.js',
   './js/hakim-play-motion.js',
+  './js/hakim-visit.js',
   './css/hakim-cert.css',
   './assets/img/hakimestan-logo.svg',
   './assets/img/hakimestan-logo-light.svg',

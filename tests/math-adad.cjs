@@ -138,5 +138,14 @@ assert.ok(read('masir-yadgiri.html').includes("href: 'games/math-adad.html'"));
 assert.ok(read('sitemap.xml').includes('https://hakimistan.ir/games/math-adad.html'));
 assert.ok(read('README.md').includes('`math-adad.html`'));
 assert.ok(exists('games/music8.mp3'));
+// ردیاب بازدید سایت + گزارش پاسخ/ایستگاه به پنل معلم + شخصیت حکیم
+assert.ok(html.includes('../js/hakim-visit.js'), 'site visit tracker must be loaded');
+assert.ok(/action: 'logVisit'/.test(read('js/hakim-visit.js')) && /hk_no_stats/.test(read('js/hakim-visit.js')), 'visit tracker logs visits and honours opt-out');
+assert.ok(read('sw.js').includes("'./js/hakim-visit.js'"), 'sw precaches the visit tracker');
+assert.ok(html.indexOf('../hakim-core.js') < html.indexOf('../js/hakim-companion.js'), 'Hakim Core before the companion');
+assert.ok(/HC\(\)\?\.reportAnswer\(/.test(app) && /hc\.reportStage\(/.test(app), 'answers and stage sessions reach the teacher panel');
+assert.ok(/HC\(\)\?\.mount\(\{ gameId: GAME_ID/.test(app) && /HC\(\)\?\.answer\(/.test(app), 'Hakim character reacts to answers');
+const teacherSrc = read('panels/teacher.html');
+assert.ok(teacherSrc.includes("'math-adad':'عددستان'") && teacherSrc.includes("'games/math-adad.html':'عددستان'") && teacherSrc.includes('<option value="math-adad">'), 'teacher panel names results and visits');
 
 console.log(JSON.stringify({ ok: true, stages: D.stages.length, tasks: ids.size, choicePos }));
