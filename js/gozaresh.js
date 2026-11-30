@@ -238,6 +238,7 @@
     $('rpBody').innerHTML = h;
     face($('rpMini'), D.ss.length ? 'happy' : 'wise');
     render.lastText = plainText(D, hard);
+    try { F.corner($('famCorner'), ['morur', 'passport', 'privacy'], { title: '🧭 ادامهٔ مسیر', sub: 'جاهایی که فرزندتان تمرین می‌کند و جایی که داده‌ها را مدیریت می‌کنید' }); } catch (e) { /* */ }
   }
   function kpi(ic, val, label, dl) { return '<div class="rp-kpi"><span class="ic" aria-hidden="true">' + ic + '</span><b>' + val + '</b><small>' + label + '</small>' + (dl || '') + '</div>'; }
 
