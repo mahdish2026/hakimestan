@@ -16,7 +16,19 @@ jobs:
         with: { node-version: 22 }
       - name: Install ffmpeg
         run: sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Probe verse-1 timings
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          for rid in (7, 6, 9, 2):
+              for ch in (1, 12, 15, 31, 55):
+                  af = json.loads(urllib.request.urlopen(urllib.request.Request(f'https://api.qurancdn.com/api/qdc/audio/reciters/{rid}/audio_files?chapter={ch}&segments=true', headers={'User-Agent': 'Mozilla/5.0'}), timeout=25).read())['audio_files'][0]
+                  vt = af['verse_timings']
+                  v1, v2 = vt[0], vt[1]
+                  print(f"::notice title=r{rid}c{ch}::v1 {v1['timestamp_from']}-{v1['timestamp_to']} seg {(v1.get('segments') or [])[:3]} | v2 {v2['timestamp_from']} seg {(v2.get('segments') or [])[:1]}")
+          PY
       - name: Build clips
+        if: false
         run: |
           mkdir -p tmp-recite
           cat > /tmp/build.py <<'PY'
