@@ -861,6 +861,8 @@ dialog::backdrop { background: rgba(10, 20, 26, 0.55); }
 .cy-trolley { fill: #334155; } .cy-cable { stroke: #1e293b; stroke-width: 1.6; }
 /* زمین‌ها */
 .cy-hit { fill: transparent; }
+/* ناحیهٔ لمس نامرئیِ ایستگاه‌های قفل، ایستگاه‌های پشت سرشان را نپوشاند (فقط خود ساختمانشان قابل لمس است) */
+.cy-lot.is-locked .cy-hit { pointer-events: none; }
 .cy-plate { fill: #cbd5e1; stroke: #64748b; stroke-width: 1.5; }
 .cy-plate.is-dirt { fill: #c08a55; stroke: #8b5a2b; }
 .cy-num { fill: #0b6460; stroke: #fff; stroke-width: 2.5; }
