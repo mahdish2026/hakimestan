@@ -20,6 +20,25 @@
   function persianDate(d) { try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d || new Date()); } catch (e) { return fa(F.dayStr(d)); } }
   function persianDay(day) { try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric' }).format(new Date(day + 'T12:00:00')); } catch (e) { return fa(day.slice(8)); } }
   function persianLong(day) { try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(day + 'T12:00:00')); } catch (e) { return fa(day); } }
+  function persianMonth(day) { try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { month: 'long' }).format(new Date(day + 'T12:00:00')); } catch (e) { return ''; } }
+  /* جایگاه روز در هفتهٔ ایرانی: شنبه = ۰ … جمعه = ۶ */
+  function weekIdx(day) { return (new Date(day + 'T12:00:00').getDay() + 1) % 7; }
+  var WEEK_NAMES = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+  var WEEK_SHORT = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
+  var WEEK_GOAL = 5;
+  /* رمزهای یادگیری حکیم؛ هر روز یکی (همه بر پایهٔ روش‌های مطالعهٔ کتاب‌های درسی: فکر کردن، بلند گفتن، نوشتن، فاصله‌دادن) */
+  var TIPS = [
+    'کمی مرورِ هر روز، از یک مرور طولانیِ آخر هفته بهتر در ذهن می‌ماند.',
+    'قبل از برگرداندن کارت، جواب را بلند بگو؛ گفتن، یادگیری را محکم‌تر می‌کند.',
+    'اشتباه، نشانهٔ یاد گرفتن است نه شکست. هر کارت اشتباه، یک فرصت تازه است.',
+    'برای پرسش‌های حساب، اول روی چرک‌نویس یا دفترت حساب کن، بعد جواب بده.',
+    'وقتی جواب را دیدی، از خودت بپرس «چرا این درست است؟» تا دلیلش را هم یاد بگیری.',
+    'خواب کافی شب، چیزهایی را که امروز مرور کردی در ذهنت جا می‌اندازد.',
+    'چیزی را که یاد گرفتی برای یکی از اعضای خانواده توضیح بده؛ بهترین مرور همین است.',
+    'هم‌آواها و املای سخت را یک بار هم روی کاغذ بنویس؛ دست هم یاد می‌گیرد.',
+    'بین مرور و بازی، کمی بدن را تکان بده و آب بنوش؛ ذهن تازه‌تر می‌شود.',
+    'هدف هفته را کوچک بگیر و هر روز انجامش بده؛ پیوستگی از سرعت مهم‌تر است.'
+  ];
   function gameLabel(id) { var g = F.game(id); return g ? { icon: g.icon, title: F.shortTitle(g), href: g.href } : { icon: '🎮', title: id, href: 'index.html' }; }
   function quoted(q) { var m = /«([^»]{1,40})»/.exec(q || ''); return m ? m[1] : ''; }
   function isWriteCard(x) { return x.g === 'khat5-qalam' || /^skill:khat/.test(x.d || ''); }
@@ -62,6 +81,9 @@
     $('mrBest').textContent = 'رکورد: ' + fa(s.best) + ' روز';
     $('mrFlame').classList.toggle('cold', s.now === 0);
     $('mrFlame').setAttribute('aria-label', 'شعلهٔ روزهای پیاپی: ' + fa(s.now) + ' روز؛ رکورد ' + fa(s.best) + ' روز');
+    var nb = F.STREAK_BADGES.filter(function (b) { return s.now < b.n; })[0];
+    $('mrNextBar').style.width = (nb ? Math.round(100 * s.now / nb.n) : 100) + '%';
+    $('mrNextTxt').textContent = nb ? fa(nb.n - s.now) + ' روز تا «' + nb.name + '»' : 'همهٔ نشان‌ها مال توست!';
     $('mrBadges').innerHTML = F.STREAK_BADGES.map(function (b) {
       var got = s.best >= b.n;
       return '<span class="badge' + (got ? ' got' : '') + '"><span class="bi" aria-hidden="true">' + b.icon + '</span>' + esc(b.name) + (got ? '' : ' <span class="sr-only">(هنوز به دست نیامده)</span>') + '</span>';
@@ -70,14 +92,35 @@
   function renderCalendar() {
     var today = F.dayStr(), d = F.daily(), active = {};
     F.sessions().forEach(function (x) { if (x.day) active[x.day] = 1; });
-    var cells = '';
+    var cells = '', first = F.addDays(today, -27), nActive = 0, nStamp = 0;
+    for (var p = weekIdx(first); p > 0; p--) cells += '<span class="pad" aria-hidden="true"></span>';
     for (var i = 27; i >= 0; i--) {
       var day = F.addDays(today, -i), rec = d.days[day] || {};
       var cls = rec.stamp ? 'stamp' : ((active[day] || rec.review) ? 'part' : '');
       var state = rec.stamp ? 'مهر طلایی' : (cls ? 'فعال' : 'استراحت');
+      if (cls) nActive++; if (rec.stamp) nStamp++;
       cells += '<span class="d ' + cls + (day === today ? ' today' : '') + '" role="listitem" aria-label="' + esc(persianLong(day)) + ': ' + state + '">' + persianDay(day) + '</span>';
     }
     $('calGrid').innerHTML = cells;
+    var m1 = persianMonth(first), m2 = persianMonth(today);
+    $('calPill').textContent = m1 && m2 ? (m1 === m2 ? m1 : m1 + ' تا ' + m2) : '۴ هفتهٔ اخیر';
+    $('calStats').innerHTML = '<b>' + fa(nActive) + '</b> روز فعال و <b>' + fa(nStamp) + '</b> مهر طلایی در ۲۸ روز اخیر';
+    renderWeek(active, d);
+  }
+  /* هدف هفته: دست‌کم ۵ روز از شنبه تا جمعه بازی یا مرور */
+  function renderWeek(active, d) {
+    var today = F.dayStr(), sat = F.addDays(today, -weekIdx(today)), n = 0, html = '';
+    for (var i = 0; i < 7; i++) {
+      var day = F.addDays(sat, i), rec = d.days[day] || {}, future = day > today;
+      var cls = future ? 'future' : rec.stamp ? 'stamp' : (active[day] || rec.review) ? 'part' : 'rest';
+      if (cls === 'stamp' || cls === 'part') n++;
+      var st = future ? 'هنوز نرسیده' : cls === 'stamp' ? 'مهر طلایی' : cls === 'part' ? 'فعال' : 'بدون فعالیت';
+      html += '<li class="wd ' + cls + (day === today ? ' today' : '') + '" style="--i:' + i + '"><span class="dot" aria-hidden="true"></span><span class="n">' + WEEK_SHORT[i] + '</span><span class="sr-only">' + WEEK_NAMES[i] + ': ' + st + '</span></li>';
+    }
+    $('wkDays').innerHTML = html;
+    $('wkDays').style.setProperty('--wk', Math.min(1, n / WEEK_GOAL));
+    $('wkGoal').classList.toggle('met', n >= WEEK_GOAL);
+    $('wkTxt').textContent = n >= WEEK_GOAL ? 'هدف این هفته کامل شد! 🎉 (' + fa(n) + ' روز)' : fa(n) + ' از ' + fa(WEEK_GOAL) + ' روز — ' + fa(WEEK_GOAL - n) + ' روز دیگر';
   }
 
   /* ─────────── جعبه‌های لایتنر ─────────── */
@@ -85,8 +128,8 @@
     var b = F.bank(), counts = [0, 0, 0, 0, 0, 0];
     b.forEach(function (x) { counts[Math.min(5, x.box || 0)]++; });
     $('rvBoxes').innerHTML = counts.map(function (n, i) {
-      var bars = ''; for (var k = 0; k < Math.min(n, 12); k++) bars += '<i></i>';
-      return '<div class="box" style="--c:' + BOX_COLORS[i] + '"><div class="stack" aria-hidden="true">' + bars + '</div><b>' + fa(n) + '</b><small>' + BOX_NAMES[i] + '</small></div>';
+      var bars = ''; for (var k = 0; k < Math.min(n, 7); k++) bars += '<i style="--k:' + k + '"></i>';
+      return '<div class="box' + (n ? '' : ' empty-box') + '" style="--c:' + BOX_COLORS[i] + '"><div class="stack" aria-hidden="true">' + bars + '<span class="front">' + (i < 5 ? fa(i + 1) : '★') + '</span></div><b>' + fa(n) + '</b><small>' + BOX_NAMES[i] + '</small></div>';
     }).join('');
     var due = F.dueItems();
     $('rvPill').textContent = fa(due.length) + ' کارت امروز';
@@ -103,16 +146,40 @@
       due.forEach(function (x) { per[x.g] = (per[x.g] || 0) + 1; });
       body = '<div class="rv-start"><button type="button" class="big-btn" data-act="review">⏳ شروع مرور ۵ دقیقه‌ای</button>' +
         '<span class="fam-muted">' + fa(Math.min(SESSION_MAX, due.length)) + ' کارت در این نوبت' + (due.length > SESSION_MAX ? ' (بقیه برای نوبت بعد)' : '') + '</span></div>' +
-        '<div class="games-due" aria-label="کارت‌های امروز به تفکیک بازی">' + Object.keys(per).map(function (g) { var L = gameLabel(g); return '<span>' + L.icon + ' ' + esc(L.title) + ': ' + fa(per[g]) + '</span>'; }).join('') + '</div>';
+        (Object.keys(per).length > 1
+          ? '<div class="games-due" role="group" aria-label="مرور فقط یک بازی"><span class="gd-label">یا فقط کارت‌های یک بازی:</span>' + Object.keys(per).map(function (g) { var L = gameLabel(g); return '<button type="button" class="gd" data-act="review-g" data-g="' + esc(g) + '"><span aria-hidden="true">' + L.icon + '</span> ' + esc(L.title) + ' <b>' + fa(per[g]) + '</b></button>'; }).join('') + '</div>'
+          : '<div class="games-due" aria-label="کارت‌های امروز به تفکیک بازی">' + Object.keys(per).map(function (g) { var L = gameLabel(g); return '<span>' + L.icon + ' ' + esc(L.title) + ': ' + fa(per[g]) + '</span>'; }).join('') + '</div>');
     }
     $('rvBody').innerHTML = body;
+    renderForecast(b);
     renderMastered(b);
+  }
+  /* پیش‌بینی ۷ روز: امروز (با عقب‌افتاده‌ها) + شش روز بعد */
+  function forecast(b) {
+    var today = F.dayStr(), out = [];
+    for (var i = 0; i < 7; i++) {
+      var day = F.addDays(today, i);
+      out.push({ day: day, n: b.filter(function (x) { return (x.box || 0) < F.MASTER_BOX && (i === 0 ? (!x.due || x.due <= day) : x.due === day); }).length });
+    }
+    return out;
+  }
+  function renderForecast(b) {
+    var box = $('rvForecast'), active = b.filter(function (x) { return (x.box || 0) < F.MASTER_BOX; });
+    box.hidden = !active.length;
+    if (!active.length) return;
+    var fc = forecast(b), max = Math.max(1, Math.max.apply(null, fc.map(function (f) { return f.n; })));
+    var label = fc.map(function (f, i) { return (i === 0 ? 'امروز' : i === 1 ? 'فردا' : WEEK_NAMES[weekIdx(f.day)]) + ' ' + fa(f.n) + ' کارت'; }).join('، ');
+    $('fcBars').setAttribute('role', 'img');
+    $('fcBars').setAttribute('aria-label', 'پیش‌بینی مرور: ' + label);
+    $('fcBars').innerHTML = fc.map(function (f, i) {
+      return '<div class="fc-bar' + (i === 0 ? ' now' : '') + (f.n ? '' : ' zero') + '" style="--h:' + Math.round(100 * f.n / max) + '%;--i:' + i + '"><b>' + fa(f.n) + '</b><i></i><small>' + (i === 0 ? 'امروز' : i === 1 ? 'فردا' : '<span class="fc-l">' + WEEK_NAMES[weekIdx(f.day)] + '</span><span class="fc-s" aria-hidden="true">' + WEEK_SHORT[weekIdx(f.day)] + '</span>') + '</small></div>';
+    }).join('');
   }
   function renderMastered(b) {
     var m = b.filter(function (x) { return (x.box || 0) >= F.MASTER_BOX; });
     $('msPill').textContent = fa(m.length);
     $('msBody').innerHTML = m.length
-      ? '<div class="mastered">' + m.slice(-24).reverse().map(function (x) { var L = gameLabel(x.g); return '<div><span aria-hidden="true">' + L.icon + '</span> <b>' + esc(shownAnswer(x)) + '</b><br><span class="fam-muted">' + esc(x.q.length > 80 ? x.q.slice(0, 78) + '…' : x.q) + '</span></div>'; }).join('') + '</div>'
+      ? '<div class="mastered">' + m.slice(-24).reverse().map(function (x) { var L = gameLabel(x.g); return '<div><span class="ms-ic" aria-hidden="true">' + L.icon + '</span><b>' + esc(shownAnswer(x)) + '</b><span class="fam-muted ms-q">' + esc(x.q.length > 80 ? x.q.slice(0, 78) + '…' : x.q) + '</span><small class="ms-meta">' + esc(L.title) + (x.mastered ? ' · ' + esc(persianLong(x.mastered)) : '') + '</small></div>'; }).join('') + '</div>'
       : '<p class="fam-muted">کارتی که از هر پنج خانه بگذرد، این‌جا مثل یک گنج می‌درخشد.</p>';
   }
 
@@ -140,14 +207,16 @@
 
   /* ─────────── جلسهٔ مرور ─────────── */
   var S = null;
-  function startSession(early) {
+  function startSession(early, onlyGame) {
     var list = early
       ? F.bank().filter(function (x) { return (x.box || 0) < F.MASTER_BOX; }).sort(function (p, q) { return String(p.due).localeCompare(String(q.due)); })
       : F.dueItems();
+    if (onlyGame) list = list.filter(function (x) { return x.g === onlyGame; });
     list = list.slice(0, SESSION_MAX);
     if (!list.length) return;
-    S = { queue: list.slice(), total: list.length, idx: 0, left: SESSION_SECONDS, started: Date.now(), right: 0, wrong: 0, up: 0, mastered: 0, again: {}, moves: [], timer: null, timeUp: false, opener: document.activeElement };
+    S = { queue: list.slice(), total: list.length, idx: 0, left: SESSION_SECONDS, started: Date.now(), right: 0, wrong: 0, up: 0, combo: 0, bestCombo: 0, mastered: 0, again: {}, moves: [], timer: null, timeUp: false, opener: document.activeElement };
     $('rvStage').classList.add('on');
+    $('rvCombo').hidden = true;
     document.body.style.overflow = 'hidden';
     tick();
     S.timer = setInterval(tick, 1000);
@@ -211,8 +280,11 @@
     var x = cur.x, beforeBox = x.box || 0;
     if (!cur.second) {
       var res = F.grade(x.k, ok);
-      if (ok) { S.right++; S.up++; if (res && res.box >= F.MASTER_BOX) S.mastered++; }
-      else { S.wrong++; }
+      if (ok) { S.right++; S.up++; S.combo++; S.bestCombo = Math.max(S.bestCombo, S.combo); if (res && res.box >= F.MASTER_BOX) S.mastered++; }
+      else { S.wrong++; S.combo = 0; }
+      var cb = $('rvCombo');
+      cb.hidden = S.combo < 2;
+      if (S.combo >= 2) { cb.textContent = '🔥 ' + fa(S.combo) + ' درستِ پشت‌سرهم'; cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
       S.moves.push({ q: x.q, a: x.a, shown: shownAnswer(x), ok: ok, from: beforeBox, to: res ? res.box : 0, g: x.g });
       if (!ok && !S.again[x.k]) { S.again[x.k] = 1; S.queue.push(x); S.total++; }
     }
@@ -259,6 +331,8 @@
       '<p class="fam-muted">' + (name ? esc(name) + ' جان، ' : '') + 'مرور کوتاهِ هر روز، از یک جلسهٔ طولانی در هفته اثر بیشتری دارد.</p>' +
       '<div class="rv-stats"><div><b>' + fa(S.right) + '</b><small>درست</small></div><div><b>' + fa(S.wrong) + '</b><small>برگشت به خانهٔ ۱</small></div><div><b>' + fa(S.mastered) + '</b><small>یاد گرفته‌شده</small></div></div>' +
       (S.moves.length ? '<ul class="rv-moves">' + S.moves.map(function (m) { return '<li>' + (m.ok ? '⬆️' : '↩️') + ' <b>' + esc(m.shown) + '</b> — ' + esc(m.q.length > 70 ? m.q.slice(0, 68) + '…' : m.q) + '</li>'; }).join('') + '</ul>' : '') +
+      (S.bestCombo >= 3 ? '<p class="rv-best">🔥 بهترین زنجیره: ' + fa(S.bestCombo) + ' جواب درستِ پشت‌سرهم</p>' : '') +
+      (function () { var t = forecast(F.bank())[1].n; return t ? '<p class="fam-muted">فردا ' + fa(t) + ' کارت برای مرور برمی‌گردد. منتظرت هستم!</p>' : ''; })() +
       (r.newly ? '<div class="dc-stamp on fresh" style="display:block"><span class="seal">مهر<br>امروز</span><p><b>چالش امروز کامل شد!</b></p></div>' : '') +
       '<button type="button" class="big-btn" data-act="close">بازگشت به صفحهٔ مرور</button></div>';
     $('rvCard').innerHTML = html;
@@ -297,6 +371,7 @@
     var act = t.getAttribute('data-act');
     if (act === 'review') { if (F.dueItems().length) startSession(false); else { var el = $('review'); if (el) el.scrollIntoView(); } }
     else if (act === 'early') startSession(true);
+    else if (act === 'review-g') startSession(false, t.getAttribute('data-g'));
     else if (act === 'next') nextCard();
     else if (act === 'close') closeSession();
     else if (act === 'clear') { if (S && S.pad) S.pad.clear(); }
@@ -326,6 +401,7 @@
   function refreshAll() { renderDaily(false); renderBoxes(); greet(); }
 
   $('mrDate').textContent = persianDate();
+  $('mrTipText').textContent = TIPS[Math.floor(Date.now() / 864e5) % TIPS.length];
   face($('mrFace'), 'wise');
   refreshAll();
   if (location.hash === '#review' && F.dueItems().length) { /* فقط اسکرول؛ شروع با کلیک کاربر */ var rv = $('review'); if (rv) setTimeout(function () { rv.scrollIntoView(); }, 200); }

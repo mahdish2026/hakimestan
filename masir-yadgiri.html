@@ -417,6 +417,181 @@ html[data-theme="night"] .my-stamp { color: #fca5a5; border-color: #fca5a5; back
 }
 @media print { .my-cert-list li { break-inside: avoid; } }
 
+/* ── نسخهٔ حرفه‌ای: جادهٔ سال، نقشهٔ روزها، گذرنامهٔ دفترچه‌ای و مهرهای جوهری ── */
+.section-tab { transition: background .2s, transform .15s; }
+.section-tab:hover { transform: translateY(-1px); }
+/* جادهٔ سال تحصیلی */
+.yr, .hm { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 16px 18px 18px; box-shadow: var(--shadow); margin-bottom: 18px; }
+.yr-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.yr-head .my-h2 { margin: 0; }
+.yr-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.yr-chip { padding: 3px 12px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--line); font-size: .82rem; font-weight: 700; color: var(--muted); }
+.yr-chip b { color: var(--primary); font-size: .95rem; }
+html[data-theme="night"] .yr-chip b { color: var(--primary-2); }
+.yr-chip.gold { background: var(--gold-soft); border-color: var(--gold); }
+.yr-road { position: relative; height: 132px; margin: 8px 26px 0; }
+.yr-track { position: absolute; inset-inline: -14px; top: 62px; height: 26px; border-radius: 999px; background: #3f4a5e; box-shadow: inset 0 -3px 0 rgba(0,0,0,.25), 0 6px 14px -8px rgba(0,0,0,.5); overflow: hidden; }
+.yr-track::before { content: ""; position: absolute; inset-inline: 10px; top: 11px; height: 4px; background: repeating-linear-gradient(90deg, #fde68a 0 18px, transparent 18px 34px); opacity: .8; }
+.yr-done { position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--x) + 14px); background: linear-gradient(270deg, rgba(34,197,94,.55), rgba(250,204,21,.55)); animation: yrFill 2.2s cubic-bezier(.3,.7,.3,1) both; }
+@keyframes yrFill { from { width: 0; } }
+.yr-ms { position: absolute; top: 60px; inset-inline-start: var(--x); transform: translateX(50%); display: grid; justify-items: center; gap: 0; z-index: 1; pointer-events: none; }
+.yr-ms i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 900; background: var(--surface); border: 3px solid #94a3b8; color: var(--muted); box-shadow: 0 3px 8px -3px rgba(0,0,0,.4); }
+.yr-ms small { font-size: .74rem; font-weight: 800; color: var(--muted); white-space: nowrap; margin-top: 2px; }
+.yr-ms.low small { margin-top: 20px; }
+.yr-ms.low small::before { content: ""; position: absolute; top: 30px; left: 50%; width: 1px; height: 18px; background: var(--line); }
+.yr-ms.past i { border-color: #22c55e; color: #15803d; }
+.yr-ms.done i { background: #22c55e; border-color: #15803d; color: #fff; }
+.yr-ms.now i { border-color: var(--gold); background: var(--gold); color: var(--gold-ink); box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 35%, transparent); animation: yrPing 2s ease-in-out infinite; }
+.yr-ms.now small { color: var(--ink); }
+@keyframes yrPing { 50% { box-shadow: 0 0 0 11px color-mix(in srgb, var(--gold) 0%, transparent); } }
+.yr-finish { position: absolute; inset-inline-end: -30px; top: 56px; font-size: 1.7rem; line-height: 1; }
+.yr-van { position: absolute; top: 10px; inset-inline-start: var(--x); width: 96px; transform: translateX(50%); z-index: 2; pointer-events: none; animation: yrDrive 2.2s cubic-bezier(.3,.7,.3,1) both; }
+.yr-van svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); }
+.yr-van-body { animation: yrBob .5s ease-in-out infinite alternate; }
+.yr-wh { animation: yrSpin .45s linear 5; }
+@keyframes yrDrive { from { inset-inline-start: 0; } }
+@keyframes yrBob { to { transform: translateY(-1.5px); } }
+@keyframes yrSpin { to { transform: rotate(360deg); } }
+/* نقشهٔ روزها */
+.hm .my-h2 { margin-top: 0; }
+.hm-scroll { overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.hm-grid { display: grid; grid-template-columns: 22px repeat(var(--cols), 16px); grid-template-rows: 20px repeat(7, 16px); gap: 3px; width: max-content; margin-inline: auto; }
+.hm-m { grid-row: 1; font-size: .7rem; font-weight: 800; color: var(--muted); white-space: nowrap; align-self: end; }
+.hm-w { grid-column: 1; font-size: .66rem; font-weight: 800; color: var(--muted); align-self: center; text-align: center; }
+.hm-d { display: block; width: 16px; height: 16px; border-radius: 4px; background: var(--surface-soft); border: 1px solid var(--line); }
+.hm-d.l1 { background: #a7f3d0; border-color: #6ee7b7; }
+.hm-d.l2 { background: #34d399; border-color: #10b981; }
+.hm-d.l3 { background: #059669; border-color: #047857; }
+.hm-d.l4 { background: #065f46; border-color: #064e3b; }
+.hm-d.fut { background: transparent; border-style: dashed; opacity: .5; }
+.hm-d.st { box-shadow: inset 0 0 0 2px var(--gold); }
+.hm-d.today { outline: 2px solid var(--primary); outline-offset: 1px; }
+html[data-theme="night"] .hm-d.l1 { background: #134e4a; border-color: #115e59; }
+html[data-theme="night"] .hm-d.l2 { background: #0f766e; border-color: #14b8a6; }
+html[data-theme="night"] .hm-d.l3 { background: #14b8a6; border-color: #5eead4; }
+html[data-theme="night"] .hm-d.l4 { background: #5eead4; border-color: #99f6e4; }
+.hm-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.hm-legend { display: flex; align-items: center; gap: 4px; font-size: .72rem; color: var(--muted); font-weight: 700; }
+.hm-legend .hm-d { width: 13px; height: 13px; }
+.hm-legend span + .hm-d.st { margin-inline-start: 10px; }
+.hm-link { font-size: .84rem; font-weight: 800; color: var(--primary); text-decoration: none; padding: 6px 12px; border-radius: 12px; background: var(--primary-soft); min-height: 40px; display: inline-flex; align-items: center; }
+html[data-theme="night"] .hm-link { color: var(--primary-2); }
+.hm-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+.hm-stats div { text-align: center; padding: 8px; border-radius: 14px; background: var(--surface-soft); }
+.hm-stats b { display: block; font-size: 1.35rem; color: var(--primary); line-height: 1.4; }
+html[data-theme="night"] .hm-stats b { color: #fcd34d; }
+.hm-stats small { color: var(--muted); font-size: .76rem; font-weight: 700; }
+/* کارت ماه */
+.my-timeline .month-card { animation: myRise .5s calc(var(--i) * 60ms) cubic-bezier(.2,.8,.2,1) both; transition: transform .2s, box-shadow .2s; }
+.my-timeline .month-card:hover { transform: translateY(-3px); }
+.my-timeline .month-card.is-past:not(.checked) { opacity: .88; }
+@keyframes myRise { from { opacity: 0; transform: translateY(14px); } }
+.my-mprog { display: flex; align-items: center; gap: 8px; }
+.my-mbar { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--line); overflow: hidden; }
+.my-mbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(270deg, var(--mc), color-mix(in srgb, var(--mc) 50%, #fde68a)); }
+.my-mprog small { font-size: .76rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+/* گذرنامه: صفحهٔ مشخصات */
+.pp-tools { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.pp-book { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; margin-bottom: 22px; }
+.pp-id { position: relative; overflow: hidden; border-radius: 22px; padding: 16px 18px 12px; color: #1e2a4a; border: 1px solid #c9b88a;
+  background: repeating-radial-gradient(circle at 18% 30%, rgba(30,58,138,.05) 0 2px, transparent 2px 9px), repeating-linear-gradient(115deg, rgba(180,83,9,.05) 0 1px, transparent 1px 7px), linear-gradient(135deg, #fffaf0, #f3ead2);
+  box-shadow: 0 18px 38px -22px rgba(30,42,74,.55); }
+.pp-id::before { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 10px; background: linear-gradient(90deg, rgba(0,0,0,.12), transparent); pointer-events: none; }
+.pp-id-top { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 2px solid #c9a24a; }
+.pp-id-top b { display: block; font-size: 1.12rem; color: #1e3a8a; }
+.pp-id-top small { display: block; font-size: .7rem; letter-spacing: .14em; color: #8a6a1f; font-weight: 800; }
+.pp-emb { width: 48px; height: 48px; flex: none; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 30% 28%, #fff1c7, #d9a441); box-shadow: 0 0 0 2px #c9a24a; }
+.pp-emb svg { width: 118%; height: 118%; margin: -4% 0 0 -9%; }
+.pp-id-body { display: grid; grid-template-columns: 112px 1fr; gap: 16px; margin-top: 12px; align-items: start; }
+.pp-photo { position: relative; border-radius: 10px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 6px 14px -6px rgba(0,0,0,.45); aspect-ratio: 5 / 6; }
+.pp-photo svg { display: block; width: 100%; height: 100%; }
+.pp-holo { position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.55) 45%, rgba(167,139,250,.25) 52%, transparent 62%); background-size: 260% 100%; animation: ppHolo 4.5s ease-in-out infinite; mix-blend-mode: screen; pointer-events: none; }
+@keyframes ppHolo { 0%, 30% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+.pp-fields { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+.pp-fields div { border-bottom: 1px dashed #d6c79d; padding-bottom: 2px; min-width: 0; }
+.pp-fields dt { font-size: .68rem; font-weight: 800; color: #8a6a1f; }
+.pp-fields dd { margin: 0; font-weight: 900; font-size: .95rem; color: #142038; overflow-wrap: anywhere; }
+.pp-fields dd b { color: #b91c1c; }
+.pp-mono, .pp-mrz { font-family: ui-monospace, 'Courier New', monospace; }
+.pp-mrz { margin-top: 12px; padding: 6px 8px; border-radius: 8px; background: rgba(255,255,255,.55); font-size: .7rem; letter-spacing: .12em; line-height: 1.6; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: clip; text-align: left; }
+.pp-rings { border-radius: 22px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.pp-rings h3 { margin: 0 0 8px; font-size: 1rem; }
+.pp-ring-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
+.pp-ring { display: grid; justify-items: center; text-align: center; gap: 0; }
+.pp-ring-svg { position: relative; display: grid; place-items: center; color: var(--ink); }
+.pp-ring-svg i { position: absolute; font-style: normal; font-size: 1.4rem; }
+.pp-ring-fg { animation: ppRing 1.4s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes ppRing { from { stroke-dashoffset: var(--c); } }
+.pp-ring b { font-size: .74rem; line-height: 1.5; }
+.pp-ring small { font-size: .7rem; color: var(--muted); font-weight: 700; }
+/* نشان‌ها */
+.md-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 22px; }
+.md-row .md { flex: 0 1 158px; }
+.md { position: relative; display: grid; justify-items: center; text-align: center; gap: 2px; padding: 12px 10px; border-radius: 18px; background: var(--surface); border: 1px dashed var(--line); }
+.md b { font-size: .84rem; line-height: 1.6; }
+.md small { font-size: .72rem; color: var(--muted); line-height: 1.6; }
+.md-medal { position: relative; width: 64px; height: 76px; display: block; }
+.md-rib { position: absolute; top: 0; left: 50%; width: 34px; height: 34px; transform: translateX(-50%); background: linear-gradient(90deg, #94a3b8 0 33%, #cbd5e1 33% 66%, #94a3b8 66%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
+.md-coin { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; background: radial-gradient(circle at 35% 30%, #f1f5f9, #94a3b8); box-shadow: inset 0 0 0 3px rgba(255,255,255,.5), 0 4px 8px -4px rgba(0,0,0,.5); filter: grayscale(1); opacity: .7; }
+.md.on { border-style: solid; border-color: var(--gold); background: linear-gradient(180deg, var(--gold-soft), var(--surface)); animation: mdIn .6s var(--d) cubic-bezier(.2,1.4,.4,1) both; }
+.md.on .md-rib { background: linear-gradient(90deg, #1e3a8a 0 33%, #dc2626 33% 66%, #1e3a8a 66%); }
+.md.on .md-coin { filter: none; opacity: 1; background: radial-gradient(circle at 35% 30%, #fff7c2, #f5c04a 55%, #b7791f); box-shadow: inset 0 0 0 3px #fde68a, 0 0 0 2px #b7791f, 0 6px 14px -4px rgba(183,121,31,.7); }
+@keyframes mdIn { from { opacity: 0; transform: scale(.7) rotate(-6deg); } }
+/* صفحه‌های مهر */
+.pp-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 16px; }
+.pp-page { position: relative; border-radius: 20px; padding: 12px 14px 16px; color: #1e2a4a; border: 1px solid #d9c99c;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.6), transparent 70%), repeating-linear-gradient(0deg, rgba(30,58,138,.035) 0 1px, transparent 1px 22px), linear-gradient(160deg, #fffbf1, #f4ecd6);
+  box-shadow: 0 16px 30px -22px rgba(30,42,74,.6); }
+.pp-page::after { content: "حکیمستان"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 3.4rem; font-weight: 900; color: rgba(30,58,138,.04); pointer-events: none; transform: rotate(-18deg); }
+.pp-page-h { display: flex; align-items: center; gap: 8px; padding-bottom: 6px; margin-bottom: 10px; border-bottom: 2px dotted color-mix(in srgb, var(--ink) 45%, transparent); }
+.pp-page-h h3 { margin: 0; font-size: 1rem; color: var(--ink); }
+.pp-page-h small { font-weight: 800; color: #6b5a2e; }
+.pp-pno { margin-inline-start: auto; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 900; background: rgba(0,0,0,.06); color: #6b5a2e; }
+.pp-stamps { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px 10px; }
+.pps { display: grid; justify-items: center; gap: 6px; text-decoration: none; color: inherit; position: relative; padding: 6px 2px; border-radius: 16px; transition: background .2s; }
+.pps:hover { background: rgba(0,0,0,.035); }
+.pps-seal { width: 124px; height: 124px; display: grid; place-content: center; justify-items: center; text-align: center; gap: 0; padding: 10px; border-radius: 50%; position: relative; }
+.pps-ic { font-size: 1.6rem; line-height: 1.2; }
+.pps-seal b { font-size: .8rem; line-height: 1.45; font-weight: 900; }
+.pps-seal small { font-size: .64rem; font-weight: 800; }
+.pps-stars { font-size: .78rem; letter-spacing: 1px; line-height: 1; }
+.pps.on .pps-seal { color: var(--ink); border: 3px solid var(--ink); box-shadow: inset 0 0 0 4px #fbf6e6, inset 0 0 0 6px var(--ink); background: radial-gradient(circle, color-mix(in srgb, var(--ink) 9%, transparent), transparent 72%); transform: rotate(var(--r)); opacity: .9; mix-blend-mode: multiply; animation: ppPress .55s var(--d) cubic-bezier(.2,1.5,.4,1) both; }
+.pps.on.sh1 .pps-seal { border-radius: 14px; width: 136px; height: 108px; }
+.pps.on.sh2 .pps-seal { border-radius: 50% / 42%; width: 140px; height: 112px; }
+.pps.on .pps-seal::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at 20% 80%, #fbf6e6 0 3px, transparent 4px), radial-gradient(circle at 78% 18%, #fbf6e6 0 2px, transparent 3px), radial-gradient(circle at 62% 92%, #fbf6e6 0 2px, transparent 3px); }
+@keyframes ppPress { 0% { opacity: 0; transform: scale(1.9) rotate(calc(var(--r) - 14deg)); } 60% { opacity: .95; transform: scale(.93) rotate(var(--r)); } 100% { transform: scale(1) rotate(var(--r)); } }
+.pps-cap { font-size: .72rem; font-weight: 700; color: #4b5b78; text-align: center; line-height: 1.6; display: grid; }
+.pps-cap em { font-style: normal; font-weight: 900; color: var(--ink); }
+.pps.off .pps-seal { border: 2px dashed #c4b48a; color: #8b7d5c; background: rgba(255,255,255,.35); }
+.pps.off .pps-ic { filter: grayscale(1); opacity: .55; }
+.pps.off:hover .pps-seal { border-color: var(--ink); color: var(--ink); }
+.pps.hint .pps-seal { border-color: #d97706; border-style: solid; animation: ppHint 2.4s ease-in-out infinite; }
+@keyframes ppHint { 50% { box-shadow: 0 0 0 8px rgba(217,119,6,.18); } }
+.pps-tag { position: absolute; top: -2px; z-index: 2; padding: 1px 10px; border-radius: 999px; font-size: .68rem; font-weight: 900; background: #d97706; color: #fff; }
+html[data-theme="night"] .pp-page, html[data-theme="night"] .pp-id { filter: none; }
+html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--ink); }
+@media (max-width: 860px) { .pp-book { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .yr-road { height: 132px; margin-inline: 18px; }
+  .yr-van { width: 72px; top: 28px; }
+  .yr-ms i { width: 24px; height: 24px; font-size: .68rem; border-width: 2px; }
+  .yr-ms small { font-size: .62rem; }
+  .yr-ms.low small { margin-top: 16px; }
+  .yr-ms { top: 62px; }
+  .hm-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .pp-id-body { grid-template-columns: 84px 1fr; gap: 10px; }
+  .pp-fields { grid-template-columns: 1fr; }
+  .pp-stamps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pps-seal { width: 112px; height: 112px; }
+  .pps.on.sh1 .pps-seal, .pps.on.sh2 .pps-seal { width: 120px; height: 100px; }
+  .md-row .md { flex-basis: calc(50% - 6px); }
+}
+@media print {
+  .pp-id, .pp-page, .pp-rings, .md { break-inside: avoid; box-shadow: none !important; }
+  .pps.on .pps-seal, .md.on, .pp-ring-fg { animation: none !important; }
+  .yr, .hm { break-inside: avoid; box-shadow: none; }
+}
+
 /* احترام به تنظیم «کاهش حرکت» سیستم‌عامل */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -512,6 +687,7 @@ html[data-theme="night"] .my-stamp { color: #fca5a5; border-color: #fca5a5; back
 <script src="hakim-core.js"></script>
 <script src="js/hakim-companion.js"></script>
 <script src="js/hakim-worlds.js"></script>
+<script src="js/hakim-family.js"></script>
 <script>
 (function () {
   'use strict';
@@ -677,6 +853,8 @@ html[data-theme="night"] .my-stamp { color: #fca5a5; border-color: #fca5a5; back
   })();
 
   let currentView = 'roadmap';
+  /* نام سراسری حکیمستان (همان نامی که بازی‌ها می‌پرسند) بر نام قدیمی این صفحه مقدم است */
+  (function () { const gn = globalName(); if (gn) state.name = gn.slice(0, 36); })();
 
   function saveState() {
     try {
@@ -703,7 +881,8 @@ html[data-theme="night"] .my-stamp { color: #fca5a5; border-color: #fca5a5; back
   }
 
   function scanProgress() {
-    const stamped = GAMES.map((g) => ({ ...g, active: isGameVisited(g) }));
+    const stats = gameStats();
+    const stamped = GAMES.map((g) => ({ ...g, st: stats[g.id] || null, active: isGameVisited(g) || !!stats[g.id] }));
     const activeCount = stamped.filter((g) => g.active).length;
     const mathCount = stamped.filter((g) => g.cat === 'ریاضی پنجم' && g.active).length;
     const monthsDone = Object.values(state.checkedMonths).filter(Boolean).length;
@@ -746,6 +925,234 @@ html[data-theme="night"] .my-stamp { color: #fca5a5; border-color: #fca5a5; back
     } catch (e) { return -1; }
   }
 
+  /* ───── داده‌های مشترک حکیم: جلسه‌ها، مهرهای چالش روزانه و نام سراسری دانش‌آموز ───── */
+  const FAM = window.HakimFamily || null;
+  const DEFAULT_NAME = 'پژوهشگر حکیمستان';
+  function globalName() { try { return (window.HakimStudent && window.HakimStudent.name('')) || ''; } catch (e) { return ''; } }
+  function dayStr(d) { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); }
+  function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  const WEEK_IDX = (d) => (d.getDay() + 1) % 7; // شنبه = ۰
+  const SHORT_MONTH = ['مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند', 'فروردین', 'اردیبهشت'];
+  function pParts(d) {
+    try {
+      const f = new Intl.DateTimeFormat('en-US-u-ca-persian', { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(d);
+      const g = (t) => parseInt((f.find((p) => p.type === t) || {}).value, 10) || 0;
+      return { y: g('year'), m: g('month'), d: g('day') };
+    } catch (e) { return { y: 0, m: 0, d: 0 }; }
+  }
+  function faDate(day, opt) { try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', opt || { day: 'numeric', month: 'long' }).format(new Date(day + 'T12:00:00')); } catch (e) { return fa(day); } }
+
+  /* سال تحصیلی: از ۱ مهر تا پایان اردیبهشت (بازهٔ میلادی با تقویم شمسی مرورگر پیدا می‌شود) */
+  let SY = null;
+  function schoolYear() {
+    if (SY) return SY;
+    const today = new Date(); today.setHours(12, 0, 0, 0);
+    let start = null;
+    for (let i = 0; i < 400; i++) { const d = addDays(today, -i), p = pParts(d); if (p.m === 7 && p.d === 1) { start = d; break; } }
+    if (!start) return null;
+    let end = null; const monthStarts = [0];
+    for (let i = 1; i < 270; i++) {
+      const p = pParts(addDays(start, i));
+      if (p.d === 1) { if (p.m === 3) { end = addDays(start, i); break; } monthStarts.push(i); }
+    }
+    if (!end) return null;
+    const total = Math.round((end - start) / 864e5), elapsed = Math.round((today - start) / 864e5);
+    SY = { start, end, today, total, elapsed: Math.max(0, Math.min(total, elapsed)), frac: Math.max(0, Math.min(1, (elapsed + 0.5) / total)), monthStarts, over: elapsed >= total };
+    return SY;
+  }
+
+  function gameStats() {
+    const out = {};
+    if (!FAM) return out;
+    FAM.sessions().forEach((s) => {
+      const o = out[s.g] || (out[s.g] = { n: 0, stars: 0, first: '', last: '', sec: 0 });
+      o.n++; o.stars = Math.max(o.stars, Math.min(3, s.stars)); o.sec += s.dur;
+      if (s.day) { if (!o.first || s.day < o.first) o.first = s.day; if (!o.last || s.day > o.last) o.last = s.day; }
+    });
+    return out;
+  }
+
+  const VAN_SVG = `<svg viewBox="0 0 120 70" aria-hidden="true" focusable="false">
+    <ellipse cx="60" cy="64" rx="50" ry="4" fill="rgba(0,0,0,.18)"/>
+    <g transform="translate(120 0) scale(-1 1)">
+    <g class="yr-van-body">
+      <path d="M8 46V28c0-8 5-14 14-14h46c6 0 10 2 14 6l16 14c6 1 14 4 14 12v4c0 3-2 5-5 5H13c-3 0-5-2-5-5z" fill="#fcd34d" stroke="#92400e" stroke-width="2.5"/>
+      <path d="M8 40h103" stroke="#f59e0b" stroke-width="5"/>
+      <path d="M71 20h7c3 0 5 1 7 3l11 11H71z" fill="#bae6fd" stroke="#0c4a6e" stroke-width="2"/>
+      <rect x="18" y="20" width="20" height="14" rx="3" fill="#bae6fd" stroke="#0c4a6e" stroke-width="2"/>
+      <rect x="43" y="20" width="21" height="14" rx="3" fill="#bae6fd" stroke="#0c4a6e" stroke-width="2"/>
+      <circle cx="28" cy="28" r="4.5" fill="#7c2d12"/><path d="M24 34c1-4 7-4 8 0z" fill="#1d4ed8"/>
+      <circle cx="53" cy="28" r="4.5" fill="#fde68a" stroke="#7c2d12"/><path d="M48 25c2-4 8-4 10 0z" fill="#6d28d9"/>
+      <rect x="104" y="40" width="7" height="5" rx="2" fill="#fff7c2"/>
+    </g>
+    <g class="yr-wh" style="transform-origin:28px 56px"><circle cx="28" cy="56" r="8" fill="#1f2937"/><circle cx="28" cy="56" r="3.5" fill="#e5e7eb"/><path d="M28 49v14M21 56h14" stroke="#9ca3af" stroke-width="1.5"/></g>
+    <g class="yr-wh" style="transform-origin:92px 56px"><circle cx="92" cy="56" r="8" fill="#1f2937"/><circle cx="92" cy="56" r="3.5" fill="#e5e7eb"/><path d="M92 49v14M85 56h14" stroke="#9ca3af" stroke-width="1.5"/></g>
+    </g>
+    <text class="yr-van-txt" x="42" y="51" font-size="8" font-weight="900" fill="#7c2d12" font-family="Vazirmatn,sans-serif">حکیمستان</text>
+  </svg>`;
+
+  function yearRoad(prog) {
+    const sy = schoolYear();
+    if (!sy) return '';
+    const pct = Math.round(sy.frac * 100), left = sy.total - sy.elapsed;
+    const curIdx = currentMonthIndex();
+    const ms = sy.monthStarts.slice(0, 8).map((off, i) => {
+      const cls = i < curIdx || sy.over ? 'past' : i === curIdx ? 'now' : '';
+      const done = Boolean(state.checkedMonths[MONTHS[i] && MONTHS[i].id]);
+      return `<span class="yr-ms ${cls} ${done ? 'done' : ''} ${i % 2 ? 'low' : ''}" style="--x:${(100 * off / sy.total).toFixed(2)}%"><i aria-hidden="true">${done ? '✓' : fa(i + 1)}</i><small>${SHORT_MONTH[i]}</small></span>`;
+    }).join('');
+    return `<section class="yr" aria-labelledby="yrTitle">
+      <div class="yr-head">
+        <h2 class="my-h2" id="yrTitle">🚐 جادهٔ سال تحصیلی <small>از ۱ مهر تا جشن پایان سال</small></h2>
+        <div class="yr-chips">
+          <span class="yr-chip"><b>${fa(pct)}٪</b> از سال گذشته</span>
+          <span class="yr-chip">${sy.over ? 'سال تحصیلی تمام شد؛ تابستانت خوش! ☀️' : `<b>${fa(left)}</b> روز تا جشن پایان سال`}</span>
+          <span class="yr-chip gold"><b>${fa(prog.activeCount)}</b> مهر در گذرنامه</span>
+        </div>
+      </div>
+      <div class="yr-road" role="img" aria-label="ون حکیمستان ${fa(pct)} درصد از جادهٔ سال تحصیلی را رفته است${curIdx >= 0 ? '؛ الان ' + MONTHS[curIdx].month + ' است' : ''}.">
+        <div class="yr-track" aria-hidden="true"><i class="yr-done" style="--x:${pct}%"></i></div>
+        ${ms}
+        <span class="yr-finish" aria-hidden="true">🎓</span>
+        <span class="yr-van" style="--x:${pct}%" aria-hidden="true">${VAN_SVG}</span>
+      </div>
+    </section>`;
+  }
+
+  function heatmap() {
+    const sy = schoolYear();
+    if (!sy || !FAM) return '';
+    const per = {}, stamps = FAM.activeDays();
+    let secs = 0, sessN = 0;
+    FAM.sessions().forEach((s) => { if (!s.day) return; per[s.day] = (per[s.day] || 0) + 1; });
+    const startStr = dayStr(sy.start), endStr = dayStr(sy.end), todayStr = dayStr(sy.today);
+    FAM.sessions().forEach((s) => { if (s.day >= startStr && s.day < endStr) { sessN++; secs += s.dur; } });
+    const gridStart = addDays(sy.start, -WEEK_IDX(sy.start));
+    const totalDays = Math.round((sy.end - gridStart) / 864e5);
+    const cols = Math.ceil(totalDays / 7);
+    let cells = '', labels = '', activeDays = 0, stampDays = 0;
+    for (let i = 0; i < cols * 7; i++) {
+      const d = addDays(gridStart, i), ds = dayStr(d), c = Math.floor(i / 7) + 2, r = (i % 7) + 2;
+      if (ds < startStr || ds >= endStr) continue;
+      const n = per[ds] || 0, st = !!stamps[ds], fut = ds > todayStr;
+      if (n || st) activeDays++;
+      if (st) stampDays++;
+      const lv = fut ? 'fut' : n >= 6 ? 'l4' : n >= 4 ? 'l3' : n >= 2 ? 'l2' : n >= 1 ? 'l1' : 'l0';
+      const p = pParts(d);
+      if (p.d === 1) labels += `<span class="hm-m" style="grid-column:${c} / span 3">${SHORT_MONTH[(p.m + 5) % 12] || ''}</span>`;
+      cells += `<span class="hm-d ${lv}${st ? ' st' : ''}${ds === todayStr ? ' today' : ''}" style="grid-column:${c};grid-row:${r}" title="${esc(faDate(ds, { weekday: 'long', day: 'numeric', month: 'long' }))}: ${n ? fa(n) + ' جلسه' : fut ? 'در راه' : 'استراحت'}${st ? ' · مهر طلایی' : ''}"></span>`;
+    }
+    const wk = ['ش', '', 'د', '', 'چ', '', 'ج'].map((w, i) => w ? `<span class="hm-w" style="grid-row:${i + 2}">${w}</span>` : '').join('');
+    const s = FAM.streak();
+    return `<section class="hm" aria-labelledby="hmTitle">
+      <h2 class="my-h2" id="hmTitle">🌡️ نقشهٔ روزهای یادگیری امسال <small>هر خانه یک روز؛ هرچه پررنگ‌تر، بازی و تمرین بیشتر</small></h2>
+      <div class="hm-scroll"><div class="hm-grid" style="--cols:${cols}" role="img" aria-label="از ابتدای مهر ${fa(activeDays)} روز فعال، ${fa(sessN)} جلسهٔ بازی و ${fa(stampDays)} مهر طلایی چالش روزانه">${labels}${wk}${cells}</div></div>
+      <div class="hm-foot">
+        <div class="hm-legend" aria-hidden="true"><span>کم</span><i class="hm-d l0"></i><i class="hm-d l1"></i><i class="hm-d l2"></i><i class="hm-d l3"></i><i class="hm-d l4"></i><span>زیاد</span><i class="hm-d l1 st"></i><span>مهر طلایی</span></div>
+        <a class="hm-link" href="morur.html">🧠 چالش امروز و مرور هوشمند ←</a>
+      </div>
+      <div class="hm-stats">
+        <div><b>${fa(activeDays)}</b><small>روز فعال امسال</small></div>
+        <div><b>${fa(sessN)}</b><small>جلسهٔ بازی و تمرین</small></div>
+        <div><b>${fa(Math.round(secs / 60))}</b><small>دقیقه یادگیری</small></div>
+        <div><b>${fa(s.best)}</b><small>رکورد روزهای پیاپی</small></div>
+      </div>
+    </section>`;
+  }
+
+  /* ───── گذرنامه ───── */
+  const CAT_INK = { 'ریاضی پنجم': '#b91c1c', 'فارسی و نگارش': '#1d4ed8', 'قرآن و هدیه‌های آسمان': '#047857', 'علوم تجربی': '#7e22ce', 'مطالعات اجتماعی': '#c2410c', 'هوش و رقابت': '#0e7490' };
+  const CAT_SHAPE = { 'ریاضی پنجم': 0, 'فارسی و نگارش': 1, 'قرآن و هدیه‌های آسمان': 2, 'علوم تجربی': 0, 'مطالعات اجتماعی': 1, 'هوش و رقابت': 2 };
+  function hashOf(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+  const shortT = (g) => g.title.replace(/\s*\(.*\)$/, '');
+  const BOY_SVG = `<svg viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+    <rect width="100" height="120" fill="#dbeafe"/><path d="M0 120V108c0-14 14-22 30-24h40c16 2 30 10 30 24v12z" fill="#1e40af"/>
+    <path d="M38 84l12 14 12-14z" fill="#fff"/><path d="M47 86h6l-1 10h-4z" fill="#1e3a8a"/>
+    <rect x="42" y="70" width="16" height="16" rx="6" fill="#e8b48a"/>
+    <ellipse cx="50" cy="52" rx="23" ry="26" fill="#f2c39b"/>
+    <ellipse cx="27" cy="54" rx="4" ry="6" fill="#e8b48a"/><ellipse cx="73" cy="54" rx="4" ry="6" fill="#e8b48a"/>
+    <path d="M26 46c0-17 11-25 25-25 15 0 24 9 24 24-5-6-12-9-20-9-10 0-17-2-21-6-2 6-5 11-8 16z" fill="#1f2937"/>
+    <ellipse cx="41" cy="55" rx="3" ry="3.6" fill="#1f2937"/><ellipse cx="59" cy="55" rx="3" ry="3.6" fill="#1f2937"/>
+    <path d="M36 47q5-3 10 0M54 47q5-3 10 0" stroke="#1f2937" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M42 66q8 7 16 0" stroke="#9a3412" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="36" cy="63" r="3.5" fill="#fca5a5" opacity=".5"/><circle cx="64" cy="63" r="3.5" fill="#fca5a5" opacity=".5"/>
+  </svg>`;
+  function ring(pct, color, size) {
+    const r = 26, c = 2 * Math.PI * r;
+    return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="7"/><circle class="pp-ring-fg" cx="32" cy="32" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - pct / 100)).toFixed(1)}" style="--c:${c.toFixed(1)}" transform="rotate(-90 32 32)"/></svg>`;
+  }
+  function passportView(prog, unlockedBadges, nextGame) {
+    const cats = [...new Set(prog.stamped.map((g) => g.cat))];
+    const firsts = prog.stamped.map((g) => g.st && g.st.first).filter(Boolean).sort();
+    const issue = firsts[0] || dayStr(new Date());
+    const realName = state.name && state.name !== DEFAULT_NAME;
+    const pno = 'HK5-' + String(hashOf((realName ? state.name : 'hakim') + '|' + issue) % 1000000).padStart(6, '0');
+    const mrz1 = ('P<HKM<HAKIMESTAN<<GRADE<FIVE<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
+    const mrz2 = (pno.replace('-', '') + '<<STAMPS<' + String(prog.activeCount).padStart(2, '0') + '<OF<25<<MEDALS<' + unlockedBadges + '<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
+    let k = 0;
+    return `
+      <div class="pp-tools no-print"><button type="button" class="btn-primary" id="btnPrintPassport">🖨️ چاپ گذرنامه</button></div>
+      <div class="pp-book">
+        <section class="pp-id" aria-label="صفحهٔ مشخصات گذرنامه">
+          <div class="pp-id-top"><span class="pp-emb" data-hk-face="wise" aria-hidden="true"></span><div><b>گذرنامهٔ قهرمان حکیمستان</b><small dir="ltr">HAKIMESTAN · HERO PASSPORT</small></div></div>
+          <div class="pp-id-body">
+            <div class="pp-photo">${BOY_SVG}<span class="pp-holo" aria-hidden="true"></span></div>
+            <dl class="pp-fields">
+              <div><dt>نام قهرمان</dt><dd>${esc(realName ? state.name : 'هنوز ثبت نشده')}</dd></div>
+              <div><dt>پایه</dt><dd>پنجم دبستان</dd></div>
+              <div><dt>شمارهٔ گذرنامه</dt><dd dir="ltr" class="pp-mono">${pno}</dd></div>
+              <div><dt>تاریخ صدور</dt><dd>${esc(faDate(issue, { day: 'numeric', month: 'long', year: 'numeric' }))}</dd></div>
+              <div><dt>مهرهای بازی</dt><dd><b>${fa(prog.activeCount)}</b> از ${fa(GAMES.length)}</dd></div>
+              <div><dt>نشان‌های افتخار</dt><dd><b>${fa(unlockedBadges)}</b> از ${fa(prog.badges.length)}</dd></div>
+            </dl>
+          </div>
+          <div class="pp-mrz" dir="ltr" aria-hidden="true">${esc(mrz1)}<br>${esc(mrz2)}</div>
+        </section>
+        <section class="pp-rings" aria-label="پیشرفت درس‌ها">
+          <h3>🧭 نقشهٔ درس‌ها</h3>
+          <div class="pp-ring-grid">
+            ${cats.map((cat) => {
+              const all = prog.stamped.filter((g) => g.cat === cat), on = all.filter((g) => g.active).length, pct = Math.round(100 * on / all.length);
+              return `<div class="pp-ring"><span class="pp-ring-svg">${ring(pct, CAT_INK[cat] || '#1e3a8a', 74)}<i aria-hidden="true">${CAT_ICONS[cat] || '⭐'}</i></span><b>${esc(cat)}</b><small>${fa(on)} از ${fa(all.length)} مهر</small></div>`;
+            }).join('')}
+          </div>
+        </section>
+      </div>
+
+      <h2 class="my-h2">🏅 نشان‌های افتخار <small>${fa(unlockedBadges)} از ${fa(prog.badges.length)}</small></h2>
+      <div class="md-row">
+        ${prog.badges.map((b, i) => {
+          const parts = b.title.split(' '), icon = parts.pop();
+          return `<div class="md ${b.ok ? 'on' : ''}" style="--d:${i * 70}ms"><span class="md-medal" aria-hidden="true"><span class="md-rib"></span><span class="md-coin">${b.ok ? icon : '🔒'}</span></span><b>${esc(parts.join(' '))}</b><small>${esc(b.desc)}</small><span class="sr-only">${b.ok ? 'به دست آمده' : 'هنوز قفل است'}</span></div>`;
+        }).join('')}
+      </div>
+
+      <h2 class="my-h2">🛂 صفحه‌های مهر <small>${fa(prog.activeCount)} مهر از ${fa(GAMES.length)} بازی</small></h2>
+      <div class="pp-pages">
+      ${cats.map((cat, ci) => `
+        <section class="pp-page" aria-label="${esc(cat)}" style="--ink:${CAT_INK[cat] || '#1e3a8a'}">
+          <header class="pp-page-h"><span aria-hidden="true">${CAT_ICONS[cat] || '⭐'}</span><h3>${esc(cat)}</h3><small>${fa(prog.stamped.filter((g) => g.cat === cat && g.active).length)} / ${fa(prog.stamped.filter((g) => g.cat === cat).length)}</small><span class="pp-pno" aria-hidden="true">${fa(ci + 2)}</span></header>
+          <div class="pp-stamps">
+            ${prog.stamped.filter((g) => g.cat === cat).map((g) => {
+              const h = hashOf(g.id), rot = (h % 15) - 7, shape = (CAT_SHAPE[cat] + (h % 2)) % 3;
+              const st = g.st, hint = nextGame && nextGame.id === g.id;
+              if (g.active) {
+                const d = k++;
+                const stars = st && st.stars ? '★'.repeat(st.stars) + '☆'.repeat(3 - st.stars) : '';
+                return `<a class="pps on sh${shape}" href="${esc(g.href)}" style="--r:${rot}deg;--d:${d * 55}ms">
+                  <span class="pps-seal"><span class="pps-ic" aria-hidden="true">${g.icon}</span><b>${esc(shortT(g))}</b><small>${st && st.first ? esc(faDate(st.first)) : 'حکیمستان'}</small>${stars ? `<span class="pps-stars" aria-label="${fa(st.stars)} ستاره">${stars}</span>` : ''}</span>
+                  <span class="pps-cap">${st ? fa(st.n) + ' جلسه' + (st.last ? ' · آخرین: ' + esc(faDate(st.last)) : '') : 'مهر خورده'}<em>ادامه ←</em></span></a>`;
+              }
+              return `<a class="pps off${hint ? ' hint' : ''}" href="${esc(g.href)}">
+                ${hint ? '<span class="pps-tag">پیشنهاد حکیم</span>' : ''}
+                <span class="pps-seal"><span class="pps-ic" aria-hidden="true">${g.icon}</span><b>${esc(shortT(g))}</b><small>جای مهر خالی</small></span>
+                <span class="pps-cap"><em>ورود و گرفتن مهر ←</em></span></a>`;
+            }).join('')}
+          </div>
+        </section>`).join('')}
+      </div>`;
+  }
+
   function kpi(icon, value, total, label, color) {
     const pct = total ? Math.round((value / total) * 100) : 0;
     return `<div class="kpi-box" style="--kc:${color}">
@@ -783,11 +1190,17 @@ html[data-theme="night"] .my-stamp { color: #fca5a5; border-color: #fca5a5; back
 
     if (currentView === 'roadmap') {
       $('viewContainer').innerHTML = `
+        ${yearRoad(prog)}
+        ${heatmap()}
+        <h2 class="my-h2">🗓️ برنامهٔ ماه‌به‌ماه <small>هر ماه: درس‌های کتاب، بازی‌های همان درس و تیک «مرور شد»</small></h2>
         <ol class="my-timeline" aria-label="تقویم ماه‌به‌ماه سال تحصیلی">
           ${MONTHS.map((m, i) => {
             const done = Boolean(state.checkedMonths[m.id]);
             const isNow = i === curIdx;
-            return `<li class="month-card ${done ? 'checked' : ''} ${isNow ? 'is-now' : ''}" style="--mc:${MONTH_COLORS[i]}">
+            const gl = m.links.filter((lk) => lk.href.indexOf('games/') === 0);
+            const gOn = gl.filter((lk) => { const g = prog.stamped.find((x) => x.href === lk.href); return g && g.active; }).length;
+            const mp = gl.length ? Math.round(100 * gOn / gl.length) : 0;
+            return `<li class="month-card ${done ? 'checked' : ''} ${isNow ? 'is-now' : ''} ${curIdx >= 0 && i < curIdx ? 'is-past' : ''}" style="--mc:${MONTH_COLORS[i]};--i:${i}">
               <span class="my-dot" aria-hidden="true">${done ? '✓' : fa(i + 1)}</span>
               <div class="month-head">
                 <span class="month-tag"><span aria-hidden="true">${MONTH_ICONS[i]}</span> ${esc(m.month)}</span>
@@ -800,6 +1213,7 @@ html[data-theme="night"] .my-stamp { color: #fca5a5; border-color: #fca5a5; back
               <small class="my-season">${esc(m.season)}</small>
               <div class="my-topic"><span aria-hidden="true">🧮</span><div><b>ریاضی پنجم:</b> ${esc(m.mathTopic)}</div></div>
               <div class="my-topic my-topic-soft"><span aria-hidden="true">📚</span><div><b>سایر دروس:</b> ${esc(m.otherTopics)}</div></div>
+              ${gl.length ? `<div class="my-mprog"><span class="my-mbar" role="img" aria-label="${fa(gOn)} از ${fa(gl.length)} بازی این ماه مهر خورده"><i style="width:${mp}%"></i></span><small>${fa(gOn)} از ${fa(gl.length)} بازی این ماه</small></div>` : ''}
               <div class="resource-links">
                 ${m.links.map((lk) => {
                   const g = prog.stamped.find((x) => x.href === lk.href);
@@ -818,38 +1232,8 @@ html[data-theme="night"] .my-stamp { color: #fca5a5; border-color: #fca5a5; back
         };
       });
     } else if (currentView === 'passport') {
-      const cats = [...new Set(prog.stamped.map((g) => g.cat))];
-      $('viewContainer').innerHTML = `
-        <h2 class="my-h2">🏅 نشان‌های افتخار کلان حکیمستان <small>${fa(unlockedBadges)} از ${fa(prog.badges.length)}</small></h2>
-        <div class="badges-row">
-          ${prog.badges.map((b) => `
-            <div class="badge-tile ${b.ok ? 'unlocked' : ''}">
-              <span class="my-medal" aria-hidden="true">${b.ok ? '🏅' : '🔒'}</span>
-              <b>${esc(b.title)}</b>
-              <div class="my-badge-desc">${esc(b.desc)}</div>
-            </div>
-          `).join('')}
-        </div>
-
-        <h2 class="my-h2">🛂 مهرهای ۲۵ بازی آموزشی روی این دستگاه <small>${fa(prog.activeCount)} مهر خورده</small></h2>
-        ${cats.map((cat) => `
-          <section class="my-cat" aria-label="${esc(cat)}">
-            <h3><span aria-hidden="true">${CAT_ICONS[cat] || '⭐'}</span> ${esc(cat)} <small>${fa(prog.stamped.filter((g) => g.cat === cat && g.active).length)} / ${fa(prog.stamped.filter((g) => g.cat === cat).length)}</small></h3>
-            <div class="stamps-grid">
-              ${prog.stamped.filter((g) => g.cat === cat).map((g) => `
-                <article class="stamp-card ${g.active ? 'active' : ''}">
-                  <div class="my-stamp-top">
-                    <span class="my-stamp-icon" aria-hidden="true">${g.icon}</span>
-                    ${g.active ? '<span class="my-stamp" aria-label="مهر ثبت شد">حکیمستان<br>✓ ثبت شد</span>' : '<small class="my-ready">آمادهٔ کشف</small>'}
-                  </div>
-                  <b class="my-stamp-title">${esc(g.title)}</b>
-                  <a class="res-chip" href="${esc(g.href)}">${g.active ? 'ادامهٔ بازی ←' : 'ورود به بازی ←'}</a>
-                </article>
-              `).join('')}
-            </div>
-          </section>
-        `).join('')}
-      `;
+      $('viewContainer').innerHTML = passportView(prog, unlockedBadges, nextGame);
+      $('btnPrintPassport').onclick = () => window.print();
     } else {
       const W = window.HakimWorlds;
       $('viewContainer').innerHTML = `
@@ -896,6 +1280,7 @@ html[data-theme="night"] .my-stamp { color: #fca5a5; border-color: #fca5a5; back
   $('heroNameForm').onsubmit = (e) => {
     e.preventDefault();
     state.name = String($('heroNameInput').value || '').trim().slice(0, 36) || 'پژوهشگر حکیمستان';
+    try { if (state.name !== DEFAULT_NAME && window.HakimStudent) window.HakimStudent.set(state.name, { source: 'masir' }); } catch (err) {}
     saveState();
     renderAll();
   };
@@ -917,6 +1302,7 @@ html[data-theme="night"] .my-stamp { color: #fca5a5; border-color: #fca5a5; back
   };
 
   window.addEventListener('pagehide', saveState);
+  try { window.HakimStudent && window.HakimStudent.onChange((n, src) => { if (n && src !== 'masir' && n !== state.name) { state.name = String(n).slice(0, 36); saveState(); renderAll(); } }); } catch (e) {}
   applyTheme();
   // حکیم در کارت ثابت بالای صفحه حرف می‌زند، نه در حباب شناور روی کارت‌ها.
   try { window.HakimCompanion && window.HakimCompanion.mount({ gameId: 'masir-yadgiri', name: state.name !== 'پژوهشگر حکیمستان' ? state.name : '' }); } catch (e) {}
