@@ -71,7 +71,8 @@ h2, h3 { line-height: 1.5; }
 .q-feedback.info { background: var(--lapis-soft); color: var(--lapis); border: 1px solid #b9cdea; }
 @keyframes mhPop { 50% { transform: scale(1.03); } }
 .shake { animation: mhShake .45s ease; }
-@keyframes mhShake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes mhShake { 0% { transform: none; } 15% { transform: translateX(-7px) rotate(-.6deg); } 32% { transform: translateX(6px) rotate(.5deg); } 50% { transform: translateX(-4px); } 68% { transform: translateX(2.5px); } 84% { transform: translateX(-1px); } 100% { transform: none; } }
+:root { --mh-out: cubic-bezier(.22, 1, .36, 1); --mh-spring: cubic-bezier(.34, 1.56, .64, 1); --mh-io: cubic-bezier(.65, 0, .35, 1); }
 
 /* قهرمان */
 .mh-hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; margin-bottom: 18px; }
@@ -96,9 +97,16 @@ h2, h3 { line-height: 1.5; }
 .mh-stop.cur { animation: mhPulse 1.8s ease-in-out infinite; }
 .mh-stop:hover { transform: translate(-50%, -50%) scale(1.08); }
 @keyframes mhPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(224, 169, 43, .6), 0 6px 14px rgba(0, 0, 0, .18); } 50% { box-shadow: 0 0 0 12px rgba(224, 169, 43, 0), 0 6px 14px rgba(0, 0, 0, .18); } }
-.mh-van { animation: mhBounce .32s ease-in-out infinite alternate; }
-.mh-van .mh-wheel { animation: mhSpin .7s linear infinite; }
-.mh-puff { animation: mhPuff 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.mh-van { animation: mhIdle .22s ease-in-out infinite alternate; }
+@keyframes mhIdle { to { transform: translateY(-.6px); } }
+.mh-van.moving { animation: mhRoadBump .26s ease-in-out infinite alternate; }
+@keyframes mhRoadBump { 0% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.6px) rotate(-.8deg); } 100% { transform: translateY(-.4px) rotate(.6deg); } }
+.mh-van.arrived { animation: mhLand .55s var(--mh-spring) both, mhIdle .22s .55s ease-in-out infinite alternate; transform-origin: 0 16px; }
+@keyframes mhLand { 0% { transform: scale(1.06, .9); } 45% { transform: scale(.97, 1.05) translateY(-2px); } 100% { transform: none; } }
+.mh-puff { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mh-van.moving .mh-puff { animation: mhPuff 1s ease-out infinite; }
+.mh-stop.arrive { animation: mhArrive .7s var(--mh-spring); }
+@keyframes mhArrive { 0% { transform: translate(-50%, -50%) scale(1); } 35% { transform: translate(-50%, -50%) scale(1.22); } 100% { transform: translate(-50%, -50%) scale(1); } }
 @keyframes mhPuff { from { transform: translate(0, 0) scale(.4); opacity: .7; } to { transform: translate(-22px, -10px) scale(1.6); opacity: 0; } }
 .mh-progress { animation: mhDraw 1.8s .35s cubic-bezier(.3, .7, .2, 1) both; }
 @keyframes mhDraw { from { stroke-dasharray: 0 4000; } }
@@ -136,16 +144,32 @@ h2, h3 { line-height: 1.5; }
 .mh-slide-art, .mh-see-art, .mh-choice-art { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #e8f4ff; box-shadow: inset 0 0 0 1px var(--line); }
 .mh-slide-art svg, .mh-see-art svg, .mh-choice-art svg { width: 100%; height: 100%; display: block; }
 /* گذر سینمایی تصویرها: ورود از سمت ورق خوردن، کمی تاری که باز می‌شود، برق نور و زوم آرام (کن برنز) */
-.mh-slide-art.fwd { animation: mhSlideF .6s cubic-bezier(.2, .8, .2, 1) both; }
-.mh-slide-art.back { animation: mhSlideB .6s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes mhSlideF { from { opacity: 0; transform: translateX(-46px) scale(.96) rotate(-.6deg); filter: blur(5px); } }
-@keyframes mhSlideB { from { opacity: 0; transform: translateX(46px) scale(.96) rotate(.6deg); filter: blur(5px); } }
-.mh-slide-art > svg, .mh-see-art > svg, .mh-choice-art > svg { animation: mhKB 18s ease-in-out infinite alternate; transform-origin: 50% 62%; }
-@keyframes mhKB { from { transform: scale(1); } to { transform: scale(1.07) translateY(-1.2%); } }
+.mh-slide-art.fwd:not(.has-ghost) { animation: mhSlideF .7s var(--mh-out) both; }
+.mh-slide-art.back:not(.has-ghost) { animation: mhSlideB .7s var(--mh-out) both; }
+@keyframes mhSlideF { from { opacity: 0; transform: translateX(-34px) scale(.97); filter: blur(4px); } }
+@keyframes mhSlideB { from { opacity: 0; transform: translateX(34px) scale(.97); filter: blur(4px); } }
+/* حلّ تصویر: تصویر تازه از سمت ورق خوردن با کمی زوم می‌آید، تصویر قبلی به سمت مقابل می‌رود و محو می‌شود */
+.mh-ghost { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.mh-ghost > svg { width: 100%; height: 100%; display: block; animation: none !important; }
+.mh-ghost.fwd { animation: mhGhostF .75s var(--mh-io) both; }
+.mh-ghost.back { animation: mhGhostB .75s var(--mh-io) both; }
+@keyframes mhGhostF { to { opacity: 0; transform: translateX(6%) scale(1.04); filter: blur(3px) saturate(.7); } }
+@keyframes mhGhostB { to { opacity: 0; transform: translateX(-6%) scale(1.04); filter: blur(3px) saturate(.7); } }
+.has-ghost > svg:last-child, .mh-see-art > .mh-ghost ~ svg { position: relative; z-index: 1; animation: mhArtInF .75s var(--mh-out) both, mhKB 18s .75s ease-in-out infinite alternate; }
+.has-ghost.back > svg:last-child { animation-name: mhArtInB, mhKB; }
+@keyframes mhArtInF { from { opacity: 0; transform: translateX(-7%) scale(1.06); clip-path: inset(0 0 0 100%); } 60% { clip-path: inset(0 0 0 0); } }
+@keyframes mhArtInB { from { opacity: 0; transform: translateX(7%) scale(1.06); clip-path: inset(0 100% 0 0); } 60% { clip-path: inset(0 0 0 0); } }
+/* دوربین آرام (کن برنز): هر تصویر نقطهٔ تمرکز و جهت خودش را دارد */
+.mh-slide-art > svg, .mh-see-art > svg, .mh-choice-art > svg { animation: mhKB 18s ease-in-out infinite alternate; transform-origin: var(--kbo, 50% 62%); }
+@keyframes mhKB { from { transform: scale(1.01) translateX(0); } to { transform: scale(1.08) translateX(var(--kbx, 0%)) translateY(-1%); } }
+.mh-sbar { height: 5px; border-radius: 99px; background: var(--line); margin: 0 0 12px; overflow: hidden; }
+.mh-sbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold), var(--primary)); transition: width .7s var(--mh-out); }
+.mh-w { display: inline-block; animation: mhWord .5s var(--mh-out) both; animation-delay: var(--d, 0s); }
+@keyframes mhWord { from { opacity: 0; transform: translateY(.45em); filter: blur(2px); } }
 .mh-slide-art::after, .mh-see-art::after, .mh-choice-art::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(20, 20, 40, .16)); }
 .mh-slide-art::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .5) 50%, transparent 62%); transform: translateX(-110%); animation: mhSweep 1.3s .25s ease-out both; }
 @keyframes mhSweep { to { transform: translateX(110%); } }
-.mh-cap { animation: mhCap .6s .18s ease both; }
+.mh-cap { animation: mhCap .6s .12s var(--mh-out) both; }
 @keyframes mhCap { from { opacity: 0; transform: translateY(12px); } }
 .mh-cap { margin: 0; font-size: 1.12rem; line-height: 2.1; background: var(--paper); border: 1px solid #efe1c3; border-radius: 14px; padding: 12px 16px; min-height: 4.6em; }
 .mh-slidenav { margin-top: 12px; }
@@ -339,13 +363,16 @@ path.mh-grow { stroke-dasharray: 200; stroke-dashoffset: 0; animation: mhStem 1.
 
 
 /* ورود نرم بخش‌ها هنگام رفتن به هر گام */
-#main > section, #main > .mh-lhead { animation: mhRise .5s cubic-bezier(.2, .8, .2, 1) both; }
+#main > section, #main > .mh-lhead { animation: mhRise .55s var(--mh-out) both; }
 #main > section:nth-of-type(2) { animation-delay: .06s; }
 #main > section:nth-of-type(3) { animation-delay: .12s; }
 @keyframes mhRise { from { opacity: 0; transform: translateY(16px); } }
-.mh-opt { transition: transform .18s ease, box-shadow .18s ease, background .2s ease; }
+.mh-opt { transition: transform .25s var(--mh-spring), box-shadow .2s ease, background .2s ease, opacity .3s ease; animation: mhOptIn .5s var(--mh-out) both; animation-delay: calc(.15s + var(--i, 0) * .08s); }
+@keyframes mhOptIn { from { opacity: 0; transform: translateX(-14px); } }
+.mh-opt:disabled:not(.ok) { opacity: .55; }
+.mh-opt:not(:disabled):active { transform: scale(.98); }
 .mh-opt:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, .08); }
-.mh-opt.ok { animation: mhJoy .6s cubic-bezier(.3, 1.6, .5, 1); }
+.mh-opt.ok { animation: mhJoy .6s var(--mh-spring); box-shadow: 0 0 0 3px rgba(47, 158, 106, .25); }
 @keyframes mhJoy { 30% { transform: scale(1.04); } 60% { transform: scale(.99); } }
 
 /* ذره‌های جشن (دل، ستاره، برق) */
@@ -354,8 +381,28 @@ path.mh-grow { stroke-dasharray: 200; stroke-dashoffset: 0; animation: mhStem 1.
 @keyframes mhBurst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot)); } }
 
 /* شخصیت‌ها: ورود، نفس، پلک، سر، دست تکان دادن و پریدن از شوق */
-.mh-in { animation: mhPin .7s cubic-bezier(.3, 1.45, .5, 1) both; }
-@keyframes mhPin { from { opacity: 0; transform: translateY(30px); } }
+/* ورود: چند قدم از لبهٔ صحنه، با بالا-پایین شدن طبیعیِ بدن در هر قدم و ترمز نرم در پایان */
+.mh-in { animation: mhWalkIn 1s var(--mh-out) both; }
+@keyframes mhWalkIn {
+  0% { opacity: 0; transform: translate(var(--wx, -60px), 0); }
+  12% { opacity: 1; }
+  20% { transform: translate(calc(var(--wx, -60px) * .66), -3px); }
+  40% { transform: translate(calc(var(--wx, -60px) * .36), 0); }
+  60% { transform: translate(calc(var(--wx, -60px) * .14), -2.5px); }
+  80% { transform: translate(calc(var(--wx, -60px) * .03), 0); }
+  90% { transform: translate(0, -1px); }
+  100% { transform: none; }
+}
+.mh-leg-l { transform-origin: -7px 58px; animation: mhStepL .45s linear 2; }
+.mh-leg-r { transform-origin: 7px 58px; animation: mhStepR .45s linear 2; }
+@keyframes mhStepL { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(17deg); } 75% { transform: rotate(-17deg); } }
+@keyframes mhStepR { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-17deg); } 75% { transform: rotate(17deg); } }
+/* حال شخصیت: غمگین سرش پایین است و آرام‌تر نفس می‌کشد؛ متعجب سرش کمی بالا می‌پرد */
+.mh-p.sad { animation-duration: 5s; }
+.mh-head.sad { animation: mhSadHead 6s ease-in-out infinite; }
+@keyframes mhSadHead { 0%, 100% { transform: rotate(4deg) translateY(2px); } 50% { transform: rotate(7deg) translateY(3px); } }
+.mh-head.wow { animation: mhWowHead 4.2s var(--mh-spring) infinite; }
+@keyframes mhWowHead { 0%, 72%, 100% { transform: none; } 78% { transform: translateY(-4px) rotate(-2deg); } 86% { transform: translateY(0) rotate(1deg); } }
 .mh-p { transform-origin: 0px 86px; animation: mhBreath 3.4s ease-in-out infinite; }
 @keyframes mhBreath { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.01, 1.025); } }
 .mh-p.slow { animation-duration: 5.2s; }

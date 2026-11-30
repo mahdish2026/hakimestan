@@ -91,6 +91,30 @@ for (const r of bagh.recite.reciters) {
     if (l.message) assert.ok(exists('games/quran5-bagh/audio/' + r.id + '/L' + pad + '-m.mp3'), r.id + ' lesson ' + l.n + ' message audio');
   });
 }
+// «خواندن روزانهٔ قرآن» پایان هر درس و «قرآن در تابستان» — دقیقاً همان آیه‌های کتاب (ویرایش ۱۴۰۵–۱۴۰۶)
+const BOOK_DAILY = { 1: ['لقمان', 4], 2: ['اعراف', 7], 3: ['اعراف', 6], 4: ['هود', 5], 5: ['انعام', 5], 6: ['مائده', 3], 7: ['بقره', 2], 8: ['توبه', 2], 9: ['نحل', 4], 10: ['نور', 1], 11: ['یونس', 4], 12: ['فرقان', 6] };
+bagh.lessons.forEach((l) => {
+  const [surah, count] = BOOK_DAILY[l.n];
+  assert.ok(l.daily && l.daily.surah.includes(surah), 'lesson ' + l.n + ' daily reading must be from سورهٔ ' + surah);
+  assert.equal(l.daily.lines.length, count, 'lesson ' + l.n + ' daily reading must have ' + count + ' verses like the book');
+  l.daily.lines.forEach((x) => assert.ok(x.ar && x.fa && x.n, 'lesson ' + l.n + ' daily verse needs Arabic, translation and verse number'));
+});
+assert.equal(JSON.stringify((bagh.summer || []).map((x) => [x.id, x.surah, x.lines.length])), JSON.stringify([['S1', 'بروج', 22], ['S2', 'انفطار', 19], ['S3', 'انشقاق', 25]]), 'قرآن در تابستان: full surahs Buruj, Infitar, Inshiqaq');
+assert.ok(bagh.dailyCredit && /حفظ/.test(bagh.dailyCredit), 'daily translations must be credited and marked not-for-memorising');
+for (const r of bagh.recite.reciters) {
+  const sets = bagh.lessons.map((l) => ['L' + l.n, l.daily.lines.length, 'L' + String(l.n).padStart(2, '0') + '-d']).concat(bagh.summer.map((x) => [x.id, x.lines.length, x.id + '-']));
+  for (const [key, count, prefix] of sets) {
+    const d = r.daily && r.daily[key];
+    assert.ok(Array.isArray(d) && d.length === count, r.id + ' ' + key + ': one clip duration per verse');
+    d.forEach((sec, i) => {
+      const f = 'games/quran5-bagh/audio/' + r.id + '/' + prefix + i + '.mp3';
+      assert.ok(exists(f), f + ' must exist');
+      assert.ok(sec > 1 && sec < 90 && size(f) > 8000 && size(f) < 1100 * 1024, f + ' must be a real verse recitation');
+    });
+  }
+}
+assert.ok(/d\[0-9\]/.test(sw) && /S\[1-3\]/.test(sw), 'sw.js must also cache daily-reading and summer clips');
+assert.ok(/function renderDaily/.test(baghApp) && /function renderSummer/.test(baghApp), 'the game needs daily-reading and summer screens');
 assert.ok(/role="radiogroup"/.test(baghApp) && /profile\.reciter = id/.test(baghApp), 'the student can choose and keep a reciter');
 assert.ok(/data-say/.test(baghApp) && /rdFollow/.test(baghApp) && /rdAll/.test(baghApp), 'reading lines need listen buttons, play-all and follow-the-reciter mode');
 assert.ok(/duckMusic/.test(baghApp) && /function duckMusic/.test(read('js/hakim-companion.js')), 'recitation must quiet the background music through Hakim companion');

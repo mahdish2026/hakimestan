@@ -65,19 +65,22 @@ window.MehrArt = (function () {
     const kid = !c.old;
     const anim = kid ? ['', 'wave', 'hop'][i % 3] : (c.cane ? 'slow' : '');
     const d = (i * 0.83) % 3;
+    // ورود با قدم زدن از لبهٔ نزدیک‌تر صحنه؛ چون گروه بیرونی ممکن است قرینه شده باشد، جهت را در مختصات محلی حساب می‌کنیم
+    const enter = 0.2 + i * 0.16, wx = (x < 320 ? -1 : 1) * (flip ? -1 : 1) * 64;
+    const md = mood === 'sad' ? ' sad' : mood === 'wow' ? ' wow' : '';
     // دستی که سلام می‌کند جلوی بدن کشیده می‌شود تا وقتی بالا می‌رود پشت سر پنهان نشود
     const armR = `<g class="mh-arm mh-arm-r ${anim === 'wave' ? 'wave' : ''}" style="animation-delay:-${d}s"><rect x="13" y="26" width="9" height="28" rx="4.5" fill="${c.shirt}" transform="rotate(-12 18 26)"/><circle cx="12" cy="54" r="4.6" fill="${sk}"/></g>`;
-    return `<g transform="translate(${x} ${y}) scale(${(flip ? -s : s) * k} ${s * k})"><g class="mh-in" style="animation-delay:${0.15 + i * 0.14}s">` +
+    return `<g transform="translate(${x} ${y}) scale(${(flip ? -s : s) * k} ${s * k})"><g class="mh-in" style="--wx:${wx}px;animation-delay:${enter.toFixed(2)}s">` +
       `<ellipse class="mh-shadow ${anim}" style="animation-delay:-${d}s" cx="0" cy="86" rx="22" ry="5" fill="#000" opacity=".16"/>` +
-      `<g class="mh-person mh-p ${anim}" style="animation-delay:-${d}s">` +
-      `<rect x="-12" y="58" width="10" height="26" rx="4" fill="#34495e"/><rect x="2" y="58" width="10" height="26" rx="4" fill="#34495e"/>` +
-      `<ellipse cx="-8" cy="85" rx="8" ry="4" fill="#3b2b2b"/><ellipse cx="8" cy="85" rx="8" ry="4" fill="#3b2b2b"/>` +
+      `<g class="mh-person mh-p ${anim}${md}" style="animation-delay:-${d}s">` +
+      `<g class="mh-leg mh-leg-l" style="animation-delay:${enter.toFixed(2)}s"><rect x="-12" y="58" width="10" height="26" rx="4" fill="#34495e"/><ellipse cx="-8" cy="85" rx="8" ry="4" fill="#3b2b2b"/></g>` +
+      `<g class="mh-leg mh-leg-r" style="animation-delay:${enter.toFixed(2)}s"><rect x="2" y="58" width="10" height="26" rx="4" fill="#34495e"/><ellipse cx="8" cy="85" rx="8" ry="4" fill="#3b2b2b"/></g>` +
       `<g class="mh-arm mh-arm-l" style="animation-delay:-${d}s"><rect x="-22" y="26" width="9" height="28" rx="4.5" fill="${c.shirt}" transform="rotate(12 -18 26)"/><circle cx="-12" cy="54" r="4.6" fill="${sk}"/></g>` +
       (anim === 'wave' ? '' : armR) +
       `<path d="M-15 30 Q-15 21 -6 20 L6 20 Q15 21 15 30 L14 62 Q0 66 -14 62z" fill="${c.shirt}"/><path d="M-14 50 L14 50 L14 62 Q0 66 -14 62z" fill="#000" opacity=".1"/><path d="M-6 20 L0 28 L6 20" fill="#fff" opacity=".85"/>` +
       `<rect x="-4" y="14" width="8" height="8" rx="3" fill="${skd}"/>` +
       (anim === 'wave' ? armR : '') +
-      `<g class="mh-head" style="animation-delay:-${d}s"><circle cx="-18" cy="1" r="4.6" fill="${skd}"/><circle cx="18" cy="1" r="4.6" fill="${skd}"/><circle cy="0" r="18" fill="${sk}"/>${hair}` +
+      `<g class="mh-head${md}" style="animation-delay:-${d}s"><circle cx="-18" cy="1" r="4.6" fill="${skd}"/><circle cx="18" cy="1" r="4.6" fill="${skd}"/><circle cy="0" r="18" fill="${sk}"/>${hair}` +
       `<path d="M-10 -8 Q-6 -10 -2 -8 M2 -8 Q6 -10 10 -8" stroke="${c.old ? '#555' : '#3b2414'}" stroke-width="1.6" fill="none" stroke-linecap="round"/>` +
       `<g class="mh-eyes" style="animation-delay:-${(i * 1.7) % 4}s"><ellipse cx="-6" cy="-2" rx="2.4" ry="2.8" fill="#222"/><ellipse cx="6" cy="-2" rx="2.4" ry="2.8" fill="#222"/><circle cx="-5.2" cy="-3" r=".9" fill="#fff"/><circle cx="6.8" cy="-3" r=".9" fill="#fff"/></g>` +
       `<ellipse cx="-11" cy="5" rx="3.6" ry="2.2" fill="#ff8a80" opacity=".4"/><ellipse cx="11" cy="5" rx="3.6" ry="2.2" fill="#ff8a80" opacity=".4"/>${mouth}</g>` +
@@ -135,7 +138,8 @@ window.MehrArt = (function () {
     const n = people.length, gap = n > 1 ? Math.min(150, 420 / (n - 1)) : 0;
     const x0 = 320 - (gap * (n - 1)) / 2;
     const ppl = people.map((c, i) => person(c, x0 + i * gap, 236, 1.15, i >= n / 2 && n > 1, p.mood, i)).join('');
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || ''}" preserveAspectRatio="xMidYMid slice">${scene(p.scene)}${prop(p.prop)}${ppl}</svg>`;
+    const h = String(p.text || p.scene || '').length, cam = [['30%', '60%', 1], ['70%', '58%', -1], ['50%', '40%', 1], ['42%', '66%', -1]][h % 4];
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || ''}" preserveAspectRatio="xMidYMid slice" style="--kbo:${cam[0]} ${cam[1]};--kbx:${cam[2] * 1.4}%">${scene(p.scene)}${prop(p.prop)}${ppl}</svg>`;
   }
 
   // نقشهٔ جادهٔ سفر: مسیر مارپیچ با ۱۷ ایستگاه
@@ -147,6 +151,18 @@ window.MehrArt = (function () {
       pts.push([x, y]);
     }
     return pts;
+  }
+
+  function smoothPath(pts, k) {
+    const t = k == null ? 0.5 : k;
+    let d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) * t / 3, p1[1] + (p2[1] - p0[1]) * t / 3];
+      const c2 = [p2[0] - (p3[0] - p1[0]) * t / 3, p2[1] - (p3[1] - p1[1]) * t / 3];
+      d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return d;
   }
 
   // هنر پیشرفت کارگاه (گل صدبرگ، رنگین‌کمان، دسته گل) — k از n
@@ -165,5 +181,5 @@ window.MehrArt = (function () {
     return `<svg viewBox="0 0 320 170" role="img" aria-label="گل صدبرگ: ${Math.round(f * 100)} درصد شکوفا"><rect width="320" height="170" rx="16" fill="#fff5f8"/><g transform="translate(160 86)">${Array.from({ length: petals }, (_, i) => `<ellipse rx="10" ry="${i % 2 ? 44 : 34}" cy="${i % 2 ? -36 : -28}" fill="${i < on ? (i % 2 ? '#ec407a' : '#f48fb1') : '#f3e5ea'}" transform="rotate(${i * 18})" class="${i < on ? 'mh-pop' : ''}"/>`).join('')}<circle r="20" fill="#ffd54f"/><text y="6" text-anchor="middle" font-family="Vazirmatn,sans-serif" font-size="13" font-weight="900" fill="#7a4a00">${Math.round(f * 100)}٪</text></g></svg>`;
   }
 
-  return { scene, prop, person, panel, roadPoints, growArt, glow, cloud, tree, bird, butterfly };
+  return { scene, prop, person, panel, roadPoints, smoothPath, growArt, glow, cloud, tree, bird, butterfly };
 })();

@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.156';
+const VERSION = 'hakim-v1.5.157';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -577,12 +577,12 @@ function isExtractedAudio(url) {
   const prefix=new URL('assets/audio/',self.registration.scope);
   return url.origin===prefix.origin&&url.pathname.startsWith(prefix.pathname)&&/^games-lab2d-voice-[1-5]\.mp3$/.test(url.pathname.slice(prefix.pathname.length));
 }
-// گفتار فارسی حکیم در درسنامه‌های هم‌آواستان و ایران‌گرد کوچک + تلاوت سطرهای باغ آیه‌ها (پس از اولین شنیدن آفلاین)
+// گفتار فارسی حکیم در درسنامه‌های هم‌آواستان و ایران‌گرد کوچک + تلاوت سطرها، خواندن روزانه و سوره‌های تابستانِ باغ آیه‌ها (پس از اولین شنیدن آفلاین)
 function isPhase5Audio(url) {
   const scope = new URL(self.registration.scope);
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return false;
   const rel = url.pathname.slice(scope.pathname.length);
-  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/L(?:0[1-9]|1[0-2])-(?:[0-9]|m)\.mp3$/.test(rel);
+  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel);
 }
 async function handleGeometryAudio(request) {
   let full = await matchSafe(request.url);
