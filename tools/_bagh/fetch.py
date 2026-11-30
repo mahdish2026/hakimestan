@@ -1,4 +1,4 @@
-# موقت: متن و صدای «خواندن روزانه» و «قرآن در تابستان» را از Quran.com می‌گیرد (روی GitHub Actions)
+# موقت (۲): متن و صدای «خواندن روزانه» و «قرآن در تابستان» را از Quran.com می‌گیرد (روی GitHub Actions)
 import json, os, subprocess, urllib.request, time
 UA = {'User-Agent': 'hakimestan-edu/1.0'}
 def get(url, tries=4):
@@ -44,6 +44,10 @@ for rc, rid in RC.items():
             for i, v in enumerate(range(a, b + 1)):
                 t = tim[f'{c}:{v}']
                 fr = max(0, t['timestamp_from'] / 1000 - 0.05); to = t['timestamp_to'] / 1000 + 0.12
+                if v == 1 and t.get('segments'):
+                    seg = [x for x in t['segments'] if len(x) >= 3]
+                    if seg: fr = max(fr, seg[0][1] / 1000 - 0.12)
+                    out.setdefault('v1', {})[f'{rc}:{c}'] = {'from': t['timestamp_from'], 'seg': t['segments'][:3]}
                 d = to - fr
                 name = f'{dst}/{k}-d{i}.mp3' if k.startswith('L') else f'{dst}/{k}-{i}.mp3'
                 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{fr:.3f}', '-t', f'{d:.3f}', '-i', src, '-ac', '1', '-ar', '44100', '-b:a', '48k',
