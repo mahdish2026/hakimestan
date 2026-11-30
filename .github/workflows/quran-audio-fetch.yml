@@ -25,7 +25,7 @@ jobs:
             "https://everyayah.com/data/Husary_64kbps/031016.mp3" \
             "https://cdn.islamic.network/quran/audio/64/ar.parhizgar/3485.mp3" \
             "https://api.alquran.cloud/v1/ayah/31:16/ar.parhizgar" ; do
-            r=$(curl -sS -L -m 15 -A "Mozilla/5.0" -o /tmp/p.out -w "%{http_code} %{size_download}B %{time_total}s" "$u" 2>&1); echo "PROBE $r  $u"; head -c 400 /tmp/p.out | tr -d '\0' | grep -a -v "^ID3" | head -c 400; echo
+            r=$(curl -sS -L -m 15 -A "Mozilla/5.0" -o /tmp/p.out -w "%{http_code} %{size_download}B %{time_total}s" "$u" 2>&1); b=$(head -c 160 /tmp/p.out | tr -d '\0\r\n' | LC_ALL=C tr -c '[:print:]' '.'); echo "::notice title=probe::$r $u :: $b"
           done
       - name: Fetch verse audio + word segments
         run: |
