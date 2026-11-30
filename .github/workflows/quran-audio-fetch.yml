@@ -1,0 +1,162 @@
+name: Quran audio build (temporary)
+# موقت: صدای سطرهای «باغ آیه‌ها» را برای چند قاری می‌سازد و در همین شاخه ثبت می‌کند. پیش از ادغام حذف می‌شود.
+on:
+  push:
+    branches: ['arena/ba356865-hakimestan']
+    paths: ['.github/workflows/quran-audio-fetch.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install ffmpeg
+        run: sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Build clips
+        run: |
+          mkdir -p tmp-recite
+          cat > /tmp/build.py <<'PY'
+          import json, os, re, subprocess, urllib.request, time, array
+          OUT = 'tmp-recite'
+          def get(u, tries=3):
+              err = None
+              for t in range(tries):
+                  try:
+                      return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=25).read()
+                  except Exception as e:
+                      err = e; time.sleep(2)
+              raise err
+          recs = json.loads(get('https://api.qurancdn.com/api/qdc/audio/reciters?locale=en'))['reciters']
+          open(f'{OUT}/reciters.json', 'w').write(json.dumps(recs, ensure_ascii=False, indent=1))
+          def nm(r): return ((r.get('name') or '') + ' ' + ((r.get('translated_name') or {}).get('name') or '')).lower()
+          def sty(r): return ((r.get('style') or {}).get('name') or '').lower()
+          WANT = [('husary', lambda r: r['id'] == 6),
+                  ('afasy', lambda r: 'afasy' in nm(r)),
+                  ('abdulbaset', lambda r: 'basit' in nm(r) and 'murattal' in sty(r)),
+                  ('minshawi', lambda r: 'minshawi' in nm(r) and 'murattal' in sty(r))]
+          chosen = []
+          for slug, f in WANT:
+              m = [r for r in recs if f(r)]
+              print('select', slug, [(r['id'], nm(r), sty(r)) for r in m], flush=True)
+              if m: chosen.append((slug, m[0]))
+          lines = json.loads(subprocess.check_output(['node', '-e', "global.window=global;require('./games/quran5-bagh/data.js');const o={};window.BaghData.lessons.forEach(l=>{l.read.forEach((r,i)=>o[l.n+'.'+i]=r.ar);if(l.message)o[l.n+'.m']=l.message.ar});console.log(JSON.stringify(o))"]))
+          K = {'1.0':['1:1'],'1.1':['31:1','31:2'],'1.2':['31:3'],'1.3':['31:4'],'1.m':['17:9'],
+           '2.0':['31:16'],'2.1':['31:16'],'2.2':['31:16'],'2.3':['31:17'],'2.4':['31:17'],'2.m':['55:1','55:2'],
+           '3.0':['7:142'],'3.1':['7:142'],'3.2':['7:142'],'3.3':['7:142'],'3.m':['7:204'],
+           '4.0':['2:285'],'4.1':['2:285'],'4.2':['2:285'],'4.3':['2:285'],
+           '5.0':['17:34'],'5.1':['17:35'],'5.2':['17:37'],'5.m':['17:34'],
+           '6.0':['12:1'],'6.1':['12:2'],'6.2':['12:3'],'6.m':['5:2'],
+           '7.0':['2:259'],'7.1':['2:259'],'7.2':['2:259'],'7.3':['2:259'],
+           '8.0':['14:24'],'8.1':['14:24'],'8.2':['14:25'],'8.m':['14:7'],
+           '9.0':['16:90'],'9.1':['16:90'],'9.2':['16:90'],'9.3':['16:91'],'9.m':['16:90'],
+           '10.0':['15:1'],'10.1':['15:9'],'10.m':['8:1'],
+           '11.0':['39:73'],'11.1':['39:73'],'11.2':['39:74'],'11.3':['39:74'],
+           '12.0':['25:61'],'12.1':['25:61'],'12.2':['25:63'],'12.3':['25:63'],'12.m':['16:43']}
+          KEYS = sorted({k for v in K.values() for k in v})
+          WORDS = {}
+          for k in KEYS:
+              w = json.loads(get(f'https://api.quran.com/api/v4/verses/by_key/{k}?words=true&word_fields=text_uthmani'))['verse']['words']
+              WORDS[k] = [(x['position'], x.get('text_uthmani') or '') for x in w if x.get('char_type_name') != 'end']
+          DIAC = re.compile('[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u08F0-\u08FF\u06DD\u0653\u0654\u0655]')
+          def sk(s):
+              s = DIAC.sub('', s).replace('ک','ك').replace('ی','ي').replace('ى','ي').replace('ة','ه').replace('ۀ','ه')
+              return re.sub('[اأإآٱٲءؤئوي\u06E5\u06E6\\s۝٠-٩0-9]', '', s)
+          def run(a): subprocess.run(a, check=True)
+          def dur(f): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]).decode().strip()) * 1000
+          cache = {}
+          def anal(f):
+              if f in cache: return cache[f]
+              o = subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','silencedetect=n=-40dB:d=0.2','-f','null','-'],capture_output=True,text=True).stderr
+              st = [float(x)*1000 for x in re.findall(r'silence_start: ([\d.]+)', o)]; en = [float(x)*1000 for x in re.findall(r'silence_end: ([\d.]+)', o)]
+              raw = subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar','8000','-f','s16le','-'],capture_output=True).stdout
+              a = array.array('h'); a.frombytes(raw[:len(raw)//2*2])
+              fr = [sum(abs(x) for x in a[i:i+80])/80 for i in range(0, len(a), 80)]
+              cache[f] = (list(zip(st, en)), fr); return cache[f]
+          def snap(f, b, kind):
+              sil, fr = anal(f)
+              for s0, s1 in sil:
+                  if s1 > b-800 and s0 < b+800 and s0 > 50:
+                      return (s1-100) if kind == 'start' else min(s1, s0+220)
+              lo, hi = int(max(0, b-200)/10), int(min(len(fr)*10-1, b+250)/10)
+              return min(range(lo, hi+1), key=lambda i: sum(fr[i:i+3])) * 10
+          report = {}
+          for slug, r in chosen:
+              t0 = time.time(); rid = r['id']; ad = f'/tmp/{slug}'; os.makedirs(ad, exist_ok=True)
+              dst_dir = f'games/quran5-bagh/audio/{slug}'; os.makedirs(dst_dir, exist_ok=True)
+              ay = {}; log = []
+              for ch in sorted({int(k.split(':')[0]) for k in KEYS}):
+                  try:
+                      af = json.loads(get(f'https://api.qurancdn.com/api/qdc/audio/reciters/{rid}/audio_files?chapter={ch}&segments=true'))['audio_files'][0]
+                      src = f'/tmp/ch.mp3'; run(['curl','-sS','-L','-m','400','-o',src,af['audio_url']])
+                      vt = {v['verse_key']: v for v in af['verse_timings']}
+                      for k in KEYS:
+                          if int(k.split(':')[0]) != ch: continue
+                          v = vt[k]; a, b = v['timestamp_from'], v['timestamp_to']
+                          f = f'{ad}/{k.replace(":", "_")}.mp3'
+                          run(['ffmpeg','-loglevel','error','-y','-ss',str(a/1000),'-to',str(b/1000),'-i',src,'-ac','1','-b:a','96k',f])
+                          segs = []
+                          for s in v.get('segments') or []:
+                              if len(s) >= 3: segs.append((int(s[-3]), s[-2]-a, s[-1]-a))
+                          ay[k] = {'f': f, 'segs': segs}
+                      os.remove(src)
+                  except Exception as e:
+                      log.append(f'ch{ch}: {e!r}')
+              clips = {}
+              for lid, keys in K.items():
+                  try:
+                      words = [(k, p, sk(t)) for k in keys for (p, t) in WORDS[k]]
+                      full = ''; owner = []
+                      for i, (k, p, s) in enumerate(words): full += s; owner += [i]*len(s)
+                      ls = sk(lines[lid]); idx = full.find(ls)
+                      if idx < 0: log.append(f'nomatch {lid}'); continue
+                      wi0, wi1 = owner[idx], owner[idx+len(ls)-1]
+                      parts = []
+                      for k in keys:
+                          A = ay[k]; segs = A['segs']; f = A['f']; D = dur(f)
+                          ks = [i for i, w in enumerate(words) if w[0] == k and wi0 <= i <= wi1]
+                          if not ks: continue
+                          p0, p1 = words[ks[0]][1], words[ks[-1]][1]
+                          nw = max(p for p, _ in WORDS[k])
+                          if p0 == 1: start = 0
+                          else:
+                              if not segs: raise Exception('no segments')
+                              ends = [s[2] for s in segs if s[0] == p1] if p1 != nw else [D]
+                              e0 = max(ends) if ends else D
+                              starts = [s[1] for s in segs if s[0] == p0 and s[1] < e0]
+                              start = snap(f, max(starts), 'start') if starts else 0
+                          if p1 == nw: end = D
+                          else:
+                              if not segs: raise Exception('no segments')
+                              ends = [s[2] for s in segs if s[0] == p1]
+                              end = snap(f, max(ends), 'end')
+                          parts.append((f, start, end, k, p0, p1))
+                      dst = f'{dst_dir}/L%02d-%s.mp3' % (int(lid.split('.')[0]), lid.split('.')[1])
+                      if len(parts) == 1:
+                          f, s, e = parts[0][:3]
+                          run(['ffmpeg','-loglevel','error','-y','-ss',str(s/1000),'-to',str(e/1000),'-i',f,'-ac','1','-ar','44100','-b:a','64k','-af','afade=t=in:d=0.03,areverse,afade=t=in:d=0.08,areverse',dst])
+                      else:
+                          args = ['ffmpeg','-loglevel','error','-y']
+                          for (f, s, e, *_ ) in parts: args += ['-ss',str(s/1000),'-to',str(e/1000),'-i',f]
+                          n = len(parts)
+                          flt = ''.join(f'[{j}:a]aresample=44100,aformat=channel_layouts=mono,apad=pad_dur=0.25[a{j}];' for j in range(n)) + ''.join(f'[a{j}]' for j in range(n)) + f'concat=n={n}:v=0:a=1[o]'
+                          run(args + ['-filter_complex',flt,'-map','[o]','-ac','1','-b:a','64k',dst])
+                      clips[lid] = {'ms': round(dur(dst)), 'parts': [(p[3], p[4], p[5], round(p[1]), round(p[2])) for p in parts]}
+                  except Exception as e:
+                      log.append(f'{lid}: {e!r}')
+              report[slug] = {'id': rid, 'name': nm(r), 'style': sty(r), 'clips': clips, 'log': log, 'sec': round(time.time()-t0)}
+              print(slug, len(clips), log, round(time.time()-t0), flush=True)
+              open(f'{OUT}/report.json', 'w').write(json.dumps(report, ensure_ascii=False, indent=1))
+          PY
+          python3 -u /tmp/build.py
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmp-recite games/quran5-bagh/audio
+          git commit -m "موقت: صدای سطرها برای چند قاری" || exit 0
+          git push
