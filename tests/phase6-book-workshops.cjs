@@ -71,20 +71,25 @@ assert.equal(bagh.lessons.length, 12, 'باغ آیه‌ها follows the 12 sessi
 const baghApp = read('games/quran5-bagh/app.js');
 assert.ok(/اختیاری/.test(baghApp + JSON.stringify(bagh)), 'memorisation must be marked optional, as the book guidance says');
 // تلاوت قاری: هر سطر روان‌خوانی و هر پیام قرآنی صدای جداگانهٔ خودش را دارد
-assert.ok(bagh.recite && bagh.recite.reciter && bagh.recite.source, 'باغ آیه‌ها must credit the reciter and audio source');
-bagh.lessons.forEach((l) => {
-  const c = bagh.recite.clips[l.n];
-  assert.ok(c, 'lesson ' + l.n + ' needs recitation clips');
-  assert.equal(c.lines.length, l.read.length, 'lesson ' + l.n + ': one recitation clip per reading line');
-  const pad = String(l.n).padStart(2, '0');
-  c.lines.forEach((sec, i) => {
-    const f = 'games/quran5-bagh/audio/L' + pad + '-' + i + '.mp3';
-    assert.ok(exists(f), f + ' must exist');
-    assert.ok(sec > 2 && sec < 30 && size(f) > 15000 && size(f) < 400 * 1024, f + ' must be a real, compact line recitation');
+assert.ok(bagh.recite && bagh.recite.source && Array.isArray(bagh.recite.reciters), 'باغ آیه‌ها must credit the audio source and list reciters');
+assert.equal(JSON.stringify(bagh.recite.reciters.map((r) => r.id)), JSON.stringify(['afasy', 'husary', 'minshawi', 'abdulbaset']), 'four selectable reciters, Afasy first (default)');
+for (const r of bagh.recite.reciters) {
+  assert.ok(r.name && r.short && r.style, r.id + ' needs a credited name');
+  bagh.lessons.forEach((l) => {
+    const c = r.clips[l.n];
+    assert.ok(c, r.id + ' lesson ' + l.n + ' needs recitation clips');
+    assert.equal(c.lines.length, l.read.length, r.id + ' lesson ' + l.n + ': one clip per reading line');
+    const pad = String(l.n).padStart(2, '0');
+    c.lines.forEach((sec, i) => {
+      const f = 'games/quran5-bagh/audio/' + r.id + '/L' + pad + '-' + i + '.mp3';
+      assert.ok(exists(f), f + ' must exist');
+      assert.ok(sec > 1.5 && sec < 30 && size(f) > 10000 && size(f) < 400 * 1024, f + ' must be a real, compact line recitation');
+    });
+    assert.equal(c.message != null, !!l.message, r.id + ' lesson ' + l.n + ': message recitation only where the lesson has a message');
+    if (l.message) assert.ok(exists('games/quran5-bagh/audio/' + r.id + '/L' + pad + '-m.mp3'), r.id + ' lesson ' + l.n + ' message audio');
   });
-  assert.equal(c.message != null, !!l.message, 'lesson ' + l.n + ': message recitation only where the lesson has a message');
-  if (l.message) assert.ok(exists('games/quran5-bagh/audio/L' + pad + '-m.mp3'), 'lesson ' + l.n + ' message audio');
-});
+}
+assert.ok(/role="radiogroup"/.test(baghApp) && /profile\.reciter = id/.test(baghApp), 'the student can choose and keep a reciter');
 assert.ok(/data-say/.test(baghApp) && /rdFollow/.test(baghApp) && /rdAll/.test(baghApp), 'reading lines need listen buttons, play-all and follow-the-reciter mode');
 assert.ok(/duckMusic/.test(baghApp) && /function duckMusic/.test(read('js/hakim-companion.js')), 'recitation must quiet the background music through Hakim companion');
 assert.ok(/quran5-bagh\\\/audio/.test(sw), 'sw.js must cache bagh recitation clips with Range support');

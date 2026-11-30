@@ -145,6 +145,12 @@ h2, h3 { line-height: 1.5; }
 .bg-lines li.reciting::after { content: ''; position: absolute; left: 12px; top: 14px; width: 26px; height: 14px; background: linear-gradient(90deg, #2fb3c9 0 3px, transparent 3px 6px, #2fb3c9 6px 9px, transparent 9px 12px, #2fb3c9 12px 15px, transparent 15px 18px, #2fb3c9 18px 21px, transparent 21px); -webkit-mask: linear-gradient(#000 0 0); animation: bgWave .9s ease-in-out infinite alternate; transform-origin: bottom; }
 @keyframes bgWave { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
 .bg-msg-foot { margin-top: 4px; align-items: center; }
+.bg-reciters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-basis: 100%; }
+.bg-msg ~ .bg-reciters { margin-top: 10px; }
+.bg-rc-label { font-weight: 800; color: #1e5a46; font-size: .9rem; }
+.bg-rc { min-height: 38px; padding: 4px 14px; border-radius: 999px; border: 1px solid #b9dccb; background: #fff; color: #1e5a46; font-weight: 800; font-size: .86rem; }
+.bg-rc[aria-checked="true"] { background: linear-gradient(135deg, #1e7a5a, #1e88a8); color: #fff; border-color: transparent; box-shadow: 0 3px 10px rgba(30, 122, 90, .3); }
+.bg-rc[aria-checked="true"]::before { content: '✓ '; }
 .bg-credit { margin: 8px 0 0; font-size: .78rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .bg-lines li.reciting::after { animation: none; } }
 .bg-lines li.cur .bg-did { background: linear-gradient(180deg, #26936d, var(--primary-2)); color: #fff; border-color: var(--primary-2); }

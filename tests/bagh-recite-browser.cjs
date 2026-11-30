@@ -41,7 +41,7 @@ const BASE = 'http://localhost:8000/';
     // ۱) یک سطر: دکمهٔ «گوش بده» همان سطر را پخش و برجسته می‌کند
     await page.evaluate(() => { window.__clipMs = 400; });
     await page.click('.bg-lines li[data-i="2"] [data-say]');
-    assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/L02-2.mp3');
+    assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/afasy/L02-2.mp3');
     assert.ok(await page.$eval('.bg-lines li[data-i="2"]', (li) => li.classList.contains('reciting') && li.querySelector('[data-say]').getAttribute('aria-pressed') === 'true'));
     await page.click('.bg-lines li[data-i="2"] [data-say]'); // دوباره = توقف
     assert.equal(await page.$$eval('.reciting', (x) => x.length), 0, 'second press stops the recitation');
@@ -50,14 +50,14 @@ const BASE = 'http://localhost:8000/';
     await page.evaluate(() => { window.__plays = []; window.__clipMs = 50; });
     await page.click('#rdAll');
     await page.waitForFunction((k) => window.__plays.length >= k && document.getElementById('rdAll').getAttribute('aria-pressed') === 'false', { timeout: 15000 }, n);
-    assert.deepEqual(await page.evaluate(() => window.__plays.slice()), Array.from({ length: n }, (_, i) => '/games/quran5-bagh/audio/L02-' + i + '.mp3'));
+    assert.deepEqual(await page.evaluate(() => window.__plays.slice()), Array.from({ length: n }, (_, i) => '/games/quran5-bagh/audio/afasy/L02-' + i + '.mp3'));
 
     // ۳) همراه قاری: با شروع و هر «خواندم»، صدای سطر جاری پخش می‌شود؛ زمانِ همراه قاری به‌عنوان رکورد ثبت نمی‌شود
     assert.equal(await page.$eval('#rdFollow', (x) => x.checked), true, 'follow-the-reciter is on by default');
     await page.evaluate(() => { window.__plays = []; window.__clipMs = 3000; });
     await page.click('#rdStart');
     for (let i = 0; i < n; i++) {
-      assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/L02-' + i + '.mp3', 'line ' + i + ' plays when reached');
+      assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/afasy/L02-' + i + '.mp3', 'line ' + i + ' plays when reached');
       assert.ok(await page.$eval(`.bg-lines li[data-i="${i}"]`, (li) => li.classList.contains('cur') && li.classList.contains('reciting')));
       await page.click(`.bg-lines li[data-i="${i}"] [data-did]`);
     }
@@ -78,11 +78,27 @@ const BASE = 'http://localhost:8000/';
     await page.evaluate(() => { const L = window.BaghData.lessons[1]; window.BaghApp.openLesson(1, window.BaghApp.actsOf(L).indexOf('message')); });
     await page.waitForSelector('#msgBox [data-say]');
     await page.click('#msgBox [data-say]');
-    assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/L02-m.mp3');
-    assert.match(await page.$eval('.bg-credit', (x) => x.textContent), /حُصَری/);
+    assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/afasy/L02-m.mp3');
+    assert.match(await page.$eval('.bg-credit', (x) => x.textContent), /العفاسی/);
 
-    // ۶) فایل‌های صوتی واقعاً سرو می‌شوند
-    for (const f of ['L01-0', 'L02-1', 'L07-3', 'L12-m']) {
+    // ۶) انتخاب قاری: چهار قاری؛ با انتخاب منشاوی، پخش جاری با صدای منشاوی ادامه می‌یابد و انتخاب ذخیره می‌شود
+    assert.equal(await page.$$eval('#msgBox ~ .bg-reciters [role="radio"]', (x) => x.length), 4);
+    assert.ok(await page.$eval('#msgBox', (x) => x.classList.contains('reciting')), 'message is still being recited (3 s clip)');
+    await page.click('[data-rc="minshawi"]');
+    assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/minshawi/L02-m.mp3', 'switching reciter replays with the new voice');
+    assert.equal(await page.$eval('[data-rc="minshawi"]', (b) => b.getAttribute('aria-checked')), 'true');
+    assert.match(await page.$eval('.bg-credit', (x) => x.textContent), /منشاوی/);
+    assert.equal(await page.evaluate(() => window.BaghApp.getState().reciter), 'minshawi');
+    await page.evaluate(() => window.BaghApp.openLesson(0, 0));
+    await page.waitForSelector('.bg-lines [data-say]');
+    assert.equal(await page.$eval('[data-rc="minshawi"]', (b) => b.getAttribute('aria-checked')), 'true', 'choice persists across lessons');
+    await page.click('.bg-lines li[data-i="0"] [data-say]');
+    assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/minshawi/L01-0.mp3');
+    await page.focus('[data-rc="minshawi"]'); await page.keyboard.press('ArrowLeft');
+    assert.equal(await page.evaluate(() => window.BaghApp.getState().reciter), 'abdulbaset', 'arrow keys move between reciters');
+
+    // ۷) فایل‌های صوتی واقعاً سرو می‌شوند
+    for (const f of ['afasy/L01-0', 'husary/L02-1', 'minshawi/L07-3', 'abdulbaset/L12-m']) {
       const r = await page.evaluate(async (u) => { const x = await fetch(u); return [x.status, (await x.arrayBuffer()).byteLength]; }, '/games/quran5-bagh/audio/' + f + '.mp3');
       assert.equal(r[0], 200); assert.ok(r[1] > 15000, f + ' size');
     }
