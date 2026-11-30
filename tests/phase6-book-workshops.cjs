@@ -70,6 +70,24 @@ const bagh = loadData('games/quran5-bagh/data.js', 'BaghData');
 assert.equal(bagh.lessons.length, 12, 'باغ آیه‌ها follows the 12 sessions of the Quran book');
 const baghApp = read('games/quran5-bagh/app.js');
 assert.ok(/اختیاری/.test(baghApp + JSON.stringify(bagh)), 'memorisation must be marked optional, as the book guidance says');
+// تلاوت قاری: هر سطر روان‌خوانی و هر پیام قرآنی صدای جداگانهٔ خودش را دارد
+assert.ok(bagh.recite && bagh.recite.reciter && bagh.recite.source, 'باغ آیه‌ها must credit the reciter and audio source');
+bagh.lessons.forEach((l) => {
+  const c = bagh.recite.clips[l.n];
+  assert.ok(c, 'lesson ' + l.n + ' needs recitation clips');
+  assert.equal(c.lines.length, l.read.length, 'lesson ' + l.n + ': one recitation clip per reading line');
+  const pad = String(l.n).padStart(2, '0');
+  c.lines.forEach((sec, i) => {
+    const f = 'games/quran5-bagh/audio/L' + pad + '-' + i + '.mp3';
+    assert.ok(exists(f), f + ' must exist');
+    assert.ok(sec > 2 && sec < 30 && size(f) > 15000 && size(f) < 400 * 1024, f + ' must be a real, compact line recitation');
+  });
+  assert.equal(c.message != null, !!l.message, 'lesson ' + l.n + ': message recitation only where the lesson has a message');
+  if (l.message) assert.ok(exists('games/quran5-bagh/audio/L' + pad + '-m.mp3'), 'lesson ' + l.n + ' message audio');
+});
+assert.ok(/data-say/.test(baghApp) && /rdFollow/.test(baghApp) && /rdAll/.test(baghApp), 'reading lines need listen buttons, play-all and follow-the-reciter mode');
+assert.ok(/duckMusic/.test(baghApp) && /function duckMusic/.test(read('js/hakim-companion.js')), 'recitation must quiet the background music through Hakim companion');
+assert.ok(/quran5-bagh\\\/audio/.test(sw), 'sw.js must cache bagh recitation clips with Range support');
 
 const dastan = loadData('games/negaresh5-dastan/data.js', 'DastanData');
 assert.equal(dastan.lessons.length, 17, 'داستان‌سرا follows the 17 lessons of the negaresh book');

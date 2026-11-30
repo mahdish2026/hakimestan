@@ -1,6 +1,6 @@
 /* باغ آیه‌ها — همراه کتاب آموزش قرآن پایهٔ پنجم (حکیمستان)
    هر درس یک باغچه در «چهارباغ» است و با هر فعالیت رشد می‌کند:
-   📖 روان‌خوانی (سطر به سطر، زمان‌سنج و ضبط صدای خودت) ← 🎯 قاعدهٔ روخوانی درس ← 🔍 حروف ناخوانا و فلش‌ها
+   📖 روان‌خوانی (شنیدن تلاوت هر سطر، سطر به سطر با زمان‌سنج و ضبط صدای خودت) ← 🎯 قاعدهٔ روخوانی درس ← 🔍 حروف ناخوانا و فلش‌ها
    ← 💡 پیام قرآنی در زندگی من (یا 📚 قصهٔ آیه‌ها). حفظ کردن اختیاری است و امتیاز ندارد (طبق راهنمای کتاب). */
 (function () {
   'use strict';
@@ -144,6 +144,7 @@
   }
 
   function renderHome() {
+    stopRecite();
     const w = W();
     const nextIdx = nextLessonIdx();
     const units = D.lessons.map((l) => ({ title: 'درس ' + fa(l.n) + ': ' + l.title, solved: lessonDone(l), total: actsOf(l).length, locked: false }));
@@ -208,7 +209,7 @@
     main.querySelectorAll('[data-hw-step]').forEach((b) => (b.onclick = () => { A = Number(b.getAttribute('data-hw-step')); renderAct(); }));
   }
   function renderAct() {
-    stopRec();
+    stopRec(); stopRecite();
     const les = D.lessons[L], a = actsOf(les)[A];
     HC()?.taskStart();
     ({ read: renderRead, rule: renderRule, unread: renderUnread, message: renderMessage, story: renderStory })[a](les);
@@ -269,17 +270,64 @@
     };
   }
 
+  /* ───────── تلاوت قاری: الگوی شنیداری هر سطر و هر پیام ───────── */
+  const RC = D.recite || { clips: {} };
+  const clipSrc = (les, key) => 'quran5-bagh/audio/L' + String(les.n).padStart(2, '0') + '-' + key + '.mp3';
+  const hasClip = (les, key) => { const c = RC.clips[les.n]; return !!c && (key === 'm' ? c.message != null : c.lines[key] != null); };
+  const recite = { a: null, el: null, token: 0 };
+  const SAY_IDLE = '🔊 گوش بده', SAY_BUSY = '⏸ توقف';
+  function paintRecite(el) {
+    main.querySelectorAll('.reciting').forEach((x) => x.classList.remove('reciting'));
+    main.querySelectorAll('.bg-say[aria-pressed="true"]').forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.innerHTML = SAY_IDLE + (b.dataset.sr ? ' <span class="sr-only">' + esc(b.dataset.sr) + '</span>' : ''); });
+    recite.el = el || null;
+    if (!el) return;
+    el.classList.add('reciting');
+    const b = el.querySelector('.bg-say');
+    if (b) { b.setAttribute('aria-pressed', 'true'); b.innerHTML = SAY_BUSY + (b.dataset.sr ? ' <span class="sr-only">' + esc(b.dataset.sr) + '</span>' : ''); }
+  }
+  function stopRecite() {
+    recite.token++;
+    if (recite.a) { recite.a.onended = null; recite.a.onerror = null; try { recite.a.pause(); } catch { /* */ } }
+    if (recite.el) paintRecite(null);
+    HC()?.duckMusic?.(false);
+  }
+  // یک سطر را پخش می‌کند؛ پایانش را با Promise خبر می‌دهد (true = تا آخر پخش شد)
+  function playRecite(src, el) {
+    stopRecite();
+    const my = ++recite.token;
+    if (!recite.a) { recite.a = new Audio(); recite.a.preload = 'auto'; }
+    const a = recite.a;
+    return new Promise((resolve) => {
+      const end = (ok) => { if (my !== recite.token) return resolve(false); a.onended = null; a.onerror = null; paintRecite(null); HC()?.duckMusic?.(false); resolve(ok); };
+      a.onended = () => end(true);
+      a.onerror = () => { end(false); const f = $('fb'); if (f) { f.className = 'q-feedback show info'; f.textContent = 'صدای تلاوت بارگیری نشد؛ اتصال اینترنت را بررسی کن. (پس از یک بار شنیدن، آفلاین هم پخش می‌شود.)'; } };
+      a.src = src;
+      try { a.currentTime = 0; } catch { /* */ }
+      paintRecite(el);
+      HC()?.duckMusic?.(true);
+      try { const pr = a.play(); if (pr && pr.catch) pr.catch(() => end(false)); } catch { end(false); }
+    });
+  }
+  const sayBtn = (key, sr) => `<button type="button" class="bg-say" data-say="${key}" data-sr="${esc(sr)}" aria-pressed="false">${SAY_IDLE} <span class="sr-only">${esc(sr)}</span></button>`;
+  const reciteCredit = () => `<p class="bg-credit">🎧 تلاوت: ${esc(RC.reciter || '')}، ${esc(RC.style || '')} — منبع صوت: ${esc(RC.source || '')}</p>`;
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopRecite(); });
+
   /* ───────── ۱) روان‌خوانی ───────── */
   function renderRead(les) {
     let cur = 0, t0 = 0;
     const prev = profile.best['L' + les.n];
     main.innerHTML = head(les) + `
       <section class="card" aria-labelledby="rdT">
-        <h3 id="rdT" style="margin-top:0">📖 روان‌خوانی: خودت بلند و شمرده بخوان</h3>
-        <p class="muted" style="margin:0 0 10px">کتاب می‌گوید: آیه‌ها را جمله به جمله و با دقت در حرکت‌ها و علامت‌ها بخوان. هر سطر را که خواندی، روی «خواندم» بزن. ترجمه برای فهم بهتر است و حفظ کردنش لازم نیست.</p>
+        <h3 id="rdT" style="margin-top:0">📖 روان‌خوانی: بشنو، بعد خودت بلند و شمرده بخوان</h3>
+        <p class="muted" style="margin:0 0 10px">کتاب می‌گوید: آیه‌ها را جمله به جمله و با دقت در حرکت‌ها و علامت‌ها بخوان. کنار هر سطر دکمهٔ «🔊 گوش بده» هست تا تلاوت درست همان سطر را بشنوی. هر سطر را که خواندی، روی «خواندم» بزن. ترجمه برای فهم بهتر است و حفظ کردنش لازم نیست.</p>
+        <div class="bg-listen">
+          <button type="button" class="btn-soft" id="rdAll" aria-pressed="false">🎧 گوش دادن به همهٔ آیه‌ها</button>
+          <label class="bg-follow"><input type="checkbox" id="rdFollow" ${profile.follow !== false ? 'checked' : ''}> همراه قاری: با رسیدن به هر سطر، صدایش خودکار پخش شود</label>
+        </div>
         <div class="row" style="margin-bottom:8px"><button type="button" class="btn-primary" id="rdStart">▶ شروع خواندن (زمان‌سنج)</button><span class="bg-timer" id="rdTime" aria-live="off">${fmtSec(0)}</span>${prev ? `<span class="muted">بهترین زمان قبلی‌ات: ${fmtSec(prev)}</span>` : ''}</div>
         <ol class="bg-lines">${les.read.map((r, i) => `<li data-i="${i}"><p class="ar" lang="ar">${esc(r.ar)}</p>
-          <div class="row"><details><summary>ترجمه</summary><p class="tr">${esc(r.fa)}</p></details><span class="spacer"></span><button type="button" class="bg-did" data-did="${i}" disabled>خواندم ✓</button></div></li>`).join('')}</ol>
+          <div class="row"><details><summary>ترجمه</summary><p class="tr">${esc(r.fa)}</p></details><span class="spacer"></span>${hasClip(les, i) ? sayBtn(i, 'تلاوت سطر ' + fa(i + 1)) : ''}<button type="button" class="bg-did" data-did="${i}" disabled>خواندم ✓</button></div></li>`).join('')}</ol>
+        ${reciteCredit()}
         ${recorderHtml('صدای خواندنم را ضبط کن')}
         <div class="bg-home" id="homeBox" hidden><h4 style="margin:0 0 4px">🏠 خانه‌های نورانی</h4><p style="margin:0 0 8px">آیه‌های این درس را جمله به جمله برای اعضای خانواده‌ات بخوان و به ترجمه‌اش هم دقت کن.</p>
           <button type="button" id="homeDone" aria-pressed="${profile.homeLog['L' + les.n] ? 'true' : 'false'}">${profile.homeLog['L' + les.n] ? '✓ برای خانواده‌ام خواندم' : 'برای خانواده‌ام هم خواندم ✨'}</button></div>
@@ -289,21 +337,52 @@
     bindHead(); bindRecorder();
     const lis = main.querySelectorAll('.bg-lines li');
     let timer = 0;
+    let followUsed = false;
     const paint = () => lis.forEach((li, i) => { li.classList.toggle('cur', i === cur && t0 > 0); li.classList.toggle('done', i < cur); const b = li.querySelector('.bg-did'); b.disabled = !(i === cur && t0 > 0); });
+    const follow = () => $('rdFollow').checked;
+    const sayLine = (i) => hasClip(les, i) ? playRecite(clipSrc(les, i), lis[i]) : Promise.resolve(false);
+    const paintAll = (on) => { const b = $('rdAll'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '⏹ توقف تلاوت' : '🎧 گوش دادن به همهٔ آیه‌ها'; };
+    let allOn = false;
+    main.querySelectorAll('.bg-lines [data-say]').forEach((b) => (b.onclick = () => {
+      const i = Number(b.getAttribute('data-say'));
+      if (allOn) { allOn = false; paintAll(false); }
+      if (recite.el === lis[i]) { stopRecite(); return; }
+      sayLine(i);
+    }));
+    $('rdAll').onclick = async () => {
+      if (allOn) { allOn = false; paintAll(false); stopRecite(); return; }
+      allOn = true; paintAll(true);
+      for (let i = 0; i < lis.length && allOn; i++) {
+        lis[i].scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
+        const ok = await sayLine(i);
+        if (!ok || !allOn) break;
+        await new Promise((r) => setTimeout(r, 450));
+      }
+      if (allOn) { allOn = false; paintAll(false); HC()?.say('حالا نوبت توست! «شروع خواندن» را بزن و سطر به سطر مثل قاری، شمرده بخوان.', 'happy'); }
+    };
+    $('rdFollow').onchange = () => { profile.follow = follow(); save(); if (!follow()) stopRecite(); };
     $('rdStart').onclick = () => {
+      if (allOn) { allOn = false; paintAll(false); }
+      followUsed = follow();
       cur = 0; t0 = performance.now(); paint(); clearInterval(timer);
+      if (followUsed) sayLine(0);
       timer = setInterval(() => { if (!document.contains($('rdTime'))) return clearInterval(timer); $('rdTime').textContent = fmtSec((performance.now() - t0) / 1000); }, 250);
       $('rdStart').textContent = '↻ از اول'; lis[0].scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
     };
     main.querySelectorAll('[data-did]').forEach((b) => (b.onclick = () => {
       cur++; tone('tick'); paint();
-      if (cur < lis.length) { lis[cur].scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' }); return; }
-      clearInterval(timer);
+      if (follow()) followUsed = true;
+      if (cur < lis.length) { lis[cur].scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' }); if (follow()) sayLine(cur); else stopRecite(); return; }
+      clearInterval(timer); stopRecite();
       const sec = (performance.now() - t0) / 1000;
       const k = 'L' + les.n, old = profile.best[k];
-      if (!old || sec < old) profile.best[k] = Math.max(1, Math.round(sec));
       const el = $('fb'); el.className = 'q-feedback show ok';
-      el.textContent = 'آفرین! همهٔ آیه‌ها را در ' + fmtSec(sec) + ' خواندی.' + (old ? (sec < old ? ' از دفعهٔ قبل روان‌تر شدی 🌟' : ' دفعهٔ قبل ' + fmtSec(old) + ' بود؛ با تمرین روان‌تر می‌شوی.') : '');
+      if (followUsed) {
+        el.textContent = 'آفرین! همهٔ آیه‌ها را همراه قاری خواندی 🌿 برای ثبت زمان روان‌خوانی‌ات، «همراه قاری» را خاموش کن و یک بار هم خودت تنها بخوان.';
+      } else {
+        if (!old || sec < old) profile.best[k] = Math.max(1, Math.round(sec));
+        el.textContent = 'آفرین! همهٔ آیه‌ها را در ' + fmtSec(sec) + ' خواندی.' + (old ? (sec < old ? ' از دفعهٔ قبل روان‌تر شدی 🌟' : ' دفعهٔ قبل ' + fmtSec(old) + ' بود؛ با تمرین روان‌تر می‌شوی.') : '');
+      }
       $('homeBox').hidden = false;
       HC()?.say(les.n === 1 ? 'قرآن را نیکو و زیبا بخوان؛ آرام، شمرده و با دقت در حرکت‌ها.' : 'خیلی خوب خواندی! حالا آیه‌ها را برای خانواده‌ات هم بخوان؛ خانه‌ات نورانی می‌شود.', 'happy');
       finishAct(les, 'read');
@@ -515,7 +594,8 @@
     let wrong = 0;
     main.innerHTML = head(les) + `<section class="card" aria-labelledby="msT">
       <h3 id="msT" style="margin-top:0">💡 پیام قرآنی</h3>
-      <div class="bg-msg"><p class="ar bg-big" lang="ar">${esc(m.ar)}</p><p class="bg-msg-fa">${esc(m.fa)}</p><small class="muted">سورهٔ ${esc(m.ref)}</small></div>
+      <div class="bg-msg" id="msgBox"><p class="ar bg-big" lang="ar">${esc(m.ar)}</p><p class="bg-msg-fa">${esc(m.fa)}</p><div class="row bg-msg-foot"><small class="muted">سورهٔ ${esc(m.ref)}</small>${hasClip(les, 'm') ? '<span class="spacer"></span>' + sayBtn('m', 'تلاوت پیام قرآنی') : ''}</div></div>
+      ${hasClip(les, 'm') ? reciteCredit() : ''}
       <h4 style="margin:14px 0 4px">🌿 این پیام در زندگی من</h4>
       <p class="muted" style="margin:0 0 8px">کدام کار با پیام این آیه هماهنگ است؟ برای هر کارت یکی را انتخاب کن.</p>
       <div class="bg-life">${cards.map((c) => `<div class="bg-lcard" data-c="${c.i}"><p>${esc(c.t)}</p><div class="row"><button type="button" data-v="1" aria-label="هماهنگ با پیام: ${esc(c.t)}">🌸 هماهنگ</button><button type="button" data-v="0" aria-label="ناهماهنگ با پیام: ${esc(c.t)}">🥀 ناهماهنگ</button></div></div>`).join('')}</div>
@@ -534,6 +614,7 @@
       <div class="q-feedback" id="fb" role="status"></div>
       <div class="row" style="margin-top:10px"><span class="spacer"></span><button type="button" class="btn-gold" id="actNext" hidden>ادامه ←</button></div></section>`;
     bindHead();
+    if ($('msgBox').querySelector('[data-say]')) $('msgBox').querySelector('[data-say]').onclick = () => { if (recite.el === $('msgBox')) stopRecite(); else playRecite(clipSrc(les, 'm'), $('msgBox')); };
     const fb = (cls, html) => { const el = $('fb'); el.className = 'q-feedback show ' + cls; el.innerHTML = html; };
     main.querySelectorAll('.bg-lcard').forEach((card) => card.querySelectorAll('[data-v]').forEach((b) => (b.onclick = () => {
       const c = m.life[Number(card.getAttribute('data-c'))], v = b.getAttribute('data-v') === '1', ok = v === c.ok;
@@ -606,7 +687,7 @@
 
   /* ───────── گواهی‌نامه ───────── */
   function renderCertificate() {
-    stopRec();
+    stopRec(); stopRecite();
     const full = D.lessons.filter((l) => lessonDone(l) === actsOf(l).length).length;
     const allActs = D.lessons.reduce((a, l) => a + actsOf(l).length, 0), done = D.lessons.reduce((a, l) => a + lessonDone(l), 0);
     const stars = totalStars();
@@ -639,8 +720,8 @@
   $('helpBtn').onclick = () => $('helpDialog').showModal();
   $('closeHelpBtn').onclick = () => $('helpDialog').close();
   hud();
-  HC()?.mount({ gameId: GAME_ID, music: 'music9.mp3', name: profile.name, intro: 'سلام! من حکیمم. به باغ آیه‌ها خوش آمدی. آیه‌ها را خودت بخوان، قاعدهٔ هر درس را تمرین کن و پیام قرآن را به زندگی‌ات بیاور تا باغچه‌ها گل بدهند.' });
+  HC()?.mount({ gameId: GAME_ID, music: 'music9.mp3', name: profile.name, intro: 'سلام! من حکیمم. به باغ آیه‌ها خوش آمدی. تلاوت هر آیه را بشنو، بعد خودت بخوان، قاعدهٔ هر درس را تمرین کن و پیام قرآن را به زندگی‌ات بیاور تا باغچه‌ها گل بدهند.' });
   renderHome();
 
-  window.BaghApp = { getState: () => profile, openLesson, renderHome, renderCertificate, parseUnread, actsOf };
+  window.BaghApp = { getState: () => profile, stopRecite, openLesson, renderHome, renderCertificate, parseUnread, actsOf };
 })();

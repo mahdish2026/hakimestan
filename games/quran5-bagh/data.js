@@ -350,10 +350,33 @@
     }
   ];
 
+  // صدای تلاوت هر سطر روان‌خوانی و هر پیام قرآنی (فایل‌های audio/LNN-i.mp3 و audio/LNN-m.mp3؛ مدت به ثانیه).
+  // سطرهایی که بخشی از یک آیه‌اند با زمان‌بندی کلمه‌به‌کلمهٔ Quran.com از تلاوت کامل جدا شده‌اند.
+  const recite = {
+    reciter: 'استاد محمود خلیل حُصَری',
+    style: 'ترتیل (مرتّل)',
+    source: 'QuranicAudio / Quran.com',
+    clips: {
+      1: { lines: [5.2, 18.5, 7.7, 18.2], message: 6.6 },
+      2: { lines: [14.9, 15.6, 9.6, 14.9, 19.5], message: 9.4 },
+      3: { lines: [14.4, 10.3, 10.6, 13.2], message: 15.5 },
+      4: { lines: [15.2, 12.8, 7.8, 15.3] },
+      5: { lines: [13.0, 12.6, 5.0], message: 4.1 },
+      6: { lines: [14.2, 16.9, 6.7], message: 14.8 },
+      7: { lines: [7.4, 9.3, 3.8, 10.4] },
+      8: { lines: [16.2, 11.1, 10.6], message: 6.3 },
+      9: { lines: [12.0, 9.4, 10.3, 7.4], message: 7.2 },
+      10: { lines: [19.8, 19.4], message: 6.7 },
+      11: { lines: [10.1, 10.6, 8.0, 7.4] },
+      12: { lines: [9.5, 11.0, 11.0, 11.6], message: 12.8 }
+    }
+  };
+
   root.BaghData = {
     book: 'آموزش قرآن پایهٔ پنجم دبستان',
     rules: R,
     lessons,
+    recite,
     flowers: ['#e2557b', '#f08a24', '#f2c230', '#8b5cf6', '#e0457b', '#2f9e6a', '#3b82f6', '#d94f30', '#c026d3', '#0ea5a4', '#ef6f6c', '#7c9a2b']
   };
 })(typeof window !== 'undefined' ? window : globalThis);
