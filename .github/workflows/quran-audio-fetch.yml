@@ -1,0 +1,48 @@
+name: Quran text fetch (temporary)
+# موقت: متن آیه‌های درس‌های کتاب قرآن پنجم و ترجمهٔ فارسی را می‌گیرد. پیش از ادغام حذف می‌شود.
+on:
+  push:
+    branches: ['arena/ece1de50-hakimestan']
+    paths: ['.github/workflows/quran-audio-fetch.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch
+        run: |
+          mkdir -p tmp-recite
+          python3 -u - <<'PY'
+          import json, urllib.request, time
+          def get(u):
+              for t in range(3):
+                  try: return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=25).read())
+                  except Exception as e: err = e; time.sleep(2)
+              raise err
+          tr = get('https://api.quran.com/api/v4/resources/translations?language=fa')['translations']
+          fa = [t for t in tr if (t.get('language_name') or '').lower() in ('persian', 'farsi')]
+          print([(t['id'], t['name'], t.get('author_name')) for t in fa])
+          ids = ','.join(str(t['id']) for t in fa)
+          R = {'1:1':1}
+          ranges = [(31,1,4),(13,28,28),(31,16,19),(7,142,143),(2,285,286),(17,34,38),(12,1,5),(2,259,259),(14,24,27),(16,90,92),(15,1,9),(39,73,75),(25,61,67)]
+          out = {'translations': fa, 'verses': {}}
+          keys = ['1:1'] + [f'{s}:{a}' for s, a0, a1 in ranges for a in range(a0, a1 + 1)]
+          for k in keys:
+              v = get(f'https://api.quran.com/api/v4/verses/by_key/{k}?fields=text_uthmani,text_imlaei,text_imlaei_simple,text_indopak&translations={ids}&words=true&word_fields=text_uthmani,text_imlaei')['verse']
+              out['verses'][k] = {'uthmani': v.get('text_uthmani'), 'imlaei': v.get('text_imlaei'), 'indopak': v.get('text_indopak'),
+                                  'tr': {str(t['resource_id']): t['text'] for t in v.get('translations', [])},
+                                  'words': [[w['position'], w.get('text_uthmani'), w.get('text_imlaei'), w.get('char_type_name')] for w in v['words']]}
+          open('tmp-recite/texts.json', 'w').write(json.dumps(out, ensure_ascii=False, indent=1))
+          print('ok', len(out['verses']))
+          PY
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmp-recite
+          git commit -m "موقت: متن آیه‌ها" || exit 0
+          git push
