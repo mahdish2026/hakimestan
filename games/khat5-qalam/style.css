@@ -112,10 +112,7 @@ h2, h3 { line-height: 1.5; }
 .q-hero-art { position: relative; border-radius: var(--radius); overflow: hidden; min-height: 260px; background: linear-gradient(160deg, #3b2312, #6b3f1d 55%, #8a5a2b); box-shadow: var(--shadow); }
 .q-hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .q-hero-art .q-hakim { position: absolute; left: 14px; bottom: 12px; width: 74px; height: 74px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
-.q-write { stroke-dasharray: 900; stroke-dashoffset: 900; animation: qWrite 5.5s ease-in-out infinite; }
-.q-nib { animation: qNib 5.5s ease-in-out infinite; transform-box: fill-box; }
-@keyframes qWrite { 0% { stroke-dashoffset: 900; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes qNib { 0% { transform: translate(0, 0); } 55% { transform: translate(-230px, 14px); } 85% { transform: translate(-230px, 14px); } 100% { transform: translate(0, 0); } }
+.q-nib { filter: drop-shadow(-3px 5px 3px rgba(43, 26, 16, .35)); }
 .q-shine { animation: qShine 4s ease-in-out infinite; }
 @keyframes qShine { 0%, 100% { opacity: .35; } 50% { opacity: .9; } }
 
@@ -227,7 +224,6 @@ h2, h3 { line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .q-reveal .txt { clip-path: none; }
-  .q-write { stroke-dashoffset: 0; }
 }
 
 @media print {

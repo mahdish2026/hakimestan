@@ -362,23 +362,82 @@
   window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => pads.forEach((p) => { if (document.contains(p.wrap)) p.relayout(); else p.destroy(); }), 180); });
   function clearPads() { pads.forEach((p) => p.destroy()); }
 
-  /* ───────── تصویر آغاز ───────── */
+  /* ───────── تصویر آغاز: نوشته شدن بیت نظامی با قلم نستعلیق ─────────
+     گلیف‌ها و «رد قلم» هر حرف در hero-script.js آماده شده‌اند (tools/build-qalam-hero.py).
+     هر حرف به ترتیب نوشتن، از راست به چپ، زیر نوک قلم ظاهر می‌شود؛ نقطه‌ها پس از هر کلمه
+     گذاشته می‌شوند و سر هر مصراع قلم در دوات زده می‌شود. */
+  const PAPER_TILT = -4, PAPER_C = [230, 150], INK = [350, 246]; // دهانهٔ دوات، جایی که در هر پهنای صفحه دیده شود
+  function toPaper(p) { // مختصات بیرونی ← مختصات کاغذِ کج‌شده
+    const r = -PAPER_TILT * Math.PI / 180, dx = p[0] - PAPER_C[0], dy = p[1] - PAPER_C[1];
+    return [PAPER_C[0] + dx * Math.cos(r) - dy * Math.sin(r), PAPER_C[1] + dx * Math.sin(r) + dy * Math.cos(r)];
+  }
   function heroArt() {
+    const H = window.QalamHero, tilt = 'rotate(' + PAPER_TILT + ' ' + PAPER_C.join(' ') + ')';
+    const clips = H ? H.glyphs.map((g, i) => '<clipPath id="qhc' + i + '"><rect class="q-sweep" x="' + (g.b[0] + g.b[2] + 1.5) + '" y="' + (g.b[1] - 2) + '" width="0" height="' + (g.b[3] + 4) + '"/></clipPath>').join('') : '';
+    const glyphs = H ? H.glyphs.map((g, i) => '<path d="' + g.d + '" clip-path="url(#qhc' + i + ')"/>').join('') : '';
     return '<div class="q-hero-art" aria-hidden="true"><svg viewBox="0 0 460 280" preserveAspectRatio="xMidYMid slice">' +
       '<defs><linearGradient id="qPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3e2c2"/></linearGradient>' +
       '<linearGradient id="qWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3418"/><stop offset=".5" stop-color="#7c4a22"/><stop offset="1" stop-color="#5a3418"/></linearGradient>' +
-      '<radialGradient id="qLamp" cx=".75" cy=".1" r=".7"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>' +
+      '<linearGradient id="qReed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a87a40"/><stop offset=".45" stop-color="#e2bd7f"/><stop offset="1" stop-color="#9b6d36"/></linearGradient>' +
+      '<radialGradient id="qLamp" cx=".75" cy=".1" r=".7"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>' + clips + '</defs>' +
       '<rect width="460" height="280" fill="url(#qLamp)" class="q-shine"/>' +
       '<rect x="0" y="214" width="460" height="66" fill="url(#qWood)"/>' +
-      '<g transform="rotate(-4 230 150)"><rect x="70" y="70" width="320" height="168" rx="6" fill="url(#qPaper)" stroke="#d6bb8c"/>' +
-      '<rect x="84" y="84" width="292" height="140" rx="4" fill="none" stroke="#1d4e89" stroke-opacity=".35" stroke-width="2"/>' +
-      '<line x1="96" y1="160" x2="364" y2="160" stroke="#6b3f1d" stroke-opacity=".3"/>' +
-      '<path class="q-write" d="M350 150 C 330 128, 318 168, 300 150 S 270 132, 262 154 C 254 176, 236 140, 224 152 S 196 170, 186 146 C 176 124, 160 162, 140 156 S 112 150, 118 132" fill="none" stroke="#2b1a10" stroke-width="5" stroke-linecap="round"/>' +
-      '<circle cx="248" cy="124" r="3" fill="#c8321f"/><circle cx="160" cy="176" r="3" fill="#2b1a10"/></g>' +
-      '<g class="q-nib"><g transform="translate(352 108) rotate(28)"><rect x="-4" y="-70" width="9" height="74" rx="3" fill="#c79a5b"/><path d="M-4 4 L0 20 L5 4 Z" fill="#3b2312"/></g></g>' +
-      '<g transform="translate(400 196)"><ellipse cx="0" cy="22" rx="26" ry="7" fill="#2a170a" opacity=".5"/><path d="M-20 0 Q-22 22 0 24 Q22 22 20 0 Z" fill="#1d4e89"/><ellipse cx="0" cy="0" rx="20" ry="6" fill="#0f2a4a"/><ellipse cx="0" cy="0" rx="12" ry="3" fill="#000"/></g>' +
+      '<g transform="' + tilt + '"><rect x="70" y="70" width="320" height="168" rx="6" fill="url(#qPaper)" stroke="#d6bb8c"/>' +
+      '<rect x="80" y="80" width="300" height="148" rx="4" fill="none" stroke="#b8862b" stroke-opacity=".55" stroke-width="1.2"/>' +
+      '<rect x="84" y="84" width="292" height="140" rx="3" fill="none" stroke="#1d4e89" stroke-opacity=".3" stroke-width=".8"/>' +
+      '<g class="q-script" fill="#2b1a10">' + glyphs + '</g></g>' +
+      /* قلم نی: نوک قط‌خورده و مرکبی؛ نقطهٔ (۰،۰) همان نوک قلم است */
+      '<g transform="' + tilt + '"><g class="q-nib" transform="translate(' + toPaper([INK[0], INK[1] - 18]).map((v) => v.toFixed(1)).join(' ') + ')"><g transform="rotate(30)">' +
+      '<path d="M-4.2 -88 h8.4 v70 h-8.4 z" fill="url(#qReed)"/><path d="M-4.2 -62 h8.4 M-4.2 -36 h8.4" stroke="#7a4e22" stroke-width="1.4"/>' +
+      '<path d="M-4.2 -18 h8.4 L1.6 0 L-1.4 -0.6 z" fill="#c79a5b"/><path d="M-2.6 -8 h5.8 L1.6 0 L-1.4 -0.6 z" fill="#2b1a10"/></g></g></g>' +
+      '<g transform="translate(' + INK.join(' ') + ')"><ellipse cx="0" cy="22" rx="26" ry="7" fill="#2a170a" opacity=".5"/><path d="M-20 0 Q-22 22 0 24 Q22 22 20 0 Z" fill="#1d4e89"/><ellipse cx="0" cy="0" rx="20" ry="6" fill="#0f2a4a"/><ellipse cx="0" cy="0" rx="12" ry="3" fill="#000"/></g>' +
       '<g transform="translate(56 228) rotate(-8)"><rect x="0" y="0" width="120" height="16" rx="8" fill="#8a1f1f"/><rect x="10" y="3" width="100" height="10" rx="5" fill="#d8a336" opacity=".7"/></g>' +
       '</svg><span class="q-hakim" data-hk-face="happy"></span></div>';
+  }
+  /* موتور نوشتن: یک خط زمانی ساده با requestAnimationFrame (بدون وابستگی به پشتیبانی مرورگر از انیمیشنِ clipPath) */
+  function heroWrite(art) {
+    const H = window.QalamHero;
+    if (!art || !H) return;
+    const nib = art.querySelector('.q-nib'), script = art.querySelector('.q-script');
+    const rects = Array.from(art.querySelectorAll('.q-sweep'));
+    const ink = toPaper([INK[0], INK[1] + 3]), above = toPaper([INK[0], INK[1] - 18]);
+    const place = (p) => nib.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')');
+    const reveal = (i, k) => { const g = H.glyphs[i], w = (g.b[2] + 3) * k; rects[i].setAttribute('x', (g.b[0] + g.b[2] + 1.5 - w).toFixed(2)); rects[i].setAttribute('width', w.toFixed(2)); };
+    if (reduceMotion()) { H.glyphs.forEach((_, i) => reveal(i, 1)); place(above); return; }
+
+    const moves = [], shows = [];
+    let t = 0, pos = above;
+    const go = (to, d) => { moves.push({ t0: t, t1: t + d, a: pos, b: to }); t += d; pos = to; };
+    const dip = () => { go(above, Math.min(600, 160 + Math.hypot(pos[0] - above[0], pos[1] - above[1]) * 1.8)); go(ink, 200); t += 90; go(above, 220); };
+    const travel = (to) => go(to, Math.min(260, 30 + Math.hypot(pos[0] - to[0], pos[1] - to[1]) * 1.2));
+    t = 400; dip();
+    H.glyphs.forEach((g, i) => {
+      if (i && g.l !== H.glyphs[i - 1].l) dip();
+      if (g.k) { // نقطه: قلم می‌رود و کوتاه روی کاغذ می‌نشیند
+        travel(g.t[0]); shows.push({ i, t0: t, t1: t + 90 }); go([g.t[0][0] - 1, g.t[0][1] + 1], 45); go(g.t[0], 45); return;
+      }
+      if (g.g && i) t += 110; // فاصلهٔ میان کلمه‌ها: قلم برداشته می‌شود
+      travel(g.t[0]);
+      const dur = 70 + g.b[2] * 6.5, n = g.t.length - 1;
+      shows.push({ i, t0: t, t1: t + dur });
+      for (let k = 1; k <= n; k++) go(g.t[k], dur / n);
+    });
+    t += 250; go(above, 700);
+    const fadeAt = t + 3600, total = fadeAt + 800;
+    const ease = (x) => 0.5 - Math.cos(Math.PI * x) / 2;
+
+    let e = 0, last = 0, raf = 0;
+    function frame(now) {
+      if (!document.contains(art)) return cancelAnimationFrame(raf);
+      e = (e + Math.min(50, last ? now - last : 0)) % total; last = now;
+      let p = above;
+      for (const m of moves) { if (e < m.t0) break; p = e >= m.t1 ? m.b : (() => { const k = ease((e - m.t0) / (m.t1 - m.t0)); return [m.a[0] + (m.b[0] - m.a[0]) * k, m.a[1] + (m.b[1] - m.a[1]) * k]; })(); }
+      place(p);
+      for (const s of shows) reveal(s.i, Math.max(0, Math.min(1, (e - s.t0) / (s.t1 - s.t0))));
+      script.style.opacity = e > fadeAt ? String(1 - (e - fadeAt) / 800) : '1';
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
   }
 
   /* ───────── صفحهٔ آغاز ───────── */
@@ -426,6 +485,7 @@
     w?.bind(main, { cert: renderCertificate });
     HC()?.paintFaces(main);
     main.querySelectorAll('[data-open-lesson]').forEach((b) => (b.onclick = () => openLesson(Number(b.getAttribute('data-open-lesson')))));
+    heroWrite(main.querySelector('.q-hero-art'));
     $('goNext').onclick = () => openLesson(nextIdx);
     $('goBook').onclick = renderBook; $('toolBook').onclick = renderBook;
     $('toolSheet').onclick = () => renderSheet(nextIdx); $('toolCert').onclick = renderCertificate;
