@@ -181,7 +181,7 @@ assert.ok(kelasyar.includes('getUserMedia'), 'کلاس‌یار calm meter uses 
 
 const masir = read('masir-yadgiri.html');
 const masirGames = [...masir.matchAll(/\{ id: '([a-z0-9-]+)', title: '[^']+', cat: '[^']+', icon: '[^']+', href: '([^']+)'/g)];
-assert.equal(masirGames.length, 26, 'passport must stamp all 26 student games');
+assert.equal(masirGames.length, 27, 'passport must stamp all 27 student games');
 for (const [, id, href] of masirGames) {
   assert.ok(exists(href), `passport links to a missing game: ${href}`);
   assert.equal(href, `games/${id}.html`, `passport id/href mismatch for ${id}`);
@@ -246,7 +246,7 @@ for (const rel of ['games/farsi5-hamava.html', 'games/iran-geography.html', 'kel
   assert.ok(lobbyHrefs.includes(rel), `index.html must link ${rel}`);
 }
 const heroStats = lobby.querySelector('.hero-stats').textContent;
-assert.match(heroStats, /۲۶\s*بازی تعاملی/);
+assert.match(heroStats, /۲۷\s*بازی تعاملی/);
 assert.match(heroStats, /۸\s*ابزار معلم/);
 const toolCount = lobby.querySelector('[data-count-for="grid-tools"]').textContent.trim();
 assert.equal(toolCount, '۸', 'tools kicker must say ۸');

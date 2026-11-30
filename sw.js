@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.162';
+const VERSION = 'hakim-v1.5.163';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -207,6 +207,15 @@ const PREFETCH_PAGES = [
   './games/iran-geography/audio/m5-governance.mp3',
   './games/iran-geography/audio/m6-neighbors.mp3',
   './games/iran-geography/app.js',
+  './games/jahan-gard.html',
+  './games/jahan-gard/style.css',
+  './games/jahan-gard/world.js',
+  './games/jahan-gard/data.js',
+  './games/jahan-gard/art.js',
+  './games/jahan-gard/scenes12.js',
+  './games/jahan-gard/scenes13.js',
+  './games/jahan-gard/arcade.js',
+  './games/jahan-gard/app.js',
   './kelasyar.html',
   './masir-yadgiri.html',
   './morur.html',
