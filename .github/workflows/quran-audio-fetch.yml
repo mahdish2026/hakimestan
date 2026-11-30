@@ -43,6 +43,7 @@ jobs:
               if m: chosen.append((slug, m[0]))
           lines = json.loads(subprocess.check_output(['node', '-e', "global.window=global;require('./games/quran5-bagh/data.js');const o={};window.BaghData.lessons.forEach(l=>{l.read.forEach((r,i)=>o[l.n+'.'+i]=r.ar);if(l.message)o[l.n+'.m']=l.message.ar});console.log(JSON.stringify(o))"]))
           K = json.load(open('tmp-recite/K.json'))
+          K = {k: v for k, v in K.items() if k == '11.7'}
           KEYS = sorted({k for v in K.values() for k in v})
           WORDS = {}
           for k in KEYS:
@@ -71,8 +72,10 @@ jobs:
                   if kind == 'end' and s1 > b-800 and s0 < b+800 and s0 > 300:
                       return min(s1, s0+220)
               lo, hi = int(max(0, b-200)/10), int(min(len(fr)*10-1, b+250)/10)
+              if lo > hi: return min(b, len(fr)*10)
               return min(range(lo, hi+1), key=lambda i: sum(fr[i:i+3])) * 10
           report = {}
+          chosen = [c for c in chosen if c[0] == 'abdulbaset']
           for slug, r in chosen:
               t0 = time.time(); rid = r['id']; ad = f'/tmp/{slug}'; os.makedirs(ad, exist_ok=True)
               dst_dir = f'games/quran5-bagh/audio/{slug}'; os.makedirs(dst_dir, exist_ok=True)
@@ -140,7 +143,7 @@ jobs:
                       log.append(f'{lid}: {e!r}')
               report[slug] = {'id': rid, 'name': nm(r), 'style': sty(r), 'clips': clips, 'log': log, 'sec': round(time.time()-t0)}
               print(slug, len(clips), log, round(time.time()-t0), flush=True)
-              open(f'{OUT}/report.json', 'w').write(json.dumps(report, ensure_ascii=False, indent=1))
+              open(f'{OUT}/report-fix.json', 'w').write(json.dumps(report, ensure_ascii=False, indent=1))
           PY
           python3 -u /tmp/build.py
       - name: Commit
@@ -148,6 +151,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tmp-recite/report.json tmp-recite/reciters.json games/quran5-bagh/audio
+          git add tmp-recite/report-fix.json tmp-recite/reciters.json games/quran5-bagh/audio
           git commit -m "موقت: صدای سطرهای کامل کتاب" || exit 0
           git push
