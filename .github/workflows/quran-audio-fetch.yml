@@ -10,9 +10,23 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
+      - name: Probe sources (short timeouts)
+        run: |
+          for u in \
+            "https://api.quran.com/api/v4/verses/by_key/31:16?words=true&audio=7" \
+            "https://api.qurancdn.com/api/qdc/verses/by_key/31:16?words=true&audio=7" \
+            "https://api.quran.com/api/v4/chapter_recitations/6/31" \
+            "https://api.qurancdn.com/api/qdc/audio/reciters/6/audio_files?chapter=31&segments=true" \
+            "https://verses.quran.com/Husary/mp3/031016.mp3" \
+            "https://everyayah.com/data/Parhizgar_48kbps/031016.mp3" \
+            "https://everyayah.com/data/Husary_64kbps/031016.mp3" \
+            "https://cdn.islamic.network/quran/audio/64/ar.parhizgar/3485.mp3" \
+            "https://api.alquran.cloud/v1/ayah/31:16/ar.parhizgar" ; do
+            r=$(curl -sS -L -m 15 -A "Mozilla/5.0" -o /tmp/p.out -w "%{http_code} %{size_download}B %{time_total}s" "$u" 2>&1); echo "PROBE $r  $u"; head -c 400 /tmp/p.out | tr -d '\0' | grep -a -v "^ID3" | head -c 400; echo
+          done
       - name: Fetch verse audio + word segments
         run: |
           mkdir -p tmp-quran-fetch
@@ -70,7 +84,7 @@ jobs:
                   log.append('parhizgar fail %s %r' % (k, e))
           save('log.txt', '\n'.join(log).encode())
           PY
-          python3 /tmp/fetch.py
+          echo skip-fetch-for-probe
           du -sh tmp-quran-fetch/* || true
           tail -c 3000 tmp-quran-fetch/log.txt || true
       - name: Commit fetched files to this branch
