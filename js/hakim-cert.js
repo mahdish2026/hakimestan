@@ -16,6 +16,10 @@
      stats[{icon,value,label}], skillsTitle, skills[{title,sub,done}],
      quote, seal{label,sub}, accent, accent2, note, ariaLabel,
      program, credit (default: «طراحی و توسعه: مهدی شریفیان»)
+   Optional art hooks (one game can have a certificate with its own look):
+     theme    → adds the class hk-a4--<theme> to the sheet
+     artHtml  → decorative layer (SVG) behind the content; replaces the default frame and watermark
+     sealHtml → the world's seal, next to the signature in the footer
    ============================================================ */
 (function (g) {
   'use strict';
@@ -97,11 +101,13 @@
         (s.sub ? '<small>' + esc(s.sub) + '</small>' : '') + '</span><span class="hk-sr">' + (s.done ? ' (کامل شده)' : ' (هنوز کامل نشده)') + '</span></li>';
     }).join('');
     var corners = ['tr', 'tl', 'br', 'bl'].map(function (c) { return '<span class="hk-a4-corner ' + c + '">' + CORNER + '</span>'; }).join('');
+    var theme = String(o.theme || '').replace(/[^a-z0-9-]/g, '');
+    var art = o.artHtml ? '<div class="hk-a4-art" aria-hidden="true">' + o.artHtml + '</div>' : '';
 
     return '<div class="hk-a4-wrap" data-hk-cert>' +
-      '<article class="hk-a4" style="--hk-accent:' + accent + ';--hk-accent-2:' + accent2 + '" aria-label="' + esc(o.ariaLabel || (kindText + ' ' + (o.world || 'حکیمستان') + ' — ' + name)) + '">' +
-      '<div class="hk-a4-frame" aria-hidden="true">' + corners + '</div>' +
-      (L ? '<div class="hk-a4-mark" aria-hidden="true">' + L.emblem({ label: '' }).replace('role="img"', 'aria-hidden="true"') + '</div>' : '') +
+      '<article class="hk-a4' + (theme ? ' hk-a4--' + theme : '') + '" style="--hk-accent:' + accent + ';--hk-accent-2:' + accent2 + '" aria-label="' + esc(o.ariaLabel || (kindText + ' ' + (o.world || 'حکیمستان') + ' — ' + name)) + '">' +
+      (art || ('<div class="hk-a4-frame" aria-hidden="true">' + corners + '</div>' +
+      (L ? '<div class="hk-a4-mark" aria-hidden="true">' + L.emblem({ label: '' }).replace('role="img"', 'aria-hidden="true"') + '</div>' : ''))) +
       '<div class="hk-a4-in">' +
         '<header class="hk-a4-head">' +
           '<div class="hk-a4-box hk-a4-who"><div class="hk-a4-box-t">مشخصات دانش‌آموز</div><dl>' +
@@ -127,7 +133,7 @@
         (skills ? '<section class="hk-a4-skills"><h3>' + esc(o.skillsTitle || 'کارنامهٔ مهارت‌ها') + '</h3><ul>' + skills + '</ul></section>' : '') +
         '<div class="hk-a4-spacer"></div>' +
         (o.quote ? '<p class="hk-a4-quote"><b>حکیم:</b> ' + esc(o.quote) + '</p>' : '') +
-        '<footer class="hk-a4-foot">' +
+        '<footer class="hk-a4-foot">' + (o.sealHtml || '') +
           '<div class="hk-a4-sign">' +
             (L ? L.stacked({ label: 'لوگوی حکیمستان' }) : '') +
             '<b>سامانهٔ آموزشی حکیمستان</b><small>' + esc(o.program || 'سرزمین یادگیری') + '</small>' +

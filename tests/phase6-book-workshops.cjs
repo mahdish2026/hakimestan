@@ -118,6 +118,26 @@ assert.ok(/function renderDaily/.test(baghApp) && /function renderSummer/.test(b
 assert.ok(/role="radiogroup"/.test(baghApp) && /profile\.reciter = id/.test(baghApp), 'the student can choose and keep a reciter');
 assert.ok(/data-say/.test(baghApp) && /rdFollow/.test(baghApp) && /rdAll/.test(baghApp), 'reading lines need listen buttons, play-all and follow-the-reciter mode');
 assert.ok(/duckMusic/.test(baghApp) && /function duckMusic/.test(read('js/hakim-companion.js')), 'recitation must quiet the background music through Hakim companion');
+// باغ: جمله‌های «حروف ناخوانا» و تمرین‌های قاعده یا از آیه‌های خود درس‌اند یا عیناً از «جلسهٔ چهارم» کتاب (با شمارهٔ صفحه)؛ نشانی ساختگی نداریم.
+{
+  const MARKS = /[\u064B-\u065F\u0670\u06D6-\u06ED{}\[\]\s۝]/g;
+  const norm = (t) => String(t).replace(MARKS, '');
+  const bookPages = { 1: ['۲', '۷'], 2: ['۱۳'], 3: ['۱۹'], 4: ['۲۷'], 5: ['۳۳'], 6: ['۳۹'], 7: ['۴۷'], 8: ['۵۳'], 9: ['۵۹'], 10: ['۶۵'], 11: ['۷۳'], 12: ['۷۹'] };
+  for (const l of bagh.lessons) {
+    const own = norm(l.read.map((r) => r.ar).join(' ') + ' ' + (l.daily ? l.daily.lines.map((x) => x.ar).join(' ') : '') + ' ' + (l.message ? l.message.ar : ''));
+    for (const it of [...(l.items || []), ...(l.quiz || [])]) {
+      const text = it.u || it.ar && it.w && it.ar + ' ' + it.w || '';
+      assert.ok(it.ref, 'lesson ' + l.n + ' practice item needs its surah/ayah reference: ' + JSON.stringify(it));
+      if (it.p) assert.ok(bookPages[l.n].includes(it.p), 'lesson ' + l.n + ' item cites a page outside its own fourth session: ' + it.p);
+      else if (text) assert.ok(own.includes(norm(text)), 'lesson ' + l.n + ' item without a book page must come from the lesson text: ' + text);
+    }
+    for (const it of l.items) { assert.ok(/[{[]/.test(it.u), 'unread item must mark at least one unread letter: ' + it.u); }
+  }
+  assert.ok(!JSON.stringify(bagh.lessons).includes('انعام ۵۴'), 'the misattributed «الذین آمنوا بآیاتنا — انعام ۵۴» line is gone');
+  assert.ok(exists('games/quran5-bagh/tazhib.js') && /quran5-bagh\/tazhib\.js/.test(read('games/quran5-bagh.html')) && /quran5-bagh\/tazhib\.js/.test(sw), 'the illuminated Quran certificate art is loaded and cached offline');
+  assert.ok(/theme: body \? 'tazhib'/.test(baghApp), 'bagh certificate uses its own tazhib theme');
+  assert.ok(/class=\"bg-lt\"/.test(baghApp) && /bg-tilebox/.test(read('games/quran5-bagh/style.css')), 'unread letters are picked in big separate tiles');
+}
 assert.ok(/quran5-bagh\\\/audio/.test(sw), 'sw.js must cache bagh recitation clips with Range support');
 
 const dastan = loadData('games/negaresh5-dastan/data.js', 'DastanData');

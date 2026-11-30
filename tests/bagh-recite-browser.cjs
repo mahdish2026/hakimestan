@@ -119,6 +119,44 @@ const BASE = 'http://localhost:8000/';
     await page.click('.bg-lines li[data-i="19"] [data-say]');
     assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/abdulbaset/S2-18.mp3');
 
+    // ۶ج) حروف ناخوانا و فلش: هر حرف یک خانهٔ بزرگ و جدا در «ذره‌بین حروف» است تا انتخاب دقیق باشد؛ جمله‌ها عین تمرین کتاب‌اند
+    await page.evaluate(() => { const L = window.BaghData.lessons[0]; window.BaghApp.openLesson(0, window.BaghApp.actsOf(L).indexOf('unread')); });
+    await page.waitForSelector('#unTiles .bg-lt');
+    assert.match(await page.$eval('#prog', (e) => e.textContent), /الرحمن ۲۲.*صفحهٔ ۷/, 'first sentence is the book exercise of page 7 with its reference');
+    const un = await page.evaluate(() => { const p = window.BaghApp.parseUnread(window.BaghData.lessons[0].items[0].u); return { letters: p.cl.filter((c) => !c.sp).length, u: p.cl.map((c, i) => (c.u ? i : -1)).filter((i) => i >= 0), nexts: p.groups.filter((g) => g.arrow).map((g) => g.next), prevs: p.groups.filter((g) => g.arrow).map((g) => g.prev) }; });
+    assert.equal(await page.$$eval('#unTiles .bg-lt', (x) => x.length), un.letters, 'one big tile per letter');
+    const sz = await page.$$eval('#unTiles .bg-lt', (x) => x.map((b) => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }));
+    assert.ok(Math.min(...sz) >= 40, 'letter tiles are at least 40px (touch friendly): ' + Math.min(...sz));
+    const hit = await page.$eval('#unTiles .bg-lt', (b) => { b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('.bg-lt') === b; });
+    assert.ok(hit, 'a tap at the centre of a tile reaches that exact tile');
+    await page.focus('#unTiles .bg-lt'); await page.keyboard.press('ArrowLeft');
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('data-k')), await page.$$eval('#unTiles .bg-lt', (x) => x[1].getAttribute('data-k')), 'ArrowLeft moves to the next letter tile (RTL)');
+    const readK = await page.$$eval('#unTiles .bg-lt', (x) => x.find((b) => b.getAttribute('aria-label').includes('با علامت')).getAttribute('data-k'));
+    await page.click(`#unTiles .bg-lt[data-k="${readK}"]`);
+    assert.ok(await page.$eval('#fb', (e) => e.classList.contains('err')), 'a voweled letter is not unread');
+    for (const k of un.u) await page.click(`#unTiles .bg-lt[data-k="${k}"]`);
+    assert.equal(await page.$$eval('#unTiles .bg-lt.found', (x) => x.length), un.u.length);
+    assert.ok(await page.$eval(`#unTiles .bg-lt[data-k="${un.prevs[0]}"]`, (b) => b.classList.contains('pulse')), 'arrow phase starts from the voweled letter before the unread ones');
+    for (const k of un.nexts) await page.click(`#unTiles .bg-lt[data-k="${k}"]`);
+    assert.equal(await page.$$eval('#unSvg path.bg-arc', (x) => x.length), un.nexts.length, 'each arrow is drawn on the big sentence');
+
+    // ۶د) گواهی‌نامهٔ ویژهٔ قرآن: تذهیب لاجورد و طلا، کتیبهٔ نخستین آیهٔ کتاب، مهر شمسه و چاپ تک‌برگ A4
+    await page.evaluate(() => window.BaghApp.renderCertificate());
+    await page.waitForSelector('.hk-a4.hk-a4--tazhib .hk-a4-art svg.tz-svg');
+    const cert = await page.$eval('.hk-a4--tazhib', (a) => ({
+      verse: a.querySelector('.tz-v-ar')?.textContent, ref: a.querySelector('.tz-verse figcaption')?.textContent,
+      seal: !!a.querySelector('.hk-a4-foot .tz-seal svg[role="img"]'), credit: a.textContent.includes('طراحی و توسعه: مهدی شریفیان'),
+      defaultFrame: !!a.querySelector('.hk-a4-frame'), bands: a.querySelectorAll('.tz-svg pattern[id^="tzBand"]').length,
+      fits: a.querySelector('.hk-a4-in').scrollHeight <= a.querySelector('.hk-a4-in').clientHeight + 1, ratio: a.offsetHeight / a.offsetWidth
+    }));
+    assert.equal(cert.verse, await page.evaluate(() => window.BaghData.lessons[0].message.ar), 'the inscription is the textbook lesson-1 Quranic message');
+    assert.match(cert.ref, /اسراء، آیهٔ ۹/);
+    assert.ok(cert.seal && cert.credit && !cert.defaultFrame && cert.bands === 4 && cert.fits, JSON.stringify(cert));
+    assert.ok(Math.abs(cert.ratio - 297 / 210) < 0.01, 'A4 proportions');
+    await page.evaluate(() => window.HakimCert.preparePrint());
+    assert.ok(await page.evaluate(() => !!document.querySelector('[data-hk-print-target].hk-a4-wrap .hk-a4--tazhib')), 'print targets the illuminated sheet');
+    await page.evaluate(() => window.HakimCert.cleanupPrint());
+
     // ۷) فایل‌های صوتی واقعاً سرو می‌شوند
     for (const f of ['afasy/L01-0', 'husary/L02-1', 'minshawi/L07-3', 'abdulbaset/L12-m', 'afasy/L01-d3', 'husary/S1-21', 'minshawi/S3-24']) {
       const r = await page.evaluate(async (u) => { const x = await fetch(u); return [x.status, (await x.arrayBuffer()).byteLength]; }, '/games/quran5-bagh/audio/' + f + '.mp3');
