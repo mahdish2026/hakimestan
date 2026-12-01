@@ -940,3 +940,38 @@ body[data-world] .cert-sheet.hk-tazhib { max-width: 960px; }
 body[data-world] .hk-tazhib .cert-stat,
 body[data-world] .hk-tazhib .cert-skills-grid li,
 body[data-world] .hk-tazhib .hw-cert-quote { background: rgba(255, 249, 232, .8); }
+
+/* ───────────── جشن پایان مرحله: رژهٔ مسافرِ بازی، کاغذرنگیِ نمادها، جرقهٔ ستاره‌ها ───────────── */
+.hw-star.on { position: relative; }
+.hw-star.on::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+  box-shadow: 0 -26px 0 -1px #ffd34d, 22px -13px 0 -1px #fff, 22px 13px 0 -1px #ffd34d, 0 26px 0 -1px #fff, -22px 13px 0 -1px #ffd34d, -22px -13px 0 -1px #fff;
+  opacity: 0; transform: scale(.3); animation: hwStarSpark .7s calc(var(--d) + .22s) ease-out forwards; pointer-events: none;
+}
+@keyframes hwStarSpark { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.5); } }
+.hw-cel-confetti i.g { width: auto; height: auto; background: none; border-radius: 0; color: var(--c); font-style: normal; font-weight: 900; font-size: 18px; line-height: 1; text-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.hw-cel-qalam .hw-cel-confetti i.g { font-size: 28px; }
+.hw-cel-parade { position: relative; height: 74px; margin: 0 -26px 12px; overflow: hidden; }
+.hw-par-road { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hw-par-road path { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 12; stroke-linecap: round; }
+.hw-par-road path.dash { stroke: #fff3c4; stroke-width: 3; stroke-dasharray: 2 9; opacity: .75; }
+.hw-par-flag { position: absolute; left: 30px; bottom: 18px; width: 2px; height: 36px; background: #e2e8f0; border-radius: 2px; }
+.hw-par-flag i { position: absolute; left: 2px; top: 0; width: 22px; height: 15px; background: rgba(255, 255, 255, .55); clip-path: polygon(0 0, 100% 50%, 0 100%); transform-origin: 0 50%; animation: hwFlagWave 1.1s ease-in-out infinite alternate, hwFlagGold .01s 3.3s forwards; }
+@keyframes hwFlagWave { to { transform: skewY(9deg) scaleX(.86); } }
+@keyframes hwFlagGold { to { background: #ffd34d; } }
+.hw-celebrate .hw-par-rider { position: absolute; top: auto; bottom: 10px; left: 106%; width: 60px; height: 60px; margin: 0; transform: none; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .35)); animation: hwParade 2.7s .5s cubic-bezier(.35, .1, .25, 1) forwards; }
+.hw-celebrate .hw-par-rider .hk-pm-jump { animation: hwParHop .34s .5s ease-in-out 8, hwParCheer .6s 3.3s cubic-bezier(.3, 1.6, .5, 1) 2; }
+@keyframes hwParade { from { left: 106%; } to { left: 58px; } }
+@keyframes hwParHop { 50% { transform: translateY(-5px); } }
+@keyframes hwParCheer { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-18px) scale(1.14); } }
+.hw-par-g { position: absolute; bottom: 30px; color: #fff3c4; font-weight: 900; font-size: 15px; line-height: 1; opacity: 0; text-shadow: 0 2px 6px rgba(0, 0, 0, .35); animation: hwParGlyph 1.5s var(--pd) ease-out forwards; }
+.hw-cel-qalam .hw-par-g { font-size: 26px; bottom: 24px; }
+@keyframes hwParGlyph { 0% { opacity: 0; transform: translateY(8px) scale(.4); } 25% { opacity: 1; transform: translateY(-6px) scale(1.15); } 70% { opacity: .9; } 100% { opacity: 0; transform: translateY(-26px) scale(.9); } }
+@media (max-width: 560px) { .hw-cel-parade { height: 64px; } .hw-celebrate .hw-par-rider { width: 50px; height: 50px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hw-star.on::after, .hw-par-g { display: none; }
+  .hw-celebrate .hw-par-rider { animation: none; left: 58px; }
+  .hw-celebrate .hw-par-rider *, .hw-par-flag i { animation: none !important; }
+  .hw-par-flag i { background: #ffd34d; }
+}
+@media print { .hw-cel-parade { display: none !important; } }

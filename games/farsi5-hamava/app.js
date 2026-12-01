@@ -151,6 +151,15 @@
     });
   })();
   let ci = 0;
+  /* حرکت حین بازی: کتاب هم‌آواها با هر چالشِ حل‌شدهٔ فصل ورق می‌خورد و جلو می‌رود */
+  window.HakimPlay && HakimPlay.track({
+    theme: 'hamava', before: '#main .sentence-card',
+    progress: () => {
+      const ch = D.chapters[ci];
+      if (!ch || !document.querySelector('#main .sentence-card')) return null;
+      return { done: chapterSolved(ch), total: ch.tasks.length, key: ch.id };
+    }
+  });
   let qi = 0;
   let stageStartedAt = Date.now();
   let selectedIdx = null;
@@ -620,6 +629,7 @@
         attempts: taskAttempts
       });
       HC()?.answer(chosen.isCorrect);
+      window.HakimPlay?.answer(chosen.isCorrect, main.querySelector('[data-opt="' + selectedIdx + '"]'));
 
       if (chosen.isCorrect) {
         playTone('win');

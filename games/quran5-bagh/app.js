@@ -266,6 +266,15 @@
 
   /* ───────── درس ───────── */
   let L = 0, A = 0, stageStartedAt = Date.now();
+  /* حرکت حین بازی: پروانه با هر فعالیت کامل‌شدهٔ درس یک باغچه جلو می‌رود */
+  window.HakimPlay && HakimPlay.track({
+    theme: 'bagh', after: '#main .hw-steps',
+    progress: () => {
+      if (!document.querySelector('#main .bg-lhead')) return null;
+      const les = D.lessons[L], acts = actsOf(les);
+      return { done: acts.filter((a) => actDone(les, a)).length, total: acts.length, key: 'L' + les.n };
+    }
+  });
   function openLesson(i, a) {
     L = Math.max(0, Math.min(D.lessons.length - 1, i));
     const les = D.lessons[L], acts = actsOf(les);
@@ -321,7 +330,7 @@
   }
   function report(les, a, qid, q, ans, correct, ok, attempts) {
     HC()?.reportAnswer({ gameId: GAME_ID, name: profile.name, stage: 'درس ' + fa(les.n) + ': ' + les.title, questionId: 'L' + les.n + ':' + a + ':' + qid, questionText: q, studentAnswer: ans, correctAnswer: correct, isCorrect: ok, attempts: attempts || 1 });
-    HC()?.answer(ok);
+    HC()?.answer(ok); window.HakimPlay?.answer(ok);
   }
 
   /* ───────── ضبط صدای خودم (فقط روی همین دستگاه؛ جایی فرستاده نمی‌شود) ───────── */
@@ -530,7 +539,7 @@
     const first = !profile.daily[key];
     if (first) { profile.daily[key] = today(); profile.xp += 10; }
     save();
-    if (first) { tone('bloom'); HC()?.answer?.(true); }
+    if (first) { tone('bloom'); HC()?.answer?.(true); window.HakimPlay?.answer(true); }
     HC()?.say('آفرین! ' + label + ' را خواندی 📜 کتاب می‌گوید هر روز کمی از قرآن کامل بخوان تا روان‌تر شوی.', 'happy');
   }
   function renderDaily(les) {

@@ -87,7 +87,7 @@
 
   function report(s, qid, q, ans, correct, ok, attempts, quiet) {
     HC()?.reportAnswer({ gameId: GAME_ID, name: profile.name, stage: 'ایستگاه ' + fa(s.n) + ': ' + s.title, questionId: 'L' + s.n + ':' + qid, questionText: q, studentAnswer: String(ans).slice(0, 900), correctAnswer: correct, isCorrect: ok, attempts: attempts || 1 });
-    if (!quiet) HC()?.answer(ok);
+    if (!quiet) { HC()?.answer(ok); window.HakimPlay?.answer(ok); }
   }
 
   /* ───────── خانه: نقشهٔ سفر ───────── */
@@ -267,6 +267,16 @@
 
   /* ───────── ایستگاه ───────── */
   let L = 0, S = 0, WI = 0, slide = 0, slideDir = 1, justOpened = false, stageStartedAt = Date.now(), timers = [];
+  /* حرکت حین بازی: وانت مهربانی با هر گام کامل‌شدهٔ ایستگاه (قصه، انتخاب، هر کارگاه، تدبّر، سوغاتی) جلو می‌رود */
+  window.HakimPlay && HakimPlay.track({
+    theme: 'mehr', after: '#main .hw-steps',
+    progress: () => {
+      if (!document.querySelector('#main .mh-lhead')) return null;
+      const s = D.stops[L], p = P(s);
+      const done = (p.story >= s.story.length ? 1 : 0) + (p.choice != null ? 1 : 0) + s.work.filter((_, k) => p.work[k]).length + (p.tad ? 1 : 0) + (stopDone(s) ? 1 : 0);
+      return { done, total: 4 + s.work.length, key: 'L' + s.n };
+    }
+  });
   function stopAll() { timers.forEach(clearTimeout); timers = []; try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* */ } }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function openStop(i, step) {

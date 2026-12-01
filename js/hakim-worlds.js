@@ -331,12 +331,31 @@
     if (old) old.remove();
     var stars = Math.max(0, Math.min(3, o.stars || 0));
     var starHtml = [0, 1, 2].map(function (i) { return '<span class="hw-star' + (i < stars ? ' on' : '') + '" style="--d:' + (0.25 + i * 0.22) + 's">★</span>'; }).join('');
+    /* مسافرِ همان بازی (اگر HakimPlay دارد): در پایین کارت تا پرچم می‌راند و نمادهایش کاغذرنگی می‌شوند */
+    var rider = null;
+    try { rider = global.HakimPlay && global.HakimPlay.current ? global.HakimPlay.current(o.theme) : null; } catch (_) { rider = null; }
+    var gfont = rider && rider.font ? ';font-family:' + rider.font.replace(/"/g, "'") : '';
     var confetti = '';
     for (var i = 0; i < 28; i++) {
+      if (rider && i % 3 === 1) {
+        confetti += '<i class="g" style="--x:' + (Math.random() * 100).toFixed(1) + '%;--c:' + PALETTE[i % PALETTE.length] + ';--t:' + (1.6 + Math.random() * 1.4).toFixed(2) + 's;--dl:' + (Math.random() * 0.6).toFixed(2) + 's;--r:' + Math.round(Math.random() * 60 - 30) + 'deg' + gfont + '">' + esc(rider.glyphs[i % rider.glyphs.length]) + '</i>';
+        continue;
+      }
       confetti += '<i style="--x:' + (Math.random() * 100).toFixed(1) + '%;--c:' + PALETTE[i % PALETTE.length] + ';--t:' + (1.4 + Math.random() * 1.4).toFixed(2) + 's;--dl:' + (Math.random() * 0.5).toFixed(2) + 's;--r:' + Math.round(Math.random() * 360) + 'deg"></i>';
     }
+    var parade = '';
+    if (rider) {
+      var trail = '';
+      for (var k = 0; k < 5; k++) trail += '<span class="hw-par-g" style="right:' + (12 + k * 15) + '%;--pd:' + (0.75 + k * 0.42).toFixed(2) + 's' + gfont + '">' + esc(rider.glyphs[k % rider.glyphs.length]) + '</span>';
+      parade = '<div class="hw-cel-parade" aria-hidden="true" style="--pc:' + esc(rider.color) + '">' +
+        '<svg class="hw-par-road" viewBox="0 0 400 56" preserveAspectRatio="none" focusable="false"><path d="M412 40 C330 30 270 48 200 38 S70 30 -12 40"/><path class="dash" d="M412 40 C330 30 270 48 200 38 S70 30 -12 40"/></svg>' +
+        trail +
+        '<span class="hw-par-flag"><i></i></span>' +
+        '<span class="hw-par-rider hk-pm-rider ' + rider.mods.map(function (m) { return 't-' + esc(m); }).join(' ') + '"><svg viewBox="0 0 40 40" focusable="false"><g class="hk-pm-jump"><g class="hk-mm-face"><g class="hk-mm-body">' + rider.svg + '</g></g></g></svg></span>' +
+        '</div>';
+    }
     var wrap = document.createElement('div');
-    wrap.className = 'hw-celebrate';
+    wrap.className = 'hw-celebrate' + (rider ? ' hw-cel-' + rider.theme : '');
     wrap.setAttribute('role', 'dialog');
     wrap.setAttribute('aria-modal', 'true');
     wrap.setAttribute('aria-labelledby', 'hwCelTitle');
@@ -350,6 +369,7 @@
       '<div class="hw-cel-stars" role="img" aria-label="' + fa(stars) + ' از ۳ ستاره">' + starHtml + '</div>' +
       '<p id="hwCelDesc" class="hw-cel-text">' + esc(o.text || '') + '</p>' +
       (o.badge ? '<p class="hw-cel-badge">🏅 نشان «' + esc(o.badge) + '» به گنجینه‌ات اضافه شد</p>' : '') +
+      parade +
       '<div class="hw-cel-actions">' +
       (o.isFinal ? '<button type="button" class="hw-btn-gold" data-act="cert">🏆 دیدن گواهی‌نامه</button>' :
         (o.onNext ? '<button type="button" class="hw-btn-gold" data-act="next">' + esc(o.nextLabel || ((o.word || 'ایستگاه') + ' بعدی ←')) + '</button>' : '')) +
