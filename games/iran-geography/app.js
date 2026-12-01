@@ -1,114 +1,51 @@
-/* ایران‌گرد کوچک — موتور نقشهٔ تعاملی ایران، اطلس آزاد و ۳۶ چالش مطالعات اجتماعی پنجم */
+/* ایران‌گرد کوچک — موتور اصلی: نقشهٔ سفر، درسنامهٔ ۳ گامی با صحنه‌های زنده و مأموریت، بازی ایستگاه و گواهی‌نامه
+   مطالعات اجتماعی پنجم: درس‌های ۵ تا ۱۰ (سرزمین ما) و درس ۱۱ (کشورهای همسایه) */
 (function () {
   'use strict';
 
-  const D = window.IranGeoData;
+  const D = window.IranGardData;
+  const A = window.IranArt;
+  const S = window.IranScenes;
   const GAME_ID = 'iran-geography';
+  const STORAGE_KEY = 'hakim.irangeo.v1';
+  const DEFAULT_NAME = 'ایران‌گرد کوچک';
   const HC = () => window.HakimCompanion || null;
   const W = () => window.HakimWorlds || null;
-  const ALL_UNITS = () => D.missions;
-  function companionAfterSolve(unit, wasSolvedBefore) {
-    const hc = HC();
-    const solvedHere = unit.tasks.filter((x) => profile.done[x.id]?.ok).length;
-    if (solvedHere !== unit.tasks.length) return;
-    const perfect = unit.tasks.every((x) => profile.done[x.id]?.ok && !profile.done[x.id].guided);
-    const allDone = ALL_UNITS().every((u) => u.tasks.every((x) => profile.done[x.id]?.ok));
-    if (hc) {
-      if (allDone) hc.finish('شگفت‌انگیز بود ' + profile.name + '! همهٔ تمرین‌ها را حل کردی؛ گواهی‌نامه‌ات آماده است 🏆');
-      else hc.stageDone(unit.title, perfect);
-      reportUnit(unit);
-    }
-    const w = W();
-    if (!w || wasSolvedBefore) return;
-    const units = ALL_UNITS();
-    const guided = unit.tasks.filter((x) => profile.done[x.id]?.guided).length;
-    const stars = guided === 0 ? 3 : guided <= 2 ? 2 : 1;
-    const nextIdx = units.findIndex((u) => u.tasks.some((x) => !profile.done[x.id]?.ok));
-    const word = 'مأموریت';
-    setTimeout(() => w.celebrate({
-      key: GAME_ID + ':' + unit.id,
-      word,
-      title: unit.title,
-      stars,
-      badge: unit.badge || '',
-      isFinal: allDone,
-      text: allDone ? 'همهٔ ' + word + '‌ها را کامل کردی و گواهی‌نامه‌ات آماده است. به خودت افتخار کن!' :
-        stars === 3 ? 'بی‌نقص! همهٔ سؤال‌های این ' + word + ' را خودت و بدون راهنما حل کردی.' :
-        'آفرین! این ' + word + ' را کامل کردی. اگر بدون راهنما حل کنی، ستاره‌های بیشتری می‌گیری.',
-      onNext: nextIdx > -1 ? () => openLesson(nextIdx) : null,
-      nextLabel: nextIdx > -1 ? word + ' بعدی ←' : '',
-      onMap: () => renderHome(),
-      onCert: () => renderCertificate()
-    }), 700);
-  }
-  function reportUnit(unit) {
-    const hc = HC();
-    if (!hc) return;
-    const solved = unit.tasks.filter((x) => profile.done[x.id]?.ok).length;
-    const guided = unit.tasks.filter((x) => profile.done[x.id]?.guided).length;
-    const stars = solved === unit.tasks.length ? (guided === 0 ? 3 : guided <= 2 ? 2 : 1) : solved > 0 ? 1 : 0;
-    hc.reportStage({ gameId: GAME_ID, name: profile.name, stage: unit.title, stageId: unit.id, solved, total: unit.tasks.length, stars, guided, xp: profile.xp, durationSec: (Date.now() - stageStartedAt) / 1000, startedAt: stageStartedAt });
-  }
-  const STORAGE_KEY = 'hakim.irangeo.v1';
   const $ = (id) => document.getElementById(id);
   const main = $('main');
+  const fa = A.fa;
+  const esc = A.esc;
+  const siteName = () => (window.HakimStudent ? HakimStudent.name(DEFAULT_NAME) : DEFAULT_NAME);
 
-  const fa = (v) => String(v ?? '').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
-  const esc = (v) =>
-    String(v ?? '').replace(/[&<>"']/g, (c) => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[c]));
-
-  const allTasks = D.missions.flatMap((m) => m.tasks);
-
+  /* ───────────── وضعیت و ذخیره ───────────── */
   function defaultState() {
-    return {
-      version: 1,
-      name: 'ایران‌گرد جوان',
-      done: {},
-      lessons: {},
-      xp: 0,
-      combo: 0,
-      bestCombo: 0,
-      sound: false,
-      theme: 'light',
-      scale: 1,
-      trip: { at: 0, km: 0, paved: 1 }
-    };
+    return { version: 2, name: DEFAULT_NAME, lessons: {}, missions: {}, games: {}, xp: 0, combo: 0, bestCombo: 0, sound: false, theme: 'light', scale: 1, daily: {} };
   }
-
   function loadState() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (!raw || typeof raw !== 'object') return defaultState();
       const base = defaultState();
-      base.name = String(raw.name || (window.HakimStudent ? HakimStudent.name('ایران‌گرد جوان') : 'ایران‌گرد جوان')).trim().slice(0, 36) || (window.HakimStudent ? HakimStudent.name('ایران‌گرد جوان') : 'ایران‌گرد جوان');
-      if (raw.done && typeof raw.done === 'object') {
-        for (const t of allTasks) {
-          if (raw.done[t.id]?.ok) base.done[t.id] = { ok: true, guided: Boolean(raw.done[t.id].guided) };
-        }
+      if (!raw || typeof raw !== 'object') { base.name = siteName(); return base; }
+      base.name = String(raw.name || siteName()).trim().slice(0, 36) || siteName();
+      if (raw.version !== 2) return base; /* نسخهٔ قدیمی ایران‌گرد: فقط نام حفظ می‌شود */
+      const n = (v, max) => (Number.isFinite(v) ? Math.max(0, Math.min(max, Math.round(v))) : 0);
+      for (const s of D.stages) {
+        if (raw.lessons?.[s.id]) base.lessons[s.id] = true;
+        const m = raw.missions?.[s.id];
+        if (m && typeof m === 'object') base.missions[s.id] = { a: Boolean(m.a), b: Boolean(m.b) };
+        const g = raw.games?.[s.id];
+        if (g && typeof g === 'object') base.games[s.id] = { won: Boolean(g.won), stars: g.won ? Math.max(1, n(g.stars, 3)) : 0, best: n(g.best, 9999), plays: n(g.plays, 99999) };
       }
-      if (raw.lessons && typeof raw.lessons === 'object') {
-        for (const m of D.missions) {
-          if (raw.lessons[m.id]) base.lessons[m.id] = true;
-        }
-      }
-      base.xp = Number.isFinite(raw.xp) ? Math.max(0, Math.round(raw.xp)) : 0;
-      base.bestCombo = Number.isFinite(raw.bestCombo) ? Math.max(0, Math.round(raw.bestCombo)) : 0;
+      base.xp = n(raw.xp, 99999);
+      base.bestCombo = n(raw.bestCombo, 999);
       base.sound = Boolean(raw.sound);
       base.theme = raw.theme === 'night' ? 'night' : 'light';
       base.scale = [0.92, 1, 1.1, 1.2].includes(raw.scale) ? raw.scale : 1;
-      if (raw.trip && typeof raw.trip === 'object') {
-        const at = Number(raw.trip.at), km = Number(raw.trip.km), paved = Number(raw.trip.paved);
-        base.trip = {
-          at: Number.isInteger(at) && at >= 0 && at <= D.missions.length ? at : 0,
-          km: Number.isFinite(km) && km >= 0 ? Math.min(km, 1e6) : 0,
-          paved: Number.isInteger(paved) && paved >= 1 && paved <= D.missions.length ? paved : 1
-        };
+      if (raw.daily && typeof raw.daily === 'object') {
+        Object.keys(raw.daily).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().slice(-60).forEach((d) => {
+          const v = Number(raw.daily[d]);
+          if (Number.isInteger(v) && v > 0) base.daily[d] = Math.min(v, 999);
+        });
       }
       return base;
     } catch {
@@ -117,31 +54,31 @@
   }
 
   let profile = loadState();
-  /* نام سراسری حکیمستان (HakimStudent) جای نام پیش‌فرض یا قدیمیِ پروفایل را می‌گیرد */
   (function syncSiteName() {
     const HS = window.HakimStudent;
     if (!HS) return;
     const site = HS.get();
     if (site && site !== profile.name) {
       profile.name = site;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(profile)); } catch { /* ذخیره اختیاری */ }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(profile)); } catch { /* اختیاری */ }
     }
-    HS.onChange((n) => {
-      if (!n || n === profile.name) return;
-      profile.name = n;
+    HS.onChange((nm) => {
+      if (!nm || nm === profile.name) return;
+      profile.name = nm;
       saveState();
-      if (document.getElementById('studentNameInput')) renderHome();
+      if ($('studentNameInput')) renderMap();
     });
   })();
-  let mi = 0;
-  let qi = 0;
+
+  let view = 'map';
+  let si = 0;
+  let lessonStep = 0;
+  let trapOpen = false;
   let stageStartedAt = Date.now();
-  let selectedPin = null;
-  let selectedChoice = null;
-  let atlasSelectedPin = 'tehran';
-  let taskSolved = false;
-  let taskGuided = false;
-  let taskAttempts = 0;
+  let sceneApi = null;
+  let arcadeApi = null;
+
+  window.HakimPlay && HakimPlay.track({ theme: 'geo' });
 
   function saveState() {
     try {
@@ -167,138 +104,213 @@
     }
   }
 
+  /* صداهای کوتاه بازی با WebAudio (بدون فایل): [فرکانس، شروع، مدت، نوع موج، بلندی] */
+  const SFX = {
+    tap: [[520, 0, 0.1, 'sine', 0.05]],
+    step: [[392, 0, 0.14, 'sine', 0.06], [587, 0.08, 0.18, 'sine', 0.06]],
+    win: [[523.25, 0, 0.16, 'sine', 0.06], [659.25, 0.08, 0.16, 'sine', 0.06], [783.99, 0.16, 0.22, 'sine', 0.06]],
+    err: [[250, 0, 0.16, 'sine', 0.06], [210, 0.08, 0.18, 'sine', 0.06]],
+    coin: [[988, 0, 0.08, 'square', 0.03], [1319, 0.07, 0.22, 'square', 0.03]],
+    combo: [[988, 0, 0.07, 'square', 0.03], [1319, 0.06, 0.07, 'square', 0.03], [1760, 0.12, 0.24, 'square', 0.028]],
+    fanfare: [[523.25, 0, 0.14, 'triangle', 0.08], [659.25, 0.12, 0.14, 'triangle', 0.08], [783.99, 0.24, 0.14, 'triangle', 0.08], [1046.5, 0.36, 0.5, 'triangle', 0.09], [783.99, 0.36, 0.5, 'sine', 0.04]],
+    lose: [[392, 0, 0.2, 'triangle', 0.07], [330, 0.18, 0.2, 'triangle', 0.07], [262, 0.36, 0.42, 'triangle', 0.07]],
+    mission: [[659.25, 0, 0.12, 'triangle', 0.07], [880, 0.1, 0.12, 'triangle', 0.07], [1174.7, 0.2, 0.34, 'triangle', 0.07]]
+  };
   function playTone(kind) {
     if (!profile.sound) return;
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
     try {
       const ctx = playTone._ctx || (playTone._ctx = new Ctx());
+      if (ctx.state === 'suspended') ctx.resume();
       const now = ctx.currentTime;
-      const notes = kind === 'win' ? [523.25, 659.25, 783.99] : kind === 'err' ? [250, 200] : [450];
-      notes.forEach((f, idx) => {
+      (SFX[kind] || SFX.tap).forEach(([freq, at, dur, type, vol]) => {
         const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.frequency.value = f;
-        g.gain.setValueAtTime(0.06, now + idx * 0.08);
-        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.16);
-        osc.connect(g);
-        g.connect(ctx.destination);
-        osc.start(now + idx * 0.08);
-        osc.stop(now + idx * 0.08 + 0.17);
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, now + at);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + at + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + at);
+        osc.stop(now + at + dur + 0.02);
       });
-    } catch {}
+    } catch { /* صدا اختیاری است */ }
   }
-
-  function speakText(txt) {
+  /* روایت صوتی فارسی حکیم: فایل mp3 ضبط‌شده برای هر ایستگاه (audio/<id>.mp3) */
+  let narr = null;
+  let narrId = '';
+  const SPEAK_IDLE = '<span class="lz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>🔊 بشنو، حکیم برایت تعریف می‌کند';
+  const SPEAK_PLAY = '<span class="lz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>⏸ مکث';
+  function narrButtons() { return document.querySelectorAll('.lz-speak'); }
+  function narrUi(playing) {
+    try { HC()?.duckMusic?.(playing); } catch { /* اختیاری */ }
+    narrButtons().forEach((b) => {
+      b.classList.toggle('is-playing', playing);
+      b.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      b.innerHTML = playing ? SPEAK_PLAY : SPEAK_IDLE;
+    });
+  }
+  function stopNarration() {
+    if (narr) { try { narr.pause(); } catch { /* اختیاری */ } }
+    narrUi(false);
+  }
+  function toggleNarration(id) {
     try {
-      if (window.speechSynthesis && txt) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = 'fa-IR';
-        u.rate = 0.94;
-        window.speechSynthesis.speak(u);
+      if (!narr) {
+        narr = new Audio();
+        narr.preload = 'auto';
+        narr.addEventListener('ended', () => narrUi(false));
+        narr.addEventListener('pause', () => narrUi(false));
+        narr.addEventListener('play', () => narrUi(true));
       }
-    } catch {}
+      if (narrId !== id) {
+        narr.src = `iran-geography/audio/${id}.mp3`;
+        narrId = id;
+      } else if (!narr.paused) {
+        narr.pause();
+        return;
+      }
+      if (narr.ended) narr.currentTime = 0;
+      const pr = narr.play();
+      if (pr && pr.catch) pr.catch(() => narrUi(false));
+    } catch { narrUi(false); }
   }
 
-  function missionSolved(m) {
-    return m.tasks.filter((t) => profile.done[t.id]?.ok).length;
-  }
-  function totalSolved() {
-    return allTasks.filter((t) => profile.done[t.id]?.ok).length;
-  }
-  function missionStars(m) {
-    const s = missionSolved(m);
-    if (s === m.tasks.length) return 3;
-    if (s >= 4) return 2;
-    if (s >= 1) return 1;
-    return 0;
-  }
-  function totalStars() {
-    return D.missions.reduce((a, m) => a + missionStars(m), 0);
-  }
+
+  /* پیشرفت هر ایستگاه = دو مأموریت درسنامه + بردن بازی؛ ستاره‌ها از جان‌های باقی‌ماندهٔ بازی */
+  const missionsDone = (s) => (profile.missions[s.id]?.a ? 1 : 0) + (profile.missions[s.id]?.b ? 1 : 0);
+  const gameOf = (s) => profile.games[s.id] || null;
+  const gameWon = (s) => Boolean(gameOf(s)?.won);
+  const stageSolvedCount = (s) => missionsDone(s) + (gameWon(s) ? 1 : 0);
+  const stageTotal = () => 3;
+  const stageComplete = (s) => stageSolvedCount(s) === stageTotal(s);
+  const GRAND_TOTAL = D.stages.length * 3;
+  const totalSolved = () => D.stages.reduce((sum, st) => sum + stageSolvedCount(st), 0);
+  const stageStars = (s) => (gameWon(s) ? Math.max(1, Math.min(3, gameOf(s).stars || 1)) : 0);
+  const totalStars = () => D.stages.reduce((sum, s) => sum + stageStars(s), 0);
   function rankTitle() {
-    const pct = (totalSolved() / allTasks.length) * 100;
-    if (pct >= 100) return 'جهان‌دیده و ایران‌شناس بزرگ 👑';
-    if (pct >= 70) return 'نقشه‌خوان ماهر ایران 🌟';
-    if (pct >= 35) return 'رهنورد البرز و زاگرس 🧭';
-    return 'مسافر تازه‌نفس ایران 🌱';
+    const pct = (totalSolved() / GRAND_TOTAL) * 100;
+    if (pct >= 100) return 'ایران‌شناس بزرگ 🇮🇷';
+    if (pct >= 70) return 'راهنمای سفرهای ایران 🧭';
+    if (pct >= 35) return 'کاوشگر دشت و کوه 🏔️';
+    return 'مسافر تازه‌کار ایران 🎒';
   }
-
   function updateHud() {
-    if ($('hudStars')) $('hudStars').textContent = `⭐ ${fa(totalStars())} / ${fa(D.missions.length * 3)}`;
+    if ($('hudStars')) $('hudStars').textContent = `⭐ ${fa(totalStars())} / ${fa(D.stages.length * 3)}`;
     if ($('hudXp')) $('hudXp').textContent = `💎 ${fa(profile.xp)} امتیاز`;
-    if ($('hudCombo')) $('hudCombo').textContent = `🔥 کمبو: ${fa(profile.combo)} (رکورد: ${fa(profile.bestCombo)})`;
-  }
-
-  function renderIranSvg(activePinId, hideLabels) {
-    const pinColor = (kind) => {
-      if (kind === 'sea') return '#0284c7';
-      if (kind === 'neighbor') return '#7c3aed';
-      if (kind === 'desert') return '#d97706';
-      if (kind === 'port') return '#0d9488';
-      return '#0f766e';
-    };
-
-    const G = window.IranGeoMap;
-    const pins = D.mapPins.map((p) => {
-      const isSel = activePinId === p.id;
-      const lbl = p.label || p.name;
-      return `<g class="map-pin ${isSel ? 'selected' : ''}" data-pin-id="${p.id}">
-          <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 10 : 7}" fill="${isSel ? '#dc2626' : pinColor(p.kind)}" stroke="#ffffff" stroke-width="2"/>
-          ${!hideLabels ? `<text class="pin-label" x="${p.x}" y="${p.y - 11}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#132826" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">${esc(lbl)}</text>` : ''}
-        </g>`;
-    }).join('');
-    if (!G) {
-      return `<svg viewBox="0 0 520 400" role="img" aria-label="نقشهٔ تعاملی ایران"><rect width="520" height="400" rx="16" fill="#e0f2fe"/>${pins}</svg>`;
+    if ($('hudCombo')) {
+      $('hudCombo').textContent = `🔥 کمبو: ${fa(profile.combo)} (رکورد: ${fa(profile.bestCombo)})`;
+      $('hudCombo').classList.toggle('combo-hot', profile.combo >= 3);
     }
-    const featLabel = (x, y, txt, color) => (hideLabels ? '' : `<text x="${x}" y="${y}" text-anchor="middle" font-size="9" font-weight="700" fill="${color}" opacity="0.85" paint-order="stroke" stroke="#ffffff" stroke-width="2.5">${txt}</text>`);
-    return `<svg viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="نقشهٔ تعاملی جغرافیای ایران، دریاها، شهرها و همسایگان">
-      <defs>
-        <linearGradient id="igSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdeefc"/><stop offset="1" stop-color="#a5dcf5"/></linearGradient>
-        <linearGradient id="igLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcfce7"/><stop offset="1" stop-color="#bbf7d0"/></linearGradient>
-        <pattern id="igSand" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fde68a"/><circle cx="2" cy="2" r="0.9" fill="#d97706" opacity="0.45"/></pattern>
-        <filter id="igShadow" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0d6859" flood-opacity="0.28"/></filter>
-      </defs>
-      <rect width="${G.W}" height="${G.H}" fill="url(#igSea)"/>
-      <path d="${G.neighbors}" fill="#f5eedd" stroke="#c4b393" stroke-width="0.8" stroke-linejoin="round"/>
-      <path d="${G.iran}" fill="url(#igLand)" stroke="#0d6859" stroke-width="2.4" stroke-linejoin="round" filter="url(#igShadow)"/>
-      <ellipse cx="${G.kavir[0]}" cy="${G.kavir[1]}" rx="40" ry="19" fill="url(#igSand)" opacity="0.8"/>
-      <ellipse cx="${G.lut[0]}" cy="${G.lut[1]}" rx="24" ry="34" fill="url(#igSand)" opacity="0.8"/>
-      <polyline points="${G.alborz}" fill="none" stroke="#92400e" stroke-width="4.5" stroke-dasharray="1.5 5" stroke-linecap="round" opacity="0.7"/>
-      <polyline points="${G.zagros}" fill="none" stroke="#92400e" stroke-width="4.5" stroke-dasharray="1.5 5" stroke-linecap="round" opacity="0.7"/>
-      <polyline points="${G.karun}" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
-      <polyline points="${G.zayandeh}" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
-      <polyline points="${G.sefidrud}" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
-      <polyline points="${G.aras}" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
-      ${featLabel(G.kavir[0], G.kavir[1] + 3, 'دشت کویر', '#92400e')}
-      ${featLabel(300, 120, 'البرز', '#78350f')}
-      ${featLabel(205, 188, 'زاگرس', '#78350f')}
-      ${pins}
-    </svg>`;
   }
 
-  function renderHome() {
+  /* ───────────── همراه حکیم و جشن ───────────── */
+  function companionAfterComplete(unit) {
+    const hc = HC();
+    const allDone = totalSolved() === GRAND_TOTAL;
+    if (hc) {
+      if (allDone) hc.finish('آفرین ' + profile.name + '! همهٔ ایستگاه‌های ایران‌گرد کوچک را فتح کردی؛ گواهی‌نامه‌ات آماده است 🏆');
+      else hc.stageDone(unit.title, stageStars(unit) === 3);
+      hc.reportStage({ gameId: GAME_ID, name: profile.name, stage: unit.title, stageId: unit.id, solved: stageSolvedCount(unit), total: stageTotal(unit), stars: stageStars(unit), guided: 0, xp: profile.xp, durationSec: (Date.now() - stageStartedAt) / 1000, startedAt: stageStartedAt });
+    }
+    const w = W();
+    if (!w) return;
+    const stars = stageStars(unit);
+    const nextIdx = D.stages.findIndex((u) => !stageComplete(u));
+    setTimeout(() => w.celebrate({
+      key: GAME_ID + ':' + unit.id,
+      word: 'ایستگاه',
+      title: unit.title,
+      stars,
+      badge: (unit.badge || '').replace(/^نشان /, ''),
+      isFinal: allDone,
+      text: allDone ? 'همهٔ ایستگاه‌ها را کامل کردی؛ حالا جمعیت، آب، صنعت، راه‌ها، ادارهٔ کشور و همسایه‌های ایران را مثل یک ایران‌شناس واقعی می‌شناسی!' :
+        stars === 3 ? 'بی‌نقص! هر دو مأموریت را انجام دادی و بازی را با هر سه جان بردی.' :
+        'آفرین! این ایستگاه کامل شد. بازی را دوباره با جان‌های بیشتر ببر تا ستاره‌هایت کامل شود.',
+      onNext: nextIdx > -1 ? () => openLesson(nextIdx) : null,
+      nextLabel: nextIdx > -1 ? 'ایستگاه بعدی ←' : '',
+      onMap: () => renderMap(),
+      onCert: () => renderCertificate()
+    }), 700);
+  }
+
+  /* ───────────── قفل ایستگاه‌ها: بردن بازی، ایستگاه بعدی را باز می‌کند ───────────── */
+  function unitsInfo() {
+    return D.stages.map((st) => ({ solved: gameWon(st) ? stageTotal(st) : stageSolvedCount(st), total: stageTotal(st), seen: Boolean(profile.lessons[st.id]) }));
+  }
+  function isLocked(idx) {
+    const u = unitsInfo();
+    if (W() && W().isLocked) return W().isLocked(u, idx);
+    return idx > 0 && !u[idx].seen && !u[idx].solved && u[idx - 1].solved < u[idx - 1].total;
+  }
+  function lockedNotice(idx) {
+    const msg = 'این ایستگاه هنوز قفل است؛ اول بازی ایستگاه «' + D.stages[idx - 1].title + '» را ببر 🔒';
+    if (W()?.toast) W().toast(msg); else HC()?.say?.(msg);
+  }
+
+  /* ───────────── نقشهٔ سفر ───────────── */
+  function stationCard(s, idx, nextIdx) {
+    const solved = stageSolvedCount(s);
+    const stars = stageStars(s);
+    const complete = stageComplete(s);
+    const won = gameWon(s);
+    const locked = isLocked(idx);
+    const seen = Boolean(profile.lessons[s.id]) || solved > 0;
+    const hw = W() ? W().card(solved, stageTotal(s), idx, nextIdx, locked) : null;
+    return `<article class="station-card ${complete ? 'done' : ''} ${hw ? 'hw-card' : ''}" ${hw ? hw.attrs : ''}>
+      <div class="station-top">
+        <span class="station-icon" aria-hidden="true">${A.icon(s.id)}${hw ? hw.num : ''}</span>
+        <span class="station-stars" aria-label="${fa(stars)} از ۳ ستاره">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</span>
+      </div>
+      <span class="station-pages">ایستگاه ${fa(idx + 1)} – ${esc(s.pages)}</span>
+      <h3>${esc(s.title)}</h3>
+      ${hw ? hw.badge : ''}
+      <p class="station-topic">${esc(s.topic)}</p>
+      ${hw ? hw.bar : ''}
+      <div class="station-foot">
+        <small class="station-progress"><span>🎯 مأموریت: <b>${fa(missionsDone(s))}/۲</b></span><span>🎮 بازی: <b>${won ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : 'هنوز نبردی'}</b></span></small>
+        <div class="station-btns">
+          ${locked ? `<button type="button" class="btn-soft" data-open-lesson="${idx}" aria-label="ایستگاه ${fa(idx + 1)} قفل است؛ اول بازی ایستگاه قبلی را ببر">🔒 قفل</button>` :
+            seen ? `<button type="button" class="btn-soft" data-open-lesson="${idx}">📖 درس و مأموریت</button>
+          <button type="button" class="btn-primary" data-open-game="${idx}">🎮 ${won ? 'دوباره بازی' : 'بازی ←'}</button>` :
+            `<button type="button" class="btn-primary" data-open-lesson="${idx}">🚀 شروع سفر ←</button>`}
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderMap() {
+    view = 'map';
+    destroyTools();
     const done = totalSolved();
-    const pct = Math.round((done / allTasks.length) * 100);
-    const nextIdx = Math.max(0, D.missions.findIndex((m) => missionSolved(m) < m.tasks.length));
+    const pct = Math.round((done / GRAND_TOTAL) * 100);
+    const nextIdx = Math.max(0, D.stages.findIndex((s) => !stageComplete(s)));
+    const partHtml = D.parts.map((p) => {
+      const list = D.stages.map((s, i) => [s, i]).filter(([s]) => s.part === p.n);
+      return `<section class="part-block" aria-labelledby="part${p.n}Title">
+        <h3 class="part-title" id="part${p.n}Title"><span class="part-num">درس ${fa(p.n)}</span> ${esc(p.title)} <small>${esc(p.pages)}</small></h3>
+        <div class="stations-grid">${list.map(([s, i]) => stationCard(s, i, nextIdx)).join('')}</div>
+      </section>`;
+    }).join('');
 
     main.innerHTML = `
-      <section class="hero-card${window.IranGeoRoad ? ' ig-hero-road' : ''}">
+      <section class="hero-card jg-hero">
         <div>
-          <span class="hero-kicker">مطالعات اجتماعی پایهٔ پنجم · فصل‌های ۲ و ۳ (درس‌های ۵ تا ۱۱)</span>
-          <h2 class="hero-title">به <span class="hw-accent">«ایران‌گرد کوچک»</span> خوش آمدی!</h2>
-          <p class="hero-sub">روی نقشهٔ زندهٔ ایران سفر کن! جمعیت و اقلیم، دریای خزر و خلیج فارس، رود کارون و زاینده‌رود، قطب‌های صنعتی، بندر چابهار و کشورهای همسایهٔ ایران را با بازی و کاوش یاد بگیر.</p>
+          <span class="hero-kicker">مطالعات اجتماعی پنجم – درس‌های ۵ تا ۱۱</span>
+          <h2 class="hero-title">سلام <span class="hw-accent">ایران‌گرد کوچک</span>! کوله‌ات را ببند.</h2>
+          <p class="hero-sub">سفری به دل ایران عزیز: می‌بینیم جمعیت چطور زیاد می‌شود و مردم کجا زندگی می‌کنند، رود و قنات می‌سازیم، کارخانه را راه می‌اندازیم، با کامیون و قطار و کشتی بار می‌بریم، می‌فهمیم کشورمان چگونه اداره می‌شود و آخر سر به هفت همسایهٔ ایران سر می‌زنیم!</p>
           <div class="hero-actions">
-            <button type="button" class="btn-primary" id="btnStartNext">🚗 ${done === 0 ? 'سوار شو؛ شروع سفر!' : done === allTasks.length ? 'گشت دوباره در ایران' : 'ادامهٔ سفر جاده‌ای'}</button>
-            <button type="button" class="btn-soft" id="btnOpenAtlas">🗺️ اطلس آزاد ایران‌شناسی</button>
+            <button type="button" class="btn-primary" id="btnStartNext">🚀 ${done === 0 ? 'شروع سفر در ایران' : done === GRAND_TOTAL ? 'مرور ایستگاه‌ها' : 'ادامهٔ سفر'}</button>
             <button type="button" class="btn-gold" id="btnOpenCert">🏆 گواهی‌نامهٔ من</button>
           </div>
+          <p class="hero-note">درس‌های دیگر مطالعات اجتماعی: <a href="jahan-gard.html">جهان‌گرد</a> – <a href="kohan-diyar.html">فتح کهن‌دیار</a></p>
         </div>
-        ${W() && !window.IranGeoRoad ? W().art('geo', { chips: ['🧭 ' + fa(D.missions.length) + ' مأموریت', '📍 ' + fa(D.mapPins.length) + ' نقطه روی نقشه', '🏅 ' + fa(allTasks.length) + ' سؤال'], mapHtml: renderIranSvg('tehran', false) }) : ''}
+        ${W() ? W().art('geo', { mapHtml: A.iranMap({ label: 'نقشهٔ ایران', rivers: true, cities: ['tehran', 'mashhad', 'isfahan', 'tabriz', 'shiraz'] }), chips: ['🧭 ' + fa(D.stages.length) + ' ایستگاه', '🎯 ' + fa(D.stages.length * 2) + ' مأموریت', '🎮 ' + fa(D.stages.length) + ' بازی'] }) : ''}
       </section>
 
-      <section class="profile-bar" aria-label="پروفایل ایران‌گرد کوچک">
+      <section class="profile-bar" aria-label="پروفایل و پیشرفت ایران‌گرد">
         <form class="profile-form" id="nameForm">
           <label for="studentNameInput"><b>نام ایران‌گرد:</b></label>
           <input id="studentNameInput" type="text" maxlength="36" value="${esc(profile.name)}" autocomplete="off">
@@ -307,546 +319,372 @@
         <div class="progress-meter-wrap">
           <div class="progress-meter-label">
             <span>رتبه: ${esc(rankTitle())}</span>
-            <span>${fa(done)} از ${fa(allTasks.length)} مأموریت‌سؤال (${fa(pct)}٪)</span>
+            <span>${fa(done)} از ${fa(GRAND_TOTAL)} مرحله (${fa(pct)}٪)</span>
           </div>
-          <div class="progress-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="پیشرفت کل ایران‌گرد کوچک">
-            <span style="width:${pct}%"></span>
-          </div>
+          <div class="progress-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="پیشرفت کل ایران‌گرد کوچک"><span style="width:${pct}%"></span></div>
         </div>
       </section>
 
-      ${window.IranGeoRoad ? window.IranGeoRoad.render(roadCtx()) : W() ? W().journey(D.missions.map((u, i) => ({ title: u.title, solved: missionSolved(u), total: u.tasks.length, locked: isLocked(i) })), { word: 'مأموریت', attr: 'data-lesson', nextIdx, done, total: allTasks.length }) : ''}
+      ${W() ? W().journey(D.stages.map((u, i) => ({ title: u.title, solved: stageSolvedCount(u), total: stageTotal(u), locked: isLocked(i) })), { word: 'ایستگاه', attr: 'data-open-lesson', nextIdx, done, total: GRAND_TOTAL }) : ''}
 
-      <section aria-labelledby="missionsHeading">
-        <h2 id="missionsHeading" class="hw-section-title" style="margin:0 0 12px;font-size:1.2rem">🗺️ شش مأموریت جغرافیای ایران (درس‌های ۵ تا ۱۱ کتاب)</h2>
-        <div class="missions-grid">
-          ${D.missions.map((m, idx) => {
-            const s = missionSolved(m);
-            const st = missionStars(m);
-            const full = s === m.tasks.length;
-            const locked = isLocked(idx);
-            const seen = Boolean(profile.lessons[m.id]) || s > 0;
-            const hw = W() ? W().card(s, m.tasks.length, idx, nextIdx, locked) : null;
-            return `<article class="mission-card ${full ? 'done' : ''} ${hw ? 'hw-card' : ''}" ${hw ? hw.attrs : ''}>
-              <div class="mission-top">
-                <span class="mission-icon" aria-hidden="true">${m.icon}${hw ? hw.num : ''}</span>
-                <span class="mission-stars" aria-label="${fa(st)} از ۳ ستاره">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</span>
-              </div>
-              <h3 style="margin:0;font-size:1.05rem">${esc(m.title)}</h3>
-              ${hw ? hw.badge : ''}
-              <p style="margin:0;font-size:0.84rem;color:var(--muted)">${esc(m.subtitle)}</p>
-              ${hw ? hw.bar : ''}
-              <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed var(--line)">
-                <small><b>${fa(s)} / ${fa(m.tasks.length)}</b> چالش</small>
-                <div style="display:flex;gap:6px">
-                  ${locked ? `<button type="button" class="btn-soft" data-lesson="${idx}" aria-label="مأموریت ${fa(idx + 1)} قفل است؛ اول مأموریت قبلی را کامل کن">🔒 قفل</button>` :
-                    seen ? `<button type="button" class="btn-soft" data-lesson="${idx}">📖 درسنامه</button>
-                  <button type="button" class="btn-primary" data-play="${idx}">${full ? 'مرور چالش‌ها' : '🎯 چالش‌ها ←'}</button>` :
-                    `<button type="button" class="btn-primary" data-lesson="${idx}">📖 شروع با درسنامه ←</button>`}
-                </div>
-              </div>
-            </article>`;
-          }).join('')}
-        </div>
-      </section>
+      <h2 id="stationsHeading" class="hw-section-title map-heading"><span class="map-heading-ic">${A.icon('neighbors')}</span>نقشهٔ ${fa(D.stages.length)} ایستگاه سفر</h2>
+      ${partHtml}
 
-      ${W() ? W().certBanner({ done, total: allTasks.length, word: 'مأموریت', taskWord: 'سؤال', attr: 'data-lesson', nextIdx }) : ''}
+      ${W() ? W().certBanner({ done, total: GRAND_TOTAL, word: 'ایستگاه', taskWord: 'مرحله', attr: 'data-open-lesson', nextIdx }) : ''}
     `;
 
-    $('btnStartNext').onclick = () => (window.IranGeoRoad ? window.IranGeoRoad.goNext() : openLesson(nextIdx));
-    $('btnOpenAtlas').onclick = renderAtlas;
-    window.IranGeoRoad?.mount(main, roadCtx());
+    $('btnStartNext').onclick = () => openLesson(nextIdx);
     $('btnOpenCert').onclick = renderCertificate;
     W()?.bind(main, { cert: renderCertificate });
     $('nameForm').onsubmit = (e) => {
       e.preventDefault();
-      profile.name = String($('studentNameInput').value || '').trim().slice(0, 36) || (window.HakimStudent ? HakimStudent.name('ایران‌گرد جوان') : 'ایران‌گرد جوان');
+      profile.name = String($('studentNameInput').value || '').trim().slice(0, 36) || siteName();
       HC()?.setName(profile.name);
       saveState();
-      renderHome();
+      renderMap();
     };
-    main.querySelectorAll('[data-lesson]').forEach((b) => {
-      b.onclick = () => openLesson(Number(b.dataset.lesson));
-    });
-    main.querySelectorAll('[data-play]').forEach((b) => {
-      b.onclick = () => openTask(Number(b.dataset.play), 0);
-    });
+    main.querySelectorAll('[data-open-lesson]').forEach((b) => (b.onclick = () => openLesson(Number(b.dataset.openLesson))));
+    main.querySelectorAll('[data-open-game]').forEach((b) => (b.onclick = () => openGame(Number(b.dataset.openGame))));
   }
 
-  // پیوند نقشهٔ سفر جاده‌ای با وضعیت بازی
-  function roadCtx() {
-    return {
-      missions: D.missions,
-      pins: D.mapPins,
-      map: window.IranGeoMap,
-      trip: profile.trip,
-      solved: (i) => missionSolved(D.missions[i]),
-      stars: (i) => missionStars(D.missions[i]),
-      seen: (i) => Boolean(profile.lessons[D.missions[i].id]),
-      locked: (i) => isLocked(i),
-      openLesson: (i) => openLesson(i, 0),
-      openTask: (i) => openTask(i, Math.max(0, D.missions[i].tasks.findIndex((t) => !profile.done[t.id]?.ok))),
-      lockedNotice: (i) => lockedNotice(i),
-      save: saveState,
-      sound: () => profile.sound,
-      tone: playTone,
-      toast: (m) => W()?.toast?.(m),
-      say: (m) => HC()?.say?.(m, 'happy')
-    };
+  /* ───────────── پوستهٔ ایستگاه ───────────── */
+  const tabGameLabel = (s) => `🎮 ۲. بازی کن ${gameWon(s) ? '★'.repeat(stageStars(s)) : ''}`;
+  function sideLiveHtml(s) {
+    const solved = stageSolvedCount(s);
+    const stars = stageStars(s);
+    const m = profile.missions[s.id] || {};
+    return `<div class="progress-bar" aria-hidden="true"><span style="width:${Math.round((solved / stageTotal(s)) * 100)}%"></span></div>
+          <div class="side-row"><span>پیشرفت: <b>${fa(solved)} / ${fa(stageTotal(s))}</b></span><span aria-label="${fa(stars)} ستاره از ۳">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</span></div>
+          <ul class="jg-side-list">
+            <li class="${m.a ? 'on' : ''}">🎯 مأموریت گام ۱ ${m.a ? '✓' : ''}</li>
+            <li class="${m.b ? 'on' : ''}">🎯 مأموریت گام ۲ ${m.b ? '✓' : ''}</li>
+            <li class="${gameWon(s) ? 'on' : ''}">🎮 بردن بازی ${gameWon(s) ? '✓' : ''}</li>
+          </ul>
+          <div class="lesson-card-box side-badge"><b>🏅 نشان این ایستگاه:</b><br>${esc(s.badge)} ${stageComplete(s) ? '✅ باز شد!' : '(با دو مأموریت و بردن بازی باز می‌شود)'}</div>`;
   }
-
-  function unitsInfo() {
-    return D.missions.map((m) => ({ solved: missionSolved(m), total: m.tasks.length, seen: Boolean(profile.lessons[m.id]) }));
+  function refreshStageSide() {
+    const s = D.stages[si];
+    if ($('sideLive')) $('sideLive').innerHTML = sideLiveHtml(s);
+    if ($('tabGame')) $('tabGame').textContent = tabGameLabel(s);
+    updateHud();
   }
-  function isLocked(idx) {
-    const w = W();
-    const u = unitsInfo();
-    if (w && w.isLocked) return w.isLocked(u, idx);
-    return idx > 0 && !u[idx].seen && !u[idx].solved && u[idx - 1].solved < u[idx - 1].total;
-  }
-  function lockedNotice(idx) {
-    const msg = 'این مأموریت هنوز قفل است؛ اول مأموریت «' + (W() ? W().shortTitle(D.missions[idx - 1].title) : D.missions[idx - 1].title) + '» را کامل کن 🔒';
-    if (W()?.toast) W().toast(msg); else HC()?.say?.(msg);
-  }
-
-  let lessonStep = 0;
-  let lessonSeenMax = 0;
-  let lessonChecks = {};
-  const STEP_LABELS = ['ببین و کشف کن', 'بفهم و یاد بگیر', 'نکتهٔ امتحانی و خودآزمایی'];
-
-  function openLesson(idx, step) {
-    if (isLocked(idx)) { lockedNotice(idx); renderHome(); return; }
-    if (idx !== mi || step === undefined) { lessonChecks = {}; lessonSeenMax = profile.lessons[D.missions[idx].id] ? 2 : 0; }
-    mi = idx;
-    lessonStep = Math.max(0, Math.min(2, step || 0));
-    lessonSeenMax = Math.max(lessonSeenMax, lessonStep);
-    stageStartedAt = Date.now();
-    const m = D.missions[mi];
-    const L = (window.IranGeoLessons || {})[m.id];
-    const V = window.IranGeoLessonView;
-    const w = W();
-    if (!L || !V) return openLessonLegacy(m);
-    const seen = Boolean(profile.lessons[m.id]);
-    const allChecked = L.exam.check.every((q, i) => lessonChecks[i] === 'ok');
-    const canGo = seen || allChecked;
-
-    let body = '';
-    if (lessonStep === 0) {
-      const visual = L.see.map ? `<figure class="hw-figure iran-map-box ig-lesson-map">${V.lessonMap(L.see.map, D.mapPins)}<figcaption>${esc(L.see.title)}</figcaption></figure>` : V.visual(L.see.visual);
-      body = `
-        <div class="hw-hook"><span aria-hidden="true">🤔</span><span>${esc(L.hook)}</span></div>
-        ${w ? w.audioCard({ src: L.audio || '', text: L.narration, title: 'حکیم درس را برایت تعریف می‌کند', sub: (L.audio ? 'صدای فارسی حکیم' : 'صدای مرورگر') + ' · ' + L.lessonNo }) : ''}
-        <h3 class="hw-stage-title">${esc(L.see.title)}</h3>
-        <p style="margin:0 0 10px;color:var(--muted)">${esc(L.see.text)}</p>
-        <div class="hw-split">
-          ${visual}
-          <ul class="hw-legend">${L.see.legend.map((g) => `<li style="--c:${g.c}"><i aria-hidden="true"></i><b>${esc(g.t)}</b><small>${esc(g.d)}</small></li>`).join('')}</ul>
-        </div>`;
-    } else if (lessonStep === 1) {
-      body = `
-        <h3 class="hw-stage-title">${esc(L.learn.title)}</h3>
-        ${V.visual(L.learn.visual)}
-        <div class="hw-cards">${L.learn.cards.map((c, i) => `<article class="hw-ccard" style="--hw-c:${w ? w.color(i) : 'var(--primary)'}"><span class="ic" aria-hidden="true">${c.i}</span><h4>${esc(c.t)}</h4><p>${esc(c.d)}</p></article>`).join('')}</div>
-        ${L.learn.compare ? `<h3 class="hw-stage-title">${esc(L.learn.compare.title)}</h3><div class="hw-compare">
-          <div class="l"><h4>${esc(L.learn.compare.left.t)}</h4><ul>${L.learn.compare.left.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-          <div class="vs" aria-hidden="true">⇄</div>
-          <div class="r"><h4>${esc(L.learn.compare.right.t)}</h4><ul>${L.learn.compare.right.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}`;
-    } else {
-      body = `
-        <div class="hw-exam"><h3>📝 نکته‌های امتحانی این درس</h3><ol>${L.exam.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ol></div>
-        <h3 class="hw-stage-title" style="margin-top:16px">✅ خودآزمایی کوتاه (برای باز شدن چالش‌ها)</h3>
-        <div class="hw-check">${L.exam.check.map((q, qi2) => `
-          <div class="hw-q" data-q="${qi2}"><p>${fa(qi2 + 1)}) ${esc(q.q)}</p>
-            <div class="opts" role="group" aria-label="گزینه‌های پرسش ${fa(qi2 + 1)}">${q.o.map((o, oi) => `<button type="button" data-lq="${qi2}" data-lo="${oi}"${lessonChecks[qi2] === 'ok' && oi === q.a ? ' data-res="ok"' : ''}${lessonChecks[qi2] === 'ok' ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>
-            <p class="why" role="status" aria-live="polite">${lessonChecks[qi2] === 'ok' ? '✅ ' + esc(q.why) : lessonChecks[qi2] === 'no' ? '🔁 دوباره فکر کن؛ متن درس را مرور کن.' : ''}</p>
-          </div>`).join('')}</div>`;
-    }
-
-    main.innerHTML = `
-      <div class="paper-box ig-lesson">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
-          <div class="hw-lhero">
-            <span class="hw-lhero-icon" aria-hidden="true">${m.icon}</span>
-            <div><span class="hw-lno">${esc(L.lessonNo)} · ${esc(L.pages)}</span><h2>درسنامهٔ مأموریت ${fa(mi + 1)}: ${esc(w ? w.shortTitle(m.title) : m.title)}</h2></div>
-          </div>
-          <button type="button" id="btnBackHome">🗺️ بازگشت به مأموریت‌ها</button>
-        </div>
-        ${w ? w.steps(STEP_LABELS, lessonStep, lessonSeenMax) : ''}
-        ${body}
-        <div class="hw-lnav">
-          ${lessonStep > 0 ? '<button type="button" class="btn-soft" id="btnLessonPrev">→ گام قبل</button>' : '<span></span>'}
-          ${lessonStep < 2 ? '<button type="button" class="btn-primary" id="btnLessonNext">گام بعد ←</button>' :
-            `<span style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${canGo ? '' : '<span class="hw-unlock-note">🔒 به هر دو پرسش درست پاسخ بده تا چالش‌ها باز شوند.</span>'}
-             <button type="button" class="btn-primary" id="btnGoTasks"${canGo ? '' : ' disabled'}>🎯 آماده‌ام! شروع ${fa(m.tasks.length)} چالش مأموریت ←</button></span>`}
-        </div>
-      </div>`;
-
-    $('btnBackHome').onclick = renderHome;
-    w?.bindAudio(main);
-    w?.bind(main, {});
-    main.querySelectorAll('[data-hw-step]').forEach((b) => { b.onclick = () => openLesson(mi, Number(b.dataset.hwStep)); });
-    if ($('btnLessonPrev')) $('btnLessonPrev').onclick = () => openLesson(mi, lessonStep - 1);
-    if ($('btnLessonNext')) $('btnLessonNext').onclick = () => { openLesson(mi, lessonStep + 1); main.scrollIntoView?.({ block: 'start' }); };
-    main.querySelectorAll('[data-lq]').forEach((b) => {
-      b.onclick = () => {
-        const qn = Number(b.dataset.lq), on = Number(b.dataset.lo);
-        const q = L.exam.check[qn];
-        lessonChecks[qn] = on === q.a ? 'ok' : 'no';
-        playTone(on === q.a ? 'win' : 'err');
-        if (L.exam.check.every((_, i) => lessonChecks[i] === 'ok') && !profile.lessons[m.id]) {
-          profile.lessons[m.id] = true;
-          saveState();
-          HC()?.say?.('آفرین! درسنامه را کامل کردی؛ حالا چالش‌های این مأموریت باز شد 🎯');
-        }
-        openLesson(mi, 2);
-        const again = main.querySelector(`[data-q="${qn}"] .why`);
-        if (again) again.focus?.();
-      };
-    });
-    if ($('btnGoTasks')) $('btnGoTasks').onclick = () => {
-      if (!profile.lessons[m.id]) { profile.lessons[m.id] = true; saveState(); }
-      const firstOpen = Math.max(0, m.tasks.findIndex((t) => !profile.done[t.id]?.ok));
-      openTask(mi, firstOpen);
-    };
-  }
-
-  function openLessonLegacy(m) {
-    profile.lessons[m.id] = true;
-    saveState();
-    main.innerHTML = `
-      <div class="paper-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-          <div><small style="color:var(--muted)">درسنامهٔ سفر · مأموریت ${fa(mi + 1)}</small><h2 style="margin:2px 0 0">${esc(m.title)}</h2></div>
-          <button type="button" id="btnBackHome">🗺️ بازگشت به مأموریت‌ها</button>
-        </div>
-        <div style="background:var(--primary-soft);border-right:4px solid var(--primary);padding:14px 16px;border-radius:14px;margin-bottom:14px"><p style="margin:0">${esc(m.summary)}</p></div>
-        <div class="iran-map-box">${renderIranSvg('tehran', false)}</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-          <button type="button" class="btn-primary" id="btnGoTasks">🎯 آماده‌ام! شروع ${fa(m.tasks.length)} چالش مأموریت ←</button>
-          <button type="button" class="btn-soft" id="btnSpeakLesson">🔊 شنیدن خلاصهٔ درس</button>
-        </div>
-      </div>`;
-    $('btnBackHome').onclick = renderHome;
-    $('btnSpeakLesson').onclick = () => speakText(m.summary);
-    $('btnGoTasks').onclick = () => openTask(mi, Math.max(0, m.tasks.findIndex((t) => !profile.done[t.id]?.ok)));
-  }
-
-  function openTask(missionIdx, taskIdx) {
-    if (isLocked(missionIdx)) { lockedNotice(missionIdx); renderHome(); return; }
-    const um = D.missions[missionIdx];
-    if (!profile.lessons[um.id] && missionSolved(um) === 0) {
-      W()?.toast?.('اول درسنامهٔ این مأموریت را ببین؛ بعد چالش‌ها باز می‌شوند 📖');
-      openLesson(missionIdx, 0);
-      return;
-    }
-    W()?.stopAudio?.();
-    mi = missionIdx;
-    qi = taskIdx;
-    selectedPin = null;
-    selectedChoice = null;
-    taskSolved = false;
-    taskGuided = false;
-    taskAttempts = 0;
-    drawTask();
-  }
-
-  function drawTask(fbHtml, fbClass) {
-    const m = D.missions[mi];
-    const t = m.tasks[qi];
-    const selPinObj = D.mapPins.find((p) => p.id === selectedPin);
-
-    main.innerHTML = `
-      <div class="paper-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <small style="color:var(--muted)">${esc(m.title)} · سؤال ${fa(qi + 1)} از ${fa(m.tasks.length)}</small>
-          <div style="display:flex;gap:8px">
-            <button type="button" class="btn-soft" id="btnToLesson">📖 مرور درس</button>
-            <button type="button" id="btnToHome">🗺️ مأموریت‌ها</button>
-          </div>
-        </div>
-
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
-          ${m.tasks.map((item, idx) => `<button type="button" data-qjump="${idx}" style="min-width:44px;padding:4px 10px;font-size:0.82rem;${idx === qi ? 'background:var(--primary);color:var(--on-primary);border-color:var(--primary)' : ''}">${profile.done[item.id]?.ok ? '✓ ' : ''}${fa(idx + 1)}</button>`).join('')}
-        </div>
-
-        <div style="background:var(--surface-soft);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <span style="font-size:0.8rem;font-weight:800;color:var(--primary)">${t.kind === 'map' ? '📍 مأموریت مکان‌یابی روی نقشهٔ ایران' : '🧠 پرسش مفهومی مطالعات اجتماعی'}</span>
-            <button type="button" class="btn-soft" id="btnSpeakQ" style="min-height:36px;padding:4px 10px;font-size:0.8rem">🔊 خواندن سؤال</button>
-          </div>
-          <h2 style="margin:6px 0 0;font-size:1.1rem">${esc(t.prompt)}</h2>
-        </div>
-
-        ${t.kind === 'map' ? `
-          <div class="iran-map-box">
-            ${renderIranSvg(selectedPin, true)}
-            <p style="margin:8px 0 4px;font-size:0.88rem;font-weight:800">
-              ${selPinObj ? `مکان انتخابی تو: <span style="color:var(--primary)">${esc(selPinObj.name)}</span>` : 'روی نقطهٔ درست در نقشه (یا از دکمه‌های زیر) کلیک کن:'}
-            </p>
-            <div class="pin-buttons-bar" role="group" aria-label="فهرست مکان‌های نقشه برای انتخاب با صفحه‌کلید یا لمس">
-              ${D.mapPins.map((p) => `<button type="button" class="pin-btn" data-select-pin="${p.id}" aria-pressed="${selectedPin === p.id}" ${taskSolved ? 'disabled' : ''}>${esc(p.name)}</button>`).join('')}
+  function renderStageShell(innerHtml, activeTab) {
+    const s = D.stages[si];
+    const part = D.parts.find((p) => p.n === s.part);
+    return `
+      <div class="stage-shell">
+        <aside class="stage-side">
+          <div class="side-head">
+            <span class="station-icon" aria-hidden="true">${A.icon(s.id)}</span>
+            <div>
+              <small>ایستگاه ${fa(si + 1)} از ${fa(D.stages.length)}</small>
+              <h2>${esc(s.title)}</h2>
             </div>
           </div>
-        ` : `
-          <div class="choices-grid" role="group" aria-label="گزینه‌های پاسخ">
-            ${t.options.map((opt, idx) => `<button type="button" class="choice-btn" data-choice="${idx}" aria-pressed="${selectedChoice === idx}" ${taskSolved ? 'disabled' : ''}>${fa(idx + 1)}) ${esc(opt)}</button>`).join('')}
+          <p class="side-meta">درس ${fa(s.part)}: ${esc(part ? part.title : '')} – ${esc(s.pages)}</p>
+          <div id="sideLive">${sideLiveHtml(s)}</div>
+          <button type="button" id="sideBackMap">🗺️ بازگشت به نقشهٔ سفر</button>
+        </aside>
+        <section class="stage-paper">
+          <div class="mode-tabs" role="tablist" aria-label="بخش‌های ایستگاه">
+            <button type="button" role="tab" class="mode-tab" id="tabLesson" aria-selected="${activeTab === 'lesson'}">📖 ۱. یاد بگیر و مأموریت</button>
+            <button type="button" role="tab" class="mode-tab mode-tab-game" id="tabGame" aria-selected="${activeTab === 'game'}">${tabGameLabel(s)}</button>
           </div>
-        `}
+          ${innerHtml}
+        </section>
+      </div>`;
+  }
+  function bindShellButtons() {
+    if ($('sideBackMap')) $('sideBackMap').onclick = renderMap;
+    if ($('tabLesson')) $('tabLesson').onclick = () => openLesson(si);
+    if ($('tabGame')) $('tabGame').onclick = () => openGame(si);
+  }
+  function destroyTools(keepNarration) {
+    if (!keepNarration) stopNarration();
+    try { sceneApi?.destroy(); } catch { /* اختیاری */ }
+    sceneApi = null;
+    arcadeApi?.destroy();
+    arcadeApi = null;
+  }
 
-        <div id="taskFb" class="feedback-box ${fbClass || ''}" role="status" aria-live="polite">
-          ${fbHtml || 'انتخابت را انجام بده و «بررسی پاسخ» را بزن!'}
-        </div>
+  /* ───────────── درسنامه (۳ گام) ───────────── */
+  function openLesson(stageIndex) {
+    if (isLocked(stageIndex)) { lockedNotice(stageIndex); renderMap(); return; }
+    si = stageIndex;
+    view = 'lesson';
+    lessonStep = 0;
+    trapOpen = false;
+    stageStartedAt = Date.now();
+    drawLesson();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-          <button type="button" class="btn-primary" id="btnCheck" ${taskSolved ? 'disabled' : ''}>✓ بررسی پاسخ</button>
-          <button type="button" class="btn-soft" id="btnHint" ${taskSolved ? 'disabled' : ''}>💡 راهنمای قطب‌نما</button>
-          ${taskSolved ? `<button type="button" class="btn-gold" id="btnNext">${qi < m.tasks.length - 1 ? 'سؤال بعدی ←' : mi < D.missions.length - 1 ? '🎉 مأموریت بعدی ←' : '🏆 دریافت گواهی‌نامهٔ ایران‌گردی!'}</button>` : ''}
-        </div>
-      </div>
-    `;
+  const KEY_SVG = '<svg viewBox="0 0 32 32" width="26" height="26"><circle cx="10" cy="16" r="6.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M16 16h13M24 16v5M28 16v4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>';
+  const LOCK_SVG = '<svg viewBox="0 0 32 32" width="24" height="24"><rect x="7" y="14" width="18" height="13" rx="3" fill="currentColor"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+  const ROCKET_SVG = '<svg viewBox="0 0 32 32" width="28" height="28"><rect x="3" y="8" width="24" height="15" rx="4" fill="#fff"/><path d="M6 11h5v5H6ZM13 11h5v5h-5ZM20 11h4v5h-4Z" fill="#0ea5e9"/><path d="M27 15h2v6h-2Z" fill="#fbbf24"/><circle class="jg-wheel" cx="9" cy="24" r="3" fill="#1e293b"/><circle class="jg-wheel" cx="21" cy="24" r="3" fill="#1e293b"/></svg>';
 
-    $('btnToLesson').onclick = () => openLesson(mi);
-    $('btnToHome').onclick = renderHome;
-    $('btnSpeakQ').onclick = () => speakText(t.prompt);
-    main.querySelectorAll('[data-qjump]').forEach((b) => {
-      b.onclick = () => openTask(mi, Number(b.dataset.qjump));
-    });
-
-    const selectPinFn = (pinId) => {
-      if (taskSolved) return;
-      selectedPin = pinId;
-      playTone('tap');
-      drawTask();
-    };
-    main.querySelectorAll('[data-pin-id]').forEach((g) => {
-      g.onclick = () => selectPinFn(g.getAttribute('data-pin-id'));
-    });
-    main.querySelectorAll('[data-select-pin]').forEach((b) => {
-      b.onclick = () => selectPinFn(b.dataset.selectPin);
-    });
-
-    main.querySelectorAll('[data-choice]').forEach((b) => {
-      b.onclick = () => {
-        selectedChoice = Number(b.dataset.choice);
-        drawTask();
-      };
-    });
-
-    $('btnHint').onclick = () => {
-      taskGuided = true;
-      $('taskFb').className = 'feedback-box';
-      $('taskFb').innerHTML = `<b>🧭 راهنمای قطب‌نما:</b> ${esc(t.hint)}`;
-    };
-
-    $('btnCheck').onclick = () => {
-      if (t.kind === 'map' && !selectedPin) {
-        drawTask('<b>ابتدا یک نقطه را روی نقشهٔ ایران انتخاب کن!</b>', 'err');
-        return;
-      }
-      if (t.kind === 'choice' && selectedChoice === null) {
-        drawTask('<b>ابتدا یکی از گزینه‌ها را انتخاب کن!</b>', 'err');
-        return;
-      }
-      taskAttempts++;
-      const isOk = t.kind === 'map' ? selectedPin === t.targetPin : selectedChoice === t.answer;
-      const userAnswerText =
-        t.kind === 'map'
-          ? (D.mapPins.find((p) => p.id === selectedPin)?.name || selectedPin)
-          : t.options[selectedChoice];
-      const correctText =
-        t.kind === 'map'
-          ? (D.mapPins.find((p) => p.id === t.targetPin)?.name || t.targetPin)
-          : t.options[t.answer];
-
-      HC()?.reportAnswer({
-        gameId: GAME_ID,
-        name: profile.name,
-        stage: m.title,
-        questionId: t.id,
-        questionNum: qi + 1,
-        questionText: t.prompt,
-        studentAnswer: userAnswerText,
-        correctAnswer: correctText,
-        isCorrect: isOk,
-        attempts: taskAttempts
-      });
-      HC()?.answer(isOk);
-
-      if (isOk) {
-        playTone('win');
-        const already = Boolean(profile.done[t.id]?.ok);
-        profile.done[t.id] = { ok: true, guided: already ? profile.done[t.id].guided : taskGuided };
-        profile.combo += 1;
-        if (profile.combo > profile.bestCombo) profile.bestCombo = profile.combo;
-        if (!already) profile.xp += taskGuided ? 15 : 25 + Math.min(15, profile.combo * 3);
-        taskSolved = true;
-        saveState();
-        drawTask(`<b>🌟 آفرین ایران‌گرد کوچک! کاملاً درست است.</b><br>${esc(t.why)}`, 'ok');
-        companionAfterSolve(m, already);
-      } else {
-        playTone('err');
-        profile.combo = 0;
-        saveState();
-        drawTask(`<b>🧭 نزدیک شدی! به این نشانه توجه کن:</b><br>${esc(t.hint)}`, 'err');
-      }
-    };
-
-    if ($('btnNext')) {
-      $('btnNext').onclick = () => {
-        if (qi < m.tasks.length - 1) {
-          openTask(mi, qi + 1);
-        } else {
-          reportUnit(m);
-          if (mi < D.missions.length - 1) openLesson(mi + 1);
-          else renderCertificate();
-        }
-      };
+  function missionBox(which, s) {
+    const done = Boolean(profile.missions[s.id]?.[which]);
+    return `<div class="lesson-visual-box lz-mission-box jg-mission ${done ? 'is-done' : ''}" id="missionBox">
+      <p class="lz-mission"><span class="lz-tag">🎯 مأموریت ${which === 'a' ? '۱' : '۲'}</span><span class="jg-mission-text">${esc(which === 'a' ? s.lesson.missionA : s.lesson.missionB)}</span><span class="jg-mission-ok" aria-live="polite">${done ? '✓ انجام شد' : ''}</span></p>
+      <div id="sceneMount" class="jg-scene-mount"></div>
+    </div>`;
+  }
+  function missionDone(which) {
+    const s = D.stages[si];
+    const m = profile.missions[s.id] || { a: false, b: false };
+    const wasComplete = stageComplete(s);
+    const first = !m[which];
+    m[which] = true;
+    profile.missions[s.id] = m;
+    if (first) profile.xp += 10;
+    saveState();
+    refreshStageSide();
+    playTone('mission');
+    const box = $('missionBox');
+    if (box) {
+      box.classList.add('is-done', 'is-celebrate');
+      const ok = box.querySelector('.jg-mission-ok');
+      if (ok) ok.textContent = first ? '✓ انجام شد! +۱۰' : '✓ انجام شد';
     }
+    const nb = $('btnNextLesson');
+    if (nb) nb.classList.add('is-ready');
+    if (first) HC()?.say?.(which === 'a' ? 'آفرین! مأموریت اول را انجام دادی؛ حالا گام بعدی را ببین 🔑' : 'عالی! مأموریت دوم هم انجام شد. یک گام دیگر تا بازی!', 'happy');
+    if (first && !wasComplete && stageComplete(s)) companionAfterComplete(s);
   }
 
-  function renderAtlas() {
-    const active = D.mapPins.find((p) => p.id === atlasSelectedPin) || D.mapPins[0];
-    main.innerHTML = `
-      <div class="paper-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-          <h2 style="margin:0">🗺️ اطلس آزاد ایران‌شناسی (کاوش آزاد روی نقشه)</h2>
-          <button type="button" class="btn-primary" id="atlasBack">🗺️ بازگشت به مأموریت‌ها</button>
-        </div>
-        <p style="margin-top:0;color:var(--muted)">روی هر شهر، دریا، بیابان، بندر یا کشور همسایه کلیک کن تا شناسنامهٔ جغرافیایی آن باز شود:</p>
-        <div class="iran-map-box">
-          ${renderIranSvg(active.id, false)}
-          <div class="pin-buttons-bar" style="margin-top:12px">
-            ${D.mapPins.map((p) => `<button type="button" class="pin-btn" data-atlas-pin="${p.id}" aria-pressed="${active.id === p.id}">${esc(p.name)}</button>`).join('')}
+  function drawLesson() {
+    const s = D.stages[si];
+    destroyTools(narrId === s.id);
+    let stepHtml = '';
+    if (lessonStep === 0) {
+      stepHtml = `
+        <div class="lz-hakim">
+          <span class="lz-face" data-hk-face="wise" aria-hidden="true"></span>
+          <div class="lz-bubble">
+            <b class="lz-who">حکیم تعریف می‌کند…</b>
+            <p>${esc(s.lesson.story)}</p>
+            <button type="button" class="lz-speak" id="btnSpeakLesson" aria-pressed="false"><span class="lz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>🔊 بشنو، حکیم برایت تعریف می‌کند</button>
           </div>
         </div>
-        <div class="feedback-box ok" style="margin-top:14px">
-          <h3 style="margin:0 0 6px">📍 ${esc(active.name)}</h3>
-          <p style="margin:0">${esc(active.info)}</p>
+        ${missionBox('a', s)}`;
+    } else if (lessonStep === 1) {
+      stepHtml = `
+        <div class="lz-rule">
+          <span class="lz-rule-tag">🔑 قانون طلایی</span>
+          <p class="lz-rule-text">${esc(s.lesson.rule)}</p>
+          <button type="button" class="lz-speak" id="btnSpeakLesson" aria-pressed="false"><span class="lz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>🔊 بشنو، حکیم برایت تعریف می‌کند</button>
         </div>
-      </div>
-    `;
+        <ul class="jg-points">${s.lesson.points.map(([ic, t], i) => `<li style="--d:${(i * 0.12).toFixed(2)}s"><span class="jg-point-ic" aria-hidden="true">${A.icon(ic)}</span><span>${esc(t)}</span></li>`).join('')}</ul>
+        ${missionBox('b', s)}`;
+    } else {
+      stepHtml = `
+        <div class="lz-trap ${trapOpen ? 'is-open' : ''}">
+          <div class="lz-hakim lz-hakim-sm">
+            <span class="lz-face" data-hk-face="${trapOpen ? 'surprised' : 'thinking'}" aria-hidden="true"></span>
+            <div class="lz-bubble"><b class="lz-who">🪤 حکیم یک تله پنهان کرده!</b><p>خیلی از بچه‌ها توی امتحان همین‌جا اشتباه می‌کنند. اول خودت فکر کن تله کجاست، بعد دکمه را بزن.</p></div>
+          </div>
+          ${trapOpen
+            ? `<div class="lz-trap-reveal" role="status"><b>⚠️ تله این است:</b><p>${esc(s.lesson.trap)}</p></div>`
+            : '<button type="button" class="lz-trap-btn" id="btnTrap">🔍 تله را نشانم بده</button>'}
+        </div>
+        <div class="lz-rule lz-rule-sm">
+          <span class="lz-rule-tag">📌 خلاصه در یک خط</span>
+          <p class="lz-rule-text">${esc(s.lesson.rule)}</p>
+        </div>
+        <div class="lesson-card-box ready-box">
+          <b>🧭 حالا نوبت بازی است!</b>
+          <ul>
+            <li>🎮 <b>بازی «${esc(window.IranArcade?.GAMES[s.id]?.title || 'ایستگاه')}»</b>: ۸ مرحله تا صندوق جایزه، با ۳ جان. هر بار سؤال‌ها تازه‌اند، پس می‌توانی رکوردت را بشکنی!</li>
+            <li>🔓 بردن بازی، ایستگاه بعدی را باز می‌کند؛ هر جانِ سالم یعنی یک ستاره.</li>
+            <li>🎯 مأموریت‌های انجام‌شده: <b>${fa(missionsDone(s))} از ۲</b>${missionsDone(s) < 2 ? ' — اگر یکی مانده، با دکمهٔ گام‌ها برگرد و انجامش بده.' : ' — آفرین!'}</li>
+          </ul>
+        </div>`;
+    }
 
-    $('atlasBack').onclick = renderHome;
-    W()?.stopAudio?.();
-    const pick = (id) => {
-      atlasSelectedPin = id;
-      playTone('tap');
-      renderAtlas();
+    main.innerHTML = renderStageShell(`
+      <div class="lz-keys" aria-label="کلیدهای جمع‌شده: ${fa(Math.min(lessonStep, 3))} از ۳">
+        ${[0, 1, 2].map((i) => `<span class="lz-key ${i < lessonStep ? 'on' : ''} ${i === lessonStep - 1 ? 'is-new' : ''}" aria-hidden="true">${KEY_SVG}</span>`).join('')}
+        <span class="lz-door ${lessonStep >= 2 ? 'near' : ''}" aria-hidden="true">${lessonStep >= 2 ? ROCKET_SVG : LOCK_SVG}</span>
+        <small>${lessonStep < 2 ? 'هر گام = یک کلید؛ با ۳ کلید موشک بازی روشن می‌شود!' : 'کلید آخر را با دکمهٔ بازی بگیر!'}</small>
+      </div>
+      <div class="lesson-stepper" role="group" aria-label="گام‌های درسنامه">
+        ${['۱. ماجرا', '۲. کشف', '۳. تلهٔ امتحان'].map((l, i) => `<button type="button" class="step-pill ${lessonStep === i ? 'active' : ''} ${lessonStep > i ? 'past' : ''}" data-lstep="${i}" aria-current="${lessonStep === i ? 'step' : 'false'}">${l}</button>`).join('<span class="step-line" aria-hidden="true"></span>')}
+      </div>
+      ${stepHtml}
+      <div class="action-row">
+        <button type="button" id="btnPrevLesson" ${lessonStep === 0 ? 'disabled' : ''}>→ گام قبلی</button>
+        <button type="button" class="btn-primary ${lessonStep < 2 && profile.missions[s.id]?.[lessonStep === 0 ? 'a' : 'b'] ? 'is-ready' : ''}" id="btnNextLesson">${lessonStep < 2 ? 'گام بعدی درسنامه ←' : '🎮 یاد گرفتم! بریم سراغ بازی ←'}</button>
+      </div>`, 'lesson');
+
+    bindShellButtons();
+    window.HakimCompanion?.paintFaces?.(main);
+    if ($('btnTrap')) $('btnTrap').onclick = () => { trapOpen = true; playTone('coin'); drawLesson(); $('btnNextLesson')?.focus(); };
+    if ($('sceneMount') && S) {
+      const which = lessonStep === 0 ? 'a' : 'b';
+      sceneApi = S.mount($('sceneMount'), s.id, lessonStep === 0 ? 0 : 1, { sound: playTone, mission: () => missionDone(which) });
+    }
+    main.querySelectorAll('[data-lstep]').forEach((b) => (b.onclick = () => { lessonStep = Number(b.dataset.lstep); drawLesson(); }));
+    if ($('btnSpeakLesson')) {
+      $('btnSpeakLesson').onclick = () => toggleNarration(s.id);
+      if (narr && narrId === s.id && !narr.paused) narrUi(true);
+    }
+    $('btnPrevLesson').onclick = () => { if (lessonStep > 0) { lessonStep--; drawLesson(); } };
+    $('btnNextLesson').onclick = () => {
+      if (lessonStep < 2) { lessonStep++; playTone('coin'); drawLesson(); window.scrollTo({ top: Math.min(window.scrollY, main.offsetTop), behavior: 'smooth' }); return; }
+      if (!profile.lessons[s.id]) { profile.lessons[s.id] = true; profile.xp += 15; saveState(); }
+      openGame(si, true);
     };
-    main.querySelectorAll('[data-pin-id]').forEach((g) => {
-      g.onclick = () => pick(g.getAttribute('data-pin-id'));
-    });
-    main.querySelectorAll('[data-atlas-pin]').forEach((b) => {
-      b.onclick = () => pick(b.dataset.atlasPin);
-    });
   }
 
+  /* ───────────── بازی ایستگاه (آرکید) ───────────── */
+  function openGame(stageIndex, autoStart) {
+    if (isLocked(stageIndex)) { lockedNotice(stageIndex); renderMap(); return; }
+    const s = D.stages[stageIndex];
+    if (!profile.lessons[s.id] && stageSolvedCount(s) === 0) {
+      W()?.toast?.('اول درس کوتاه این ایستگاه را ببین؛ بعد بازی باز می‌شود 📖');
+      openLesson(stageIndex);
+      return;
+    }
+    si = stageIndex;
+    destroyTools();
+    view = 'game';
+    const startedAt = Date.now();
+    main.innerHTML = renderStageShell('<div id="arcadeMount" class="arcade-mount"></div>', 'game');
+    bindShellButtons();
+    if (!window.IranArcade) { $('arcadeMount').innerHTML = '<p class="feedback-box">بازی بارگذاری نشد؛ صفحه را دوباره باز کن.</p>'; return; }
+    const title = window.IranArcade.GAMES[s.id]?.title || s.title;
+    arcadeApi = window.IranArcade.mount($('arcadeMount'), s, {
+      best: gameOf(s)?.best || 0,
+      sound: playTone,
+      soundOn: () => profile.sound,
+      toggleSound: () => { profile.sound = !profile.sound; applyPrefs(); saveState(); if (profile.sound) playTone('coin'); return profile.sound; },
+      onAnswer: (ok) => {
+        profile.combo = ok ? profile.combo + 1 : 0;
+        if (profile.combo > profile.bestCombo) profile.bestCombo = profile.combo;
+        updateHud();
+      },
+      onFinish: (r) => {
+        const wasComplete = stageComplete(s);
+        const g = gameOf(s) || { won: false, stars: 0, best: 0, plays: 0 };
+        const firstWin = r.won && !g.won;
+        g.plays += 1;
+        if (r.won) { g.won = true; g.stars = Math.max(g.stars, r.stars); }
+        g.best = Math.max(g.best, r.score);
+        profile.games[s.id] = g;
+        profile.xp += Math.round(r.score / 2) + (firstWin ? 30 : 0);
+        if (r.won) {
+          const d = new Date();
+          const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          profile.daily[day] = (profile.daily[day] || 0) + 1;
+        }
+        saveState();
+        refreshStageSide();
+        HC()?.reportStage({ gameId: GAME_ID, name: profile.name, stage: s.title + ' — بازی «' + title + '»', stageId: s.id + ':game', solved: r.correct, total: r.total, stars: r.stars, guided: 0, xp: profile.xp, durationSec: (Date.now() - startedAt) / 1000, startedAt });
+        if (firstWin && !wasComplete && stageComplete(s)) companionAfterComplete(s);
+        else if (firstWin) HC()?.say?.(si < D.stages.length - 1 ? 'آفرین! بازی را بردی و ایستگاه بعدی باز شد 🚌' : 'آفرین! بازی آخر را هم بردی. مأموریت‌های مانده را انجام بده تا گواهی‌نامه‌ات کامل شود 🏆', 'happy');
+        else if (!r.won) HC()?.say?.('اشکالی ندارد! توضیح‌ها را با دقت بخوان و دوباره بازی کن؛ هر بار سؤال‌ها تازه‌اند.', 'thinking');
+      },
+      extra: (won) => {
+        const hasNext = si < D.stages.length - 1;
+        const items = [];
+        if (won) {
+          if (hasNext) items.push({ label: '🚀 ایستگاه بعدی ←', fn: () => openLesson(si + 1) });
+          else items.push({ label: '🏆 گواهی‌نامه', fn: renderCertificate });
+          if (missionsDone(s) < 2) items.push({ label: '🎯 مأموریت‌های مانده', fn: () => { openLesson(si); if (profile.missions[s.id]?.a) { lessonStep = 1; drawLesson(); } } });
+        } else {
+          items.push({ label: '📖 مرور درس', fn: () => openLesson(si) });
+        }
+        items.push({ label: '🗺️ نقشه', fn: renderMap });
+        return items;
+      }
+    });
+    if (autoStart) arcadeApi?.start();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  /* ───────────── گواهی‌نامه ───────────── */
   function renderCertificate() {
+    view = 'cert';
+    destroyTools();
     const done = totalSolved();
-    const pct = Math.round((done / allTasks.length) * 100);
+    const pct = Math.round((done / GRAND_TOTAL) * 100);
     const stars = totalStars();
-    const w = W();
-    w?.stopAudio?.();
-    const lessonsRead = D.missions.filter((m) => profile.lessons[m.id]).length;
-    const guidedCount = allTasks.filter((t) => profile.done[t.id]?.guided).length;
+    const mastered = D.stages.filter((s) => stageComplete(s)).length;
+    const gamesWon = D.stages.filter((s) => gameWon(s)).length;
+    const missions = D.stages.reduce((sum, s) => sum + missionsDone(s), 0);
+    const finished = done === GRAND_TOTAL;
     main.innerHTML = `
-      <div class="no-print" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px">
-        <button type="button" id="certBack">🗺️ بازگشت به مأموریت‌ها</button>
+      <div class="action-row no-print cert-actions">
+        <button type="button" id="certBackMap">🗺️ بازگشت به نقشهٔ سفر</button>
         <button type="button" class="btn-primary" id="btnPrintCert">🖨️ چاپ استاندارد A4 / ذخیرهٔ PDF</button>
       </div>
-      <div id="hkCertMount"></div>
-    `;
-    const esc0 = (v) => String(v == null ? '' : v);
+      <div id="hkCertMount"></div>`;
     window.HakimCert?.mount($('hkCertMount'), {
       world: 'ایران‌گرد کوچک',
-      program: 'مطالعات اجتماعی پایهٔ پنجم',
-      subtitle: done === allTasks.length ? 'پایان سفر ایران‌گردی — مطالعات اجتماعی پنجم، درس‌های ۵ تا ۱۱' : 'پیشرفت سفر ایران‌گردی — مطالعات اجتماعی پنجم، درس‌های ۵ تا ۱۱',
+      program: 'مدرسهٔ مطالعات اجتماعی پایهٔ پنجم',
+      subtitle: finished ? 'استادی سرزمین ما و کشورهای همسایه — درس‌های ۵ تا ۱۱' : 'پیشرفت در سرزمین ما و کشورهای همسایه — درس‌های ۵ تا ۱۱',
       name: profile.name,
-      number: 'HK-IR-' + fa(done) + '-' + fa(stars),
-      accent: '#0d6859', accent2: '#9a6416',
-      course: 'دورهٔ آموزشی تعاملی «ایران‌گرد» (جغرافیای ایران، مطالعات اجتماعی پنجم، درس‌های ۵ تا ۱۱)',
-      achievement: done === allTasks.length ? 'همهٔ ' + fa(allTasks.length) + ' چالش آن را با موفقیت به پایان رسانده' : fa(done) + ' چالش از ' + fa(allTasks.length) + ' چالش آن (' + fa(pct) + '٪) را با موفقیت حل کرده',
-      stats: [{ icon: '🎯', value: fa(done) + ' / ' + fa(allTasks.length), label: 'چالش حل‌شده (' + fa(pct) + '٪)' }, { icon: '⭐', value: fa(stars) + ' / ' + fa(D.missions.length * 3), label: 'ستاره' }, { icon: '📖', value: fa(lessonsRead) + ' / ' + fa(D.missions.length), label: 'درسنامهٔ کامل' }, { icon: '🔥', value: fa(profile.bestCombo), label: 'رکورد پاسخ پیاپی' }],
-      skillsTitle: 'کارنامهٔ مهارت‌های جغرافیای ایران',
-      skills: D.missions.map((s) => { const c = missionSolved(s); return { title: s.title, sub: fa(c) + ' از ' + fa(s.tasks.length) + ' چالش · ' + esc0(s.badge), done: c === s.tasks.length }; }),
-      quote: done === allTasks.length ? 'آفرین ایران‌گرد کوچک! از کرانهٔ خزر تا بندر چابهار، نقشهٔ ایران را مثل یک جغرافی‌دان خواندی. به تو افتخار می‌کنم!' : 'سفرت خوب پیش می‌رود! هر مأموریتی که کامل شود، یک نشان 🏅 کنار مهارتش می‌نشیند. ادامه بده!',
-      seal: { label: 'ایران‌گرد کوچک', sub: done === allTasks.length ? 'مهر پایان سفر' : 'مهر پیشرفت' }
+      number: `HK-S5-${fa(done)}-${fa(stars)}`,
+      accent: '#0f766e', accent2: '#c27a12',
+      course: 'دورهٔ آموزشی تعاملی «ایران‌گرد کوچک» (مطالعات اجتماعی پنجم: جمعیت، منابع آب، صنعت، راه‌ها و حمل و نقل، ادارهٔ کشور و کشورهای همسایه)',
+      achievement: finished ? 'همهٔ ' + fa(D.stages.length) + ' ایستگاه، ' + fa(D.stages.length * 2) + ' مأموریت و ' + fa(D.stages.length) + ' بازی آن را با موفقیت به پایان رسانده' : fa(gamesWon) + ' بازی و ' + fa(missions) + ' مأموریت از آن (' + fa(pct) + '٪) را با موفقیت پشت سر گذاشته',
+      stats: [
+        { icon: '🎮', value: fa(gamesWon) + ' / ' + fa(D.stages.length), label: 'بازی برده‌شده' },
+        { icon: '🎯', value: fa(missions) + ' / ' + fa(D.stages.length * 2), label: 'مأموریت درسنامه' },
+        { icon: '⭐', value: fa(stars) + ' / ' + fa(D.stages.length * 3), label: 'ستارهٔ مهارت' },
+        { icon: '🏅', value: fa(mastered) + ' / ' + fa(D.stages.length), label: 'نشان ایستگاه' }
+      ],
+      skillsTitle: 'کارنامهٔ مهارت‌های ایران‌گرد',
+      skills: D.stages.map((s) => ({ title: s.title, sub: s.topic + ' — بازی: ' + (gameWon(s) ? '★'.repeat(stageStars(s)) : 'نبرده') + '، مأموریت ' + fa(missionsDone(s)) + ' از ۲', done: stageComplete(s) })),
+      quote: finished ? 'آفرین ایران‌گرد! از نمودار جمعیت تا قنات و کارخانه و بندر و هفت همسایه، ایران عزیز را با چشم خودت دیدی و شناختی.' : 'هر ایستگاهی که کامل شود، یک نشان 🏅 کنار مهارتش می‌نشیند. درسنامه و دو مأموریت، بعد بازی ایستگاه؛ ادامه بده!',
+      seal: { label: 'ایران‌گرد', sub: finished ? 'مهر استادی' : 'مهر پیشرفت' }
     });
-    w?.bind(main, {});
-    $('certBack').onclick = renderHome;
+    W()?.bind(main, {});
+    $('certBackMap').onclick = renderMap;
     $('btnPrintCert').onclick = () => (window.HakimCert ? window.HakimCert.print() : window.print());
   }
 
-  if ($('mapNavBtn')) $('mapNavBtn').onclick = renderHome;
-  if ($('atlasNavBtn')) $('atlasNavBtn').onclick = renderAtlas;
+  /* ───────────── نوار ابزار ───────────── */
+  if ($('mapNavBtn')) $('mapNavBtn').onclick = renderMap;
   if ($('certNavBtn')) $('certNavBtn').onclick = renderCertificate;
-  if ($('themeBtn')) {
-    $('themeBtn').onclick = () => {
-      profile.theme = profile.theme === 'night' ? 'light' : 'night';
-      applyPrefs();
-      saveState();
-    };
-  }
-  if ($('soundBtn')) {
-    $('soundBtn').onclick = () => {
-      profile.sound = !profile.sound;
-      applyPrefs();
-      saveState();
-      if (profile.sound) playTone('tap');
-    };
-  }
-  if ($('fontBigger')) {
-    $('fontBigger').onclick = () => {
-      const steps = [0.92, 1, 1.1, 1.2];
-      profile.scale = steps[Math.min(steps.length - 1, steps.indexOf(profile.scale) + 1)];
-      applyPrefs();
-      saveState();
-    };
-  }
-  if ($('fontSmaller')) {
-    $('fontSmaller').onclick = () => {
-      const steps = [0.92, 1, 1.1, 1.2];
-      profile.scale = steps[Math.max(0, steps.indexOf(profile.scale) - 1)];
-      applyPrefs();
-      saveState();
-    };
-  }
+  if ($('themeBtn')) $('themeBtn').onclick = () => { profile.theme = profile.theme === 'night' ? 'light' : 'night'; applyPrefs(); saveState(); };
+  if ($('soundBtn')) $('soundBtn').onclick = () => { profile.sound = !profile.sound; applyPrefs(); saveState(); if (profile.sound) playTone('tap'); };
+  const SCALES = [0.92, 1, 1.1, 1.2];
+  if ($('fontBigger')) $('fontBigger').onclick = () => { const i = Math.min(SCALES.length - 1, SCALES.indexOf(profile.scale) + 1); profile.scale = SCALES[i >= 0 ? i : 1]; applyPrefs(); saveState(); };
+  if ($('fontSmaller')) $('fontSmaller').onclick = () => { const i = Math.max(0, SCALES.indexOf(profile.scale) - 1); profile.scale = SCALES[i >= 0 ? i : 1]; applyPrefs(); saveState(); };
   if ($('helpBtn') && $('helpDialog')) $('helpBtn').onclick = () => $('helpDialog').showModal?.();
   if ($('closeHelpBtn') && $('helpDialog')) $('closeHelpBtn').onclick = () => $('helpDialog').close?.();
 
   window.addEventListener('pagehide', saveState);
   applyPrefs();
   updateHud();
-  const baseHome = renderHome;
-  renderHome = function () {
+
+  const baseHome = renderMap;
+  renderMap = function () {
     baseHome();
     const hc = HC();
     if (!hc) return;
-    const units = ALL_UNITS();
-    const total = units.reduce((n, u) => n + u.tasks.length, 0);
-    const done = units.reduce((n, u) => n + u.tasks.filter((x) => profile.done[x.id]?.ok).length, 0);
-    const next = units.find((u) => u.tasks.some((x) => !profile.done[x.id]?.ok));
-    const fa2 = (v) => String(v).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const done = totalSolved();
+    const next = D.stages.find((u) => !stageComplete(u));
     const msg = done === 0
-      ? 'از مأموریت اول شروع کن؛ اول درسنامه را با دقت ببین، بعد تمرین‌ها را حل کن. هر جا گیر کردی، دکمهٔ راهنما را بزن!'
-      : done >= total
-        ? 'همهٔ ' + fa2(total) + ' تمرین را حل کرده‌ای! گواهی‌نامه‌ات را چاپ کن و به دوستانت هم یاد بده.'
-        : fa2(done) + ' تمرین از ' + fa2(total) + ' را حل کرده‌ای. ادامهٔ سفر: «' + String(next ? next.title : '').replace(/^[^:]*:\s*/, '') + '».';
+      ? 'سفرمان در ایران شروع می‌شود! در هر ایستگاه اول ماجرا را ببین و مأموریت‌ها را انجام بده، بعد بازی ایستگاه را ببر تا ایستگاه بعدی باز شود.'
+      : done >= GRAND_TOTAL
+        ? 'همهٔ ایستگاه‌ها را تمام کرده‌ای! گواهی‌نامه‌ات را چاپ کن و رکورد بازی‌ها را بشکن.'
+        : fa(done) + ' مرحله از ' + fa(GRAND_TOTAL) + ' را پشت سر گذاشته‌ای. ادامهٔ سفر: «' + (next ? next.title : '') + '».';
     hc.decorateHome(main, msg);
   };
-  const baseOpenTask = openTask;
-  openTask = function (a, b) {
-    HC()?.taskStart();
-    baseOpenTask(a, b);
-  };
-  HC()?.mount({ gameId: GAME_ID, music: 'music8.mp3', name: profile.name, intro: "سلام ایران‌گرد کوچک! من حکیمم. روی نقشهٔ واقعی ایران سفر می‌کنیم؛ اول درسنامهٔ هر مأموریت را بخوان، بعد نقطهٔ درست را روی نقشه پیدا کن." });
-  renderHome();
+  HC()?.mount({ gameId: GAME_ID, music: 'music8.mp3', name: profile.name, intro: 'سلام ایران‌گرد کوچک! من حکیمم. امروز در ایران سفر می‌کنیم: جمعیت شهر را می‌شماریم، قنات می‌کنیم، کارخانه راه می‌اندازیم، بار کشتی را می‌چینیم و به هفت همسایهٔ ایران سر می‌زنیم. آماده‌ای؟' });
+  renderMap();
 
   window.IranGeoApp = {
     getState: () => profile,
     openLesson,
-    openTask,
-    renderAtlas,
-    renderCertificate
+    openGame: (a, b) => openGame(a, b),
+    renderMap: () => renderMap(),
+    renderCertificate,
+    missionDone,
+    get view() { return view; },
+    get step() { return lessonStep; }
   };
 })();
