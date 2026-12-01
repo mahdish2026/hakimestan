@@ -870,7 +870,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
         <div class="card-tags">
           <div class="topic-row"><span class="topic">جمعیت و آب</span><span class="topic">صنعت و راه‌ها</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">سفر هنوز شروع نشده؛ از مشهد راه بیفت!</span></div>
-          <span class="tag">🚗 ۱۰ ایستگاه · ۲۰ مأموریت</span><span class="tag">🏆 گواهی‌نامه</span>
+          <span class="tag">🚗 ۱۰ ایستگاه، ۲۰ مأموریت</span><span class="tag">🏆 گواهی‌نامه</span>
         </div>
         <span class="card-cta"><span class="cta-text">ورود به ایران‌گرد کوچک</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
@@ -888,7 +888,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
         <div class="card-tags">
           <div class="topic-row"><span class="topic">حرکت‌های زمین</span><span class="topic">نواحی جهان</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">سفر هنوز شروع نشده؛ موشک آمادهٔ پرواز است!</span></div>
-          <span class="tag">🚀 ۹ ایستگاه · ۱۸ مأموریت</span><span class="tag">🏆 گواهی‌نامه</span>
+          <span class="tag">🚀 ۹ ایستگاه، ۱۸ مأموریت</span><span class="tag">🏆 گواهی‌نامه</span>
         </div>
         <span class="card-cta"><span class="cta-text">ورود به جهان‌گرد کوچک</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
@@ -906,7 +906,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
         <div class="card-tags">
           <div class="topic-row"><span class="topic">حج و هجرت</span><span class="topic">عراق و کربلا</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">سفر هنوز شروع نشده؛ کاروان در تهران منتظر است!</span></div>
-          <span class="tag">🐪 ۹ ایستگاه · ۱۸ مأموریت</span><span class="tag">🏆 گواهی‌نامه</span>
+          <span class="tag">🐪 ۹ ایستگاه، ۱۸ مأموریت</span><span class="tag">🏆 گواهی‌نامه</span>
         </div>
         <span class="card-cta"><span class="cta-text">ورود به سفر زیارتی</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
@@ -924,7 +924,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
         <div class="card-tags">
           <div class="topic-row"><span class="topic">حکومت‌های ایرانی</span><span class="topic">مغول و بازسازی</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز نبردی نکرده‌ای؛ سپاه آمادهٔ حرکت است!</span></div>
-          <span class="tag">🏰 ۶ شهر · ۲۰ پرسش</span><span class="tag">🏆 گواهی‌نامه</span>
+          <span class="tag">🏰 ۶ شهر، ۲۰ پرسش</span><span class="tag">🏆 گواهی‌نامه</span>
         </div>
         <span class="card-cta"><span class="cta-text">ورود به فتح کهن‌دیار</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
@@ -1036,8 +1036,8 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
     if (TRIPS[id]) {
       var p = tripProgress(TRIPS[id]);
       pct = p.pct;
-      if (p.full === p.total) label = 'همهٔ ' + fa(p.total) + ' ایستگاه فتح شد · ' + fa(p.stars) + ' ستاره';
-      else if (pct > 0) label = fa(p.full) + ' از ' + fa(p.total) + ' ایستگاه کامل · ' + fa(p.stars) + ' ستاره';
+      if (p.full === p.total) label = 'همهٔ ' + fa(p.total) + ' ایستگاه فتح شد، ' + fa(p.stars) + ' ستاره';
+      else if (pct > 0) label = fa(p.full) + ' از ' + fa(p.total) + ' ایستگاه کامل، ' + fa(p.stars) + ' ستاره';
     } else if (id === 'kohan') {
       var hs = read('ftah_iran_highscore');
       var score = hs && Number(hs.score) > 0 ? Math.min(20, Number(hs.score)) : 0;

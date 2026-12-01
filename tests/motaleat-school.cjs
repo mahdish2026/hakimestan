@@ -72,10 +72,10 @@ w = load({
   ftah_iran_highscore: { score: 14, name: 'x', rank: 'y' }
 }, true);
 c = [...w.document.querySelectorAll('.game-card')];
-assert.equal(c[0].querySelector('.tp-txt').textContent, '۱ از ۱۰ ایستگاه کامل · ۳ ستاره');
+assert.equal(c[0].querySelector('.tp-txt').textContent, '۱ از ۱۰ ایستگاه کامل، ۳ ستاره');
 assert.equal(c[0].querySelector('.cta-text').textContent, 'ادامهٔ سفر در ایران‌گرد کوچک');
 assert.match(c[0].getAttribute('aria-label'), /۱ از ۱۰ ایستگاه کامل/);
-assert.equal(c[1].querySelector('.tp-txt').textContent, 'همهٔ ۹ ایستگاه فتح شد · ۱۸ ستاره');
+assert.equal(c[1].querySelector('.tp-txt').textContent, 'همهٔ ۹ ایستگاه فتح شد، ۱۸ ستاره');
 assert.ok(c[1].querySelector('.trip-progress').classList.contains('is-done'));
 assert.equal(c[1].querySelector('.cta-text').textContent, 'ورود به جهان‌گرد کوچک');
 assert.match(c[2].querySelector('.tp-txt').textContent, /شروع نشده/);

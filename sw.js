@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.169';
+const VERSION = 'hakim-v1.5.170';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -103,6 +103,7 @@ const PREFETCH_PAGES = [
   './privacy.html',
   './math-learning.html',
   './motaleat.html',
+  './farsi.html',
   './games/math-geometry.html',
   './games/math-decimals.html',
   './games/math-decimals-teacher.html',
