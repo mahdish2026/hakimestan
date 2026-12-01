@@ -1,0 +1,330 @@
+/* ═════ حکیمستان — نقشهٔ سفر متحرک (HakimTrip) ═════ */
+.ht {
+  --ht-accent: var(--primary, #0f766e);
+  --ht-ink: var(--ink, #10223a);
+  --ht-surface: var(--surface, #fff);
+  --ht-line: var(--line, #c5e0d8);
+  margin: 18px 0 22px;
+  padding: 16px;
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--ht-accent) 14%, transparent), transparent 60%),
+    var(--ht-surface);
+  border: 1px solid var(--ht-line);
+  box-shadow: 0 14px 34px rgba(15, 35, 60, .1);
+}
+.ht-head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ht-title { margin: 0; font-size: clamp(1.15rem, 2.4vw, 1.45rem); font-weight: 900; color: var(--ht-ink); }
+.ht-sub { margin: 2px 0 0; color: var(--muted, #43566e); font-size: .95rem; }
+.ht-dash { display: flex; gap: 8px; flex-wrap: wrap; }
+.ht-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; background: var(--surface-soft, #eaf7f3); color: var(--ht-ink); font-weight: 700; border: 1px solid var(--ht-line); }
+.ht-chip b { font-size: 1.1em; color: var(--ht-accent); }
+.ht-chip svg { width: 16px; height: 16px; fill: #f59e0b; }
+
+.ht-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 300px); gap: 14px; align-items: start; }
+@media (max-width: 860px) { .ht-body { grid-template-columns: 1fr; } }
+
+.ht-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #8fd3fb;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6), 0 10px 26px rgba(12, 40, 70, .22);
+  isolation: isolate;
+}
+.ht-svg { display: block; width: 100%; height: 100%; transform-origin: 0 0; user-select: none; -webkit-user-select: none; }
+.ht-svg.is-cam { will-change: transform; }
+.ht-svg text { font-family: inherit; }
+
+/* لایهٔ شب */
+.ht-night { fill: #0a1433; opacity: 0; pointer-events: none; transition: opacity .6s; }
+html[data-theme="night"] .ht-night { opacity: .42; }
+html[data-theme="night"] .ht-stage { background: #0f2a4a; }
+
+/* ابرها و پرنده‌ها */
+.ht-cloud { fill: #fff; opacity: .78; animation: ht-drift var(--d, 80s) linear infinite; animation-delay: var(--dl, 0s); }
+.ht-cloud.is-far { opacity: .5; }
+.ht-birds { fill: none; stroke: #334155; stroke-width: 1.3; stroke-linecap: round; animation: ht-drift 46s linear infinite; animation-delay: -12s; }
+.ht-birds path { animation: ht-flap .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.ht-birds path:nth-child(2) { animation-delay: -.2s; }
+@keyframes ht-drift { from { transform: translateX(0); } to { transform: translateX(var(--w, 900px)); } }
+@keyframes ht-flap { from { transform: scaleY(1); } to { transform: scaleY(-.5); } }
+html[data-theme="night"] .ht-cloud { fill: #94a3b8; opacity: .35; }
+
+/* ───── جاده‌ها ───── */
+.ht-road path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ht-road .ht-r3 { stroke: transparent; }
+.ht-road.is-road .ht-r0 { stroke: rgba(30, 41, 59, .45); stroke-width: 9.5; }
+.ht-road.is-road .ht-r1 { stroke: #4b5563; stroke-width: 7; }
+.ht-road.is-road .ht-r2 { stroke: #fde047; stroke-width: 1.3; stroke-dasharray: 6 6; }
+.ht-road.is-rail .ht-r0 { stroke: #7c4a1d; stroke-width: 9; stroke-dasharray: 1.8 3.6; stroke-linecap: butt; }
+.ht-road.is-rail .ht-r1 { stroke: #475569; stroke-width: 5; }
+.ht-road.is-rail .ht-r2 { stroke: #e9dcb6; stroke-width: 2.2; }
+.ht-road.is-air .ht-r0, .ht-road.is-space .ht-r0 { stroke: rgba(255, 255, 255, .28); stroke-width: 6; }
+.ht-road.is-air .ht-r1 { stroke: #fff; stroke-width: 2.4; stroke-dasharray: 2 8; animation: ht-flow 1.6s linear infinite; }
+.ht-road.is-space .ht-r1 { stroke: #fde68a; stroke-width: 2.4; stroke-dasharray: 2 9; animation: ht-flow 1.4s linear infinite; }
+.ht-road.is-sea .ht-r0 { stroke: rgba(255, 255, 255, .25); stroke-width: 7; }
+.ht-road.is-sea .ht-r1 { stroke: #eff6ff; stroke-width: 2.4; stroke-dasharray: 3 7; animation: ht-flow 2.2s linear infinite; }
+.ht-road.is-trail .ht-r0 { stroke: rgba(253, 230, 138, .75); stroke-width: 8; }
+.ht-road.is-trail .ht-r1 { stroke: #92400e; stroke-width: 2.2; stroke-dasharray: 2 5; }
+@keyframes ht-flow { to { stroke-dashoffset: -20; } }
+
+/* راهِ بسته: خاکی و کم‌رنگ */
+.ht-road.is-locked .ht-r0 { stroke: rgba(100, 116, 139, .25); stroke-dasharray: none; }
+.ht-road.is-locked .ht-r1 { stroke: rgba(100, 116, 139, .7); stroke-width: 2; stroke-dasharray: 3 6; animation: none; }
+.ht-road.is-locked .ht-r2 { stroke: transparent; }
+.ht-road.is-done.is-road .ht-r2 { stroke: #fff; }
+.ht-road.is-done.is-air .ht-r1, .ht-road.is-done.is-sea .ht-r1 { stroke: #fef3c7; }
+.ht-road.is-active .ht-r3 { stroke: rgba(253, 224, 71, .55); stroke-width: 14; animation: ht-glow 1s ease-in-out infinite alternate; }
+@keyframes ht-glow { from { stroke-opacity: .3; } to { stroke-opacity: 1; } }
+.ht-road.is-flash .ht-r1 { stroke: #ef4444 !important; animation: ht-blink .3s steps(2) 4; }
+@keyframes ht-blink { 50% { stroke-opacity: .15; } }
+.ht-road.is-paving path { stroke-dasharray: var(--len) var(--len) !important; animation: ht-pave 2.2s cubic-bezier(.5, .1, .3, 1) both !important; }
+@keyframes ht-pave { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+
+/* ───── ایستگاه‌ها ───── */
+.ht-stop { cursor: pointer; outline: none; }
+.ht-hit { fill: transparent; }
+.ht-pin-shadow { fill: rgba(15, 23, 42, .28); }
+.ht-pin { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .25s; }
+.ht-stop:hover .ht-pin, .ht-stop:focus-visible .ht-pin { transform: translateY(-3px) scale(1.12); }
+.ht-pin-ring { fill: var(--ht-accent); stroke: #fff; stroke-width: 2.4; }
+.ht-pin-face { fill: #fff; }
+.ht-stop.is-start .ht-pin-ring { fill: #ef4444; }
+.ht-stop.is-done .ht-pin-ring { fill: #f59e0b; }
+.ht-stop.is-here .ht-pin-ring { stroke: #fde047; stroke-width: 3.4; }
+.ht-stop.is-locked .ht-pin-ring { fill: #94a3b8; }
+.ht-stop.is-locked .ht-pin-ic { opacity: .45; filter: grayscale(1); }
+.ht-stop:focus-visible .ht-pin-ring { stroke: #1d4ed8; stroke-width: 4; }
+.ht-lock circle { fill: #475569; stroke: #fff; stroke-width: 1.6; }
+.ht-lock path { fill: none; stroke: #fff; stroke-width: 1.5; }
+.ht-medal circle { fill: #16a34a; stroke: #fff; stroke-width: 1.6; }
+.ht-medal path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ht-num circle { fill: #fff; stroke: var(--ht-accent); stroke-width: 1.8; }
+.ht-num text { font-size: 9px; font-weight: 900; fill: var(--ht-accent); }
+.ht-stars path { fill: #e5e7eb; stroke: #94a3b8; stroke-width: 1.2; }
+.ht-stars path.on { fill: #f59e0b; stroke: #b45309; }
+.ht-tag rect { fill: rgba(255, 255, 255, .93); stroke: rgba(15, 23, 42, .18); }
+.ht-tag text { font-size: 10px; font-weight: 800; fill: #0f172a; }
+.ht-stop.is-locked .ht-tag text { fill: #64748b; }
+.ht-leader path { stroke: rgba(15, 23, 42, .55); stroke-width: 1.4; stroke-dasharray: 2 2; }
+.ht-leader circle { fill: #fff; stroke: #0f172a; stroke-width: 1.4; }
+.ht-pulse { fill: none; stroke: var(--ht-accent); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ht-stop.is-next .ht-pulse { animation: ht-pulse 2s ease-out infinite; }
+.ht-stop.is-next .ht-pulse2 { animation-delay: 1s; }
+.ht-stop.is-next .ht-pin { animation: ht-bob 1.6s ease-in-out infinite; }
+.ht-stop.is-done .ht-pin-face { animation: ht-shine 3.5s ease-in-out infinite; }
+@keyframes ht-pulse { 0% { opacity: .85; transform: scale(.9); } 100% { opacity: 0; transform: scale(2.3); } }
+@keyframes ht-bob { 50% { transform: translateY(-4px); } }
+@keyframes ht-shine { 0%, 80%, 100% { fill: #fff; } 90% { fill: #fef3c7; } }
+.ht-stop.is-shake .ht-pin { animation: ht-shake .6s; }
+@keyframes ht-shake { 20% { transform: translateX(-4px) rotate(-6deg); } 40% { transform: translateX(4px) rotate(6deg); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+.ht-stop.is-unlocking .ht-pin { animation: ht-pop .7s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes ht-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+html[data-theme="night"] .ht-stop .ht-pin-face { fill: #fffbeb; }
+html[data-theme="night"] .ht-stop:not(.is-locked) .ht-pin-ring { filter: drop-shadow(0 0 5px rgba(253, 224, 71, .8)); }
+
+/* انگشت راهنما */
+.ht-finger { pointer-events: none; }
+.ht-finger-b { fill: #f43f5e; stroke: #fff; stroke-width: 1.6; animation: ht-point .9s ease-in-out infinite alternate; }
+@keyframes ht-point { from { transform: translateY(-8px); } to { transform: translateY(0); } }
+
+/* ───── وسیله ───── */
+.ht-veh { pointer-events: none; }
+.ht-veh-skin[hidden] { display: none; }
+.ht-veh-shadow ellipse { fill: #0f172a; }
+.ht-veh-idle { transform-box: fill-box; transform-origin: center; }
+.ht-paint { fill: var(--ht-car, #ef4444); stroke: #7f1d1d; stroke-width: .9; }
+.ht-tail { fill: #b91c1c; }
+.ht-veh.is-moving .ht-tail { fill: #ff2d2d; }
+.ht-beam { fill: url(#htBeamG); opacity: 0; transition: opacity .5s; }
+html[data-theme="night"] .ht-beam { opacity: .9; }
+.ht-veh.is-parked[data-v="car"] .ht-veh-idle, .ht-veh.is-parked[data-v="bus"] .ht-veh-idle { animation: ht-idle .18s linear infinite alternate; }
+.ht-veh.is-parked[data-v="plane"] .ht-veh-idle, .ht-veh.is-parked[data-v="rocket"] .ht-veh-idle { animation: ht-hover 2.4s ease-in-out infinite; }
+.ht-veh.is-parked[data-v="ship"] .ht-veh-idle { animation: ht-rock 3s ease-in-out infinite; }
+.ht-veh.is-parked[data-v="train"] .ht-veh-idle { animation: ht-idle .3s linear infinite alternate; }
+@keyframes ht-idle { to { transform: translateY(.35px); } }
+@keyframes ht-hover { 50% { transform: translate(0, -3px); } }
+@keyframes ht-rock { 25% { transform: rotate(4deg); } 75% { transform: rotate(-4deg); } }
+.ht-flame { transform-box: fill-box; transform-origin: 100% 50%; animation: ht-flame .12s linear infinite alternate; }
+@keyframes ht-flame { from { transform: scaleX(.75); } to { transform: scaleX(1.15); } }
+.ht-blink { animation: ht-led 1s steps(2) infinite; }
+@keyframes ht-led { 50% { opacity: .1; } }
+.ht-veh.is-moving .ht-leg-a { animation: ht-step .36s ease-in-out infinite alternate; }
+.ht-veh.is-moving .ht-leg-b { animation: ht-step .36s ease-in-out infinite alternate-reverse; }
+.ht-leg { transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes ht-step { from { transform: skewX(18deg); } to { transform: skewX(-18deg); } }
+.ht-veh.is-moving .ht-camel-body { animation: ht-camel .36s ease-in-out infinite alternate; }
+.ht-veh.is-parked .ht-camel-body { animation: ht-camel 2.4s ease-in-out infinite alternate; }
+@keyframes ht-camel { to { transform: translateY(-1.2px); } }
+
+/* ───── ذره‌ها و جشن ───── */
+.ht-fx { pointer-events: none; }
+.ht-p { animation: ht-puff 1.2s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+.ht-p-smoke { fill: rgba(100, 116, 139, .65); }
+.ht-p-steam { fill: rgba(255, 255, 255, .9); stroke: rgba(148, 163, 184, .6); stroke-width: .5; }
+.ht-p-dust { fill: rgba(217, 160, 90, .7); }
+.ht-p-contrail { fill: rgba(255, 255, 255, .95); animation: ht-contrail 1.6s ease-out forwards; }
+.ht-p-wake { fill: none; stroke: rgba(255, 255, 255, .95); stroke-width: 1.2; animation: ht-wake 1.5s ease-out forwards; }
+.ht-p-star { animation: ht-starp 1.1s ease-out forwards; }
+@keyframes ht-puff { from { opacity: .9; transform: translate(0, 0) scale(.6); } to { opacity: 0; transform: translate(var(--dx, 0), -10px) scale(2.8); } }
+@keyframes ht-contrail { from { opacity: .85; transform: scale(1); } to { opacity: 0; transform: scale(2.2); } }
+@keyframes ht-wake { from { opacity: 1; transform: scale(.5); } to { opacity: 0; transform: scale(3.2); } }
+@keyframes ht-starp { from { opacity: 1; transform: scale(1) rotate(0); } to { opacity: 0; transform: scale(.2) rotate(180deg); } }
+.ht-ring { fill: none; stroke: #fde047; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: ht-ring 1s ease-out forwards; }
+.ht-ring2 { stroke: #fff; stroke-width: 2; animation-delay: .15s; opacity: 0; }
+.ht-ring.is-unlock { stroke: #34d399; }
+.ht-ring.is-pass { stroke: rgba(255, 255, 255, .8); }
+@keyframes ht-ring { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(4); } }
+.ht-spark { transform-box: fill-box; transform-origin: center; animation: ht-spark 1.2s cubic-bezier(.2, .7, .4, 1) forwards; }
+@keyframes ht-spark { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--tx), calc(var(--ty) + 14px)) rotate(var(--rt)); } }
+
+/* ───── لایه‌های HTML روی نقشه ───── */
+.ht-ticker {
+  position: absolute; inset-inline-start: 12px; bottom: 12px; z-index: 3;
+  padding: 7px 14px; border-radius: 999px; background: rgba(15, 23, 42, .82); color: #fff; font-weight: 700; font-size: .92rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25); animation: ht-in .35s ease-out;
+}
+.ht-ticker b { color: #fde047; margin-inline-end: 6px; }
+.ht-hint {
+  position: absolute; inset-inline-end: 12px; bottom: 12px; z-index: 2; margin: 0;
+  padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .9); color: #0f172a; font-size: .85rem; font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12); transition: opacity .4s;
+}
+.ht.is-driving .ht-hint { opacity: 0; }
+.ht-arrive {
+  position: absolute; top: 14px; left: 50%; z-index: 4; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 14px; border-radius: 20px;
+  background: linear-gradient(135deg, #fff7d6, #fff); border: 2px solid #f59e0b; color: #0f172a;
+  box-shadow: 0 12px 30px rgba(180, 83, 9, .3); animation: ht-drop .6s cubic-bezier(.3, 1.5, .5, 1);
+  max-width: calc(100% - 24px);
+}
+.ht-arrive.is-out { animation: ht-up .4s ease-in forwards; }
+.ht-arrive b { display: block; font-size: 1.1rem; font-weight: 900; }
+.ht-arrive small { display: block; color: #475569; font-weight: 700; }
+.ht-arrive em { display: block; font-style: normal; color: #b45309; font-weight: 800; font-size: .9rem; }
+.ht-arrive-ic svg { width: 46px; height: 46px; display: block; animation: ht-spin-in .7s ease-out; }
+@keyframes ht-drop { from { opacity: 0; transform: translate(-50%, -30px) scale(.8); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes ht-up { to { opacity: 0; transform: translate(-50%, -24px); } }
+@keyframes ht-spin-in { from { transform: rotate(-200deg) scale(.3); } to { transform: none; } }
+@keyframes ht-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ───── کارت ایستگاه ───── */
+.ht-card { min-height: 100%; }
+.ht-card-in {
+  height: 100%; box-sizing: border-box; padding: 16px; border-radius: 20px;
+  background: var(--surface-soft, #eaf7f3); border: 1px solid var(--ht-line); color: var(--ht-ink);
+  animation: ht-in .35s ease-out; display: flex; flex-direction: column; gap: 6px;
+}
+.ht-card-in.is-arrived { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, .25); }
+.ht-card-in.is-travel { background: linear-gradient(160deg, color-mix(in srgb, var(--ht-accent) 12%, var(--surface-soft, #eaf7f3)), var(--surface-soft, #eaf7f3)); }
+.ht-card-in h3 { margin: 2px 0; font-size: 1.15rem; font-weight: 900; line-height: 1.5; }
+.ht-card-in p { margin: 0; line-height: 1.85; color: var(--muted, #43566e); }
+.ht-card-top { display: flex; gap: 10px; align-items: center; }
+.ht-card-ic svg { width: 54px; height: 54px; display: block; }
+.ht-card-kicker { display: block; font-size: .85rem; font-weight: 800; color: var(--ht-accent); }
+.ht-card-stars { color: #f59e0b; letter-spacing: 2px; font-size: 1.05rem; }
+.ht-card-pages { color: var(--muted, #43566e); font-weight: 700; }
+.ht-card-bar { height: 10px; border-radius: 99px; background: rgba(100, 116, 139, .2); overflow: hidden; margin-top: 4px; }
+.ht-card-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #22c55e, #f59e0b); transition: width .4s; }
+.ht-card-bar.is-leg span { transition: none; background: repeating-linear-gradient(45deg, var(--ht-accent) 0 8px, color-mix(in srgb, var(--ht-accent) 70%, #fff) 8px 16px); }
+.ht-card-prog { color: var(--muted, #43566e); font-weight: 700; }
+.ht-card-note { font-weight: 700; }
+.ht-card-teaser { background: rgba(255, 255, 255, .55); border-radius: 12px; padding: 8px 10px; }
+html[data-theme="night"] .ht-card-teaser { background: rgba(0, 0, 0, .2); }
+.ht-card-lock { color: #b91c1c !important; font-weight: 800; }
+html[data-theme="night"] .ht-card-lock { color: #fca5a5 !important; }
+.ht-go { margin-top: auto; width: 100%; font-size: 1rem; padding-block: 11px; animation: ht-cta 2.4s ease-in-out infinite; }
+@keyframes ht-cta { 0%, 85%, 100% { transform: none; } 90% { transform: scale(1.04); } 95% { transform: scale(.98); } }
+
+@media (max-width: 600px) {
+  .ht { padding: 10px; border-radius: 20px; }
+  .ht-stage { border-radius: 16px; }
+  .ht-hint { font-size: .75rem; padding: 4px 9px; }
+  .ht-arrive { padding: 8px 12px; gap: 8px; }
+  .ht-arrive-ic svg { width: 36px; height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ht *, .ht *::before, .ht *::after { animation: none !important; transition: none !important; }
+}
+html[data-motion="reduced"] .ht *, body[data-motion="reduced"] .ht * { animation: none !important; transition: none !important; }
+
+/* ═════ تزئینات متحرک هر بازی ═════ */
+/* ایران‌گرد */
+.igt-sway, .szt-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: igt-sway 3.2s ease-in-out infinite alternate; }
+@keyframes igt-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.igt-ship, .szt-ship { animation: igt-sail 26s ease-in-out infinite alternate; }
+.igt-ship2 { animation-duration: 18s; animation-delay: -6s; }
+@keyframes igt-sail { 0% { transform: translate(-36px, 10px); } 100% { transform: translate(46px, -12px); } }
+.igt-sail { transform-box: fill-box; transform-origin: 50% 100%; animation: ht-rock 3.6s ease-in-out infinite; }
+.igt-caravan, .szt-caravan { animation: igt-walk 40s linear infinite alternate; }
+@keyframes igt-walk { from { transform: translateX(0); } to { transform: translateX(70px); } }
+.igt-leg, .szt-leg { transform-box: fill-box; transform-origin: 50% 0; animation: ht-step .5s ease-in-out infinite alternate; }
+.igt-leg2, .szt-leg2 { transform-box: fill-box; transform-origin: 50% 0; animation: ht-step .5s ease-in-out infinite alternate-reverse; }
+.igt-pump, .szt-pump { transform-box: fill-box; transform-origin: 50% 50%; animation: igt-pump 1.6s ease-in-out infinite alternate; }
+@keyframes igt-pump { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.igt-smoke { fill: rgba(148, 163, 184, .7); transform-box: fill-box; transform-origin: center; animation: igt-smoke 3s ease-out infinite; }
+.igt-s2 { animation-delay: -1s; }
+.igt-s3 { animation-delay: -2s; }
+@keyframes igt-smoke { 0% { opacity: .9; transform: translate(0, 0) scale(.6); } 100% { opacity: 0; transform: translate(10px, -22px) scale(2.4); } }
+.igt-needle { animation: igt-needle 6s ease-in-out infinite; }
+@keyframes igt-needle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+
+/* جهان‌گرد */
+.jgt-star { fill: #fff; animation: jgt-twinkle 3.2s ease-in-out infinite; }
+@keyframes jgt-twinkle { 0%, 100% { opacity: .9; } 50% { opacity: .2; } }
+.jgt-rays { animation: jgt-spin 40s linear infinite; }
+@keyframes jgt-spin { to { transform: rotate(360deg); } }
+.jgt-comet { animation: jgt-comet 11s ease-in infinite; opacity: 0; }
+@keyframes jgt-comet { 0%, 70% { opacity: 0; transform: translate(120px, -140px); } 75% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; transform: translate(560px, -40px); } }
+.jgt-boat { transform-box: fill-box; transform-origin: 50% 100%; animation: igt-sail 22s ease-in-out infinite alternate, ht-rock 3s ease-in-out infinite; }
+.jgt-boat2 { animation-duration: 30s, 3.6s; animation-delay: -8s, 0s; }
+.jgt-whale { animation: jgt-whale 6s ease-in-out infinite; }
+@keyframes jgt-whale { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-2px); } }
+.jgt-spout { animation: jgt-spout 6s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes jgt-spout { 0%, 40% { opacity: 0; transform: scaleY(.2); } 50% { opacity: 1; transform: scaleY(1.1); } 70%, 100% { opacity: 0; transform: scaleY(1.3); } }
+.jgt-sat { animation: jgt-sat 30s linear infinite; }
+@keyframes jgt-sat { from { transform: translateX(-260px) rotate(0); } to { transform: translateX(240px) rotate(40deg); } }
+.ht-jahan-gard .ht-stage { background: #0b1638; }
+.ht-jahan-gard .ht-stop .ht-tag rect { fill: rgba(255, 255, 255, .95); }
+
+/* سفر زیارتی */
+.szt-river { fill: none; stroke: #38bdf8; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 10 4; animation: ht-flow 2.4s linear infinite; }
+.szt-dune { fill: none; stroke: rgba(180, 120, 50, .45); stroke-width: 1.6; stroke-linecap: round; }
+.szt-derrick { opacity: .95; }
+
+@media (prefers-reduced-motion: reduce) {
+  .igt *, .jgt *, .szt *, .jgt-stars *, .jgt-rays, .jgt-orbit, .jgt-comet, .szt-river { animation: none !important; }
+}
+html[data-motion="reduced"] .ht .igt *, html[data-motion="reduced"] .ht .jgt * { animation: none !important; }
+.ht-arrive[hidden], .ht-ticker[hidden], .ht-hint[hidden] { display: none !important; }
+
+/* پردهٔ ورود به ایستگاه */
+.ht-curtain {
+  --ht-accent: #0f766e;
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--ht-accent) 55%, #fff) 0, var(--ht-accent) 45%, color-mix(in srgb, var(--ht-accent) 70%, #000) 100%);
+  clip-path: circle(0 at var(--cx) var(--cy));
+  animation: ht-c-open .55s cubic-bezier(.6, 0, .3, 1) forwards;
+}
+.ht-curtain.is-out { animation: ht-c-close .5s cubic-bezier(.6, 0, .3, 1) forwards; }
+@keyframes ht-c-open { to { clip-path: circle(150vmax at var(--cx) var(--cy)); } }
+@keyframes ht-c-close { from { clip-path: circle(150vmax at 50% 50%); opacity: 1; } to { clip-path: circle(0 at 50% 50%); opacity: .6; } }
+.ht-curtain-in { display: grid; justify-items: center; gap: 8px; color: #fff; text-align: center; padding: 20px; animation: ht-c-text .9s cubic-bezier(.3, 1.4, .5, 1) .2s both; }
+.ht-curtain-ic svg { width: 96px; height: 96px; display: block; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .3)); background: #fff; border-radius: 50%; padding: 8px; animation: ht-spin-in .8s ease-out .2s both; }
+.ht-curtain-in b { font-size: 1.05rem; font-weight: 800; opacity: .9; }
+.ht-curtain-in strong { font-size: clamp(1.4rem, 4vw, 2.1rem); font-weight: 900; text-shadow: 0 3px 12px rgba(0, 0, 0, .3); }
+@keyframes ht-c-text { from { opacity: 0; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
+.ht-c-dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fde047; top: 50%; left: 50%; opacity: 0; animation: ht-c-dot 1s ease-out .3s forwards; }
+.ht-c-dot:nth-of-type(1) { --tx: -180px; --ty: -120px; }
+.ht-c-dot:nth-of-type(2) { --tx: 190px; --ty: -90px; background: #f472b6; }
+.ht-c-dot:nth-of-type(3) { --tx: -150px; --ty: 140px; background: #38bdf8; }
+.ht-c-dot:nth-of-type(4) { --tx: 170px; --ty: 130px; background: #34d399; }
+.ht-c-dot:nth-of-type(5) { --tx: 0; --ty: -200px; background: #fff; }
+.ht-c-dot:nth-of-type(6) { --tx: 10px; --ty: 210px; background: #fb923c; }
+@keyframes ht-c-dot { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.3); } 100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.4); } }
+@media (max-width: 600px) { .ht-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ht-curtain { display: none; } }
+html[data-theme="night"] .ht-card-kicker, html[data-theme="night"] .ht-chip b { color: #fde68a; }

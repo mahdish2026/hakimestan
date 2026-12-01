@@ -281,6 +281,28 @@
     </article>`;
   }
 
+  /* نقشهٔ سفر متحرک (HakimTrip) */
+  function makeTrip() {
+    const F = window.IranGeoTrip;
+    if (!F || !window.HakimTrip) return null;
+    try {
+      return window.HakimTrip.create(F({
+        stages: D.stages,
+        info: (i) => {
+          const s = D.stages[i];
+          return { locked: isLocked(i), seen: Boolean(profile.lessons[s.id]) || stageSolvedCount(s) > 0, solved: stageSolvedCount(s), total: stageTotal(s), stars: stageStars(s), won: gameWon(s), title: s.title, topic: s.topic, pages: s.pages };
+        },
+        open: (i) => openLesson(i),
+        tone: (k) => playTone(k),
+        sound: () => Boolean(profile.sound),
+        toast: (m) => (W()?.toast ? W().toast(m) : HC()?.say?.(m)),
+        lockedNotice: (i) => lockedNotice(i)
+      }));
+    } catch (e) {
+      return null;
+    }
+  }
+
   function renderMap() {
     view = 'map';
     destroyTools();
@@ -295,6 +317,7 @@
       </section>`;
     }).join('');
 
+    const trip = makeTrip();
     main.innerHTML = `
       <section class="hero-card jg-hero">
         <div>
@@ -325,7 +348,7 @@
         </div>
       </section>
 
-      ${W() ? W().journey(D.stages.map((u, i) => ({ title: u.title, solved: stageSolvedCount(u), total: stageTotal(u), locked: isLocked(i) })), { word: 'ایستگاه', attr: 'data-open-lesson', nextIdx, done, total: GRAND_TOTAL }) : ''}
+      ${trip ? trip.render() : W() ? W().journey(D.stages.map((u, i) => ({ title: u.title, solved: stageSolvedCount(u), total: stageTotal(u), locked: isLocked(i) })), { word: 'ایستگاه', attr: 'data-open-lesson', nextIdx, done, total: GRAND_TOTAL }) : ''}
 
       <h2 id="stationsHeading" class="hw-section-title map-heading"><span class="map-heading-ic">${A.icon('neighbors')}</span>نقشهٔ ${fa(D.stages.length)} ایستگاه سفر</h2>
       ${partHtml}
@@ -333,7 +356,7 @@
       ${W() ? W().certBanner({ done, total: GRAND_TOTAL, word: 'ایستگاه', taskWord: 'مرحله', attr: 'data-open-lesson', nextIdx }) : ''}
     `;
 
-    $('btnStartNext').onclick = () => openLesson(nextIdx);
+    $('btnStartNext').onclick = () => (trip ? trip.goNext() : openLesson(nextIdx));
     $('btnOpenCert').onclick = renderCertificate;
     W()?.bind(main, { cert: renderCertificate });
     $('nameForm').onsubmit = (e) => {
@@ -345,6 +368,7 @@
     };
     main.querySelectorAll('[data-open-lesson]').forEach((b) => (b.onclick = () => openLesson(Number(b.dataset.openLesson))));
     main.querySelectorAll('[data-open-game]').forEach((b) => (b.onclick = () => openGame(Number(b.dataset.openGame))));
+    if (trip) trip.mount(main);
   }
 
   /* ───────────── پوستهٔ ایستگاه ───────────── */
