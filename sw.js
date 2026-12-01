@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.167';
+const VERSION = 'hakim-v1.5.168';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -69,6 +69,7 @@ const SHELL_ASSETS = [
   './js/hakim-a11y.js',
   './js/hakim-companion.js',
   './js/hakim-worlds.js',
+  './js/hakim-trip.js',
   './js/hakim-logo.js',
   './tools/serve.cjs',
   './js/hakim-cert.js',
@@ -81,6 +82,7 @@ const SHELL_ASSETS = [
   './assets/img/hakimestan-logo-stacked.svg',
   './assets/img/hakimestan-emblem.svg',
   './css/hakim-worlds.css',
+  './css/hakim-trip.css',
   './css/hakim-tazhib.css',
   './assets/img/tazhib-cert-frame.webp',
   './assets/img/tazhib-shamseh.svg',
@@ -203,6 +205,7 @@ const PREFETCH_PAGES = [
   './games/iran-geography/iran-map.js',
   './games/iran-geography/data.js',
   './games/iran-geography/art.js',
+  './games/iran-geography/trip.js',
   './games/iran-geography/scenes.js',
   './games/iran-geography/scenes2.js',
   './games/iran-geography/arcade.js',
@@ -222,6 +225,7 @@ const PREFETCH_PAGES = [
   './games/jahan-gard/world.js',
   './games/jahan-gard/data.js',
   './games/jahan-gard/art.js',
+  './games/jahan-gard/trip.js',
   './games/jahan-gard/scenes12.js',
   './games/jahan-gard/scenes13.js',
   './games/jahan-gard/arcade.js',
@@ -244,6 +248,7 @@ const PREFETCH_PAGES = [
   './games/safar-ziarati/scenes2.js',
   './games/safar-ziarati/arcade.js',
   './games/safar-ziarati/play.js',
+  './games/safar-ziarati/trip.js',
   './games/safar-ziarati/app.js',
   './games/safar-ziarati/audio/hajj.mp3',
   './games/safar-ziarati/audio/qibla.mp3',
