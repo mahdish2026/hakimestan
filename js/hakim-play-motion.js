@@ -101,6 +101,21 @@
         '<circle cx="26.6" cy="13.2" r="1.5" fill="#fff"/><circle cx="29" cy="10.8" r="1.5" fill="#fff"/><circle cx="26.3" cy="13.6" r=".75" fill="#1e1b4b"/><circle cx="28.7" cy="11.2" r=".75" fill="#1e1b4b"/>' +
         '<path d="M9 27.2 L13.2 31.4 L4.6 35.4 Z" fill="#fde68a" stroke="#78350f" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.4 33l3.4-3.4" stroke="#1e1b4b" stroke-width="1"/>' +
         '<circle class="drop" cx="4.2" cy="36.4" r="1.7" fill="#1e3a8a"/>' },
+    /* محلهٔ همدلی: دوچرخه‌سوارِ کوچک با دلِ قرمز روی ترک، که در کوچه‌های محله رکاب می‌زند؛ چرخ‌هایش می‌چرخد */
+    hamdeli: { name: 'کوچه‌های همدلی', glyphs: ['♥', 'همدلی', 'گفت‌وگو', 'گروه', '☺'], mods: ['drive'], deco: 'mahalle', path: 'road', color: '#db2777',
+      praise: ['آفرین!', 'همدلانه!', 'عالی!', 'دمت گرم!'],
+      svg: '<g transform="matrix(-1 0 0 1 40 0)">' +
+        '<g class="whl"><circle cx="10" cy="29.5" r="6.2" fill="#fff" fill-opacity=".35" stroke="#1e293b" stroke-width="2.2"/><path d="M10 23.6V35.4M4.1 29.5H15.9" stroke="#94a3b8" stroke-width="1"/></g>' +
+        '<g class="whl"><circle cx="30" cy="29.5" r="6.2" fill="#fff" fill-opacity=".35" stroke="#1e293b" stroke-width="2.2"/><path d="M30 23.6V35.4M24.1 29.5H35.9" stroke="#94a3b8" stroke-width="1"/></g>' +
+        '<path d="M10 29.5H18L26 20H15ZM18 29.5L15 20M26 20L30 29.5M25 16.5L26 20" stroke="#db2777" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<path d="M12.4 19H17" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><path d="M23.4 16.4H27.6" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M15 18.4L19 25L18 29.4" stroke="#1e3a8a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M13.4 18.8L15.8 9.8L21.8 11.6L24.4 18.6Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.1" stroke-linejoin="round"/>' +
+        '<path d="M20.8 12.2L25.2 16.6" stroke="#f2c9a0" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<circle cx="19" cy="6.4" r="4.3" fill="#f2c9a0"/><path d="M14.7 6.4Q14.9 1.3 19 1.5Q23.3 1.5 23.1 5.6Q21 3.8 18 4.4Z" fill="#3b2414"/>' +
+        '<circle cx="21.3" cy="6.2" r=".75" fill="#0f172a"/><path d="M20.4 8.4q1 .9 2 0" stroke="#0f172a" stroke-width=".8" fill="none" stroke-linecap="round"/>' +
+        '<rect x="4" y="17.6" width="7" height="3" rx="1" fill="#f59e0b" stroke="#92400e" stroke-width=".7"/>' +
+        '<path d="M7.4 16.4c-1.6-2-4.4-.6-3.4 1.6.5 1.2 2.2 2.3 3.4 3.1 1.2-.8 2.9-1.9 3.4-3.1 1-2.2-1.8-3.6-3.4-1.6z" fill="#ef4444" stroke="#fff" stroke-width=".7" transform="translate(0 -6)"/></g>' },
     /* هم‌آواستان: کتابِ بازِ خندان که ورق می‌زند */
     hamava: { name: 'کتاب هم‌آواها', glyphs: ['خوا', 'خا', '≠', 'صدا', 'واژه'], mods: ['page'], deco: 'parchment', path: 'road', color: '#b45309',
       praise: ['آفرین ادیب!', 'عالی!', 'درست نوشتی!', 'باریکلا!'],
@@ -116,6 +131,8 @@
     sunset: '<span class="hk-pm-kite"></span><span class="hk-pm-house" style="right:9%"></span><span class="hk-pm-house" style="right:15%;transform:scale(.8);transform-origin:50% 100%"></span><span class="hk-pm-house" style="left:30%;transform:scale(.7);transform-origin:50% 100%"></span>',
     bagh: '<span class="hk-pm-canal"></span><span class="hk-pm-cy" style="right:5%"></span><span class="hk-pm-cy" style="right:8%"></span><span class="hk-pm-cy" style="left:5%"></span><span class="hk-pm-cy" style="left:8%"></span>' +
       '<span class="hk-pm-bloom" style="right:24%">✿</span><span class="hk-pm-bloom" style="right:52%;color:#7c3aed;animation-delay:-2s">❀</span><span class="hk-pm-bloom" style="left:22%;color:#ea580c;animation-delay:-4s">✿</span>',
+    mahalle: '<span class="hk-pm-lamp" style="right:30%"></span><span class="hk-pm-lamp" style="right:63%;animation-delay:-1.4s"></span><span class="hk-pm-lamp" style="left:14%;animation-delay:-2.2s"></span>' +
+      '<span class="hk-pm-house" style="right:7%"></span><span class="hk-pm-house" style="left:26%;transform:scale(.8);transform-origin:50% 100%"></span><span class="hk-pm-house" style="right:44%;transform:scale(.7);transform-origin:50% 100%"></span>',
     parchment: '<span class="hk-pm-tile" style="right:22%">خوا</span><span class="hk-pm-tile" style="right:56%;animation-delay:-2s">خا</span><span class="hk-pm-tile" style="left:18%;animation-delay:-3.5s">صَد</span>'
   };
   var FALLBACK_SVG = '<circle cx="20" cy="20" r="15" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/><path d="M13 21l5 5 9-11" stroke="#b45309" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -239,6 +256,11 @@
     '.hk-pm[data-deco="parchment"]{background:radial-gradient(90px 60px at 12% 10%,rgba(255,255,255,.7),transparent 70%),repeating-linear-gradient(45deg,rgba(180,83,9,.05) 0 2px,transparent 2px 12px),linear-gradient(180deg,#fff3e0,#fde3bf);border-color:rgba(180,83,9,.35)}' +
     '.hk-pm[data-deco="parchment"] .hk-pm-glyph{color:#9a3412;opacity:.3}' +
     '.hk-pm[data-deco="parchment"] .hk-pm-road{stroke:rgba(255,255,255,.9)}' +
+    '.hk-pm[data-deco="mahalle"]{background:radial-gradient(30px 30px at 90% 26%,#fff7cc,#fde68a 55%,transparent 72%),radial-gradient(140% 60% at 50% 138%,#a7f3d0 0 44%,transparent 45%),linear-gradient(180deg,#dbeafe,#fce7f3 62%,#fef9c3);border-color:rgba(219,39,119,.4)}' +
+    '.hk-pm[data-deco="mahalle"] .hk-pm-glyph{color:#db2777;opacity:.32}' +
+    '.hk-pm-lamp{position:absolute;top:0;width:2px;height:16px;background:#78350f;transform-origin:50% 0;animation:hkPmLamp 3s ease-in-out infinite}' +
+    '.hk-pm-lamp::after{content:"";position:absolute;left:-5px;top:15px;width:12px;height:14px;border-radius:4px;background:linear-gradient(180deg,#fb923c,#ea580c);box-shadow:0 0 10px rgba(251,191,36,.85)}' +
+    '@keyframes hkPmLamp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}' +
     '.hk-pm-tile{position:absolute;bottom:16px;width:28px;height:26px;border-radius:7px;background:linear-gradient(160deg,#c2410c,#7c2d12);color:#fff7ed;font-weight:900;font-size:12px;line-height:26px;text-align:center;box-shadow:0 3px 0 #431407;animation:hkPmFloat 5s ease-in-out infinite;opacity:.55}' +
     /* ── حرکت مسافرهای تازه ── */
     '.hk-pm-rider{z-index:3}' +

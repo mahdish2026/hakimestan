@@ -15,7 +15,8 @@ const GAMES = [
   { id: 'hediyeh5-mehr', theme: 'mehr', rider: 'whl', mod: 't-drive', deco: 'sunset' },
   { id: 'quran5-bagh', theme: 'bagh', rider: 'wg', mod: 't-flap', deco: 'bagh' },
   { id: 'khat5-qalam', theme: 'qalam', rider: 'drop', mod: 't-write', deco: 'paper' },
-  { id: 'farsi5-hamava', theme: 'hamava', rider: 'pg', mod: 't-page', deco: 'parchment' }
+  { id: 'farsi5-hamava', theme: 'hamava', rider: 'pg', mod: 't-page', deco: 'parchment' },
+  { id: 'mahalle-hamdeli', theme: 'hamdeli', rider: 'whl', mod: 't-drive', deco: 'mahalle' }
 ];
 
 function makeDom(reduce) {

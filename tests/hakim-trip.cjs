@@ -18,7 +18,9 @@ const GAMES = [
   /* سه کارگاه کتاب: ون مهربانی در شهر قصه‌ها، پروانه در چهارباغ و قلم نی روی برگ مذهّب */
   { id: 'hediyeh5-mehr', files: ['data.js', 'art.js'], data: 'MehrData', list: 'stops', make: 'MehrTrip', start: false, vehicles: ['van'] },
   { id: 'quran5-bagh', files: ['data.js'], data: 'BaghData', list: 'lessons', make: 'BaghTrip', start: false, vehicles: ['butterfly'] },
-  { id: 'khat5-qalam', files: ['data.js'], data: 'QalamData', list: 'lessons', make: 'QalamTrip', start: false, vehicles: ['nib'] }
+  { id: 'khat5-qalam', files: ['data.js'], data: 'QalamData', list: 'lessons', make: 'QalamTrip', start: false, vehicles: ['nib'] },
+  /* محلهٔ همدلی: دوچرخه در کوچه‌های مارپیچ چهار درس */
+  { id: 'mahalle-hamdeli', files: ['data.js', 'art.js'], data: 'HamdeliData', list: 'stations', make: 'HamdeliTrip', start: false, vehicles: ['bike'] }
 ];
 
 (async () => {
@@ -150,7 +152,7 @@ const GAMES = [
   }
   /* وسیله‌های تازه و گزینه‌های پیکربندی موتور */
   const engine = read('js/hakim-trip.js');
-  for (const k of ['van', 'butterfly', 'nib']) assert.match(engine, new RegExp('\\b' + k + ': \\{'), 'engine has the ' + k + ' vehicle');
+  for (const k of ['van', 'butterfly', 'nib', 'bike']) assert.match(engine, new RegExp('\\b' + k + ': \\{'), 'engine has the ' + k + ' vehicle');
   for (const opt of ['cfg.hint', 'cfg.again', 'cfg.status', 'cfg.clouds']) assert.ok(engine.includes(opt), 'engine supports ' + opt);
   assert.ok(!/fa\(s?\.?stage \+ 1\)\} · /.test(engine), 'no «·» right after a Persian number (reads like ۰)');
   /* سفر چندایستگاهی کوتاه و بی‌توقف است */
