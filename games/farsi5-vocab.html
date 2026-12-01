@@ -5530,7 +5530,7 @@
             : '<span class="vz-lesson-name">' + escapeHtml(title) + '</span>';
 
           const isBankCard = String(lessonKey) === '18';
-          const separatorHtml = (isBankCard && filteredLessons[filteredLessons.length - 1] == 18) ? '<div style="text-align:center; margin:18px 0 10px; padding:10px; background:var(--bg-glass); border:1px dashed var(--border-highlight); border-radius:12px; color:var(--text-secondary); font-weight:800; font-size:0.95rem;">📚 بخش پایانی کتاب — 🗂️ بانک واژگان تکمیلی</div>' : '';
+          const separatorHtml = (isBankCard && filteredLessons[filteredLessons.length - 1] == 18) ? '<div style="text-align:center; margin:18px 0 10px; padding:10px; background:var(--bg-glass); border:1px dashed var(--border-highlight); border-radius:12px; color:var(--text-secondary); font-weight:800; font-size:0.95rem;">📚 بخش پایانی کتاب — 🗂️ بانک واژگان تکمیلی<small style="display:block; margin-top:4px; font-weight:600; font-size:0.8rem; color:var(--text-muted);">بیشترِ این واژه‌ها از واژه‌نامهٔ آخر کتاب‌اند؛ چند واژهٔ عمومی و هم‌خانواده هم برای تمرین بیشتر آمده است.</small></div>' : '';
           let bodyHtml = '';
           if (isOpen) {
             if (pendingOpenBodies.length < 3 && filteredLessons.filter(k => openLessonsSet.has(Number(k)) || openLessonsSet.has(String(k))).length <= 3) {
@@ -8519,7 +8519,7 @@
           studentState.tourDone = true;
           saveStudentState();
           closeModal('tourPromptModal');
-          showToast('✨ عالیه! هر وقت خواستی از راهنما تور را دوباره اجرا کن.');
+          showToast('✨ عالیه! تور از دکمهٔ راهنما دوباره اجرا می‌شود.', 2600);
         });
 
         document.getElementById('btnExpandAllLessons').addEventListener('click', () => {

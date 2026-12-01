@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مدرسه فارسی | حکیمستان</title>
 <link rel="canonical" href="https://hakimistan.ir/farsi.html">
-<meta name="description" content="مدرسهٔ فارسی حکیمستان — سه بازی آموزشی برای کتاب‌های فارسی و نگارش پایهٔ پنجم: لغات فارسی (معنی، هم‌معنی، متضاد و هم‌خانوادهٔ واژه‌های ۱۸ درس)، هم‌آواستان (واژه‌های هم‌آوا و درست‌نویسی) و داستان‌سرا (کارگاه نویسندگی ۱۷ درس نگارش).">
+<meta name="description" content="مدرسهٔ فارسی حکیمستان — چهار بازی آموزشی برای کتاب‌های فارسی و نگارش پایهٔ پنجم: شهر قصه‌ها (ستایش و ۱۷ درس فارسی با قالیچهٔ پرنده)، لغات فارسی (معنی، هم‌معنی، متضاد و هم‌خانوادهٔ واژه‌های ۱۷ درس)، هم‌آواستان (واژه‌های هم‌آوا و درست‌نویسی) و داستان‌سرا (کارگاه نویسندگی ۱۷ درس نگارش).">
 
 <!-- PWA Meta -->
 <meta name="theme-color" content="#fbf8f1">
@@ -640,8 +640,9 @@ body[data-theme="kashi"] .tag.educational{
 .vocab-card { --chalk:#5a3e9e; --pastel:#d5c6ff; }
 .hamava-card { --chalk:#9a4219; --pastel:#ffc9a8; }
 .dastan-card { --chalk:#0d6767; --pastel:#9fe3dd; }
+.ghesseha-card { --chalk:#6d28d9; --pastel:#ddd0ff; }
 .lesson-stamp { direction:rtl; }
-@media (min-width:1000px) { .games-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (min-width:900px) { .games-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .trip-progress { flex-basis:100%; display:flex; align-items:center; gap:10px; margin:4px 0 6px; font-size:.8rem; font-weight:700; color:var(--muted); }
 .tp-bar { position:relative; flex:0 0 30%; height:10px; border-radius:99px; overflow:hidden;
   background:color-mix(in srgb,var(--pastel) 22%,var(--surface)); border:1px solid color-mix(in srgb,var(--chalk) 28%,var(--surface)); }
@@ -683,6 +684,8 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
   .book-letter { transform-box:fill-box; transform-origin:center; animation:letter-rise 6s ease-out infinite both; animation-delay:var(--d); }
   @keyframes letter-rise { 0% { transform:translate(0,0) rotate(0) scale(.5); opacity:0; } 15% { opacity:1; } 70% { opacity:.95; } 100% { transform:translate(var(--x),-62px) rotate(var(--r)) scale(1.15); opacity:0; } }
   .book-bubble { animation:bubble-bob 3.4s ease-in-out infinite; }
+  .book-carpet { animation:carpet-fly 5s ease-in-out infinite; }
+  @keyframes carpet-fly { 0%,100% { transform:translate(0,0) rotate(-3deg); } 30% { transform:translate(-10px,-6px) rotate(2deg); } 65% { transform:translate(6px,-2px) rotate(-1deg); } }
   @keyframes bubble-bob { 50% { transform:translateY(-4px) rotate(-2deg); } }
   .bubble-swap { animation:bubble-swap 3.4s steps(1) infinite; }
   .bubble-swap.b2 { animation-delay:-1.7s; }
@@ -732,7 +735,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
       <div class="board-copy">
         <span class="board-label"><svg class="class-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-4v-3a5 5 0 0 0-10 0v3zm5 2a2 2 0 0 0 4 0M12 3V1M3 6l-2-2m20 2 2-2"/></svg> زنگ فارسی · پایهٔ پنجم</span>
         <h1 class="page-title"><span class="board-title-ink">مدرسه فارسی</span></h1>
-        <p class="page-subtitle">کتابت را باز کن! واژه‌های تازه یاد بگیر، درست بنویس و داستان خودت را بساز؛ سه بازی برای کتاب‌های فارسی و نگارش پنجم.</p>
+        <p class="page-subtitle">کتابت را باز کن! واژه‌های تازه یاد بگیر، درست بنویس و داستان خودت را بساز؛ چهار بازی برای کتاب‌های فارسی و نگارش پنجم.</p>
         <p class="atlas-total" id="atlasTotal" hidden></p>
       </div>
       <svg class="school-drawing book-drawing" id="bookArt" viewBox="0 0 360 200" fill="none" aria-hidden="true" focusable="false">
@@ -792,6 +795,13 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
           <text class="book-bubble-text bubble-swap" x="35" y="18" text-anchor="middle" fill="#9a4219">خوار · خار</text>
           <text class="book-bubble-text bubble-swap b2" x="35" y="18" text-anchor="middle" fill="#0d6767" opacity="0">حیات · حیاط</text>
         </g></g>
+        <!-- a little flying carpet for «شهر قصه‌ها» drifts above the book -->
+        <g transform="translate(288 10)"><g class="book-carpet">
+          <path d="M0 6Q14 0 28 6T56 6L52 16Q38 10 26 16T-4 16Z" fill="#7c3aed" stroke="#3b1a78" stroke-linejoin="round"/>
+          <path d="M4 9Q16 4 28 9T52 9" stroke="#ffd36b" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <path d="M-4 16l-3 4M2 16l-2 4M52 16l2 4M46 16l2 4" stroke="#ffd36b" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="27" cy="11" r="2.2" fill="#ffd36b"/>
+        </g></g>
         <g fill="#ffe2a1">
           <path class="book-spark" style="--d:0s" d="M300 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
           <path class="book-spark" style="--d:-.8s" d="M40 96l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
@@ -804,21 +814,39 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
     <!-- Games Grid -->
     <main class="games-grid has-heading" id="main" aria-labelledby="lessonList">
     <div class="lesson-heading" id="lessonList"><span class="class-register" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="m5 9 4 .5m6-.5 4-.5m-14 4 4 .5m6-.5 4-.5"/></svg></span>کتاب امروزت را باز کن</div>
-      <!-- لغات فارسی — ۱۸ درس فارسی -->
-      <a href="games/farsi5-vocab.html" class="game-card vocab-card" data-game="farsi5-vocab" data-book="vocab" aria-label="ورود به لغات فارسی؛ معنی، هم‌معنی، متضاد و هم‌خانوادهٔ واژه‌های ۱۸ درس فارسی پنجم">
-        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="26" height="30" rx="3"/><path d="M12 19h14M12 25h10"/><rect x="38" y="6" width="26" height="30" rx="3" transform="rotate(8 51 21)"/><g class="cover-move"><path d="M70 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="currentColor"/></g></svg></div><span class="lesson-stamp" aria-hidden="true">۱۸ درس فارسی</span>
+      <!-- شهر قصه‌ها — ستایش و ۱۷ درس فارسی -->
+      <a href="games/shahr-ghesseha.html" class="game-card ghesseha-card" data-game="shahr-ghesseha" data-book="ghesseha" aria-label="ورود به شهر قصه‌ها؛ ستایش و ۱۷ درس فارسی پنجم در ۱۸ ایستگاه با قالیچهٔ پرنده">
+        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36V20l8-8 8 8v16M30 36V14l7-6 7 6v22M50 36V22l7-6 7 6v14"/><path d="M4 36h70"/><g class="cover-move"><path d="M44 8q8-3 16 0t16 0l-2 5q-8 3-14 0t-14 0z"/></g></svg></div><span class="lesson-stamp" aria-hidden="true">ستایش و ۱۷ درس</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 26q9-4 18 0t18 0l-3 8q-8 3-15 0t-15 0z"/><path d="M10 29h28"/><path d="M24 22V10m-6 6 6-6 6 6"/></svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-name">شهر قصه‌ها</h2>
+            <p class="card-desc">با قالیچهٔ پرنده در شش محلّهٔ شهر پرواز کن؛ هر ایستگاه یک درس کتاب است: قصه‌اش را ببین، نکته‌ها را یاد بگیر، بیت بساز و از تلهٔ امتحان بگذر تا نشان آن درس مال تو شود.</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <div class="topic-row"><span class="topic">قصه و درک متن</span><span class="topic">بیت‌سازی و نکته‌ها</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز پرواز نکرده‌ای؛ قالیچه منتظر توست!</span></div>
+          <span class="tag">🪄 ۱۸ ایستگاه، ۶ محلّه</span><span class="tag">🏆 گواهی‌نامه</span>
+        </div>
+        <span class="card-cta"><span class="cta-text">ورود به شهر قصه‌ها</span> <span class="arrow" aria-hidden="true">←</span></span>
+      </a>
+      <!-- لغات فارسی — ۱۷ درس فارسی -->
+      <a href="games/farsi5-vocab.html" class="game-card vocab-card" data-game="farsi5-vocab" data-book="vocab" aria-label="ورود به لغات فارسی؛ معنی، هم‌معنی، متضاد و هم‌خانوادهٔ واژه‌های ۱۷ درس فارسی پنجم، با نقشهٔ سفر واژه‌ها">
+        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="26" height="30" rx="3"/><path d="M12 19h14M12 25h10"/><rect x="38" y="6" width="26" height="30" rx="3" transform="rotate(8 51 21)"/><g class="cover-move"><path d="M70 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="currentColor"/></g></svg></div><span class="lesson-stamp" aria-hidden="true">۱۷ درس فارسی</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 12q8-4 16 1 8-5 16-1v26q-8-4-16 1-8-5-16-1z"/><path d="M24 13v26"/><path d="M13 20h6M13 26h6M29 20h6"/></svg>
           </div>
           <div class="card-info">
             <h2 class="card-name">لغات فارسی</h2>
-            <p class="card-desc">همهٔ واژه‌های ۱۸ درس کتاب فارسی پنجم را با معنی، هم‌معنی، متضاد و هم‌خانواده یاد بگیر؛ با کارت‌های مرور و بازی‌های واژه، امتیاز جمع کن و سطح‌به‌سطح تا «حکیم کوچک» بالا برو.</p>
+            <p class="card-desc">همهٔ واژه‌های ۱۷ درس کتاب فارسی پنجم را با معنی، هم‌معنی، متضاد و هم‌خانواده یاد بگیر؛ با نقشهٔ سفر واژه‌ها، کارت‌های مرور و ۹ بازی، امتیاز جمع کن و تا «حکیم کوچک» بالا برو.</p>
           </div>
         </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">معنی و هم‌معنی</span><span class="topic">متضاد و هم‌خانواده</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ اولین واژه منتظر توست!</span></div>
-          <span class="tag">📖 ۱۸ درس، ۶ سطح</span><span class="tag">🏆 گواهی‌نامه</span>
+          <span class="tag">📖 ۱۷ درس، ۹ بازی</span><span class="tag">🏆 گواهی‌نامه</span>
         </div>
         <span class="card-cta"><span class="cta-text">ورود به لغات فارسی</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
@@ -935,7 +963,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
 </script>
 <script>
 /* ── مدرسهٔ فارسی: پیشرفت هر بازی از ذخیرهٔ همین دستگاه ──
-   لغات فارسی: امتیاز تجربه و شش سطح · هم‌آواستان: ۶ فصل × ۶ تمرین · داستان‌سرا: ۱۷ درسِ منتشرشده با ستاره */
+   شهر قصه‌ها: ۱۸ ایستگاه با نشان و ستاره · لغات فارسی: امتیاز تجربه و شش سطح · هم‌آواستان: ۶ فصل × ۶ تمرین · داستان‌سرا: ۱۷ درسِ منتشرشده با ستاره */
 (function () {
   'use strict';
   var FA = '۰۱۲۳۴۵۶۷۸۹';
@@ -943,6 +971,12 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
   function read(key) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
   var LEVELS = [0, 100, 250, 500, 900, 1500];
   var BOOKS = {
+    ghesseha: function () {
+      var done = read('hakim.ghesseha.v1').done || {}, n = 0, stars = 0;
+      for (var k in done) if (/^s\d\d$/.test(k) && done[k]) { n++; stars += Math.max(0, Math.min(3, Number(done[k].stars) || 0)); }
+      n = Math.min(18, n);
+      return { pct: n / 18, label: n === 18 ? 'همهٔ ۱۸ ایستگاه، ' + fa(stars) + ' ستاره' : n ? fa(n) + ' از ۱۸ ایستگاه، ' + fa(stars) + ' ستاره' : '' };
+    },
     vocab: function () {
       var xp = Math.max(0, Number(read('hk_farsi5_student_state_v1').xp) || 0), lvl = 0;
       for (var i = 0; i < LEVELS.length; i++) if (xp >= LEVELS[i]) lvl = i + 1;
