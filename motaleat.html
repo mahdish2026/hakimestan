@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<!-- hakim-csp:start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss: blob:; manifest-src 'self'; worker-src 'self' blob:">
+<!-- hakim-csp:end -->
+
+<!-- hakim-core:start -->
+<link rel="stylesheet" href="css/a11y.css">
+<!-- hakim-core:end -->
+
+<meta charset="utf-8">
+<link rel="stylesheet" href="css/fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدرسه مطالعات | حکیمستان</title>
+<link rel="canonical" href="https://hakimistan.ir/motaleat.html">
+<meta name="description" content="مدرسهٔ مطالعات حکیمستان — چهار بازی سفری برای درس‌های ۵ تا ۲۱ مطالعات اجتماعی پایهٔ پنجم: ایران‌گرد کوچک (جمعیت، آب، صنعت و راه‌های ایران)، جهان‌گرد کوچک (حرکت‌های زمین و نواحی جهان)، سفر زیارتی (حج، مدینه و کربلا) و فتح کهن‌دیار ایران (ایرانیان مسلمان تا مغول).">
+
+<!-- PWA Meta -->
+<meta name="theme-color" content="#fbf8f1">
+<link rel="manifest" href="manifest.json">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+
+<!-- CSS -->
+<style>
+:root {
+  color-scheme: light;
+  --page: #f4f6ff;
+  --surface: #fff;
+  --surface-soft: #f8f8ff;
+  --surface-line: #e5e8f5;
+  --ink: #202943;
+  --muted: #67718a;
+  --purple: #6654e8;
+  --purple-dark: #4c3cc7;
+  --teal: #18a99d;
+  --yellow: #ffd45d;
+  --coral: #ff776f;
+  --green: #27a66e;
+  --shadow: 0 14px 36px rgba(37,43,95,.10);
+  --soft-purple: #f1f0ff;
+  --soft-green: #edfff4;
+  --transition: all .3s cubic-bezier(.4,0,.2,1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 9% 8%, rgba(255,212,93,.16), transparent 25rem),
+              radial-gradient(circle at 95% 26%, rgba(117,201,244,.15), transparent 27rem),
+              var(--page);
+  color: var(--ink);
+  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+  line-height: 1.65;
+  transition: background .2s, color .2s;
+}
+
+.app-shell {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 28px);
+}
+
+/* Header */
+.page-header {
+  text-align: center;
+  padding: clamp(20px, 5vw, 40px) 0;
+  position: relative;
+}
+
+.back-link {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40; /* بالای عنوان/زیرعنوان بماند؛ انیمیشن .reveal آن‌ها را
+                  لایهٔ رنگ‌شدگی بالاتر می‌دهد و بدون z-index صریح، جعبهٔ
+                  نامرئیِ تمام‌عرضِ h1 وسط دکمه را در عرض‌های بالای ۶۰۰px
+                  (مثل گوشیِ چرخانده) می‌پوشاند */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  border-radius: 12px;
+  padding: 8px 14px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.back-link:hover {
+  background: var(--surface-soft);
+  border-color: var(--purple);
+  transform: translateY(-50%) translateX(-3px);
+}
+
+.back-link:active {
+  transform: translateY(-50%) translateX(0);
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.page-title-icon {
+  width: clamp(38px,5vw,50px);
+  height: clamp(38px,5vw,50px);
+  flex: 0 0 auto;
+  color: var(--teal);
+}
+
+.page-subtitle {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: .95rem;
+}
+
+/* Games Grid */
+.games-grid {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(16px, 3vw, 24px);
+  margin-top: clamp(20px, 4vw, 32px);
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  border-radius: 20px;
+  padding: clamp(18px, 4vw, 26px);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px rgba(77,61,196,.18);
+  border-color: var(--purple);
+}
+
+.game-card:active {
+  transform: translateY(0);
+}
+
+
+/* One lesson-card design; each subject supplies its chalk colours. */
+.division-card { --chalk:#6856ac; --pastel:#d6c7ff; }
+.time-card { --chalk:#326590; --pastel:#a8d6ff; }
+.pattern-card { --chalk:#8c4675; --pastel:#ffc0e2; }
+.kasrestan-card { --chalk:#985116; --pastel:#ffd485; }
+.nesbat-card { --chalk:#106e65; --pastel:#89dfd0; }
+.geometry-card { --chalk:#335d94; --pastel:#a9c6ff; }
+.decimals-card { --chalk:#536b2e; --pastel:#d0e998; }
+.measurement-card { --chalk:#0b6460; --pastel:#93e5db; }
+.stats-card { --chalk:#51389e; --pastel:#d5c4ff; }
+.adad-card { --chalk:#1d4fa8; --pastel:#b9d3ff; }
+.game-card {
+  position:relative; overflow:hidden; --lesson-ink:var(--chalk);
+  background:radial-gradient(ellipse at 5% 0%,color-mix(in srgb,var(--pastel) 23%,transparent),transparent 65%),var(--surface);
+  border-color:color-mix(in srgb,var(--chalk) 32%,var(--surface));
+}
+.game-card::before {
+  content:""; position:absolute; inset:0 0 auto; height:4px;
+  background:linear-gradient(90deg,var(--pastel),var(--chalk));
+}
+.game-card:hover { border-color:var(--lesson-ink); }
+.game-card .card-icon {
+  background:linear-gradient(140deg,color-mix(in srgb,var(--chalk) 78%,white),var(--chalk));
+  box-shadow:0 5px 12px color-mix(in srgb,var(--chalk) 22%,transparent);
+}
+.game-card .card-cta { color:var(--lesson-ink); }
+.game-card .tag {
+  color:var(--lesson-ink); background:color-mix(in srgb,var(--pastel) 18%,var(--surface));
+  border-color:color-mix(in srgb,var(--chalk) 28%,var(--surface));
+}
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .game-card { --lesson-ink:var(--pastel); }
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  flex: 0 0 auto;
+  box-shadow: 0 8px 20px rgba(102,84,232,.25);
+}
+
+.card-icon svg {
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-info {
+  flex: 1;
+}
+
+.card-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-name .badge {
+  font-size: .7rem;
+  padding: 2px 6px;
+  background: var(--soft-purple);
+  color: var(--purple);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.card-desc {
+  font-size: .94rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.85;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--surface-soft);
+  border: 1px solid var(--surface-line);
+  border-radius: 8px;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tag.new {
+  background: #fff4c6;
+  color: #73550b;
+  border-color: #f1df9a;
+}
+
+.tag.math {
+  background: #edfff4;
+  color: #18a66e;
+  border-color: #a6e8c8;
+}
+
+.tag.educational {
+  background: #f1f0ff;
+  color: #4c3cc7;
+  border-color: #d1cfff;
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--purple);
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.card-cta .arrow {
+  transition: transform .2s;
+}
+
+.game-card:hover .card-cta .arrow {
+  transform: translateX(-4px);
+}
+
+/* Footer */
+.page-footer {
+  text-align: center;
+  padding: clamp(24px, 5vw, 40px) 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.page-footer a {
+  color: var(--purple);
+  text-decoration: none;
+}
+
+.page-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ══════════════════════════════════════════════════
+   انتخاب‌گر تم — دکمه و پنل
+   ══════════════════════════════════════════════════ */
+.theme-btn{
+  position:absolute; right:0; top:50%; transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--surface-line);
+  font-size:1.2rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);transition:var(--transition);z-index:30;
+}
+.theme-btn:hover{transform:translateY(-50%) scale(1.08)}
+.theme-btn:active{transform:translateY(-50%) scale(.94)}
+
+.theme-panel{
+  position:absolute; top:calc(100% + 10px); right:0; z-index:60;
+  width:min(310px, calc(100vw - 40px));
+  background:var(--surface);border:1px solid var(--surface-line);border-radius:18px;
+  box-shadow:var(--shadow);padding:14px;
+  display:none; flex-direction:column; gap:6px; text-align:right;
+}
+.theme-panel.open{display:flex;animation:fadeIn .18s ease}
+.theme-title{font-weight:800;font-size:.95rem;margin-bottom:2px}
+.theme-group{font-size:.72rem;color:var(--muted);margin:7px 2px 2px;font-weight:800;letter-spacing:.3px}
+.theme-opt{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:right;
+  background:var(--surface-soft);border:1.5px solid var(--surface-line);
+  border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;color:var(--ink);
+  transition:var(--transition);
+}
+.theme-opt:hover{border-color:var(--purple);transform:translateX(-2px)}
+.theme-opt.active{border-color:var(--purple);background:var(--soft-purple)}
+.theme-dot{width:22px;height:22px;border-radius:50%;background:var(--sw);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);flex-shrink:0}
+.theme-name{font-weight:700;font-size:.88rem;flex:1}
+.theme-check{opacity:0;color:var(--purple);font-weight:900;font-size:1rem}
+.theme-opt.active .theme-check{opacity:1}
+@media(max-width:600px){
+  .theme-btn{width:40px;height:40px;font-size:1.05rem}
+  /* position:relative (نه static) تا هم z-index اثر کند و هم ناحیهٔ
+     لمسِ .a11y-hit::after به خودِ دکمه لنگر شود، نه به کل هدر */
+  .back-link{position:relative;transform:none;margin-bottom:10px;z-index:40}
+  .back-link:hover{transform:translateX(-3px)}
+}
+
+/* ══════════════════════════════════════════════════
+   پالت تم‌ها — هم‌نام با تم‌های لابی حکیمستان
+   (ذخیرهٔ انتخاب کاربر بین لابی و این صفحه مشترک است)
+   ══════════════════════════════════════════════════ */
+
+/* شب عرفانی — بنفش تیره و طلایی */
+body[data-theme="night"]{
+  color-scheme:dark;
+  --page:#171233;--surface:#211a44;--surface-soft:#1a1538;--surface-line:#342a60;
+  --ink:#f3edff;--muted:#a99fd6;
+  --purple:#9d8ff5;--purple-dark:#7a68c9;
+  --shadow:0 14px 36px rgba(0,0,0,.45);
+  --soft-purple:#2a2153;--soft-green:#152c22;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(245,199,106,.14), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(122,104,201,.20), transparent 27rem),
+    var(--page);
+}
+
+/* اقیانوس نیمه‌شب — آبی تیره */
+body[data-theme="ocean"]{
+  color-scheme:dark;
+  --page:#07202f;--surface:#0d2c41;--surface-soft:#0a2436;--surface-line:#1c4259;
+  --ink:#eaf6ff;--muted:#8fb8d0;
+  --purple:#38bdf8;--purple-dark:#0ea5e9;
+  --shadow:0 14px 36px rgba(0,0,0,.45);
+  --soft-purple:#10314a;--soft-green:#0e2f26;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(56,189,248,.16), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(14,165,233,.12), transparent 27rem),
+    var(--page);
+}
+
+/* جنگل اسرارآمیز — سبز تیره */
+body[data-theme="forest"]{
+  color-scheme:dark;
+  --page:#0b221a;--surface:#122e21;--surface-soft:#0e261b;--surface-line:#24503a;
+  --ink:#ecfdf5;--muted:#93bfa8;
+  --purple:#34d399;--purple-dark:#10b981;
+  --shadow:0 14px 36px rgba(0,0,0,.45);
+  --soft-purple:#16342a;--soft-green:#163a28;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(52,211,153,.14), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(16,185,129,.10), transparent 27rem),
+    var(--page);
+}
+
+/* صبح روشن — گرم و روشن */
+body[data-theme="sunny"]{
+  --page:#fff8ec;--surface:#fffdf8;--surface-soft:#fdf3e3;--surface-line:#f3e3c8;
+  --ink:#43320f;--muted:#8a744c;
+  --purple:#f59e0b;--purple-dark:#d97706;
+  --shadow:0 14px 36px rgba(146,64,14,.12);
+  --soft-purple:#fdf0dc;--soft-green:#effaf0;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(245,158,11,.18), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(251,191,36,.14), transparent 27rem),
+    var(--page);
+}
+
+/* آسمان آبی — روشن و آبی */
+body[data-theme="sky"]{
+  --page:#f0f9ff;--surface:#ffffff;--surface-soft:#e8f4fd;--surface-line:#d3e9f8;
+  --ink:#16324f;--muted:#5b7a9e;
+  --purple:#0ea5e9;--purple-dark:#0369a1;
+  --shadow:0 14px 36px rgba(2,100,160,.14);
+  --soft-purple:#e0f2fe;--soft-green:#e8f7f0;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(56,189,248,.22), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(99,102,241,.12), transparent 27rem),
+    var(--page);
+}
+
+/* آب‌نباتی — پاستلی */
+body[data-theme="candy"]{
+  --page:#fdf2fb;--surface:#ffffff;--surface-soft:#faeaf8;--surface-line:#f2d8ef;
+  --ink:#45243e;--muted:#93648a;
+  --purple:#d946ef;--purple-dark:#c026d3;
+  --shadow:0 14px 36px rgba(157,23,77,.12);
+  --soft-purple:#fae8fb;--soft-green:#e9faf1;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(217,70,239,.14), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(167,139,250,.16), transparent 27rem),
+    var(--page);
+}
+
+/* حکیمستان شاد — نارنجی و آبی */
+body[data-theme="shad"]{
+  --page:#fff4ed;--surface:#ffffff;--surface-soft:#ffeadd;--surface-line:#f8dcc8;
+  --ink:#3b2412;--muted:#94715a;
+  --purple:#ff7d3b;--purple-dark:#ea580c;
+  --shadow:0 14px 36px rgba(120,53,15,.14);
+  --soft-purple:#ffedd9;--soft-green:#eafaf0;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(255,125,59,.16), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(61,139,255,.16), transparent 27rem),
+    var(--page);
+}
+
+/* کاشی — گنبد فیروزه‌ای روشن، هم‌پالت با لابی حکیمستان */
+body[data-theme="kashi"]{
+  color-scheme:light;
+  --page:#fbf8f1;--surface:#ffffff;--surface-soft:#fffdf7;--surface-line:rgba(0,128,128,.20);
+  --ink:#1a2a3a;--muted:#4f6274;--purple:#008080;--purple-dark:#00696a;
+  --teal:#008080;--yellow:#d4af37;--coral:#c25a48;--green:#0b7a5e;
+  --shadow:0 14px 36px rgba(26,42,58,.12);--soft-purple:#eaf5f2;--soft-green:#e9f6ef;
+  background-color:#fbf8f1;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22350%22%20height=%22350%22%20viewBox=%220%200%20350%20350%22%3E%20%3Cdefs%3E%20%3Cg%20id=%22petal%22%3E%20%3Cpath%20d=%22M0%20-14%20C%2015%20-27%2015%20-45%200%20-60%20C%20-15%20-45%20-15%20-27%200%20-14%20Z%22/%3E%20%3C/g%3E%20%3Cg%20id=%22rosette%22%3E%20%3Ccircle%20r=%2260%22/%3E%20%3Ccircle%20r=%2245%22%20stroke-dasharray=%223%206%22/%3E%20%3Cuse%20href=%22%23petal%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(45)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(90)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(135)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(180)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(225)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(270)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(315)%22/%3E%20%3Ccircle%20r=%2216%22/%3E%20%3Cpath%20d=%22M0%20-16%20L%209%20-6%20L%200%204%20L%20-9%20-6%20Z%22/%3E%20%3Cpath%20d=%22M0%2016%20L%209%206%20L%200%20-4%20L%20-9%206%20Z%22/%3E%20%3Cpath%20d=%22M-16%200%20L%20-6%20-9%20L%204%200%20L%20-6%209%20Z%22/%3E%20%3Cpath%20d=%22M16%200%20L%206%20-9%20L%20-4%200%20L%206%209%20Z%22/%3E%20%3C/g%3E%20%3Cg%20id=%22corner-rosette%22%3E%20%3Ccircle%20r=%2246%22/%3E%20%3Ccircle%20r=%2233%22%20stroke-dasharray=%223%206%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(45)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(90)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(135)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(180)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(225)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(270)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(315)%22/%3E%20%3Ccircle%20r=%2212%22/%3E%20%3C/g%3E%20%3Cg%20id=%22star%22%3E%20%3Cpath%20d=%22M0%20-24%20L%206%20-6%20L%2024%200%20L%206%206%20L%200%2024%20L%20-6%206%20L%20-24%200%20L%20-6%20-6%20Z%22/%3E%20%3Ccircle%20r=%225%22/%3E%20%3C/g%3E%20%3C/defs%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23008080%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.20%22%3E%20%3Cpath%20d=%22M175%200%20C%20222%2070%20280%20128%20350%20175%20C%20280%20222%20222%20280%20175%20350%20C%20128%20280%2070%20222%200%20175%20C%2070%20128%20128%2070%20175%200%20Z%22%20stroke=%22%23d4af37%22%20stroke-width=%221%22/%3E%20%3Cpath%20d=%22M0%200%20C%2055%2055%20120%2055%20175%200%20C%20230%2055%20295%2055%20350%200%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M0%20350%20C%2055%20295%20120%20295%20175%20350%20C%20230%20295%20295%20295%20350%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M0%200%20C%2055%2055%2055%20120%200%20175%20C%2055%20230%2055%20295%200%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M350%200%20C%20295%2055%20295%20120%20350%20175%20C%20295%20230%20295%20295%20350%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cuse%20href=%22%23rosette%22%20transform=%22translate(175%20175)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(0%200)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(350%200)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(0%20350)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(350%20350)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(175%200)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(0%20175)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(350%20175)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(175%20350)%22/%3E%20%3C/g%3E%20%3C/svg%3E"),
+    radial-gradient(circle at 9% 8%,rgba(212,175,55,.10),transparent 25rem),
+    radial-gradient(circle at 95% 26%,rgba(0,128,128,.08),transparent 27rem);
+  background-size:350px 350px, auto, auto;
+  background-repeat:repeat, no-repeat, no-repeat;
+}
+
+body[data-theme="kashi"] .tag.new{
+  background:#fff8e6;
+  color:#71591c;
+  border-color:rgba(212,175,55,.38);
+}
+
+body[data-theme="kashi"] .tag.math{
+  background:#e9f6ef;
+  color:#0b7a5e;
+  border-color:rgba(11,122,94,.28);
+}
+
+body[data-theme="kashi"] .tag.educational{
+  background:#eaf5f2;
+  color:#00696a;
+  border-color:rgba(0,128,128,.25);
+}
+
+/* مدرن = پالت پیش‌فرض صفحه (:root) — نیازی به بازنویسی نیست */
+
+
+.theme-btn svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; color: var(--purple); }
+/* Classroom chalkboard with a wooden chalk ledge. */
+.page-header {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, .25fr) 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--surface-line);
+  border-radius: 20px;
+  color: #fffaf0;
+  border: 5px solid #a78054;
+  border-bottom: 9px solid #936d46;
+  background-color: #194b43;
+  background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg,#ffffff09 1px,transparent 1px);
+  background-size: 24px 24px;
+  box-shadow: inset 0 0 0 2px #123e36, 0 5px 14px #34291a1a;
+  z-index: 2;
+}
+.page-header .theme-btn, .page-header .back-link {
+  position: relative; inset: auto; transform: none; margin: 0; grid-row: 1;
+}
+.theme-btn { grid-column: 1; justify-self: start; }
+.back-link { grid-column: 3; justify-self: end; }
+.board-copy { grid-row:2; grid-column:1 / 3; text-align:start; padding-block:8px 14px; }
+.board-label { display:inline-block; color:#ffe2a1; font-weight:700; font-size:.85rem; border-bottom:1px dashed #d1bc86; padding-bottom:4px; }
+.board-copy .page-title { justify-content:start; font-size:clamp(2.1rem,5vw,3.7rem); line-height:1.45; margin-block:5px; }
+.school-drawing { grid-row:2; grid-column:3; width:min(100%,360px); height:auto; justify-self:center; }
+.lesson-heading { display:flex; align-items:center; gap:12px; margin-top:28px; color:var(--ink); font-size:1.08rem; font-weight:800; }
+.lesson-heading::after { content:""; flex:1; height:8px; border-bottom:1px solid var(--surface-line); background:repeating-linear-gradient(90deg,var(--surface-line) 0 1px,transparent 1px 10px); }
+.games-grid.has-heading { grid-template-rows:auto; margin-top:28px; }
+.games-grid > .lesson-heading { grid-column:1 / -1; margin-top:0; }
+.page-header::after { content:""; position:absolute; bottom:0; left:12%; width:32px; height:5px; background:#fff3cb; border-radius:3px; box-shadow:38px 0 #edb6ae; }
+.page-header .page-title-icon { color:#f6d591; }
+.page-header .theme-panel { color:var(--ink); }
+.page-subtitle { color:#e0efe8; grid-column: 1 / -1; margin: 0; }
+.theme-panel { top: 4.6rem; right: 1rem; }
+.card-top { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
+.card-info { display: contents; }
+.card-name { margin: 0; }
+.card-desc { grid-column: 1 / -1; }
+.card-cta { padding-top: 12px; border-top: 1px solid var(--surface-line); justify-content: space-between; }
+.game-card { transition: transform .16s ease, border-color .16s ease; }
+.game-card:focus-visible, .page-header :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .page-header { grid-template-columns: 1fr 1fr; }
+  .back-link { grid-column: 2; }
+  .board-copy { grid-column:1 / -1; text-align:center; padding-bottom:0; }
+  .board-copy .page-title { justify-content:center; }
+  .school-drawing { grid-column:1 / -1; grid-row:3; width:180px; }
+  .card-icon { width: 46px; height: 46px; }
+}
+.board-axis { display:block; width:min(180px,70%); height:auto; margin-top:10px; }
+.class-register { display:inline-grid; place-items:center; flex:none; width:36px; height:36px; border-radius:10px; color:var(--ink); background:var(--surface-soft); border:1px solid var(--surface-line); }
+.class-register svg { width:24px; height:24px; }
+.card-cta .arrow { display:inline-grid; place-items:center; width:1.8em; height:1.8em; border-radius:50%; background:color-mix(in srgb,var(--pastel) 24%,var(--surface)); }
+@media (max-width:600px) { .board-axis { margin-inline:auto; } }
+.topic-row { flex-basis:100%; display:flex; gap:8px; flex-wrap:wrap; margin-bottom:3px; }
+.topic { color:var(--lesson-ink); font-weight:700; font-size:.82rem; }
+.topic::before { content:""; display:inline-block; width:.4em; height:.4em; margin-inline-end:.38em; background:currentColor; transform:rotate(45deg); vertical-align:middle; }
+/* A chalk underline and subject stamps, like sketches in a maths notebook. */
+.board-title-ink { display:inline-block; position:relative; padding-bottom:.12em; }
+.board-title-ink::after { content:""; position:absolute; inset:auto 3% 0 1%; height:4px; border-radius:75% 30%; background:#f4cb79; transform:rotate(-2deg); }
+/* Each lesson opens like a colour-coded graph-paper exercise book. */
+.game-card { --card-pad:clamp(18px,4vw,26px); }
+.game-card .card-top { position:relative; }
+.lesson-cover {
+  grid-column:1/-1; display:flex; align-items:center; justify-content:flex-start;
+  height:64px; margin:calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 3px;
+  padding-inline:var(--card-pad); color:var(--lesson-ink);
+  background-color:color-mix(in srgb,var(--pastel) 23%,var(--surface));
+  background-image:linear-gradient(90deg,transparent 95%,color-mix(in srgb,currentColor 12%,transparent) 95%),linear-gradient(transparent 95%,color-mix(in srgb,currentColor 12%,transparent) 95%);
+  background-size:16px 16px; border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);
+}
+/* The perforated tear line and folded tab belong to the paper, not the link. */
+.lesson-cover { position:relative; }
+.lesson-cover::after { content:""; position:absolute; inset:auto 0 0; height:3px; background:repeating-linear-gradient(90deg,transparent 0 7px,currentColor 7px 10px); opacity:.18; pointer-events:none; }
+.lesson-stamp::before { content:""; position:absolute; top:-4px; left:50%; width:18px; height:7px; transform:translateX(-50%) rotate(6deg); background:color-mix(in srgb,var(--pastel) 70%,var(--surface)); border-inline:1px dashed var(--lesson-ink); }
+.game-card .card-cta { border-top-style:dashed; }
+.game-card .card-cta .arrow { background:var(--lesson-ink); color:var(--surface); }
+.lesson-cover svg { width:80px; height:46px; }
+.lesson-stamp { position:absolute; top:calc(17px - var(--card-pad)); left:0; padding:2px 10px; color:var(--lesson-ink); background:var(--surface); border:1px dashed currentColor; border-radius:4px; transform:rotate(-4deg); font-weight:700; direction:ltr; }
+.game-card::before { z-index:1; pointer-events:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .lesson-cover svg { transition:transform .22s ease-out; }
+  .game-card:focus-visible .lesson-cover svg { transform:rotate(-4deg) scale(1.06); }
+  @media (hover:hover) { .game-card:hover .lesson-cover svg { transform:rotate(-4deg) scale(1.06); } }
+}
+.school-drawing { overflow:visible; }
+@media (min-width:601px) { .school-drawing { width:min(100%,400px); } }
+@media (max-width:600px) { .school-drawing { width:min(100%,240px); } }
+@media (prefers-reduced-motion:no-preference) {
+  .paper-book, .paper-school { transform-box:fill-box; transform-origin:center bottom; }
+  .paper-book { animation:open-spread .55s ease-out both; }
+  .paper-school { animation:unfold-school .85s .25s cubic-bezier(.2,.8,.25,1) both; }
+  @keyframes open-spread { from { transform:scale(.83,.65); opacity:.3; } }
+  @keyframes unfold-school { from { transform:skewX(-8deg) scaleY(.08); } 75% { transform:skewX(1deg) scaleY(1.03); } to { transform:none; } }
+  .flight-line { animation:chalk-flight 1.4s .8s ease-out both; }
+  .paper-plane { animation:plane-arrival 1.4s .8s ease-out both; }
+  .yard-pupil { animation:yard-hop .55s 1.2s ease-out 2; }
+  @keyframes chalk-flight { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  @keyframes plane-arrival { from { transform:translate(-74px,17px) rotate(-4deg); opacity:0; } 35% { opacity:1; } to { transform:none; } }
+  @keyframes yard-hop { 50% { transform:translateY(-4px); } }
+}
+.class-bell { width:1.25em; height:1.25em; vertical-align:middle; margin-inline-end:.25em; transform-origin:50% 15%; }
+@media (prefers-reduced-motion:no-preference) {
+  .class-bell { animation:class-ring .75s ease-out 1; }
+  @keyframes class-ring { 25% { transform:rotate(15deg); } 55% { transform:rotate(-10deg); } 80% { transform:rotate(5deg); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .game-card, .card-cta .arrow, .page-header * { transition: none; animation: none; }
+  .game-card:hover, .game-card:hover .arrow { transform: none; }
+}
+/* ══════════════════════════════════════════════════
+   مدرسهٔ مطالعات — تختهٔ اطلس، نقشهٔ سفر متحرک و نوار پیشرفت هر سفر
+   ══════════════════════════════════════════════════ */
+.page-header {
+  background-color:#173f58;
+  background-image:radial-gradient(circle at 18% 30%,#ffffff12,transparent 45%),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size:auto,24px 24px,24px 24px;
+  box-shadow:inset 0 0 0 2px #0f3044,0 5px 14px #1a2b3a1f;
+}
+.page-subtitle { color:#dcebf3; }
+.atlas-total { margin:10px 0 0; color:#ffe2a1; font-weight:700; font-size:.9rem; }
+.atlas-total[hidden] { display:none; }
+.iran-card { --chalk:#17663f; --pastel:#9fe0b8; }
+.jahan-card { --chalk:#1f5694; --pastel:#a9cfff; }
+.safar-card { --chalk:#683b8c; --pastel:#dcc4ff; }
+.kohan-card { --chalk:#7a4f0e; --pastel:#ffd98a; }
+.lesson-stamp { direction:rtl; }
+@media (min-width:760px) { .games-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.atlas-label { direction:rtl; unicode-bidi:plaintext; }
+.trip-progress { flex-basis:100%; display:flex; align-items:center; gap:10px; margin:4px 0 6px; font-size:.8rem; font-weight:700; color:var(--muted); }
+.tp-bar { position:relative; flex:0 0 30%; height:10px; border-radius:99px; overflow:hidden;
+  background:color-mix(in srgb,var(--pastel) 22%,var(--surface)); border:1px solid color-mix(in srgb,var(--chalk) 28%,var(--surface)); }
+.tp-bar i { position:absolute; inset:0 0 0 auto; width:0; border-radius:inherit;
+  background:linear-gradient(270deg,var(--chalk),color-mix(in srgb,var(--chalk) 50%,var(--pastel)));
+  transition:width 1s cubic-bezier(.2,.8,.2,1) .35s; }
+.tp-bar i::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,#ffffff70 50%,transparent 70%); transform:translateX(120%); }
+.trip-progress.is-done .tp-txt { color:var(--lesson-ink); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt { color:var(--ink); }
+.atlas-drawing { overflow:visible; }
+.atlas-label { font:800 8.5px Vazirmatn,Tahoma,sans-serif; }
+@media (prefers-reduced-motion:no-preference) {
+  .tp-bar i::after { animation:tp-shine 2.8s 1.4s ease-in-out infinite; }
+  @keyframes tp-shine { 0% { transform:translateX(120%); } 45%,100% { transform:translateX(-120%); } }
+  .atlas-sheet { transform-box:fill-box; transform-origin:50% 50%; animation:atlas-unfold .9s cubic-bezier(.2,.8,.25,1) both; }
+  @keyframes atlas-unfold { from { transform:scaleX(.1) skewY(5deg); opacity:.2; } 70% { transform:scaleX(1.03); opacity:1; } to { transform:none; } }
+  .atlas-road-base { animation:atlas-draw 1.5s .7s ease-out both; }
+  @keyframes atlas-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  .atlas-road-dash { animation:atlas-fade .6s 2s both; }
+  @keyframes atlas-fade { from { opacity:0; } }
+  .pin-drop { animation:pin-drop .7s var(--dd) cubic-bezier(.3,1.6,.5,1) both; }
+  @keyframes pin-drop { from { transform:translateY(-34px); opacity:0; } 40% { opacity:1; } }
+  .pin-bob { transform-box:fill-box; transform-origin:50% 100%; animation:pin-bob 2.8s ease-in-out infinite; animation-delay:var(--d); }
+  @keyframes pin-bob { 50% { transform:translateY(-2.5px) rotate(-3deg); } }
+  .atlas-ship { animation:ship-sail 11s ease-in-out infinite alternate; }
+  .ship-rock { transform-box:fill-box; transform-origin:50% 100%; animation:ship-rock 2.4s ease-in-out infinite; }
+  @keyframes ship-sail { to { transform:translateX(-30px); } }
+  @keyframes ship-rock { 0%,100% { transform:rotate(-6deg); } 50% { transform:rotate(5deg) translateY(1px); } }
+  .atlas-waves path { animation:atlas-wave 3s ease-in-out infinite alternate; }
+  .atlas-waves path:nth-child(2) { animation-delay:-1s; }
+  .atlas-waves path:nth-child(3) { animation-delay:-2s; }
+  @keyframes atlas-wave { to { transform:translateX(6px); } }
+  .atlas-cloud { animation:atlas-cloud 30s linear infinite; }
+  .atlas-cloud.c2 { animation-duration:38s; animation-delay:-17s; }
+  @keyframes atlas-cloud { from { transform:translateX(70px); } to { transform:translateX(-380px); } }
+  .atlas-camel { animation:camel-walk 20s linear infinite; }
+  @keyframes camel-walk { 0% { transform:translateX(0); opacity:0; } 6%,90% { opacity:1; } 100% { transform:translateX(-78px); opacity:0; } }
+  .camel-body { animation:camel-bob .7s ease-in-out infinite alternate; }
+  @keyframes camel-bob { to { transform:translateY(-.8px); } }
+  .camel-leg { transform-box:fill-box; transform-origin:50% 0; animation:camel-leg .7s ease-in-out infinite alternate; }
+  .camel-leg.b { animation-delay:-.7s; }
+  @keyframes camel-leg { from { transform:rotate(16deg); } to { transform:rotate(-16deg); } }
+  .car-bob { animation:car-bob .3s ease-in-out infinite alternate; }
+  @keyframes car-bob { to { transform:translateY(-.8px); } }
+  .car-wheel { transform-box:fill-box; transform-origin:center; animation:car-spin .45s linear infinite; }
+  @keyframes car-spin { to { transform:rotate(-360deg); } }
+  .car-puff { transform-box:fill-box; transform-origin:center; animation:car-puff 1.1s ease-out infinite; }
+  .car-puff.p2 { animation-delay:-.55s; }
+  @keyframes car-puff { from { transform:translate(0,0) scale(.4); opacity:.85; } to { transform:translate(9px,-5px) scale(1.5); opacity:0; } }
+  .compass-needle { transform-box:fill-box; transform-origin:center; animation:compass-wobble 4.5s ease-in-out infinite; }
+  @keyframes compass-wobble { 0%,100% { transform:rotate(-14deg); } 30% { transform:rotate(11deg); } 60% { transform:rotate(-5deg); } }
+  .atlas-sun { transform-box:fill-box; transform-origin:center; animation:atlas-sun 14s linear infinite; }
+  @keyframes atlas-sun { to { transform:rotate(360deg); } }
+  .game-card .lesson-cover .cover-move { animation:cover-move 3.2s ease-in-out infinite alternate; }
+  @keyframes cover-move { to { transform:translateX(-5px); } }
+}
+</style>
+
+  <!-- Hakim Character -->
+  <link rel="preload" href="hakim-core.js" as="script">
+
+</head>
+<body data-theme="kashi">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="page-header">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="انتخاب تم صفحه" title="تم صفحه" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18h1.4a1.8 1.8 0 0 0 1.1-3.2 1.8 1.8 0 0 1 1.1-3.2H18a3 3 0 0 0 3-3A8.6 8.6 0 0 0 12 3Z"/><circle cx="7.6" cy="10" r="1.1"/><circle cx="10.4" cy="6.9" r="1.1"/><circle cx="15" cy="7.2" r="1.1"/></svg></button>
+<div class="theme-panel" id="themePanel" role="dialog" aria-label="انتخاب تم صفحه">
+  <div class="theme-title">🎨 تم صفحه رو انتخاب کن</div>
+  <div class="theme-group">✨ تم اصلی حکیمستان</div>
+  <button type="button" class="theme-opt" data-theme="kashi"><span class="theme-dot" style="--sw:linear-gradient(135deg,#fbf8f1,#008080 55%,#d4af37)"></span><span class="theme-name">کاشی <small>(گنبد فیروزه‌ای — روشن)</small></span><span class="theme-check">✓</span></button>
+  <div class="theme-group">تیره</div>
+  <button type="button" class="theme-opt" data-theme="night"><span class="theme-dot" style="--sw:linear-gradient(135deg,#2a1a4a,#f5c76a)"></span><span class="theme-name">شب عرفانی</span><span class="theme-check">✓</span></button>
+  <button type="button" class="theme-opt" data-theme="ocean"><span class="theme-dot" style="--sw:linear-gradient(135deg,#0a2740,#38bdf8)"></span><span class="theme-name">اقیانوس نیمه‌شب</span><span class="theme-check">✓</span></button>
+  <button type="button" class="theme-opt" data-theme="forest"><span class="theme-dot" style="--sw:linear-gradient(135deg,#0a2e1f,#34d399)"></span><span class="theme-name">جنگل اسرارآمیز</span><span class="theme-check">✓</span></button>
+  <div class="theme-group">روشن</div>
+  <button type="button" class="theme-opt" data-theme="sunny"><span class="theme-dot" style="--sw:linear-gradient(135deg,#fff8ec,#f59e0b)"></span><span class="theme-name">صبح روشن</span><span class="theme-check">✓</span></button>
+  <button type="button" class="theme-opt" data-theme="sky"><span class="theme-dot" style="--sw:linear-gradient(135deg,#e0f2fe,#0ea5e9)"></span><span class="theme-name">آسمان آبی</span><span class="theme-check">✓</span></button>
+  <div class="theme-group">کارتونی</div>
+  <button type="button" class="theme-opt" data-theme="candy"><span class="theme-dot" style="--sw:linear-gradient(135deg,#f9a8d4,#a78bfa,#6ee7b7)"></span><span class="theme-name">آب‌نباتی</span><span class="theme-check">✓</span></button>
+  <button type="button" class="theme-opt" data-theme="shad"><span class="theme-dot" style="--sw:linear-gradient(135deg,#ff7d3b,#3d8bff)"></span><span class="theme-name">حکیمستان شاد</span><span class="theme-check">✓</span></button>
+  <div class="theme-group">✨ حالت ویژه</div>
+  <button type="button" class="theme-opt" data-theme="modern"><span class="theme-dot" style="--sw:linear-gradient(135deg,#ff7d3b,#3ba7ff)"></span><span class="theme-name">مدرن</span><span class="theme-check">✓</span></button>
+</div>
+      <a href="index.html" class="back-link">
+        <span>←</span>
+        <span>بازگشت به لابی</span>
+      </a>
+      <div class="board-copy">
+        <span class="board-label"><svg class="class-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-4v-3a5 5 0 0 0-10 0v3zm5 2a2 2 0 0 0 4 0M12 3V1M3 6l-2-2m20 2 2-2"/></svg> زنگ مطالعات · پایهٔ پنجم</span>
+        <h1 class="page-title"><span class="board-title-ink">مدرسه مطالعات</span></h1>
+        <p class="page-subtitle">چمدانت را ببند! با چهار سفر بازی‌وار، درس‌های ۵ تا ۲۱ مطالعات اجتماعی را از ایران تا جهان و از مکه تا کهن‌دیار ایران ببین.</p>
+        <p class="atlas-total" id="atlasTotal" hidden></p>
+      </div>
+      <svg class="school-drawing atlas-drawing" id="atlasMap" viewBox="0 0 360 200" fill="none" aria-hidden="true" focusable="false">
+        <!-- A folded atlas: a little car drives the textbook route and stops at each journey's pin. -->
+        <defs>
+          <linearGradient id="atlas-paper" x1="0" x2="1"><stop stop-color="#f3dcaa"/><stop offset=".33" stop-color="#fff3d4"/><stop offset=".335" stop-color="#dcbf8a"/><stop offset=".66" stop-color="#fbecc6"/><stop offset=".665" stop-color="#d9bb86"/><stop offset="1" stop-color="#f6e2b4"/></linearGradient>
+          <clipPath id="atlas-clip"><path d="M20 30 130 18 240 30 345 18v164l-105 12-110-12-110 12z"/></clipPath>
+          <clipPath id="atlas-sky-clip"><rect x="0" y="-6" width="360" height="206"/></clipPath>
+          <path id="atlas-road" d="M300 122C282 86 254 66 226 72C196 78 176 146 146 134C116 122 96 70 64 76"/>
+        </defs>
+        <g class="atlas-sheet">
+          <path d="M25 37 135 25 245 37 350 25v164l-105 12-110-12-110 12z" fill="#0b2233" opacity=".35"/>
+          <path d="M20 30 130 18 240 30 345 18v164l-105 12-110-12-110 12z" fill="url(#atlas-paper)" stroke="#b98d55" stroke-width="1.5" stroke-linejoin="round"/>
+          <g clip-path="url(#atlas-clip)">
+            <g stroke="#a07a48" stroke-width=".6" opacity=".35" stroke-dasharray="2 4"><path d="M20 70h325M20 110h325M20 150h325M75 18v180M185 18v180M295 18v180"/></g>
+            <path d="M8 150q30-12 56-1t54 9q16 12 8 42H8z" fill="#9fd3e0"/>
+            <path d="M8 150q30-12 56-1t54 9" stroke="#6fb4c6" stroke-width="1.4"/>
+            <g class="atlas-waves" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".85"><path d="M26 168q5-4 10 0t10 0"/><path d="M66 182q5-4 10 0t10 0"/><path d="M28 187q5-4 10 0"/></g>
+            <path d="M252 200q8-40 46-46t50-6v52z" fill="#bfe0a5" opacity=".75"/>
+            <g stroke-linejoin="round"><path d="m302 172 13-22 13 22z" fill="#c79a6a" stroke="#8a6238" stroke-width="1.2"/><path d="m320 174 11-17 11 17z" fill="#b88a5b" stroke="#8a6238" stroke-width="1.2"/><path d="m310 157 5-7 5 7-3-1-2 2-2-2z" fill="#fff"/></g>
+            <g stroke="#d8a75b" stroke-width="2" stroke-linecap="round"><path d="M150 176q14-12 28 0t28 0"/><path d="M168 164q10-8 20 0"/></g>
+            <g fill="#3f8f5b"><path d="M262 60c-6 0-8 8-2 9 0 4 4 4 4 0 6-1 4-9-2-9z"/><path d="M274 52c-5 0-7 7-2 8 0 3 4 3 4 0 5-1 3-8-2-8z"/></g>
+          </g>
+        </g>
+        <!-- Sun and compass rose -->
+        <g transform="translate(176 40)"><g class="atlas-sun"><circle r="7" fill="#ffd36b" stroke="#e8a93a" stroke-width="1.2"/><path d="M0-12v-4M0 12v4M-12 0h-4M12 0h4M-8.5-8.5l-2.8-2.8M8.5 8.5l2.8 2.8M-8.5 8.5l-2.8 2.8M8.5-8.5l2.8-2.8" stroke="#e8a93a" stroke-width="1.6" stroke-linecap="round"/></g></g>
+        <g transform="translate(320 46)">
+          <circle r="14" fill="#fff8e4" stroke="#b98d55" stroke-width="1.4"/><circle r="10" stroke="#d8bd8c" stroke-dasharray="1.5 2.5"/>
+          <text class="atlas-label" y="-16.5" text-anchor="middle" fill="#8a6238" style="font-size:7px">ش</text>
+          <g class="compass-needle"><path d="M0-11 3 0 0 11-3 0z" fill="#1d4f6e"/><path d="M0-11 3 0h-6z" fill="#c25a48"/><circle r="1.6" fill="#fff"/></g>
+        </g>
+        <!-- Road: a soft band that draws itself, then a dashed centre line -->
+        <use href="#atlas-road" class="atlas-road-base" pathLength="1" stroke-dasharray="1" stroke="#8a6238" stroke-opacity=".32" stroke-width="7" stroke-linecap="round"/>
+        <use href="#atlas-road" class="atlas-road-dash" stroke="#fffaf0" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round"/>
+        <!-- The ship rocks in the sea, a camel crosses the dunes -->
+        <g transform="translate(92 168)"><g class="atlas-ship"><g class="ship-rock">
+          <path d="M-11 0h22l-5 6h-12z" fill="#8a4b2a" stroke="#5e3119" stroke-width="1"/><path d="M0-1v-15" stroke="#5e3119" stroke-width="1.3"/><path d="M1-15v12h9z" fill="#fffaf0" stroke="#c9b48a" stroke-width=".8"/><path d="M-1-13v9h-7z" fill="#f3e3c0"/><path d="M0-16h5l-1 2 1 2h-5" fill="#c25a48"/>
+        </g></g></g>
+        <g transform="translate(228 172)"><g class="atlas-camel"><g class="camel-body">
+          <path class="camel-leg" d="M-6-6v7" stroke="#9a6430" stroke-width="1.6" stroke-linecap="round"/><path class="camel-leg b" d="M-3-6v7" stroke="#9a6430" stroke-width="1.6" stroke-linecap="round"/><path class="camel-leg b" d="M4-6v7" stroke="#9a6430" stroke-width="1.6" stroke-linecap="round"/><path class="camel-leg" d="M7-6v7" stroke="#9a6430" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M-8-6q0-6 4-6 2-6 6-2 3-3 5 1 2 1 2 7z" fill="#c48a4a"/><path d="M-7-9l-3-7" stroke="#c48a4a" stroke-width="2.6" stroke-linecap="round"/><path d="M-10-16h-3.5" stroke="#c48a4a" stroke-width="2.8" stroke-linecap="round"/><circle cx="-11" cy="-16.6" r=".55" fill="#3a2410"/>
+          <path d="M-2-12h4l1 3h-6z" fill="#c25a48"/>
+        </g></g></g>
+        <!-- Journey pins in textbook order -->
+        <g transform="translate(300 122)">
+          <circle r="0" fill="none" stroke="#17663f" stroke-width="2"><animate attributeName="r" values="2;15;15" keyTimes="0;.08;1" dur="14s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;0" keyTimes="0;.08;1" dur="14s" repeatCount="indefinite"/></circle>
+          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.01;.04;.08;1" dur="14s" repeatCount="indefinite"/>
+          <g class="pin-drop" style="--dd:0.90s"><g class="pin-bob" style="--d:0.0s">
+            <ellipse cy="1" rx="6" ry="2" fill="#4a3417" opacity=".25"/>
+            <path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#17663f" stroke="#fffaf0" stroke-width="1.6"/>
+            <path d="M0-27l2.4 5.6 5.6 2.4-5.6 2.4L0-11l-2.4-5.6L-8-19l5.6-2.4z" fill="#fff"/>
+          </g></g>
+          <rect x="-17" y="4" width="34" height="13" rx="6.5" fill="#fffaf0" stroke="#17663f" stroke-width="1"/>
+          <text class="atlas-label" y="13.6" text-anchor="middle" fill="#17663f">۵ تا ۱۱</text>
+        </g>
+        <g transform="translate(226 72)">
+          <circle r="0" fill="none" stroke="#1f5694" stroke-width="2"><animate attributeName="r" values="0;0;15;15" keyTimes="0;.3;.38;1" dur="14s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.3;.38;1" dur="14s" repeatCount="indefinite"/></circle>
+          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.3;.33;.37;1" dur="14s" repeatCount="indefinite"/>
+          <g class="pin-drop" style="--dd:1.15s"><g class="pin-bob" style="--d:-0.7s">
+            <ellipse cy="1" rx="6" ry="2" fill="#4a3417" opacity=".25"/>
+            <path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#1f5694" stroke="#fffaf0" stroke-width="1.6"/>
+            <circle cy="-19" r="6.2" stroke="#fff" stroke-width="1.4"/><path d="M-6.2-19h12.4M0-25.2q-4.4 6.2 0 12.4q4.4-6.2 0-12.4" stroke="#fff" stroke-width="1.1"/>
+          </g></g>
+          <rect x="-17" y="4" width="34" height="13" rx="6.5" fill="#fffaf0" stroke="#1f5694" stroke-width="1"/>
+          <text class="atlas-label" y="13.6" text-anchor="middle" fill="#1f5694">۱۲ و ۱۳</text>
+        </g>
+        <g transform="translate(146 134)">
+          <circle r="0" fill="none" stroke="#683b8c" stroke-width="2"><animate attributeName="r" values="0;0;15;15" keyTimes="0;.61;.69;1" dur="14s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.61;.69;1" dur="14s" repeatCount="indefinite"/></circle>
+          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.61;.64;.68;1" dur="14s" repeatCount="indefinite"/>
+          <g class="pin-drop" style="--dd:1.40s"><g class="pin-bob" style="--d:-1.4s">
+            <ellipse cy="1" rx="6" ry="2" fill="#4a3417" opacity=".25"/>
+            <path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#683b8c" stroke="#fffaf0" stroke-width="1.6"/>
+            <path d="M-5.5-24h11v10h-11z" fill="#1d1d24" stroke="#fff" stroke-width=".9"/><path d="M-5.5-21h11" stroke="#e8c15a" stroke-width="1.8"/>
+          </g></g>
+          <rect x="-17" y="4" width="34" height="13" rx="6.5" fill="#fffaf0" stroke="#683b8c" stroke-width="1"/>
+          <text class="atlas-label" y="13.6" text-anchor="middle" fill="#683b8c">۱۴ تا ۱۷</text>
+        </g>
+        <g transform="translate(64 76)">
+          <circle r="0" fill="none" stroke="#7a4f0e" stroke-width="2"><animate attributeName="r" values="0;0;15;15" keyTimes="0;.92;.99;1" dur="14s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.92;.99;1" dur="14s" repeatCount="indefinite"/></circle>
+          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.92;.95;.99;1" dur="14s" repeatCount="indefinite"/>
+          <g class="pin-drop" style="--dd:1.65s"><g class="pin-bob" style="--d:-2.1s">
+            <ellipse cy="1" rx="6" ry="2" fill="#4a3417" opacity=".25"/>
+            <path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#7a4f0e" stroke="#fffaf0" stroke-width="1.6"/>
+            <path d="M-6.5-13v-9.5h2.6v2.2h2.6v-2.2h2.6v2.2h2.6v-2.2h2.6V-13z" fill="#fff"/><path d="M-1.3-13v-3.6a1.3 1.3 0 0 1 2.6 0V-13" fill="#7a4f0e"/>
+          </g></g>
+          <rect x="-17" y="4" width="34" height="13" rx="6.5" fill="#fffaf0" stroke="#7a4f0e" stroke-width="1"/>
+          <text class="atlas-label" y="13.6" text-anchor="middle" fill="#7a4f0e">۱۸ تا ۲۱</text>
+        </g>
+        <!-- The car: facing left, banks with the road (auto-reverse) and pauses at every pin -->
+        <g opacity="0">
+          <animateMotion dur="14s" repeatCount="indefinite" rotate="auto-reverse" calcMode="linear" keyPoints="0;0;.314;.314;.661;.661;1;1" keyTimes="0;.06;.3;.37;.61;.68;.92;1"><mpath href="#atlas-road"/></animateMotion>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.95;1" dur="14s" repeatCount="indefinite"/>
+          <g class="car-bob">
+            <circle class="car-puff" cx="14" cy="-5" r="2.2" fill="#e9e2d2"/><circle class="car-puff p2" cx="14" cy="-5" r="2.2" fill="#e9e2d2"/>
+            <path d="M-12-4.5v-4q0-2 2-2.4l4-.6 3-4.2q1-1.3 2.6-1.3h7.6q1.6 0 2.4 1.5l2 4.3q2 .4 2 2.4v4.3z" fill="#e4572e" stroke="#9c3418" stroke-width=".9" stroke-linejoin="round"/>
+            <path d="M-5.2-11.4 -2.6-15h4.4v3.6zM3-15h4.6l1.7 3.6H3z" fill="#d7f0fb" stroke="#9c3418" stroke-width=".5"/>
+            <path d="M-2-18.6h8.4" stroke="#7a4b2a" stroke-width="2.4" stroke-linecap="round"/><path d="M0-16.8v-3.4M4-16.8v-3.4" stroke="#3a2410" stroke-width=".6"/>
+            <circle cx="-11.6" cy="-7.4" r="1.1" fill="#ffe066"/>
+            <g class="car-wheel"><circle cx="-6.5" cy="-4" r="3" fill="#2a2a2a"/><path d="M-6.5-6.4v4.8M-8.9-4h4.8" stroke="#cfcfcf" stroke-width=".8"/></g>
+            <g class="car-wheel"><circle cx="7.5" cy="-4" r="3" fill="#2a2a2a"/><path d="M7.5-6.4v4.8M5.1-4h4.8" stroke="#cfcfcf" stroke-width=".8"/></g>
+          </g>
+        </g>
+        <!-- A plane loops overhead; clouds drift across -->
+        <g clip-path="url(#atlas-sky-clip)">
+          <g transform="translate(300 10)"><g class="atlas-cloud"><path d="M0 8a6 6 0 0 1 6-7 8 8 0 0 1 14 1 5 5 0 0 1 3 9H2a3.5 3.5 0 0 1-2-3z" fill="#fff" opacity=".92"/></g></g>
+          <g transform="translate(330 150)"><g class="atlas-cloud c2"><path d="M0 7a5 5 0 0 1 5-6 7 7 0 0 1 12 1 4 4 0 0 1 2 8H2a3 3 0 0 1-2-3z" fill="#fff" opacity=".8"/></g></g>
+          <g>
+            <animateMotion dur="11s" repeatCount="indefinite" rotate="auto-reverse" path="M390 40Q260 -12 150 16T-40 6"/>
+            <path d="M10-1h22" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 3" opacity=".8"/>
+            <path d="M-9-1q1-2 4-2h12l3-4h2l-1 4h1.5v3H-5q-3 0-4-1z" fill="#fffaf0" stroke="#4d6a80" stroke-width=".8" stroke-linejoin="round"/>
+            <path d="M-1-2 4-8h2.4l-2 6zM-1 0l5 5h2.4L4 0z" fill="#c25a48"/>
+          </g>
+        </g>
+      </svg>
+    </header>
+
+    <!-- Games Grid -->
+    <main class="games-grid has-heading" id="main" aria-labelledby="lessonList">
+    <div class="lesson-heading" id="lessonList"><span class="class-register" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14m6-12v14"/></svg></span>سفر امروزت را به ترتیب کتاب انتخاب کن</div>
+      <!-- ایران‌گرد کوچک — درس ۵ تا ۱۱ -->
+      <a href="games/iran-geography.html" class="game-card iran-card" data-game="iran-geography" data-trip="iran" aria-label="ورود به ایران‌گرد کوچک؛ درس‌های ۵ تا ۱۱: جمعیت، آب، صنعت، راه‌ها، حکومت و همسایه‌های ایران">
+        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38 17 20l8 10 9-12 13 20"/><path d="M12 25l5-5 3 4" stroke-width="1.2"/><g class="cover-move"><path d="M52 40q8-10 14-7t10-12" stroke-dasharray="3 3"/><circle cx="76" cy="17" r="3" fill="currentColor"/></g></svg></div><span class="lesson-stamp" aria-hidden="true">درس ۵ تا ۱۱</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17"/><path d="m24 9 4.5 15L24 39l-4.5-15z"/><path d="M24 24h.01" stroke-width="4"/></svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-name">ایران‌گرد کوچک</h2>
+            <p class="card-desc">با ماشین از مشهد تا تبریز سفر کن و در هر شهر، جمعیت و مهاجرت، رودها و قنات، صنعت و کارخانه، راه‌ها و حمل‌ونقل، حکومت و همسایه‌های ایران را با ماجراجویی و مأموریت یاد بگیر.</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <div class="topic-row"><span class="topic">جمعیت و آب</span><span class="topic">صنعت و راه‌ها</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">سفر هنوز شروع نشده؛ از مشهد راه بیفت!</span></div>
+          <span class="tag">🚗 ۱۰ ایستگاه · ۲۰ مأموریت</span><span class="tag">🏆 گواهی‌نامه</span>
+        </div>
+        <span class="card-cta"><span class="cta-text">ورود به ایران‌گرد کوچک</span> <span class="arrow" aria-hidden="true">←</span></span>
+      </a>
+      <!-- جهان‌گرد کوچک — درس ۱۲ و ۱۳ -->
+      <a href="games/jahan-gard.html" class="game-card jahan-card" data-game="jahan-gard" data-trip="jahan" aria-label="ورود به جهان‌گرد کوچک؛ درس‌های ۱۲ و ۱۳: حرکت‌های زمین و زندگی در نواحی مختلف جهان">
+        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="23" r="13"/><path d="M27 23h26M40 10q-8 13 0 26q8-13 0-26"/><ellipse cx="40" cy="23" rx="34" ry="8" stroke-dasharray="3 3"/><g class="cover-move"><circle cx="72" cy="18" r="3" fill="currentColor"/></g></svg></div><span class="lesson-stamp" aria-hidden="true">درس ۱۲ و ۱۳</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8q-9 16 0 32q9-16 0-32"/></svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-name">جهان‌گرد کوچک</h2>
+            <p class="card-desc">با موشک از منظومهٔ شمسی تا قطب شمال برو: چرخش زمین و شب و روز، گردش سالانه و فصل‌ها، استوا و نصف‌النهارها، قاره‌ها و زندگی مردم نواحی گرم، معتدل و سرد را کشف کن.</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <div class="topic-row"><span class="topic">حرکت‌های زمین</span><span class="topic">نواحی جهان</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">سفر هنوز شروع نشده؛ موشک آمادهٔ پرواز است!</span></div>
+          <span class="tag">🚀 ۹ ایستگاه · ۱۸ مأموریت</span><span class="tag">🏆 گواهی‌نامه</span>
+        </div>
+        <span class="card-cta"><span class="cta-text">ورود به جهان‌گرد کوچک</span> <span class="arrow" aria-hidden="true">←</span></span>
+      </a>
+      <!-- سفر زیارتی — درس ۱۴ تا ۱۷ -->
+      <a href="games/safar-ziarati.html" class="game-card safar-card" data-game="safar-ziarati" data-trip="safar" aria-label="ورود به سفر زیارتی؛ درس‌های ۱۴ تا ۱۷: حج، مکه و مدینه، عراق، نجف و کربلا">
+        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M30 14h20v22H30z"/><path d="M30 20h20"/><path d="M8 38q12-10 22-6M50 32q12-4 24 6" stroke-dasharray="3 3"/><g class="cover-move"><path d="M68 7a6 6 0 1 0 4 10 5 5 0 1 1-4-10z"/></g></svg></div><span class="lesson-stamp" aria-hidden="true">درس ۱۴ تا ۱۷</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 16h24v22H12z"/><path d="M12 22h24"/><path d="M20 38v-7h8v7"/></svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-name">سفر زیارتی</h2>
+            <p class="card-desc">از تهران تا مکه، مدینه، نجف و کربلا سفر کن: حج و قبله‌یابی، بعثت و هجرت پیامبر، فتح مکه، نقشه و زندگی در عراق، ماجرای صفین و قیام عاشورا را صحنه‌به‌صحنه ببین.</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <div class="topic-row"><span class="topic">حج و هجرت</span><span class="topic">عراق و کربلا</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">سفر هنوز شروع نشده؛ کاروان در تهران منتظر است!</span></div>
+          <span class="tag">🐪 ۹ ایستگاه · ۱۸ مأموریت</span><span class="tag">🏆 گواهی‌نامه</span>
+        </div>
+        <span class="card-cta"><span class="cta-text">ورود به سفر زیارتی</span> <span class="arrow" aria-hidden="true">←</span></span>
+      </a>
+      <!-- فتح کهن‌دیار — درس ۱۸ تا ۲۱ -->
+      <a href="games/kohan-diyar.html" class="game-card kohan-card" data-game="kohan-diyar" data-trip="kohan" aria-label="ورود به فتح کهن‌دیار ایران؛ درس‌های ۱۸ تا ۲۱: حکومت‌های ایرانی، وزیران کاردان، مغول و بازسازی ویرانه‌ها">
+        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 40V18h6v5h6v-5h6v5h6v-5h6v22z"/><path d="M33 40v-8a4 4 0 0 1 8 0v8"/><g class="cover-move"><path d="M56 18V4l12 4-12 4"/></g><path d="M4 40h72"/></svg></div><span class="lesson-stamp" aria-hidden="true">درس ۱۸ تا ۲۱</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 40V16h6v6h5v-6h6v6h5v-6h6v24z"/><path d="M21 40v-7a3 3 0 0 1 6 0v7"/></svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-name">فتح کهن‌دیار</h2>
+            <p class="card-desc">فرماندهٔ سپاه شو و از ری و نیشابور تا اصفهان، مراغه و سمرقند پیش برو: سیاه‌جامگان، سامانیان و آل‌بویه، غزنویان و سلجوقیان، وزیران کاردان و حملهٔ مغول را با پرسش‌ها فتح کن.</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <div class="topic-row"><span class="topic">حکومت‌های ایرانی</span><span class="topic">مغول و بازسازی</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز نبردی نکرده‌ای؛ سپاه آمادهٔ حرکت است!</span></div>
+          <span class="tag">🏰 ۶ شهر · ۲۰ پرسش</span><span class="tag">🏆 گواهی‌نامه</span>
+        </div>
+        <span class="card-cta"><span class="cta-text">ورود به فتح کهن‌دیار</span> <span class="arrow" aria-hidden="true">←</span></span>
+      </a>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <p>طراح و توسعه‌دهنده: <strong>مهدی شریفیان</strong></p>
+      <p><a href="index.html">حکیمستان</a> | بازی‌های آموزشی هوشمند</p>
+    </footer>
+  </div>
+
+  <!-- Hakim Character -->
+  <div id="hakimPanelMount"></div>
+
+  <!-- JS -->
+<script>
+/* ── انتخاب‌گر تم مدرسهٔ مطالعات ──
+   هم‌نام و هم‌کلید با لابی (hakimestan_lobby_theme) تا انتخاب
+   کاربر بین صفحات حفظ شود. */
+(function () {
+  'use strict';
+  var KEY = 'hakimestan_lobby_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  if (!btn || !panel) return;
+
+  var ALLOWED_THEMES = ['kashi', 'night', 'ocean', 'forest', 'sunny', 'sky', 'candy', 'shad', 'modern'];
+  var LEGACY_THEMES = { lapis: 'ocean', rooz: 'sunny' };
+
+  function apply(id) {
+    if (LEGACY_THEMES[id]) id = LEGACY_THEMES[id];
+    if (ALLOWED_THEMES.indexOf(id) === -1) id = 'kashi';
+    document.body.setAttribute('data-theme', id);
+    var opts = panel.querySelectorAll('.theme-opt');
+    for (var i = 0; i < opts.length; i++) {
+      var on = opts[i].getAttribute('data-theme') === id;
+      opts[i].classList.toggle('active', on);
+      opts[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    try { localStorage.setItem(KEY, id); } catch (e) {}
+  }
+
+  function close() {
+    panel.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+
+  var saved = 'kashi';
+  try { saved = localStorage.getItem(KEY) || 'kashi'; } catch (e) {}
+  apply(saved);
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  panel.addEventListener('click', function (e) {
+    var opt = e.target.closest ? e.target.closest('.theme-opt') : null;
+    if (opt) {
+      apply(opt.getAttribute('data-theme'));
+      close();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (panel.classList.contains('open') && !panel.contains(e.target) && e.target !== btn) close();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && panel.classList.contains('open')) {
+      close();
+      btn.focus();
+    }
+  });
+})();
+</script>
+<script>
+/* ── مدرسهٔ مطالعات: پیشرفت هر سفر از ذخیرهٔ همین دستگاه ──
+   سه بازی سفری ساختار یکسان دارند: هر ایستگاه = دو مأموریت + بردن ماجراجویی.
+   فتح کهن‌دیار بهترین امتیازش را از ۲۰ نگه می‌دارد. */
+(function () {
+  'use strict';
+  var FA = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); }
+  function read(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
+  var TRIPS = {
+    iran: { key: 'hakim.irangeo.v1', stages: ['population', 'spread', 'river', 'watermap', 'factory', 'industry', 'roads', 'transport', 'govern', 'neighbors'] },
+    jahan: { key: 'hakim.jahan.v1', stages: ['solar', 'spin', 'orbit', 'lines', 'grid', 'ship', 'continents', 'people', 'regions'] },
+    safar: { key: 'hakim.safar.v1', stages: ['hajj', 'qibla', 'mecca', 'hijrat', 'madineh', 'iraq', 'iraqlife', 'najaf', 'karbala'] }
+  };
+  function tripProgress(t) {
+    var raw = read(t.key) || {}, missions = raw.missions || {}, games = raw.games || {};
+    var parts = 0, full = 0, stars = 0;
+    t.stages.forEach(function (id) {
+      var m = missions[id] || {}, g = games[id] || {};
+      var n = (m.a ? 1 : 0) + (m.b ? 1 : 0) + (g.won ? 1 : 0);
+      parts += n; if (n === 3) full++;
+      if (g.won) stars += Math.max(1, Math.min(3, Number(g.stars) || 1));
+    });
+    return { pct: parts / (t.stages.length * 3), full: full, total: t.stages.length, stars: stars };
+  }
+  var sum = 0, count = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('.game-card[data-trip]'), function (card) {
+    var id = card.getAttribute('data-trip'), box = card.querySelector('.trip-progress');
+    var bar = box && box.querySelector('.tp-bar i'), txt = box && box.querySelector('.tp-txt');
+    var pct = 0, label = '';
+    if (TRIPS[id]) {
+      var p = tripProgress(TRIPS[id]);
+      pct = p.pct;
+      if (p.full === p.total) label = 'همهٔ ' + fa(p.total) + ' ایستگاه فتح شد · ' + fa(p.stars) + ' ستاره';
+      else if (pct > 0) label = fa(p.full) + ' از ' + fa(p.total) + ' ایستگاه کامل · ' + fa(p.stars) + ' ستاره';
+    } else if (id === 'kohan') {
+      var hs = read('ftah_iran_highscore');
+      var score = hs && Number(hs.score) > 0 ? Math.min(20, Number(hs.score)) : 0;
+      pct = score / 20;
+      if (score) label = 'بهترین امتیاز: ' + fa(score) + ' از ۲۰';
+    }
+    sum += pct; count++;
+    if (!box) return;
+    if (label) {
+      txt.textContent = label;
+      card.setAttribute('aria-label', card.getAttribute('aria-label') + ' — ' + label.replace(/[🏁⭐]/g, '').replace(/\s+/g, ' ').trim());
+      var cta = card.querySelector('.cta-text');
+      if (cta && pct < 1) cta.textContent = 'ادامهٔ سفر در ' + card.querySelector('.card-name').textContent;
+    }
+    box.classList.toggle('is-done', pct >= 1);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (bar) bar.style.width = Math.round(pct * 100) + '%'; }); });
+  });
+  var total = document.getElementById('atlasTotal');
+  if (total && count && sum > 0) {
+    total.textContent = '🧳 تا این‌جا ' + fa(Math.round(sum / count * 100)) + '٪ از کل سفر مطالعات را رفته‌ای.';
+    total.hidden = false;
+  }
+  /* نقشهٔ سربرگ: در حالت «کاهش حرکت» ماشین کنار ایستگاه دوم می‌ایستد */
+  var map = document.getElementById('atlasMap');
+  if (map && map.pauseAnimations && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    try { map.setCurrentTime(4.6); map.pauseAnimations(); } catch (e) {}
+  }
+})();
+</script>
+<script src="hakim-core.js"></script>
+<!-- 📊 ردیاب بازدید حکیمستان -->
+<script>
+(function(){
+  try {
+    var API = 'https://script.google.com/macros/s/AKfycbztmPYCnyvlIpAlwC68yp6mLbUHbGKy6TA0875h_RK3CIN9h1lG5Uk_vrG28P1LbYgE/exec';
+    if (localStorage.getItem('hk_no_stats') === '1') return; // انصراف از آمار بازدید (صفحهٔ حریم خصوصی)
+    var userId = localStorage.getItem('hk_uid');
+    var isNew = false;
+    if (!userId) {
+      userId = 'hk_' + Math.random().toString(36).substr(2, 9);
+      localStorage.setItem('hk_uid', userId);
+      isNew = true;
+    }
+    var ua = navigator.userAgent;
+    var device = 'دسکتاپ';
+    if (/mobile|android|iphone|ipod/i.test(ua)) device = 'موبایل';
+    else if (/ipad|tablet/i.test(ua)) device = 'تبلت';
+    var browser = 'سایر';
+    if (ua.indexOf('Firefox') > -1) browser = 'Firefox';
+    else if (ua.indexOf('Edg') > -1) browser = 'Edge';
+    else if (ua.indexOf('Chrome') > -1) browser = 'Chrome';
+    else if (ua.indexOf('Safari') > -1) browser = 'Safari';
+    var os = 'سایر';
+    if (/android/i.test(ua)) os = 'Android';
+    else if (/iphone|ipad|ipod/i.test(ua)) os = 'iOS';
+    else if (/windows/i.test(ua)) os = 'Windows';
+    else if (/mac/i.test(ua)) os = 'Mac';
+    else if (/linux/i.test(ua)) os = 'Linux';
+    var ref = 'مستقیم';
+    if (document.referrer) {
+      if (document.referrer.indexOf('hakimistan.ir') > -1) ref = 'داخلی';
+      else if (document.referrer.indexOf('google') > -1) ref = 'گوگل';
+      else if (document.referrer.indexOf('eitaa') > -1) ref = 'ایتا';
+      else if (document.referrer.indexOf('shad') > -1) ref = 'شاد';
+      else ref = 'سایر';
+    }
+    if (navigator.onLine !== false) fetch(API, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'logVisit',
+        userId: userId,
+        page: (function(){ var p = location.pathname.replace(/^\//, '').split('/').filter(Boolean); if (p.length === 0) return 'index.html'; if (p.length === 1) return p[0]; return p.slice(-2).join('/'); })(),
+        device: device,
+        browser: browser,
+        os: os,
+        lang: navigator.language || 'fa',
+        ref: ref,
+        isNew: isNew
+      })
+    }).catch(function(){});
+  } catch(e){}
+})();
+</script>
+<!-- hakim-core:start -->
+<script src="js/hakim-security.js" defer></script>
+<script src="js/hakim-a11y.js" defer></script>
+<script src="js/hakim-sw-register.js" defer></script>
+<!-- hakim-core:end -->
+</body>
+</html>
