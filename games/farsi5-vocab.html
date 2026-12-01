@@ -2767,6 +2767,7 @@
     @media print { .vz-cert-center, .vz-lobby, .vz-toolbar { display: none !important; } }
   </style>
 <link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
+<link rel="stylesheet" href="../css/hakim-trip.css"><link rel="stylesheet" href="farsi5-vocab/fx.css">
 </head>
 <body data-app="farsi5-vocab">
   <!-- ✨ اسپلش خوش‌آمدگویی برند (خودکار محو می‌شود) -->
@@ -2979,6 +2980,7 @@
          【تب ۱】 درس به درس
          ═══════════════════════════════════════════════════════════════ -->
     <section class="tab-panel active" id="panel-lessons" role="tabpanel">
+      <div class="vzx-trip-mount" id="vzTripMount"></div>
       <div class="glass-card">
         <div class="section-header">
           <div>
@@ -5316,6 +5318,47 @@
         return !example || example === '—' || example === generatedFallback ? '' : example;
       }
 
+      /* 🗺️ پل «نقشهٔ سفر واژه‌ها» و جلوه‌های حرکتی (games/farsi5-vocab/fx.js) */
+      const LESSON_PAGES = { 1: 'صفحه‌های ۸ تا ۱۷', 2: 'صفحه‌های ۱۸ تا ۲۴', 3: 'صفحه‌های ۲۶ تا ۳۳', 4: 'صفحه‌های ۳۴ تا ۳۸', 5: 'صفحه‌های ۳۹ تا ۴۶', 6: 'صفحه‌های ۴۸ تا ۵۴', 8: 'صفحه‌های ۵۷ تا ۶۸', 9: 'صفحه‌های ۷۰ تا ۷۷', 10: 'صفحه‌های ۷۸ تا ۸۲', 11: 'صفحه‌های ۸۳ تا ۸۸', 12: 'صفحه‌های ۸۹ تا ۹۶', 13: 'صفحه‌های ۹۸ تا ۱۰۵', 14: 'صفحه‌های ۱۰۶ تا ۱۱۰', 15: 'صفحه‌های ۱۱۱ تا ۱۲۰', 16: 'صفحه‌های ۱۲۲ تا ۱۲۹', 17: 'صفحه‌های ۱۳۰ تا ۱۴۰', 18: 'واژه‌نامهٔ کتاب و متن درس‌ها' };
+      function vocabMapData() {
+        const diffMap = studentState.wordDifficulty || {};
+        const hist = studentState.history || [];
+        const out = {};
+        getAllLessonNumbers().forEach(l => {
+          const key = String(l);
+          const list = words.filter(w => String(w.lesson) === key);
+          const easy = list.filter(w => diffMap[w.id] === 'easy' && !isDifficultWord(w)).length;
+          const hard = list.filter(w => isDifficultWord(w)).length;
+          let best = -1, plays = 0;
+          hist.forEach(h => {
+            const ls = (Array.isArray(h.lessons) ? h.lessons : []).map(String);
+            if (ls.length && ls.length <= 2 && ls.includes(key)) { plays++; best = Math.max(best, Number(h.percent) || 0); }
+          });
+          const raw = String(LESSON_TITLES[l] || ('درس ' + toPersianDigits(l)));
+          out[key] = {
+            lesson: l, total: list.length, easy, hard, best, plays,
+            title: raw.replace(/^🗂️\s*/, '').replace(/\s*\([^)]*\)\s*$/, ''),
+            pages: LESSON_PAGES[l] || '',
+            sample: list.slice(0, 4).map(w => w.word)
+          };
+        });
+        return out;
+      }
+      function openLessonFromMap(lKey) {
+        const key = Number(lKey);
+        if (activeTab !== 'lessons') switchTab('lessons');
+        selectedChapter = 'all';
+        openLessonsSet.add(isNaN(key) ? lKey : key);
+        renderLessonsTab();
+        const go = (smooth) => {
+          const el = document.getElementById('lesson-card-' + lKey);
+          if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
+          if (el) { el.classList.remove('vzx-flash'); void el.offsetWidth; el.classList.add('vzx-flash'); }
+        };
+        go(false);
+        setTimeout(() => go(!vzReducedMotion()), 780);
+      }
+
       function isDifficultWord(item) {
         if (!item) return false;
         const level = studentState.wordDifficulty[item.id] || '';
@@ -5440,6 +5483,7 @@
          📚 رندر تب ۱: درس به درس
          ───────────────────────────────────────────────────────────────── */
       function renderLessonsTab() {
+        if (window.VocabFX) VocabFX.tab('lessons');
         const chipsBar = document.getElementById('chapterChipsBar');
         const container = document.getElementById('lessonsContainer');
         const badgeCount = document.getElementById('badgeLessonsCount');
@@ -6796,6 +6840,7 @@
         journeyOnAnswer(isCorrect);
         updateHudStats();
         if (isCorrect && activeGame.streak >= 3) vzBump('hudStreak');
+        if (window.VocabFX) VocabFX.answer(!!isCorrect, activeGame.streak);
       }
 
       function renderCurrentGameStage() {
@@ -7613,6 +7658,7 @@
             '</div>' +
           '</div>';
 
+        if (window.VocabFX) VocabFX.finish({ percent, stars, correct: lastGameResult.correct, total: lastGameResult.total, seconds: durationSec, game: activeGame.type, lessons: activeGame.lessons || [] });
         activeGame = null;
         updateMusicVolume();
       }
@@ -8256,6 +8302,7 @@
         if (TAB_GUIDES[activeTab]) {
           hakimSay(TAB_GUIDES[activeTab], 'happy');
         }
+        if (window.VocabFX) VocabFX.tab(activeTab);
       }
 
       function openModal(id) {
@@ -8786,6 +8833,8 @@
 
       return {
         init,
+        mapData: vocabMapData,
+        openLessonFromMap,
         pokeHakim,
         openModal,
         closeModal,
@@ -9014,6 +9063,11 @@
       }
     })();
   </script>
+<!-- نقشهٔ سفر واژه‌ها و جلوه‌های حرکتی (۵ب) -->
+<script src="../js/hakim-trip.js"></script>
+<script src="shahr-ghesseha/trip.js"></script>
+<script src="farsi5-vocab/trip.js"></script>
+<script src="farsi5-vocab/fx.js"></script>
 <!-- hakim-core:start -->
 <script src="../js/hakim-security.js" defer></script>
 <script src="../js/hakim-a11y.js" defer></script>

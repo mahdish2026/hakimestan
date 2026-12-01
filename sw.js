@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.176';
+const VERSION = 'hakim-v1.5.177';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -146,6 +146,9 @@ const PREFETCH_PAGES = [
   './games/mancheh-online.html',
   './games/lab2d.html',
   './games/farsi5-vocab.html',
+  './games/farsi5-vocab/fx.css',
+  './games/farsi5-vocab/trip.js',
+  './games/farsi5-vocab/fx.js',
   './games/math-measurement.html',
   './games/math-measurement/style.css',
   './games/math-measurement/data.js',
