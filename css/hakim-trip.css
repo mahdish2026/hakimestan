@@ -515,3 +515,24 @@ html[data-theme="night"] .ht-khat5-qalam .ht-card-kicker, html[data-theme="night
 @keyframes hdt-cat { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
 @media (prefers-reduced-motion: reduce) { .hdt * { animation: none !important; } }
 html[data-motion="reduced"] .ht .hdt * { animation: none !important; }
+
+/* ═════ شهر قصه‌ها: قالیچهٔ پرنده بر فراز شش محلّهٔ فصل‌ها ═════ */
+.ht-carpet-rug { transform-box: fill-box; transform-origin: center; animation: ht-carpet-wave 1.6s ease-in-out infinite; }
+.ht-veh.is-moving .ht-carpet-rug { animation-duration: .5s; }
+@keyframes ht-carpet-wave { 0%, 100% { transform: skewX(0) scaleY(1); } 50% { transform: skewX(-6deg) scaleY(.85); } }
+.ht-veh.is-parked[data-v="carpet"] .ht-veh-idle { animation: ht-hover 2.6s ease-in-out infinite; }
+.ht-carpet-book { transform-box: fill-box; transform-origin: 50% 100%; animation: ht-carpet-book 2.4s ease-in-out infinite; }
+@keyframes ht-carpet-book { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-8deg) translateY(-.6px); } }
+.ht-p-letter { font: 900 9px Vazirmatn, Tahoma, sans-serif; animation: ht-letter-up 1.7s ease-out forwards; }
+@keyframes ht-letter-up { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 0), -18px) scale(1.1); } }
+.ht-road.is-magic .ht-r0 { stroke: rgba(109, 40, 217, .14); stroke-width: 10; }
+.ht-road.is-magic .ht-r1 { stroke: #efe6ff; stroke-width: 6; }
+.ht-road.is-magic .ht-r2 { stroke: #a78bfa; stroke-width: 1.8; stroke-dasharray: .1 7; stroke-linecap: round; }
+.ht-road.is-done.is-magic .ht-r1 { stroke: #fde68a; }
+.ht-road.is-done.is-magic .ht-r2 { stroke: #b45309; stroke-width: 2.4; animation: ht-flow 2s linear infinite; }
+.ht-shahr-ghesseha .ht-stage { background: #f2ead0; }
+/* راهنمای «روی ایستگاه بزن» در زیرعنوان نقشه آمده؛ حباب پایین نقشه برچسب فصل ۴ را می‌پوشاند */
+.ht-shahr-ghesseha .ht-hint { display: none; }
+html[data-theme="night"] .ht-shahr-ghesseha .ht-road.is-magic .ht-r1 { stroke: #4c3d86; }
+@media (prefers-reduced-motion: reduce) { .ht-carpet-rug, .ht-carpet-book, .ght * { animation: none !important; } }
+html[data-motion="reduced"] .ht .ght *, html[data-motion="reduced"] .ht-carpet-rug, html[data-motion="reduced"] .ht-carpet-book { animation: none !important; }
