@@ -63,7 +63,12 @@
         '<path d="M9 14q4-4 9-2t5 5-4 6-6 1-4-4Z M24 22q4-1 6 2t-2 6-5-2Z" fill="#4cbb6c"/>' +
         '<path d="M5.5 20H34.5" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="3 2"/>' +
         '<ellipse cx="20" cy="20" rx="19" ry="6" fill="none" stroke="#fbbf24" stroke-width="1.6" transform="rotate(-18 20 20)"/>' +
-        '<circle cx="16" cy="17" r="1.3" fill="#0b1437"/><circle cx="24" cy="17" r="1.3" fill="#0b1437"/><path d="M16.5 25q3.5 3 7 0" stroke="#0b1437" stroke-width="1.4" fill="none" stroke-linecap="round"/>' }
+        '<circle cx="16" cy="17" r="1.3" fill="#0b1437"/><circle cx="24" cy="17" r="1.3" fill="#0b1437"/><path d="M16.5 25q3.5 3 7 0" stroke="#0b1437" stroke-width="1.4" fill="none" stroke-linecap="round"/>' },
+    /* سفر زیارتی: شترِ کاروان زیر آسمان شب، از مکه و مدینه تا نجف و کربلا */
+    safar: { name: 'کاروان سفر زیارتی', glyphs: ['مکه', 'قبله', 'مدینه', 'نجف', 'کربلا'], mods: ['rock'], deco: 'night', path: 'road', color: '#7a3b16',
+      svg: '<g transform="matrix(-1 0 0 1 40 0)"><path d="M7 29q-1-6 3-9 3-2 5-6 2-4 5-2 2 2 4 2 3 0 4 3t3 4q2-1 3-4 1-3 3-1-1 4-3 7-2 2-4 3v8h-2.6v-6.5H15.5V37H13v-7q-4 0-6-1Z" fill="#c98a4b" stroke="#6b3a12" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<path d="M15 15q3-2 7 0l-1 4h-5Z" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.2"/>' +
+        '<circle cx="34.3" cy="22.2" r="1.2" fill="#2a1406"/><path d="M8 29l-2 3" stroke="#6b3a12" stroke-width="1.6" stroke-linecap="round"/></g>' }
   };
   var FALLBACK_SVG = '<circle cx="20" cy="20" r="15" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/><path d="M13 21l5 5 9-11" stroke="#b45309" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   function riderSvg(theme) {
@@ -405,7 +410,9 @@
     setTimeout(function () { layer.remove(); }, 1100);
   }
 
+  var themeOnly = null; /* بازی‌هایی که نوار پیشرفت ندارند هم فوران نمادِ موضوعِ خودشان را می‌گیرند */
   function track(cfg) {
+    if (cfg && SCENES[cfg.theme]) themeOnly = cfg.theme;
     if (!cfg || typeof cfg.progress !== 'function') return null;
     var start = function () { active = new Tracker(cfg); return active; };
     if (doc.body) return start();
@@ -415,7 +422,8 @@
   /* هر بازی بعد از سنجیدن پاسخ این را صدا می‌زند */
   function answer(ok, anchor) {
     var t = active;
-    var sc = t ? t.scene : SCENES.fraction, color = t ? t.color : '#7c3aed';
+    var bare = SCENES[themeOnly] || SCENES.fraction;
+    var sc = t ? t.scene : bare, color = t ? t.color : (bare.color || '#7c3aed');
     if (ok) {
       if (t) {
         t.streak++;

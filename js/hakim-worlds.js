@@ -250,6 +250,30 @@
         '<text x="' + (cx - r - 6) + '" y="' + (cy + 5) + '" text-anchor="start" class="hw-jh-tag" fill="#fda4af">استوا</text>' +
         '<g transform="rotate(-10 ' + cx + ' ' + cy + ')">' + moon + '</g></svg>';
     },
+    /* سفر زیارتی: شب بیابان، خانهٔ کعبه، گنبدهای نجف و کربلا، نخل و کاروان شتر */
+    safar: function () {
+      var sd = 7, stars = '';
+      var rnd = function () { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
+      for (var i = 0; i < 40; i++) stars += '<circle class="hw-sf-tw" cx="' + (14 + rnd() * 382).toFixed(1) + '" cy="' + (14 + rnd() * 150).toFixed(1) + '" r="' + (0.6 + rnd() * 1.3).toFixed(1) + '" style="animation-delay:' + (rnd() * 3).toFixed(1) + 's"/>';
+      var dome = function (x, y, s, c, c2) {
+        return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-30" y="-34" width="60" height="34" fill="' + c2 + '"/><path d="M-26 -34a26 30 0 0 1 52 0Z" fill="' + c + '"/><path d="M0 -64v-10" stroke="' + c + '" stroke-width="3"/>' +
+          '<rect x="-46" y="-70" width="8" height="70" fill="' + c2 + '"/><path d="M-48 -70l6 -12 6 12Z" fill="' + c + '"/><rect x="38" y="-70" width="8" height="70" fill="' + c2 + '"/><path d="M36 -70l6 -12 6 12Z" fill="' + c + '"/><rect x="-8" y="-20" width="16" height="20" rx="8" fill="#7c2d12"/></g>';
+      };
+      var camel = function (x) { return '<g transform="translate(' + x + ' 0)"><path d="M-26 -6q4 -16 14 -12q4 -14 14 -6q8 -10 14 2l6 -10q8 -4 10 4l-4 4q-2 8 -8 10v8h-4v18h-5v-18h-16v18h-5v-18h-6v18h-5v-18q-6 -2 -5 -8Z" fill="#3b2412"/></g>'; };
+      var palm = function (x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0 0q-4 -40 4 -70" stroke="#3b2412" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#14532d"><path d="M4 -70q-30 -6 -40 14q20 -14 40 -14Z"/><path d="M4 -70q30 -6 40 14q-20 -14 -40 -14Z"/><path d="M4 -70q-20 -24 -38 -18q20 4 38 18Z"/><path d="M4 -70q20 -24 38 -18q-20 4 -38 18Z"/></g></g>'; };
+      return '<svg class="hw-scene" direction="rtl" viewBox="0 0 410 340" role="img" aria-label="تصویر شب بیابان با خانهٔ کعبه، گنبدهای حرم، نخل و کاروان شتر زیر ماه هلال">' +
+        '<defs><linearGradient id="hwSfBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1236"/><stop offset=".6" stop-color="#5b2d5e"/><stop offset="1" stop-color="#e08a4c"/></linearGradient>' +
+        '<linearGradient id="hwSfSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b872"/><stop offset="1" stop-color="#c98a45"/></linearGradient>' +
+        '<clipPath id="hwSfC"><rect x="8" y="8" width="394" height="310" rx="22"/></clipPath></defs>' +
+        '<g clip-path="url(#hwSfC)"><rect x="8" y="8" width="394" height="310" fill="url(#hwSfBg)"/><g fill="#fff">' + stars + '</g>' +
+        '<path d="M330 40a26 26 0 1 0 24 34a20 20 0 1 1 -24 -34Z" fill="#fde68a"/>' +
+        dome(96, 222, 0.95, '#eab308', '#fef3c7') + dome(318, 222, 0.8, '#f59e0b', '#fde68a') +
+        '<path d="M8 232q100 -26 200 -6t194 -10V318H8Z" fill="url(#hwSfSand)"/>' +
+        '<g transform="translate(205 250)"><path d="M-40 -26l40 -16 40 16v46l-40 16 -40 -16Z" fill="#111827"/><path d="M0 -10v52" stroke="#374151" stroke-width="1.5"/><path d="M-40 -14l40 16 40 -16" stroke="#eab308" stroke-width="6" fill="none"/><path d="M-40 -26l40 16 40 -16" fill="none" stroke="#1f2937" stroke-width="1"/><rect x="10" y="4" width="12" height="20" rx="2" fill="#ca8a04" transform="skewY(-22)"/></g>' +
+        palm(30, 300, 0.9) + palm(380, 296, 0.75) +
+        '<g transform="translate(0 300)"><g class="hw-sf-caravan">' + camel(0) + camel(-64) + camel(-128) + '</g></g>' +
+        '</g></svg>';
+    },
     hamava: function () {
       var tiles = [['ز', 46, 70, -10, '#ffd56b'], ['ذ', 92, 36, 8, '#fff2d4'], ['ض', 352, 54, 12, '#ffd56b'], ['ظ', 380, 120, -8, '#fff2d4'],
         ['ص', 30, 160, 6, '#fff2d4'], ['ث', 372, 214, -14, '#ffd56b'], ['ط', 58, 250, 10, '#ffd56b'], ['ح', 330, 276, 6, '#fff2d4']];

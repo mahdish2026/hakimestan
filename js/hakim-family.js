@@ -26,6 +26,7 @@
     { id: 'lab2d', title: 'آزمایشگاه علوم پنجم', cat: 'علوم تجربی', icon: '🔬', href: 'games/lab2d.html', keys: ['hakim_lab2d_progress_v1'] },
     { id: 'iran-geography', title: 'ایران‌گرد کوچک (جغرافیای ایران)', cat: 'مطالعات اجتماعی', icon: '🧭', href: 'games/iran-geography.html', keys: ['hakim.irangeo.v1'] },
     { id: 'jahan-gard', title: 'جهان‌گرد کوچک (حرکت‌های زمین و نواحی جهان)', cat: 'مطالعات اجتماعی', icon: '🌍', href: 'games/jahan-gard.html', keys: ['hakim.jahan.v1'] },
+    { id: 'safar-ziarati', title: 'سفر زیارتی (حج، مدینه و کربلا)', cat: 'مطالعات اجتماعی', icon: '🕋', href: 'games/safar-ziarati.html', keys: ['hakim.safar.v1'] },
     { id: 'kohan-diyar', title: 'فتح کهن دیار ایران', cat: 'مطالعات اجتماعی', icon: '🏛️', href: 'games/kohan-diyar.html', keys: ['ftah_iran_progress_v1', 'ftah_iran_highscore'] },
     { id: 'hakim-quest', title: 'ماجرای حکیم (پنج وادی دانش)', cat: 'هوش و رقابت', icon: '🧙', href: 'games/hakim-quest.html', keys: ['hakimestan-hakimquest-save'] },
     { id: 'hakim-treasure', title: 'راز گنج حکیم', cat: 'هوش و رقابت', icon: '💎', href: 'games/hakim-treasure.html', prefix: 'hakim_treasure_' },
