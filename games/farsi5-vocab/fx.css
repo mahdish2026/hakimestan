@@ -1,0 +1,165 @@
+/* واژه‌ستان فارسی پنجم — جلوه‌های حرکتی (۵ب): نقشهٔ سفر، آسمان داشبورد، آیکون بازی‌ها، فوران پاسخ و جشن پایان */
+
+/* ═════ نقشهٔ سفر واژه‌ها ═════ */
+.vzx-trip-mount { margin: 0 0 16px; }
+.vzx-trip-mount:empty { display: none; }
+.vzx-trip-mount .ht {
+  margin: 0;
+  --ht-accent: var(--accent-secondary, #7c3aed) !important;
+  --ht-ink: var(--text-primary);
+  --ht-surface: var(--bg-card-solid, #fff);
+  --ht-line: var(--border-highlight, #c5e0d8);
+  --surface-soft: color-mix(in srgb, var(--accent-secondary, #7c3aed) 10%, var(--bg-card-solid, #fff));
+  --muted: var(--text-secondary);
+  box-shadow: var(--shadow-main, 0 14px 34px rgba(15, 35, 60, .1));
+}
+.vzx-trip-mount .ht-title { font-family: 'Lalezar', 'Vazirmatn', sans-serif; font-weight: 400; font-size: clamp(1.3rem, 2.6vw, 1.7rem); color: var(--accent-primary, #b45309); }
+.vzx-trip-mount .ht-chip b { color: var(--accent-primary, #b45309); }
+.vzx-trip-mount .ht-card-kicker { color: var(--accent-primary, #b45309); }
+.vzx-trip-mount .ht-card-in.is-start { background: linear-gradient(160deg, color-mix(in srgb, var(--accent-primary, #f5b942) 16%, var(--bg-card-solid, #fff)), var(--bg-card-solid, #fff)); }
+html[data-theme="night"] .ht-vocab-farsi5 .ht-night { opacity: .24; }
+.ht-vocab-farsi5 .ht-stage { background: #f6eccf; }
+html[data-theme="night"] .ht-vocab-farsi5 .ht-stage { background: #2a2346; }
+.ht-vocab-farsi5 .ht-hint { display: none; }
+.vzx-trip-mount.is-folded .ht-body, .vzx-trip-mount.is-folded .ht-sub { display: none; }
+.vzx-trip-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.vzx-trip-btn {
+  font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; padding: 9px 16px; border-radius: 13px;
+  color: var(--text-primary); background: var(--bg-glass); border: 1px solid var(--border-color);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.vzx-trip-btn:hover { transform: translateY(-2px); border-color: var(--accent-primary); }
+.vzx-trip-btn:focus-visible { outline: 3px solid var(--accent-tertiary); outline-offset: 2px; }
+.vzx-trip-btn.is-gold { background: var(--gradient-accent); color: var(--btn-text-on-accent); border-color: transparent; box-shadow: var(--shadow-glow); }
+.vzm-edge { animation: vzmEdge 14s linear infinite; }
+@keyframes vzmEdge { to { stroke-dashoffset: -200; } }
+.vzm-page { transform-box: fill-box; transform-origin: 0% 50%; animation: vzmPage 5.5s ease-in-out infinite; }
+@keyframes vzmPage { 0%, 30% { transform: scaleX(1); } 55% { transform: scaleX(-1.02); opacity: .95; } 56%, 100% { transform: scaleX(-1); opacity: 0; } }
+.lesson-card.vzx-flash { animation: vzxFlash 1.8s ease; }
+@keyframes vzxFlash { 0%, 100% { box-shadow: var(--shadow-main, none); } 25%, 65% { box-shadow: 0 0 0 4px var(--accent-primary), 0 0 34px var(--accent-glow, rgba(245, 185, 66, .5)); } }
+
+/* ═════ آسمان متحرک داشبورد ═════ */
+.vz-hero > :not(.vzx-hero-sky) { position: relative; z-index: 1; }
+.vzx-hero-sky { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.vzx-star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff7d6; box-shadow: 0 0 6px #fde68a; animation: vzxTwinkle 3s ease-in-out infinite; }
+@keyframes vzxTwinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: .9; transform: scale(1.2); } }
+html[data-theme="day"] .vzx-star { display: none; }
+.vzx-fl { position: absolute; bottom: -34px; font: 400 22px 'Lalezar', 'Vazirmatn', sans-serif; opacity: 0; animation: vzxRise 14s linear infinite; }
+@keyframes vzxRise { 0% { transform: translateY(0) rotate(-8deg); opacity: 0; } 12% { opacity: .28; } 80% { opacity: .2; } 100% { transform: translateY(-260px) rotate(14deg); opacity: 0; } }
+.vzx-hero-carpet { position: absolute; top: 8px; left: 108%; width: 96px; animation: vzxFly 22s linear infinite; }
+@keyframes vzxFly { 0% { left: 108%; } 48% { left: -18%; } 100% { left: -18%; } }
+.vzx-hero-carpet-b { position: relative; animation: vzxBob 1.8s ease-in-out infinite; }
+.vzx-hero-carpet svg { display: block; width: 96px; height: auto; transform: scaleX(-1); filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .3)); }
+@keyframes vzxBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+.vzx-rug { transform-box: fill-box; transform-origin: center; animation: vzxRug .8s ease-in-out infinite; }
+@keyframes vzxRug { 0%, 100% { transform: skewX(0); } 50% { transform: skewX(-7deg) scaleY(.86); } }
+.vzx-dust { position: absolute; top: 58%; right: -38px; width: 46px; height: 10px; border-radius: 10px;
+  background: radial-gradient(circle at 20% 50%, #fde68a 0 2px, transparent 3px), radial-gradient(circle at 55% 30%, #fff 0 1.6px, transparent 2.6px), radial-gradient(circle at 85% 70%, #f5b942 0 1.6px, transparent 2.6px);
+  animation: vzxDust .5s linear infinite; opacity: .9; }
+@keyframes vzxDust { 0% { transform: translateX(0); opacity: .9; } 100% { transform: translateX(10px); opacity: .3; } }
+.vz-hero-wod { overflow: hidden; }
+.vz-hero-wod::after { content: ""; position: absolute; inset: -40% auto -40% -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .22), transparent); transform: skewX(-18deg); animation: vzxSheen 6s ease-in-out 1.2s infinite; }
+@keyframes vzxSheen { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+.vz-wod-word { animation: vzxWod .9s cubic-bezier(.3, 1.6, .5, 1) .3s both; display: inline-block; }
+@keyframes vzxWod { from { opacity: 0; transform: translateY(14px) scale(.7); } to { opacity: 1; transform: none; } }
+
+/* ═════ آیکون‌های متحرک بازی‌ها ═════ */
+.vzx-ic { display: grid; place-items: center; font-size: 0 !important; }
+.vzx-ic svg { width: 76%; height: 76%; overflow: visible; }
+.vzx-ic svg * { transform-box: view-box; }
+.vzi-pulse { transform-origin: 32px 32px; animation: vziPulse 2s ease-in-out infinite; }
+@keyframes vziPulse { 50% { transform: scale(1.08); } }
+.vzi-arrow { animation: vziArrow 2.6s cubic-bezier(.5, 0, .3, 1.4) infinite; }
+@keyframes vziArrow { 0%, 15% { transform: translate(16px, -16px); opacity: 0; } 30% { opacity: 1; } 45% { transform: translate(0, 0); } 50% { transform: translate(-1px, 1px) rotate(-2deg); } 55%, 100% { transform: none; } }
+.vzi-link-a { animation: vziLinkA 2.4s ease-in-out infinite; }
+.vzi-link-b { animation: vziLinkB 2.4s ease-in-out infinite; }
+@keyframes vziLinkA { 0%, 100% { transform: translateX(-6px); } 45%, 60% { transform: translateX(0); } }
+@keyframes vziLinkB { 0%, 100% { transform: translateX(6px); } 45%, 60% { transform: translateX(0); } }
+.vzi-spark { transform-origin: 32px 15px; animation: vziSpark 2.4s ease-in-out infinite; }
+@keyframes vziSpark { 0%, 40%, 75%, 100% { opacity: 0; transform: scale(.3); } 55% { opacity: 1; transform: scale(1.2) rotate(30deg); } }
+.vzi-flip { transform-origin: 43px 31px; animation: vziFlip 3s ease-in-out infinite; }
+@keyframes vziFlip { 0%, 35% { transform: scaleX(1); } 50% { transform: scaleX(0); } 65%, 100% { transform: scaleX(1); } }
+.vzi-write { animation: vziWrite 2.8s ease-in-out infinite; }
+@keyframes vziWrite { 0%, 10% { stroke-dashoffset: 22; } 70%, 100% { stroke-dashoffset: 0; } }
+.vzi-pen { animation: vziPen 2.8s ease-in-out infinite; }
+@keyframes vziPen { 0%, 10% { transform: translate(-20px, -4px); } 40% { transform: translate(-10px, -2px) rotate(-3deg); } 70%, 100% { transform: translate(0, 0); } }
+.vzi-bub { animation: vziBub 2.4s ease-in-out infinite; }
+@keyframes vziBub { 0% { transform: translateY(6px); opacity: .2; } 30% { opacity: 1; } 100% { transform: translateY(-8px); opacity: .7; } }
+.vzi-pz-a { animation: vziPzA 2.6s ease-in-out infinite; }
+.vzi-pz-b { animation: vziPzB 2.6s ease-in-out infinite; }
+@keyframes vziPzA { 0%, 100% { transform: translate(-4px, -4px) rotate(-6deg); } 45%, 65% { transform: none; } }
+@keyframes vziPzB { 0%, 100% { transform: translate(5px, 5px) rotate(8deg); } 45%, 65% { transform: none; } }
+.vzi-hand { transform-origin: 30px 36px; animation: vziHand 2s linear infinite; }
+@keyframes vziHand { to { transform: rotate(360deg); } }
+.vzi-bolt { transform-origin: 46px 30px; animation: vziBolt 1.6s ease-in-out infinite; }
+@keyframes vziBolt { 0%, 60%, 100% { opacity: 1; transform: none; } 70% { opacity: .35; transform: scale(.92); } 80% { opacity: 1; transform: scale(1.12); } }
+.vzi-crown { animation: vziCrown 2.2s ease-in-out infinite; }
+@keyframes vziCrown { 50% { transform: translateY(-3px); } }
+.vzi-glint { transform-origin: 12px 15px; animation: vziSpark 2s ease-in-out infinite; }
+.vzi-glint:last-child { transform-origin: 54px 10px; }
+.vzi-beam { transform-origin: 32px 18px; animation: vziBeam 3.2s ease-in-out infinite; }
+@keyframes vziBeam { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.game-select-card:hover .vzx-ic svg { animation: vziHover .6s ease; }
+@keyframes vziHover { 40% { transform: scale(1.12) rotate(-6deg); } }
+
+/* ═════ هنگام بازی ═════ */
+.vzx-fx { position: fixed; inset: 0; pointer-events: none; z-index: 9990; overflow: hidden; }
+.vzx-p { position: absolute; transform: translate(-50%, -50%) scale(.3); font-weight: 900; line-height: 1; font-family: 'Lalezar', 'Vazirmatn', sans-serif;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .35); animation: vzxP 1.05s cubic-bezier(.15, .7, .3, 1) forwards; }
+@keyframes vzxP { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.3); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--r)) scale(1.15); } }
+.vzx-ring { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 3px solid #f5b942; border-radius: 50%; animation: vzxRing .75s ease-out forwards; }
+@keyframes vzxRing { from { transform: scale(.4); opacity: 1; } to { transform: scale(6); opacity: 0; } }
+.vz-rider { transform-box: fill-box; transform-origin: 50% 100%; }
+.vz-journey.vzx-hop .vz-rider { animation: vzxHop .65s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes vzxHop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-9px) scale(1.08); } 70% { transform: translateY(1px) scaleY(.94); } }
+.vz-journey.vzx-oops .vz-rider { animation: vzxNo .6s ease-in-out; }
+@keyframes vzxNo { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 45% { transform: rotate(10deg); } 70% { transform: rotate(-6deg); } }
+
+/* ═════ جشن پایان مرحله ═════ */
+.vz-end.vzx-end { position: relative; overflow: hidden; }
+.vzx-trophy-wrap { position: relative; width: 230px; height: 150px; margin: 0 auto; display: grid; place-items: center; }
+.vzx-trophy-wrap .vz-trophy { position: relative; z-index: 1; margin: 0; }
+.vzx-rays { position: absolute; width: 250px; height: 250px; left: 50%; top: 50%; margin: -125px 0 0 -125px; fill: rgba(245, 185, 66, .16); animation: vzxSpin 22s linear infinite, vzxFadeIn .8s ease both; }
+.vzx-trophy-wrap.is-silver .vzx-rays { fill: rgba(203, 213, 225, .2); }
+.vzx-trophy-wrap.is-gold .vzx-rays { fill: rgba(250, 204, 21, .26); }
+@keyframes vzxSpin { to { transform: rotate(360deg); } }
+@keyframes vzxFadeIn { from { opacity: 0; } }
+.vzx-halo { position: absolute; width: 130px; height: 130px; left: 50%; top: 50%; margin: -65px 0 0 -65px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 230, 138, .55), transparent 68%); animation: vzxHalo 2.2s ease-in-out infinite; }
+@keyframes vzxHalo { 50% { transform: scale(1.18); opacity: .6; } }
+.vzx-ribbon { position: relative; display: inline-block; margin: 2px auto 8px; padding: 0 30px; height: 40px; line-height: 40px; color: #fff;
+  font: 400 1.25rem 'Lalezar', 'Vazirmatn', sans-serif; background: linear-gradient(180deg, #e11d48, #9f1239); border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(159, 18, 57, .4); animation: vzxUnfurl .7s cubic-bezier(.3, 1.5, .5, 1) .95s both; }
+.vzx-ribbon::before, .vzx-ribbon::after { content: ""; position: absolute; top: 8px; width: 26px; height: 40px; background: #881337; z-index: -1; }
+.vzx-ribbon::before { right: -18px; clip-path: polygon(0 0, 100% 0, 70% 50%, 100% 100%, 0 100%); }
+.vzx-ribbon::after { left: -18px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 30% 50%); }
+.vzx-ribbon.is-soft { background: linear-gradient(180deg, #7c3aed, #5b21b6); box-shadow: 0 6px 16px rgba(91, 33, 182, .4); }
+.vzx-ribbon.is-soft::before, .vzx-ribbon.is-soft::after { background: #4c1d95; }
+.vzx-ribbon span { text-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+@keyframes vzxUnfurl { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
+.vzx-fw { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.vzx-fw i { position: absolute; width: 6px; height: 6px; margin: -3px; border-radius: 50%; box-shadow: 0 0 8px currentColor; animation: vzxFw 1.3s cubic-bezier(.1, .7, .3, 1) forwards; }
+@keyframes vzxFw { 0% { transform: translate(0, 0) scale(1.4); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--dx), calc(var(--dy) + 26px)) scale(.4); opacity: 0; } }
+.vzx-rain { position: absolute; top: -30px; z-index: 2; pointer-events: none; font: 400 22px 'Lalezar', 'Vazirmatn', sans-serif; opacity: 0; animation: vzxRain 2.6s ease-in forwards; }
+@keyframes vzxRain { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translateY(520px) rotate(220deg); opacity: 0; } }
+.vzx-map-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; max-width: 620px; margin: 0 auto 16px; padding: 10px 14px;
+  border-radius: 16px; background: color-mix(in srgb, var(--accent-primary) 12%, transparent); border: 1px dashed var(--border-highlight);
+  font-size: .9rem; font-weight: 700; color: var(--text-primary); animation: vzxFadeIn .6s ease 1.3s both; }
+.vzx-gate-flash { position: absolute; left: 52px; top: 60%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .85), rgba(196, 181, 253, .45) 35%, transparent 70%); animation: vzxGate 1.8s ease-in-out infinite; }
+.vzx-gate-flash.is-gold { background: radial-gradient(circle, rgba(255, 255, 255, .9), rgba(253, 224, 71, .55) 35%, transparent 70%); }
+@keyframes vzxGate { 0%, 100% { transform: scale(.75); opacity: .7; } 50% { transform: scale(1.15); opacity: 1; } }
+
+/* ═════ کاهش حرکت ═════ */
+@media (prefers-reduced-motion: reduce) {
+  .vzx-hero-sky, .vzx-fx, .vzx-fw, .vzx-rain { display: none !important; }
+  .vzx-ic *, .vzx-ic svg, .vzm-edge, .vzm-page, .vz-hero-wod::after, .vz-wod-word, .vzx-rays, .vzx-halo, .vzx-ribbon, .vzx-map-link, .vzx-gate-flash, .lesson-card.vzx-flash, .vz-journey .vz-rider { animation: none !important; }
+  .vzm-page { opacity: 0; }
+}
+html[data-motion="reduced"] .vzx-hero-sky, html[data-motion="reduced"] .vzx-fx, html[data-motion="reduced"] .vzx-fw, html[data-motion="reduced"] .vzx-rain { display: none !important; }
+html[data-motion="reduced"] .vzx-ic *, html[data-motion="reduced"] .vzx-ic svg, html[data-motion="reduced"] .vzm-edge, html[data-motion="reduced"] .vzm-page,
+html[data-motion="reduced"] .vz-hero-wod::after, html[data-motion="reduced"] .vz-wod-word, html[data-motion="reduced"] .vzx-rays, html[data-motion="reduced"] .vzx-halo,
+html[data-motion="reduced"] .vzx-ribbon, html[data-motion="reduced"] .vzx-map-link, html[data-motion="reduced"] .vzx-gate-flash,
+html[data-motion="reduced"] .lesson-card.vzx-flash, html[data-motion="reduced"] .vz-journey .vz-rider { animation: none !important; }
+html[data-motion="reduced"] .vzm-page { opacity: 0; }
