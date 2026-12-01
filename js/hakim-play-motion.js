@@ -116,6 +116,17 @@
         '<circle cx="21.3" cy="6.2" r=".75" fill="#0f172a"/><path d="M20.4 8.4q1 .9 2 0" stroke="#0f172a" stroke-width=".8" fill="none" stroke-linecap="round"/>' +
         '<rect x="4" y="17.6" width="7" height="3" rx="1" fill="#f59e0b" stroke="#92400e" stroke-width=".7"/>' +
         '<path d="M7.4 16.4c-1.6-2-4.4-.6-3.4 1.6.5 1.2 2.2 2.3 3.4 3.1 1.2-.8 2.9-1.9 3.4-3.1 1-2.2-1.8-3.6-3.4-1.6z" fill="#ef4444" stroke="#fff" stroke-width=".7" transform="translate(0 -6)"/></g>' },
+    /* شهر قصه‌ها: قالیچهٔ پرندهٔ قرمز با دو بچّه و کتاب باز؛ قالیچه موج برمی‌دارد و منگوله‌هایش تاب می‌خورد */
+    ghesseha: { name: 'آسمان شهر قصه‌ها', glyphs: ['قصه', 'بیت', 'ا', 'ب', '✦'], mods: ['carpet'], deco: 'story', path: 'air', color: '#6d28d9',
+      praise: ['آفرین قصه‌خوان!', 'عالی!', 'احسنت!', 'خوب خواندی!'],
+      svg: '<g transform="matrix(-1 0 0 1 40 0)">' +
+        '<circle cx="14" cy="15" r="4.2" fill="#f2c9a0"/><path d="M9.6 15.6Q9 9.6 14 9.6Q19 9.6 18.4 15.6Q16.4 12.6 14 12.6Q11.6 12.6 9.6 15.6Z" fill="#7c3aed"/><path d="M9 17.4L8.8 26H19.2L19 17.4Q14 20.4 9 17.4Z" fill="#7c3aed"/>' +
+        '<circle cx="26.6" cy="15.6" r="4" fill="#e8b48a"/><path d="M22.8 14Q23.2 10.4 26.6 10.6Q30.2 10.6 30.2 14Q28.2 12.6 26.6 12.8Q24.8 12.6 22.8 14Z" fill="#3b2414"/><rect x="22" y="19.4" width="9.4" height="7" rx="2.2" fill="#0d9488"/>' +
+        '<circle cx="15.4" cy="15" r=".7" fill="#0f172a"/><circle cx="27.8" cy="15.6" r=".7" fill="#0f172a"/>' +
+        '<g class="bk"><path d="M15 22.4L19.6 20.6L24.2 22.4V26L19.6 24.4L15 26Z" fill="#fff" stroke="#b45309" stroke-width=".7"/></g>' +
+        '<g class="rug"><path d="M1 27Q11 23.4 20 27Q29 30.6 39 27L40 32.4Q29 36 20 32.4Q11 28.8 0 32.4Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width=".9"/>' +
+        '<path d="M3 29.2Q11 26.4 20 29.2Q29 32 37 29.2" stroke="#facc15" stroke-width="1.2" fill="none" stroke-dasharray="1.8 1.4"/>' +
+        '<path d="M0 32.4l-1.6 3M1 27l-2.6 1.4M40 32.4l1.6 3M39 27l2.6 -.6" stroke="#facc15" stroke-width="1.2" stroke-linecap="round"/></g></g>' },
     /* هم‌آواستان: کتابِ بازِ خندان که ورق می‌زند */
     hamava: { name: 'کتاب هم‌آواها', glyphs: ['خوا', 'خا', '≠', 'صدا', 'واژه'], mods: ['page'], deco: 'parchment', path: 'road', color: '#b45309',
       praise: ['آفرین ادیب!', 'عالی!', 'درست نوشتی!', 'باریکلا!'],
@@ -133,6 +144,8 @@
       '<span class="hk-pm-bloom" style="right:24%">✿</span><span class="hk-pm-bloom" style="right:52%;color:#7c3aed;animation-delay:-2s">❀</span><span class="hk-pm-bloom" style="left:22%;color:#ea580c;animation-delay:-4s">✿</span>',
     mahalle: '<span class="hk-pm-lamp" style="right:30%"></span><span class="hk-pm-lamp" style="right:63%;animation-delay:-1.4s"></span><span class="hk-pm-lamp" style="left:14%;animation-delay:-2.2s"></span>' +
       '<span class="hk-pm-house" style="right:7%"></span><span class="hk-pm-house" style="left:26%;transform:scale(.8);transform-origin:50% 100%"></span><span class="hk-pm-house" style="right:44%;transform:scale(.7);transform-origin:50% 100%"></span>',
+    story: '<span class="hk-pm-star" style="right:12%;top:14px">✦</span><span class="hk-pm-star" style="right:46%;top:8px;animation-delay:-1.2s">✧</span><span class="hk-pm-star" style="left:20%;top:18px;animation-delay:-2.3s">✦</span><span class="hk-pm-moon"></span>' +
+      '<span class="hk-pm-dome" style="right:8%"></span><span class="hk-pm-dome" style="left:30%;transform:scale(.75);transform-origin:50% 100%"></span><span class="hk-pm-minar" style="right:22%"></span>',
     parchment: '<span class="hk-pm-tile" style="right:22%">خوا</span><span class="hk-pm-tile" style="right:56%;animation-delay:-2s">خا</span><span class="hk-pm-tile" style="left:18%;animation-delay:-3.5s">صَد</span>'
   };
   var FALLBACK_SVG = '<circle cx="20" cy="20" r="15" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/><path d="M13 21l5 5 9-11" stroke="#b45309" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -281,6 +294,19 @@
     '.hk-pm-rider.t-page .pg{animation:hkPmPage 2.6s ease-in-out infinite}.hk-pm-rider.t-page .hk-mm-body{animation:hkPmBob 2.6s ease-in-out infinite}' +
     '.hk-pm-rider.moving.t-page .pg{animation-duration:.6s}.hk-pm-rider.moving.t-page .hk-pm-jump{animation:hkPmHop .3s ease-in-out infinite}' +
     '@keyframes hkPmPage{0%,35%{transform:scaleX(1)}65%,100%{transform:scaleX(-1)}}' +
+    '.hk-pm-rider .rug{transform-origin:20px 30px}.hk-pm-rider .bk{transform-origin:19.6px 26px}' +
+    '.hk-pm-rider.t-carpet .rug{animation:hkPmRug 1.6s ease-in-out infinite}.hk-pm-rider.t-carpet .bk{animation:hkPmBook 2.4s ease-in-out infinite}.hk-pm-rider.t-carpet .hk-mm-body{animation:hkPmBob 2.4s ease-in-out infinite}' +
+    '.hk-pm-rider.moving.t-carpet .rug{animation-duration:.45s}' +
+    '@keyframes hkPmRug{0%,100%{transform:skewX(0) scaleY(1)}50%{transform:skewX(-7deg) scaleY(.82)}}' +
+    '@keyframes hkPmBook{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}' +
+    '.hk-pm[data-deco="story"]{background:radial-gradient(1.6px 1.6px at 14% 30%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 36% 18%,#fde68a 50%,transparent 51%),radial-gradient(1.4px 1.4px at 64% 26%,#fff 50%,transparent 51%),linear-gradient(180deg,#c4b5fd 0,#ddd6fe 40%,#fde7c7 100%);border-color:rgba(109,40,217,.38)}' +
+    '.hk-pm[data-deco="story"] .hk-pm-glyph{color:#5b21b6;opacity:.34}' +
+    '.hk-pm-star{position:absolute;font-size:13px;line-height:1;color:#facc15;text-shadow:0 0 6px rgba(250,204,21,.8);animation:hkPmTwinkle 2.6s ease-in-out infinite}' +
+    '@keyframes hkPmTwinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}' +
+    '.hk-pm-moon{position:absolute;left:7%;top:10px;width:20px;height:20px;border-radius:50%;box-shadow:-5px 3px 0 0 #fef3c7;transform:rotate(-20deg)}' +
+    '.hk-pm-dome{position:absolute;bottom:0;width:38px;height:26px;background:linear-gradient(180deg,#0e7490,#155e75);border-radius:19px 19px 3px 3px;opacity:.55}' +
+    '.hk-pm-dome::before{content:"";position:absolute;left:50%;top:-8px;width:2px;height:9px;background:#facc15;transform:translateX(-50%)}' +
+    '.hk-pm-minar{position:absolute;bottom:0;width:8px;height:44px;background:linear-gradient(180deg,#facc15 0 8px,#0e7490 8px);border-radius:4px 4px 0 0;opacity:.5}' +
     /* ── واکنش کنارِ پاسخ: کلمهٔ تشویق و حلقهٔ رنگی؛ برای پاسخ نادرست فقط یک موجِ نرم ── */
     '.hk-pm-fx em{position:absolute;left:0;top:0;font-style:normal;font-weight:900;font-size:19px;font-family:inherit;line-height:1.6;white-space:nowrap;color:#fff;background:var(--c);padding:1px 14px 3px;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.2),inset 0 -3px 0 rgba(0,0,0,.15);border:2px solid #fff;animation:hkPmPraise 1.25s cubic-bezier(.3,1.5,.5,1) forwards}' +
     '@keyframes hkPmPraise{0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}18%{opacity:1;transform:translate(-50%,-150%) scale(1.12)}30%{transform:translate(-50%,-150%) scale(1)}78%{opacity:1;transform:translate(-50%,-175%)}100%{opacity:0;transform:translate(-50%,-215%) scale(.92)}}' +

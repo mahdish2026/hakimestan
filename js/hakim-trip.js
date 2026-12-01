@@ -147,6 +147,17 @@
         '<path d="M25 -34.6L30.6 -29.8M21.4 -30.2L27 -25.4" stroke="#7c2d12" stroke-width="1.3"/>' +
         '<path d="M0 0L1.4 -6.4L7.4 -1.6Z" fill="#1f2937"/><path d="M1.6 -1.6L12 -12.4" stroke="#78350f" stroke-width=".6"/>' +
         '<circle class="ht-nib-drop" cx="0" cy=".6" r="1.3" fill="#111827"/></g>'
+    },
+    /* قالیچهٔ پرنده (نمای کنار؛ نمی‌چرخد، موج برمی‌دارد؛ دو بچّه با کتاب باز رویش نشسته‌اند و منگوله‌ها تاب می‌خورند) */
+    carpet: {
+      name: 'قالیچهٔ پرنده', mode: 'magic', rotate: false, puff: 'letters', speed: 0.9, fly: true,
+      svg: '<g class="ht-carpet-b">' +
+        '<circle cx="-5" cy="-14.6" r="3.6" fill="#f2c9a0"/><path d="M-8.8 -14Q-9.6 -20 -5 -20Q-.6 -20 -1.2 -14Q-3 -17 -5 -17Q-7 -17 -8.8 -14Z" fill="#7c3aed"/><path d="M-9.4 -12L-9.6 -4H-.4L-.6 -12Q-5 -9 -9.4 -12Z" fill="#7c3aed"/>' +
+        '<circle cx="6" cy="-14.6" r="3.6" fill="#e8b48a"/><path d="M2.6 -16Q3 -19.6 6 -19.4Q9.4 -19.4 9.4 -16Q7.6 -17.4 6 -17.2Q4.4 -17.4 2.6 -16Z" fill="#3b2414"/><rect x="1.8" y="-11" width="8.4" height="7" rx="2" fill="#0d9488"/>' +
+        '<g class="ht-carpet-book"><path d="M-3.6 -8.4L.6 -10L4.8 -8.4V-5L.6 -6.6L-3.6 -5Z" fill="#fff" stroke="#b45309" stroke-width=".6"/></g>' +
+        '<g class="ht-carpet-rug"><path d="M-18 -3Q-9 -6 0 -3Q9 0 18 -3L19 2Q9 5 0 2Q-9 -1 -19 2Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width=".7"/>' +
+        '<path d="M-16 -1.6Q-8 -4 0 -1.4Q8 1.4 16 -1.4" stroke="#facc15" stroke-width="1.1" fill="none" stroke-dasharray="1.6 1.4"/><path d="M-6 -1.2l2 -1.4l2 1.4l-2 1.4Z M4 .4l2 -1.4l2 1.4l-2 1.4Z" fill="#1e3a8a"/>' +
+        '<path d="M-19 2l-2.4 2.6M-18.6 -.4l-2.6 1.6M19 2l2.4 2.6M18 -3l2.6 -.8" stroke="#facc15" stroke-width="1" stroke-linecap="round"/></g></g>'
     }
   };
 
@@ -225,10 +236,10 @@
       gain.connect(a.destination);
       const lp = a.createBiquadFilter();
       lp.type = 'lowpass';
-      lp.frequency.value = kind === 'air' || kind === 'space' ? 900 : 380;
+      lp.frequency.value = kind === 'air' || kind === 'space' || kind === 'magic' ? 900 : 380;
       lp.connect(gain);
       let src;
-      if (kind === 'air' || kind === 'space' || kind === 'sea') {
+      if (kind === 'air' || kind === 'space' || kind === 'sea' || kind === 'magic') {
         const len = a.sampleRate * 1.5, buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
         for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
         src = a.createBufferSource(); src.buffer = buf; src.loop = true;
@@ -573,6 +584,9 @@
       } else if (kind === 'ink') {
         fx('circle', { cx: R(x + (Math.random() - 0.5) * 1.6), cy: R(y + (Math.random() - 0.5) * 1.6), r: R(1.1 + Math.random() * 1.1) }, 'ht-p ht-p-ink', 2600);
         if (Math.random() < 0.18) fx('circle', { cx: R(x + (Math.random() - 0.5) * 9), cy: R(y + 3 + Math.random() * 5), r: R(0.5 + Math.random() * 0.7) }, 'ht-p ht-p-ink is-drop', 2600);
+      } else if (kind === 'letters') {
+        const e = fx('text', { x: R(x - Math.cos(r) * 22 + (Math.random() - 0.5) * 8), y: R(y + 4 + (Math.random() - 0.5) * 6), 'text-anchor': 'middle' }, 'ht-p ht-p-letter', 1700);
+        if (e) { e.textContent = 'ابپتجدرسشعفقکگلمنوهی'[Math.floor(Math.random() * 20)]; e.style.fill = ['#7c3aed', '#b91c1c', '#0f766e', '#b45309'][Math.floor(Math.random() * 4)]; e.style.setProperty('--dx', R(-Math.cos(r) * 10 + (Math.random() - 0.5) * 10) + 'px'); }
       } else if (kind === 'stars') {
         const cx = x - Math.cos(r) * 26 + (Math.random() - 0.5) * 8, cy = y - Math.sin(r) * 26 + (Math.random() - 0.5) * 8;
         const d = [[0, -4], [1, -1], [4, 0], [1, 1], [0, 4], [-1, 1], [-4, 0], [-1, -1]].map(([a, b], n) => (n ? 'L' : 'M') + R(cx + a) + ' ' + R(cy + b)).join('') + 'Z';

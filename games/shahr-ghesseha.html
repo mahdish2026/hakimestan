@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- hakim-csp:start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss: blob:; manifest-src 'self'; worker-src 'self' blob:">
+<!-- hakim-csp:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b21b6">
+<meta name="description" content="شهر قصه‌ها — سفری قصه‌محور با قالیچهٔ پرنده همراه کتاب فارسی پنجم دبستان: ستایش و ۱۷ درس در شش محلّه (هر محلّه یک فصل)، با قصهٔ مصوّر جاندار، درک مطلب، دانش زبانی، بیت‌سازی، تلهٔ امتحان و نشان.">
+<title>شهر قصه‌ها | همراه کتاب فارسی پنجم دبستان</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<!-- hakim-core:start -->
+<link rel="stylesheet" href="../css/a11y.css">
+<!-- hakim-core:end -->
+<link rel="stylesheet" href="shahr-ghesseha/style.css">
+<link rel="stylesheet" href="../css/hakim-worlds.css">
+<link rel="stylesheet" href="../css/hakim-cert.css">
+<link rel="stylesheet" href="../css/hakim-trip.css">
+<!-- hakim-meta:start -->
+<link rel="canonical" href="https://hakimistan.ir/games/shahr-ghesseha.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حکیمستان">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="شهر قصه‌ها | همراه کتاب فارسی پنجم دبستان">
+<meta property="og:description" content="شهر قصه‌ها — سفری قصه‌محور با قالیچهٔ پرنده همراه کتاب فارسی پنجم دبستان: ستایش و ۱۷ درس در شش محلّه (هر محلّه یک فصل)، با قصهٔ مصوّر جاندار، درک مطلب، دانش زبانی، بیت‌سازی، تلهٔ امتحان و نشان.">
+<meta property="og:url" content="https://hakimistan.ir/games/shahr-ghesseha.html">
+<meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="شهر قصه‌ها | همراه کتاب فارسی پنجم دبستان">
+<meta name="twitter:description" content="شهر قصه‌ها — سفری قصه‌محور با قالیچهٔ پرنده همراه کتاب فارسی پنجم دبستان: ستایش و ۱۷ درس در شش محلّه (هر محلّه یک فصل)، با قصهٔ مصوّر جاندار، درک مطلب، دانش زبانی، بیت‌سازی، تلهٔ امتحان و نشان.">
+<meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
+<!-- hakim-meta:end -->
+</head>
+<body data-world="ghesseha">
+<a class="skip-link" href="#main">پرش به محتوای بازی</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge" aria-hidden="true">📖</span>
+      <span class="brand-text">
+        <h1 style="margin:0;font-size:1.05rem;line-height:1.3;font-weight:900">شهر قصه‌ها</h1>
+        <small>فارسی پنجم، ستایش و ۱۷ درس — حکیمستان</small>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="ابزارها و ناوبری بازی">
+      <a class="top-link" href="../farsi.html">← مدرسهٔ فارسی</a>
+      <button type="button" id="homeNavBtn">🗺️ نقشه</button>
+      <button type="button" id="bookNavBtn">📒 دفترچه</button>
+      <button type="button" id="certNavBtn">🏆 گواهی‌نامه</button>
+      <button type="button" id="soundBtn" aria-pressed="false">🔇 صدا: خاموش</button>
+      <button type="button" id="themeBtn" aria-pressed="false">☾ شب</button>
+      <button type="button" id="helpBtn" aria-label="راهنمای شهر قصه‌ها">؟ راهنما</button>
+    </nav>
+  </div>
+</header>
+
+<div class="status-strip" role="region" aria-label="وضعیت امتیاز و ذخیره">
+  <div class="hud-pills">
+    <span class="hud-pill" id="hudStars">⭐ ۰ / ۵۴</span>
+    <span class="hud-pill" id="hudBadges">🏅 ۰ / ۱۸ نشان</span>
+    <span class="hud-pill" id="hudLessons">📚 ۰ / ۶ فصل کامل</span>
+  </div>
+  <span id="saveStatus" role="status">ذخیرهٔ خودکار روی این دستگاه فعال است</span>
+</div>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site-footer">
+  طراحی و توسعه: مهدی شریفیان — سامانهٔ آموزشی حکیمستان — بر پایهٔ کتاب «فارسی پنجم دبستان»
+  <p style="margin:6px 0 0"><a href="../index.html">بازگشت به لابی حکیمستان</a></p>
+</footer>
+
+<dialog id="helpDialog" aria-labelledby="helpDialogTitle">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+    <h2 id="helpDialogTitle" style="margin:0;font-size:1.15rem">راهنمای «شهر قصه‌ها»</h2>
+    <button type="button" id="closeHelpBtn" aria-label="بستن راهنما">✕</button>
+  </div>
+  <p>شهر شش محلّه دارد و هر محلّه یکی از فصل‌های کتاب فارسی پنجم است؛ هر درس کتاب یک <b>ایستگاه</b> است (ستایش و ۱۷ درس، به ترتیب کتاب). در هر ایستگاه: <b>📖 قصه</b> (قصهٔ درس با تصویرهای جاندار، جمله به جمله)، <b>💡 کشف</b> (کارت‌های برگشتنی درک مطلب و دانش زبانی)، <b>🎮 بازی‌ها</b> (بیت‌ساز، درست و نادرست، جای خالی، جفت‌ها، جعبه‌ها و ترتیب)، <b>🪤 تلهٔ امتحان</b> و در پایان <b>🏅 نشان</b>.</p>
+  <p>در <b>بیت‌ساز</b> مصراع اوّل شعر را می‌بینی و مصراع دوم را با کاشی‌های واژه می‌سازی؛ یکی دو کاشی اضافه هم هست، پس با دقّت بخوان. اشتباه کردن اشکالی ندارد؛ هر بار توضیح می‌گیری و دوباره امتحان می‌کنی. در «📒 دفترچه» خلاصهٔ نکته‌ها و سؤال‌های تله را برای مرور و چاپ داری. پیشرفتت روی همین دستگاه ذخیره می‌شود.</p>
+</dialog>
+
+<script src="../hakim-core.js"></script>
+<script src="../js/hakim-companion.js"></script>
+<script src="../js/hakim-worlds.js"></script>
+<script src="../js/hakim-logo.js"></script>
+<script src="../js/hakim-cert.js"></script>
+<script src="shahr-ghesseha/data.js"></script>
+<script src="shahr-ghesseha/art.js"></script>
+<script src="../js/hakim-play-motion.js"></script>
+<script src="../js/hakim-trip.js"></script>
+<script src="shahr-ghesseha/trip.js"></script>
+<script src="shahr-ghesseha/app.js"></script>
+<!-- hakim-core:start -->
+<script src="../js/hakim-read-aloud.js" defer></script>
+<script src="../js/hakim-security.js" defer></script>
+<script src="../js/hakim-a11y.js" defer></script>
+<script src="../js/hakim-sw-register.js" defer></script>
+<script src="../js/hakim-visit.js" defer></script>
+<!-- hakim-core:end -->
+</body>
+</html>

@@ -1,0 +1,726 @@
+/* شهر قصه‌ها — همراه کتاب فارسی پنجم دبستان (۱۷ درس در شش محلّه) */
+@font-face { font-family: 'Vazirmatn'; src: url('../../assets/fonts/vazirmatn-100-900.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'GhLalezar'; src: url('../../assets/fonts/lalezar-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+:root {
+  --bg: #f5f3ff; --bg-2: #fff7ed; --surface: #fffefc; --surface-soft: #f7f4ff; --ink: #1f1538; --muted: #554a6e; --line: #e4dcf7;
+  --primary: #6d28d9; --primary-2: #5b21b6; --primary-soft: #ede9fe; --on-primary: #fff;
+  --lapis: #1d4ed8; --lapis-soft: #e0ebff; --gold: #e0a92b; --gold-ink: #2a1c00; --gold-soft: #fff4d6; --rose: #be185d;
+  --ok: #166534; --ok-soft: #e3f6ea; --coral: #b91c1c; --coral-soft: #fdecec; --paper: #fffaf3;
+  --shadow: 0 12px 30px rgba(60, 30, 120, .10); --radius: 18px;
+  --gh-out: cubic-bezier(.22, 1, .36, 1); --gh-spring: cubic-bezier(.34, 1.56, .64, 1); --gh-io: cubic-bezier(.65, 0, .35, 1);
+  color-scheme: light;
+}
+html[data-theme="night"] {
+  --bg: #140f2b; --bg-2: #0f172a; --surface: #1f1840; --surface-soft: #28204f; --ink: #f1edff; --muted: #c4bce0; --line: #3d3470;
+  --primary: #c4b5fd; --primary-2: #ddd6fe; --primary-soft: #35286a; --lapis: #93c5fd; --lapis-soft: #1e2a4a; --gold-soft: #3d3016;
+  --ok: #86efac; --ok-soft: #173826; --coral: #fca5a5; --coral-soft: #3f1b1f; --paper: #2b1f37;
+  --shadow: 0 12px 30px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; }
+body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; color: var(--ink); line-height: 1.9; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip;
+  background: radial-gradient(1200px 500px at 85% -10%, #ede9fe 0, transparent 60%), radial-gradient(900px 500px at 0% 0%, #fef3c7 0, transparent 60%), linear-gradient(180deg, var(--bg), var(--bg-2)); background-attachment: fixed; }
+html[data-theme="night"] body { background: radial-gradient(1000px 500px at 85% -10%, #2e1065 0, transparent 60%), radial-gradient(900px 500px at 0% 0%, #172554 0, transparent 60%), linear-gradient(180deg, var(--bg), var(--bg-2)); background-attachment: fixed; }
+.skip-link { position: absolute; top: -100px; right: 12px; z-index: 200; background: var(--primary); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 800; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 800; transition: transform .15s ease, border-color .15s ease, background .15s ease; }
+button:hover:not(:disabled) { border-color: var(--primary); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button.ok:disabled { opacity: 1; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--lapis); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-2); }
+.btn-primary { background: linear-gradient(180deg, #7c3aed, #5b21b6); border-color: #5b21b6; color: #fff; box-shadow: 0 6px 16px rgba(91, 33, 182, .28); }
+.btn-gold { background: linear-gradient(180deg, #f5c75a, var(--gold)); border-color: #b9861f; color: var(--gold-ink); }
+.btn-soft { background: var(--primary-soft); border-color: transparent; color: var(--primary-2); }
+
+.topbar { background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
+.topbar-inner { max-width: 1160px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-badge { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, #7c3aed, #0f766e); color: #fff; display: grid; place-items: center; font-size: 1.3rem; box-shadow: var(--shadow); }
+.brand-text small { display: block; color: var(--muted); font-size: .78rem; line-height: 1.4; }
+.top-nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.top-nav button, .top-link { min-height: 40px; padding: 6px 11px; font-size: .86rem; }
+.top-link { display: inline-flex; align-items: center; border-radius: 12px; border: 1px solid var(--line); text-decoration: none; color: var(--primary-2); font-weight: 800; background: var(--surface); }
+.status-strip { max-width: 1160px; width: 100%; margin: 12px auto 0; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .86rem; color: var(--muted); }
+.hud-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.hud-pill { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-weight: 800; color: var(--ink); }
+main { max-width: 1160px; width: 100%; margin: 0 auto; padding: 16px; flex: 1; }
+main:focus { outline: none; }
+.site-footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 18px 16px 90px; }
+dialog { border: 1px solid var(--line); border-radius: 20px; max-width: 560px; width: calc(100% - 32px); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(20, 10, 50, .45); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.eyebrow { margin: 0; color: var(--primary); font-weight: 900; font-size: .82rem; }
+h2, h3, h4 { line-height: 1.5; }
+.muted { color: var(--muted); }
+.gh-small { font-size: .84rem; margin: 6px 0 0; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.spacer { flex: 1; }
+.gh-ask { font-size: 1.04rem; margin: 6px 0 12px; }
+.gh-qq { font-weight: 900; font-size: 1.08rem; margin: 6px 0 10px; }
+.gh-prog { margin: 0 0 6px; color: var(--muted); font-weight: 800; font-size: .86rem; }
+.gh-count { display: inline-block; background: var(--gold-soft); color: #7a5200; border-radius: 999px; padding: 0 10px; font-weight: 900; font-size: .85rem; }
+html[data-theme="night"] .gh-count { color: #fde68a; }
+.print-only { display: none; }
+.q-feedback { margin-top: 10px; border-radius: 14px; padding: 10px 14px; font-weight: 700; display: none; }
+.q-feedback.show { display: block; animation: ghPop .3s ease; }
+.q-feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent); }
+.q-feedback.err { background: var(--coral-soft); color: var(--coral); border: 1px solid color-mix(in srgb, var(--coral) 35%, transparent); }
+.q-feedback.info { background: var(--lapis-soft); color: var(--lapis); border: 1px solid color-mix(in srgb, var(--lapis) 35%, transparent); }
+@keyframes ghPop { 50% { transform: scale(1.03); } }
+.shake { animation: ghShake .45s ease; }
+@keyframes ghShake { 0% { transform: none; } 15% { transform: translateX(-7px) rotate(-.6deg); } 32% { transform: translateX(6px) rotate(.5deg); } 50% { transform: translateX(-4px); } 68% { transform: translateX(2.5px); } 84% { transform: translateX(-1px); } 100% { transform: none; } }
+#main > section, #main > .gh-lhead { animation: ghRise .55s var(--gh-out) both; }
+#main > section:nth-of-type(2) { animation-delay: .06s; }
+#main > section:nth-of-type(3) { animation-delay: .12s; }
+@keyframes ghRise { from { opacity: 0; transform: translateY(16px); } }
+.gh-emo { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-size: .9em; display: inline-block; animation: ghRide 2.6s ease-in-out infinite; }
+@keyframes ghRide { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-8px) translateY(-2px); } }
+
+/* ───── خانه ───── */
+.gh-hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; margin-bottom: 16px; }
+.gh-hero-copy { display: flex; flex-direction: column; justify-content: center; }
+.gh-hero-copy h2 { margin: 4px 0 8px; font-family: 'GhLalezar', 'Vazirmatn', sans-serif; font-weight: 400; font-size: clamp(1.5rem, 3.4vw, 2.2rem); color: var(--primary-2); }
+.gh-hero-copy p { margin: 0 0 12px; color: var(--muted); }
+.gh-hero-art { position: relative; border-radius: var(--radius); overflow: hidden; min-height: 270px; box-shadow: var(--shadow); }
+.gh-hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gh-hakim { position: absolute; left: 14px; bottom: 14px; width: 78px; height: 78px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .3)); animation: ghBob 3.2s ease-in-out infinite; }
+@keyframes ghBob { 50% { transform: translateY(-6px); } }
+.gh-lessons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.gh-lesson { display: flex; gap: 10px; align-items: center; text-align: start; padding: 12px; border-radius: 16px; background: var(--surface); border: 2px solid color-mix(in srgb, var(--c) 30%, transparent); box-shadow: var(--shadow); min-height: 96px; position: relative; overflow: hidden; }
+.gh-lesson::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--c); }
+.gh-lesson:hover:not(:disabled) { border-color: var(--c); transform: translateY(-3px); }
+.gh-lesson-ic { font-size: 1.7rem; width: 50px; height: 50px; flex: none; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+.gh-lesson-tx { display: flex; flex-direction: column; line-height: 1.5; min-width: 0; }
+.gh-lesson-tx small { color: var(--c); font-weight: 900; }
+html[data-theme="night"] .gh-lesson-tx small { color: color-mix(in srgb, var(--c) 45%, #fff); }
+.gh-lesson-tx b { font-size: .92rem; }
+.gh-lesson-dots { display: flex; gap: 5px; margin-top: 4px; }
+.gh-lesson-dots i { width: 24px; height: 24px; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--c) 45%, transparent); font-style: normal; font-size: .8rem; display: grid; place-items: center; }
+.gh-lesson-dots i.on { border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 16%, var(--surface)); animation: ghPop .5s ease; }
+.gh-lesson.full { background: linear-gradient(135deg, color-mix(in srgb, var(--c) 12%, var(--surface)), var(--surface)); }
+.gh-shelf { margin: 16px 0; }
+.gh-slots { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+.gh-slots li { aspect-ratio: 1; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--c) 45%, transparent); display: grid; place-items: center; font-size: 1.15rem; font-weight: 900; color: color-mix(in srgb, var(--c) 62%, #000); background: var(--surface-soft); }
+html[data-theme="night"] .gh-slots li { color: color-mix(in srgb, var(--c) 45%, #fff); }
+.gh-slots li.on { position: relative; overflow: hidden; border: 3px solid var(--c); background: radial-gradient(circle at 35% 30%, #fffbe6, #fde68a); animation: ghPop .5s ease; }
+.gh-slots li.on::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .75) 50%, transparent 65%); transform: translateX(-120%); animation: ghShineSlot 4.5s ease-in-out infinite; }
+.gh-slots li.on:nth-child(2n)::after { animation-delay: 1.5s; }
+.gh-slots li.on:nth-child(3n)::after { animation-delay: 3s; }
+@keyframes ghShineSlot { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+/* ───── سر ایستگاه ───── */
+.gh-lhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 58%, #000)); color: #fff; border-radius: var(--radius); padding: 12px 16px; margin-bottom: 10px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.gh-lhead::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 12% 120%, rgba(255, 255, 255, .22), transparent 40%), radial-gradient(circle at 90% -30%, rgba(255, 255, 255, .18), transparent 40%); pointer-events: none; }
+.gh-lhead h2 { margin: 0; font-family: 'GhLalezar', 'Vazirmatn', sans-serif; font-weight: 400; font-size: clamp(1.3rem, 3vw, 1.8rem); }
+.gh-lhead .eyebrow { color: #fff; opacity: .95; }
+.gh-lic { font-size: 2.1rem; width: 58px; height: 58px; display: grid; place-items: center; background: rgba(255, 255, 255, .2); border-radius: 16px; animation: ghBob 3s ease-in-out infinite; }
+.gh-place { margin-inline-start: auto; background: rgba(255, 255, 255, .22); border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: .86rem; }
+
+/* ───── ماجرا ───── */
+.gh-sbar { height: 6px; border-radius: 99px; background: var(--line); margin: 0 0 12px; overflow: hidden; }
+.gh-sbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f59e0b, #7c3aed, #0d9488); transition: width .6s var(--gh-out); }
+.gh-stage { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; align-items: stretch; }
+.gh-slide { margin: 0; }
+.gh-art { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #e0f2fe; box-shadow: inset 0 0 0 1px var(--line); }
+.gh-art > svg { width: 100%; height: 100%; display: block; animation: ghArtIn .7s var(--gh-out) both, ghKB 18s .7s ease-in-out infinite alternate; transform-origin: 50% 62%; }
+@keyframes ghArtIn { from { opacity: 0; transform: scale(1.05); filter: blur(4px); } }
+@keyframes ghKB { from { transform: scale(1); } to { transform: scale(1.06) translateY(-1%); } }
+.gh-art::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(20, 20, 40, .16)); }
+.gh-chat { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; padding: 4px; scroll-behavior: smooth; }
+.gh-bub { display: flex; gap: 8px; align-items: flex-end; animation: ghBubIn .45s var(--gh-spring) both; opacity: .72; transition: opacity .3s; }
+.gh-bub.cur { opacity: 1; }
+.gh-bub.r { flex-direction: row-reverse; }
+@keyframes ghBubIn { from { opacity: 0; transform: translateY(14px) scale(.92); } }
+.gh-ava { width: 46px; height: 46px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--c) 18%, #fff); border: 2px solid var(--c); overflow: hidden; display: grid; place-items: center; }
+.gh-ava svg { width: 52px; height: 52px; margin-top: 6px; }
+.gh-bub-in { background: var(--paper); border: 2px solid color-mix(in srgb, var(--c) 40%, transparent); border-radius: 16px; padding: 6px 12px; position: relative; max-width: 100%; }
+.gh-bub.l .gh-bub-in { border-end-start-radius: 4px; }
+.gh-bub.r .gh-bub-in { border-end-end-radius: 4px; }
+.gh-bub.cur .gh-bub-in { border-color: var(--c); box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 25%, transparent); }
+.gh-bub-in b { color: color-mix(in srgb, var(--c) 62%, #000); font-size: .84rem; }
+html[data-theme="night"] .gh-bub-in b { color: color-mix(in srgb, var(--c) 45%, #fff); }
+.gh-bub-in p { margin: 0; font-size: 1.04rem; line-height: 2; }
+.gh-w { display: inline-block; animation: ghWord .45s var(--gh-out) both; animation-delay: var(--d, 0s); }
+@keyframes ghWord { from { opacity: 0; transform: translateY(.4em); filter: blur(2px); } }
+.gh-slidenav { margin-top: 12px; }
+.gh-dots { display: flex; gap: 6px; align-items: center; margin-inline: auto; }
+.gh-dots button { width: 14px; height: 14px; min-height: 0; padding: 0; border-radius: 50%; background: var(--line); border: 0; }
+.gh-dots button[aria-current="true"] { background: var(--primary); width: 30px; border-radius: 8px; }
+
+/* ───── کشف ───── */
+.gh-flips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; perspective: 1200px; }
+.gh-flip { position: relative; min-height: 150px; padding: 0; border: 0; background: none; transform-style: preserve-3d; transition: transform .7s var(--gh-spring); animation: ghFlipIn .5s var(--gh-out) both; animation-delay: calc(.1s + var(--i) * .08s); }
+@keyframes ghFlipIn { from { opacity: 0; transform: translateY(16px) rotateX(20deg); } }
+.gh-flip.open { transform: rotateY(180deg); animation: none; }
+.gh-fface { position: absolute; inset: 0; border-radius: 16px; padding: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; text-align: center; box-shadow: var(--shadow); }
+.gh-fface.front { background: linear-gradient(135deg, #7c3aed, #4338ca); color: #fff; border: 3px solid rgba(255, 255, 255, .5); }
+.gh-fface.front .ic { font-size: 2.2rem; line-height: 1.2; animation: ghBob 2.6s ease-in-out infinite; }
+.gh-fface.front b { font-size: 1.05rem; }
+.gh-fface.front small { opacity: .9; font-weight: 700; }
+.gh-fface.back { transform: rotateY(180deg); background: var(--paper); border: 2px solid var(--primary); color: var(--ink); align-items: stretch; text-align: start; justify-content: flex-start; font-weight: 600; line-height: 1.95; }
+.gh-fface.back b { color: var(--primary-2); }
+.gh-flip:not(.open):hover .gh-fface.front { filter: brightness(1.08); }
+.gh-flip:nth-child(4n+2) .gh-fface.front { background: linear-gradient(135deg, #2563eb, #0d9488); }
+.gh-flip:nth-child(4n+3) .gh-fface.front { background: linear-gradient(135deg, #c2410c, #9d174d); }
+.gh-flip:nth-child(4n+4) .gh-fface.front { background: linear-gradient(135deg, #16a34a, #2563eb); }
+.gh-note { display: none; gap: 10px; align-items: flex-start; margin-top: 14px; background: var(--gold-soft); border: 1px dashed #d9a520; border-radius: 14px; padding: 10px 14px; font-weight: 700; }
+.gh-note.show { display: flex; animation: ghPop .5s ease; }
+.gh-note p { margin: 0; }
+.gh-note span { font-size: 1.3rem; }
+
+/* ───── بازی ───── */
+.gh-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.gh-tabs button { min-height: 38px; padding: 4px 12px; font-size: .86rem; }
+.gh-tabs button[aria-current="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+html[data-theme="night"] .gh-tabs button[aria-current="true"] { color: #2a1530; }
+.gh-tabs button.done:not([aria-current="true"]) { background: var(--ok-soft); }
+.gh-gtitle { margin: 6px 0 0; font-family: 'GhLalezar', 'Vazirmatn', sans-serif; font-weight: 400; font-size: 1.45rem; color: var(--primary-2); }
+.gh-done { margin-top: 14px; text-align: center; background: var(--ok-soft); color: var(--ok); border-radius: 14px; padding: 10px; font-weight: 900; font-size: 1.1rem; animation: ghJoy .6s var(--gh-spring); }
+.gh-done small { display: block; font-weight: 700; font-size: .85rem; }
+@keyframes ghJoy { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.05); } }
+.gh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gh-chip { border-radius: 999px; padding: 8px 16px; background: var(--surface); border: 2px solid var(--line); line-height: 1.7; animation: ghChipIn .45s var(--gh-out) both; animation-delay: calc(.1s + var(--i, 0) * .05s); transition: transform .25s var(--gh-spring), background .2s, opacity .3s; }
+@keyframes ghChipIn { from { opacity: 0; transform: translateY(10px) scale(.9); } }
+.gh-chip:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, .08); }
+.gh-chip.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); animation: ghJoy .5s var(--gh-spring); }
+.gh-chip.no { background: var(--coral-soft); border-color: var(--coral); color: var(--coral); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.gh-chip.gone { opacity: .25; transform: scale(.9); }
+
+/* حلقه‌ها */
+.gh-rings { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 18px; align-items: center; }
+.gh-ringsvg { width: 100%; height: auto; display: block; }
+.gh-ring { transition: stroke .6s ease, stroke-opacity .6s ease; }
+.gh-ring:not(.on) { stroke: var(--line); stroke-dasharray: 6 6; stroke-opacity: .9; }
+.gh-ring.on { animation: ghRingOn .7s var(--gh-spring); transform-origin: 0 0; }
+@keyframes ghRingOn { 0% { transform: scale(.85); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.gh-ring-lab { opacity: 0; transition: opacity .5s .2s; paint-order: stroke; stroke: rgba(0, 0, 0, .25); stroke-width: 2px; }
+.gh-ring-lab.on { opacity: 1; }
+.gh-ring-center { animation: ghHeart 2.4s ease-in-out infinite; transform-origin: 0 0; }
+@keyframes ghHeart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+/* پیدا کن */
+.gh-pickart { max-width: 520px; margin: 0 auto 10px; border-radius: 16px; overflow: hidden; }
+.gh-pickart svg { width: 100%; height: auto; display: block; }
+.gh-slot { transition: transform .8s var(--gh-spring), opacity .6s ease; }
+.st-gift .lid { transition: transform .7s var(--gh-spring); transform-box: fill-box; transform-origin: 0 100%; }
+.st-gift .on .lid { transform: translate(-10px, -26px) rotate(-28deg); }
+.st-gift .prize { opacity: 0; transform: translateY(30px) scale(.3); transition: transform .8s var(--gh-spring) .15s, opacity .4s .15s; transform-box: fill-box; transform-origin: 50% 100%; }
+.st-gift .on .prize { opacity: 1; transform: none; }
+.st-gift .on .prize path { animation: ghHeart 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.gh-cloudslot { transition: transform 1.1s var(--gh-out), opacity 1s ease; }
+.gh-cloudslot.on { transform: translateX(var(--cx)); opacity: 0; }
+.st-sun .m-happy { opacity: 0; transition: opacity .5s; }
+.st-sun.all .m-happy { opacity: 1; }
+.st-sun.all .m-sad { opacity: 0; }
+.st-sun .gh-sunrays { transform-origin: 0 0; }
+.st-sun.all .gh-sunrays { animation: ghSpin 12s linear infinite; }
+.st-lantern .body { fill: #57534e; transition: fill .6s; }
+.st-lantern .flame { fill: #78716c; transition: fill .6s; }
+.st-lantern .glow { opacity: 0; transition: opacity .6s; }
+.st-lantern .on .body { fill: #f97316; }
+.st-lantern .on .flame { fill: #fef08a; animation: ghFlicker 1.4s ease-in-out infinite; }
+.st-lantern .on .glow { opacity: .28; }
+.st-lantern .on { animation: ghLanternSwing 2.4s ease-in-out infinite alternate; transform-origin: 0 0; }
+@keyframes ghFlicker { 0%, 100% { opacity: 1; } 40% { opacity: .75; } 60% { opacity: .95; } }
+@keyframes ghLanternSwing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.st-bloom .petals { transform: scale(0); transition: transform .9s var(--gh-spring); transform-origin: 0 0; }
+.st-bloom .core { opacity: 0; transition: opacity .4s .3s; }
+.st-bloom .on .petals { transform: scale(1); }
+.st-bloom .on .core { opacity: 1; }
+.st-bloom .on .bud { opacity: 0; }
+.st-bloom .on { animation: ghSwayF 3s ease-in-out infinite alternate; transform-origin: 0 0; }
+@keyframes ghSwayF { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.gh-box { transform: translateY(-90px); opacity: 0; }
+.gh-box.on { transform: none; opacity: 1; transition: transform .7s cubic-bezier(.5, 1.6, .6, 1), opacity .2s; }
+.st-truck.all .gh-truck { animation: ghTruck 2.4s ease-in-out infinite alternate; }
+.st-truck .gh-wheel { transform-origin: 0 0; }
+.st-truck.all .gh-wheel { animation: ghSpin .6s linear infinite; }
+@keyframes ghTruck { from { transform: translateX(10px); } to { transform: translateX(-28px); } }
+.gh-piece { transform: translate(var(--px), var(--py)) rotate(var(--pr)); opacity: .3; transition: transform .8s var(--gh-spring), opacity .4s; }
+.gh-piece.on { transform: none; opacity: 1; }
+.gh-pzword { opacity: 0; transition: opacity .6s .5s; paint-order: stroke; stroke: rgba(0, 0, 0, .3); stroke-width: 3px; }
+.st-puzzle.all .gh-pzword { opacity: 1; animation: ghHeart 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.st-sun, .st-lantern, .st-truck { box-shadow: inset 0 0 0 1px var(--line); }
+
+/* جعبه‌ها */
+.gh-sort { display: grid; gap: 14px; }
+.gh-deck { position: relative; min-height: 130px; display: grid; place-items: center; }
+.gh-left { position: absolute; top: -4px; inset-inline-start: 0; font-size: .8rem; font-weight: 800; color: var(--muted); }
+.gh-card { width: min(100%, 520px); min-height: 110px; padding: 14px 18px; border-radius: 18px; background: var(--paper); border: 2px solid var(--primary); box-shadow: 0 10px 0 -4px color-mix(in srgb, var(--primary) 30%, transparent), 0 14px 28px rgba(0, 0, 0, .12); display: flex; gap: 12px; align-items: center; font-size: 1.08rem; font-weight: 700; position: relative; }
+.gh-card p { margin: 0; line-height: 2; }
+.gh-card.in { animation: ghCardIn .5s var(--gh-spring) both; }
+@keyframes ghCardIn { from { opacity: 0; transform: translateY(-30px) rotate(-4deg) scale(.9); } }
+.gh-card.fly { transition: transform .48s cubic-bezier(.5, -0.2, .7, 1), opacity .48s; transform: translate(var(--tx), var(--ty)) scale(.25) rotate(8deg); opacity: 0; }
+.gh-card.empty { justify-content: center; border-style: dashed; box-shadow: none; }
+.gh-who svg { width: 96px; height: 48px; display: block; }
+.gh-sort.cards .gh-card { min-height: 128px; }
+.gh-bins { display: grid; gap: 10px; grid-template-columns: repeat(var(--n, 3), 1fr); }
+.gh-bins.b2 { --n: 2; } .gh-bins.b3 { --n: 3; } .gh-bins.b4 { --n: 4; }
+.gh-bin { position: relative; min-height: 110px; padding: 10px 8px 22px; border-radius: 16px 16px 22px 22px; border: 3px solid var(--c); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 10%, var(--surface)), color-mix(in srgb, var(--c) 22%, var(--surface))); display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.5; }
+.gh-bin .ic { font-size: 1.7rem; }
+.gh-bin b { font-size: .92rem; }
+.gh-bin .n { position: absolute; top: -10px; inset-inline-end: -8px; min-width: 28px; height: 28px; border-radius: 99px; background: var(--c); color: #fff; display: grid; place-items: center; font-size: .85rem; }
+.gh-bin .stack { position: absolute; bottom: 6px; display: flex; gap: 3px; }
+.gh-bin .stack i { width: 14px; height: 9px; border-radius: 2px; background: var(--c); opacity: .7; animation: ghJoy .4s var(--gh-spring); }
+.gh-bin.got { animation: ghGot .5s var(--gh-spring); }
+@keyframes ghGot { 30% { transform: scale(1.08) translateY(-4px); } }
+.gh-bin.no { animation: ghShake .45s ease; border-color: var(--coral); }
+.gh-review summary { cursor: pointer; font-weight: 800; }
+.gh-review > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
+.gh-rbin { border-inline-start: 5px solid var(--c); background: var(--surface-soft); border-radius: 10px; padding: 6px 10px; }
+.gh-rbin ul { margin: 4px 0 0; padding-inline-start: 18px; font-size: .9rem; }
+
+/* موقعیت‌ها */
+.gh-choose { display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px; align-items: start; }
+.gh-opts { display: grid; gap: 8px; }
+.gh-opt { text-align: start; font-weight: 700; padding: 12px 14px; border-radius: 14px; background: var(--surface); line-height: 1.8; animation: ghOptIn .5s var(--gh-out) both; animation-delay: calc(.12s + var(--i, 0) * .07s); transition: transform .25s var(--gh-spring), box-shadow .2s ease, background .2s ease; }
+@keyframes ghOptIn { from { opacity: 0; transform: translateX(-14px); } }
+.gh-opt:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, .08); }
+.gh-opt.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); animation: ghJoy .6s var(--gh-spring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+.gh-opt.no { background: var(--coral-soft); border-color: var(--coral); color: var(--coral); }
+.gh-opt:disabled:not(.ok):not(.no) { opacity: .5; }
+.gh-optn { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft); color: var(--primary-2); font-weight: 900; margin-inline-end: 4px; }
+.gh-qnext { margin-top: 10px; }
+
+/* چهره‌ها */
+.gh-faces { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: center; }
+.gh-bigwrap { text-align: center; }
+.gh-big { width: 200px; height: 200px; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle, #fff7ed, #fde68a); box-shadow: inset 0 0 0 4px #fbbf24, 0 10px 24px rgba(0, 0, 0, .12); display: grid; place-items: center; }
+.gh-big.pop { animation: ghFaceIn .6s var(--gh-spring); }
+@keyframes ghFaceIn { from { transform: scale(.4) rotate(-14deg); opacity: 0; } }
+.gh-bigface { width: 92%; height: 92%; }
+.gh-allfaces { font-size: 5rem; }
+.gh-flabels .gh-chip { font-size: 1.04rem; padding: 10px 18px; }
+.gh-gal { grid-column: 1 / -1; list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.gh-gal li { width: 86px; text-align: center; font-weight: 800; font-size: .85rem; animation: ghJoy .5s var(--gh-spring); }
+.gh-gal svg { width: 70px; height: 70px; display: block; margin: 0 auto; }
+
+/* ترتیب */
+.gh-built { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 60px; padding: 12px; border-radius: 16px; background: var(--paper); border: 2px dashed var(--line); margin-bottom: 12px; font-size: 1.06rem; }
+.gh-order:not(.lead) .gh-built { flex-direction: column; align-items: stretch; }
+.gh-lead { font-weight: 900; color: var(--primary-2); }
+.gh-oslot { min-width: 60px; min-height: 36px; padding: 4px 12px; border-radius: 12px; border: 2px dashed var(--line); color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
+.gh-oslot i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--line); font-weight: 900; font-size: .85rem; flex: none; }
+.gh-oslot.on { border-style: solid; border-color: var(--primary); background: var(--primary-soft); color: var(--ink); font-weight: 800; animation: ghJoy .45s var(--gh-spring); }
+.gh-oslot.on i { background: var(--primary); color: #fff; }
+.gh-built.all { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+
+/* جفت‌ها */
+.gh-match { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 10px; align-items: center; }
+.gh-mcol { display: grid; gap: 8px; }
+.gh-mmid { text-align: center; font-size: 1.6rem; color: var(--primary); animation: ghBob 2s ease-in-out infinite; }
+.gh-mbtn { text-align: start; display: flex; gap: 8px; align-items: center; line-height: 1.7; border-width: 2px; position: relative; }
+.gh-mbtn .ic { font-size: 1.4rem; }
+.gh-mbtn.sel { border-color: var(--primary); background: var(--primary-soft); transform: scale(1.03); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent); }
+.gh-mbtn.ok { border-color: var(--mc); background: color-mix(in srgb, var(--mc) 12%, var(--surface)); animation: ghJoy .5s var(--gh-spring); }
+.gh-mbtn .mk { width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--mc); color: #fff; display: grid; place-items: center; font-size: .85rem; }
+
+/* انتخابات */
+.gh-vote { display: grid; gap: 14px; }
+.gh-ballot { justify-self: center; text-align: center; width: 150px; }
+.gh-ballot svg { width: 100%; height: auto; display: block; }
+.gh-ballot b { font-size: .86rem; color: var(--muted); }
+.gh-ballot.got svg { animation: ghGot .5s var(--gh-spring); }
+.gh-cands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gh-cand { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 6px; animation: ghRise .5s var(--gh-out) both; animation-delay: calc(var(--i) * .1s); transition: opacity .4s, transform .4s var(--gh-spring), border-color .3s; }
+.gh-poster { border-radius: 12px; overflow: hidden; aspect-ratio: 180 / 196; }
+.gh-poster svg { width: 100%; height: 100%; display: block; }
+.gh-cand h4 { margin: 0; font-family: 'GhLalezar', 'Vazirmatn', sans-serif; font-weight: 400; font-size: 1.3rem; text-align: center; }
+.gh-cand ul { margin: 0; padding-inline-start: 18px; font-size: .9rem; flex: 1; }
+.gh-cand.win { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(224, 169, 43, .3), var(--shadow); transform: translateY(-4px); }
+.gh-cand.lose { opacity: .62; }
+.gh-why { margin: 0; font-weight: 700; font-size: .88rem; }
+.gh-paper { position: fixed; z-index: 90; font-size: 1.6rem; pointer-events: none; transform: translate(-50%, -50%); animation: ghPaper .9s cubic-bezier(.4, 0, .4, 1) forwards; }
+@keyframes ghPaper { 0% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 55% { transform: translate(calc(-50% + var(--tx) * .6), calc(-50% + var(--ty) * .6 - 50px)) rotate(-20deg) scale(1.2); } 100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(.4); opacity: 0; } }
+
+/* تلهٔ امتحان */
+.gh-traphead { display: grid; grid-template-columns: 1fr 260px; gap: 14px; align-items: center; }
+.gh-trapart svg { width: 100%; height: auto; display: block; }
+.gh-trapart .gh-bar { transform-box: fill-box; transform-origin: 0 100%; transition: transform .12s ease-in; }
+.gh-trapart.snap .gh-bar { transform: scaleY(-.2); }
+.gh-trapart.snap .gh-mouse { animation: ghMouseJump .6s ease; }
+@keyframes ghMouseJump { 0%, 100% { transform: none; } 30% { transform: translate(-16px, -18px) rotate(-12deg); } 60% { transform: translate(-22px, 0); } }
+.gh-mouse { animation: ghMouseSniff 2.4s ease-in-out infinite; }
+@keyframes ghMouseSniff { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+.gh-trapart.safe .gh-mouse { animation: ghMouseRun 1.6s ease-in-out forwards; }
+@keyframes ghMouseRun { 0% { transform: translateX(0); } 45% { transform: translateX(118px); } 55% { transform: translateX(118px) translateY(-6px); } 100% { transform: translateX(0); } }
+.gh-trapart.safe .gh-cheese { animation: ghCheese 1.6s ease-in-out forwards; }
+@keyframes ghCheese { 0%, 45% { transform: none; opacity: 1; } 100% { transform: translateX(-118px); opacity: 1; } }
+
+/* نشان */
+.gh-badgegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.gh-badge { text-align: center; }
+.gh-medal { position: relative; width: 150px; height: 186px; margin: 0 auto; filter: grayscale(.85) opacity(.55); transition: filter .6s; }
+.gh-medal svg { width: 100%; height: 100%; display: block; }
+.gh-medal .i { position: absolute; left: 50%; top: 64%; transform: translate(-50%, -50%); font-size: 3rem; line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; color: #92400e; font-weight: 900; }
+.gh-medal.on { filter: none; animation: ghMedal 1.2s var(--gh-spring); }
+.gh-medal.on .i { animation: ghMedalI 3s ease-in-out infinite; }
+@keyframes ghMedal { 0% { transform: translateY(-60px) rotate(-30deg) scale(.5); } 60% { transform: translateY(6px) rotate(6deg) scale(1.05); } 100% { transform: none; } }
+@keyframes ghMedalI { 0%, 100% { transform: translate(-50%, -50%) rotate(-6deg); } 50% { transform: translate(-50%, -54%) rotate(6deg); } }
+.gh-medal .shine { position: absolute; inset: 30% 10% 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
+.gh-medal.on .shine::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .8) 50%, transparent 65%); transform: translateX(-120%); animation: ghShineSlot 3.6s 1s ease-in-out infinite; }
+.gh-bname { font-weight: 800; }
+.gh-score { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.gh-score li { display: flex; justify-content: space-between; gap: 8px; background: var(--surface-soft); border-radius: 10px; padding: 6px 12px; }
+.gh-score b { color: #c58a00; letter-spacing: 1px; }
+
+/* دفترچهٔ مرور */
+.gh-cover { text-align: center; padding: 22px; margin-bottom: 14px; border-radius: var(--radius); color: #fff; background: linear-gradient(135deg, #5b21b6, #7c3aed 50%, #0f766e); box-shadow: var(--shadow); }
+.gh-cover span { font-size: 3rem; display: block; animation: ghBob 3s ease-in-out infinite; }
+.gh-cover h2 { margin: 4px 0; font-family: 'GhLalezar', 'Vazirmatn', sans-serif; font-weight: 400; font-size: 2rem; }
+.gh-cover p { margin: 0; opacity: .95; }
+.gh-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.gh-badges button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 2px dashed color-mix(in srgb, var(--c) 45%, transparent); border-radius: 16px; padding: 10px; line-height: 1.5; }
+.gh-badges button.on { border-style: solid; border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, var(--surface)); }
+.gh-badges .i { font-size: 2rem; }
+.gh-badges small { color: var(--muted); font-weight: 700; }
+.gh-bookl { margin-top: 14px; border-top: 6px solid var(--c); }
+.gh-bookl h3 { margin: 0 0 8px; color: var(--c); }
+html[data-theme="night"] .gh-bookl h3 { color: color-mix(in srgb, var(--c) 45%, #fff); }
+.gh-bookst { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+.gh-bookst h4 { margin: 0; }
+.gh-bookst ul { margin: 4px 0; padding-inline-start: 20px; }
+.gh-booknote { margin: 4px 0; font-weight: 700; color: var(--muted); }
+.gh-bookq summary { cursor: pointer; font-weight: 800; color: var(--primary-2); }
+.gh-bookq small { color: var(--muted); }
+
+/* ذره‌های جشن */
+.gh-burst { position: fixed; z-index: 95; pointer-events: none; font-size: 20px; transform: translate(-50%, -50%); animation: ghBurst 1.1s cubic-bezier(.2, .8, .3, 1) forwards; }
+.gh-burst.dot { width: 9px; height: 9px; border-radius: 50%; }
+@keyframes ghBurst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot)); } }
+
+/* ───── شخصیت‌ها (مختصات محلی: پاها روی ۰، سر روی ‎-۹۲) ───── */
+.gh-in { animation: ghWalkIn 1s var(--gh-out) both; }
+@keyframes ghWalkIn { 0% { opacity: 0; transform: translate(var(--wx, -60px), 0); } 12% { opacity: 1; } 20% { transform: translate(calc(var(--wx, -60px) * .66), -3px); } 40% { transform: translate(calc(var(--wx, -60px) * .36), 0); } 60% { transform: translate(calc(var(--wx, -60px) * .14), -2.5px); } 80% { transform: translate(calc(var(--wx, -60px) * .03), 0); } 100% { transform: none; } }
+.gh-leg.l { transform-origin: -7px -36px; animation: ghStepL .45s linear 2; }
+.gh-leg.r { transform-origin: 7px -36px; animation: ghStepR .45s linear 2; }
+@keyframes ghStepL { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(16deg); } 75% { transform: rotate(-16deg); } }
+@keyframes ghStepR { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-16deg); } 75% { transform: rotate(16deg); } }
+.gh-p { transform-origin: 0 0; animation: ghBreath 3.4s ease-in-out infinite; }
+@keyframes ghBreath { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.01, 1.022); } }
+.gh-p.hop { animation: ghHop 3.8s ease-in-out infinite; }
+@keyframes ghHop { 0%, 60%, 100% { transform: none; } 66% { transform: scale(1.05, .93); } 75% { transform: translateY(-16px) scale(.97, 1.05); } 84% { transform: translateY(0) scale(1.06, .94); } 90% { transform: none; } }
+.gh-p.tremble { animation: ghTremble .18s linear infinite; }
+@keyframes ghTremble { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.2px) rotate(-.6deg); } 75% { transform: translateX(1.2px) rotate(.6deg); } }
+.gh-p.stomp { animation: ghStomp 2.2s ease-in-out infinite; }
+@keyframes ghStomp { 0%, 70%, 100% { transform: none; } 76% { transform: translateY(-6px) scale(.98, 1.03); } 84% { transform: scale(1.04, .95); } 90% { transform: translateX(-2px); } 95% { transform: translateX(2px); } }
+.gh-head { transform-origin: 0 -76px; animation: ghNod 5.5s ease-in-out infinite; }
+@keyframes ghNod { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 55% { transform: rotate(3deg) translateY(1px); } 75% { transform: rotate(0); } }
+.gh-head:has(.gh-m-sad), .gh-head:has(.gh-m-shy) { animation: ghSadHead 6s ease-in-out infinite; }
+@keyframes ghSadHead { 0%, 100% { transform: rotate(6deg) translateY(2px); } 50% { transform: rotate(9deg) translateY(3px); } }
+.gh-head:has(.gh-m-wow) { animation: ghWowHead 3.6s var(--gh-spring) infinite; }
+@keyframes ghWowHead { 0%, 70%, 100% { transform: none; } 76% { transform: translateY(-5px) rotate(-3deg); } 86% { transform: translateY(0) rotate(1deg); } }
+.gh-eyes { transform-origin: 0 -2px; animation: ghBlink 4.6s infinite; }
+@keyframes ghBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+.gh-arm.l { transform-origin: -18px -64px; animation: ghArmL 3.4s ease-in-out infinite; }
+.gh-arm.r { transform-origin: 18px -64px; animation: ghArmR 3.4s ease-in-out infinite; }
+@keyframes ghArmL { 50% { transform: rotate(6deg); } }
+@keyframes ghArmR { 50% { transform: rotate(-6deg); } }
+.gh-arm.r.wave { animation: ghWaveArm 4.6s ease-in-out infinite; }
+@keyframes ghWaveArm { 0%, 62%, 100% { transform: rotate(0); } 10% { transform: rotate(-128deg); } 18% { transform: rotate(-102deg); } 26% { transform: rotate(-134deg); } 34% { transform: rotate(-102deg); } 42% { transform: rotate(-128deg); } 52% { transform: rotate(-20deg); } }
+.gh-shadow { transform-origin: 0 0; }
+.gh-tear { animation: ghTear 2.2s ease-in infinite; }
+@keyframes ghTear { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+.gh-steam2 circle { animation: ghSteam 1.4s ease-out infinite; }
+.gh-steam2 circle:nth-child(2) { animation-delay: -.7s; }
+@keyframes ghSteam { 0% { transform: translateY(4px) scale(.5); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-14px) scale(1.4); opacity: 0; } }
+.gh-sweat { animation: ghTear 1.6s ease-in infinite; }
+.gh-pop { animation: ghPopLines 1.6s ease-in-out infinite; transform-origin: 0 -20px; }
+@keyframes ghPopLines { 0%, 100% { opacity: .3; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
+/* حرف زدن: حباب نقطه‌ها بالای سر و دهانی که باز و بسته می‌شود */
+.gh-say { opacity: 0; transition: opacity .25s; }
+.gh-person.talking .gh-say { opacity: 1; }
+.gh-person.talking .gh-say-in { animation: ghSayBob 1.2s ease-in-out infinite; }
+@keyframes ghSayBob { 50% { transform: translateY(-3px); } }
+.gh-dot { animation: ghDot 1s ease-in-out infinite; }
+@keyframes ghDot { 0%, 100% { transform: translateY(0); opacity: .5; } 40% { transform: translateY(-3px); opacity: 1; } }
+.gh-mouth { transform-box: fill-box; transform-origin: center; }
+.gh-person.talking .gh-mouth { animation: ghTalk .26s ease-in-out infinite alternate; }
+@keyframes ghTalk { from { transform: scaleY(.45); } to { transform: scaleY(1.25); } }
+.gh-person.talking .gh-head { animation: ghTalkHead 1.4s ease-in-out infinite; }
+@keyframes ghTalkHead { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-3deg); } 70% { transform: rotate(3deg); } }
+
+/* ───── زندگی در صحنه‌ها ───── */
+.gh-spin { animation: ghSpin 40s linear infinite; }
+@keyframes ghSpin { to { transform: rotate(360deg); } }
+.gh-cloud { animation: ghCloud 30s ease-in-out infinite alternate; }
+@keyframes ghCloud { from { transform: translateX(-34px); } to { transform: translateX(44px); } }
+.gh-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: ghSwayT 4.4s ease-in-out infinite alternate; }
+@keyframes ghSwayT { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+.gh-bob { animation: ghBobS 2.4s ease-in-out infinite alternate; }
+@keyframes ghBobS { to { transform: translateY(-3px); } }
+.gh-fly { animation: ghFly 9s ease-in-out infinite; }
+@keyframes ghFly { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-40px, -12px); } }
+.gh-flap { transform-box: fill-box; transform-origin: center; animation: ghFlap .4s ease-in-out infinite alternate; }
+@keyframes ghFlap { to { transform: scaleY(-.5); } }
+.gh-smoke { fill: rgba(226, 232, 240, .85); transform-box: fill-box; transform-origin: center; animation: ghSmoke 3s ease-out infinite; }
+@keyframes ghSmoke { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 25% { opacity: .9; } 100% { transform: translate(-8px, -30px) scale(1.8); opacity: 0; } }
+.gh-win { fill: #bae6fd; stroke: rgba(0, 0, 0, .18); }
+html[data-theme="night"] .gh-win { fill: #fde68a; }
+.gh-wander { animation: ghWander 10s ease-in-out infinite; }
+@keyframes ghWander { 0%, 100% { transform: translate(0, 0) rotate(-10deg); } 25% { transform: translate(46px, -34px) rotate(12deg); } 50% { transform: translate(90px, -6px) rotate(-6deg); } 75% { transform: translate(34px, 16px) rotate(8deg); } }
+.gh-wing { transform-box: fill-box; transform-origin: center; animation: ghWing .26s ease-in-out infinite alternate; }
+@keyframes ghWing { to { transform: scaleX(.22); } }
+.gh-tw { transform-box: fill-box; transform-origin: center; animation: ghTw 2.6s ease-in-out infinite; }
+@keyframes ghTw { 50% { opacity: .25; transform: scale(.6); } }
+.gh-curtain { transform-box: fill-box; transform-origin: 0 0; animation: ghCurtain 5s ease-in-out infinite alternate; }
+.gh-curtain.r { transform-origin: 100% 0; }
+@keyframes ghCurtain { to { transform: scaleX(.8) skewY(2deg); } }
+.gh-lamp { transform-box: fill-box; transform-origin: 50% 100%; animation: ghLampGlow 3s ease-in-out infinite; }
+@keyframes ghLampGlow { 50% { filter: brightness(1.2); } }
+.gh-sh { animation: ghShh 4s ease-in-out infinite; }
+@keyframes ghShh { 0%, 100% { opacity: 0; transform: translateY(6px); } 40%, 60% { opacity: .7; transform: none; } }
+.gh-busgo { animation: ghBusGo 16s linear infinite; }
+@keyframes ghBusGo { 0% { transform: translateX(-240px); } 40%, 55% { transform: translateX(150px); } 100% { transform: translateX(720px); } }
+.gh-fountain { animation: ghFountain 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes ghFountain { to { transform: scaleY(1.12); opacity: .75; } }
+.gh-wheel { animation: ghSpin 24s linear infinite; transform-origin: 0 0; }
+.gh-cabin { animation: ghSpin 24s linear infinite reverse; transform-origin: 0 0; }
+.gh-flag { transform-box: fill-box; transform-origin: 50% 0; animation: ghFlagS 1.4s ease-in-out infinite alternate; }
+@keyframes ghFlagS { to { transform: rotate(10deg); } }
+.gh-balloon { animation: ghBalloon 4s ease-in-out infinite alternate; }
+@keyframes ghBalloon { to { transform: translate(6px, -14px); } }
+.gh-moon { animation: ghMoon 6s ease-in-out infinite; }
+@keyframes ghMoon { 50% { filter: drop-shadow(0 0 12px rgba(254, 249, 195, .9)); } }
+.gh-shadowmonster { animation: ghMonster 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes ghMonster { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06, 1.1); } }
+.gh-lantern { transform-box: fill-box; transform-origin: 50% 0; animation: ghLanternS 2.6s ease-in-out infinite alternate; }
+@keyframes ghLanternS { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.gh-firefly { fill: #fef08a; animation: ghFirefly 4s ease-in-out infinite; }
+@keyframes ghFirefly { 0%, 100% { transform: translate(0, 0); opacity: .1; } 50% { transform: translate(9px, -14px); opacity: 1; } }
+.gh-flagwave { transform-box: fill-box; transform-origin: 0 50%; animation: ghFlagW .9s ease-in-out infinite alternate; }
+@keyframes ghFlagW { to { transform: scaleX(.8) skewY(-6deg); } }
+.gh-cat { animation: ghCat 14s ease-in-out infinite alternate; }
+@keyframes ghCat { from { transform: translateX(150px); } to { transform: translateX(470px); } }
+.gh-tail { transform-box: fill-box; transform-origin: 100% 100%; animation: ghTail 1.2s ease-in-out infinite alternate; }
+@keyframes ghTail { to { transform: rotate(18deg); } }
+.gh-siren { animation: ghSiren 1s steps(2) infinite; }
+@keyframes ghSiren { 50% { fill: #3b82f6; } }
+.gh-crowd { animation: ghCrowd .9s ease-in-out infinite alternate; }
+@keyframes ghCrowd { to { transform: translateY(-4px); } }
+.gh-sheet { transform-box: fill-box; transform-origin: 50% 0; animation: ghSheet 3s ease-in-out infinite alternate; }
+@keyframes ghSheet { to { transform: rotate(1.6deg); } }
+.gh-shopper { animation: ghShopper 18s linear infinite; }
+@keyframes ghShopper { from { transform: translateX(-60px); } to { transform: translateX(700px); } }
+.gh-leaf { animation: ghLeaf 7s linear infinite; }
+@keyframes ghLeaf { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(-60px, 190px) rotate(320deg); opacity: 0; } }
+.gh-conf { animation: ghConf 6s linear infinite; }
+@keyframes ghConf { from { transform: translateY(0) rotate(0); } to { transform: translateY(380px) rotate(540deg); } }
+.gh-blinkicon { animation: ghTw 1.6s ease-in-out infinite; }
+.gh-bookflip { animation: ghBookFloat 3s ease-in-out infinite; }
+@keyframes ghBookFloat { 50% { transform: translateY(-8px) rotate(-4deg); } }
+.gh-tvscreen { animation: ghTv 1.2s steps(3) infinite; }
+@keyframes ghTv { 33% { fill: #f472b6; } 66% { fill: #4ade80; } }
+.gh-shine { animation: ghShineG 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ghShineG { 50% { transform: scale(1.3); opacity: .5; } }
+.gh-bee { animation: ghBee 3.2s ease-in-out infinite; }
+.gh-bee:nth-child(odd) { animation-direction: reverse; }
+@keyframes ghBee { 0% { transform: translate(0, 0); } 25% { transform: translate(-40px, -30px); } 50% { transform: translate(-10px, -60px); } 75% { transform: translate(30px, -26px); } 100% { transform: translate(0, 0); } }
+.gh-scatter { animation: ghBobS 2s ease-in-out infinite alternate; }
+.gh-drop { animation: ghDropS 3s ease-in infinite; }
+@keyframes ghDropS { 0%, 20% { transform: translateY(-60px) rotate(-20deg); opacity: 0; } 30% { opacity: 1; } 50% { transform: translateY(0) rotate(10deg); } 60% { transform: translateY(-6px) rotate(0); } 70%, 100% { transform: none; } }
+.gh-amb { animation: ghAmb 9s ease-in-out infinite; }
+@keyframes ghAmb { 0% { transform: translateX(-200px); } 35%, 70% { transform: translateX(20px); } 100% { transform: translateX(700px); } }
+.gh-fill { transform-box: fill-box; transform-origin: 50% 100%; animation: ghFillUp 3s ease-in-out infinite; }
+@keyframes ghFillUp { 0% { transform: scaleY(.2); } 70%, 100% { transform: scaleY(1); } }
+.gh-flowline { animation: ghFlow 1s linear infinite; }
+@keyframes ghFlow { to { stroke-dashoffset: -16; } }
+.gh-beat { animation: ghBeat 1.1s ease-in-out infinite; }
+@keyframes ghBeat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.3); } }
+.gh-roll { animation: ghRoll 6s ease-in-out infinite alternate; }
+@keyframes ghRoll { from { transform: translateX(60px); } to { transform: translateX(580px); } }
+.gh-votepaper { animation: ghVoteS 2.6s ease-in infinite; }
+@keyframes ghVoteS { 0% { transform: translateY(-14px); opacity: 0; } 25% { opacity: 1; } 80% { transform: translateY(26px); opacity: 1; } 100% { transform: translateY(30px); opacity: 0; } }
+.gh-rise { animation: ghHeartRise 5s ease-in infinite; }
+@keyframes ghHeartRise { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 15% { opacity: .95; } 100% { transform: translate(-14px, -150px) scale(1.1); opacity: 0; } }
+.gh-night-dim { pointer-events: none; }
+.gh-mini { display: block; }
+
+@media (max-width: 880px) {
+  .gh-hero, .gh-stage, .gh-choose, .gh-rings, .gh-badgegrid, .gh-traphead { grid-template-columns: 1fr; }
+  .gh-lessons { grid-template-columns: repeat(2, 1fr); }
+  .gh-slots { grid-template-columns: repeat(6, 1fr); }
+  .gh-chat { max-height: none; }
+  .gh-ringart { max-width: 320px; margin: 0 auto; }
+  .gh-trapart { max-width: 300px; margin: 0 auto; }
+  .gh-bins.b4 { --n: 2; }
+}
+@media (max-width: 520px) {
+  .top-nav button, .top-link { font-size: .78rem; padding: 4px 8px; }
+  main { padding: 12px; }
+  .gh-lessons { grid-template-columns: 1fr; }
+  .gh-lesson { min-height: 0; }
+  .gh-flips { grid-template-columns: 1fr; }
+  .gh-flip { min-height: 168px; }
+  .gh-faces { grid-template-columns: 1fr; }
+  .gh-big { width: 170px; height: 170px; }
+  .gh-cands { grid-template-columns: 1fr; }
+  .gh-cand { display: grid; grid-template-columns: 110px 1fr; align-items: start; }
+  .gh-cand .gh-poster { grid-row: span 3; }
+  .gh-cand button, .gh-cand .gh-why { grid-column: 1 / -1; }
+  .gh-match { grid-template-columns: 1fr; }
+  .gh-mmid { transform: rotate(90deg); }
+  .gh-bins.b3 { --n: 3; }
+  .gh-bin { min-height: 96px; padding: 8px 4px 20px; }
+  .gh-bin b { font-size: .8rem; }
+  .gh-card { font-size: 1rem; }
+  .gh-bub-in p { font-size: 1rem; }
+}
+/* ═════ شهر قصه‌ها: جان صحنه‌ها و موجودات ═════ */
+.gh-wave { animation: ghWave 4s ease-in-out infinite alternate; }
+@keyframes ghWave { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+.gh-palm, .gh-sway2, .gh-plume, .gh-tail { transform-box: fill-box; transform-origin: 50% 100%; animation: ghSway 3.6s ease-in-out infinite alternate; }
+.gh-sway2 { animation-duration: 4.4s; }
+.gh-tail { transform-origin: 50% 0; animation-duration: 2.6s; }
+@keyframes ghSway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.gh-winw { fill: #fde68a; animation: ghWinw 5s ease-in-out infinite; }
+@keyframes ghWinw { 0%, 100% { fill: #fde68a; } 50% { fill: #fbbf24; } }
+.gh-rain { animation: ghRain .9s linear infinite; }
+@keyframes ghRain { from { transform: translate(0, -30px); opacity: 0; } 20% { opacity: .9; } to { transform: translate(-10px, 40px); opacity: 0; } }
+.gh-glide { animation: ghGlide 9s ease-in-out infinite; }
+@keyframes ghGlide { 0% { transform: translate(-40px, 6px); } 50% { transform: translate(40px, -10px); } 100% { transform: translate(-40px, 6px); } }
+.gh-glow { transform-box: fill-box; transform-origin: center; animation: ghGlow 2.8s ease-in-out infinite; }
+@keyframes ghGlow { 0%, 100% { opacity: .35; transform: scale(.94); } 50% { opacity: .8; transform: scale(1.06); } }
+.gh-sprout { transform-box: fill-box; transform-origin: 50% 100%; animation: ghSprout 1.1s var(--gh-spring) both; }
+@keyframes ghSprout { from { transform: scale(0); } to { transform: scale(1); } }
+.gh-dew { animation: ghDew 3s ease-in infinite; }
+@keyframes ghDew { 0%, 55% { transform: translateY(0); opacity: 1; } 90% { transform: translateY(26px); opacity: .7; } 100% { transform: translateY(30px); opacity: 0; } }
+.gh-jump { animation: ghJump 1.2s ease-in-out infinite; }
+@keyframes ghJump { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-16px); } 60% { transform: translateY(-12px); } }
+.gh-gust { animation: ghGust 2.6s ease-in-out infinite; }
+@keyframes ghGust { 0% { transform: translateX(40px); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateX(-70px); opacity: 0; } }
+.gh-boatrock { transform-box: fill-box; transform-origin: 50% 100%; animation: ghRock 3.2s ease-in-out infinite alternate; }
+@keyframes ghRock { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(3deg) translateY(-3px); } }
+.gh-brush { transform-box: fill-box; transform-origin: 100% 100%; animation: ghBrush 1.4s ease-in-out infinite alternate; }
+@keyframes ghBrush { from { transform: rotate(-10deg); } to { transform: rotate(8deg) translateY(-3px); } }
+.gh-scope { transform-box: fill-box; transform-origin: 0 100%; animation: ghScope 6s ease-in-out infinite alternate; }
+@keyframes ghScope { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+.gh-bolt { animation: ghBolt 4s steps(1) infinite; }
+@keyframes ghBolt { 0%, 84%, 90%, 100% { opacity: 0; } 86%, 92% { opacity: 1; } }
+.gh-letter { animation: ghLetter 4.5s ease-in-out infinite; }
+@keyframes ghLetter { 0% { transform: translateY(10px); opacity: 0; } 25% { opacity: .9; } 100% { transform: translateY(-50px) rotate(12deg); opacity: 0; } }
+.gh-shoot { animation: ghShoot 5s ease-in infinite; }
+@keyframes ghShoot { 0%, 70% { transform: translate(0, 0); opacity: 0; } 74% { opacity: 1; } 100% { transform: translate(220px, 80px); opacity: 0; } }
+.gh-march { animation: ghMarch 6s linear infinite; }
+@keyframes ghMarch { 0% { transform: translate(-30px, 0); } 25% { transform: translate(-15px, -3px); } 50% { transform: translate(0, 0); } 75% { transform: translate(15px, -3px); } 100% { transform: translate(30px, 0); } }
+.gh-unroll { transform-box: fill-box; transform-origin: 50% 0; animation: ghUnroll 1.4s var(--gh-out) .3s both; }
+@keyframes ghUnroll { from { transform: scaleY(.05); } to { transform: scaleY(1); } }
+.gh-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: ghFlame .5s ease-in-out infinite alternate; }
+@keyframes ghFlame { from { transform: scale(1, 1); } to { transform: scale(.9, 1.14) skewX(3deg); } }
+.gh-sail { transform-box: fill-box; transform-origin: 0 50%; animation: ghSail 2.4s ease-in-out infinite alternate; }
+@keyframes ghSail { from { transform: scaleX(.92); } to { transform: scaleX(1.06); } }
+.gh-lower { animation: ghLower 6s ease-in-out infinite; }
+@keyframes ghLower { 0%, 20% { transform: translateY(0); } 60%, 85% { transform: translateY(46px); } 100% { transform: translateY(0); } }
+.gh-rockfall { animation: ghRockfall 2.4s ease-in infinite; }
+@keyframes ghRockfall { 0% { transform: translate(0, -20px) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(-30px, 120px) rotate(200deg); opacity: 0; } }
+.gh-draw path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: ghDraw 3s ease-in-out .5s forwards; }
+@keyframes ghDraw { to { stroke-dashoffset: 0; } }
+.gh-tasht { transform-box: fill-box; transform-origin: 50% 100%; animation: ghTasht 3s ease-in-out infinite; }
+@keyframes ghTasht { 0%, 60%, 100% { transform: rotate(0); } 66% { transform: rotate(-8deg); } 72% { transform: rotate(6deg); } 78% { transform: rotate(-3deg); } }
+.gh-bang { transform-box: fill-box; transform-origin: center; animation: ghBang 3s ease-out infinite; }
+@keyframes ghBang { 0%, 60% { transform: scale(.4); opacity: 0; } 68% { transform: scale(1.15); opacity: 1; } 90% { transform: scale(1); opacity: 1; } 100% { opacity: 0; } }
+.gh-feather { animation: ghFeather 7s ease-in-out infinite; }
+@keyframes ghFeather { 0% { transform: translate(0, -40px) rotate(-20deg); opacity: 0; } 15% { opacity: 1; } 50% { transform: translate(30px, 40px) rotate(20deg); } 85% { opacity: 1; } 100% { transform: translate(-10px, 120px) rotate(-10deg); opacity: 0; } }
+.gh-lighton { animation: ghLighton 6s ease-in-out infinite; }
+@keyframes ghLighton { 0%, 100% { opacity: 0; } 40%, 70% { opacity: .35; } }
+/* موجودات: بال، پر، پای مور، بار و شنل */
+.gh-wingflap { transform-box: fill-box; transform-origin: 100% 50%; animation: ghWingF .45s ease-in-out infinite alternate; }
+@keyframes ghWingF { from { transform: rotate(-14deg) scaleY(1); } to { transform: rotate(16deg) scaleY(.7); } }
+.gh-wingbig { transform-box: fill-box; transform-origin: 100% 100%; animation: ghWingBig 2.2s ease-in-out infinite alternate; }
+.gh-wingbig.r { transform-origin: 0 100%; animation-name: ghWingBigR; }
+@keyframes ghWingBig { from { transform: rotate(8deg); } to { transform: rotate(-14deg); } }
+@keyframes ghWingBigR { from { transform: rotate(-8deg); } to { transform: rotate(14deg); } }
+.gh-antleg { transform-box: fill-box; transform-origin: 50% 0; animation: ghAntleg .5s ease-in-out infinite alternate; }
+.gh-antleg.b { animation-direction: alternate-reverse; }
+@keyframes ghAntleg { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+.gh-load { animation: ghLoad 1s ease-in-out infinite alternate; }
+@keyframes ghLoad { from { transform: translateY(0) rotate(0); } to { transform: translateY(-2px) rotate(-2deg); } }
+.gh-cape { transform-box: fill-box; transform-origin: 50% 0; animation: ghCape 2s ease-in-out infinite alternate; }
+@keyframes ghCape { from { transform: skewX(-4deg); } to { transform: skewX(5deg) scaleX(1.04); } }
+.gh-pmedal { transform-box: fill-box; transform-origin: 50% 0; animation: ghPMedal 2.6s ease-in-out infinite alternate; }
+@keyframes ghPMedal { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.gh-glint { animation: ghGlint 2.4s ease-in-out infinite; }
+@keyframes ghGlint { 0%, 70%, 100% { opacity: 0; } 80% { opacity: 1; } }
+
+/* راوی: خواندن متن کتاب، با مصراع‌های زیر هم روی کاغذ کاهی */
+.gh-bub.nar .gh-bub-in { background: linear-gradient(180deg, #fffaf0, #fdf1d8); border: 2px solid #e8c98a; color: #3b2a10; }
+.gh-bub.nar .gh-bub-in b { color: #92400e; }
+.gh-narv { display: grid; gap: 2px; text-align: center; font-weight: 800; }
+.gh-narv span:nth-child(even) { color: #5b21b6; }
+html[data-theme="night"] .gh-bub.nar .gh-bub-in { color: #3b2a10; }
+/* ═════ بازی‌های تازه: بیت‌ساز، درست و نادرست، جای خالی ═════ */
+.gh-verse { text-align: center; }
+.gh-poet { color: var(--muted); font-weight: 800; }
+.gh-bayt { position: relative; margin: 10px auto 16px; max-width: 640px; padding: 22px 18px 18px; border-radius: 22px; background: linear-gradient(180deg, #fffaf0, #fdf1d8); border: 2px solid #e8c98a; box-shadow: inset 0 0 0 5px #fffaf0, inset 0 0 0 6px rgba(180, 130, 40, .35), 0 10px 24px rgba(120, 80, 20, .1); display: grid; gap: 10px; color: #3b2a10; }
+.gh-bayt::before, .gh-bayt::after { content: '✦'; position: absolute; top: 8px; color: #b45309; opacity: .55; }
+.gh-bayt::before { right: 12px; } .gh-bayt::after { left: 12px; }
+.gh-m { font-size: 1.25rem; font-weight: 800; line-height: 2; }
+.gh-m p { margin: 0; }
+.gh-m.m1 { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.gh-orn { color: #7c3aed; font-size: .9em; }
+.gh-m.m2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 52px; padding: 6px; border-radius: 14px; background: rgba(255, 255, 255, .7); border: 2px dashed #d6b46a; }
+.gh-vslot { display: inline-grid; place-items: center; min-width: 56px; padding: 2px 10px; border-radius: 10px; color: #c9a75a; letter-spacing: 2px; transition: background .3s, color .3s; }
+.gh-vslot.on { color: #4c1d95; background: #ede9fe; letter-spacing: 0; animation: ghSlotIn .5s var(--gh-spring); }
+@keyframes ghSlotIn { 0% { transform: translateY(-14px) scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.gh-bayt.all { animation: ghBaytGlow 1.4s ease-out; }
+.gh-bayt.all .gh-m.m2 { border-style: solid; border-color: #a78bfa; background: #f5f3ff; }
+@keyframes ghBaytGlow { 0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, .5); } 100% { box-shadow: 0 0 0 22px rgba(124, 58, 237, 0); } }
+.gh-vchips { justify-content: center; }
+.gh-vchip { font-size: 1.12rem; font-weight: 800; }
+.gh-vchip.hint { animation: ghHint .9s ease-in-out 2; border-color: #f59e0b; background: #fef3c7; }
+@keyframes ghHint { 0%, 100% { transform: none; } 50% { transform: translateY(-6px) scale(1.08); } }
+.gh-vchip.fade { opacity: .25; }
+.gh-vtools { justify-content: center; margin-top: 12px; }
+.gh-poem { max-width: 640px; margin: 0 auto; padding: 16px; border-radius: 20px; background: linear-gradient(180deg, #fffaf0, #fdf1d8); border: 2px solid #e8c98a; color: #3b2a10; }
+.gh-poemrow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 6px 0; border-bottom: 1px dashed rgba(180, 130, 40, .35); font-weight: 800; line-height: 1.9; animation: ghChipIn .5s var(--gh-out) both; }
+.gh-poemrow:last-of-type { border-bottom: 0; }
+.gh-poemrow p { margin: 0; }
+.gh-poemrow p:first-child { text-align: right; } .gh-poemrow p:last-child { text-align: left; }
+.gh-tf { text-align: center; }
+.gh-tfcard { position: relative; max-width: 600px; margin: 14px auto 18px; padding: 26px 22px 22px; border-radius: 16px; background: #fffef8; border: 1px solid #e7dcc0; box-shadow: 0 12px 26px rgba(60, 40, 10, .12); transform: rotate(-.8deg); font-size: 1.15rem; font-weight: 800; line-height: 1.9; color: #2a1f0a; background-image: repeating-linear-gradient(180deg, transparent 0 33px, rgba(59, 130, 246, .14) 33px 34px); }
+.gh-tfcard p { margin: 0; }
+.gh-pin { position: absolute; top: -9px; right: 50%; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fca5a5, #dc2626); box-shadow: 0 3px 4px rgba(0, 0, 0, .3); }
+.gh-stamp { position: absolute; left: 10px; top: -20px; padding: 2px 14px; background: #fffef8; border: 3px solid currentColor; border-radius: 10px; font-weight: 900; font-size: 1.15rem; opacity: 0; transform: rotate(-14deg) scale(2.2); pointer-events: none; }
+.gh-stamp.on { animation: ghStamp .45s cubic-bezier(.2, 1.6, .5, 1) forwards; }
+.gh-stamp.yes { color: #15803d; } .gh-stamp.no { color: #b91c1c; }
+@keyframes ghStamp { to { opacity: .92; transform: rotate(-14deg) scale(1); } }
+.gh-tfcard.done { transform: rotate(0); transition: transform .4s; }
+.gh-tfbtns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.gh-tfb { min-width: 150px; padding: 12px 22px; border-radius: 16px; font-weight: 900; font-size: 1.1rem; border: 3px solid; background: var(--surface); transition: transform .2s var(--gh-spring); }
+.gh-tfb.yes { border-color: #15803d; color: #166534; } .gh-tfb.no { border-color: #b91c1c; color: #991b1b; }
+.gh-tfb:not(:disabled):hover { transform: translateY(-3px); }
+.gh-tfb.ok { color: #fff; background: #15803d; border-color: #15803d; animation: ghJoy .5s var(--gh-spring); }
+.gh-tfb.no.ok { background: #b91c1c; border-color: #b91c1c; }
+.gh-tfb.no-x { opacity: .4; text-decoration: line-through; }
+.gh-tflist { list-style: none; padding: 0; margin: 0 auto; max-width: 640px; display: grid; gap: 8px; text-align: start; }
+.gh-tflist li { padding: 10px 14px; border-radius: 12px; background: var(--surface-soft); border-inline-start: 5px solid #15803d; line-height: 1.8; animation: ghChipIn .45s var(--gh-out) both; }
+.gh-tflist li.no { border-inline-start-color: #b91c1c; }
+.gh-tflist li b { margin-inline-end: 6px; }
+.gh-fill { text-align: center; }
+.gh-fsent { max-width: 640px; margin: 14px auto 18px; padding: 18px; border-radius: 16px; background: var(--surface-soft); border: 2px solid var(--line); font-size: 1.18rem; font-weight: 800; line-height: 2.2; }
+.gh-blank { display: inline-block; min-width: 92px; padding: 0 12px; border-bottom: 3px dashed var(--primary); color: var(--primary); }
+.gh-blank.on { border-bottom-style: solid; background: var(--primary-soft); border-radius: 10px 10px 0 0; animation: ghSlotIn .5s var(--gh-spring); }
+.gh-place small { margin-inline-start: 8px; opacity: .85; font-weight: 700; }
+html[data-theme="night"] .gh-bayt, html[data-theme="night"] .gh-poem, html[data-theme="night"] .gh-tfcard { color: #2a1f0a; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff !important; color: #000; }
+  .topbar, .status-strip, .site-footer, .no-print, #hkCompanion, .hk-companion, .hk-music, .a11y-toolbar, .hakim-a11y-btn, .hw-celebrate, .q-feedback, .hw-steps, .hk-pm { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .card { box-shadow: none; border: 0; padding: 0; background: #fff; }
+  .print-only { display: block; }
+  .gh-cover, .gh-bookl { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid-page; }
+  .gh-bookst { break-inside: avoid; }
+}

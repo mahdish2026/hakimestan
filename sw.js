@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.173';
+const VERSION = 'hakim-v1.5.174';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -270,6 +270,12 @@ const PREFETCH_PAGES = [
   './games/mahalle-hamdeli/art.js',
   './games/mahalle-hamdeli/trip.js',
   './games/mahalle-hamdeli/app.js',
+  './games/shahr-ghesseha.html',
+  './games/shahr-ghesseha/style.css',
+  './games/shahr-ghesseha/data.js',
+  './games/shahr-ghesseha/art.js',
+  './games/shahr-ghesseha/trip.js',
+  './games/shahr-ghesseha/app.js',
   './kelasyar.html',
   './masir-yadgiri.html',
   './morur.html',
