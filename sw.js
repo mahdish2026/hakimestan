@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.172';
+const VERSION = 'hakim-v1.5.173';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -264,6 +264,12 @@ const PREFETCH_PAGES = [
   './games/safar-ziarati/audio/iraqlife.mp3',
   './games/safar-ziarati/audio/najaf.mp3',
   './games/safar-ziarati/audio/karbala.mp3',
+  './games/mahalle-hamdeli.html',
+  './games/mahalle-hamdeli/style.css',
+  './games/mahalle-hamdeli/data.js',
+  './games/mahalle-hamdeli/art.js',
+  './games/mahalle-hamdeli/trip.js',
+  './games/mahalle-hamdeli/app.js',
   './kelasyar.html',
   './masir-yadgiri.html',
   './morur.html',

@@ -19,7 +19,8 @@ const GAMES = [
   { id: 'khat5-qalam', name: 'قلمستان', world: 'qalam', global: 'QalamData', app: 'QalamApp', storage: 'hakim.qalam.v1', music: 'music4.mp3', files: ['data.js', 'app.js'] },
   { id: 'quran5-bagh', name: 'باغ آیه‌ها', world: 'bagh', global: 'BaghData', app: 'BaghApp', storage: 'hakim.bagh.v1', music: 'music9.mp3', files: ['data.js', 'app.js'] },
   { id: 'negaresh5-dastan', name: 'داستان‌سرا', world: 'dastan', global: 'DastanData', app: 'DastanApp', storage: 'hakim.dastan.v1', music: 'music4.mp3', files: ['data.js', 'art.js', 'book.js', 'fx.js', 'map.js', 'arcade.js', 'app.js'] },
-  { id: 'hediyeh5-mehr', name: 'سفر مهربانی', world: 'mehr', global: 'MehrData', app: 'MehrApp', storage: 'hakim.mehr.v1', music: 'music5.mp3', files: ['data.js', 'art.js', 'app.js'] }
+  { id: 'hediyeh5-mehr', name: 'سفر مهربانی', world: 'mehr', global: 'MehrData', app: 'MehrApp', storage: 'hakim.mehr.v1', music: 'music5.mp3', files: ['data.js', 'art.js', 'app.js'] },
+  { id: 'mahalle-hamdeli', name: 'محلهٔ همدلی', world: 'hamdeli', global: 'HamdeliData', app: 'HamdeliApp', storage: 'hakim.hamdeli.v1', music: 'music7.mp3', files: ['data.js', 'art.js', 'trip.js', 'app.js'] }
 ];
 const index = read('index.html'), masir = read('masir-yadgiri.html'), teacher = read('panels/teacher.html');
 const judges = read('judges.html'), readme = read('README.md'), sitemap = read('sitemap.xml'), sw = read('sw.js');

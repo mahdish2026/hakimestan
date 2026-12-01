@@ -125,6 +125,20 @@
         '<ellipse rx="9" ry="2.1" fill="#3f2a1d"/><circle cx="9.6" cy="0" r="2.3" fill="#3f2a1d"/>' +
         '<path d="M11 -1Q16 -5 18.5 -6.5M11 1Q16 5 18.5 6.5" stroke="#3f2a1d" stroke-width=".8" fill="none"/><circle cx="18.5" cy="-6.5" r="1" fill="#3f2a1d"/><circle cx="18.5" cy="6.5" r="1" fill="#3f2a1d"/>'
     },
+    /* دوچرخهٔ همدلی (نمای کنار؛ نمی‌چرخد، فقط کج می‌شود؛ پاها رکاب می‌زنند و پرچم دل تکان می‌خورد) */
+    bike: {
+      name: 'دوچرخهٔ همدلی', mode: 'road', rotate: false, puff: 'hearts', speed: 0.95,
+      svg: '<g transform="translate(-11 2)"><g class="ht-wheel"><circle r="7" fill="none" stroke="#1f2937" stroke-width="2"/><path d="M-7 0H7M0 -7V7M-5 -5L5 5M5 -5L-5 5" stroke="#94a3b8" stroke-width=".6"/></g></g>' +
+        '<g transform="translate(11 2)"><g class="ht-wheel"><circle r="7" fill="none" stroke="#1f2937" stroke-width="2"/><path d="M-7 0H7M0 -7V7M-5 -5L5 5M5 -5L-5 5" stroke="#94a3b8" stroke-width=".6"/></g></g>' +
+        '<g class="ht-van-body"><path d="M-11 2L-3 2L5 -7H-6ZM-3 2L-6 -7M5 -7L11 2M4 -10L5 -7" stroke="#db2777" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<path d="M-8.5 -8.4H-3.6" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/><path d="M2.6 -10.4H6.4" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<path d="M-14 -4h-4v6h4Z" fill="#f59e0b" stroke="#92400e" stroke-width=".6"/>' +
+        '<g class="ht-bike-legs"><path d="M-5 -10L-1.6 -3L-3 2" stroke="#1e3a8a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+        '<path d="M-6.4 -11L-4 -20L2 -18L4.6 -10.6" fill="#0ea5e9" stroke="#0369a1" stroke-width=".6" stroke-linejoin="round"/>' +
+        '<path d="M-1 -18L4.4 -10.4" stroke="#f2c9a0" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<circle cx="-1.6" cy="-23.4" r="3.8" fill="#f2c9a0"/><path d="M-5.4 -23.6Q-5 -28.4 -1.4 -28Q2.4 -28 2.2 -24.4Q0 -26 -2.6 -25.4Z" fill="#3b2414"/><circle cx=".6" cy="-23.6" r=".5" fill="#1f2937"/>' +
+        '<path d="M-15 -3V-17" stroke="#64748b" stroke-width=".8"/><g class="ht-bike-flag"><path d="M-15 -17L-8 -14.6L-15 -12.4Z" fill="#facc15"/><path d="M-12.6 -15.4C-13.6 -16.4 -13.2 -17.2 -12.4 -16.6C-11.6 -17.2 -11.2 -16.2 -12.6 -15.4Z" fill="#ef4444"/></g></g>'
+    },
     /* قلم نی (نوکش روی خط؛ نمی‌چرخد و قرینه نمی‌شود، مثل دستِ خوشنویس) */
     nib: {
       name: 'قلم نی', mode: 'ink', rotate: false, flip: false, puff: 'ink', speed: 0.85,

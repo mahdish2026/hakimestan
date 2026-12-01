@@ -489,3 +489,29 @@ html[data-theme="night"] .ht-khat5-qalam .ht-night { opacity: .3; }
 /* این دو کارگاه در حالت شب هم کارت روشن دارند؛ رنگ زرد شب روی کارت روشن خوانا نیست */
 html[data-theme="night"] .ht-quran5-bagh .ht-card-kicker, html[data-theme="night"] .ht-quran5-bagh .ht-chip b,
 html[data-theme="night"] .ht-khat5-qalam .ht-card-kicker, html[data-theme="night"] .ht-khat5-qalam .ht-chip b { color: var(--ht-accent); }
+
+/* ═════ محلهٔ همدلی: دوچرخه در کوچه‌های محله ═════ */
+.ht-bike-legs { transform-box: fill-box; transform-origin: 30% 0; }
+.ht-veh.is-moving .ht-bike-legs { animation: ht-pedal .45s linear infinite; }
+@keyframes ht-pedal { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-22deg); } }
+.ht-bike-flag { transform-box: fill-box; transform-origin: 0 50%; animation: mht-flag .7s ease-in-out infinite alternate; }
+.ht-mahalle-hamdeli .ht-stage { background: #bde8a0; }
+.ht-mahalle-hamdeli .ht-road.is-road .ht-r0 { stroke: rgba(71, 85, 105, .28); stroke-width: 13; }
+.ht-mahalle-hamdeli .ht-road.is-road .ht-r1 { stroke: #e7e0d2; stroke-width: 10; }
+.ht-mahalle-hamdeli .ht-road.is-road .ht-r2 { stroke: #fff; stroke-width: 1.6; stroke-dasharray: 6 6; opacity: .9; }
+.ht-mahalle-hamdeli .ht-road.is-done.is-road .ht-r2 { stroke: #db2777; stroke-width: 2.2; stroke-dasharray: 2 5; }
+.hdt-ball { animation: hdt-ball 1.4s ease-in-out infinite alternate; }
+@keyframes hdt-ball { from { transform: translate(-10px, 0); } 50% { transform: translate(0, -8px); } to { transform: translate(10px, 0); } }
+.hdt-wheel { transform-box: fill-box; transform-origin: center; animation: jgt-spin 14s linear infinite; }
+.hdt-swing { transform-box: fill-box; transform-origin: 50% 0; animation: hdt-swing 2.4s ease-in-out infinite alternate; }
+@keyframes hdt-swing { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.hdt-siren { animation: hdt-siren 1s steps(2) infinite; }
+@keyframes hdt-siren { 50% { fill: #3b82f6; } }
+.hdt-page { animation: hdt-page 3s ease-in-out infinite; transform-box: fill-box; transform-origin: 0 50%; }
+@keyframes hdt-page { 0%, 60%, 100% { transform: scaleX(1); } 80% { transform: scaleX(-1); } }
+.hdt-vote { animation: hdt-vote 2.6s ease-in infinite; }
+@keyframes hdt-vote { 0% { transform: translateY(-12px); opacity: 0; } 25% { opacity: 1; } 80% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(2px); opacity: 0; } }
+.hdt-cat { animation: hdt-cat 12s ease-in-out infinite alternate; }
+@keyframes hdt-cat { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
+@media (prefers-reduced-motion: reduce) { .hdt * { animation: none !important; } }
+html[data-motion="reduced"] .ht .hdt * { animation: none !important; }

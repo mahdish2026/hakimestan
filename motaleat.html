@@ -637,6 +637,7 @@ body[data-theme="kashi"] .tag.educational{
 .page-subtitle { color:#dcebf3; }
 .atlas-total { margin:10px 0 0; color:#ffe2a1; font-weight:700; font-size:.9rem; }
 .atlas-total[hidden] { display:none; }
+.hamdeli-card { --chalk:#be185d; --pastel:#fbcfe8; }
 .iran-card { --chalk:#17663f; --pastel:#9fe0b8; }
 .jahan-card { --chalk:#1f5694; --pastel:#a9cfff; }
 .safar-card { --chalk:#683b8c; --pastel:#dcc4ff; }
@@ -736,7 +737,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
       <div class="board-copy">
         <span class="board-label"><svg class="class-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-4v-3a5 5 0 0 0-10 0v3zm5 2a2 2 0 0 0 4 0M12 3V1M3 6l-2-2m20 2 2-2"/></svg> زنگ مطالعات · پایهٔ پنجم</span>
         <h1 class="page-title"><span class="board-title-ink">مدرسه مطالعات</span></h1>
-        <p class="page-subtitle">چمدانت را ببند! با چهار سفر بازی‌وار، درس‌های ۵ تا ۲۱ مطالعات اجتماعی را از ایران تا جهان و از مکه تا کهن‌دیار ایران ببین.</p>
+        <p class="page-subtitle">چمدانت را ببند! با پنج سفر بازی‌وار، درس‌های ۱ تا ۲۱ مطالعات اجتماعی را از کوچهٔ همدلی تا ایران و جهان و از مکه تا کهن‌دیار ایران ببین.</p>
         <p class="atlas-total" id="atlasTotal" hidden></p>
       </div>
       <svg class="school-drawing atlas-drawing" id="atlasMap" viewBox="0 0 360 200" fill="none" aria-hidden="true" focusable="false">
@@ -745,7 +746,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
           <linearGradient id="atlas-paper" x1="0" x2="1"><stop stop-color="#f3dcaa"/><stop offset=".33" stop-color="#fff3d4"/><stop offset=".335" stop-color="#dcbf8a"/><stop offset=".66" stop-color="#fbecc6"/><stop offset=".665" stop-color="#d9bb86"/><stop offset="1" stop-color="#f6e2b4"/></linearGradient>
           <clipPath id="atlas-clip"><path d="M20 30 130 18 240 30 345 18v164l-105 12-110-12-110 12z"/></clipPath>
           <clipPath id="atlas-sky-clip"><rect x="0" y="-6" width="360" height="206"/></clipPath>
-          <path id="atlas-road" d="M300 122C282 86 254 66 226 72C196 78 176 146 146 134C116 122 96 70 64 76"/>
+          <path id="atlas-road" d="M276 178C292 162 306 144 300 122C282 86 254 66 226 72C196 78 176 146 146 134C116 122 96 70 64 76"/>
         </defs>
         <g class="atlas-sheet">
           <path d="M25 37 135 25 245 37 350 25v164l-105 12-110-12-110 12z" fill="#0b2233" opacity=".35"/>
@@ -781,10 +782,21 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
           <path d="M-2-12h4l1 3h-6z" fill="#c25a48"/>
         </g></g></g>
         <!-- Journey pins in textbook order -->
-        <g transform="translate(300 122)">
-          <circle r="0" fill="none" stroke="#17663f" stroke-width="2"><animate attributeName="r" values="2;15;15" keyTimes="0;.08;1" dur="14s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;0" keyTimes="0;.08;1" dur="14s" repeatCount="indefinite"/></circle>
-          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.01;.04;.08;1" dur="14s" repeatCount="indefinite"/>
+        <g transform="translate(276 178)">
+          <circle r="0" fill="none" stroke="#be185d" stroke-width="2"><animate attributeName="r" values="2;15;15" keyTimes="0;.08;1" dur="17s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;0" keyTimes="0;.08;1" dur="17s" repeatCount="indefinite"/></circle>
+          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.01;.04;.08;1" dur="17s" repeatCount="indefinite"/>
           <g class="pin-drop" style="--dd:0.90s"><g class="pin-bob" style="--d:0.0s">
+            <ellipse cy="1" rx="6" ry="2" fill="#4a3417" opacity=".25"/>
+            <path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#be185d" stroke="#fffaf0" stroke-width="1.6"/>
+            <path d="M0-12.2c-1.1-1-6.4-4.6-6.4-8.4a3.4 3.4 0 0 1 6.4-1.6a3.4 3.4 0 0 1 6.4 1.6c0 3.8-5.3 7.4-6.4 8.4z" fill="#fff"/>
+          </g></g>
+          <rect x="-17" y="4" width="34" height="13" rx="6.5" fill="#fffaf0" stroke="#be185d" stroke-width="1"/>
+          <text class="atlas-label" y="13.6" text-anchor="middle" fill="#be185d">۱ تا ۴</text>
+        </g>
+        <g transform="translate(300 122)">
+          <circle r="0" fill="none" stroke="#17663f" stroke-width="2"><animate attributeName="r" values="0;0;15;15" keyTimes="0;.17;.25;1" dur="17s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.17;.25;1" dur="17s" repeatCount="indefinite"/></circle>
+          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.17;.2;.24;1" dur="17s" repeatCount="indefinite"/>
+          <g class="pin-drop" style="--dd:1.15s"><g class="pin-bob" style="--d:-0.35s">
             <ellipse cy="1" rx="6" ry="2" fill="#4a3417" opacity=".25"/>
             <path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#17663f" stroke="#fffaf0" stroke-width="1.6"/>
             <path d="M0-27l2.4 5.6 5.6 2.4-5.6 2.4L0-11l-2.4-5.6L-8-19l5.6-2.4z" fill="#fff"/>
@@ -793,9 +805,9 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
           <text class="atlas-label" y="13.6" text-anchor="middle" fill="#17663f">۵ تا ۱۱</text>
         </g>
         <g transform="translate(226 72)">
-          <circle r="0" fill="none" stroke="#1f5694" stroke-width="2"><animate attributeName="r" values="0;0;15;15" keyTimes="0;.3;.38;1" dur="14s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.3;.38;1" dur="14s" repeatCount="indefinite"/></circle>
-          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.3;.33;.37;1" dur="14s" repeatCount="indefinite"/>
-          <g class="pin-drop" style="--dd:1.15s"><g class="pin-bob" style="--d:-0.7s">
+          <circle r="0" fill="none" stroke="#1f5694" stroke-width="2"><animate attributeName="r" values="0;0;15;15" keyTimes="0;.41;.49;1" dur="17s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.41;.49;1" dur="17s" repeatCount="indefinite"/></circle>
+          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.41;.44;.48;1" dur="17s" repeatCount="indefinite"/>
+          <g class="pin-drop" style="--dd:1.40s"><g class="pin-bob" style="--d:-0.7s">
             <ellipse cy="1" rx="6" ry="2" fill="#4a3417" opacity=".25"/>
             <path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#1f5694" stroke="#fffaf0" stroke-width="1.6"/>
             <circle cy="-19" r="6.2" stroke="#fff" stroke-width="1.4"/><path d="M-6.2-19h12.4M0-25.2q-4.4 6.2 0 12.4q4.4-6.2 0-12.4" stroke="#fff" stroke-width="1.1"/>
@@ -804,9 +816,9 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
           <text class="atlas-label" y="13.6" text-anchor="middle" fill="#1f5694">۱۲ و ۱۳</text>
         </g>
         <g transform="translate(146 134)">
-          <circle r="0" fill="none" stroke="#683b8c" stroke-width="2"><animate attributeName="r" values="0;0;15;15" keyTimes="0;.61;.69;1" dur="14s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.61;.69;1" dur="14s" repeatCount="indefinite"/></circle>
-          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.61;.64;.68;1" dur="14s" repeatCount="indefinite"/>
-          <g class="pin-drop" style="--dd:1.40s"><g class="pin-bob" style="--d:-1.4s">
+          <circle r="0" fill="none" stroke="#683b8c" stroke-width="2"><animate attributeName="r" values="0;0;15;15" keyTimes="0;.66;.74;1" dur="17s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.66;.74;1" dur="17s" repeatCount="indefinite"/></circle>
+          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.66;.69;.73;1" dur="17s" repeatCount="indefinite"/>
+          <g class="pin-drop" style="--dd:1.65s"><g class="pin-bob" style="--d:-1.4s">
             <ellipse cy="1" rx="6" ry="2" fill="#4a3417" opacity=".25"/>
             <path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#683b8c" stroke="#fffaf0" stroke-width="1.6"/>
             <path d="M-5.5-24h11v10h-11z" fill="#1d1d24" stroke="#fff" stroke-width=".9"/><path d="M-5.5-21h11" stroke="#e8c15a" stroke-width="1.8"/>
@@ -815,9 +827,9 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
           <text class="atlas-label" y="13.6" text-anchor="middle" fill="#683b8c">۱۴ تا ۱۷</text>
         </g>
         <g transform="translate(64 76)">
-          <circle r="0" fill="none" stroke="#7a4f0e" stroke-width="2"><animate attributeName="r" values="0;0;15;15" keyTimes="0;.92;.99;1" dur="14s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.92;.99;1" dur="14s" repeatCount="indefinite"/></circle>
-          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.92;.95;.99;1" dur="14s" repeatCount="indefinite"/>
-          <g class="pin-drop" style="--dd:1.65s"><g class="pin-bob" style="--d:-2.1s">
+          <circle r="0" fill="none" stroke="#7a4f0e" stroke-width="2"><animate attributeName="r" values="0;0;15;15" keyTimes="0;.92;.99;1" dur="17s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.92;.99;1" dur="17s" repeatCount="indefinite"/></circle>
+          <animateTransform attributeName="transform" type="scale" additive="sum" values="1;1;1.28;1;1" keyTimes="0;.92;.95;.99;1" dur="17s" repeatCount="indefinite"/>
+          <g class="pin-drop" style="--dd:1.90s"><g class="pin-bob" style="--d:-2.1s">
             <ellipse cy="1" rx="6" ry="2" fill="#4a3417" opacity=".25"/>
             <path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="#7a4f0e" stroke="#fffaf0" stroke-width="1.6"/>
             <path d="M-6.5-13v-9.5h2.6v2.2h2.6v-2.2h2.6v2.2h2.6v-2.2h2.6V-13z" fill="#fff"/><path d="M-1.3-13v-3.6a1.3 1.3 0 0 1 2.6 0V-13" fill="#7a4f0e"/>
@@ -827,8 +839,8 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
         </g>
         <!-- The car: facing left, banks with the road (auto-reverse) and pauses at every pin -->
         <g opacity="0">
-          <animateMotion dur="14s" repeatCount="indefinite" rotate="auto-reverse" calcMode="linear" keyPoints="0;0;.314;.314;.661;.661;1;1" keyTimes="0;.06;.3;.37;.61;.68;.92;1"><mpath href="#atlas-road"/></animateMotion>
-          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.95;1" dur="14s" repeatCount="indefinite"/>
+          <animateMotion dur="17s" repeatCount="indefinite" rotate="auto-reverse" calcMode="linear" keyPoints="0;0;.173;.173;.433;.433;.72;.72;1;1" keyTimes="0;.05;.17;.23;.41;.47;.66;.72;.92;1"><mpath href="#atlas-road"/></animateMotion>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.95;1" dur="17s" repeatCount="indefinite"/>
           <g class="car-bob">
             <circle class="car-puff" cx="14" cy="-5" r="2.2" fill="#e9e2d2"/><circle class="car-puff p2" cx="14" cy="-5" r="2.2" fill="#e9e2d2"/>
             <path d="M-12-4.5v-4q0-2 2-2.4l4-.6 3-4.2q1-1.3 2.6-1.3h7.6q1.6 0 2.4 1.5l2 4.3q2 .4 2 2.4v4.3z" fill="#e4572e" stroke="#9c3418" stroke-width=".9" stroke-linejoin="round"/>
@@ -856,6 +868,24 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
     <!-- Games Grid -->
     <main class="games-grid has-heading" id="main" aria-labelledby="lessonList">
     <div class="lesson-heading" id="lessonList"><span class="class-register" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14m6-12v14"/></svg></span>سفر امروزت را به ترتیب کتاب انتخاب کن</div>
+      <!-- محلهٔ همدلی — درس ۱ تا ۴ -->
+      <a href="games/mahalle-hamdeli.html" class="game-card hamdeli-card" data-game="mahalle-hamdeli" data-trip="hamdeli" aria-label="ورود به محلهٔ همدلی؛ درس‌های ۱ تا ۴: ارتباط با دیگران، احساسات ما، همدلی و عضو گروه بودن">
+        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38V24l9-7 9 7v14M30 38V20l10-8 10 8v18"/><path d="M4 38h52" stroke-dasharray="3 3"/><g class="cover-move"><circle cx="62" cy="34" r="4.5"/><circle cx="75" cy="34" r="4.5"/><path d="M62 34l4-8h6l3 8M66 26l-1-3"/></g><path d="M40 7.6c-.8-1.2-3-.8-2.6 1 .3 1.1 2.6 2.4 2.6 2.4s2.3-1.3 2.6-2.4c.4-1.8-1.8-2.2-2.6-1z" fill="currentColor" stroke="none"/></svg></div><span class="lesson-stamp" aria-hidden="true">درس ۱ تا ۴</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="14" cy="32" r="7"/><circle cx="34" cy="32" r="7"/><path d="M14 32l6-13h9l5 13M20 19l-2-4"/><path d="M24 12.4c-1.3-1.7-4.4-1.1-3.8 1.3.4 1.6 3.8 3.4 3.8 3.4s3.4-1.8 3.8-3.4c.6-2.4-2.5-3-3.8-1.3z"/></svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-name">محلهٔ همدلی</h2>
+            <p class="card-desc">سوار دوچرخهٔ همدلی شو و با پریسا و ایلیا در چهار کوچهٔ محله بگرد: حلقه‌های ارتباط، شنونده و گویندهٔ خوب، شناختن احساس‌ها، کنار آمدن با غم و ترس، همدلی و هلال احمر، کار گروهی و انتخابات شورای کلاس.</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <div class="topic-row"><span class="topic">ارتباط و احساسات</span><span class="topic">همدلی و گروه</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">گردش هنوز شروع نشده؛ دوچرخه جلوی خانه منتظر است!</span></div>
+          <span class="tag">🚲 ۱۲ ایستگاه، ۲۴ بازی</span><span class="tag">🏆 گواهی‌نامه</span>
+        </div>
+        <span class="card-cta"><span class="cta-text">ورود به محلهٔ همدلی</span> <span class="arrow" aria-hidden="true">←</span></span>
+      </a>
       <!-- ایران‌گرد کوچک — درس ۵ تا ۱۱ -->
       <a href="games/iran-geography.html" class="game-card iran-card" data-game="iran-geography" data-trip="iran" aria-label="ورود به ایران‌گرد کوچک؛ درس‌های ۵ تا ۱۱: جمعیت، آب، صنعت، راه‌ها، حکومت و همسایه‌های ایران">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38 17 20l8 10 9-12 13 20"/><path d="M12 25l5-5 3 4" stroke-width="1.2"/><g class="cover-move"><path d="M52 40q8-10 14-7t10-12" stroke-dasharray="3 3"/><circle cx="76" cy="17" r="3" fill="currentColor"/></g></svg></div><span class="lesson-stamp" aria-hidden="true">درس ۵ تا ۱۱</span>
@@ -1005,7 +1035,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
 </script>
 <script>
 /* ── مدرسهٔ مطالعات: پیشرفت هر سفر از ذخیرهٔ همین دستگاه ──
-   سه بازی سفری ساختار یکسان دارند: هر ایستگاه = دو مأموریت + بردن ماجراجویی.
+   محلهٔ همدلی پیشرفتش را با نشان ایستگاه‌ها می‌سنجد؛ سه بازی سفری دیگر ساختار یکسان دارند: هر ایستگاه = دو مأموریت + بردن ماجراجویی.
    فتح کهن‌دیار بهترین امتیازش را از ۲۰ نگه می‌دارد. */
 (function () {
   'use strict';
@@ -1033,7 +1063,18 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
     var id = card.getAttribute('data-trip'), box = card.querySelector('.trip-progress');
     var bar = box && box.querySelector('.tp-bar i'), txt = box && box.querySelector('.tp-txt');
     var pct = 0, label = '';
-    if (TRIPS[id]) {
+    if (id === 'hamdeli') {
+      /* محلهٔ همدلی: ۱۲ ایستگاه؛ هر ایستگاه با گرفتن نشان کامل می‌شود و گام‌های نیمه‌کاره سهم کوچکی دارند */
+      var hd = read('hakim.hamdeli.v1') || {}, hp = hd.p || {}, hdone = hd.done || {}, hsum = 0, hfull = 0, hstars = 0;
+      for (var si = 1; si <= 12; si++) {
+        var sid = 'S' + si, st = hp[sid] || {};
+        if (hdone[sid]) { hsum += 1; hfull++; hstars += Math.max(1, Math.min(3, Number(hdone[sid].stars) || 1)); continue; }
+        hsum += Math.min(0.8, ((st.story > 0) ? 0.15 : 0) + ((st.learn && st.learn.length) ? 0.15 : 0) + (st.games ? Object.keys(st.games).length * 0.15 : 0) + (st.trap ? 0.15 : 0));
+      }
+      pct = hsum / 12;
+      if (hfull === 12) label = 'همهٔ ۱۲ ایستگاه فتح شد، ' + fa(hstars) + ' ستاره';
+      else if (pct > 0) label = fa(hfull) + ' از ۱۲ ایستگاه کامل، ' + fa(hstars) + ' ستاره';
+    } else if (TRIPS[id]) {
       var p = tripProgress(TRIPS[id]);
       pct = p.pct;
       if (p.full === p.total) label = 'همهٔ ' + fa(p.total) + ' ایستگاه فتح شد، ' + fa(p.stars) + ' ستاره';
@@ -1063,7 +1104,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
   /* نقشهٔ سربرگ: در حالت «کاهش حرکت» ماشین کنار ایستگاه دوم می‌ایستد */
   var map = document.getElementById('atlasMap');
   if (map && map.pauseAnimations && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    try { map.setCurrentTime(4.6); map.pauseAnimations(); } catch (e) {}
+    try { map.setCurrentTime(3.4); map.pauseAnimations(); } catch (e) {}
   }
 })();
 </script>
