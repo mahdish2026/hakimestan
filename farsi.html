@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<!-- hakim-csp:start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss: blob:; manifest-src 'self'; worker-src 'self' blob:">
+<!-- hakim-csp:end -->
+
+<!-- hakim-core:start -->
+<link rel="stylesheet" href="css/a11y.css">
+<!-- hakim-core:end -->
+
+<meta charset="utf-8">
+<link rel="stylesheet" href="css/fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدرسه فارسی | حکیمستان</title>
+<link rel="canonical" href="https://hakimistan.ir/farsi.html">
+<meta name="description" content="مدرسهٔ فارسی حکیمستان — سه بازی آموزشی برای کتاب‌های فارسی و نگارش پایهٔ پنجم: لغات فارسی (معنی، هم‌معنی، متضاد و هم‌خانوادهٔ واژه‌های ۱۸ درس)، هم‌آواستان (واژه‌های هم‌آوا و درست‌نویسی) و داستان‌سرا (کارگاه نویسندگی ۱۷ درس نگارش).">
+
+<!-- PWA Meta -->
+<meta name="theme-color" content="#fbf8f1">
+<link rel="manifest" href="manifest.json">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+
+<!-- CSS -->
+<style>
+:root {
+  color-scheme: light;
+  --page: #f4f6ff;
+  --surface: #fff;
+  --surface-soft: #f8f8ff;
+  --surface-line: #e5e8f5;
+  --ink: #202943;
+  --muted: #67718a;
+  --purple: #6654e8;
+  --purple-dark: #4c3cc7;
+  --teal: #18a99d;
+  --yellow: #ffd45d;
+  --coral: #ff776f;
+  --green: #27a66e;
+  --shadow: 0 14px 36px rgba(37,43,95,.10);
+  --soft-purple: #f1f0ff;
+  --soft-green: #edfff4;
+  --transition: all .3s cubic-bezier(.4,0,.2,1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 9% 8%, rgba(255,212,93,.16), transparent 25rem),
+              radial-gradient(circle at 95% 26%, rgba(117,201,244,.15), transparent 27rem),
+              var(--page);
+  color: var(--ink);
+  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+  line-height: 1.65;
+  transition: background .2s, color .2s;
+}
+
+.app-shell {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 28px);
+}
+
+/* Header */
+.page-header {
+  text-align: center;
+  padding: clamp(20px, 5vw, 40px) 0;
+  position: relative;
+}
+
+.back-link {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40; /* بالای عنوان/زیرعنوان بماند؛ انیمیشن .reveal آن‌ها را
+                  لایهٔ رنگ‌شدگی بالاتر می‌دهد و بدون z-index صریح، جعبهٔ
+                  نامرئیِ تمام‌عرضِ h1 وسط دکمه را در عرض‌های بالای ۶۰۰px
+                  (مثل گوشیِ چرخانده) می‌پوشاند */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  border-radius: 12px;
+  padding: 8px 14px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.back-link:hover {
+  background: var(--surface-soft);
+  border-color: var(--purple);
+  transform: translateY(-50%) translateX(-3px);
+}
+
+.back-link:active {
+  transform: translateY(-50%) translateX(0);
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.page-title-icon {
+  width: clamp(38px,5vw,50px);
+  height: clamp(38px,5vw,50px);
+  flex: 0 0 auto;
+  color: var(--teal);
+}
+
+.page-subtitle {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: .95rem;
+}
+
+/* Games Grid */
+.games-grid {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(16px, 3vw, 24px);
+  margin-top: clamp(20px, 4vw, 32px);
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  border-radius: 20px;
+  padding: clamp(18px, 4vw, 26px);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px rgba(77,61,196,.18);
+  border-color: var(--purple);
+}
+
+.game-card:active {
+  transform: translateY(0);
+}
+
+
+/* One lesson-card design; each subject supplies its chalk colours. */
+.division-card { --chalk:#6856ac; --pastel:#d6c7ff; }
+.time-card { --chalk:#326590; --pastel:#a8d6ff; }
+.pattern-card { --chalk:#8c4675; --pastel:#ffc0e2; }
+.kasrestan-card { --chalk:#985116; --pastel:#ffd485; }
+.nesbat-card { --chalk:#106e65; --pastel:#89dfd0; }
+.geometry-card { --chalk:#335d94; --pastel:#a9c6ff; }
+.decimals-card { --chalk:#536b2e; --pastel:#d0e998; }
+.measurement-card { --chalk:#0b6460; --pastel:#93e5db; }
+.stats-card { --chalk:#51389e; --pastel:#d5c4ff; }
+.adad-card { --chalk:#1d4fa8; --pastel:#b9d3ff; }
+.game-card {
+  position:relative; overflow:hidden; --lesson-ink:var(--chalk);
+  background:radial-gradient(ellipse at 5% 0%,color-mix(in srgb,var(--pastel) 23%,transparent),transparent 65%),var(--surface);
+  border-color:color-mix(in srgb,var(--chalk) 32%,var(--surface));
+}
+.game-card::before {
+  content:""; position:absolute; inset:0 0 auto; height:4px;
+  background:linear-gradient(90deg,var(--pastel),var(--chalk));
+}
+.game-card:hover { border-color:var(--lesson-ink); }
+.game-card .card-icon {
+  background:linear-gradient(140deg,color-mix(in srgb,var(--chalk) 78%,white),var(--chalk));
+  box-shadow:0 5px 12px color-mix(in srgb,var(--chalk) 22%,transparent);
+}
+.game-card .card-cta { color:var(--lesson-ink); }
+.game-card .tag {
+  color:var(--lesson-ink); background:color-mix(in srgb,var(--pastel) 18%,var(--surface));
+  border-color:color-mix(in srgb,var(--chalk) 28%,var(--surface));
+}
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .game-card { --lesson-ink:var(--pastel); }
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  flex: 0 0 auto;
+  box-shadow: 0 8px 20px rgba(102,84,232,.25);
+}
+
+.card-icon svg {
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-info {
+  flex: 1;
+}
+
+.card-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-name .badge {
+  font-size: .7rem;
+  padding: 2px 6px;
+  background: var(--soft-purple);
+  color: var(--purple);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.card-desc {
+  font-size: .94rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.85;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--surface-soft);
+  border: 1px solid var(--surface-line);
+  border-radius: 8px;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tag.new {
+  background: #fff4c6;
+  color: #73550b;
+  border-color: #f1df9a;
+}
+
+.tag.math {
+  background: #edfff4;
+  color: #18a66e;
+  border-color: #a6e8c8;
+}
+
+.tag.educational {
+  background: #f1f0ff;
+  color: #4c3cc7;
+  border-color: #d1cfff;
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--purple);
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.card-cta .arrow {
+  transition: transform .2s;
+}
+
+.game-card:hover .card-cta .arrow {
+  transform: translateX(-4px);
+}
+
+/* Footer */
+.page-footer {
+  text-align: center;
+  padding: clamp(24px, 5vw, 40px) 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.page-footer a {
+  color: var(--purple);
+  text-decoration: none;
+}
+
+.page-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ══════════════════════════════════════════════════
+   انتخاب‌گر تم — دکمه و پنل
+   ══════════════════════════════════════════════════ */
+.theme-btn{
+  position:absolute; right:0; top:50%; transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--surface-line);
+  font-size:1.2rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);transition:var(--transition);z-index:30;
+}
+.theme-btn:hover{transform:translateY(-50%) scale(1.08)}
+.theme-btn:active{transform:translateY(-50%) scale(.94)}
+
+.theme-panel{
+  position:absolute; top:calc(100% + 10px); right:0; z-index:60;
+  width:min(310px, calc(100vw - 40px));
+  background:var(--surface);border:1px solid var(--surface-line);border-radius:18px;
+  box-shadow:var(--shadow);padding:14px;
+  display:none; flex-direction:column; gap:6px; text-align:right;
+}
+.theme-panel.open{display:flex;animation:fadeIn .18s ease}
+.theme-title{font-weight:800;font-size:.95rem;margin-bottom:2px}
+.theme-group{font-size:.72rem;color:var(--muted);margin:7px 2px 2px;font-weight:800;letter-spacing:.3px}
+.theme-opt{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:right;
+  background:var(--surface-soft);border:1.5px solid var(--surface-line);
+  border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;color:var(--ink);
+  transition:var(--transition);
+}
+.theme-opt:hover{border-color:var(--purple);transform:translateX(-2px)}
+.theme-opt.active{border-color:var(--purple);background:var(--soft-purple)}
+.theme-dot{width:22px;height:22px;border-radius:50%;background:var(--sw);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);flex-shrink:0}
+.theme-name{font-weight:700;font-size:.88rem;flex:1}
+.theme-check{opacity:0;color:var(--purple);font-weight:900;font-size:1rem}
+.theme-opt.active .theme-check{opacity:1}
+@media(max-width:600px){
+  .theme-btn{width:40px;height:40px;font-size:1.05rem}
+  /* position:relative (نه static) تا هم z-index اثر کند و هم ناحیهٔ
+     لمسِ .a11y-hit::after به خودِ دکمه لنگر شود، نه به کل هدر */
+  .back-link{position:relative;transform:none;margin-bottom:10px;z-index:40}
+  .back-link:hover{transform:translateX(-3px)}
+}
+
+/* ══════════════════════════════════════════════════
+   پالت تم‌ها — هم‌نام با تم‌های لابی حکیمستان
+   (ذخیرهٔ انتخاب کاربر بین لابی و این صفحه مشترک است)
+   ══════════════════════════════════════════════════ */
+
+/* شب عرفانی — بنفش تیره و طلایی */
+body[data-theme="night"]{
+  color-scheme:dark;
+  --page:#171233;--surface:#211a44;--surface-soft:#1a1538;--surface-line:#342a60;
+  --ink:#f3edff;--muted:#a99fd6;
+  --purple:#9d8ff5;--purple-dark:#7a68c9;
+  --shadow:0 14px 36px rgba(0,0,0,.45);
+  --soft-purple:#2a2153;--soft-green:#152c22;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(245,199,106,.14), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(122,104,201,.20), transparent 27rem),
+    var(--page);
+}
+
+/* اقیانوس نیمه‌شب — آبی تیره */
+body[data-theme="ocean"]{
+  color-scheme:dark;
+  --page:#07202f;--surface:#0d2c41;--surface-soft:#0a2436;--surface-line:#1c4259;
+  --ink:#eaf6ff;--muted:#8fb8d0;
+  --purple:#38bdf8;--purple-dark:#0ea5e9;
+  --shadow:0 14px 36px rgba(0,0,0,.45);
+  --soft-purple:#10314a;--soft-green:#0e2f26;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(56,189,248,.16), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(14,165,233,.12), transparent 27rem),
+    var(--page);
+}
+
+/* جنگل اسرارآمیز — سبز تیره */
+body[data-theme="forest"]{
+  color-scheme:dark;
+  --page:#0b221a;--surface:#122e21;--surface-soft:#0e261b;--surface-line:#24503a;
+  --ink:#ecfdf5;--muted:#93bfa8;
+  --purple:#34d399;--purple-dark:#10b981;
+  --shadow:0 14px 36px rgba(0,0,0,.45);
+  --soft-purple:#16342a;--soft-green:#163a28;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(52,211,153,.14), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(16,185,129,.10), transparent 27rem),
+    var(--page);
+}
+
+/* صبح روشن — گرم و روشن */
+body[data-theme="sunny"]{
+  --page:#fff8ec;--surface:#fffdf8;--surface-soft:#fdf3e3;--surface-line:#f3e3c8;
+  --ink:#43320f;--muted:#8a744c;
+  --purple:#f59e0b;--purple-dark:#d97706;
+  --shadow:0 14px 36px rgba(146,64,14,.12);
+  --soft-purple:#fdf0dc;--soft-green:#effaf0;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(245,158,11,.18), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(251,191,36,.14), transparent 27rem),
+    var(--page);
+}
+
+/* آسمان آبی — روشن و آبی */
+body[data-theme="sky"]{
+  --page:#f0f9ff;--surface:#ffffff;--surface-soft:#e8f4fd;--surface-line:#d3e9f8;
+  --ink:#16324f;--muted:#5b7a9e;
+  --purple:#0ea5e9;--purple-dark:#0369a1;
+  --shadow:0 14px 36px rgba(2,100,160,.14);
+  --soft-purple:#e0f2fe;--soft-green:#e8f7f0;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(56,189,248,.22), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(99,102,241,.12), transparent 27rem),
+    var(--page);
+}
+
+/* آب‌نباتی — پاستلی */
+body[data-theme="candy"]{
+  --page:#fdf2fb;--surface:#ffffff;--surface-soft:#faeaf8;--surface-line:#f2d8ef;
+  --ink:#45243e;--muted:#93648a;
+  --purple:#d946ef;--purple-dark:#c026d3;
+  --shadow:0 14px 36px rgba(157,23,77,.12);
+  --soft-purple:#fae8fb;--soft-green:#e9faf1;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(217,70,239,.14), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(167,139,250,.16), transparent 27rem),
+    var(--page);
+}
+
+/* حکیمستان شاد — نارنجی و آبی */
+body[data-theme="shad"]{
+  --page:#fff4ed;--surface:#ffffff;--surface-soft:#ffeadd;--surface-line:#f8dcc8;
+  --ink:#3b2412;--muted:#94715a;
+  --purple:#ff7d3b;--purple-dark:#ea580c;
+  --shadow:0 14px 36px rgba(120,53,15,.14);
+  --soft-purple:#ffedd9;--soft-green:#eafaf0;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(255,125,59,.16), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(61,139,255,.16), transparent 27rem),
+    var(--page);
+}
+
+/* کاشی — گنبد فیروزه‌ای روشن، هم‌پالت با لابی حکیمستان */
+body[data-theme="kashi"]{
+  color-scheme:light;
+  --page:#fbf8f1;--surface:#ffffff;--surface-soft:#fffdf7;--surface-line:rgba(0,128,128,.20);
+  --ink:#1a2a3a;--muted:#4f6274;--purple:#008080;--purple-dark:#00696a;
+  --teal:#008080;--yellow:#d4af37;--coral:#c25a48;--green:#0b7a5e;
+  --shadow:0 14px 36px rgba(26,42,58,.12);--soft-purple:#eaf5f2;--soft-green:#e9f6ef;
+  background-color:#fbf8f1;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22350%22%20height=%22350%22%20viewBox=%220%200%20350%20350%22%3E%20%3Cdefs%3E%20%3Cg%20id=%22petal%22%3E%20%3Cpath%20d=%22M0%20-14%20C%2015%20-27%2015%20-45%200%20-60%20C%20-15%20-45%20-15%20-27%200%20-14%20Z%22/%3E%20%3C/g%3E%20%3Cg%20id=%22rosette%22%3E%20%3Ccircle%20r=%2260%22/%3E%20%3Ccircle%20r=%2245%22%20stroke-dasharray=%223%206%22/%3E%20%3Cuse%20href=%22%23petal%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(45)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(90)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(135)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(180)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(225)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(270)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(315)%22/%3E%20%3Ccircle%20r=%2216%22/%3E%20%3Cpath%20d=%22M0%20-16%20L%209%20-6%20L%200%204%20L%20-9%20-6%20Z%22/%3E%20%3Cpath%20d=%22M0%2016%20L%209%206%20L%200%20-4%20L%20-9%206%20Z%22/%3E%20%3Cpath%20d=%22M-16%200%20L%20-6%20-9%20L%204%200%20L%20-6%209%20Z%22/%3E%20%3Cpath%20d=%22M16%200%20L%206%20-9%20L%20-4%200%20L%206%209%20Z%22/%3E%20%3C/g%3E%20%3Cg%20id=%22corner-rosette%22%3E%20%3Ccircle%20r=%2246%22/%3E%20%3Ccircle%20r=%2233%22%20stroke-dasharray=%223%206%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(45)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(90)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(135)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(180)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(225)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(270)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(315)%22/%3E%20%3Ccircle%20r=%2212%22/%3E%20%3C/g%3E%20%3Cg%20id=%22star%22%3E%20%3Cpath%20d=%22M0%20-24%20L%206%20-6%20L%2024%200%20L%206%206%20L%200%2024%20L%20-6%206%20L%20-24%200%20L%20-6%20-6%20Z%22/%3E%20%3Ccircle%20r=%225%22/%3E%20%3C/g%3E%20%3C/defs%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23008080%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.20%22%3E%20%3Cpath%20d=%22M175%200%20C%20222%2070%20280%20128%20350%20175%20C%20280%20222%20222%20280%20175%20350%20C%20128%20280%2070%20222%200%20175%20C%2070%20128%20128%2070%20175%200%20Z%22%20stroke=%22%23d4af37%22%20stroke-width=%221%22/%3E%20%3Cpath%20d=%22M0%200%20C%2055%2055%20120%2055%20175%200%20C%20230%2055%20295%2055%20350%200%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M0%20350%20C%2055%20295%20120%20295%20175%20350%20C%20230%20295%20295%20295%20350%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M0%200%20C%2055%2055%2055%20120%200%20175%20C%2055%20230%2055%20295%200%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M350%200%20C%20295%2055%20295%20120%20350%20175%20C%20295%20230%20295%20295%20350%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cuse%20href=%22%23rosette%22%20transform=%22translate(175%20175)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(0%200)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(350%200)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(0%20350)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(350%20350)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(175%200)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(0%20175)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(350%20175)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(175%20350)%22/%3E%20%3C/g%3E%20%3C/svg%3E"),
+    radial-gradient(circle at 9% 8%,rgba(212,175,55,.10),transparent 25rem),
+    radial-gradient(circle at 95% 26%,rgba(0,128,128,.08),transparent 27rem);
+  background-size:350px 350px, auto, auto;
+  background-repeat:repeat, no-repeat, no-repeat;
+}
+
+body[data-theme="kashi"] .tag.new{
+  background:#fff8e6;
+  color:#71591c;
+  border-color:rgba(212,175,55,.38);
+}
+
+body[data-theme="kashi"] .tag.math{
+  background:#e9f6ef;
+  color:#0b7a5e;
+  border-color:rgba(11,122,94,.28);
+}
+
+body[data-theme="kashi"] .tag.educational{
+  background:#eaf5f2;
+  color:#00696a;
+  border-color:rgba(0,128,128,.25);
+}
+
+/* مدرن = پالت پیش‌فرض صفحه (:root) — نیازی به بازنویسی نیست */
+
+
+.theme-btn svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; color: var(--purple); }
+/* Classroom chalkboard with a wooden chalk ledge. */
+.page-header {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, .25fr) 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--surface-line);
+  border-radius: 20px;
+  color: #fffaf0;
+  border: 5px solid #a78054;
+  border-bottom: 9px solid #936d46;
+  background-color: #194b43;
+  background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg,#ffffff09 1px,transparent 1px);
+  background-size: 24px 24px;
+  box-shadow: inset 0 0 0 2px #123e36, 0 5px 14px #34291a1a;
+  z-index: 2;
+}
+.page-header .theme-btn, .page-header .back-link {
+  position: relative; inset: auto; transform: none; margin: 0; grid-row: 1;
+}
+.theme-btn { grid-column: 1; justify-self: start; }
+.back-link { grid-column: 3; justify-self: end; }
+.board-copy { grid-row:2; grid-column:1 / 3; text-align:start; padding-block:8px 14px; }
+.board-label { display:inline-block; color:#ffe2a1; font-weight:700; font-size:.85rem; border-bottom:1px dashed #d1bc86; padding-bottom:4px; }
+.board-copy .page-title { justify-content:start; font-size:clamp(2.1rem,5vw,3.7rem); line-height:1.45; margin-block:5px; }
+.school-drawing { grid-row:2; grid-column:3; width:min(100%,360px); height:auto; justify-self:center; }
+.lesson-heading { display:flex; align-items:center; gap:12px; margin-top:28px; color:var(--ink); font-size:1.08rem; font-weight:800; }
+.lesson-heading::after { content:""; flex:1; height:8px; border-bottom:1px solid var(--surface-line); background:repeating-linear-gradient(90deg,var(--surface-line) 0 1px,transparent 1px 10px); }
+.games-grid.has-heading { grid-template-rows:auto; margin-top:28px; }
+.games-grid > .lesson-heading { grid-column:1 / -1; margin-top:0; }
+.page-header::after { content:""; position:absolute; bottom:0; left:12%; width:32px; height:5px; background:#fff3cb; border-radius:3px; box-shadow:38px 0 #edb6ae; }
+.page-header .page-title-icon { color:#f6d591; }
+.page-header .theme-panel { color:var(--ink); }
+.page-subtitle { color:#e0efe8; grid-column: 1 / -1; margin: 0; }
+.theme-panel { top: 4.6rem; right: 1rem; }
+.card-top { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
+.card-info { display: contents; }
+.card-name { margin: 0; }
+.card-desc { grid-column: 1 / -1; }
+.card-cta { padding-top: 12px; border-top: 1px solid var(--surface-line); justify-content: space-between; }
+.game-card { transition: transform .16s ease, border-color .16s ease; }
+.game-card:focus-visible, .page-header :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .page-header { grid-template-columns: 1fr 1fr; }
+  .back-link { grid-column: 2; }
+  .board-copy { grid-column:1 / -1; text-align:center; padding-bottom:0; }
+  .board-copy .page-title { justify-content:center; }
+  .school-drawing { grid-column:1 / -1; grid-row:3; width:180px; }
+  .card-icon { width: 46px; height: 46px; }
+}
+.board-axis { display:block; width:min(180px,70%); height:auto; margin-top:10px; }
+.class-register { display:inline-grid; place-items:center; flex:none; width:36px; height:36px; border-radius:10px; color:var(--ink); background:var(--surface-soft); border:1px solid var(--surface-line); }
+.class-register svg { width:24px; height:24px; }
+.card-cta .arrow { display:inline-grid; place-items:center; width:1.8em; height:1.8em; border-radius:50%; background:color-mix(in srgb,var(--pastel) 24%,var(--surface)); }
+@media (max-width:600px) { .board-axis { margin-inline:auto; } }
+.topic-row { flex-basis:100%; display:flex; gap:8px; flex-wrap:wrap; margin-bottom:3px; }
+.topic { color:var(--lesson-ink); font-weight:700; font-size:.82rem; }
+.topic::before { content:""; display:inline-block; width:.4em; height:.4em; margin-inline-end:.38em; background:currentColor; transform:rotate(45deg); vertical-align:middle; }
+/* A chalk underline and subject stamps, like sketches in a maths notebook. */
+.board-title-ink { display:inline-block; position:relative; padding-bottom:.12em; }
+.board-title-ink::after { content:""; position:absolute; inset:auto 3% 0 1%; height:4px; border-radius:75% 30%; background:#f4cb79; transform:rotate(-2deg); }
+/* Each lesson opens like a colour-coded graph-paper exercise book. */
+.game-card { --card-pad:clamp(18px,4vw,26px); }
+.game-card .card-top { position:relative; }
+.lesson-cover {
+  grid-column:1/-1; display:flex; align-items:center; justify-content:flex-start;
+  height:64px; margin:calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 3px;
+  padding-inline:var(--card-pad); color:var(--lesson-ink);
+  background-color:color-mix(in srgb,var(--pastel) 23%,var(--surface));
+  background-image:linear-gradient(90deg,transparent 95%,color-mix(in srgb,currentColor 12%,transparent) 95%),linear-gradient(transparent 95%,color-mix(in srgb,currentColor 12%,transparent) 95%);
+  background-size:16px 16px; border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);
+}
+/* The perforated tear line and folded tab belong to the paper, not the link. */
+.lesson-cover { position:relative; }
+.lesson-cover::after { content:""; position:absolute; inset:auto 0 0; height:3px; background:repeating-linear-gradient(90deg,transparent 0 7px,currentColor 7px 10px); opacity:.18; pointer-events:none; }
+.lesson-stamp::before { content:""; position:absolute; top:-4px; left:50%; width:18px; height:7px; transform:translateX(-50%) rotate(6deg); background:color-mix(in srgb,var(--pastel) 70%,var(--surface)); border-inline:1px dashed var(--lesson-ink); }
+.game-card .card-cta { border-top-style:dashed; }
+.game-card .card-cta .arrow { background:var(--lesson-ink); color:var(--surface); }
+.lesson-cover svg { width:80px; height:46px; }
+.lesson-stamp { position:absolute; top:calc(17px - var(--card-pad)); left:0; padding:2px 10px; color:var(--lesson-ink); background:var(--surface); border:1px dashed currentColor; border-radius:4px; transform:rotate(-4deg); font-weight:700; direction:ltr; }
+.game-card::before { z-index:1; pointer-events:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .lesson-cover svg { transition:transform .22s ease-out; }
+  .game-card:focus-visible .lesson-cover svg { transform:rotate(-4deg) scale(1.06); }
+  @media (hover:hover) { .game-card:hover .lesson-cover svg { transform:rotate(-4deg) scale(1.06); } }
+}
+.school-drawing { overflow:visible; }
+@media (min-width:601px) { .school-drawing { width:min(100%,400px); } }
+@media (max-width:600px) { .school-drawing { width:min(100%,240px); } }
+@media (prefers-reduced-motion:no-preference) {
+  .paper-book, .paper-school { transform-box:fill-box; transform-origin:center bottom; }
+  .paper-book { animation:open-spread .55s ease-out both; }
+  .paper-school { animation:unfold-school .85s .25s cubic-bezier(.2,.8,.25,1) both; }
+  @keyframes open-spread { from { transform:scale(.83,.65); opacity:.3; } }
+  @keyframes unfold-school { from { transform:skewX(-8deg) scaleY(.08); } 75% { transform:skewX(1deg) scaleY(1.03); } to { transform:none; } }
+  .flight-line { animation:chalk-flight 1.4s .8s ease-out both; }
+  .paper-plane { animation:plane-arrival 1.4s .8s ease-out both; }
+  .yard-pupil { animation:yard-hop .55s 1.2s ease-out 2; }
+  @keyframes chalk-flight { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  @keyframes plane-arrival { from { transform:translate(-74px,17px) rotate(-4deg); opacity:0; } 35% { opacity:1; } to { transform:none; } }
+  @keyframes yard-hop { 50% { transform:translateY(-4px); } }
+}
+.class-bell { width:1.25em; height:1.25em; vertical-align:middle; margin-inline-end:.25em; transform-origin:50% 15%; }
+@media (prefers-reduced-motion:no-preference) {
+  .class-bell { animation:class-ring .75s ease-out 1; }
+  @keyframes class-ring { 25% { transform:rotate(15deg); } 55% { transform:rotate(-10deg); } 80% { transform:rotate(5deg); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .game-card, .card-cta .arrow, .page-header * { transition: none; animation: none; }
+  .game-card:hover, .game-card:hover .arrow { transform: none; }
+}
+/* ══════════════════════════════════════════════════
+   مدرسهٔ فارسی — تختهٔ کتاب‌خانه، کتاب باز متحرک و نوار پیشرفت هر بازی
+   ══════════════════════════════════════════════════ */
+.page-header {
+  background-color:#47213f;
+  background-image:radial-gradient(circle at 20% 35%,#ffffff12,transparent 45%),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size:auto,24px 24px,24px 24px;
+  box-shadow:inset 0 0 0 2px #321530,0 5px 14px #2a17281f;
+}
+.page-subtitle { color:#f3e3ee; }
+.atlas-total { margin:10px 0 0; color:#ffe2a1; font-weight:700; font-size:.9rem; }
+.atlas-total[hidden] { display:none; }
+.vocab-card { --chalk:#5a3e9e; --pastel:#d5c6ff; }
+.hamava-card { --chalk:#9a4219; --pastel:#ffc9a8; }
+.dastan-card { --chalk:#0d6767; --pastel:#9fe3dd; }
+.lesson-stamp { direction:rtl; }
+@media (min-width:1000px) { .games-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.trip-progress { flex-basis:100%; display:flex; align-items:center; gap:10px; margin:4px 0 6px; font-size:.8rem; font-weight:700; color:var(--muted); }
+.tp-bar { position:relative; flex:0 0 30%; height:10px; border-radius:99px; overflow:hidden;
+  background:color-mix(in srgb,var(--pastel) 22%,var(--surface)); border:1px solid color-mix(in srgb,var(--chalk) 28%,var(--surface)); }
+.tp-bar i { position:absolute; inset:0 0 0 auto; width:0; border-radius:inherit;
+  background:linear-gradient(270deg,var(--chalk),color-mix(in srgb,var(--chalk) 50%,var(--pastel)));
+  transition:width 1s cubic-bezier(.2,.8,.2,1) .35s; }
+.tp-bar i::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,#ffffff70 50%,transparent 70%); transform:translateX(120%); }
+.trip-progress.is-done .tp-txt { color:var(--lesson-ink); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt { color:var(--ink); }
+.book-drawing { overflow:visible; }
+.book-letter { font:800 19px Vazirmatn,Tahoma,sans-serif; }
+.book-bubble-text { font:800 10px Vazirmatn,Tahoma,sans-serif; }
+/* Without motion the quill rests at the end of the last written line. */
+.book-quill { transform:translate(218px,132px); }
+@media (prefers-reduced-motion:no-preference) {
+  .tp-bar i::after { animation:tp-shine 2.8s 1.4s ease-in-out infinite; }
+  @keyframes tp-shine { 0% { transform:translateX(120%); } 45%,100% { transform:translateX(-120%); } }
+  .book-open { transform-box:fill-box; transform-origin:50% 100%; animation:book-open .9s cubic-bezier(.2,.8,.25,1) both; }
+  @keyframes book-open { from { transform:scaleX(.08); opacity:.2; } 70% { transform:scaleX(1.03); opacity:1; } to { transform:none; } }
+  /* the quill writes four right-to-left lines in 8s, then the page turns */
+  .book-quill { animation:quill-write 8s 1s linear infinite both; }
+  @keyframes quill-write {
+    0% { transform:translate(290px,84px); } 20% { transform:translate(194px,84px); }
+    22.5% { transform:translate(290px,100px); } 42.5% { transform:translate(194px,100px); }
+    45% { transform:translate(290px,116px); } 65% { transform:translate(194px,116px); }
+    67.5% { transform:translate(290px,132px); } 82.5% { transform:translate(218px,132px); }
+    88% { transform:translate(250px,96px); } 100% { transform:translate(290px,84px); }
+  }
+  .quill-wiggle { transform-box:fill-box; transform-origin:0 100%; animation:quill-wiggle .26s ease-in-out infinite alternate; }
+  @keyframes quill-wiggle { from { transform:rotate(-5deg) translateY(0); } to { transform:rotate(4deg) translateY(-1.4px); } }
+  .ink-line { animation:8s 1s linear infinite both; }
+  .ink-line.l1 { animation-name:ink1; } .ink-line.l2 { animation-name:ink2; } .ink-line.l3 { animation-name:ink3; } .ink-line.l4 { animation-name:ink4; }
+  @keyframes ink1 { 0% { stroke-dashoffset:1; opacity:1; } 20% { stroke-dashoffset:0; } 90% { opacity:1; } 94%,100% { stroke-dashoffset:0; opacity:0; } }
+  @keyframes ink2 { 0%,22.5% { stroke-dashoffset:1; opacity:1; } 42.5% { stroke-dashoffset:0; } 90% { opacity:1; } 94%,100% { stroke-dashoffset:0; opacity:0; } }
+  @keyframes ink3 { 0%,45% { stroke-dashoffset:1; opacity:1; } 65% { stroke-dashoffset:0; } 90% { opacity:1; } 94%,100% { stroke-dashoffset:0; opacity:0; } }
+  @keyframes ink4 { 0%,67.5% { stroke-dashoffset:1; opacity:1; } 82.5% { stroke-dashoffset:0; } 90% { opacity:1; } 94%,100% { stroke-dashoffset:0; opacity:0; } }
+  .page-flip { transform-box:view-box; transform-origin:180px 0; animation:page-flip 8s 1s ease-in-out infinite both; }
+  @keyframes page-flip { 0%,86% { transform:scaleX(1); opacity:0; } 87% { opacity:1; } 93% { transform:scaleX(.02) skewY(-6deg); } 99% { transform:scaleX(-1); opacity:1; } 100% { transform:scaleX(-1); opacity:0; } }
+  .book-letter { transform-box:fill-box; transform-origin:center; animation:letter-rise 6s ease-out infinite both; animation-delay:var(--d); }
+  @keyframes letter-rise { 0% { transform:translate(0,0) rotate(0) scale(.5); opacity:0; } 15% { opacity:1; } 70% { opacity:.95; } 100% { transform:translate(var(--x),-62px) rotate(var(--r)) scale(1.15); opacity:0; } }
+  .book-bubble { animation:bubble-bob 3.4s ease-in-out infinite; }
+  @keyframes bubble-bob { 50% { transform:translateY(-4px) rotate(-2deg); } }
+  .bubble-swap { animation:bubble-swap 3.4s steps(1) infinite; }
+  .bubble-swap.b2 { animation-delay:-1.7s; }
+  @keyframes bubble-swap { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
+  .book-ribbon { transform-box:fill-box; transform-origin:50% 0; animation:ribbon-sway 3s ease-in-out infinite; }
+  @keyframes ribbon-sway { 0%,100% { transform:rotate(-8deg); } 50% { transform:rotate(7deg); } }
+  .book-spark { transform-box:fill-box; transform-origin:center; animation:spark 2.4s ease-in-out infinite; animation-delay:var(--d); }
+  @keyframes spark { 0%,100% { transform:scale(.3); opacity:0; } 50% { transform:scale(1) rotate(45deg); opacity:1; } }
+  .ink-drop { animation:ink-drop 2.8s ease-in infinite; }
+  @keyframes ink-drop { 0%,60% { transform:translateY(0); opacity:0; } 65% { opacity:1; } 100% { transform:translateY(9px); opacity:0; } }
+  .game-card .lesson-cover .cover-move { animation:cover-move 3.2s ease-in-out infinite alternate; }
+  @keyframes cover-move { to { transform:translateX(-5px); } }
+}
+</style>
+
+  <!-- Hakim Character -->
+  <link rel="preload" href="hakim-core.js" as="script">
+
+</head>
+<body data-theme="kashi">
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="page-header">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="انتخاب تم صفحه" title="تم صفحه" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18h1.4a1.8 1.8 0 0 0 1.1-3.2 1.8 1.8 0 0 1 1.1-3.2H18a3 3 0 0 0 3-3A8.6 8.6 0 0 0 12 3Z"/><circle cx="7.6" cy="10" r="1.1"/><circle cx="10.4" cy="6.9" r="1.1"/><circle cx="15" cy="7.2" r="1.1"/></svg></button>
+<div class="theme-panel" id="themePanel" role="dialog" aria-label="انتخاب تم صفحه">
+  <div class="theme-title">🎨 تم صفحه رو انتخاب کن</div>
+  <div class="theme-group">✨ تم اصلی حکیمستان</div>
+  <button type="button" class="theme-opt" data-theme="kashi"><span class="theme-dot" style="--sw:linear-gradient(135deg,#fbf8f1,#008080 55%,#d4af37)"></span><span class="theme-name">کاشی <small>(گنبد فیروزه‌ای — روشن)</small></span><span class="theme-check">✓</span></button>
+  <div class="theme-group">تیره</div>
+  <button type="button" class="theme-opt" data-theme="night"><span class="theme-dot" style="--sw:linear-gradient(135deg,#2a1a4a,#f5c76a)"></span><span class="theme-name">شب عرفانی</span><span class="theme-check">✓</span></button>
+  <button type="button" class="theme-opt" data-theme="ocean"><span class="theme-dot" style="--sw:linear-gradient(135deg,#0a2740,#38bdf8)"></span><span class="theme-name">اقیانوس نیمه‌شب</span><span class="theme-check">✓</span></button>
+  <button type="button" class="theme-opt" data-theme="forest"><span class="theme-dot" style="--sw:linear-gradient(135deg,#0a2e1f,#34d399)"></span><span class="theme-name">جنگل اسرارآمیز</span><span class="theme-check">✓</span></button>
+  <div class="theme-group">روشن</div>
+  <button type="button" class="theme-opt" data-theme="sunny"><span class="theme-dot" style="--sw:linear-gradient(135deg,#fff8ec,#f59e0b)"></span><span class="theme-name">صبح روشن</span><span class="theme-check">✓</span></button>
+  <button type="button" class="theme-opt" data-theme="sky"><span class="theme-dot" style="--sw:linear-gradient(135deg,#e0f2fe,#0ea5e9)"></span><span class="theme-name">آسمان آبی</span><span class="theme-check">✓</span></button>
+  <div class="theme-group">کارتونی</div>
+  <button type="button" class="theme-opt" data-theme="candy"><span class="theme-dot" style="--sw:linear-gradient(135deg,#f9a8d4,#a78bfa,#6ee7b7)"></span><span class="theme-name">آب‌نباتی</span><span class="theme-check">✓</span></button>
+  <button type="button" class="theme-opt" data-theme="shad"><span class="theme-dot" style="--sw:linear-gradient(135deg,#ff7d3b,#3d8bff)"></span><span class="theme-name">حکیمستان شاد</span><span class="theme-check">✓</span></button>
+  <div class="theme-group">✨ حالت ویژه</div>
+  <button type="button" class="theme-opt" data-theme="modern"><span class="theme-dot" style="--sw:linear-gradient(135deg,#ff7d3b,#3ba7ff)"></span><span class="theme-name">مدرن</span><span class="theme-check">✓</span></button>
+</div>
+      <a href="index.html" class="back-link">
+        <span>←</span>
+        <span>بازگشت به لابی</span>
+      </a>
+      <div class="board-copy">
+        <span class="board-label"><svg class="class-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-4v-3a5 5 0 0 0-10 0v3zm5 2a2 2 0 0 0 4 0M12 3V1M3 6l-2-2m20 2 2-2"/></svg> زنگ فارسی · پایهٔ پنجم</span>
+        <h1 class="page-title"><span class="board-title-ink">مدرسه فارسی</span></h1>
+        <p class="page-subtitle">کتابت را باز کن! واژه‌های تازه یاد بگیر، درست بنویس و داستان خودت را بساز؛ سه بازی برای کتاب‌های فارسی و نگارش پنجم.</p>
+        <p class="atlas-total" id="atlasTotal" hidden></p>
+      </div>
+      <svg class="school-drawing book-drawing" id="bookArt" viewBox="0 0 360 200" fill="none" aria-hidden="true" focusable="false">
+        <!-- An open storybook: a quill writes right-to-left lines, the page turns, letters float up. -->
+        <defs>
+          <linearGradient id="fa-page-r" x1="0" x2="1"><stop stop-color="#e9d6ae"/><stop offset=".12" stop-color="#fff7e2"/><stop offset="1" stop-color="#fbedcc"/></linearGradient>
+          <linearGradient id="fa-page-l" x1="1" x2="0"><stop stop-color="#e9d6ae"/><stop offset=".12" stop-color="#fff7e2"/><stop offset="1" stop-color="#fbedcc"/></linearGradient>
+          <linearGradient id="fa-flip" x1="0" x2="1"><stop stop-color="#dcc497"/><stop offset=".5" stop-color="#fff3d6"/><stop offset="1" stop-color="#f3e0b8"/></linearGradient>
+        </defs>
+        <ellipse cx="180" cy="184" rx="150" ry="10" fill="#1a0b18" opacity=".35"/>
+        <!-- stacked books and an inkpot on the desk -->
+        <g stroke-linejoin="round">
+          <rect x="14" y="166" width="40" height="10" rx="2" fill="#2f7d74" stroke="#1d544e"/><rect x="18" y="156" width="34" height="10" rx="2" fill="#d38b3a" stroke="#8f5a20"/><rect x="12" y="146" width="38" height="10" rx="2" fill="#7c5bc4" stroke="#4e3787"/>
+          <path d="M16 151h30M22 161h26M18 171h32" stroke="#fff" stroke-opacity=".45"/>
+          <path d="M318 176h28v-15q0-6-6-8h-16q-6 2-6 8z" fill="#2c2350" stroke="#171233"/><rect x="325" y="146" width="14" height="7" rx="2" fill="#3b3070" stroke="#171233"/>
+          <path d="M323 160q2-4 6-4" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+          <circle class="ink-drop" cx="332" cy="146" r="1.8" fill="#4b3fa0"/>
+        </g>
+        <g class="book-open">
+          <path d="M48 168Q114 152 180 168Q246 152 312 168L314 176Q246 160 180 177Q114 160 46 176Z" fill="#8f2f3c" stroke="#5e1a25" stroke-linejoin="round"/>
+          <path d="M56 164Q118 149 180 165M304 164Q242 149 180 165" stroke="#d8bf8f" stroke-width="3"/>
+          <path d="M180 66Q118 48 60 64L56 162Q118 146 180 162Z" fill="url(#fa-page-l)" stroke="#cdb385" stroke-linejoin="round"/>
+          <path d="M180 66Q242 48 300 64L304 162Q242 146 180 162Z" fill="url(#fa-page-r)" stroke="#cdb385" stroke-linejoin="round"/>
+          <!-- left page: a small story picture and written lines -->
+          <rect x="84" y="74" width="78" height="44" rx="3" fill="#e5f3ee" stroke="#c9a66b"/>
+          <circle cx="146" cy="86" r="6" fill="#ffcf6b"/>
+          <path d="M85 117q18-20 38-6 18-14 38 6z" fill="#9fd4a8"/><path d="M98 88q4-4 8 0 4-4 8 0" stroke="#5b6b7a" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M106 109v-9m-4 3 4-5 4 5" stroke="#3f7f55" stroke-width="1.6" stroke-linecap="round"/>
+          <g stroke="#b9a27a" stroke-width="1.6" stroke-linecap="round" opacity=".7"><path d="M164 130q-6-3-12 0t-12 0t-12 0t-12 0t-12 0t-12 0t-12 0"/><path d="M164 144q-6-3-12 0t-12 0t-12 0t-12 0t-12 0"/></g>
+          <!-- right page: the lines the quill is writing -->
+          <g stroke="#3b2a6e" stroke-width="1.8" stroke-linecap="butt">
+            <path class="ink-line l1" pathLength="1" stroke-dasharray="1 2" d="M290 84q-6-3-12 0t-12 0t-12 0t-12 0t-12 0t-12 0t-12 0t-12 0"/>
+            <path class="ink-line l2" pathLength="1" stroke-dasharray="1 2" d="M290 100q-6-3-12 0t-12 0t-12 0t-12 0t-12 0t-12 0t-12 0t-12 0"/>
+            <path class="ink-line l3" pathLength="1" stroke-dasharray="1 2" d="M290 116q-6-3-12 0t-12 0t-12 0t-12 0t-12 0t-12 0t-12 0t-12 0"/>
+            <path class="ink-line l4" pathLength="1" stroke-dasharray="1 2" d="M290 132q-6-3-12 0t-12 0t-12 0t-12 0t-12 0t-12 0"/>
+          </g>
+          <!-- the turning page (only visible while it turns) -->
+          <path class="page-flip" opacity="0" d="M180 66Q242 48 300 64L304 162Q242 146 180 162Z" fill="url(#fa-flip)" stroke="#cdb385" stroke-linejoin="round"/>
+          <path class="book-ribbon" d="M182 168v22l4-4 4 4v-22" fill="#c25a48" stroke="#8a2f22" stroke-linejoin="round"/>
+        </g>
+        <!-- the quill: its tip is the origin, so the CSS path is the line being written -->
+        <g class="book-quill"><g class="quill-wiggle">
+          <path d="M0 0 3-5Q12-30 34-40 26-18 6-3Z" fill="#fffaf0" stroke="#7a5a8a" stroke-width="1.1" stroke-linejoin="round"/>
+          <path d="M1-1 30-36" stroke="#7a5a8a" stroke-width="1"/><path d="M12-14l6 2m-2-9 6 2m-2-9 6 2" stroke="#c9b8e8" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M0 0l2.4-3.6" stroke="#2c2350" stroke-width="2" stroke-linecap="round"/>
+        </g></g>
+        <!-- letters float up out of the book -->
+        <text class="book-letter" x="168" y="70" text-anchor="middle" fill="#ffd36b" opacity="0" style="--d:0s;--x:-14px;--r:-20deg">ا</text>
+        <text class="book-letter" x="196" y="70" text-anchor="middle" fill="#ffb7a1" opacity="0" style="--d:-1s;--x:12px;--r:18deg">ب</text>
+        <text class="book-letter" x="150" y="70" text-anchor="middle" fill="#a8e6cf" opacity="0" style="--d:-2s;--x:-24px;--r:24deg">پ</text>
+        <text class="book-letter" x="212" y="70" text-anchor="middle" fill="#ffd36b" opacity="0" style="--d:-3s;--x:22px;--r:-16deg">س</text>
+        <text class="book-letter" x="184" y="70" text-anchor="middle" fill="#c9b8ff" opacity="0" style="--d:-4s;--x:4px;--r:-28deg">م</text>
+        <text class="book-letter" x="138" y="70" text-anchor="middle" fill="#ffb7a1" opacity="0" style="--d:-5s;--x:-8px;--r:14deg">ک</text>
+        <!-- a speech bubble swaps a homophone pair -->
+        <g transform="translate(70 20)"><g class="book-bubble">
+          <path d="M0 0h62a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H22l-8 7 1-7H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#fffaf0" stroke="#c9a66b"/>
+          <text class="book-bubble-text bubble-swap" x="35" y="18" text-anchor="middle" fill="#9a4219">خوار · خار</text>
+          <text class="book-bubble-text bubble-swap b2" x="35" y="18" text-anchor="middle" fill="#0d6767" opacity="0">حیات · حیاط</text>
+        </g></g>
+        <g fill="#ffe2a1">
+          <path class="book-spark" style="--d:0s" d="M300 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+          <path class="book-spark" style="--d:-.8s" d="M40 96l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
+          <path class="book-spark" style="--d:-1.6s" d="M240 18l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
+          <path class="book-spark" style="--d:-1.2s" d="M330 104l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
+        </g>
+      </svg>
+    </header>
+
+    <!-- Games Grid -->
+    <main class="games-grid has-heading" id="main" aria-labelledby="lessonList">
+    <div class="lesson-heading" id="lessonList"><span class="class-register" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="m5 9 4 .5m6-.5 4-.5m-14 4 4 .5m6-.5 4-.5"/></svg></span>کتاب امروزت را باز کن</div>
+      <!-- لغات فارسی — ۱۸ درس فارسی -->
+      <a href="games/farsi5-vocab.html" class="game-card vocab-card" data-game="farsi5-vocab" data-book="vocab" aria-label="ورود به لغات فارسی؛ معنی، هم‌معنی، متضاد و هم‌خانوادهٔ واژه‌های ۱۸ درس فارسی پنجم">
+        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="26" height="30" rx="3"/><path d="M12 19h14M12 25h10"/><rect x="38" y="6" width="26" height="30" rx="3" transform="rotate(8 51 21)"/><g class="cover-move"><path d="M70 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="currentColor"/></g></svg></div><span class="lesson-stamp" aria-hidden="true">۱۸ درس فارسی</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 12q8-4 16 1 8-5 16-1v26q-8-4-16 1-8-5-16-1z"/><path d="M24 13v26"/><path d="M13 20h6M13 26h6M29 20h6"/></svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-name">لغات فارسی</h2>
+            <p class="card-desc">همهٔ واژه‌های ۱۸ درس کتاب فارسی پنجم را با معنی، هم‌معنی، متضاد و هم‌خانواده یاد بگیر؛ با کارت‌های مرور و بازی‌های واژه، امتیاز جمع کن و سطح‌به‌سطح تا «حکیم کوچک» بالا برو.</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <div class="topic-row"><span class="topic">معنی و هم‌معنی</span><span class="topic">متضاد و هم‌خانواده</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ اولین واژه منتظر توست!</span></div>
+          <span class="tag">📖 ۱۸ درس، ۶ سطح</span><span class="tag">🏆 گواهی‌نامه</span>
+        </div>
+        <span class="card-cta"><span class="cta-text">ورود به لغات فارسی</span> <span class="arrow" aria-hidden="true">←</span></span>
+      </a>
+      <!-- هم‌آواستان — املا · هم‌آواها -->
+      <a href="games/farsi5-hamava.html" class="game-card hamava-card" data-game="farsi5-hamava" data-book="hamava" aria-label="ورود به هم‌آواستان؛ واژه‌های هم‌آوا، حرف‌های هم‌صدا و درست‌نویسی در شش فصل">
+        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h28a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H18l-6 6v-6H6z"/><path d="M42 18h28a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-6v6l-6-6H42z"/><g class="cover-move"><path d="M14 19h16M50 27h16"/></g></svg></div><span class="lesson-stamp" aria-hidden="true">املا · هم‌آواها</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 36 34 10l4 4-20 26-6 2z"/><path d="M30 14l4 4"/><path d="M8 42h14"/></svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-name">هم‌آواستان</h2>
+            <p class="card-desc">خوار و خار، حیات و حیاط، گذاردن و گزاردن! در شش فصل، واژه‌های هم‌آوا و حرف‌های هم‌صدا را با رمزهای یادیار و فرهنگ‌نامهٔ جیبی یاد بگیر و غلط‌های املایی داستان‌ها را شکار کن.</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <div class="topic-row"><span class="topic">هم‌آواها</span><span class="topic">درست‌نویسی</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ فصل اول باز است!</span></div>
+          <span class="tag">🖋️ ۶ فصل، ۳۶ تمرین</span><span class="tag">🏆 گواهی‌نامه</span>
+        </div>
+        <span class="card-cta"><span class="cta-text">ورود به هم‌آواستان</span> <span class="arrow" aria-hidden="true">←</span></span>
+      </a>
+      <!-- داستان‌سرا — ۱۷ درس نگارش -->
+      <a href="games/negaresh5-dastan.html" class="game-card dastan-card" data-game="negaresh5-dastan" data-book="dastan" aria-label="ورود به داستان‌سرا؛ کارگاه نویسندگی ۱۷ درس کتاب نگارش پنجم">
+        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h34v32H8z"/><path d="M14 16h22M14 22h22M14 28h14"/><g class="cover-move"><path d="M52 38 70 10l4 3-18 27-5 2z"/></g></svg></div><span class="lesson-stamp" aria-hidden="true">۱۷ درس نگارش</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 8h20l6 6v26H11z"/><path d="M31 8v6h6"/><path d="M16 21h16M16 27h16M16 33h9"/></svg>
+          </div>
+          <div class="card-info">
+            <h2 class="card-name">داستان‌سرا</h2>
+            <p class="card-desc">کارگاه نویسندگی کتاب نگارش پنجم: در هر درس املا و درک متن را تمرین کن، ایده بگیر، نقشهٔ نوشته بکش، بنویس، با حکیم بازبینی کن و داستانت را منتشر کن تا ستاره بگیری.</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <div class="topic-row"><span class="topic">ایده و نوشتن</span><span class="topic">بازبینی و انتشار</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز داستانی ننوشته‌ای؛ قلمت را بردار!</span></div>
+          <span class="tag">✍️ ۱۷ درس، کارگاه نوشتن</span><span class="tag">🏆 گواهی‌نامه</span>
+        </div>
+        <span class="card-cta"><span class="cta-text">ورود به داستان‌سرا</span> <span class="arrow" aria-hidden="true">←</span></span>
+      </a>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <p>طراح و توسعه‌دهنده: <strong>مهدی شریفیان</strong></p>
+      <p><a href="index.html">حکیمستان</a> | بازی‌های آموزشی هوشمند</p>
+    </footer>
+  </div>
+
+  <!-- Hakim Character -->
+  <div id="hakimPanelMount"></div>
+
+  <!-- JS -->
+<script>
+/* ── انتخاب‌گر تم مدرسهٔ فارسی ──
+   هم‌نام و هم‌کلید با لابی (hakimestan_lobby_theme) تا انتخاب
+   کاربر بین صفحات حفظ شود. */
+(function () {
+  'use strict';
+  var KEY = 'hakimestan_lobby_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  if (!btn || !panel) return;
+
+  var ALLOWED_THEMES = ['kashi', 'night', 'ocean', 'forest', 'sunny', 'sky', 'candy', 'shad', 'modern'];
+  var LEGACY_THEMES = { lapis: 'ocean', rooz: 'sunny' };
+
+  function apply(id) {
+    if (LEGACY_THEMES[id]) id = LEGACY_THEMES[id];
+    if (ALLOWED_THEMES.indexOf(id) === -1) id = 'kashi';
+    document.body.setAttribute('data-theme', id);
+    var opts = panel.querySelectorAll('.theme-opt');
+    for (var i = 0; i < opts.length; i++) {
+      var on = opts[i].getAttribute('data-theme') === id;
+      opts[i].classList.toggle('active', on);
+      opts[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    try { localStorage.setItem(KEY, id); } catch (e) {}
+  }
+
+  function close() {
+    panel.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+
+  var saved = 'kashi';
+  try { saved = localStorage.getItem(KEY) || 'kashi'; } catch (e) {}
+  apply(saved);
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  panel.addEventListener('click', function (e) {
+    var opt = e.target.closest ? e.target.closest('.theme-opt') : null;
+    if (opt) {
+      apply(opt.getAttribute('data-theme'));
+      close();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (panel.classList.contains('open') && !panel.contains(e.target) && e.target !== btn) close();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && panel.classList.contains('open')) {
+      close();
+      btn.focus();
+    }
+  });
+})();
+</script>
+<script>
+/* ── مدرسهٔ فارسی: پیشرفت هر بازی از ذخیرهٔ همین دستگاه ──
+   لغات فارسی: امتیاز تجربه و شش سطح · هم‌آواستان: ۶ فصل × ۶ تمرین · داستان‌سرا: ۱۷ درسِ منتشرشده با ستاره */
+(function () {
+  'use strict';
+  var FA = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); }
+  function read(key) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+  var LEVELS = [0, 100, 250, 500, 900, 1500];
+  var BOOKS = {
+    vocab: function () {
+      var xp = Math.max(0, Number(read('hk_farsi5_student_state_v1').xp) || 0), lvl = 0;
+      for (var i = 0; i < LEVELS.length; i++) if (xp >= LEVELS[i]) lvl = i + 1;
+      return { pct: Math.min(1, xp / 1500), label: xp > 0 ? (lvl === 6 ? 'سطح ۶: حکیم کوچک، ' : 'سطح ' + fa(lvl) + ' از ۶، ') + fa(xp) + ' امتیاز' : '' };
+    },
+    hamava: function () {
+      var done = read('hakim.hamava.v1').done || {}, solved = 0, full = 0;
+      for (var c = 1; c <= 6; c++) {
+        var n = 0;
+        for (var t = 1; t <= 6; t++) if (done['f' + c + '-' + t] && done['f' + c + '-' + t].ok) n++;
+        solved += n; if (n === 6) full++;
+      }
+      return { pct: solved / 36, label: full === 6 ? 'همهٔ ۶ فصل کامل شد، ۳۶ تمرین' : solved ? fa(full) + ' از ۶ فصل کامل، ' + fa(solved) + ' از ۳۶ تمرین' : '' };
+    },
+    dastan: function () {
+      var done = read('hakim.dastan.v1').done || {}, n = 0, stars = 0;
+      for (var l = 1; l <= 17; l++) {
+        var d = done['L' + l];
+        if (d) { n++; stars += Math.max(0, Math.min(3, Number(d.stars) || 0)); }
+      }
+      return { pct: n / 17, label: n === 17 ? 'همهٔ ۱۷ درس منتشر شد، ' + fa(stars) + ' ستاره' : n ? fa(n) + ' از ۱۷ درس منتشر شد، ' + fa(stars) + ' ستاره' : '' };
+    }
+  };
+  var sum = 0, count = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('.game-card[data-book]'), function (card) {
+    var fn = BOOKS[card.getAttribute('data-book')], box = card.querySelector('.trip-progress');
+    if (!fn || !box) return;
+    var p = fn(), bar = box.querySelector('.tp-bar i'), txt = box.querySelector('.tp-txt');
+    sum += p.pct; count++;
+    if (p.label) {
+      txt.textContent = p.label;
+      card.setAttribute('aria-label', card.getAttribute('aria-label') + ' — ' + p.label);
+      var cta = card.querySelector('.cta-text');
+      if (cta && p.pct < 1) cta.textContent = 'ادامه در ' + card.querySelector('.card-name').textContent;
+    }
+    box.classList.toggle('is-done', p.pct >= 1);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (bar) bar.style.width = Math.round(p.pct * 100) + '%'; }); });
+  });
+  var total = document.getElementById('atlasTotal');
+  if (total && count && sum > 0) {
+    total.textContent = '📚 تا این‌جا ' + fa(Math.round(sum / count * 100)) + '٪ از مسیر مدرسهٔ فارسی را رفته‌ای.';
+    total.hidden = false;
+  }
+})();
+</script>
+<script src="hakim-core.js"></script>
+<!-- 📊 ردیاب بازدید حکیمستان -->
+<script>
+(function(){
+  try {
+    var API = 'https://script.google.com/macros/s/AKfycbztmPYCnyvlIpAlwC68yp6mLbUHbGKy6TA0875h_RK3CIN9h1lG5Uk_vrG28P1LbYgE/exec';
+    if (localStorage.getItem('hk_no_stats') === '1') return; // انصراف از آمار بازدید (صفحهٔ حریم خصوصی)
+    var userId = localStorage.getItem('hk_uid');
+    var isNew = false;
+    if (!userId) {
+      userId = 'hk_' + Math.random().toString(36).substr(2, 9);
+      localStorage.setItem('hk_uid', userId);
+      isNew = true;
+    }
+    var ua = navigator.userAgent;
+    var device = 'دسکتاپ';
+    if (/mobile|android|iphone|ipod/i.test(ua)) device = 'موبایل';
+    else if (/ipad|tablet/i.test(ua)) device = 'تبلت';
+    var browser = 'سایر';
+    if (ua.indexOf('Firefox') > -1) browser = 'Firefox';
+    else if (ua.indexOf('Edg') > -1) browser = 'Edge';
+    else if (ua.indexOf('Chrome') > -1) browser = 'Chrome';
+    else if (ua.indexOf('Safari') > -1) browser = 'Safari';
+    var os = 'سایر';
+    if (/android/i.test(ua)) os = 'Android';
+    else if (/iphone|ipad|ipod/i.test(ua)) os = 'iOS';
+    else if (/windows/i.test(ua)) os = 'Windows';
+    else if (/mac/i.test(ua)) os = 'Mac';
+    else if (/linux/i.test(ua)) os = 'Linux';
+    var ref = 'مستقیم';
+    if (document.referrer) {
+      if (document.referrer.indexOf('hakimistan.ir') > -1) ref = 'داخلی';
+      else if (document.referrer.indexOf('google') > -1) ref = 'گوگل';
+      else if (document.referrer.indexOf('eitaa') > -1) ref = 'ایتا';
+      else if (document.referrer.indexOf('shad') > -1) ref = 'شاد';
+      else ref = 'سایر';
+    }
+    if (navigator.onLine !== false) fetch(API, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'logVisit',
+        userId: userId,
+        page: (function(){ var p = location.pathname.replace(/^\//, '').split('/').filter(Boolean); if (p.length === 0) return 'index.html'; if (p.length === 1) return p[0]; return p.slice(-2).join('/'); })(),
+        device: device,
+        browser: browser,
+        os: os,
+        lang: navigator.language || 'fa',
+        ref: ref,
+        isNew: isNew
+      })
+    }).catch(function(){});
+  } catch(e){}
+})();
+</script>
+<!-- hakim-core:start -->
+<script src="js/hakim-security.js" defer></script>
+<script src="js/hakim-a11y.js" defer></script>
+<script src="js/hakim-sw-register.js" defer></script>
+<!-- hakim-core:end -->
+</body>
+</html>
