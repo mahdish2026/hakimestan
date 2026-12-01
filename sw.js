@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.165';
+const VERSION = 'hakim-v1.5.167';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -235,6 +235,25 @@ const PREFETCH_PAGES = [
   './games/jahan-gard/audio/continents.mp3',
   './games/jahan-gard/audio/people.mp3',
   './games/jahan-gard/audio/regions.mp3',
+  './games/safar-ziarati.html',
+  './games/safar-ziarati/style.css',
+  './games/safar-ziarati/map.js',
+  './games/safar-ziarati/data.js',
+  './games/safar-ziarati/art.js',
+  './games/safar-ziarati/scenes.js',
+  './games/safar-ziarati/scenes2.js',
+  './games/safar-ziarati/arcade.js',
+  './games/safar-ziarati/play.js',
+  './games/safar-ziarati/app.js',
+  './games/safar-ziarati/audio/hajj.mp3',
+  './games/safar-ziarati/audio/qibla.mp3',
+  './games/safar-ziarati/audio/mecca.mp3',
+  './games/safar-ziarati/audio/hijrat.mp3',
+  './games/safar-ziarati/audio/madineh.mp3',
+  './games/safar-ziarati/audio/iraq.mp3',
+  './games/safar-ziarati/audio/iraqlife.mp3',
+  './games/safar-ziarati/audio/najaf.mp3',
+  './games/safar-ziarati/audio/karbala.mp3',
   './kelasyar.html',
   './masir-yadgiri.html',
   './morur.html',

@@ -32,6 +32,7 @@ body[data-world="dastan"] { --hw-d1: #22143a; --hw-d2: #3f2668; --hw-d3: #5b3a8c
 body[data-world="mehr"] { --hw-d1: #06332a; --hw-d2: #0b5c4c; --hw-d3: #117a65; --hw-acc: #ffd56b; --hw-acc-2: #ff9fbf; --hw-glow: rgba(255, 213, 107, .35); }
 body[data-world="adad"] { --hw-d1: #071d45; --hw-d2: #0f3a86; --hw-d3: #1d63c9; --hw-acc: #ffd56b; --hw-acc-2: #7fe0ff; --hw-glow: rgba(127, 224, 255, .35); }
 body[data-world="jahan"] { --hw-d1: #050b2e; --hw-d2: #0b2a6b; --hw-d3: #0b5cad; --hw-acc: #ffd56b; --hw-acc-2: #7dd3fc; --hw-glow: rgba(125, 211, 252, .38); }
+body[data-world="safar"] { --hw-d1: #1d1236; --hw-d2: #4a2a5e; --hw-d3: #8a4a2a; --hw-acc: #ffd56b; --hw-acc-2: #f9c58d; --hw-glow: rgba(255, 213, 107, .36); }
 
 body[data-world] {
   background:
@@ -756,6 +757,12 @@ html[data-theme="night"] .hw-node button { border-color: var(--surface); }
 
 /* جهان‌گرد کوچک: زمینِ چرخان، خورشید و ماهِ در مدار */
 .hw-art-jahan .hw-scene-wrap { transform: rotate(-2deg); }
+.hw-art-safar .hw-scene-wrap { transform: rotate(1.5deg); }
+.hw-sf-tw { animation: hwSfTw 3s ease-in-out infinite; }
+@keyframes hwSfTw { 50% { opacity: .25; } }
+.hw-sf-caravan { animation: hwSfWalk 16s linear infinite; }
+@keyframes hwSfWalk { from { transform: translateX(-60px); } to { transform: translateX(470px); } }
+@media (prefers-reduced-motion: reduce) { .hw-sf-tw, .hw-sf-caravan { animation: none; } }
 .hw-jh-strip { animation: hwJhSpin 36s linear infinite; }
 @keyframes hwJhSpin { from { transform: translateX(-900px); } to { transform: translateX(-180px); } }
 .hw-jh-tw { animation: hwJhTw 3.4s ease-in-out infinite; }
