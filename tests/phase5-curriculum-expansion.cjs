@@ -28,7 +28,7 @@ const GAMES = [
   { id: 'math-measurement', name: 'پیمانه‌ستان', global: 'MeasurementData', app: 'PeymanestanApp', storage: 'hakim.measurement.v1' },
   { id: 'math-stats', name: 'آمارستان', global: 'StatsData', app: 'AmarestanApp', storage: 'hakim.stats.v1' },
   { id: 'farsi5-hamava', name: 'هم‌آواستان', global: 'HamavaData', app: 'HamavaApp', storage: 'hakim.hamava.v1' },
-  { id: 'iran-geography', name: 'ایران‌گرد کوچک', global: 'IranGeoData', app: 'IranGeoApp', storage: 'hakim.irangeo.v1' },
+  { id: 'iran-geography', name: 'ایران‌گرد کوچک', global: 'IranGardData', app: 'IranGeoApp', storage: 'hakim.irangeo.v1' },
   { id: 'math-adad', name: 'عددستان', global: 'AdadData', app: 'AdadApp', storage: 'hakim.adad.v1' }
 ];
 const NEW_ROOT_PAGES = ['kelasyar.html', 'masir-yadgiri.html'];
@@ -139,26 +139,47 @@ for (const ch of hamava.chapters) {
 }
 assert.ok(hamavaTasks >= 36, 'هم‌آواستان needs >= 36 tasks');
 
-// ---- 4) Iran geography ---------------------------------------------------
-const geo = loadData('games/iran-geography/data.js', 'IranGeoData');
-assert.ok(geo.missions.length >= 6, 'ایران‌گرد کوچک needs 6 missions');
-assert.ok(geo.mapPins.length >= 18, 'ایران‌گرد کوچک needs >= 18 atlas pins');
-const pinIds = new Set(geo.mapPins.map((p) => p.id));
-assert.equal(pinIds.size, geo.mapPins.length, 'duplicate atlas pin ids');
-let geoTasks = 0, mapTasks = 0;
-for (const m of geo.missions) {
-  for (const t of m.tasks) {
-    geoTasks++;
-    if (t.kind === 'map') {
-      mapTasks++;
-      assert.ok(pinIds.has(t.targetPin), `ایران‌گرد/${t.id}: unknown target pin ${t.targetPin}`);
-    } else {
-      assert.ok(Number.isInteger(t.answer) && t.options[t.answer] !== undefined, `ایران‌گرد/${t.id}: invalid key`);
-    }
+// ---- 4) Iran geography (درس‌های ۵ تا ۱۱، ۱۰ ایستگاه کتاب‌محور) -------------
+const geo = loadData('games/iran-geography/data.js', 'IranGardData');
+const GEO_IDS = ['population', 'spread', 'river', 'watermap', 'factory', 'industry', 'roads', 'transport', 'govern', 'neighbors'];
+assert.equal(JSON.stringify(geo.stages.map((s) => s.id)), JSON.stringify(GEO_IDS), 'ایران‌گرد کوچک must follow the book: 10 stations for lessons 5–11 in order');
+let geoPoints = 0;
+for (const st of geo.stages) {
+  assert.ok(st.title && st.pages && st.badge, `ایران‌گرد/${st.id}: title, book pages and badge are required`);
+  const L = st.lesson;
+  for (const part of ['story', 'missionA', 'missionB', 'rule', 'trap']) {
+    assert.ok(String(L[part] || '').trim().length > 10, `ایران‌گرد/${st.id}: lesson needs «${part}»`);
+  }
+  assert.ok(Array.isArray(L.points) && L.points.length >= 3, `ایران‌گرد/${st.id}: lesson needs >= 3 discovery points`);
+  geoPoints += L.points.length;
+  assert.ok(exists(`games/iran-geography/audio/${st.id}.mp3`), `ایران‌گرد/${st.id}: recorded narration audio missing`);
+}
+// Book accuracy: guard against the old, out-of-book claims and keep the 7 land neighbours.
+{
+  const bank = ['data.js', 'arcade.js', 'scenes.js', 'scenes2.js'].map((f) => read('games/iran-geography/' + f)).join('\n');
+  for (const bad of ['تنها رود قابل کشتیرانی', 'بزرگ‌ترین دریاچهٔ جهان', 'تنها بندر اقیانوسی', 'طولانی‌ترین مرز', 'نواحی آب‌وهوایی']) {
+    assert.ok(!bank.includes(bad), 'ایران‌گرد must not teach the out-of-book claim «' + bad + '»');
+  }
+  for (const nb of ['ترکمنستان', 'آذربایجان', 'ارمنستان', 'ترکیه', 'عراق', 'افغانستان', 'پاکستان']) {
+    assert.ok(bank.includes(nb), 'ایران‌گرد must include the neighbour ' + nb);
+  }
+  for (const fact of ['۱۳۳۵', '۱۴۰۰', 'مادرچاه', 'مظهر', 'گاوخونی', 'ارومیه', 'بافق', 'مبارکه', 'چادرملو', 'شورای نگهبان', '۹۸']) {
+    assert.ok(bank.includes(fact), 'ایران‌گرد must teach the book fact «' + fact + '»');
   }
 }
-assert.ok(geoTasks >= 36 && mapTasks >= 12, 'ایران‌گرد کوچک needs >= 36 tasks with >= 12 on the map');
-
+// Every station has two interactive scenes and an arcade game.
+{
+  const sandbox = { window: { matchMedia: () => ({ matches: false }) } };
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+  for (const f of ['iran-map.js', 'data.js', 'art.js', 'scenes.js', 'scenes2.js', 'arcade.js']) vm.runInContext(read('games/iran-geography/' + f), sandbox, { filename: f });
+  const { IranGardMap, IranArt, IranScenes, IranArcade } = sandbox.window;
+  assert.ok(IranGardMap && IranArt && typeof IranArt.iranMap === 'function', 'iran-map.js/art.js must expose IranGardMap and IranArt.iranMap');
+  assert.ok(IranScenes && typeof IranScenes.mount === 'function', 'scenes must expose IranScenes.mount');
+  assert.ok(IranArcade && typeof IranArcade.mount === 'function', 'arcade.js must expose IranArcade.mount');
+  const svg = IranArt.iranMap({ cities: ['tehran'], rivers: true });
+  assert.ok(/<svg[^>]*role="(img|group)"/.test(svg) && svg.includes('ig-iran'), 'Iran map must render as an accessible SVG');
+}
 // ---- 5) کلاس‌یار and the passport ----------------------------------------
 for (const rel of NEW_ROOT_PAGES) {
   const html = read(rel);
@@ -296,10 +317,13 @@ for (const [appJs, track] of [['games/math-measurement/app.js', 'music9.mp3'], [
   assert.ok(exists('games/' + track), 'missing music file games/' + track);
 }
 const swSrc = read('sw.js');
-for (const asset of ['./js/hakim-logo.js', './js/hakim-cert.js', './css/hakim-cert.css', './assets/img/hakimestan-logo.svg', './assets/img/hakimestan-emblem.svg', './js/hakim-companion.js', './js/hakim-worlds.js', './css/hakim-worlds.css', './games/iran-geography/map-geo.js', './games/iran-geography/lessons.js', './games/iran-geography/lesson-view.js', './games/iran-geography/roadtrip.js', './games/farsi5-hamava/lessons.js', './js/hakim-scene-kit.js', './css/hakim-scenes.css', './css/hakim-tazhib.css', './assets/img/tazhib-cert-frame.webp', './assets/img/tazhib-shamseh.svg', './games/math-measurement/city.js', './games/math-stats/wheel.js', './games/farsi5-hamava/book.js', './assets/img/hamava-page-tazhib.webp', './assets/img/hamava-cover.webp']) {
+for (const asset of ['./js/hakim-logo.js', './js/hakim-cert.js', './css/hakim-cert.css', './assets/img/hakimestan-logo.svg', './assets/img/hakimestan-emblem.svg', './js/hakim-companion.js', './js/hakim-worlds.js', './css/hakim-worlds.css', './games/iran-geography/map-geo.js', './games/iran-geography/iran-map.js', './games/iran-geography/art.js', './games/iran-geography/scenes.js', './games/iran-geography/scenes2.js', './games/iran-geography/arcade.js', './games/farsi5-hamava/lessons.js', './js/hakim-scene-kit.js', './css/hakim-scenes.css', './css/hakim-tazhib.css', './assets/img/tazhib-cert-frame.webp', './assets/img/tazhib-shamseh.svg', './games/math-measurement/city.js', './games/math-stats/wheel.js', './games/farsi5-hamava/book.js', './assets/img/hamava-page-tazhib.webp', './assets/img/hamava-cover.webp']) {
   assert.ok(swSrc.includes(asset), 'sw.js must precache ' + asset);
 }
-for (const L of [...Object.values(loadData('games/iran-geography/lessons.js', 'IranGeoLessons')), ...Object.values(loadData('games/farsi5-hamava/lessons.js', 'HamavaLessons'))]) {
+for (const id of GEO_IDS) {
+  assert.ok(swSrc.includes("'./games/iran-geography/audio/" + id + ".mp3'"), 'sw.js must precache narration games/iran-geography/audio/' + id + '.mp3');
+}
+for (const L of Object.values(loadData('games/farsi5-hamava/lessons.js', 'HamavaLessons'))) {
   assert.ok(exists('games/' + L.audio), 'missing narration audio games/' + L.audio);
   assert.ok(swSrc.includes("'./games/" + L.audio + "'"), 'sw.js must precache narration games/' + L.audio);
 }
@@ -314,49 +338,23 @@ assert.ok(/speechSynthesis/.test(worldsJs) && /fa-IR/.test(worldsJs), 'audio car
 for (const g of GAMES) {
   const app = read(`games/${g.id}/app.js`);
   assert.ok(/function isLocked\(/.test(app) && /locked: isLocked\(/.test(app), g.id + ' must lock stages until the previous one is complete');
-  assert.ok(/function openTask\([^)]*\)\s*\{\s*if \(isLocked\(/.test(app), g.id + ' openTask must refuse locked stages');
+  assert.ok(/function open(Task|Game)\([^)]*\)\s*\{\s*if \(isLocked\(/.test(app), g.id + ' openTask/openGame must refuse locked stages');
   assert.ok(/HakimCert\?*\.mount\(/.test(app) && /seal: \{/.test(app) && /quote:/.test(app), g.id + ' certificate must use the standard A4 HakimCert layout with the world seal and Hakim quote');
   assert.ok(!/signature\(\s*'مهدی/.test(app), g.id + ' certificate must use the Hakimestan logo, not a personal signature line');
 }
 {
-  const geoLessons = loadData('games/iran-geography/lessons.js', 'IranGeoLessons');
   const hamLessons = loadData('games/farsi5-hamava/lessons.js', 'HamavaLessons');
-  for (const m of geo.missions) {
-    const L = geoLessons[m.id];
-    assert.ok(L && L.see && L.learn && L.exam, 'geo lesson for ' + m.id + ' must have see/learn/exam steps');
-    assert.ok(L.narration.length > 400 && /^iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(L.audio), 'geo lesson ' + m.id + ' needs narration + audio path');
-    assert.ok(L.exam.check.length >= 2 && L.exam.check.every((q) => q.o[q.a] && q.why), 'geo lesson ' + m.id + ' needs a valid self-check');
-  }
   for (const ch of hamava.chapters) {
     const L = hamLessons[ch.id];
     assert.ok(L && L.pairs.length >= 2 && L.rule && L.concept, 'hamava lesson for ' + ch.id + ' must have concept, pairs and rule');
     assert.ok(L.narration.length > 400 && /^farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(L.audio), 'hamava lesson ' + ch.id + ' needs narration + audio path');
     assert.ok(L.check.length >= 2 && L.check.every((q) => q.o[q.a] && q.why), 'hamava lesson ' + ch.id + ' needs a valid self-check');
   }
-  // Road-trip home map: every mission is a station on a drivable road and stations/roads stay lock-aware.
-  {
-    const sandbox = { window: { matchMedia: () => ({ matches: false }) } };
-    sandbox.globalThis = sandbox;
-    vm.createContext(sandbox);
-    vm.runInContext(read('games/iran-geography/roadtrip.js'), sandbox, { filename: 'roadtrip.js' });
-    const R = sandbox.window.IranGeoRoad;
-    assert.ok(R && typeof R.render === 'function' && typeof R.mount === 'function' && typeof R.goNext === 'function', 'roadtrip.js must expose IranGeoRoad.render/mount/goNext');
-    assert.equal(R.STOPS.length, geo.missions.length + 1, 'road trip needs a start node plus one station per mission');
-    assert.equal(R.ROADS.length, geo.missions.length, 'road trip needs one road between consecutive stations');
-    for (const st of R.STOPS) assert.ok(geo.mapPins.some((p) => p.id === st.pin), 'road-trip station must sit on a real map pin: ' + st.pin);
-    const lockedAt = 3;
-    const html = R.render({
-      missions: geo.missions, pins: geo.mapPins, map: loadData('games/iran-geography/map-geo.js', 'IranGeoMap'), trip: { at: 0, km: 0, paved: 1 },
-      solved: (i) => (i < lockedAt - 1 ? geo.missions[i].tasks.length : 0), stars: () => 0, seen: (i) => i < lockedAt - 1,
-      locked: (i) => i >= lockedAt, openLesson() {}, openTask() {}, lockedNotice() {}, save() {}, sound: () => false
-    });
-    assert.equal((html.match(/data-rt-stop="/g) || []).length, R.STOPS.length, 'every station must be rendered as a tappable stop');
-    assert.equal((html.match(/role="button" tabindex="0"/g) || []).length, R.STOPS.length, 'stations must be keyboard-focusable buttons');
-    assert.equal((html.match(/class="rt-stop is-locked/g) || []).length, geo.missions.length - lockedAt, 'locked missions must render as locked stations');
-    assert.equal((html.match(/class="rt-road is-locked"/g) || []).length, geo.missions.length - lockedAt, 'roads to locked stations must stay closed');
-  }
+  // Iran-gard home: journey map + recorded narration per station + arcade lock.
   const geoApp = read('games/iran-geography/app.js');
-  assert.ok(/IranGeoRoad\.render\(roadCtx\(\)\)/.test(geoApp) && /IranGeoRoad\?\.mount\(main, roadCtx\(\)\)/.test(geoApp), 'geo home must mount the road-trip map');
+  assert.ok(/W\(\)\.journey\(/.test(geoApp) && /certBanner/.test(geoApp) && /celebrate/.test(geoApp), 'geo home must render the shared journey map, certificate banner and celebration');
+  assert.ok(/iran-geography\/audio\/\$\{id\}\.mp3/.test(geoApp), 'geo lessons must play the recorded narration per station');
+  assert.ok(/reportStage|reportProgress|HakimProgress/.test(geoApp), 'geo must report stage progress to the teacher panel');
   // Each game has its own animated world: city builder, spinner + live charts, illuminated book.
   {
     const kit = read('js/hakim-scene-kit.js');
@@ -396,7 +394,7 @@ for (const g of GAMES) {
       assert.ok(exists(img) && fs.statSync(path.join(root, img)).size < 150 * 1024, img + ' must exist and stay under 150 KB');
     }
   }
-  for (const [html, files] of [['games/iran-geography.html', ['iran-geography/data.js', 'iran-geography/lessons.js', 'iran-geography/lesson-view.js', 'iran-geography/roadtrip.js', 'iran-geography/app.js']], ['games/farsi5-hamava.html', ['farsi5-hamava/data.js', 'farsi5-hamava/lessons.js', 'farsi5-hamava/app.js']]]) {
+  for (const [html, files] of [['games/iran-geography.html', ['iran-geography/iran-map.js', 'iran-geography/data.js', 'iran-geography/art.js', 'iran-geography/scenes.js', 'iran-geography/scenes2.js', 'iran-geography/arcade.js', 'iran-geography/app.js']], ['games/farsi5-hamava.html', ['farsi5-hamava/data.js', 'farsi5-hamava/lessons.js', 'farsi5-hamava/app.js']]]) {
     const page = read(html);
     const at = files.map((f) => page.indexOf('src="' + f + '"'));
     assert.ok(at.every((x, i) => x > 0 && (i === 0 || x > at[i - 1])), html + ' must load ' + files.join(' → '));
@@ -407,7 +405,7 @@ console.log(JSON.stringify({
   measurement: { stations: measurement.stages.length, tasks: measurementTasks },
   stats: { stations: stats.stages.length, tasks: statsTasks },
   hamava: { chapters: hamava.chapters.length, tasks: hamavaTasks, lexicon: hamava.lexicon.length },
-  irangeo: { missions: geo.missions.length, tasks: geoTasks, mapTasks, pins: geo.mapPins.length },
+  irangeo: { stations: geo.stages.length, points: geoPoints },
   passportGames: masirGames.length,
   ecosystemWired: true
 }, null, 2));

@@ -49,14 +49,14 @@
 
   /* ───── سیاره‌ها ───── */
   const PLANETS = [
-    { id: 'mercury', name: 'عطارد', c1: '#d6cfc7', c2: '#8d8378', r: 7, fact: 'نزدیک‌ترین سیاره به خورشید و کوچک‌ترینشان.' },
-    { id: 'venus', name: 'ناهید', c1: '#fff1c4', c2: '#d9a441', r: 10, fact: 'داغ‌ترین سیاره؛ به آن «زهره» هم می‌گویند.' },
+    { id: 'mercury', name: 'عطارد', c1: '#d6cfc7', c2: '#8d8378', r: 7, fact: 'نزدیک‌ترین سیاره به خورشید.' },
+    { id: 'venus', name: 'ناهید', c1: '#fff1c4', c2: '#d9a441', r: 10, fact: 'دومین سیاره از خورشید.' },
     { id: 'earth', name: 'زمین', c1: '#8fd3ff', c2: '#1f6fd1', r: 11, fact: 'خانهٔ ما! سومین سیاره از خورشید.', earth: true },
-    { id: 'mars', name: 'مریخ', c1: '#ffb08a', c2: '#c2410c', r: 8.5, fact: 'سیارهٔ سرخ؛ خاکش زنگ‌زده و قرمز است.' },
-    { id: 'jupiter', name: 'مشتری', c1: '#fbe3c2', c2: '#c27a3e', r: 24, fact: 'بزرگ‌ترین سیارهٔ منظومهٔ شمسی.', bands: true },
-    { id: 'saturn', name: 'زحل', c1: '#fff3cf', c2: '#d6a65a', r: 19, fact: 'سیاره‌ای با حلقه‌های زیبا و درخشان.', ring: true },
-    { id: 'uranus', name: 'اورانوس', c1: '#d9fbff', c2: '#4cc3d1', r: 14, fact: 'سیاره‌ای یخی که به پهلو می‌چرخد!' },
-    { id: 'neptune', name: 'نپتون', c1: '#a9c3ff', c2: '#2f4fd6', r: 13.5, fact: 'دورترین سیاره؛ پر از بادهای تند.' }
+    { id: 'mars', name: 'مریخ', c1: '#ffb08a', c2: '#c2410c', r: 8.5, fact: 'چهارمین سیاره؛ همسایهٔ بیرونی زمین.' },
+    { id: 'jupiter', name: 'مشتری', c1: '#fbe3c2', c2: '#c27a3e', r: 24, fact: 'بزرگ‌ترین سیارهٔ منظومهٔ شمسی؛ پنجمین سیاره از خورشید.', bands: true },
+    { id: 'saturn', name: 'زحل', c1: '#fff3cf', c2: '#d6a65a', r: 19, fact: 'سیاره‌ای با حلقه‌های زیبا؛ ششمین سیاره از خورشید.', ring: true },
+    { id: 'uranus', name: 'اورانوس', c1: '#d9fbff', c2: '#4cc3d1', r: 14, fact: 'هفتمین سیاره از خورشید.' },
+    { id: 'neptune', name: 'نپتون', c1: '#a9c3ff', c2: '#2f4fd6', r: 13.5, fact: 'دورترین سیاره از خورشید در منظومهٔ شمسی.' }
   ];
   function planet(p, r, opts = {}) {
     const g = uid('pl');
@@ -439,7 +439,7 @@
       return worldMap({ cls: 'jg-qv jg-qv-map', plain: true, label: 'نقشهٔ جهان؛ یک ناحیه رنگی شده است', extra: `<defs><clipPath id="jgSib"><path d="${M.clips.siberia}"/></clipPath></defs><g class="jg-region-hl">${d}</g>` });
     },
     popBars() {
-      const rows = [['آسیا', 60, '#9ad94e'], ['آفریقا', 15, '#ffc94a'], ['آمریکا', 13, '#f58cc4'], ['اروپا', 11, '#f2685c'], ['اقیانوسیه', 1, '#f59a4a']];
+      const rows = [['آسیا', 68, '#9ad94e'], ['آفریقا', 12, '#ffc94a'], ['اروپا', 11, '#f2685c'], ['آمریکا', 8, '#f58cc4'], ['اقیانوسیه', 1, '#f59a4a']];
       return `<svg class="jg-qv jg-qv-bars" viewBox="0 0 360 170" role="img" aria-label="نمودار سهم جمعیت قاره‌ها" direction="rtl"><rect width="360" height="170" rx="16" fill="#fff7ed"/>
         ${rows.map(([n, v, c], i) => `<text x="344" y="${34 + i * 28}" text-anchor="start" class="jg-bar-name" direction="rtl">${n}</text><rect x="${270 - v * 3.8}" y="${20 + i * 28}" width="${R2(v * 3.8 + 2)}" height="18" rx="9" fill="${c}" class="jg-bar-grow" style="animation-delay:${i * 0.1}s"/><text x="${v > 40 ? R2(280 - v * 3.8) : R2(262 - v * 3.8)}" y="${34 + i * 28}" text-anchor="${v > 40 ? 'end' : 'start'}" class="jg-bar-val" direction="rtl">${v === 1 ? 'کمتر از ۱٪' : 'حدود ' + fa(v) + '٪'}</text>`).join('')}</svg>`;
     }

@@ -168,5 +168,13 @@ assert.ok(exists('games/music7.mp3'));
 assert.ok(html.includes('../js/hakim-visit.js'), 'site visit tracker');
 const teacherSrc = read('panels/teacher.html');
 assert.ok(teacherSrc.includes("'jahan-gard':'جهان‌گرد کوچک'") && teacherSrc.includes("'games/jahan-gard.html':'جهان‌گرد کوچک'") && teacherSrc.includes('<option value="jahan-gard">'), 'teacher panel names results and visits');
+// روایت صوتی فارسی: فایل ضبط‌شده برای هر ایستگاه (speechSynthesis از فارسی پشتیبانی نمی‌کند)
+const sw = read('sw.js');
+for (const id of IDS) {
+  assert.ok(exists(`games/jahan-gard/audio/${id}.mp3`) && fs.statSync(path.join(root, `games/jahan-gard/audio/${id}.mp3`)).size > 50000, id + ': Persian narration mp3');
+  assert.ok(sw.includes(`'./games/jahan-gard/audio/${id}.mp3'`), id + ': narration precached for offline use');
+}
+assert.ok(!/speechSynthesis/.test(app), 'no browser TTS (it cannot speak Persian)');
+assert.ok(/jahan-gard\/audio\/\$\{id\}\.mp3/.test(app) && /duckMusic/.test(app), 'narration plays the recorded file and ducks the music');
 
 console.log(JSON.stringify({ ok: true, stages: D.stages.length, games: IDS.length }));

@@ -137,18 +137,46 @@
       });
     } catch { /* صدا اختیاری است */ }
   }
-  function speakText(txt) {
-    if (!txt) return;
-    try {
-      if (window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = 'fa-IR';
-        u.rate = 0.95;
-        window.speechSynthesis.speak(u);
-      }
-    } catch { /* اختیاری */ }
+  /* روایت صوتی فارسی حکیم: فایل mp3 ضبط‌شده برای هر ایستگاه (audio/<id>.mp3) */
+  let narr = null;
+  let narrId = '';
+  const SPEAK_IDLE = '<span class="lz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>🔊 بشنو، حکیم برایت تعریف می‌کند';
+  const SPEAK_PLAY = '<span class="lz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>⏸ مکث';
+  function narrButtons() { return document.querySelectorAll('.lz-speak'); }
+  function narrUi(playing) {
+    try { HC()?.duckMusic?.(playing); } catch { /* اختیاری */ }
+    narrButtons().forEach((b) => {
+      b.classList.toggle('is-playing', playing);
+      b.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      b.innerHTML = playing ? SPEAK_PLAY : SPEAK_IDLE;
+    });
   }
+  function stopNarration() {
+    if (narr) { try { narr.pause(); } catch { /* اختیاری */ } }
+    narrUi(false);
+  }
+  function toggleNarration(id) {
+    try {
+      if (!narr) {
+        narr = new Audio();
+        narr.preload = 'auto';
+        narr.addEventListener('ended', () => narrUi(false));
+        narr.addEventListener('pause', () => narrUi(false));
+        narr.addEventListener('play', () => narrUi(true));
+      }
+      if (narrId !== id) {
+        narr.src = `jahan-gard/audio/${id}.mp3`;
+        narrId = id;
+      } else if (!narr.paused) {
+        narr.pause();
+        return;
+      }
+      if (narr.ended) narr.currentTime = 0;
+      const pr = narr.play();
+      if (pr && pr.catch) pr.catch(() => narrUi(false));
+    } catch { narrUi(false); }
+  }
+
 
   /* پیشرفت هر ایستگاه = دو مأموریت درسنامه + بردن بازی؛ ستاره‌ها از جان‌های باقی‌ماندهٔ بازی */
   const missionsDone = (s) => (profile.missions[s.id]?.a ? 1 : 0) + (profile.missions[s.id]?.b ? 1 : 0);
@@ -370,7 +398,8 @@
     if ($('tabLesson')) $('tabLesson').onclick = () => openLesson(si);
     if ($('tabGame')) $('tabGame').onclick = () => openGame(si);
   }
-  function destroyTools() {
+  function destroyTools(keepNarration) {
+    if (!keepNarration) stopNarration();
     try { sceneApi?.destroy(); } catch { /* اختیاری */ }
     sceneApi = null;
     arcadeApi?.destroy();
@@ -425,7 +454,7 @@
 
   function drawLesson() {
     const s = D.stages[si];
-    destroyTools();
+    destroyTools(narrId === s.id);
     let stepHtml = '';
     if (lessonStep === 0) {
       stepHtml = `
@@ -434,7 +463,7 @@
           <div class="lz-bubble">
             <b class="lz-who">حکیم تعریف می‌کند…</b>
             <p>${esc(s.lesson.story)}</p>
-            <button type="button" class="lz-speak" id="btnSpeakLesson">🔊 برایم بخوان</button>
+            <button type="button" class="lz-speak" id="btnSpeakLesson" aria-pressed="false"><span class="lz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>🔊 بشنو، حکیم برایت تعریف می‌کند</button>
           </div>
         </div>
         ${missionBox('a', s)}`;
@@ -443,7 +472,7 @@
         <div class="lz-rule">
           <span class="lz-rule-tag">🔑 قانون طلایی</span>
           <p class="lz-rule-text">${esc(s.lesson.rule)}</p>
-          <button type="button" class="lz-speak" id="btnSpeakLesson">🔊 برایم بخوان</button>
+          <button type="button" class="lz-speak" id="btnSpeakLesson" aria-pressed="false"><span class="lz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>🔊 بشنو، حکیم برایت تعریف می‌کند</button>
         </div>
         <ul class="jg-points">${s.lesson.points.map(([ic, t], i) => `<li style="--d:${(i * 0.12).toFixed(2)}s"><span class="jg-point-ic" aria-hidden="true">${A.icon(ic)}</span><span>${esc(t)}</span></li>`).join('')}</ul>
         ${missionBox('b', s)}`;
@@ -495,7 +524,10 @@
       sceneApi = S.mount($('sceneMount'), s.id, lessonStep === 0 ? 0 : 1, { sound: playTone, mission: () => missionDone(which) });
     }
     main.querySelectorAll('[data-lstep]').forEach((b) => (b.onclick = () => { lessonStep = Number(b.dataset.lstep); drawLesson(); }));
-    if ($('btnSpeakLesson')) $('btnSpeakLesson').onclick = () => speakText(lessonStep === 0 ? s.lesson.story : `${s.lesson.rule}. ${s.lesson.points.map((p) => p[1]).join(' ')}`);
+    if ($('btnSpeakLesson')) {
+      $('btnSpeakLesson').onclick = () => toggleNarration(s.id);
+      if (narr && narrId === s.id && !narr.paused) narrUi(true);
+    }
     $('btnPrevLesson').onclick = () => { if (lessonStep > 0) { lessonStep--; drawLesson(); } };
     $('btnNextLesson').onclick = () => {
       if (lessonStep < 2) { lessonStep++; playTone('coin'); drawLesson(); window.scrollTo({ top: Math.min(window.scrollY, main.offsetTop), behavior: 'smooth' }); return; }
