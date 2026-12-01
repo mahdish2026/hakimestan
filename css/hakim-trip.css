@@ -328,3 +328,164 @@ html[data-motion="reduced"] .ht .igt *, html[data-motion="reduced"] .ht .jgt * {
 @media (max-width: 600px) { .ht-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ht-curtain { display: none; } }
 html[data-theme="night"] .ht-card-kicker, html[data-theme="night"] .ht-chip b { color: #fde68a; }
+
+/* ═════ وسیله‌ها و راه‌های تازه: ون مهربانی، پروانه، قلم نی ═════ */
+.ht-wheel { transform-box: fill-box; transform-origin: center; }
+.ht-veh.is-moving .ht-wheel { animation: ht-wheel .45s linear infinite; }
+@keyframes ht-wheel { to { transform: rotate(360deg); } }
+.ht-van-body { transform-box: fill-box; transform-origin: 50% 100%; }
+.ht-veh.is-moving .ht-van-body { animation: ht-van-bump .3s ease-in-out infinite alternate; }
+.ht-veh.is-parked .ht-van-body { animation: ht-idle .2s linear infinite alternate; }
+@keyframes ht-van-bump { from { transform: translateY(0) rotate(0); } to { transform: translateY(-.8px) rotate(-.8deg); } }
+.ht-van-heart { transform-box: fill-box; transform-origin: center; animation: ht-heartbeat 1.2s ease-in-out infinite; }
+@keyframes ht-heartbeat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.25); } 40% { transform: scale(.95); } }
+.ht-bfly-w { transform-box: fill-box; animation: ht-bfly 1.3s ease-in-out infinite; }
+.ht-bfly-l { transform-origin: 50% 100%; }
+.ht-bfly-r { transform-origin: 50% 0%; }
+.ht-veh.is-moving .ht-bfly-w { animation-duration: .2s; }
+@keyframes ht-bfly { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.28); } }
+.ht-veh.is-parked[data-v="butterfly"] .ht-veh-idle { animation: ht-hover 2.6s ease-in-out infinite; }
+.ht-nib-b { transform-box: fill-box; transform-origin: 0% 100%; }
+.ht-veh.is-moving .ht-nib-b { animation: ht-nib-write .22s ease-in-out infinite alternate; }
+.ht-veh.is-parked .ht-nib-b { animation: ht-nib-rest 3s ease-in-out infinite; }
+@keyframes ht-nib-write { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(-.6px); } }
+@keyframes ht-nib-rest { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg) translateY(-2px); } }
+.ht-nib-drop { animation: ht-nib-drop 2.4s ease-in infinite; }
+@keyframes ht-nib-drop { 0%, 55% { transform: translateY(0); opacity: 1; } 90% { transform: translateY(5px); opacity: 0; } 100% { opacity: 0; } }
+.ht-veh[data-v="nib"] .ht-veh-shadow { opacity: .12 !important; }
+
+.ht-p-heart { animation: ht-heart-up 1.5s ease-out forwards; }
+@keyframes ht-heart-up { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 20% { opacity: 1; transform: translate(0, -3px) scale(1.1); } 100% { opacity: 0; transform: translate(var(--dx, 0), -22px) scale(.8); } }
+.ht-p-petal { animation: ht-petal 1.7s ease-out forwards; }
+@keyframes ht-petal { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx, 0), 16px) rotate(var(--rt, 120deg)); } }
+.ht-p-ink { fill: #1e1b4b; animation: ht-ink 2.6s ease-out forwards; }
+.ht-p-ink.is-drop { fill: #312e81; }
+@keyframes ht-ink { 0% { opacity: .95; transform: scale(1.3); } 60% { opacity: .75; transform: scale(1); } 100% { opacity: 0; transform: scale(.9); } }
+
+/* راه باغ: سنگ‌فرش خاکی با ریگ‌های روشن */
+.ht-road.is-flutter .ht-r0 { stroke: rgba(120, 80, 30, .25); stroke-width: 11; }
+.ht-road.is-flutter .ht-r1 { stroke: #ead7a8; stroke-width: 8.5; }
+.ht-road.is-flutter .ht-r2 { stroke: #fff8e7; stroke-width: 2.2; stroke-dasharray: .1 6; stroke-linecap: round; }
+.ht-road.is-done.is-flutter .ht-r2 { stroke: #f472b6; stroke-width: 2.8; animation: ht-flow 2s linear infinite; }
+/* راه قلم: خطِ مرکب روی کاغذ؛ راهِ بسته خط مدادیِ نقطه‌چین است */
+.ht-road.is-ink .ht-r0 { stroke: rgba(30, 27, 75, .12); stroke-width: 6; }
+.ht-road.is-ink .ht-r1 { stroke: #1e1b4b; stroke-width: 2.6; }
+.ht-road.is-ink .ht-r2 { stroke: transparent; }
+.ht-road.is-done.is-ink .ht-r2 { stroke: #d4a017; stroke-width: .9; stroke-dasharray: 1 5; }
+.ht-road.is-active.is-ink .ht-r3 { stroke: rgba(212, 160, 23, .45); }
+
+/* ═════ سفر مهربانی: شهر قصه‌ها ═════ */
+.ht-hediyeh5-mehr .ht-stage { background: #b3e68f; }
+.ht-hediyeh5-mehr .ht-road.is-road .ht-r0 { stroke: rgba(120, 72, 20, .3); stroke-width: 12; }
+.ht-hediyeh5-mehr .ht-road.is-road .ht-r1 { stroke: #e8c88f; stroke-width: 9; }
+.ht-hediyeh5-mehr .ht-road.is-road .ht-r2 { stroke: #fff; stroke-width: 1.6; stroke-dasharray: 5 6; opacity: .9; }
+.ht-hediyeh5-mehr .ht-road.is-done.is-road .ht-r2 { stroke: #f43f5e; stroke-width: 2; stroke-dasharray: 2 5; }
+.mht-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: igt-sway 3.4s ease-in-out infinite alternate; }
+.mht-bob { animation: mht-bob 2.2s ease-in-out infinite alternate; }
+@keyframes mht-bob { to { transform: translateY(-1.6px); } }
+.mht-smoke { fill: rgba(203, 213, 225, .85); transform-box: fill-box; transform-origin: center; animation: igt-smoke 3s ease-out infinite; }
+.mht-win { fill: #bae6fd; stroke: rgba(0, 0, 0, .2); stroke-width: .5; transition: fill .6s; }
+html[data-theme="night"] .mht-win { fill: #fde047; filter: drop-shadow(0 0 3px rgba(253, 224, 71, .9)); }
+.mht-mill { animation: jgt-spin 5s linear infinite; }
+.mht-dove { animation: mht-dove 5s ease-in-out infinite; }
+@keyframes mht-dove { 0% { transform: translate(0, 0); } 25% { transform: translate(14px, -6px); } 50% { transform: translate(4px, -12px); } 75% { transform: translate(-12px, -4px); } 100% { transform: translate(0, 0); } }
+.mht-glow { opacity: .55; transform-box: fill-box; transform-origin: center; animation: mht-glow 2.4s ease-in-out infinite; }
+@keyframes mht-glow { 50% { opacity: .15; transform: scale(1.4); } }
+.mht-twinkle { transform-box: fill-box; transform-origin: center; animation: mht-twinkle 2.4s ease-in-out infinite; }
+@keyframes mht-twinkle { 50% { transform: scale(.75) rotate(20deg); } }
+.mht-bloom { transform-box: fill-box; transform-origin: center; animation: mht-bloom 3s ease-in-out infinite; }
+@keyframes mht-bloom { 50% { transform: scale(1.18); } }
+.mht-awning { transform-box: fill-box; transform-origin: 50% 0; animation: mht-awning 2.8s ease-in-out infinite alternate; }
+@keyframes mht-awning { to { transform: scaleY(1.12); } }
+.mht-rainbow { animation: mht-rainbow 6s ease-in-out infinite; }
+@keyframes mht-rainbow { 0%, 100% { opacity: .85; } 50% { opacity: .45; } }
+.mht-flag { transform-box: fill-box; transform-origin: 0 50%; animation: mht-flag .9s ease-in-out infinite alternate; }
+@keyframes mht-flag { to { transform: scaleX(.75) skewY(-6deg); } }
+.mht-letter { animation: mht-letter 3.6s ease-in-out infinite; }
+@keyframes mht-letter { 0% { transform: translate(-8px, 6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(14px, -12px); opacity: 0; } }
+.mht-lantern { transform-box: fill-box; transform-origin: 50% 0; animation: mht-lantern 2s ease-in-out infinite alternate; }
+@keyframes mht-lantern { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+html[data-theme="night"] .mht-lantern rect { filter: drop-shadow(0 0 4px rgba(253, 224, 71, .95)); }
+.mht-balloon { animation: mht-balloon 4s ease-in-out infinite alternate; }
+@keyframes mht-balloon { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+.mht-shine { animation: mht-shine 3s ease-in-out infinite; }
+@keyframes mht-shine { 0%, 70%, 100% { opacity: .2; } 85% { opacity: 1; } }
+.mht-rays { animation: jgt-spin 24s linear infinite; }
+.mht-cloudpeek { animation: mht-peek 6s ease-in-out infinite alternate; }
+@keyframes mht-peek { from { transform: translateX(0); } to { transform: translateX(-9px); } }
+.mht-fall { animation: ht-flow .8s linear infinite; }
+.mht-ripple, .bgt-ripple { transform-box: fill-box; transform-origin: center; animation: mht-ripple 2.2s ease-out infinite; }
+@keyframes mht-ripple { 0% { opacity: .9; transform: scale(.5); } 100% { opacity: 0; transform: scale(2.2); } }
+.mht-drop { animation: mht-drop 1.5s ease-in infinite; }
+@keyframes mht-drop { 0% { transform: translateY(-10px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(2px); opacity: 0; } }
+.mht-curtain-l, .mht-curtain-r { transform-box: fill-box; animation: mht-curtain 4s ease-in-out infinite alternate; }
+.mht-curtain-l { transform-origin: 0 0; }
+.mht-curtain-r { transform-origin: 100% 0; }
+@keyframes mht-curtain { from { transform: scaleX(1); } to { transform: scaleX(.55); } }
+.mht-kite { animation: mht-kite 4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes mht-kite { from { transform: rotate(-10deg) translate(-4px, 2px); } to { transform: rotate(12deg) translate(6px, -6px); } }
+.mht-flow { animation: ht-flow 1.8s linear infinite; opacity: .8; }
+.mht-boat { animation: mht-boat 14s ease-in-out infinite alternate; }
+@keyframes mht-boat { from { transform: translateX(-30px) rotate(-3deg); } to { transform: translateX(30px) rotate(3deg); } }
+.mht-duck { animation: mht-duck 9s ease-in-out infinite alternate; }
+@keyframes mht-duck { from { transform: translateX(-14px); } to { transform: translateX(16px); } }
+.mht-firefly { fill: #fef08a; opacity: 0; }
+html[data-theme="night"] .mht-firefly { animation: mht-firefly 3.4s ease-in-out infinite; filter: drop-shadow(0 0 3px #fde047); }
+@keyframes mht-firefly { 0%, 100% { opacity: 0; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(6px, -8px); } }
+@media (prefers-reduced-motion: reduce) { .mht *, .bgt *, .qlt * { animation: none !important; } }
+html[data-motion="reduced"] .ht .mht *, html[data-motion="reduced"] .ht .bgt *, html[data-motion="reduced"] .ht .qlt * { animation: none !important; }
+
+/* ═════ باغ آیه‌ها: چهارباغ ═════ */
+.ht-quran5-bagh .ht-stage { background: #7fcf62; }
+.bgt-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: igt-sway 3.6s ease-in-out infinite alternate; }
+.bgt-nod { animation: mht-bob 1.8s ease-in-out infinite alternate; }
+.bgt-bed.is-bloom ellipse:nth-child(2) { stroke: #fde68a; }
+.bgt-glint { animation: ht-flow 1.6s linear infinite; opacity: .75; }
+.bgt-jet { animation: bgt-jet 1.4s ease-in-out infinite; }
+@keyframes bgt-jet { 0%, 100% { opacity: .95; } 50% { opacity: .4; } }
+.bgt-spray { animation: bgt-spray 1.6s ease-out infinite; }
+@keyframes bgt-spray { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-16px); opacity: 0; } }
+.bgt-fish { animation: bgt-fish 7s ease-in-out infinite alternate; }
+@keyframes bgt-fish { 0% { transform: translate(-12px, 0) scaleX(1); } 49% { transform: translate(14px, 3px) scaleX(1); } 51% { transform: translate(14px, 3px) scaleX(-1); } 100% { transform: translate(-12px, 0) scaleX(-1); } }
+.bgt-shine { animation: mht-shine 3.4s ease-in-out infinite; }
+.bgt-bee { animation: bgt-bee 6s ease-in-out infinite; }
+@keyframes bgt-bee { 0% { transform: translate(0, 0); } 25% { transform: translate(22px, -10px); } 50% { transform: translate(36px, 6px); } 75% { transform: translate(12px, 14px); } 100% { transform: translate(0, 0); } }
+.bgt-wing { animation: ht-bfly .12s linear infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.bgt-mini { animation: bgt-mini 9s ease-in-out infinite; }
+@keyframes bgt-mini { 0% { transform: translate(0, 0); } 33% { transform: translate(30px, -18px); } 66% { transform: translate(-16px, -26px); } 100% { transform: translate(0, 0); } }
+.bgt-miniw { transform-box: fill-box; transform-origin: 50% 100%; animation: ht-bfly .5s ease-in-out infinite; }
+.bgt-petal { opacity: 0; animation: bgt-petal 12s linear infinite; }
+@keyframes bgt-petal { 0% { transform: translate(var(--x), -10px) rotate(0); opacity: 0; } 10% { opacity: .9; } 90% { opacity: .9; } 100% { transform: translate(calc(var(--x) + 60px), 560px) rotate(720deg); opacity: 0; } }
+.bgt-lamp { opacity: 0; }
+html[data-theme="night"] .bgt-lamp { opacity: .9; filter: drop-shadow(0 0 6px #fde047); animation: mht-glow 2.6s ease-in-out infinite; }
+
+/* ═════ قلمستان: برگ مذهّب ═════ */
+.ht-khat5-qalam .ht-stage { background: #5b3519; }
+.ht-khat5-qalam .ht-pin-face { fill: #fffaf0; }
+.ht-khat5-qalam .ht-tag rect { fill: rgba(255, 250, 240, .96); stroke: #d8a336; }
+.ht-khat5-qalam .ht-tag text { fill: #2b1a10; }
+.qlt-fleck { animation: jgt-twinkle 3.6s ease-in-out infinite; }
+.qlt-spin { animation: jgt-spin 30s linear infinite; }
+.qlt-title { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .35)); }
+.qlt-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: qlt-flame .18s ease-in-out infinite alternate; }
+@keyframes qlt-flame { from { transform: scale(1, 1) rotate(-3deg); } to { transform: scale(.88, 1.12) rotate(3deg); } }
+.qlt-halo { opacity: .35; transform-box: fill-box; transform-origin: center; animation: mht-glow 2.2s ease-in-out infinite; }
+html[data-theme="night"] .qlt-halo { opacity: .8; filter: blur(2px); }
+.qlt-wax { animation: qlt-wax 5s ease-in infinite; }
+@keyframes qlt-wax { 0%, 40% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(8px); opacity: .3; } }
+.qlt-pen { animation: qlt-pen 4s ease-in-out infinite; }
+@keyframes qlt-pen { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-6px); } }
+.qlt-ripple { transform-box: fill-box; transform-origin: center; animation: mht-ripple 2.4s ease-out infinite; }
+.qlt-drip { animation: qlt-drip 2.4s ease-in infinite; }
+@keyframes qlt-drip { 0%, 30% { transform: translateY(0); opacity: 0; } 40% { opacity: 1; } 80% { transform: translateY(11px); opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+.qlt-pencil { fill: none; stroke: #8b7355; stroke-width: .7; stroke-dasharray: 1.6 1.4; opacity: .75; }
+.qlt-ink { fill: #1e1b4b; stroke: #d8a336; stroke-width: .5; paint-order: stroke; }
+.qlt-sar.is-done text { animation: qlt-write 1.4s ease-out both; }
+@keyframes qlt-write { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.qlt-glow { opacity: .4; transform-box: fill-box; transform-origin: center; animation: mht-glow 3s ease-in-out infinite; }
+.qlt-moth { animation: qlt-moth 4s ease-in-out infinite; }
+@keyframes qlt-moth { 0% { transform: translate(-14px, 0); } 25% { transform: translate(0, -8px); } 50% { transform: translate(14px, 0); } 75% { transform: translate(0, 8px); } 100% { transform: translate(-14px, 0); } }
+html[data-theme="night"] .ht-khat5-qalam .ht-night { opacity: .3; }
+/* این دو کارگاه در حالت شب هم کارت روشن دارند؛ رنگ زرد شب روی کارت روشن خوانا نیست */
+html[data-theme="night"] .ht-quran5-bagh .ht-card-kicker, html[data-theme="night"] .ht-quran5-bagh .ht-chip b,
+html[data-theme="night"] .ht-khat5-qalam .ht-card-kicker, html[data-theme="night"] .ht-khat5-qalam .ht-chip b { color: var(--ht-accent); }

@@ -183,8 +183,30 @@
     if (i === 1) return `<svg viewBox="0 0 120 80"><rect width="120" height="80" rx="12" fill="#0b4f5c"/><path d="M60 0 L54 22 L64 34 L56 52 L62 80" stroke="#bff3ff" stroke-width="2.4" fill="none" class="bg-crack"/>${[[22, 20], [36, 44], [90, 18], [98, 48], [80, 64], [28, 66]].map(([x, y], k) => `<path d="M${x} ${y - 4} L${x + 1.2} ${y - 1} L${x + 4} ${y} L${x + 1.2} ${y + 1} L${x} ${y + 4} L${x - 1.2} ${y + 1} L${x - 4} ${y} L${x - 1.2} ${y - 1}z" fill="#fff3b0" class="bg-scatter" style="--d:${k * 0.5}s;--dx:${x < 60 ? -6 : 6}px"/>`).join('')}</svg>`;
     return `<svg viewBox="0 0 120 80"><defs><linearGradient id="bgShafaq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f6b"/><stop offset=".6" stop-color="#c2537a"/><stop offset="1" stop-color="#ffb26b"/></linearGradient></defs><rect width="120" height="80" rx="12" fill="url(#bgShafaq)"/><circle cx="88" cy="24" r="11" fill="#fff6d6" class="bg-moon"/><circle cx="93" cy="20" r="9" fill="#3b3a78" opacity=".9"/><path d="M0 64 Q30 56 60 62 T120 58 V80 H0z" fill="#3a2a4f"/><path d="M14 64 l6 -14 l6 14z M98 60 l5 -10 l5 10z" fill="#2a1f3b"/></svg>`;
   }
+  /* نقشهٔ سفر متحرک (HakimTrip): پروانه در چهارباغ */
+  function makeTrip() {
+    const F = window.BaghTrip;
+    if (!F || !window.HakimTrip) return null;
+    try {
+      return window.HakimTrip.create(F({
+        info: (i) => {
+          const l = D.lessons[i], t = actsOf(l).length, d = lessonDone(l);
+          return { locked: false, seen: d > 0, solved: d, total: t, stars: d >= t ? lessonStars(l) : 0, won: d >= t, title: l.title, topic: 'سورهٔ ' + l.surah + '، ' + (D.rules[l.rule] ? D.rules[l.rule].name : ''), pages: dailyDone('L' + l.n) ? 'خواندن روزانهٔ این درس انجام شده' : '' };
+        },
+        status: (i, S) => (S.won ? 'باغچه گل داده است!' : fa(S.solved || 0) + ' از ' + fa(S.total) + ' فعالیت درس'),
+        open: (i) => openLesson(i),
+        tone: (k) => tone(k === 'win' ? 'bloom' : k),
+        sound: () => Boolean(profile.sound),
+        toast: (m) => HC()?.say?.(m),
+        lockedNotice: () => {}
+      }));
+    } catch (e) {
+      return null;
+    }
+  }
   function renderHome() {
     stopRecite();
+    const trip = makeTrip();
     const w = W();
     const nextIdx = nextLessonIdx();
     const units = D.lessons.map((l) => ({ title: 'درس ' + fa(l.n) + ': ' + l.title, solved: lessonDone(l), total: actsOf(l).length, locked: false }));
@@ -221,7 +243,7 @@
       </section>
       ${askPromise ? `<section class="card bg-promise" aria-labelledby="prTitle"><h3 id="prTitle" style="margin:0 0 6px">🤝 قولِ ${esc(p.date === today() ? 'امروز' : 'قبلی')} تو</h3><p style="margin:0 0 10px">در درس ${fa(p.lesson)} قول دادی: «${esc(p.text)}». به قولت عمل کردی؟</p>
         <div class="row"><button type="button" class="btn-primary" id="prYes">بله، انجامش دادم 🌟</button><button type="button" id="prNo">هنوز نه؛ امروز تلاش می‌کنم</button></div></section>` : ''}
-      ${W() ? W().journey(units, { word: 'درس', nextIdx, done, total, title: 'مسیر ۱۲ درس کتاب' }) : ''}
+      ${trip ? trip.render() : W() ? W().journey(units, { word: 'درس', nextIdx, done, total, title: 'مسیر ۱۲ درس کتاب' }) : ''}
       <section class="bg-stats">
         <div class="card"><b>🏠 خانه‌های نورانی</b><p>${fa(profile.homes)} بار آیه‌های درس را برای خانواده‌ات خواندی.</p><small class="muted">کتاب می‌گوید: آیه‌های درس را جمله به جمله برای اعضای خانواده بخوان.</small></div>
         <div class="card"><b>⏱️ روان‌خوانی</b><p>${Object.keys(profile.best).length ? 'بهترین زمان‌ها: ' + Object.entries(profile.best).filter(([k]) => k[0] === 'L').slice(-3).map(([k, v]) => 'درس ' + fa(k.slice(1)) + ' ' + fmtSec(v)).join('، ') : 'هنوز زمانی ثبت نشده.'}</p><small class="muted">هر بار که دوباره بخوانی، با زمان قبلی خودت مقایسه می‌شود.</small></div>
@@ -232,12 +254,13 @@
     w?.bind(main, { cert: renderCertificate });
     HC()?.paintFaces(main);
     main.querySelectorAll('[data-open],[data-open-lesson]').forEach((b) => (b.onclick = () => openLesson(Number(b.getAttribute('data-open') ?? b.getAttribute('data-open-lesson')))));
-    $('goNext').onclick = () => openLesson(nextIdx);
+    $('goNext').onclick = () => (trip ? trip.goNext() : openLesson(nextIdx));
     $('goCert').onclick = renderCertificate;
     $('goSummer').onclick = () => { const b = $('summerBox'); b.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); b.querySelector('[data-summer]')?.focus({ preventScroll: true }); };
     main.querySelectorAll('[data-summer]').forEach((b) => (b.onclick = () => renderSummer(Number(b.getAttribute('data-summer')))));
     if ($('prYes')) $('prYes').onclick = () => { profile.promise.resolved = true; profile.kept++; profile.xp += 10; save(); tone('bloom'); HC()?.say('آفرین ' + profile.name + '! عمل به پیام قرآن، باغ دلت را سبزتر می‌کند 🌿', 'happy'); renderHome(); };
     if ($('prNo')) $('prNo').onclick = () => { profile.promise.date = today(); save(); HC()?.say('اشکالی ندارد؛ امروز فرصت خوبی است. فردا دوباره از تو می‌پرسم!', 'wise'); renderHome(); };
+    if (trip) trip.mount(main);
     main.focus({ preventScroll: true });
   }
 

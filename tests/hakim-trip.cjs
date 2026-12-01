@@ -1,5 +1,5 @@
 // Run with: npm install --no-save --package-lock=false jsdom@26 && node tests/hakim-trip.cjs
-// «نقشهٔ سفر متحرک» (HakimTrip) در سه بازی مطالعات: ایران‌گرد کوچک، جهان‌گرد و سفر زیارتی.
+// «نقشهٔ سفر متحرک» (HakimTrip) در سه بازی مطالعات (ایران‌گرد کوچک، جهان‌گرد، سفر زیارتی) و سه کارگاه کتاب (سفر مهربانی، باغ آیه‌ها، قلمستان).
 // وسیله از ایستگاهی به ایستگاه دیگر می‌رود، راه‌های قفل بسته می‌مانند، وضعیت سفر ذخیره می‌شود و
 // رسیدن به ایستگاه تازه خودِ ایستگاه را باز می‌کند. (در jsdom حرکت پرشی است.)
 const fs = require('node:fs');
@@ -14,7 +14,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const GAMES = [
   { id: 'iran-geography', files: ['iran-map.js', 'art.js', 'data.js'], data: 'IranGardData', make: 'IranGeoTrip', start: false, vehicles: ['car', 'train', 'plane'] },
   { id: 'jahan-gard', files: ['world.js', 'art.js', 'data.js'], data: 'JahanData', make: 'JahanTrip', start: false, vehicles: ['rocket', 'plane', 'ship'] },
-  { id: 'safar-ziarati', files: ['map.js', 'data.js', 'art.js'], data: 'SafarData', make: 'SafarTrip', start: true, vehicles: ['plane', 'camel', 'bus'] }
+  { id: 'safar-ziarati', files: ['map.js', 'data.js', 'art.js'], data: 'SafarData', make: 'SafarTrip', start: true, vehicles: ['plane', 'camel', 'bus'] },
+  /* سه کارگاه کتاب: ون مهربانی در شهر قصه‌ها، پروانه در چهارباغ و قلم نی روی برگ مذهّب */
+  { id: 'hediyeh5-mehr', files: ['data.js', 'art.js'], data: 'MehrData', list: 'stops', make: 'MehrTrip', start: false, vehicles: ['van'] },
+  { id: 'quran5-bagh', files: ['data.js'], data: 'BaghData', list: 'lessons', make: 'BaghTrip', start: false, vehicles: ['butterfly'] },
+  { id: 'khat5-qalam', files: ['data.js'], data: 'QalamData', list: 'lessons', make: 'QalamTrip', start: false, vehicles: ['nib'] }
 ];
 
 (async () => {
@@ -25,7 +29,8 @@ const GAMES = [
     for (const f of G.files) w.eval(read(`games/${G.id}/${f}`));
     w.eval(read('js/hakim-trip.js'));
     w.eval(read(`games/${G.id}/trip.js`));
-    const D = w[G.data];
+    const D0 = w[G.data];
+    const D = G.list ? { stages: D0[G.list].map((u) => ({ id: u.id || 'L' + u.n, title: u.title, topic: u.title, pages: '' })) } : D0;
     assert.ok(w.HakimTrip && typeof w[G.make] === 'function', `${G.id}: trip config is exposed`);
 
     /* وضعیت ساختگی: ایستگاه‌ها به‌ترتیب باز می‌شوند */
@@ -143,5 +148,14 @@ const GAMES = [
     assert.match(app, /trip\.mount\(main\)/, `${G.id}: home mounts the trip map`);
     assert.match(app, /trip\.goNext\(\)/, `${G.id}: «continue» button drives`);
   }
+  /* وسیله‌های تازه و گزینه‌های پیکربندی موتور */
+  const engine = read('js/hakim-trip.js');
+  for (const k of ['van', 'butterfly', 'nib']) assert.match(engine, new RegExp('\\b' + k + ': \\{'), 'engine has the ' + k + ' vehicle');
+  for (const opt of ['cfg.hint', 'cfg.again', 'cfg.status', 'cfg.clouds']) assert.ok(engine.includes(opt), 'engine supports ' + opt);
+  assert.ok(!/fa\(s?\.?stage \+ 1\)\} · /.test(engine), 'no «·» right after a Persian number (reads like ۰)');
+  /* سفر چندایستگاهی کوتاه و بی‌توقف است */
+  assert.match(engine, /2\.4 \/ n/, 'multi-stop trips are compressed');
+  /* قلمستان حرف‌ها را با قلم نستعلیق می‌نویسد (style، چون CSS نقشه font-family را inherit می‌کند) */
+  assert.match(read('games/khat5-qalam/trip.js'), /style="font-family:\$\{NAS\}"/, 'qalam letters use the Nastaliq font via inline style');
   console.log('hakim-trip: all checks passed');
 })().catch((e) => { console.error(e); process.exit(1); });
