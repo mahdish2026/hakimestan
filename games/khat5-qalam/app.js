@@ -526,6 +526,15 @@
 
   /* ───────── درس ───────── */
   let lessonIdx = 0, stepIdx = 0, stageStartedAt = Date.now();
+  /* حرکت حین بازی: قلم نی با هر مشقِ قبول‌شده روی برگ مشق جلو می‌رود */
+  window.HakimPlay && HakimPlay.track({
+    theme: 'qalam', after: '#main .hw-steps',
+    progress: () => {
+      if (!document.querySelector('#main .q-lesson-head')) return null;
+      const les = D.lessons[lessonIdx];
+      return { done: lessonSolved(les), total: tasksOf(les).length, key: les.id };
+    }
+  });
   function openLesson(i, step) {
     lessonIdx = Math.max(0, Math.min(D.lessons.length - 1, i));
     const les = D.lessons[lessonIdx];
@@ -656,7 +665,7 @@
         studentAnswer: trace ? 'پوشش ' + Math.round(r.coverage * 100) + '٪، دقت ' + Math.round(r.precision * 100) + '٪' : 'شباهت ' + Math.round(r.sim * 100) + '٪',
         correctAnswer: trace ? 'پوشش و دقت بالای ۶۰٪' : 'شباهت بالای ۳۰٪', isCorrect: ok, attempts: triesBad + 1, diagnostic: 'skill:khat'
       });
-      HC()?.answer(ok);
+      HC()?.answer(ok); window.HakimPlay?.answer(ok, $('check'));
       /* ذخیره در دفتر مشق (هر نوشتهٔ قابل قبول، و نوشته‌های جملهٔ سرمشق) */
       const img = pad.snapshot(false);
       if (img && (ok || t.sentence)) {

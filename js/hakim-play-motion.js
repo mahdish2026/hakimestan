@@ -68,7 +68,55 @@
     safar: { name: 'کاروان سفر زیارتی', glyphs: ['مکه', 'قبله', 'مدینه', 'نجف', 'کربلا'], mods: ['rock'], deco: 'night', path: 'road', color: '#7a3b16',
       svg: '<g transform="matrix(-1 0 0 1 40 0)"><path d="M7 29q-1-6 3-9 3-2 5-6 2-4 5-2 2 2 4 2 3 0 4 3t3 4q2-1 3-4 1-3 3-1-1 4-3 7-2 2-4 3v8h-2.6v-6.5H15.5V37H13v-7q-4 0-6-1Z" fill="#c98a4b" stroke="#6b3a12" stroke-width="1.6" stroke-linejoin="round"/>' +
         '<path d="M15 15q3-2 7 0l-1 4h-5Z" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.2"/>' +
-        '<circle cx="34.3" cy="22.2" r="1.2" fill="#2a1406"/><path d="M8 29l-2 3" stroke="#6b3a12" stroke-width="1.6" stroke-linecap="round"/></g>' }
+        '<circle cx="34.3" cy="22.2" r="1.2" fill="#2a1406"/><path d="M8 29l-2 3" stroke="#6b3a12" stroke-width="1.6" stroke-linecap="round"/></g>' },
+    /* سفر مهربانی: وانتِ صورتیِ مهربانی با قلبی روی بدنه و چمدانِ سوغاتی روی سقف؛ چرخ‌هایش می‌چرخد */
+    mehr: { name: 'جادهٔ مهربانی', glyphs: ['♥', '✿', 'مهر', '★', '♥'], mods: ['drive'], deco: 'sunset', path: 'road', color: '#e11d48',
+      praise: ['آفرین!', 'مهربانانه!', 'عالی!', 'دل‌نشین!'],
+      svg: '<rect x="21" y="4.6" width="10" height="3.8" rx="1.2" fill="#fbbf24" stroke="#9f1239" stroke-width="1.2"/><path d="M26 4.6 V8.4" stroke="#9f1239" stroke-width="1"/>' +
+        '<path d="M3.5 27 V19.5 Q3.5 16.4 6.6 15.4 L11.6 9.6 Q12.7 8.4 14.6 8.4 H33 Q36.4 8.4 36.4 11.6 V27 Z" fill="#fb7185" stroke="#9f1239" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<path d="M7.6 16 L12.6 10.6 H19.4 V16 Z" fill="#e0f2fe" stroke="#9f1239" stroke-width="1.3" stroke-linejoin="round"/>' +
+        '<rect x="21.4" y="10.6" width="11.6" height="5.4" rx="1.3" fill="#e0f2fe" stroke="#9f1239" stroke-width="1.3"/>' +
+        '<circle cx="13.2" cy="13.3" r="1" fill="#0f172a"/><circle cx="16.6" cy="13.3" r="1" fill="#0f172a"/>' +
+        '<path d="M27.4 19.6c-1.7-2-4.6-.6-3.6 1.7.6 1.3 2.4 2.5 3.6 3.3 1.2-.8 3-2 3.6-3.3 1-2.3-1.9-3.7-3.6-1.7z" fill="#fff"/>' +
+        '<rect x="2.6" y="20.6" width="3" height="2.6" rx="1" fill="#fde68a" stroke="#9f1239" stroke-width=".8"/>' +
+        '<g class="whl"><circle cx="11" cy="28.4" r="4.2" fill="#1e293b"/><circle cx="11" cy="28.4" r="1.8" fill="#e2e8f0"/><path d="M11 24.7v2M11 30.1v2M7.3 28.4h2M12.7 28.4h2" stroke="#94a3b8" stroke-width="1"/></g>' +
+        '<g class="whl"><circle cx="29" cy="28.4" r="4.2" fill="#1e293b"/><circle cx="29" cy="28.4" r="1.8" fill="#e2e8f0"/><path d="M29 24.7v2M29 30.1v2M25.3 28.4h2M30.7 28.4h2" stroke="#94a3b8" stroke-width="1"/></g>' },
+    /* باغ آیه‌ها: پروانهٔ صورتی‌بنفش که بال می‌زند و از باغچه‌ای به باغچه‌ای می‌رود */
+    bagh: { name: 'چهارباغ آیه‌ها', glyphs: ['✿', '❀', 'آیه', '✦', '❁'], mods: ['flap'], deco: 'bagh', path: 'air', color: '#0e7490',
+      praise: ['آفرین!', 'زیبا!', 'عالی!', 'شکوفا شد!'],
+      svg: '<g class="wg"><path d="M19 19C12.5 7.5 2.8 9 4.8 17c1 4 8 4.2 14.2 3Z" fill="#f472b6" stroke="#9d174d" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<path d="M19 21.5c-6.6.6-11.6 5.6-8.8 9.6 2.6 2.4 6.8-3 8.8-8.6Z" fill="#c084fc" stroke="#6b21a8" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<circle cx="10" cy="15" r="2" fill="#fff" opacity=".85"/><circle cx="13.4" cy="26.4" r="1.4" fill="#fde68a"/>' +
+        '<path d="M23 19C29.5 7.5 39.2 9 37.2 17c-1 4-8 4.2-14.2 3Z" fill="#f472b6" stroke="#9d174d" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<path d="M23 21.5c6.6.6 11.6 5.6 8.8 9.6-2.6 2.4-6.8-3-8.8-8.6Z" fill="#c084fc" stroke="#6b21a8" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<circle cx="32" cy="15" r="2" fill="#fff" opacity=".85"/><circle cx="28.6" cy="26.4" r="1.4" fill="#fde68a"/></g>' +
+        '<ellipse cx="21" cy="22" rx="2.3" ry="7.6" fill="#3b0764"/><circle cx="21" cy="12.6" r="3.2" fill="#3b0764"/>' +
+        '<circle cx="19.8" cy="12.2" r=".8" fill="#fff"/><circle cx="22.2" cy="12.2" r=".8" fill="#fff"/>' +
+        '<path d="M20 10Q17.6 4.6 14.4 4.4M22 10q2.4-5.4 5.6-5.6" stroke="#3b0764" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="14.2" cy="4.4" r="1.2" fill="#f472b6"/><circle cx="27.8" cy="4.4" r="1.2" fill="#f472b6"/>' },
+    /* قلمستان: قلم نیِ تراشیده با قطرهٔ مرکب که روی برگ مشق می‌نویسد */
+    qalam: { name: 'برگ مشق قلمستان', glyphs: ['ا', 'ب', 'ج', 'د', 'ن'], mods: ['write'], deco: 'paper', path: 'ink', color: '#1d4e89', font: "'QalamNastaliq', 'Vazirmatn', serif",
+      praise: ['احسنت!', 'آفرین!', 'خوش‌نویس!', 'زیبا نوشتی!'],
+      svg: '<path d="M33.6 3.6 L37.8 7.8 L13.2 31.4 L9 27.2 Z" fill="#c2803a" stroke="#78350f" stroke-width="1.5" stroke-linejoin="round"/>' +
+        '<path d="M29.8 7.6l4 4M21.6 15.4l4 4" stroke="#78350f" stroke-width="1.2"/>' +
+        '<circle cx="26.6" cy="13.2" r="1.5" fill="#fff"/><circle cx="29" cy="10.8" r="1.5" fill="#fff"/><circle cx="26.3" cy="13.6" r=".75" fill="#1e1b4b"/><circle cx="28.7" cy="11.2" r=".75" fill="#1e1b4b"/>' +
+        '<path d="M9 27.2 L13.2 31.4 L4.6 35.4 Z" fill="#fde68a" stroke="#78350f" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.4 33l3.4-3.4" stroke="#1e1b4b" stroke-width="1"/>' +
+        '<circle class="drop" cx="4.2" cy="36.4" r="1.7" fill="#1e3a8a"/>' },
+    /* هم‌آواستان: کتابِ بازِ خندان که ورق می‌زند */
+    hamava: { name: 'کتاب هم‌آواها', glyphs: ['خوا', 'خا', '≠', 'صدا', 'واژه'], mods: ['page'], deco: 'parchment', path: 'road', color: '#b45309',
+      praise: ['آفرین ادیب!', 'عالی!', 'درست نوشتی!', 'باریکلا!'],
+      svg: '<path d="M2 33.4Q11 29.4 20 34.2Q29 29.4 38 33.4V35.8Q29 31.8 20 36.6Q11 31.8 2 35.8Z" fill="#c2410c"/>' +
+        '<path d="M3 12Q11.4 7.8 20 12V33Q11.4 28.8 3 33Z" fill="#fff7ed" stroke="#9a3412" stroke-width="1.7" stroke-linejoin="round"/>' +
+        '<path d="M37 12Q28.6 7.8 20 12V33Q28.6 28.8 37 33Z" fill="#fff7ed" stroke="#9a3412" stroke-width="1.7" stroke-linejoin="round"/>' +
+        '<path d="M24 16q5-2 10 0M24 20q5-2 10 0M24 24q5-2 10 0" stroke="#fdba74" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="8.6" cy="19.6" r="1.4" fill="#431407"/><circle cx="14.2" cy="19.6" r="1.4" fill="#431407"/><path d="M9 24q2.5 2 5 0" stroke="#431407" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+        '<path class="pg" d="M20 12Q27 7.6 34.6 11V31Q27 27.8 20 33Z" fill="#fed7aa" stroke="#9a3412" stroke-width="1.3" stroke-linejoin="round"/>' }
+  };
+  /* تزئین‌های ثابتِ هر منظره (پشت مسیر) */
+  var DECO_HTML = {
+    sunset: '<span class="hk-pm-kite"></span><span class="hk-pm-house" style="right:9%"></span><span class="hk-pm-house" style="right:15%;transform:scale(.8);transform-origin:50% 100%"></span><span class="hk-pm-house" style="left:30%;transform:scale(.7);transform-origin:50% 100%"></span>',
+    bagh: '<span class="hk-pm-canal"></span><span class="hk-pm-cy" style="right:5%"></span><span class="hk-pm-cy" style="right:8%"></span><span class="hk-pm-cy" style="left:5%"></span><span class="hk-pm-cy" style="left:8%"></span>' +
+      '<span class="hk-pm-bloom" style="right:24%">✿</span><span class="hk-pm-bloom" style="right:52%;color:#7c3aed;animation-delay:-2s">❀</span><span class="hk-pm-bloom" style="left:22%;color:#ea580c;animation-delay:-4s">✿</span>',
+    parchment: '<span class="hk-pm-tile" style="right:22%">خوا</span><span class="hk-pm-tile" style="right:56%;animation-delay:-2s">خا</span><span class="hk-pm-tile" style="left:18%;animation-delay:-3.5s">صَد</span>'
   };
   var FALLBACK_SVG = '<circle cx="20" cy="20" r="15" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/><path d="M13 21l5 5 9-11" stroke="#b45309" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   function riderSvg(theme) {
@@ -164,8 +212,61 @@
     '@keyframes hkPmBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--r))}}' +
     '.hk-pm-fx b{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid var(--c);animation:hkPmRing .6s ease-out forwards}' +
     '@keyframes hkPmRing{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(9)}}' +
+    /* ── منظره‌های تازه: غروبِ جادهٔ مهربانی، چهارباغ، برگِ مشق، کاغذِ کتاب ── */
+    '.hk-pm[data-deco="sunset"]{background:radial-gradient(34px 34px at 84% 64%,#fff7cc,#fdba74 55%,transparent 72%),radial-gradient(130% 70% at 22% 128%,#86efac 0 42%,transparent 43%),radial-gradient(120% 74% at 86% 134%,#4ade80 0 41%,transparent 42%),linear-gradient(180deg,#fecdd3,#fed7aa 58%,#fef3c7);border-color:rgba(251,113,133,.45)}' +
+    '.hk-pm[data-deco="sunset"] .hk-pm-glyph{color:#e11d48;opacity:.36}' +
+    '.hk-pm-kite{position:absolute;top:12px;left:22%;width:16px;height:16px;background:linear-gradient(135deg,#f472b6 50%,#facc15 50%);transform:rotate(45deg);border-radius:2px;animation:hkPmKite 4s ease-in-out infinite;box-shadow:0 2px 4px rgba(0,0,0,.15)}' +
+    '.hk-pm-kite::after{content:"";position:absolute;left:14px;top:14px;width:26px;height:2px;background:repeating-linear-gradient(90deg,#be123c 0 4px,transparent 4px 7px);transform-origin:0 0;transform:rotate(30deg)}' +
+    '@keyframes hkPmKite{0%,100%{transform:translate(0,0) rotate(45deg)}50%{transform:translate(6px,-5px) rotate(55deg)}}' +
+    '.hk-pm-house{position:absolute;bottom:22px;width:18px;height:13px;background:#fff7ed;border:1.5px solid #9f1239;border-radius:2px}' +
+    '.hk-pm-house::before{content:"";position:absolute;left:-4px;right:-4px;top:-10px;height:10px;background:#fb7185;clip-path:polygon(50% 0,100% 100%,0 100%)}' +
+    '.hk-pm-house::after{content:"";position:absolute;left:6px;bottom:0;width:4px;height:6px;background:#9f1239;border-radius:2px 2px 0 0}' +
+    '.hk-pm[data-deco="bagh"]{background:radial-gradient(60% 40% at 50% 115%,rgba(14,116,144,.25),transparent 70%),linear-gradient(180deg,#e0f2fe 0,#ecfdf5 46%,#bbf7d0 100%);border-color:rgba(14,116,144,.35)}' +
+    '.hk-pm-canal{position:absolute;left:0;right:0;bottom:16px;height:9px;background:repeating-linear-gradient(90deg,#38bdf8 0 18px,#7dd3fc 18px 26px);background-size:52px 9px;border-top:2px solid #e7d3a8;border-bottom:2px solid #e7d3a8;opacity:.85;animation:hkPmCanal 3s linear infinite}' +
+    '@keyframes hkPmCanal{to{background-position:-52px 0}}' +
+    '.hk-pm-cy{position:absolute;bottom:22px;width:9px;height:30px;border-radius:50% 50% 30% 30%/80% 80% 20% 20%;background:linear-gradient(90deg,#166534,#15803d);transform-origin:50% 100%;animation:hkPmSway 5s ease-in-out infinite}' +
+    '.hk-pm-cy:nth-of-type(2n){height:24px;animation-delay:-2s}' +
+    '@keyframes hkPmSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}' +
+    '.hk-pm-bloom{position:absolute;bottom:26px;font-size:14px;line-height:1;color:#db2777;animation:hkPmFloat 6s ease-in-out infinite}' +
+    '.hk-pm[data-deco="bagh"] .hk-pm-glyph{color:#be185d;opacity:.3}' +
+    '.hk-pm[data-deco="paper"]{background:radial-gradient(1.6px 1.6px at 14% 30%,#d4a017 50%,transparent 52%),radial-gradient(1.2px 1.2px at 37% 70%,#d4a017 50%,transparent 52%),radial-gradient(2px 2px at 58% 22%,#e3b341 50%,transparent 52%),radial-gradient(1.4px 1.4px at 76% 64%,#d4a017 50%,transparent 52%),radial-gradient(1.8px 1.8px at 90% 36%,#e3b341 50%,transparent 52%),repeating-linear-gradient(180deg,transparent 0 21px,rgba(29,78,137,.08) 21px 22px),linear-gradient(180deg,#fffaf0,#f8eedb);border:2px solid #c9a14a;box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4.5px #1d4e89,0 8px 22px rgba(60,40,10,.14)}' +
+    '.hk-pm[data-deco="paper"] .hk-pm-glyph{color:#1d4e89;opacity:.2;font-size:30px;line-height:1}' +
+    '.hk-pm[data-path="ink"] .hk-pm-road{stroke:rgba(29,78,137,.07);stroke-width:12}' +
+    '.hk-pm[data-path="ink"] .hk-pm-dash{stroke:#c9a14a;stroke-dasharray:3 6;opacity:.7}' +
+    '.hk-pm[data-path="ink"] .hk-pm-done{stroke:#1e1b4b;stroke-width:4;filter:none}' +
+    '.hk-pm[data-path="ink"] .hk-pm-spark{fill:#1e3a8a}' +
+    '.hk-pm[data-path="ink"] .hk-pm-flag .cloth{fill:#c9a14a}.hk-pm[data-path="ink"].arrived .hk-pm-flag .cloth{fill:#1d4e89}' +
+    '.hk-pm[data-deco="parchment"]{background:radial-gradient(90px 60px at 12% 10%,rgba(255,255,255,.7),transparent 70%),repeating-linear-gradient(45deg,rgba(180,83,9,.05) 0 2px,transparent 2px 12px),linear-gradient(180deg,#fff3e0,#fde3bf);border-color:rgba(180,83,9,.35)}' +
+    '.hk-pm[data-deco="parchment"] .hk-pm-glyph{color:#9a3412;opacity:.3}' +
+    '.hk-pm[data-deco="parchment"] .hk-pm-road{stroke:rgba(255,255,255,.9)}' +
+    '.hk-pm-tile{position:absolute;bottom:16px;width:28px;height:26px;border-radius:7px;background:linear-gradient(160deg,#c2410c,#7c2d12);color:#fff7ed;font-weight:900;font-size:12px;line-height:26px;text-align:center;box-shadow:0 3px 0 #431407;animation:hkPmFloat 5s ease-in-out infinite;opacity:.55}' +
+    /* ── حرکت مسافرهای تازه ── */
+    '.hk-pm-rider{z-index:3}' +
+    '.hk-pm-rider .whl{transform-box:fill-box;transform-origin:50% 50%}' +
+    '.hk-pm-rider.t-drive .hk-mm-body{animation:hkPmBob 1.1s ease-in-out infinite}.hk-pm-rider.t-drive .whl{animation:hkPmTurnBack 1.6s linear infinite}' +
+    '.hk-pm-rider.moving.t-drive .whl{animation-duration:.32s}.hk-pm-rider.moving.t-drive .hk-pm-jump{animation:hkPmRumble .18s linear infinite}' +
+    '@keyframes hkPmRumble{50%{transform:translateY(-1.5px)}}' +
+    '.hk-pm-rider .wg{transform-origin:21px 20px}' +
+    '.hk-pm-rider.t-flap .wg{animation:hkPmFlapW .34s ease-in-out infinite alternate}.hk-pm-rider.t-flap .hk-mm-body{animation:hkPmBob 2s ease-in-out infinite}' +
+    '.hk-pm-rider.moving.t-flap .wg{animation-duration:.13s}' +
+    '@keyframes hkPmFlapW{to{transform:scaleX(.28)}}' +
+    '.hk-pm-rider.t-write .hk-mm-body{transform-origin:5px 35px;animation:hkPmWrite 1.8s ease-in-out infinite}' +
+    '.hk-pm-rider.moving.t-write .hk-mm-body{animation-duration:.42s}' +
+    '.hk-pm-rider.t-write .drop{transform-box:fill-box;transform-origin:50% 0;animation:hkPmDrop 1.8s ease-in infinite}' +
+    '@keyframes hkPmWrite{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(6deg) translateX(-1px)}}' +
+    '@keyframes hkPmDrop{0%,60%{transform:scale(1);opacity:1}85%{transform:translateY(3px) scale(.6);opacity:.6}100%{transform:translateY(4px) scale(.2);opacity:0}}' +
+    '.hk-pm-rider .pg{transform-origin:20px 20px}' +
+    '.hk-pm-rider.t-page .pg{animation:hkPmPage 2.6s ease-in-out infinite}.hk-pm-rider.t-page .hk-mm-body{animation:hkPmBob 2.6s ease-in-out infinite}' +
+    '.hk-pm-rider.moving.t-page .pg{animation-duration:.6s}.hk-pm-rider.moving.t-page .hk-pm-jump{animation:hkPmHop .3s ease-in-out infinite}' +
+    '@keyframes hkPmPage{0%,35%{transform:scaleX(1)}65%,100%{transform:scaleX(-1)}}' +
+    /* ── واکنش کنارِ پاسخ: کلمهٔ تشویق و حلقهٔ رنگی؛ برای پاسخ نادرست فقط یک موجِ نرم ── */
+    '.hk-pm-fx em{position:absolute;left:0;top:0;font-style:normal;font-weight:900;font-size:19px;font-family:inherit;line-height:1.6;white-space:nowrap;color:#fff;background:var(--c);padding:1px 14px 3px;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.2),inset 0 -3px 0 rgba(0,0,0,.15);border:2px solid #fff;animation:hkPmPraise 1.25s cubic-bezier(.3,1.5,.5,1) forwards}' +
+    '@keyframes hkPmPraise{0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}18%{opacity:1;transform:translate(-50%,-150%) scale(1.12)}30%{transform:translate(-50%,-150%) scale(1)}78%{opacity:1;transform:translate(-50%,-175%)}100%{opacity:0;transform:translate(-50%,-215%) scale(.92)}}' +
+    '.hk-pm-fx b.no{border-color:#fb923c;border-width:2.5px;animation:hkPmRingSoft .7s ease-out forwards}.hk-pm-fx b.no+b.no{animation-delay:.14s;opacity:0}' +
+    '@keyframes hkPmRingSoft{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(5)}}' +
     '@media (max-width:560px){.hk-pm{height:80px;border-radius:14px}.hk-pm-label{display:none}}' +
     '.hk-pm.narrow .hk-pm-label{display:none}' +
+    'html[data-theme="night"] .hk-pm,body[data-theme="dark"] .hk-pm{filter:brightness(.86) saturate(.92)}' +
     '@media (prefers-reduced-motion:reduce){.hk-pm *,.hk-pm-fx *{animation:none!important}.hk-pm-fx{display:none}}' +
     '[data-motion="reduced"] .hk-pm *,[data-motion="off"] .hk-pm *,.hk-reduce-motion .hk-pm *{animation:none!important}' +
     '[data-motion="reduced"] .hk-pm-fx,[data-motion="off"] .hk-pm-fx,.hk-reduce-motion .hk-pm-fx{display:none}' +
@@ -279,9 +380,10 @@
     b.style.setProperty('--hk-pm-c', this.color);
     var html = '';
     if (sc.deco === 'sea') html += '<span class="hk-pm-wave"></span>';
-    html += '<span class="hk-pm-cloud c1"></span><span class="hk-pm-cloud c2"></span>';
-    var spots = [[18, 52], [31, 12], [47, 50], [63, 10], [79, 44]];
-    for (var i = 0; i < spots.length; i++) html += '<span class="hk-pm-glyph" style="right:' + spots[i][0] + '%;top:' + spots[i][1] + '%">' + sc.glyphs[i % sc.glyphs.length] + '</span>';
+    if (sc.deco !== 'paper' && sc.deco !== 'parchment') html += '<span class="hk-pm-cloud c1"></span><span class="hk-pm-cloud c2"></span>';
+    html += DECO_HTML[sc.deco] || '';
+    var spots = [[18, 52], [31, 12], [47, 50], [63, 10], [79, 44]], gf = sc.font ? ';font-family:' + sc.font.replace(/"/g, "'") : '';
+    for (var i = 0; i < spots.length; i++) html += '<span class="hk-pm-glyph" style="right:' + spots[i][0] + '%;top:' + spots[i][1] + '%' + gf + '">' + sc.glyphs[i % sc.glyphs.length] + '</span>';
     html += '<svg class="hk-pm-svg" focusable="false"></svg>';
     html += '<div class="hk-pm-rider ' + sc.mods.map(function (m) { return 't-' + m; }).join(' ') + '"><svg viewBox="0 0 40 40" focusable="false"><g class="hk-pm-jump"><g class="hk-mm-face"><g class="hk-mm-body">' + riderSvg(this.cfg.theme) + '</g></g></g></svg></div>';
     html += '<span class="hk-pm-label">' + (this.cfg.label || sc.name) + '</span><span class="hk-pm-count"></span>';
@@ -394,11 +496,12 @@
   };
 
   var COLORS = ['#f59e0b', '#22c55e', '#0ea5e9', '#a855f7', '#ef4444'];
-  function burst(x, y, glyphs, color, n) {
-    if (reduce() || !doc.body) return;
+  function burst(x, y, glyphs, color, n, font) {
+    if (reduce() || !doc.body) return null;
     var layer = doc.createElement('div');
     layer.className = 'hk-pm-fx';
     layer.setAttribute('aria-hidden', 'true');
+    if (font) layer.style.fontFamily = font;
     var html = '<b style="left:' + x + 'px;top:' + y + 'px;--c:' + color + '"></b>';
     n = n || 9;
     for (var i = 0; i < n; i++) {
@@ -406,8 +509,43 @@
       html += '<i style="left:' + x + 'px;top:' + y + 'px;--dx:' + (Math.cos(a) * d).toFixed(0) + 'px;--dy:' + (Math.sin(a) * d - 18).toFixed(0) + 'px;--r:' + ((Math.random() - .5) * 70).toFixed(0) + 'deg;--c:' + COLORS[i % COLORS.length] + ';animation-delay:' + (Math.random() * .08).toFixed(2) + 's">' + glyphs[i % glyphs.length] + '</i>';
     }
     layer.innerHTML = html;
+    if (font) [].forEach.call(layer.querySelectorAll('i'), function (i) { i.style.fontFamily = font; i.style.fontSize = '30px'; });
     doc.body.appendChild(layer);
-    setTimeout(function () { layer.remove(); }, 1100);
+    setTimeout(function () { layer.remove(); }, 1300);
+    return layer;
+  }
+  /* کلمهٔ تشویقِ بالای پاسخ درست؛ هر بار یک واژهٔ تازه */
+  var PRAISE = ['آفرین!', 'عالی!', 'درسته!', 'باریکلا!', 'ایول!'], praiseAt = -1;
+  function praise(layer, x, y, sc, color) {
+    if (!layer) return;
+    var list = (sc && sc.praise) || PRAISE;
+    praiseAt = (praiseAt + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+    var em = doc.createElement('em');
+    em.style.left = x + 'px'; em.style.top = y + 'px'; em.style.setProperty('--c', color);
+    try { em.style.fontFamily = g.getComputedStyle(doc.body).fontFamily; } catch (e) { /* پیش‌فرض */ }
+    em.textContent = list[praiseAt];
+    layer.appendChild(em);
+  }
+  /* موجِ نرمِ نارنجی برای پاسخ نادرست: بدون صدا و بدون نوشته؛ فقط «یک بار دیگر نگاه کن» */
+  function ripple(x, y) {
+    if (reduce() || !doc.body) return;
+    var layer = doc.createElement('div');
+    layer.className = 'hk-pm-fx';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = '<b class="no" style="left:' + x + 'px;top:' + y + 'px"></b><b class="no" style="left:' + x + 'px;top:' + y + 'px"></b>';
+    doc.body.appendChild(layer);
+    setTimeout(function () { layer.remove(); }, 950);
+  }
+  /* آخرین لمسِ کاربر: اگر بازی جای پاسخ را نفرستاد، جلوه از همان‌جا بیرون می‌آید */
+  var lastTap = { x: 0, y: 0, t: 0 };
+  if (doc && doc.addEventListener) doc.addEventListener('pointerdown', function (e) { lastTap = { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
+  function spot(anchor) {
+    var el = anchor && anchor.getBoundingClientRect ? anchor : null;
+    if (el && el.isConnected) { var r = el.getBoundingClientRect(); if (r.width || r.height) return { x: r.left + r.width / 2, y: r.top + r.height / 2, top: r.top }; }
+    if (Date.now() - lastTap.t < 2500) return { x: lastTap.x, y: lastTap.y, top: lastTap.y - 16 };
+    var a = doc.activeElement;
+    if (a && a !== doc.body && a.getBoundingClientRect && a.isConnected) { var q = a.getBoundingClientRect(); if (q.width || q.height) return { x: q.left + q.width / 2, y: q.top + q.height / 2, top: q.top }; }
+    return null;
   }
 
   var themeOnly = null; /* بازی‌هایی که نوار پیشرفت ندارند هم فوران نمادِ موضوعِ خودشان را می‌گیرند */
@@ -430,19 +568,29 @@
         if (t.streak >= 3 && (t.streak === 3 || t.streak % 5 === 0)) { t.react('flipx'); t.combo(t.streak); }
         else t.react('cheer');
       }
-      var el = anchor && anchor.getBoundingClientRect ? anchor : (doc.activeElement && doc.activeElement !== doc.body ? doc.activeElement : null);
-      if (el && el.isConnected) {
-        var r = el.getBoundingClientRect();
-        if (r.width || r.height) burst(r.left + r.width / 2, r.top + r.height / 2, sc.glyphs, color, 9);
+      var at = spot(anchor);
+      if (at) praise(burst(at.x, at.y, sc.glyphs, color, 9, sc.font), at.x, Math.max(28, at.top), sc, color);
+    } else {
+      var w = spot(anchor);
+      if (w) ripple(w.x, w.y);
+      if (t) {
+        t.streak = 0;
+        t.wrongSinceStep = true;
+        t.react('oops');
+        t.puff('؟');
       }
-    } else if (t) {
-      t.streak = 0;
-      t.wrongSinceStep = true;
-      t.react('oops');
-      t.puff('؟');
     }
     if (t) t.tick();
   }
 
-  g.HakimPlay = { track: track, answer: answer, burst: burst, scenes: SCENES, _active: function () { return active; } };
+  /* مسافرِ بازیِ فعلی برای جشن پایان مرحله (HakimWorlds.celebrate) */
+  function current(theme) {
+    var id = (theme && SCENES[theme]) ? theme : (active && active.cfg.theme) || themeOnly;
+    if (!id || !SCENES[id]) return null;
+    injectCss();
+    var sc = SCENES[id], mmt = g.HakimMapMotion && g.HakimMapMotion.themes && g.HakimMapMotion.themes[id];
+    return { theme: id, name: sc.name, glyphs: sc.glyphs.slice(), font: sc.font || '', mods: sc.mods.slice(), color: (active && active.cfg.theme === id && active.color) || sc.color || (mmt && mmt.color) || '#7c3aed', svg: riderSvg(id) };
+  }
+
+  g.HakimPlay = { track: track, answer: answer, burst: burst, current: current, scenes: SCENES, _active: function () { return active; } };
 })(window);
