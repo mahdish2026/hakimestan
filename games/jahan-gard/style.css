@@ -1035,7 +1035,19 @@ html[data-theme="night"] .ar-card, html[data-theme="night"] .ar-explain.bad { ba
 .lz-bubble { position: relative; flex: 1; background: var(--surface); border: 2px solid var(--primary); border-radius: 18px; border-start-start-radius: 4px; padding: 12px 16px; box-shadow: 0 6px 0 var(--primary-soft); animation: lzPop .45s cubic-bezier(.3, 1.4, .5, 1) both; }
 .lz-bubble p { margin: 4px 0 0; line-height: 2; font-size: 1.04rem; }
 .lz-who { color: var(--primary); font-size: .95rem; }
-.lz-speak { margin-top: 8px; padding: 6px 14px; border-radius: 999px; font-size: .86rem; background: var(--primary-soft); color: var(--primary-2); border: 1px solid var(--line); }
+.lz-speak { margin-top: 8px; padding: 7px 16px; border-radius: 999px; font-size: .88rem; font-weight: 700; background: var(--primary-soft); color: var(--primary-2); border: 1px solid var(--line); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: transform .2s ease, box-shadow .25s ease, background .25s ease; }
+.lz-speak:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 99, 235, .18); }
+.lz-speak:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.lz-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.lz-eq i { display: block; width: 3px; height: 4px; border-radius: 2px; background: currentColor; opacity: .55; transition: height .2s ease; }
+.lz-speak.is-playing { background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; border-color: transparent; box-shadow: 0 0 0 0 rgba(14, 165, 233, .5); animation: lzPulse 1.6s ease-out infinite; }
+.lz-speak.is-playing .lz-eq i { opacity: 1; animation: lzEq .9s ease-in-out infinite; }
+.lz-speak.is-playing .lz-eq i:nth-child(2) { animation-delay: .15s; }
+.lz-speak.is-playing .lz-eq i:nth-child(3) { animation-delay: .3s; }
+.lz-speak.is-playing .lz-eq i:nth-child(4) { animation-delay: .45s; }
+@keyframes lzEq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+@keyframes lzPulse { 0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, .45); } 100% { box-shadow: 0 0 0 12px rgba(14, 165, 233, 0); } }
+@media (prefers-reduced-motion: reduce) { .lz-speak.is-playing, .lz-speak.is-playing .lz-eq i { animation: none; } .lz-speak.is-playing .lz-eq i { height: 10px; } }
 .lz-mission { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; font-weight: 800; line-height: 1.9; }
 .lz-tag { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: linear-gradient(145deg, #f97316, #db2777); color: #fff; font-size: .85rem; font-weight: 900; box-shadow: 0 3px 0 #9d174d; }
 .lz-mission-box { border: 2px dashed #f59e0b; }
@@ -1536,3 +1548,7 @@ html[data-theme="night"] .jg-regions .jg-rtable caption { color: #e2e8f0; }
   .jg-scene *, .jg-qv *, .jg-points li, .jg-say, .jg-mission, #btnNextLesson { animation: none !important; transition: none !important; }
   .jg-plane { display: none; }
 }
+
+/* حالت پخش روایت صوتی، روی همهٔ زمینه‌ها (کارت قانون و حالت شب) */
+.lz-rule .lz-speak.is-playing,
+html[data-theme="night"] .lz-speak.is-playing { background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; border-color: transparent; }
