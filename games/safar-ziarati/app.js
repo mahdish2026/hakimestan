@@ -1,4 +1,4 @@
-/* سفر زیارتی — موتور اصلی: نقشهٔ سفر، درسنامهٔ ۳ گامی با صحنه‌های زنده و مأموریت، بازی ایستگاه و گواهی‌نامه
+/* سفر زیارتی — موتور اصلی: نقشهٔ سفر، ماجراجویی حرکتی هر ایستگاه (SafarPlay)، دو مأموریت صحنه‌ای، چالش امتحان و گواهی‌نامه
    مطالعات اجتماعی پنجم، فصل «زیارت مکان‌های مقدّس»: درس‌های ۱۴ تا ۱۷ (حج، مدینه، کربلا ۱ و ۲) */
 (function () {
   'use strict';
@@ -19,7 +19,7 @@
 
   /* ───────────── وضعیت و ذخیره ───────────── */
   function defaultState() {
-    return { version: 2, name: DEFAULT_NAME, lessons: {}, missions: {}, games: {}, xp: 0, combo: 0, bestCombo: 0, sound: false, theme: 'light', scale: 1, daily: {} };
+    return { version: 2, name: DEFAULT_NAME, lessons: {}, missions: {}, games: {}, quiz: {}, xp: 0, combo: 0, bestCombo: 0, sound: false, theme: 'light', scale: 1, daily: {} };
   }
   function loadState() {
     try {
@@ -35,6 +35,8 @@
         if (m && typeof m === 'object') base.missions[s.id] = { a: Boolean(m.a), b: Boolean(m.b) };
         const g = raw.games?.[s.id];
         if (g && typeof g === 'object') base.games[s.id] = { won: Boolean(g.won), stars: g.won ? Math.max(1, n(g.stars, 3)) : 0, best: n(g.best, 9999), plays: n(g.plays, 99999) };
+        const q = raw.quiz?.[s.id];
+        if (q && typeof q === 'object') base.quiz[s.id] = { won: Boolean(q.won), stars: q.won ? Math.max(1, n(q.stars, 3)) : 0, best: n(q.best, 9999), plays: n(q.plays, 99999) };
       }
       base.xp = n(raw.xp, 99999);
       base.bestCombo = n(raw.bestCombo, 999);
@@ -77,6 +79,7 @@
   let stageStartedAt = Date.now();
   let sceneApi = null;
   let arcadeApi = null;
+  let playApi = null;
 
   window.HakimPlay && HakimPlay.track({ theme: 'safar' });
 
@@ -179,10 +182,12 @@
   }
 
 
-  /* پیشرفت هر ایستگاه = دو مأموریت درسنامه + بردن بازی؛ ستاره‌ها از جان‌های باقی‌ماندهٔ بازی */
+  /* پیشرفت هر ایستگاه = بردن ماجراجویی حرکتی + دو مأموریت صحنه‌ای؛ ستاره‌ها از جان‌های باقی‌ماندهٔ ماجراجویی.
+     چالش امتحان (آرکید سؤالی) اختیاری است و امتیاز و تاج می‌دهد. */
   const missionsDone = (s) => (profile.missions[s.id]?.a ? 1 : 0) + (profile.missions[s.id]?.b ? 1 : 0);
   const gameOf = (s) => profile.games[s.id] || null;
   const gameWon = (s) => Boolean(gameOf(s)?.won);
+  const quizOf = (s) => profile.quiz[s.id] || null;
   const stageSolvedCount = (s) => missionsDone(s) + (gameWon(s) ? 1 : 0);
   const stageTotal = () => 3;
   const stageComplete = (s) => stageSolvedCount(s) === stageTotal(s);
@@ -227,16 +232,16 @@
       badge: (unit.badge || '').replace(/^نشان /, ''),
       isFinal: allDone,
       text: allDone ? 'همهٔ ایستگاه‌ها را کامل کردی؛ حالا از مکه و مدینه تا نجف و کربلا، ماجرای اسلام را مثل یک راوی واقعی تعریف می‌کنی!' :
-        stars === 3 ? 'بی‌نقص! هر دو مأموریت را انجام دادی و بازی را با هر سه جان بردی.' :
-        'آفرین! این ایستگاه کامل شد. بازی را دوباره با جان‌های بیشتر ببر تا ستاره‌هایت کامل شود.',
-      onNext: nextIdx > -1 ? () => openLesson(nextIdx) : null,
+        stars === 3 ? 'بی‌نقص! هر دو مأموریت را انجام دادی و ماجراجویی را با هر سه جان بردی.' :
+        'آفرین! این ایستگاه کامل شد. ماجراجویی را دوباره با جان‌های بیشتر ببر تا ستاره‌هایت کامل شود.',
+      onNext: nextIdx > -1 ? () => openStation(nextIdx) : null,
       nextLabel: nextIdx > -1 ? 'ایستگاه بعدی ←' : '',
       onMap: () => renderMap(),
       onCert: () => renderCertificate()
     }), 700);
   }
 
-  /* ───────────── قفل ایستگاه‌ها: بردن بازی، ایستگاه بعدی را باز می‌کند ───────────── */
+  /* ───────────── قفل ایستگاه‌ها: بردن ماجراجویی، ایستگاه بعدی را باز می‌کند ───────────── */
   function unitsInfo() {
     return D.stages.map((st) => ({ solved: gameWon(st) ? stageTotal(st) : stageSolvedCount(st), total: stageTotal(st), seen: Boolean(profile.lessons[st.id]) }));
   }
@@ -246,7 +251,7 @@
     return idx > 0 && !u[idx].seen && !u[idx].solved && u[idx - 1].solved < u[idx - 1].total;
   }
   function lockedNotice(idx) {
-    const msg = 'این ایستگاه هنوز قفل است؛ اول بازی ایستگاه «' + D.stages[idx - 1].title + '» را ببر 🔒';
+    const msg = 'این ایستگاه هنوز قفل است؛ اول ماجراجویی ایستگاه «' + D.stages[idx - 1].title + '» را ببر 🔒';
     if (W()?.toast) W().toast(msg); else HC()?.say?.(msg);
   }
 
@@ -270,12 +275,13 @@
       <p class="station-topic">${esc(s.topic)}</p>
       ${hw ? hw.bar : ''}
       <div class="station-foot">
-        <small class="station-progress"><span>🎯 مأموریت: <b>${fa(missionsDone(s))}/۲</b></span><span>🎮 بازی: <b>${won ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : 'هنوز نبردی'}</b></span></small>
+        <small class="station-progress"><span>🎮 ماجراجویی: <b>${won ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : 'هنوز نبردی'}</b></span><span>🎯 مأموریت: <b>${fa(missionsDone(s))}/۲</b></span><span>⚡ چالش: <b>${quizOf(s)?.won ? '👑' : '—'}</b></span></small>
         <div class="station-btns">
-          ${locked ? `<button type="button" class="btn-soft" data-open-lesson="${idx}" aria-label="ایستگاه ${fa(idx + 1)} قفل است؛ اول بازی ایستگاه قبلی را ببر">🔒 قفل</button>` :
-            seen ? `<button type="button" class="btn-soft" data-open-lesson="${idx}">📖 درس و مأموریت</button>
-          <button type="button" class="btn-primary" data-open-game="${idx}">🎮 ${won ? 'دوباره بازی' : 'بازی ←'}</button>` :
-            `<button type="button" class="btn-primary" data-open-lesson="${idx}">🚀 شروع سفر ←</button>`}
+          ${locked ? `<button type="button" class="btn-soft" data-open-play="${idx}" aria-label="ایستگاه ${fa(idx + 1)} قفل است؛ اول ماجراجویی ایستگاه قبلی را ببر">🔒 قفل</button>` :
+            seen ? `<button type="button" class="btn-primary" data-open-play="${idx}">🎮 ${won ? 'دوباره ماجراجویی' : 'ماجراجویی ←'}</button>
+          <button type="button" class="btn-soft" data-open-missions="${idx}">🎯 مأموریت‌ها</button>
+          <button type="button" class="btn-soft" data-open-game="${idx}">⚡ چالش</button>` :
+            `<button type="button" class="btn-primary" data-open-play="${idx}">🚀 شروع ماجراجویی ←</button>`}
         </div>
       </div>
     </article>`;
@@ -307,7 +313,7 @@
           </div>
           <p class="hero-note">درس‌های دیگر مطالعات اجتماعی: <a href="iran-geography.html">ایران‌گرد کوچک</a> – <a href="jahan-gard.html">جهان‌گرد</a> – <a href="kohan-diyar.html">فتح کهن‌دیار</a></p>
         </div>
-        ${W() ? W().art('safar', { chips: ['🧭 ' + fa(D.stages.length) + ' ایستگاه', '🎯 ' + fa(D.stages.length * 2) + ' مأموریت', '🎮 ' + fa(D.stages.length) + ' بازی'] }) : ''}
+        ${W() ? W().art('safar', { chips: ['🎮 ' + fa(D.stages.length) + ' ماجراجویی', '🎯 ' + fa(D.stages.length * 2) + ' مأموریت', '⚡ ' + fa(D.stages.length) + ' چالش'] }) : ''}
       </section>
 
       <section class="profile-bar" aria-label="پروفایل و پیشرفت زائر">
@@ -333,7 +339,7 @@
       ${W() ? W().certBanner({ done, total: GRAND_TOTAL, word: 'ایستگاه', taskWord: 'مرحله', attr: 'data-open-lesson', nextIdx }) : ''}
     `;
 
-    $('btnStartNext').onclick = () => openLesson(nextIdx);
+    $('btnStartNext').onclick = () => openStation(nextIdx);
     $('btnOpenCert').onclick = renderCertificate;
     W()?.bind(main, { cert: renderCertificate });
     $('nameForm').onsubmit = (e) => {
@@ -343,12 +349,15 @@
       saveState();
       renderMap();
     };
-    main.querySelectorAll('[data-open-lesson]').forEach((b) => (b.onclick = () => openLesson(Number(b.dataset.openLesson))));
+    main.querySelectorAll('[data-open-lesson],[data-open-play]').forEach((b) => (b.onclick = () => openStation(Number(b.dataset.openPlay ?? b.dataset.openLesson))));
+    main.querySelectorAll('[data-open-missions]').forEach((b) => (b.onclick = () => openLesson(Number(b.dataset.openMissions))));
     main.querySelectorAll('[data-open-game]').forEach((b) => (b.onclick = () => openGame(Number(b.dataset.openGame))));
   }
 
   /* ───────────── پوستهٔ ایستگاه ───────────── */
-  const tabGameLabel = (s) => `🎮 ۲. بازی کن ${gameWon(s) ? '★'.repeat(stageStars(s)) : ''}`;
+  const tabPlayLabel = (s) => `🎮 ۱. ماجراجویی ${gameWon(s) ? '★'.repeat(stageStars(s)) : ''}`;
+  const tabLessonLabel = (s) => `🎯 ۲. مأموریت‌ها ${missionsDone(s) ? fa(missionsDone(s)) + '/۲' : ''}`;
+  const tabGameLabel = (s) => `⚡ ۳. چالش امتحان ${quizOf(s)?.won ? '👑' : ''}`;
   function sideLiveHtml(s) {
     const solved = stageSolvedCount(s);
     const stars = stageStars(s);
@@ -356,16 +365,19 @@
     return `<div class="progress-bar" aria-hidden="true"><span style="width:${Math.round((solved / stageTotal(s)) * 100)}%"></span></div>
           <div class="side-row"><span>پیشرفت: <b>${fa(solved)} / ${fa(stageTotal(s))}</b></span><span aria-label="${fa(stars)} ستاره از ۳">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</span></div>
           <ul class="jg-side-list">
-            <li class="${m.a ? 'on' : ''}">🎯 مأموریت گام ۱ ${m.a ? '✓' : ''}</li>
-            <li class="${m.b ? 'on' : ''}">🎯 مأموریت گام ۲ ${m.b ? '✓' : ''}</li>
-            <li class="${gameWon(s) ? 'on' : ''}">🎮 بردن بازی ${gameWon(s) ? '✓' : ''}</li>
+            <li class="${gameWon(s) ? 'on' : ''}">🎮 بردن ماجراجویی ${gameWon(s) ? '✓' : ''}</li>
+            <li class="${m.a ? 'on' : ''}">🎯 مأموریت ۱ ${m.a ? '✓' : ''}</li>
+            <li class="${m.b ? 'on' : ''}">🎯 مأموریت ۲ ${m.b ? '✓' : ''}</li>
+            <li class="${quizOf(s)?.won ? 'on' : ''} is-bonus">⚡ چالش امتحان (جایزه) ${quizOf(s)?.won ? '👑' : ''}</li>
           </ul>
-          <div class="lesson-card-box side-badge"><b>🏅 نشان این ایستگاه:</b><br>${esc(s.badge)} ${stageComplete(s) ? '✅ باز شد!' : '(با دو مأموریت و بردن بازی باز می‌شود)'}</div>`;
+          <div class="lesson-card-box side-badge"><b>🏅 نشان این ایستگاه:</b><br>${esc(s.badge)} ${stageComplete(s) ? '✅ باز شد!' : '(با بردن ماجراجویی و دو مأموریت باز می‌شود)'}</div>`;
   }
   function refreshStageSide() {
     const s = D.stages[si];
     if ($('sideLive')) $('sideLive').innerHTML = sideLiveHtml(s);
     if ($('tabGame')) $('tabGame').textContent = tabGameLabel(s);
+    if ($('tabLesson')) $('tabLesson').textContent = tabLessonLabel(s);
+    if ($('tabPlay')) $('tabPlay').textContent = tabPlayLabel(s);
     updateHud();
   }
   function renderStageShell(innerHtml, activeTab) {
@@ -387,8 +399,9 @@
         </aside>
         <section class="stage-paper">
           <div class="mode-tabs" role="tablist" aria-label="بخش‌های ایستگاه">
-            <button type="button" role="tab" class="mode-tab" id="tabLesson" aria-selected="${activeTab === 'lesson'}">📖 ۱. یاد بگیر و مأموریت</button>
-            <button type="button" role="tab" class="mode-tab mode-tab-game" id="tabGame" aria-selected="${activeTab === 'game'}">${tabGameLabel(s)}</button>
+            <button type="button" role="tab" class="mode-tab mode-tab-game" id="tabPlay" aria-selected="${activeTab === 'play'}">${tabPlayLabel(s)}</button>
+            <button type="button" role="tab" class="mode-tab" id="tabLesson" aria-selected="${activeTab === 'lesson'}">${tabLessonLabel(s)}</button>
+            <button type="button" role="tab" class="mode-tab" id="tabGame" aria-selected="${activeTab === 'game'}">${tabGameLabel(s)}</button>
           </div>
           ${innerHtml}
         </section>
@@ -396,6 +409,7 @@
   }
   function bindShellButtons() {
     if ($('sideBackMap')) $('sideBackMap').onclick = renderMap;
+    if ($('tabPlay')) $('tabPlay').onclick = () => openPlay(si);
     if ($('tabLesson')) $('tabLesson').onclick = () => openLesson(si);
     if ($('tabGame')) $('tabGame').onclick = () => openGame(si);
   }
@@ -405,23 +419,88 @@
     sceneApi = null;
     arcadeApi?.destroy();
     arcadeApi = null;
+    playApi?.destroy();
+    playApi = null;
   }
 
-  /* ───────────── درسنامه (۳ گام) ───────────── */
+  /* ───────────── ورود به ایستگاه: اول ماجراجویی ───────────── */
+  function openStation(stageIndex) { openPlay(stageIndex); }
+  function markSeen(s) {
+    if (!profile.lessons[s.id]) { profile.lessons[s.id] = true; profile.xp += 15; saveState(); }
+  }
+
+  /* ───────────── ماجراجویی حرکتی ایستگاه (SafarPlay) ───────────── */
+  function openPlay(stageIndex, autoStart) {
+    if (isLocked(stageIndex)) { lockedNotice(stageIndex); renderMap(); return; }
+    si = stageIndex;
+    const s = D.stages[si];
+    destroyTools();
+    view = 'play';
+    markSeen(s);
+    stageStartedAt = Date.now();
+    const startedAt = Date.now();
+    main.innerHTML = renderStageShell('<div id="playMount" class="play-mount"></div>', 'play');
+    bindShellButtons();
+    if (!window.SafarPlay) { $('playMount').innerHTML = '<p class="feedback-box">بازی بارگذاری نشد؛ صفحه را دوباره باز کن.</p>'; return; }
+    const title = window.SafarPlay.GAMES[s.id]?.title || s.title;
+    playApi = window.SafarPlay.mount($('playMount'), s, {
+      best: gameOf(s)?.best || 0,
+      sound: playTone,
+      soundOn: () => profile.sound,
+      toggleSound: () => { profile.sound = !profile.sound; applyPrefs(); saveState(); if (profile.sound) playTone('coin'); return profile.sound; },
+      onAnswer: (ok) => {
+        profile.combo = ok ? profile.combo + 1 : 0;
+        if (profile.combo > profile.bestCombo) profile.bestCombo = profile.combo;
+        updateHud();
+      },
+      onFinish: (r) => {
+        const wasComplete = stageComplete(s);
+        const g = gameOf(s) || { won: false, stars: 0, best: 0, plays: 0 };
+        const firstWin = r.won && !g.won;
+        g.plays += 1;
+        if (r.won) { g.won = true; g.stars = Math.max(g.stars, r.stars); }
+        g.best = Math.max(g.best, r.score);
+        profile.games[s.id] = g;
+        profile.xp += Math.round(r.score / 4) + (firstWin ? 30 : 0);
+        if (r.won) {
+          const d = new Date();
+          const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          profile.daily[day] = (profile.daily[day] || 0) + 1;
+        }
+        saveState();
+        refreshStageSide();
+        HC()?.reportStage({ gameId: GAME_ID, name: profile.name, stage: s.title + ' — ماجراجویی «' + title + '»', stageId: s.id + ':game', solved: r.correct, total: r.total, stars: r.stars, guided: 0, xp: profile.xp, durationSec: (Date.now() - startedAt) / 1000, startedAt });
+        if (firstWin && !wasComplete && stageComplete(s)) companionAfterComplete(s);
+        else if (firstWin) HC()?.say?.((si < D.stages.length - 1 ? 'آفرین! ماجراجویی را بردی و ایستگاه بعدی باز شد 🐪' : 'آفرین! ماجراجویی آخر را هم بردی 🐪') + (missionsDone(s) < 2 ? ' مأموریت‌های این ایستگاه را هم انجام بده تا نشانش را بگیری.' : ''), 'happy');
+        else if (!r.won) HC()?.say?.('اشکالی ندارد! پیام‌های بالای صحنه را بخوان و دوباره امتحان کن؛ هر بار راه کمی فرق می‌کند.', 'thinking');
+      },
+      extra: (won) => {
+        const hasNext = si < D.stages.length - 1;
+        const items = [];
+        if (won && missionsDone(s) < 2) items.push({ label: '🎯 مأموریت‌های ایستگاه', fn: () => openLesson(si) });
+        if (won && hasNext) items.push({ label: '🚀 ایستگاه بعدی ←', fn: () => openStation(si + 1) });
+        if (won && !hasNext) items.push({ label: '🏆 گواهی‌نامه', fn: renderCertificate });
+        items.push({ label: '⚡ چالش امتحان', fn: () => openGame(si) });
+        items.push({ label: '🗺️ نقشه', fn: renderMap });
+        return items;
+      }
+    });
+    if (autoStart) playApi?.start();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  /* ───────────── مأموریت‌های صحنه‌ای (۲ مأموریت) ───────────── */
   function openLesson(stageIndex) {
     if (isLocked(stageIndex)) { lockedNotice(stageIndex); renderMap(); return; }
     si = stageIndex;
     view = 'lesson';
-    lessonStep = 0;
-    trapOpen = false;
-    stageStartedAt = Date.now();
+    const m = profile.missions[D.stages[si].id] || {};
+    lessonStep = m.a && !m.b ? 1 : 0;
+    markSeen(D.stages[si]);
     drawLesson();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  const KEY_SVG = '<svg viewBox="0 0 32 32" width="26" height="26"><circle cx="10" cy="16" r="6.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M16 16h13M24 16v5M28 16v4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>';
-  const LOCK_SVG = '<svg viewBox="0 0 32 32" width="24" height="24"><rect x="7" y="14" width="18" height="13" rx="3" fill="currentColor"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
-  const ROCKET_SVG = '<svg viewBox="0 0 32 32" width="28" height="28"><rect x="3" y="8" width="24" height="15" rx="4" fill="#fff"/><path d="M6 11h5v5H6ZM13 11h5v5h-5ZM20 11h4v5h-4Z" fill="#0ea5e9"/><path d="M27 15h2v6h-2Z" fill="#fbbf24"/><circle class="jg-wheel" cx="9" cy="24" r="3" fill="#1e293b"/><circle class="jg-wheel" cx="21" cy="24" r="3" fill="#1e293b"/></svg>';
 
   function missionBox(which, s) {
     const done = Boolean(profile.missions[s.id]?.[which]);
@@ -449,113 +528,85 @@
     }
     const nb = $('btnNextLesson');
     if (nb) nb.classList.add('is-ready');
-    if (first) HC()?.say?.(which === 'a' ? 'آفرین! مأموریت اول را انجام دادی؛ حالا گام بعدی را ببین 🔑' : 'عالی! مأموریت دوم هم انجام شد. یک گام دیگر تا بازی!', 'happy');
+    if (first) HC()?.say?.(which === 'a' ? 'آفرین! مأموریت اول را انجام دادی؛ برو سراغ مأموریت دوم 🎯' : 'عالی! مأموریت دوم هم انجام شد. حالا چالش امتحان را امتحان کن ⚡', 'happy');
     if (first && !wasComplete && stageComplete(s)) companionAfterComplete(s);
   }
 
+  function splitStory(t) {
+    const m = String(t).match(/^(.+?[.!؟?])\s+([\s\S]+)$/);
+    return m ? [m[1], m[2]] : [t, ''];
+  }
   function drawLesson() {
     const s = D.stages[si];
     destroyTools(narrId === s.id);
-    let stepHtml = '';
-    if (lessonStep === 0) {
-      stepHtml = `
-        <div class="lz-hakim">
-          <span class="lz-face" data-hk-face="wise" aria-hidden="true"></span>
-          <div class="lz-bubble">
-            <b class="lz-who">حکیم تعریف می‌کند…</b>
-            <p>${esc(s.lesson.story)}</p>
-            <button type="button" class="lz-speak" id="btnSpeakLesson" aria-pressed="false"><span class="lz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>🔊 بشنو، حکیم برایت تعریف می‌کند</button>
-          </div>
-        </div>
-        ${missionBox('a', s)}`;
-    } else if (lessonStep === 1) {
-      stepHtml = `
-        <div class="lz-rule">
-          <span class="lz-rule-tag">🔑 قانون طلایی</span>
-          <p class="lz-rule-text">${esc(s.lesson.rule)}</p>
+    if (lessonStep > 1) lessonStep = 1;
+    const m = profile.missions[s.id] || {};
+    const [first, rest] = splitStory(s.lesson.story);
+    main.innerHTML = renderStageShell(`
+      <div class="lz-hakim lz-hakim-sm sp-storybar">
+        <span class="lz-face" data-hk-face="wise" aria-hidden="true"></span>
+        <div class="lz-bubble">
+          <b class="lz-who">حکیم می‌گوید:</b>
+          <p>${esc(first)}</p>
+          ${rest ? `<details class="sp-more"><summary>📜 بقیهٔ قصه را بخوان</summary><p>${esc(rest)}</p></details>` : ''}
           <button type="button" class="lz-speak" id="btnSpeakLesson" aria-pressed="false"><span class="lz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>🔊 بشنو، حکیم برایت تعریف می‌کند</button>
         </div>
-        <ul class="jg-points">${s.lesson.points.map(([ic, t], i) => `<li style="--d:${(i * 0.12).toFixed(2)}s"><span class="jg-point-ic" aria-hidden="true">${A.icon(ic)}</span><span>${esc(t)}</span></li>`).join('')}</ul>
-        ${missionBox('b', s)}`;
-    } else {
-      stepHtml = `
-        <div class="lz-trap ${trapOpen ? 'is-open' : ''}">
-          <div class="lz-hakim lz-hakim-sm">
-            <span class="lz-face" data-hk-face="${trapOpen ? 'surprised' : 'thinking'}" aria-hidden="true"></span>
-            <div class="lz-bubble"><b class="lz-who">🪤 حکیم یک تله پنهان کرده!</b><p>خیلی از بچه‌ها توی امتحان همین‌جا اشتباه می‌کنند. اول خودت فکر کن تله کجاست، بعد دکمه را بزن.</p></div>
-          </div>
-          ${trapOpen
-            ? `<div class="lz-trap-reveal" role="status"><b>⚠️ تله این است:</b><p>${esc(s.lesson.trap)}</p></div>`
-            : '<button type="button" class="lz-trap-btn" id="btnTrap">🔍 تله را نشانم بده</button>'}
-        </div>
-        <div class="lz-rule lz-rule-sm">
-          <span class="lz-rule-tag">📌 خلاصه در یک خط</span>
-          <p class="lz-rule-text">${esc(s.lesson.rule)}</p>
-        </div>
-        <div class="lesson-card-box ready-box">
-          <b>🧭 حالا نوبت بازی است!</b>
-          <ul>
-            <li>🎮 <b>بازی «${esc(window.SafarArcade?.GAMES[s.id]?.title || 'ایستگاه')}»</b>: ۸ مرحله تا صندوق جایزه، با ۳ جان. هر بار سؤال‌ها تازه‌اند، پس می‌توانی رکوردت را بشکنی!</li>
-            <li>🔓 بردن بازی، ایستگاه بعدی را باز می‌کند؛ هر جانِ سالم یعنی یک ستاره.</li>
-            <li>🎯 مأموریت‌های انجام‌شده: <b>${fa(missionsDone(s))} از ۲</b>${missionsDone(s) < 2 ? ' — اگر یکی مانده، با دکمهٔ گام‌ها برگرد و انجامش بده.' : ' — آفرین!'}</li>
-          </ul>
-        </div>`;
-    }
-
-    main.innerHTML = renderStageShell(`
-      <div class="lz-keys" aria-label="کلیدهای جمع‌شده: ${fa(Math.min(lessonStep, 3))} از ۳">
-        ${[0, 1, 2].map((i) => `<span class="lz-key ${i < lessonStep ? 'on' : ''} ${i === lessonStep - 1 ? 'is-new' : ''}" aria-hidden="true">${KEY_SVG}</span>`).join('')}
-        <span class="lz-door ${lessonStep >= 2 ? 'near' : ''}" aria-hidden="true">${lessonStep >= 2 ? ROCKET_SVG : LOCK_SVG}</span>
-        <small>${lessonStep < 2 ? 'هر گام = یک کلید؛ با ۳ کلید موشک بازی روشن می‌شود!' : 'کلید آخر را با دکمهٔ بازی بگیر!'}</small>
       </div>
-      <div class="lesson-stepper" role="group" aria-label="گام‌های درسنامه">
-        ${['۱. ماجرا', '۲. کشف', '۳. تلهٔ امتحان'].map((l, i) => `<button type="button" class="step-pill ${lessonStep === i ? 'active' : ''} ${lessonStep > i ? 'past' : ''}" data-lstep="${i}" aria-current="${lessonStep === i ? 'step' : 'false'}">${l}</button>`).join('<span class="step-line" aria-hidden="true"></span>')}
+      <div class="sp-mtabs" role="group" aria-label="مأموریت‌های این ایستگاه">
+        ${['a', 'b'].map((k, i) => `<button type="button" class="sp-mtab ${lessonStep === i ? 'active' : ''} ${m[k] ? 'done' : ''}" data-lstep="${i}" aria-current="${lessonStep === i ? 'step' : 'false'}">${m[k] ? '✅' : '🎯'} مأموریت ${fa(i + 1)}</button>`).join('')}
       </div>
-      ${stepHtml}
+      ${missionBox(lessonStep === 0 ? 'a' : 'b', s)}
       <div class="action-row">
-        <button type="button" id="btnPrevLesson" ${lessonStep === 0 ? 'disabled' : ''}>→ گام قبلی</button>
-        <button type="button" class="btn-primary ${lessonStep < 2 && profile.missions[s.id]?.[lessonStep === 0 ? 'a' : 'b'] ? 'is-ready' : ''}" id="btnNextLesson">${lessonStep < 2 ? 'گام بعدی درسنامه ←' : '🎮 یاد گرفتم! بریم سراغ بازی ←'}</button>
+        <button type="button" id="btnPrevLesson">${lessonStep === 0 ? '→ ماجراجویی' : '→ مأموریت ۱'}</button>
+        <button type="button" class="btn-primary ${profile.missions[s.id]?.[lessonStep === 0 ? 'a' : 'b'] ? 'is-ready' : ''}" id="btnNextLesson">${lessonStep === 0 ? 'مأموریت ۲ ←' : '⚡ چالش امتحان ←'}</button>
       </div>`, 'lesson');
 
     bindShellButtons();
     window.HakimCompanion?.paintFaces?.(main);
-    if ($('btnTrap')) $('btnTrap').onclick = () => { trapOpen = true; playTone('coin'); drawLesson(); $('btnNextLesson')?.focus(); };
     if ($('sceneMount') && S) {
       const which = lessonStep === 0 ? 'a' : 'b';
-      sceneApi = S.mount($('sceneMount'), s.id, lessonStep === 0 ? 0 : 1, { sound: playTone, mission: () => missionDone(which) });
+      sceneApi = S.mount($('sceneMount'), s.id, lessonStep, { sound: playTone, mission: () => missionDone(which) });
     }
-    main.querySelectorAll('[data-lstep]').forEach((b) => (b.onclick = () => { lessonStep = Number(b.dataset.lstep); drawLesson(); }));
+    main.querySelectorAll('[data-lstep]').forEach((b) => (b.onclick = () => { lessonStep = Number(b.dataset.lstep); playTone('tap'); drawLesson(); }));
     if ($('btnSpeakLesson')) {
       $('btnSpeakLesson').onclick = () => toggleNarration(s.id);
       if (narr && narrId === s.id && !narr.paused) narrUi(true);
     }
-    $('btnPrevLesson').onclick = () => { if (lessonStep > 0) { lessonStep--; drawLesson(); } };
+    $('btnPrevLesson').onclick = () => { if (lessonStep > 0) { lessonStep--; drawLesson(); } else openPlay(si); };
     $('btnNextLesson').onclick = () => {
-      if (lessonStep < 2) { lessonStep++; playTone('coin'); drawLesson(); window.scrollTo({ top: Math.min(window.scrollY, main.offsetTop), behavior: 'smooth' }); return; }
-      if (!profile.lessons[s.id]) { profile.lessons[s.id] = true; profile.xp += 15; saveState(); }
-      openGame(si, true);
+      if (lessonStep < 1) { lessonStep++; playTone('coin'); drawLesson(); window.scrollTo({ top: Math.min(window.scrollY, main.offsetTop), behavior: 'smooth' }); return; }
+      openGame(si);
     };
   }
 
-  /* ───────────── بازی ایستگاه (آرکید) ───────────── */
+  /* ───────────── چالش امتحان (آرکید سؤالی، اختیاری) ───────────── */
+  function reviewCard(s) {
+    return `<details class="sp-review">
+      <summary>📜 کارت مرور امتحان <small>(قانون طلایی، نکته‌ها و تله)</small></summary>
+      <div class="lz-rule lz-rule-sm"><span class="lz-rule-tag">🔑 قانون طلایی</span><p class="lz-rule-text">${esc(s.lesson.rule)}</p></div>
+      <ul class="jg-points">${s.lesson.points.map(([ic, t]) => `<li><span class="jg-point-ic" aria-hidden="true">${A.icon(ic)}</span><span>${esc(t)}</span></li>`).join('')}</ul>
+      <div class="lz-trap ${trapOpen ? 'is-open' : ''}">${trapOpen
+        ? `<div class="lz-trap-reveal" role="status"><b>⚠️ تله این است:</b><p>${esc(s.lesson.trap)}</p></div>`
+        : '<button type="button" class="lz-trap-btn" id="btnTrap">🪤 حکیم یک تله پنهان کرده؛ نشانم بده</button>'}</div>
+    </details>`;
+  }
   function openGame(stageIndex, autoStart) {
     if (isLocked(stageIndex)) { lockedNotice(stageIndex); renderMap(); return; }
     const s = D.stages[stageIndex];
-    if (!profile.lessons[s.id] && stageSolvedCount(s) === 0) {
-      W()?.toast?.('اول درس کوتاه این ایستگاه را ببین؛ بعد بازی باز می‌شود 📖');
-      openLesson(stageIndex);
-      return;
-    }
     si = stageIndex;
     destroyTools();
     view = 'game';
+    trapOpen = false;
+    markSeen(s);
     const startedAt = Date.now();
-    main.innerHTML = renderStageShell('<div id="arcadeMount" class="arcade-mount"></div>', 'game');
+    main.innerHTML = renderStageShell(`${reviewCard(s)}<div id="arcadeMount" class="arcade-mount"></div>`, 'game');
     bindShellButtons();
+    const bindTrap = () => { if ($('btnTrap')) $('btnTrap').onclick = () => { trapOpen = true; playTone('coin'); const box = main.querySelector('.lz-trap'); box.classList.add('is-open'); box.innerHTML = `<div class="lz-trap-reveal" role="status" tabindex="-1"><b>⚠️ تله این است:</b><p>${esc(s.lesson.trap)}</p></div>`; box.firstElementChild.focus(); }; };
+    bindTrap();
     if (!window.SafarArcade) { $('arcadeMount').innerHTML = '<p class="feedback-box">بازی بارگذاری نشد؛ صفحه را دوباره باز کن.</p>'; return; }
     const title = window.SafarArcade.GAMES[s.id]?.title || s.title;
     arcadeApi = window.SafarArcade.mount($('arcadeMount'), s, {
-      best: gameOf(s)?.best || 0,
+      best: quizOf(s)?.best || 0,
       sound: playTone,
       soundOn: () => profile.sound,
       toggleSound: () => { profile.sound = !profile.sound; applyPrefs(); saveState(); if (profile.sound) playTone('coin'); return profile.sound; },
@@ -565,36 +616,25 @@
         updateHud();
       },
       onFinish: (r) => {
-        const wasComplete = stageComplete(s);
-        const g = gameOf(s) || { won: false, stars: 0, best: 0, plays: 0 };
-        const firstWin = r.won && !g.won;
-        g.plays += 1;
-        if (r.won) { g.won = true; g.stars = Math.max(g.stars, r.stars); }
-        g.best = Math.max(g.best, r.score);
-        profile.games[s.id] = g;
-        profile.xp += Math.round(r.score / 2) + (firstWin ? 30 : 0);
-        if (r.won) {
-          const d = new Date();
-          const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-          profile.daily[day] = (profile.daily[day] || 0) + 1;
-        }
+        const q = quizOf(s) || { won: false, stars: 0, best: 0, plays: 0 };
+        const firstWin = r.won && !q.won;
+        q.plays += 1;
+        if (r.won) { q.won = true; q.stars = Math.max(q.stars, r.stars); }
+        q.best = Math.max(q.best, r.score);
+        profile.quiz[s.id] = q;
+        profile.xp += Math.round(r.score / 2) + (firstWin ? 20 : 0);
         saveState();
         refreshStageSide();
-        HC()?.reportStage({ gameId: GAME_ID, name: profile.name, stage: s.title + ' — بازی «' + title + '»', stageId: s.id + ':game', solved: r.correct, total: r.total, stars: r.stars, guided: 0, xp: profile.xp, durationSec: (Date.now() - startedAt) / 1000, startedAt });
-        if (firstWin && !wasComplete && stageComplete(s)) companionAfterComplete(s);
-        else if (firstWin) HC()?.say?.(si < D.stages.length - 1 ? 'آفرین! بازی را بردی و ایستگاه بعدی باز شد 🚌' : 'آفرین! بازی آخر را هم بردی. مأموریت‌های مانده را انجام بده تا گواهی‌نامه‌ات کامل شود 🏆', 'happy');
-        else if (!r.won) HC()?.say?.('اشکالی ندارد! توضیح‌ها را با دقت بخوان و دوباره بازی کن؛ هر بار سؤال‌ها تازه‌اند.', 'thinking');
+        HC()?.reportStage({ gameId: GAME_ID, name: profile.name, stage: s.title + ' — چالش «' + title + '»', stageId: s.id + ':quiz', solved: r.correct, total: r.total, stars: r.stars, guided: 0, xp: profile.xp, durationSec: (Date.now() - startedAt) / 1000, startedAt });
+        if (firstWin) HC()?.say?.('تاج چالش این ایستگاه مال تو شد 👑 برای امتحان آماده‌ای!', 'happy');
+        else if (!r.won) HC()?.say?.('اشکالی ندارد! کارت مرور بالای صفحه را باز کن و دوباره امتحان کن؛ هر بار سؤال‌ها تازه‌اند.', 'thinking');
       },
       extra: (won) => {
-        const hasNext = si < D.stages.length - 1;
         const items = [];
-        if (won) {
-          if (hasNext) items.push({ label: '🚀 ایستگاه بعدی ←', fn: () => openLesson(si + 1) });
-          else items.push({ label: '🏆 گواهی‌نامه', fn: renderCertificate });
-          if (missionsDone(s) < 2) items.push({ label: '🎯 مأموریت‌های مانده', fn: () => { openLesson(si); if (profile.missions[s.id]?.a) { lessonStep = 1; drawLesson(); } } });
-        } else {
-          items.push({ label: '📖 مرور درس', fn: () => openLesson(si) });
-        }
+        if (!gameWon(s)) items.push({ label: '🎮 ماجراجویی', fn: () => openPlay(si) });
+        else if (si < D.stages.length - 1) items.push({ label: '🚀 ایستگاه بعدی ←', fn: () => openStation(si + 1) });
+        if (missionsDone(s) < 2) items.push({ label: '🎯 مأموریت‌ها', fn: () => openLesson(si) });
+        if (!won) items.push({ label: '📜 کارت مرور', fn: () => { const d = main.querySelector('.sp-review'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth' }); d.querySelector('summary')?.focus(); } } });
         items.push({ label: '🗺️ نقشه', fn: renderMap });
         return items;
       }
@@ -668,7 +708,7 @@
     const done = totalSolved();
     const next = D.stages.find((u) => !stageComplete(u));
     const msg = done === 0
-      ? 'سفر زیارتی‌مان شروع می‌شود! در هر ایستگاه اول ماجرا را ببین و مأموریت‌ها را انجام بده، بعد بازی ایستگاه را ببر تا ایستگاه بعدی باز شود.'
+      ? 'سفر زیارتی‌مان شروع می‌شود! در هر ایستگاه اول یک ماجراجویی بازی کن، بعد مأموریت‌ها و چالش امتحان. بردن ماجراجویی، ایستگاه بعدی را باز می‌کند.'
       : done >= GRAND_TOTAL
         ? 'همهٔ ایستگاه‌ها را تمام کرده‌ای! گواهی‌نامه‌ات را چاپ کن و رکورد بازی‌ها را بشکن.'
         : fa(done) + ' مرحله از ' + fa(GRAND_TOTAL) + ' را پشت سر گذاشته‌ای. ادامهٔ سفر: «' + (next ? next.title : '') + '».';
@@ -680,11 +720,14 @@
   window.SafarApp = {
     getState: () => profile,
     openLesson,
+    openPlay: (a, b) => openPlay(a, b),
+    openStation,
     openGame: (a, b) => openGame(a, b),
     renderMap: () => renderMap(),
     renderCertificate,
     missionDone,
     get view() { return view; },
+    get playApi() { return playApi; },
     get step() { return lessonStep; }
   };
 })();

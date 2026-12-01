@@ -1,7 +1,7 @@
 // Run with: npm install --no-save --package-lock=false jsdom@26 && node tests/safar-ziarati.cjs
 // «سفر زیارتی» — مطالعات اجتماعی پنجم، درس ۱۴ «سفر حج» (ص ۹۲ تا ۹۶)، درس ۱۵ «مدینه، شهر پیامبر» (ص ۹۷ تا ۹۹)،
 // درس ۱۶ «سفر به کربلا (۱)» (ص ۱۰۰ تا ۱۰۲) و درس ۱۷ «سفر به کربلا (۲)» (ص ۱۰۳ تا ۱۰۷).
-// هر ایستگاه: درس کوتاه ← دو مأموریت صحنه‌ای ← بازی آرکید. نقشه‌ها از دادهٔ آزاد Natural Earth ساخته شده‌اند.
+// هر ایستگاه: ماجراجویی حرکتی ← دو مأموریت صحنه‌ای ← چالش امتحان (آرکید سؤالی). نقشه‌ها از دادهٔ آزاد Natural Earth ساخته شده‌اند.
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -190,11 +190,203 @@ for (const k of ['tabriz', 'tehran', 'mashhad', 'bandarabbas']) {
   dom.window.close();
 }
 
+// ---- 3b) ماجراجویی‌های حرکتی (SafarPlay): یک ربات بازیکن هر ۹ بازی را می‌برد ---------
+{
+  const dom = new JSDOM('<!doctype html><body></body>', { runScripts: 'outside-only', pretendToBeVisual: true });
+  const w = dom.window;
+  let seed = 7;
+  w.Math.random = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  for (const f of ['map.js', 'data.js', 'art.js', 'play.js']) w.eval(read(G + f));
+  const SP = w.SafarPlay;
+  assert.equal(JSON.stringify([...SP.ids].sort()), JSON.stringify([...IDS].sort()), 'every station has its own action game');
+  const has = (s, c) => s.el.classList.contains(c);
+const BOTS = {
+    hajj(api) {
+      const g = api.sprites;
+      const p = api._ctx.pointer;
+      const player = g.find((s) => has(s, 'sp-player'));
+      if (!player) return;
+      if (player.el.innerHTML.includes('sz-plane')) {
+        // پرواز: امن‌ترین ارتفاع
+        let best = 40, bestScore = -1e9;
+        for (let y = 12; y <= 72; y += 3) {
+          let sc = -Math.abs(y - player.y) * 0.05;
+          for (const o of g) if (o.bad !== undefined && o.x > 70 && o.x < 150) { const d = Math.abs(o.y - y); if (o.bad) sc -= d < 15 ? (15 - d) * 4 : 0; else sc += d < 6 ? 2 : 0; }
+          if (sc > bestScore) { bestScore = sc; best = y; }
+        }
+        p.down = true; p.has = true; p.y = best; p.x = 128;
+      } else if (player.el.innerHTML.includes('sz-bus')) {
+        const ys = [58, 75, 91];
+        let best = 1, bs = -1e9;
+        ys.forEach((y, i) => { let sc = -Math.abs(y - player.y) * 0.01; for (const o of g) if (o.lane === y && o.x > 80 && o.x < 140) sc += o.bad ? -10 : 1; if (sc > bs) { bs = sc; best = i; } });
+        p.down = true; p.has = true; p.y = ys[best];
+      } else { p.down = false; api.press('act'); }
+    },
+    qibla(api) {
+      const g = api.state.game;
+      if (Math.abs(((g.rel - 225 + 540) % 360) - 180) < 4) api.press('act');
+    },
+    mecca(api) {
+      const g = api.sprites;
+      const ter = g.find((s) => s.el.innerHTML.includes('#b45309') && has(s, 'sp-player'));
+      if (ter) {
+        const t = g.find((s) => has(s, 'sp-good'));
+        const p = api._ctx.pointer;
+        if (t) { p.down = true; p.x = t.x; p.y = t.y; }
+        return;
+      }
+      const beam = g.find((s) => has(s, 'sp-beamwrap'));
+      for (const s of g) if (has(s, 'sp-peep') && !s.offer && (!beam || Math.abs(beam.x - s.x) > 22)) { api.tap(s.x, s.y); break; }
+    },
+    hijrat(api) {
+      const g = api.sprites;
+      const p = api._ctx.pointer;
+      const camel = g.find((s) => has(s, 'sp-player') && s.el.innerHTML.includes('sz-camel'));
+      const st = api.state.game;
+      if (!camel && !g.some((s) => s.el.innerHTML.includes('sp-block'))) { api.press('act'); return; }
+      if (camel) {
+        const ys = [58, 75, 91];
+        const gates = g.filter((s) => s.el.innerHTML.includes('sp-gate'));
+        const okG = gates.find((x) => x.ok);
+        let best = 1, bs = -1e9;
+        ys.forEach((y, i) => { let sc = -Math.abs(y - camel.y) * 0.01 + (okG && okG.lane === y ? 5 : 0); for (const o of g) if (o.lane === y && o.x > 80 && o.x < 140) sc += o.kind === 'water' ? 1 : -10; if (sc > bs) { bs = sc; best = i; } });
+        p.down = true; p.has = true; p.y = ys[best];
+        return;
+      }
+      p.down = false;
+      const blocks = g.filter((s) => s.el.innerHTML.includes('sp-block'));
+      if (blocks.length >= 2) {
+        const cur = blocks[blocks.length - 1], top = blocks[blocks.length - 2];
+        if (Math.abs(cur.x - top.x) < 1.2) api.press('act');
+      }
+      void st;
+    },
+    madineh(api) {
+      const g = api.sprites;
+      const idols = g.filter((s) => has(s, 'sp-idol'));
+      if (idols.length || g.some((s) => has(s, 'sp-kaaba-big'))) { if (idols[0]) api.tap(idols[0].x, idols[0].y); return; }
+      // مار: BFS روی شبکه
+      const cell = (s) => [Math.round((s.x - 5) / 10), Math.round((s.y - 5) / 10)];
+      const head = g.find((s) => has(s, 'sp-player'));
+      if (!head) return;
+      const people = g.filter((s) => !has(s, 'sp-player') && !has(s, 'sp-good') && s.c === undefined && s.el.innerHTML.includes('sz-person'));
+      const targets = g.filter((s) => s.c !== undefined);
+      const tgt = targets.find((s) => s.el.innerHTML.includes('مکه')) || targets.find((s) => s.el.innerHTML.includes('ابوسفیان')) || targets.find((s) => has(s, 'sp-shield')) || targets.find((s) => has(s, 'sp-good'));
+      if (!tgt) return;
+      const [hc, hr] = cell(head);
+      const blocked = new Set(people.slice(0, -1).map((s) => cell(s).join(',')));
+      const goal = tgt.c + ',' + tgt.r;
+      const q = [[hc, hr, null]], seen = new Set([hc + ',' + hr]);
+      let first = null;
+      while (q.length) {
+        const [c, r, f] = q.shift();
+        if (c + ',' + r === goal) { first = f; break; }
+        for (const [dc, dr, k] of [[1, 0, 'right'], [-1, 0, 'left'], [0, 1, 'down'], [0, -1, 'up']]) {
+          const nc = c + dc, nr = r + dr, key = nc + ',' + nr;
+          if (nc < 0 || nr < 0 || nc >= 16 || nr >= 10 || seen.has(key) || blocked.has(key)) continue;
+          seen.add(key); q.push([nc, nr, f || k]);
+        }
+      }
+      if (first) api.press(first);
+    },
+    iraq(api) {
+      const g = api.sprites;
+      const p = api._ctx.pointer;
+      const drone = g.find((s) => has(s, 'sp-drone'));
+      const next = g.find((s) => has(s, 'sp-next'));
+      if (next) { p.down = true; p.x = next.x; p.y = next.y; return; }
+      const ban = api.el.querySelector('#spBanner');
+      if (!ban.classList.contains('is-on') || !ban.className.includes('is-q')) { p.down = false; return; }
+      const t = ban.textContent;
+      const A = api.w.SafarArt;
+      const id = /پایتخت/.test(t) ? 'baghdad' : /امام علی/.test(t) ? 'najaf' : /بین‌الحرمین/.test(t) ? 'karbala' : /نفت/.test(t) ? 'kirkuk' : /کاظمین/.test(t) ? 'kazimayn' : /سامرا/.test(t) ? 'samarra' : null;
+      if (!id) return;
+      const f = A.MAP.iraq, k = Math.min(160 / f.W, 100 / f.H), ox = (160 - f.W * k) / 2, oy = (100 - f.H * k) / 2;
+      const [x, y] = A.P('iraq', A.CITIES[id].lat, A.CITIES[id].lon);
+      const tx = ox + x * k, ty = oy + y * k;
+      p.down = true; p.x = tx; p.y = ty;
+      if (Math.hypot(drone.x - tx, drone.y - ty) < 1.5) { p.down = false; api.press('act'); }
+    },
+    iraqlife(api) {
+      const g = api.sprites;
+      const p = api._ctx.pointer;
+      const pot = g.find((s) => has(s, 'sp-player'));
+      const heat = parseFloat(api.el.querySelector('.sp-thermo i').style.height) || 0;
+      const orderNeeds = [...api.el.querySelectorAll('.sp-order i:not(.ok)')].map((i) => i.title);
+      const NAMES = { meat: 'گوشت', rice: 'برنج', flour: 'آرد', oilc: 'روغن', sugar: 'شکر', date: 'خرما', sesame: 'کنجد' };
+      const want = (s) => s.kind === 'water' ? heat > 45 : s.kind === 'barrel' ? true : orderNeeds.includes(NAMES[s.kind]);
+      const falling = g.filter((s) => s.kind && s.y < 86).sort((a, b) => b.y - a.y);
+      const danger = falling.filter((s) => !want(s) && s.y > 62);
+      const goal = falling.find((s) => want(s) && Math.abs(s.x - pot.x) / 110 < (86 - s.y) / s.vy + 0.05);
+      let tx = goal ? goal.x : pot.x;
+      for (const d of danger) if (Math.abs(d.x - tx) < 13) tx = d.x + (tx >= d.x ? 14 : -14);
+      p.down = true; p.x = Math.max(16, Math.min(144, tx));
+    },
+    najaf(api) {
+      const g = api.sprites;
+      const R = [['غسل زیارت', 'وضو', 'نماز در حرم'], ['ابوبکر', 'عمر', 'عثمان', 'امام علی (ع)'], ['قرآن‌ها بر سر نیزه', 'انتخاب دو نماینده', 'فریب ابوموسی', 'تشکیل خوارج', 'جنگ نهروان']];
+      const lan = g.filter((s) => has(s, 'sp-lantern'));
+      if (!lan.length) return;
+      const texts = lan.map((l) => l.el.querySelector('.sp-lantern-t').textContent);
+      const list = R.find((r) => texts.every((t) => r.includes(t)));
+      const nextName = list.find((n) => texts.includes(n));
+      const L = lan[texts.indexOf(nextName)];
+      if (L.y > 4 && L.y < 96 && !api._cool) { api.tap(L.x, L.y); api._cool = 6; }
+      if (api._cool) api._cool--;
+    },
+    karbala(api) {
+      const g = api.sprites;
+      const cur = g.find((s) => has(s, 'sp-spr') && s.state === 'wait');
+      if (cur && !api._cool) { api.press(cur.need.k); api._cool = 10; }
+      if (api._cool) api._cool--;
+    }
+  };
+  
+  for (const st of D.stages) {
+    const GM = SP.GAMES[st.id];
+    assert.ok(GM.title && GM.hook && GM.how.length >= 2 && GM.facts.length === 3 && GM.goals > 0, st.id + ': game card (hook, how-to, 3 souvenir facts)');
+    let fin = null, tries = 0;
+    while (!(fin && fin.won) && tries < 3) {
+      tries++;
+      const el = w.document.createElement('div');
+      w.document.body.appendChild(el);
+      fin = null;
+      const sounds = new Set();
+      const api = SP.mount(el, st, { manual: true, sound: (k) => sounds.add(k), onFinish: (r) => (fin = r), extra: () => [{ label: 'نقشه', fn() {} }] });
+      api.el = el; api.w = w;
+      assert.ok(el.querySelector('#spStart') && el.querySelector('.sp-how li'), st.id + ': intro card with how-to-play');
+      el.querySelector('#spStart').click();
+      assert.equal(el.querySelectorAll('.sp-hearts .on').length, 3, st.id + ': three lives');
+      for (let fr = 0; !fin && fr < 60 * 240; fr++) { BOTS[st.id](api); api.step(16); }
+      assert.ok(fin, st.id + ': game reaches an end');
+      if (fin.won) {
+        assert.ok(fin.stars >= 1 && fin.score > 0 && fin.correct === fin.total, st.id + ': a win gives stars and full goals');
+        assert.ok(sounds.has('coin') && sounds.has('fanfare'), st.id + ': game sounds');
+      }
+      api.destroy();
+      el.remove();
+    }
+    assert.ok(fin && fin.won, st.id + ': the bot wins the action game');
+  }
+  // بدون هیچ ورودی، بازی با تمام شدن جان‌ها می‌بازد (نه گیر کردن)
+  {
+    const el = w.document.createElement('div');
+    w.document.body.appendChild(el);
+    let fin = null;
+    const api = SP.mount(el, D.stages[0], { manual: true, onFinish: (r) => (fin = r) });
+    el.querySelector('#spStart').click();
+    for (let fr = 0; !fin && fr < 60 * 120; fr++) api.step(16);
+    assert.ok(fin && !fin.won && fin.stars === 0, 'doing nothing loses (lives run out)');
+    api.destroy();
+  }
+  dom.window.close();
+}
+
 // ---- 4) پوسته، موسیقی، دنیا و ثبت در سایت ------------------------------------
 const html = read('games/safar-ziarati.html');
 assert.ok(Buffer.byteLength(html) < 10 * 1024, 'light shell');
 assert.match(html, /<body data-world="safar">/);
-const FILES = ['style.css', 'map.js', 'data.js', 'art.js', 'scenes.js', 'scenes2.js', 'arcade.js', 'app.js'];
+const FILES = ['style.css', 'map.js', 'data.js', 'art.js', 'scenes.js', 'scenes2.js', 'arcade.js', 'play.js', 'app.js'];
 const sw = read('sw.js');
 for (const f of FILES) {
   assert.ok(html.includes(`safar-ziarati/${f}`), 'shell loads ' + f);
@@ -216,8 +408,9 @@ assert.ok(app.includes("music: 'music9.mp3'"), 'background music');
 assert.ok(!/music[123]\.mp3/.test(app + html), 'music1–3 are exclusive to Fath-e Kohan');
 assert.ok(app.includes('hakim.safar.v1') && app.includes('window.SafarApp') && app.includes("'safar-ziarati'"));
 assert.match(app, /گواهی‌نامه/, 'certificate (with ZWNJ)');
-assert.ok(/function openGame\(stageIndex, autoStart\) \{[\s\S]{0,400}profile\.lessons\[s\.id\][\s\S]{0,200}openLesson\(stageIndex\)/.test(app), 'the station game opens only after the lesson');
-assert.ok(/'🎮 یاد گرفتم! بریم سراغ بازی ←'/.test(app) && /openGame\(si, true\)/.test(app), 'the lesson leads straight into the game');
+assert.ok(/function openStation\(stageIndex\) \{ openPlay\(stageIndex\); \}/.test(app), 'a station opens with its action game first (game-first, not book text)');
+assert.ok(/window\.SafarPlay\.mount\(\$\('playMount'\)/.test(app) && /profile\.games\[s\.id\] = g/.test(app), 'winning the action game is what unlocks the next station');
+assert.ok(/profile\.quiz\[s\.id\] = q/.test(app) && /sp-review/.test(app), 'the exam quiz is a bonus challenge with a collapsible review card');
 assert.ok(/HC\(\)\?\.mount\(\{ gameId: GAME_ID/.test(app) && /reportStage\(/.test(app), 'Hakim companion + teacher panel reports');
 assert.ok(/HakimPlay\.track\(\{ theme: 'safar' \}\)/.test(app), 'own progress band');
 assert.match(read('css/hakim-worlds.css'), /body\[data-world="safar"\]\s*\{[^}]*--hw-d1/);

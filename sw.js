@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.166';
+const VERSION = 'hakim-v1.5.167';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -243,6 +243,7 @@ const PREFETCH_PAGES = [
   './games/safar-ziarati/scenes.js',
   './games/safar-ziarati/scenes2.js',
   './games/safar-ziarati/arcade.js',
+  './games/safar-ziarati/play.js',
   './games/safar-ziarati/app.js',
   './games/safar-ziarati/audio/hajj.mp3',
   './games/safar-ziarati/audio/qibla.mp3',
