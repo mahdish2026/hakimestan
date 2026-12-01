@@ -1,6 +1,6 @@
 /* شهر قصه‌ها — نقشهٔ سفر متحرک: قالیچهٔ پرنده بر فراز شش محلّهٔ شهر (هر محلّه یک فصل کتاب فارسی پنجم) از ۱۸ ایستگاه می‌گذرد
    (پیکربندی HakimTrip). کنار هر ایستگاه نشانهٔ همان درس ساخته شده: دروازهٔ ستایش، کوه و دریاچه، شاخهٔ شکوفه، بیمارستان رازی،
-   صندوق گوهر، چنار و کدو، پرچم ورزشگاه، لنج دلوار، گذرگاه کوه، قفسهٔ کتاب، سه‌پایهٔ نقّاشی، رصدخانه، البرز و پر سیمرغ، قاب باران،
+   صندوق گوهر، چنار و کدو، پرچم ورزشگاه، سماور خانهٔ فرهنگ بومی، گذرگاه کوه و لنج دلوار، قفسهٔ کتاب، سه‌پایهٔ نقّاشی، رصدخانه، البرز و پر سیمرغ، قاب باران،
    کلاه آتش‌نشانی، کاجستان، خانهٔ طبیب و راه مورچه‌ها. */
 (function (root) {
   'use strict';
@@ -19,13 +19,13 @@
   const P = [
     [704, 92, 'دروازهٔ شهر', 0], [612, 172, 'کوه و دریاچه', 0], [706, 254, 'باغ شکوفه', 0],
     [452, 248, 'بیمارستان رازی', 1], [356, 170, 'خانهٔ بازرگان', 1], [452, 92, 'چنار کهن‌سال', 1],
-    [186, 92, 'ورزشگاه', 2], [94, 172, 'بندر دلوار', 2], [188, 252, 'گذرگاه کوه', 2],
+    [186, 92, 'ورزشگاه', 2], [94, 172, 'خانهٔ فرهنگ', 2], [188, 252, 'گذرگاه کوه', 2],
     [96, 372, 'کتاب‌فروشی', 3], [196, 440, 'کارگاه نقّاشی', 3], [92, 504, 'رصدخانهٔ مراغه', 3], [196, 562, 'البرزکوه', 3],
     [358, 548, 'قاب‌فروشی', 4], [450, 456, 'آتش‌نشانی', 4], [358, 374, 'کاجستان', 4],
     [628, 400, 'خانهٔ طبیب', 5], [704, 528, 'راه مورچه‌ها', 5]
   ];
   const STOPS = P.map(([x, y, name, z], i) => ({ x, y, name, stage: i, lab: [0, 31], park: [40, 6], zone: z }));
-  const NOTES = ['قالیچه پرواز کرد؛ قصه شروع شد!', '', 'از باغ آفرینش به کوی دانایی', '', '', 'به میدان ایران می‌رویم', '', 'باد دریا بوی بندر می‌دهد', 'پایین می‌رویم؛ خیابان نام‌آوران!', '', '', 'سیمرغ از بالای البرز پیداست', 'باران گرفته؛ به کوچهٔ زندگی رسیدیم', '', 'باد در کاجستان می‌پیچد', 'آخرین محلّه: بازار علم و عمل', 'مورچه‌ها با بارشان در راه‌اند'];
+  const NOTES = ['قالیچه پرواز کرد؛ قصه شروع شد!', '', 'از باغ آفرینش به کوی دانایی', '', '', 'به میدان ایران می‌رویم', 'به خانهٔ فرهنگ بومی سر می‌زنیم', 'از گذرگاه آریوبرزن تا بندر دلوار', 'پایین می‌رویم؛ خیابان نام‌آوران!', '', '', 'سیمرغ از بالای البرز پیداست', 'باران گرفته؛ به کوچهٔ زندگی رسیدیم', '', 'باد در کاجستان می‌پیچد', 'آخرین محلّه: بازار علم و عمل', 'مورچه‌ها با بارشان در راه‌اند'];
   const LEGS = STOPS.slice(1).map((s, k) => {
     if (k === 2) return { v: 'carpet', via: [[600, 296], [520, 296]], note: NOTES[k] };
     if (k === 5) return { v: 'carpet', via: [[366, 40], [272, 40]], note: NOTES[k] };
@@ -52,8 +52,8 @@
     ic('<rect x="16" y="30" width="8" height="28" fill="#92400e"/><circle cx="20" cy="22" r="15" fill="#16a34a"/><circle cx="10" cy="28" r="8" fill="#22c55e"/><circle cx="30" cy="28" r="8" fill="#22c55e"/><path d="M36 58Q40 40 50 34" stroke="#15803d" stroke-width="2.4" fill="none"/><ellipse cx="48" cy="50" rx="12" ry="9" fill="#f97316" stroke="#c2410c" stroke-width="1.8"/><path d="M48 41V59M41 43Q38 50 41 57M55 43Q58 50 55 57" stroke="#c2410c" stroke-width="1.4" fill="none"/>'),
     /* ۶ سرود ملّی: پرچم و نت */
     ic('<path d="M14 6V60" stroke="#475569" stroke-width="3" stroke-linecap="round"/><path d="M14 8H50V18H14Z" fill="#16a34a"/><path d="M14 18H50V28H14Z" fill="#fff" stroke="#e2e8f0" stroke-width=".6"/><path d="M14 28H50V38H14Z" fill="#dc2626"/><circle cx="32" cy="23" r="2.6" fill="#dc2626"/><path d="M48 44V58" stroke="#1e3a8a" stroke-width="2.4"/><ellipse cx="44" cy="58" rx="4.6" ry="3.4" fill="#1e3a8a"/><path d="M48 44L56 46V50L48 48" fill="#1e3a8a"/>'),
-    /* ۷ بندر دلوار: لنگر */
-    ic('<circle cx="32" cy="12" r="6" fill="none" stroke="#1e3a8a" stroke-width="3.4"/><path d="M32 18V56M20 28H44" stroke="#1e3a8a" stroke-width="3.6" stroke-linecap="round"/><path d="M10 40Q12 56 32 56Q52 56 54 40" stroke="#1e3a8a" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M6 44L10 38L14 44M50 44L54 38L58 44" stroke="#1e3a8a" stroke-width="3" fill="none" stroke-linejoin="round"/>'),
+    /* ۷ درس آزاد، فرهنگ بومی: سماور و قوری */
+    ic('<path d="M22 6Q32 2 42 6L40 12H24Z" fill="#f59e0b" stroke="#92400e" stroke-width="2"/><path d="M26 12H38V16H26Z" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/><path d="M18 16H46Q52 34 44 48H20Q12 34 18 16Z" fill="#facc15" stroke="#92400e" stroke-width="2.4"/><path d="M20 26H44M19 38H45" stroke="#dc2626" stroke-width="2.2"/><circle cx="32" cy="32" r="4" fill="#dc2626"/><path d="M44 34H54V38H50V42" stroke="#92400e" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 22Q8 24 10 32M50 22Q56 24 54 32" stroke="#92400e" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M22 48H42L46 56H18Z" fill="#f59e0b" stroke="#92400e" stroke-width="2.2"/><path d="M14 58H50" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>'),
     /* ۸ دفاع از میهن: سپر */
     ic('<path d="M32 4L54 12V30Q54 50 32 60Q10 50 10 30V12Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.4"/><path d="M32 10L48 16V30Q48 46 32 54Q16 46 16 30V16Z" fill="#fde68a"/><path d="M22 40L32 22L42 40Z" fill="#64748b"/><path d="M32 22L28 30L32 29L36 31Z" fill="#fff"/>'),
     /* ۹ نام‌آوران: کتاب‌ها */
@@ -96,8 +96,8 @@
     () => `<path d="M-8 0Q-4 -16 -5 -28H5Q4 -16 8 0Z" fill="#a16207"/><g class="mht-sway">${[[-12, -36, 11], [0, -44, 13], [12, -36, 11], [-6, -30, 8], [7, -28, 8]].map(([cx, cy, r], i) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${i % 2 ? '#22c55e' : '#16a34a'}"/>`).join('')}</g><path d="M10 0Q16 -10 24 -12" stroke="#15803d" stroke-width="1.4" fill="none"/><ellipse cx="22" cy="-5" rx="8" ry="5.6" fill="#f97316" stroke="#c2410c" stroke-width=".8"/><path d="M22 -10.6V.6" stroke="#c2410c" stroke-width=".8"/>`,
     /* ۶ ورزشگاه با پرچم */
     () => `<path d="M-30 0V-14Q0 -26 30 -14V0Z" fill="#cbd5e1" stroke="#475569" stroke-width="1"/><path d="M-26 -12Q0 -22 26 -12" stroke="#94a3b8" stroke-width="1" fill="none"/>${[-20, -10, 0, 10, 20].map((x, i) => `<circle cx="${x}" cy="${-9 - (i % 2)}" r="1.8" fill="${['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7'][i]}"/>`).join('')}<path d="M0 -20V-46" stroke="#475569" stroke-width="1.4"/><g class="mht-flag"><path d="M0 -46H16V-41H0Z" fill="#16a34a"/><path d="M0 -41H16V-36H0Z" fill="#fff"/><path d="M0 -36H16V-31H0Z" fill="#dc2626"/></g>`,
-    /* ۷ بندر دلوار: لنج روی آب */
-    () => `<rect x="-32" y="-4" width="64" height="8" rx="4" fill="#38bdf8"/><path class="mht-flow" d="M-28 0H28" stroke="#fff" stroke-width="1.2" stroke-dasharray="4 5"/><g class="mht-bob"><path d="M-20 -8H18L12 0H-14Z" fill="#92400e" stroke="#78350f" stroke-width=".8"/><path d="M-2 -8V-36" stroke="#78350f" stroke-width="1.4"/><path d="M-1 -34L14 -12H-1Z" fill="#fff" stroke="#cbd5e1" stroke-width=".6"/><path d="M-3 -32L-14 -14H-3Z" fill="#fef3c7"/></g><path d="M22 -10L26 -18L30 -10" fill="none" stroke="#64748b" stroke-width="1" class="mht-dove"/>`,
+    /* ۷ خانهٔ فرهنگ بومی: فرش و سماورِ بخارکنان */
+    () => `<path d="M-30 0L-26 -10H26L30 0Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width=".8"/><path d="M-24 -5H24" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M-30 0V2M-24 0V2M-18 0V2M-12 0V2M-6 0V2M0 0V2M6 0V2M12 0V2M18 0V2M24 0V2M30 0V2" stroke="#fde68a" stroke-width=".8"/><g transform="translate(-4 -10)"><path d="M-7 0H7L9 -4H-9Z" fill="#d97706"/><path d="M-8 -4Q-11 -14 -7 -22H7Q11 -14 8 -4Z" fill="#facc15" stroke="#92400e" stroke-width=".9"/><path d="M-8 -12H8" stroke="#dc2626" stroke-width="1.2"/><path d="M-4 -22H4V-25H-4Z" fill="#fde68a" stroke="#92400e" stroke-width=".7"/><path d="M-5 -25Q0 -29 5 -25Z" fill="#f59e0b"/><path d="M8 -9H12V-6" stroke="#92400e" stroke-width="1" fill="none"/><g class="mht-bob"><path d="M-2 -30q-3 -5 0 -9q3 -4 0 -8M3 -31q-2 -4 0 -7" stroke="#cbd5e1" stroke-width="1.2" fill="none" stroke-linecap="round"/></g></g><g transform="translate(18 -10)"><ellipse cx="0" cy="-5" rx="6" ry="5" fill="#2563eb" stroke="#1e3a8a" stroke-width=".8"/><path d="M5 -7L10 -10" stroke="#1e3a8a" stroke-width="1.4" stroke-linecap="round"/><circle cy="-11" r="1.6" fill="#1e3a8a"/></g>`,
     /* ۸ گذرگاه کوه با سپر */
     () => `<path d="M-32 0L-16 -36L-4 -14L-10 0Z" fill="#78716c"/><path d="M32 0L16 -38L4 -14L10 0Z" fill="#57534e"/><path d="M-16 -36L-20 -28L-15 -29ZM16 -38L13 -30L18 -31Z" fill="#fff"/><g transform="translate(0 -10)"><g class="mht-bob"><path d="M0 -8L7 -5V0Q7 6 0 9Q-7 6 -7 0V-5Z" fill="#dc2626" stroke="#7f1d1d" stroke-width=".8"/><path d="M0 -4L3 -3V0Q3 3 0 5Q-3 3 -3 0V-3Z" fill="#fde68a"/></g></g>`,
     /* ۹ کتاب‌فروشی: قفسه */
