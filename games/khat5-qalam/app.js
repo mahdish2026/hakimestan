@@ -440,9 +440,31 @@
     raf = requestAnimationFrame(frame);
   }
 
+  /* نقشهٔ سفر متحرک (HakimTrip): قلم نی روی برگِ مذهّب */
+  function makeTrip() {
+    const F = window.QalamTrip;
+    if (!F || !window.HakimTrip) return null;
+    try {
+      return window.HakimTrip.create(F({
+        info: (i) => {
+          const l = D.lessons[i], t = tasksOf(l).length, d = lessonSolved(l);
+          return { locked: false, seen: d > 0 || Boolean(profile.seen && profile.seen[l.id]), solved: d, total: t, stars: lessonStars(l), won: d >= t, title: l.title, topic: 'سرمشق: ' + l.words.slice(0, 4).join('، '), pages: 'درس ' + fa(l.n) + ' کتاب خط تحریری' };
+        },
+        status: (i, S) => (S.won ? 'این درس را کامل نوشته‌ای!' : fa(S.solved || 0) + ' از ' + fa(S.total) + ' مشق این درس'),
+        open: (i) => openLesson(i),
+        tone: (k) => tone(k),
+        sound: () => Boolean(profile.sound),
+        toast: (m) => HC()?.say?.(m),
+        lockedNotice: () => {}
+      }));
+    } catch (e) {
+      return null;
+    }
+  }
   /* ───────── صفحهٔ آغاز ───────── */
   function renderMap() {
     clearPads();
+    const trip = makeTrip();
     const w = W();
     const units = D.lessons.map((l) => ({ title: 'درس ' + fa(l.n) + ': ' + l.title, solved: lessonSolved(l), total: tasksOf(l).length, locked: false }));
     const nextIdx = nextLessonIdx();
@@ -463,7 +485,7 @@
         </div>
         ${heroArt()}
       </section>
-      ${W() ? W().journey(units, { word: 'درس', nextIdx, done, total, title: 'مسیر ۱۹ درس کتاب' }) : ''}
+      ${trip ? trip.render() : W() ? W().journey(units, { word: 'درس', nextIdx, done, total, title: 'مسیر ۱۹ درس کتاب' }) : ''}
       <section class="q-grid2">
         <div class="card">
           <h3 style="margin-top:0">🧰 پیش از نوشتن روی کاغذ <small class="muted">(از مقدمهٔ کتاب)</small></h3>
@@ -486,7 +508,7 @@
     HC()?.paintFaces(main);
     main.querySelectorAll('[data-open-lesson]').forEach((b) => (b.onclick = () => openLesson(Number(b.getAttribute('data-open-lesson')))));
     heroWrite(main.querySelector('.q-hero-art'));
-    $('goNext').onclick = () => openLesson(nextIdx);
+    $('goNext').onclick = () => (trip ? trip.goNext() : openLesson(nextIdx));
     $('goBook').onclick = renderBook; $('toolBook').onclick = renderBook;
     $('toolSheet').onclick = () => renderSheet(nextIdx); $('toolCert').onclick = renderCertificate;
     main.querySelectorAll('[data-habit]').forEach((b) => (b.onclick = () => {
@@ -498,6 +520,7 @@
       if (!on && list.length === D.habits.length) HC()?.say('آفرین! همهٔ آمادگی‌های کتاب را رعایت کردی؛ حالا با خیال راحت بنویس.', 'happy');
       save();
     }));
+    if (trip) trip.mount(main);
     main.focus({ preventScroll: true });
   }
 

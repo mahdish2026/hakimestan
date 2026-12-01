@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.170';
+const VERSION = 'hakim-v1.5.171';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -179,12 +179,14 @@ const PREFETCH_PAGES = [
   './games/khat5-qalam/data.js',
   './games/khat5-qalam/hero-script.js',
   './games/khat5-qalam/app.js',
+  './games/khat5-qalam/trip.js',
   './games/khat5-qalam/qalam-nastaliq.woff2',
   './games/khat5-qalam/OFL.txt',
   './games/quran5-bagh.html',
   './games/quran5-bagh/style.css',
   './games/quran5-bagh/data.js',
   './games/quran5-bagh/app.js',
+  './games/quran5-bagh/trip.js',
   './games/quran5-bagh/tazhib.js',
   './games/negaresh5-dastan.html',
   './games/negaresh5-dastan/style.css',
@@ -200,6 +202,7 @@ const PREFETCH_PAGES = [
   './games/hediyeh5-mehr/data.js',
   './games/hediyeh5-mehr/art.js',
   './games/hediyeh5-mehr/app.js',
+  './games/hediyeh5-mehr/trip.js',
   './games/iran-geography.html',
   './cert-studio.html',
   './games/iran-geography/style.css',

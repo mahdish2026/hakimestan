@@ -210,9 +210,31 @@
       <g data-depth="12">${boys.map((c, i) => ART.person(c, 230 + i * 110, 236, 1.2, i === 2, i === 1 ? 'wow' : '', [1, 2, 0][i])).join('')}
       ${[[300, 230, 0, '#ff6b8b'], [350, 250, 1.6, '#ff8fab'], [400, 236, 3.2, '#e64980'], [270, 250, 2.4, '#ffa8c5']].map(([x, y, d, c]) => `<g transform="translate(${x} ${y})"><path class="mh-rise" style="animation-delay:-${d}s" d="M0 6 C-9 0 -7 -8 0 -4 C7 -8 9 0 0 6z" fill="${c}"/></g>`).join('')}</g></svg><span class="mh-hakim" data-hk-face="happy"></span></div>`;
   }
+  /* نقشهٔ سفر متحرک (HakimTrip): ون مهربانی در شهر قصه‌ها */
+  function makeTrip() {
+    const F = window.MehrTrip;
+    if (!F || !window.HakimTrip) return null;
+    try {
+      return window.HakimTrip.create(F({
+        info: (i) => {
+          const s = D.stops[i], d = profile.done['L' + s.n];
+          return { locked: false, seen: progressOf(s) > 0 || P(s).story > 0, solved: progressOf(s), total: STEPS.length, stars: d ? d.stars : 0, won: !!d, title: stopTitle(s), topic: area(s).name + '، سوغاتی: ' + s.souvenir.name, pages: 'درس ' + fa(s.n) + ' کتاب، صفحهٔ ' + fa(s.page) };
+        },
+        status: (i, S) => (S.won ? 'سوغاتی این ایستگاه در کولهٔ توست!' : fa(S.solved || 0) + ' از ' + fa(S.total) + ' گام این ایستگاه'),
+        open: (i) => openStop(i),
+        tone: (k) => tone(k),
+        sound: () => Boolean(profile.sound),
+        toast: (m) => HC()?.say?.(m),
+        lockedNotice: () => {}
+      }));
+    } catch (e) {
+      return null;
+    }
+  }
   function renderHome() {
     stopAll();
     const ni = nextIdx(), done = doneCount();
+    const trip = makeTrip();
     const units = D.stops.map((s) => ({ title: 'ایستگاه ' + fa(s.n) + ': ' + stopTitle(s), solved: stopDone(s) ? 1 : 0, total: 1, locked: false }));
     main.innerHTML = `
       <section class="mh-hero">
@@ -224,17 +246,18 @@
         </div>
         ${heroArt()}
       </section>
-      ${mapHtml()}
+      ${trip ? trip.render() : mapHtml()}
       ${bagStrip()}
-      ${W() ? W().journey(units, { word: 'ایستگاه', nextIdx: ni, done, total: units.length, title: 'مسیر ۱۷ ایستگاه سفر مهربانی' }) : ''}
+      ${trip ? '' : W() ? W().journey(units, { word: 'ایستگاه', nextIdx: ni, done, total: units.length, title: 'مسیر ۱۷ ایستگاه سفر مهربانی' }) : ''}
       ${W() ? W().certBanner({ done, total: units.length, word: 'ایستگاه', taskWord: 'ایستگاه', nextIdx: ni }) : ''}`;
     W()?.bind(main, { cert: renderCertificate });
     HC()?.paintFaces(main);
     main.querySelectorAll('[data-open],[data-open-lesson]').forEach((b) => (b.onclick = () => openStop(Number(b.getAttribute('data-open') ?? b.getAttribute('data-open-lesson')))));
-    $('goNext').onclick = () => openStop(ni);
+    $('goNext').onclick = () => (trip ? trip.goNext() : openStop(ni));
     $('goBag').onclick = renderBag;
     if ($('bagMore')) $('bagMore').onclick = renderBag;
-    driveVan(); heroParallax();
+    if (trip) trip.mount(main); else driveVan();
+    heroParallax();
     main.focus({ preventScroll: true });
   }
   function bagStrip() {

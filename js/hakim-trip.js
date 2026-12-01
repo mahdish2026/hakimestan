@@ -10,7 +10,8 @@
      trip.goNext()  ← دکمهٔ «ادامهٔ سفر»
    cfg: { id, title, sub, vb:[x,y,w,h], base, decor, stops:[{x,y,at?,name,stage,lab?}], legs:[{v,bend?,via?}],
           info(stage)→{locked,seen,solved,total,stars,won,title,topic,pages}, icon(stage), open(stage),
-          word, accent, tone(kind), sound()→bool, toast(msg), lockedNotice(stage) }
+          word, accent, tone(kind), sound()→bool, toast(msg), lockedNotice(stage),
+          hint?, again? (متن دکمهٔ تکرار), status?(stage,S)→متن پیشرفت, clouds?:false, birds?:false }
    ═══════════════════════════════════════════════════════════════════════ */
 (function (g) {
   'use strict';
@@ -99,6 +100,39 @@
         '<path d="M-6 -15Q-2 -19 2 -15L1 -12H-5Z" fill="#dc2626"/><circle cx="18" cy="-21" r=".9" fill="#1f2937"/></g>' +
         '<g class="ht-legs"><path class="ht-leg ht-leg-a" d="M-11 -4V8M5 -4V8" stroke="#7c4a1d" stroke-width="2.4" stroke-linecap="round"/>' +
         '<path class="ht-leg ht-leg-b" d="M-7 -4V8M9 -4V8" stroke="#a0662f" stroke-width="2.4" stroke-linecap="round"/></g>'
+    },
+    /* ون مهربانی (نمای کنار؛ مثل کاروان شتر نمی‌چرخد، فقط کج می‌شود) */
+    van: {
+      name: 'ون مهربانی', mode: 'road', rotate: false, puff: 'hearts', speed: 1,
+      svg: '<path class="ht-beam" d="M20 -3L52 -14L52 9Z"/>' +
+        '<g class="ht-van-body"><path d="M-21 2V-10Q-21 -19 -12 -19H8Q13.5 -19 16.5 -12.5L21 -5V2Z" fill="#facc15" stroke="#854d0e" stroke-width=".9"/>' +
+        '<path d="M-21 -2.6H21" stroke="#f97316" stroke-width="2.2"/><path d="M-17 -17.5Q-2 -20 9 -17.5" stroke="#fff" stroke-width="1.1" opacity=".6" fill="none"/>' +
+        '<rect x="-18" y="-16" width="8.4" height="7.4" rx="1.8" fill="#bae6fd"/><rect x="-7.6" y="-16" width="8.4" height="7.4" rx="1.8" fill="#bae6fd"/><path d="M3 -16H9.5Q12.6 -16 14.4 -11.6L15.8 -8.6H3Z" fill="#bae6fd"/>' +
+        '<circle cx="-13.8" cy="-11" r="2.3" fill="#f2c9a0"/><circle cx="-3.4" cy="-11" r="2.3" fill="#f2c9a0"/><circle cx="8.4" cy="-11" r="2.3" fill="#f2c9a0"/>' +
+        '<path d="M-16 -12.6q2.2 -2.6 4.4 0M-5.6 -12.6q2.2 -2.6 4.4 0M6.2 -12.6q2.2 -2.6 4.4 0" stroke="#3b2414" stroke-width="1.3" fill="none"/>' +
+        '<circle cx="19.6" cy="-1.4" r="1.4" fill="#fef9c3"/><rect class="ht-tail" x="-21.8" y="-6" width="1.6" height="3" rx=".5"/>' +
+        '<g class="ht-van-heart"><path d="M-2 -20.5C-7 -24 -6 -29.5 -2 -27C2 -29.5 3 -24 -2 -20.5Z" fill="#ef4444" stroke="#fff" stroke-width=".7"/></g></g>' +
+        '<g transform="translate(-11.5 3)"><g class="ht-wheel"><circle r="4.4" fill="#1f2937"/><circle r="2.1" fill="#e5e7eb"/><path d="M-2.1 0H2.1M0 -2.1V2.1" stroke="#6b7280" stroke-width=".8"/></g></g>' +
+        '<g transform="translate(11.5 3)"><g class="ht-wheel"><circle r="4.4" fill="#1f2937"/><circle r="2.1" fill="#e5e7eb"/><path d="M-2.1 0H2.1M0 -2.1V2.1" stroke="#6b7280" stroke-width=".8"/></g></g>'
+    },
+    /* پروانه (از بالا؛ رو به جهت پرواز می‌چرخد و بال می‌زند) */
+    butterfly: {
+      name: 'پروانه', mode: 'flutter', rotate: true, puff: 'petals', speed: 0.9, fly: true,
+      svg: '<g class="ht-bfly-w ht-bfly-l"><path d="M-1 -1C-5 -15 -16 -13 -13 -4.5C-11 -1 -5 0 -1 -1Z" fill="#c084fc" stroke="#6b21a8" stroke-width=".7"/>' +
+        '<path d="M1 -1C5 -18 19 -17 15 -6C13 -2 6 -1 1 -1Z" fill="#f472b6" stroke="#9d174d" stroke-width=".7"/><circle cx="10" cy="-9.5" r="2.4" fill="#fde047"/><circle cx="-8" cy="-6.5" r="1.6" fill="#fff" opacity=".8"/></g>' +
+        '<g class="ht-bfly-w ht-bfly-r"><path d="M-1 1C-5 15 -16 13 -13 4.5C-11 1 -5 0 -1 1Z" fill="#c084fc" stroke="#6b21a8" stroke-width=".7"/>' +
+        '<path d="M1 1C5 18 19 17 15 6C13 2 6 1 1 1Z" fill="#f472b6" stroke="#9d174d" stroke-width=".7"/><circle cx="10" cy="9.5" r="2.4" fill="#fde047"/><circle cx="-8" cy="6.5" r="1.6" fill="#fff" opacity=".8"/></g>' +
+        '<ellipse rx="9" ry="2.1" fill="#3f2a1d"/><circle cx="9.6" cy="0" r="2.3" fill="#3f2a1d"/>' +
+        '<path d="M11 -1Q16 -5 18.5 -6.5M11 1Q16 5 18.5 6.5" stroke="#3f2a1d" stroke-width=".8" fill="none"/><circle cx="18.5" cy="-6.5" r="1" fill="#3f2a1d"/><circle cx="18.5" cy="6.5" r="1" fill="#3f2a1d"/>'
+    },
+    /* قلم نی (نوکش روی خط؛ نمی‌چرخد و قرینه نمی‌شود، مثل دستِ خوشنویس) */
+    nib: {
+      name: 'قلم نی', mode: 'ink', rotate: false, flip: false, puff: 'ink', speed: 0.85,
+      svg: '<g class="ht-nib-b"><path d="M1.4 -6.4L31 -42L37 -37L7.4 -1.6Z" fill="#c2833f" stroke="#78350f" stroke-width=".8" stroke-linejoin="round"/>' +
+        '<path d="M5 -5.6L33.6 -39.6" stroke="#e6b980" stroke-width="1.6" opacity=".8"/>' +
+        '<path d="M25 -34.6L30.6 -29.8M21.4 -30.2L27 -25.4" stroke="#7c2d12" stroke-width="1.3"/>' +
+        '<path d="M0 0L1.4 -6.4L7.4 -1.6Z" fill="#1f2937"/><path d="M1.6 -1.6L12 -12.4" stroke="#78350f" stroke-width=".6"/>' +
+        '<circle class="ht-nib-drop" cx="0" cy=".6" r="1.3" fill="#111827"/></g>'
     }
   };
 
@@ -329,7 +363,7 @@
             </svg>
             <div class="ht-ticker" id="htTicker" hidden></div>
             <div class="ht-arrive" id="htArrive" hidden></div>
-            <p class="ht-hint" id="htHint">روی ایستگاه‌ها بزن تا وسیله راه بیفتد!</p>
+            <p class="ht-hint" id="htHint">${esc(cfg.hint || 'روی ایستگاه‌ها بزن تا وسیله راه بیفتد!')}</p>
           </div>
           <aside class="ht-card" id="htCard" aria-live="polite"></aside>
         </div>
@@ -341,7 +375,7 @@
       const [x, y, w, h] = VB;
       const C = (cx, cy, s, dur, delay, cls) => `<g transform="translate(${R(cx)} ${R(cy)})"><g class="ht-cloud ${cls || ''}" style="--d:${dur}s;--dl:-${delay}s;--w:${R(w + 160)}px"><g transform="scale(${s})"><ellipse cx="0" cy="0" rx="26" ry="10"/><ellipse cx="-12" cy="-6" rx="13" ry="10"/><ellipse cx="9" cy="-9" rx="15" ry="12"/></g></g></g>`;
       const cy = cfg.cloudY || [0.18, 0.52, 0.8];
-      return C(x - 80, y + h * cy[0], 1.1, 70, 10) + C(x - 80, y + h * cy[1], 0.8, 90, 50) + C(x - 80, y + h * cy[2], 1.3, 80, 25, 'is-far') +
+      return (cfg.clouds === false ? '' : C(x - 80, y + h * cy[0], 1.1, 70, 10) + C(x - 80, y + h * cy[1], 0.8, 90, 50) + C(x - 80, y + h * cy[2], 1.3, 80, 25, 'is-far')) +
         (cfg.birds === false ? '' : `<g transform="translate(${R(x - 60)} ${R(y + h * 0.3)})"><g class="ht-birds" style="--w:${R(w + 120)}px"><path d="M0 0q4 -4 8 0q4 -4 8 0"/><path d="M14 8q3 -3 6 0q3 -3 6 0"/><path d="M-10 10q3 -3 6 0q3 -3 6 0"/></g></g>`);
     }
 
@@ -359,16 +393,16 @@
       const stars = `<span class="ht-card-stars" aria-label="${fa(S.stars || 0)} از ۳ ستاره">${'★'.repeat(S.stars || 0)}${'☆'.repeat(3 - (S.stars || 0))}</span>`;
       let btn;
       if (S.locked) btn = `<p class="ht-card-lock">🔒 اول بازی ${word} قبلی را ببر تا جادهٔ این ${word} باز شود.</p>`;
-      else if (here) btn = `<button type="button" class="btn-primary ht-go" data-ht-open="${s.stage}">${S.seen ? (S.done ? 'دوباره بازی کن' : 'ادامه در این ' + word) : 'ورود به ' + word} ←</button>`;
+      else if (here) btn = `<button type="button" class="btn-primary ht-go" data-ht-open="${s.stage}">${S.seen ? (S.done ? esc(cfg.again || 'دوباره بازی کن') : 'ادامه در این ' + word) : 'ورود به ' + word} ←</button>`;
       else btn = `<button type="button" class="btn-primary ht-go" data-ht-go="${i}">${esc(vehAt(i).name)}: برو به ${esc(s.name)} ←</button>`;
       return `<div class="ht-card-in ${mode === 'arrived' ? 'is-arrived' : ''}">
         <div class="ht-card-top"><span class="ht-card-ic" aria-hidden="true">${cfg.icon(s.stage)}</span>
-          <div><span class="ht-card-kicker">${word} ${fa(s.stage + 1)} · ${esc(s.name)}</span>${stars}</div></div>
+          <div><span class="ht-card-kicker">${word} ${fa(s.stage + 1)}، ${esc(s.name)}</span>${stars}</div></div>
         <h3>${esc(S.title)}</h3>
         ${S.pages ? `<small class="ht-card-pages">${esc(S.pages)}</small>` : ''}
         <p>${esc(S.topic || '')}</p>
         <div class="ht-card-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
-        <small class="ht-card-prog">${S.won ? 'بازی را برده‌ای!' : 'هنوز بازی این ' + word + ' را نبرده‌ای'} · ${fa(S.solved || 0)} از ${fa(S.total || 0)} مرحله</small>
+        <small class="ht-card-prog">${cfg.status ? esc(cfg.status(s.stage, S)) : (S.won ? 'بازی را برده‌ای!' : 'هنوز بازی این ' + word + ' را نبرده‌ای') + ' · ' + fa(S.solved || 0) + ' از ' + fa(S.total || 0) + ' مرحله'}</small>
         ${btn}
       </div>`;
     }
@@ -414,7 +448,7 @@
       el.style.setProperty('--cx', cx + 'px');
       el.style.setProperty('--cy', cy + 'px');
       if (cfg.accent) el.style.setProperty('--ht-accent', cfg.accent);
-      el.innerHTML = `<div class="ht-curtain-in"><span class="ht-curtain-ic">${cfg.icon(stage)}</span><b>${word} ${fa(stage + 1)} · ${esc(s.name)}</b><strong>${esc(S.title || '')}</strong></div>` +
+      el.innerHTML = `<div class="ht-curtain-in"><span class="ht-curtain-ic">${cfg.icon(stage)}</span><b>${word} ${fa(stage + 1)}، ${esc(s.name)}</b><strong>${esc(S.title || '')}</strong></div>` +
         '<i class="ht-c-dot"></i><i class="ht-c-dot"></i><i class="ht-c-dot"></i><i class="ht-c-dot"></i><i class="ht-c-dot"></i><i class="ht-c-dot"></i>';
       doc.body.appendChild(el);
       setTimeout(() => {
@@ -435,7 +469,7 @@
     function placeVeh(x, y, deg, lift, vk) {
       const pos = root.querySelector('#htVehPos'), rot = root.querySelector('#htVehRot'), sh = root.querySelector('#htVehShadow');
       const v = VEH[vk] || VEH.car;
-      const flip = !v.rotate && Math.cos(deg * Math.PI / 180) < 0;
+      const flip = !v.rotate && v.flip !== false && Math.cos(deg * Math.PI / 180) < 0;
       const sc = (1 + (lift || 0) * 0.45) * PS;
       pos.setAttribute('transform', `translate(${R(x)} ${R(y - (lift || 0) * 10)})`);
       const norm = (a) => ((a + 540) % 360) - 180;
@@ -514,6 +548,17 @@
         [-1, 1].forEach((sd) => fx('circle', { cx: R(x - Math.cos(r) * 4 - Math.sin(r) * sd * 15), cy: R(y - Math.sin(r) * 4 + Math.cos(r) * sd * 15 - 10), r: 1.8 }, 'ht-p ht-p-contrail', 1600));
       } else if (kind === 'wake') {
         [-1, 1].forEach((sd) => fx('circle', { cx: R(x - Math.cos(r) * 22 - Math.sin(r) * sd * 5), cy: R(y - Math.sin(r) * 22 + Math.cos(r) * sd * 5), r: 2.6 }, 'ht-p ht-p-wake', 1500));
+      } else if (kind === 'hearts') {
+        const cx = x - Math.cos(r) * 22 + (Math.random() - 0.5) * 4, cy = y - 14 + (Math.random() - 0.5) * 4;
+        const d = `M${R(cx)} ${R(cy + 2.6)}C${R(cx - 3.6)} ${R(cy)} ${R(cx - 2.9)} ${R(cy - 3.5)} ${R(cx)} ${R(cy - 1.7)}C${R(cx + 2.9)} ${R(cy - 3.5)} ${R(cx + 3.6)} ${R(cy)} ${R(cx)} ${R(cy + 2.6)}Z`;
+        const e = fx('path', { d }, 'ht-p ht-p-heart', 1500);
+        if (e) { e.style.fill = ['#ef4444', '#f472b6', '#fb7185', '#f59e0b'][Math.floor(Math.random() * 4)]; e.style.setProperty('--dx', R(-Math.cos(r) * 10 + (Math.random() - 0.5) * 8) + 'px'); }
+      } else if (kind === 'petals') {
+        const e = fx('ellipse', { cx: R(x - Math.cos(r) * 10 + (Math.random() - 0.5) * 10), cy: R(y - Math.sin(r) * 10 + (Math.random() - 0.5) * 10), rx: 2.6, ry: 1.4 }, 'ht-p ht-p-petal', 1700);
+        if (e) { e.style.fill = ['#f9a8d4', '#fbcfe8', '#fde68a', '#c4b5fd', '#fda4af'][Math.floor(Math.random() * 5)]; e.style.setProperty('--dx', R((Math.random() - 0.5) * 18) + 'px'); e.style.setProperty('--rt', Math.round(Math.random() * 360 - 180) + 'deg'); }
+      } else if (kind === 'ink') {
+        fx('circle', { cx: R(x + (Math.random() - 0.5) * 1.6), cy: R(y + (Math.random() - 0.5) * 1.6), r: R(1.1 + Math.random() * 1.1) }, 'ht-p ht-p-ink', 2600);
+        if (Math.random() < 0.18) fx('circle', { cx: R(x + (Math.random() - 0.5) * 9), cy: R(y + 3 + Math.random() * 5), r: R(0.5 + Math.random() * 0.7) }, 'ht-p ht-p-ink is-drop', 2600);
       } else if (kind === 'stars') {
         const cx = x - Math.cos(r) * 26 + (Math.random() - 0.5) * 8, cy = y - Math.sin(r) * 26 + (Math.random() - 0.5) * 8;
         const d = [[0, -4], [1, -1], [4, 0], [1, 1], [0, 4], [-1, 1], [-4, 0], [-1, -1]].map(([a, b], n) => (n ? 'L' : 'M') + R(cx + a) + ' ' + R(cy + b)).join('') + 'Z';
@@ -543,7 +588,7 @@
     function stopEngine() { if (engine) { engine.stop(); engine = null; } }
 
     /* ───── رانندگی ───── */
-    function driveLeg(k, rev) {
+    function driveLeg(k, rev, j, n) {
       return new Promise((resolve) => {
         const a = rev ? k + 1 : k, b = rev ? k : k + 1;
         const leg = legs[k], v = VEH[leg.v] || VEH.car, S = samp[k];
@@ -557,10 +602,14 @@
         root.querySelector('#htVeh').classList.add('is-moving');
         const road = root.querySelector(`[data-ht-road="${k}"]`);
         road && road.classList.add('is-active');
-        const dur = Math.min(4200, Math.max(1700, (S.L / v.speed) * 9));
+        const base = Math.min(4200, Math.max(1700, (S.L / v.speed) * 9));
+        /* سفر چندایستگاهی: هر تکه کوتاه‌تر و بی‌توقف؛ فقط اولِ راه شتاب می‌گیرد و آخرِ راه ترمز می‌کند */
+        const many = (n || 1) > 1, first = !j, last = j === (n || 1) - 1;
+        const dur = many ? Math.max(560, base * Math.min(1, 2.4 / n)) : base;
         const t0 = now();
         let lastPuff = 0;
-        const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const ease = !many ? (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+          : first ? (t) => 1 - Math.cos((t * Math.PI) / 2) : last ? (t) => Math.sin((t * Math.PI) / 2) : (t) => t;
         if (cfg.sound && cfg.sound() && !engine) engine = makeEngine(v.mode);
         const frame = (t) => {
           if (!root || !root.isConnected) { stopEngine(); resolve(); return; }
@@ -570,11 +619,12 @@
           const [ax, ay] = S.at(Math.min(1, Math.max(0, s + (rev ? -0.01 : 0.01))));
           const [bx, by] = S.at(Math.min(1, Math.max(0, s + (rev ? 0.01 : -0.01))));
           const deg = Math.atan2(ay - by, ax - bx) * 180 / Math.PI;
-          const lift = v.fly ? Math.sin(Math.PI * q) : 0;
+          const arc = !many ? Math.sin(Math.PI * q) : first ? Math.sin((Math.PI * q) / 2) : last ? Math.cos((Math.PI * q) / 2) : 1;
+          const lift = v.fly ? arc : 0;
           placeVeh(x, y, deg, lift, leg.v);
-          const speed = Math.sin(Math.PI * q);
+          const speed = arc;
           engine && engine.set(speed);
-          if (t - lastPuff > (v.puff === 'contrail' ? 45 : 80) && speed > 0.12) { lastPuff = t; puff(v.puff, x, y - lift * 10, deg); }
+          if (t - lastPuff > (v.puff === 'contrail' ? 45 : v.puff === 'ink' ? 26 : v.puff === 'hearts' ? 170 : 80) && speed > 0.12) { lastPuff = t; puff(v.puff, x, y - lift * 10, deg); }
           camEase(camTarget(x, y, cfg.zoom || 1.7), t);
           const bar = root.querySelector('#htLegBar');
           if (bar) bar.style.width = (e * 100).toFixed(1) + '%';
@@ -613,8 +663,9 @@
         if (r && (r.top < -40 || r.bottom > (g.innerHeight || 800) + 40)) wrap.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }
       camLast = 0;
-      for (const [k, rev] of ks) {
-        await driveLeg(k, rev);
+      for (let j = 0; j < ks.length; j++) {
+        const [k, rev] = ks[j];
+        await driveLeg(k, rev, j, ks.length);
         if (!wrap.isConnected) { stopEngine(); driving = false; return; }
         T.at = rev ? k : k + 1;
         saveTrip();
@@ -658,7 +709,7 @@
       if (live) live.textContent = `به ${s.name} رسیدی!`;
       if (S.start) return;
       const ban = root.querySelector('#htArrive');
-      ban.innerHTML = `<span class="ht-arrive-ic" aria-hidden="true">${cfg.icon(s.stage)}</span><span><b>به ${esc(s.name)} رسیدی!</b><small>${word} ${fa(s.stage + 1)} · ${esc(S.title)}</small>${!S.seen && !S.locked ? '<em>ورود به ' + word + '…</em>' : ''}</span>`;
+      ban.innerHTML = `<span class="ht-arrive-ic" aria-hidden="true">${cfg.icon(s.stage)}</span><span><b>به ${esc(s.name)} رسیدی!</b><small>${word} ${fa(s.stage + 1)}، ${esc(S.title)}</small>${!S.seen && !S.locked ? '<em>ورود به ' + word + '…</em>' : ''}</span>`;
       ban.hidden = false;
       ban.classList.remove('is-out');
       if (!S.seen && !S.locked) {
