@@ -248,3 +248,16 @@ English lyrics, rap, autotune, sad, crying, minor key, heavy drums
 
 [End]
 ```
+
+---
+
+## وضعیت
+
+| آهنگ | فایل | کجا وصل است |
+|---|---|---|
+| سرود حکیمستان | `games/audio/suno/hakimestan-anthem.mp3` | لابی: با روشن کردن موسیقی، یک بار در هر نشست |
+| بی‌کلام سرود (Spleeter دو مرحله‌ای) | `games/audio/suno/lobby-bed.mp3` | لابی: بعد از سرود، تکراری (جای `lobby-music.mp3` دانلودی که حذف شد) |
+| بردم هورا | `games/audio/suno/board-win.mp3` | برندهٔ مار و پله، مار و پلهٔ آنلاین، منچ آنلاین (`games/end-song.js`) |
+| بازی بعدی مال توئه | `games/audio/suno/board-next.mp3` | بازیکن‌های غیربرنده در بازی‌های آنلاین |
+
+همه با بلندی −16 LUFS، استریو 112k.

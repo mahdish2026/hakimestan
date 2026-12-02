@@ -2147,6 +2147,7 @@ function updateHUD(){
 }
 
 function showScreen(name){
+  if(name !== 'screen-result' && window.HakimEndSong) HakimEndSong.stop();
   ['screen-home', 'screen-game', 'screen-result'].forEach(id => {
     document.getElementById(id).classList.toggle('active', id === name);
   });
@@ -2186,6 +2187,8 @@ function gameWon(i){
   const winner = state.players[i];
   const session = gameSession;
   playWin();
+  /* 🎵 آهنگ برنده (Suno) — بعد از صدای کوتاه پیروزی */
+  setTimeout(() => { if(session === gameSession && window.HakimEndSong) HakimEndSong.play('win', { bg: musicEl }); }, REDUCED ? 300 : 1200);
   vibrate([20, 40, 20, 40, 80]);
   updateHUD();
   piecesEl[i].classList.add('winner');
@@ -2749,5 +2752,6 @@ loadServerQuestions(() => {
 <script src="../js/hakim-a11y.js" defer></script>
 <script src="../js/hakim-sw-register.js" defer></script>
 <!-- hakim-core:end -->
+<script src="end-song.js" defer></script>
 </body>
 </html>

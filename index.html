@@ -109,7 +109,7 @@
   </button>
 </div>
 
-<audio id="lobbyMusic" src="lobby-music.mp3" loop preload="none"></audio>
+<audio id="lobbyMusic" src="games/audio/suno/hakimestan-anthem.mp3" preload="none"></audio>
 
 <main id="main">
 
@@ -1183,12 +1183,29 @@
   if (musicBtn && musicIcon && bgMusic){
     var wanted = false, available = true;
     try { wanted = localStorage.getItem(MUSIC_KEY) === 'on'; } catch(e){}
-    bgMusic.volume = .35;
-    bgMusic.addEventListener('error', function(){ available = false; wanted = false; ui(false); });
+    /* 🎵 اول «سرود حکیمستان» (باکلام، یک بار در هر نشست)، بعد نسخهٔ بی‌کلامش پشت سر هم */
+    var ANTHEM = 'games/audio/suno/hakimestan-anthem.mp3', BED = 'games/audio/suno/lobby-bed.mp3';
+    var ANTHEM_KEY = 'hakimestan_anthem_heard';
+    var heard = false;
+    try { heard = sessionStorage.getItem(ANTHEM_KEY) === '1'; } catch(e){}
+    function useBed(){ bgMusic.loop = true; bgMusic.volume = .3; if (bgMusic.getAttribute('src') !== BED) bgMusic.setAttribute('src', BED); }
+    if (heard) useBed(); else { bgMusic.loop = false; bgMusic.volume = .45; }
+    bgMusic.addEventListener('ended', function(){
+      if (bgMusic.getAttribute('src') === ANTHEM){
+        try { sessionStorage.setItem(ANTHEM_KEY, '1'); } catch(e){}
+        useBed(); tryPlay();
+      }
+    });
+    bgMusic.addEventListener('error', function(){
+      if (bgMusic.getAttribute('src') === ANTHEM){ useBed(); if (wanted) tryPlay(); return; }
+      available = false; wanted = false; ui(false);
+    });
 
     function ui(playing){
+      var isAnthem = bgMusic.getAttribute('src') === ANTHEM;
       musicBtn.classList.toggle('playing', playing);
-      musicBtn.setAttribute('aria-label', playing ? 'خاموش کردن موسیقی پس‌زمینه' : 'روشن کردن موسیقی پس‌زمینه');
+      musicBtn.setAttribute('aria-label', playing ? (isAnthem ? 'خاموش کردن سرود حکیمستان' : 'خاموش کردن موسیقی پس‌زمینه') : 'روشن کردن سرود و موسیقی حکیمستان');
+      musicBtn.title = playing && isAnthem ? '♪ سرود حکیمستان (ساخته‌شده با هوش مصنوعی)' : 'موسیقی پس‌زمینه';
     }
     function tryPlay(){
       if (!available || !wanted) return;

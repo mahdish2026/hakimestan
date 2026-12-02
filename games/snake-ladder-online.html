@@ -3200,6 +3200,7 @@ function updateActionBtn(){
   actionBtn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#' + icon + '"/></svg> ' + esc(label);
 }
 function showScreen(name){
+  if(name !== 'screen-result' && window.HakimEndSong) HakimEndSong.stop();
   ['screen-home', 'screen-wait', 'screen-game', 'screen-result'].forEach(id => {
     document.getElementById(id).classList.toggle('active', id === name);
   });
@@ -3281,6 +3282,11 @@ function onGameFinished(winner){
   const wName = (w && w.name) || (winner && winner.name) || 'برنده';
   const wColor = (w && w.color) || '#f59e0b';
   playWin(); vibrate([20, 40, 20, 40, 80]);
+  /* 🎵 برنده «بردم هورا» و بقیه «بازی بعدی مال توئه» را روی دستگاه خودشان می‌شنوند */
+  if(wIdx >= 0 && window.HakimEndSong){
+    const kind = (wIdx === room.myIndex) ? 'win' : 'next';
+    setTimeout(() => { if(room.phase === 'finished') HakimEndSong.play(kind, { bg: musicEl }); }, 1200);
+  }
   if(piecesEl[wIdx]) piecesEl[wIdx].classList.add('winner');
   celebrate();
   showScreen('screen-result');
@@ -4072,5 +4078,6 @@ loadServerQuestions(() => renderHome());
 <script src="../js/hakim-a11y.js" defer></script>
 <script src="../js/hakim-sw-register.js" defer></script>
 <!-- hakim-core:end -->
+<script src="end-song.js" defer></script>
 </body>
 </html>
