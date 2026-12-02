@@ -40,6 +40,19 @@ D.stations.forEach((s) => {
   s.story.forEach((pn, i) => pn.music && musicRefs.push([s.id + ' story ' + i, pn.music]));
   s.games.forEach((g, i) => g.music && musicRefs.push([s.id + ' game ' + i, g.music]));
 });
+// صدای ضبط‌شده: هر دو مصراعِ هر بیت (برای «بخوان» و جایزهٔ بیتِ کامل) و داستانِ سرودها
+const AUD = path.join(root, 'games/shahr-ghesseha/audio');
+assert.ok(swSrc.includes('g\\d-(?:b\\d{1,2}(?:-2)?|about)'), 'sw caches verse (both hemistichs) and song-story clips');
+D.stations.forEach((s) => s.games.forEach((g, gi) => {
+  if (g.type === 'verse') g.lines.forEach((_, li) => ['', '-2'].forEach((suf) => {
+    const k = s.id + '-g' + gi + '-b' + li + suf;
+    assert.ok(fs.existsSync(path.join(AUD, k + '.mp3')), k + '.mp3 recorded');
+  }));
+  if (g.about) {
+    assert.ok(g.about.paras.length && g.about.note && /^https:\/\//.test(g.about.link.href) && g.about.source, s.id + ': song story has text, note, link and source');
+    assert.ok(fs.existsSync(path.join(AUD, s.id + '-g' + gi + '-about.mp3')), s.id + ': song story recorded');
+  }
+}));
 musicRefs.forEach(([where, k]) => assert.ok(D.music[k], where + ': known music ' + k));
 assert.deepEqual(musicRefs.map((x) => x[0]), ['s06 story 1', 's06 game 0', 's06 game 2'], 'national anthem in the story and the fill game, «ای ایران» in its verse game');
 const castIds = new Set(D.cast.map((c) => c.id));

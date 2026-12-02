@@ -819,3 +819,21 @@ html[data-theme="night"] .gh-mparts button.now { color: #1f1538; }
 .gh-music.playing .gh-mico .i-pause { display: block; }
 html[data-theme="night"] .gh-music::before { background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .10) 50%, transparent 65%); }
 @media (max-width: 560px) { .gh-music { align-items: flex-start; } }
+.gh-poemread { justify-content: center; gap: 10px; margin-top: 10px; }
+.gh-poemread small { color: var(--muted); font-weight: 700; }
+/* داستانِ سرودی که اجرای آزاد ندارد */
+.gh-about { margin: 10px 0 14px; border-radius: 18px; border: 1.5px solid color-mix(in srgb, var(--primary) 30%, var(--line)); background: linear-gradient(135deg, var(--primary-soft), var(--surface) 60%, var(--gold-soft)); overflow: hidden; animation: ghRise .5s var(--gh-out) both; }
+.gh-about summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-weight: 900; min-height: 48px; }
+.gh-about summary::-webkit-details-marker { display: none; }
+.gh-about summary::after { content: '▾'; margin-inline-start: auto; transition: transform .25s var(--gh-out); color: var(--primary); }
+.gh-about[open] summary::after { transform: rotate(180deg); }
+.gh-about summary:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; border-radius: 18px; }
+.gh-about-ic { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface); box-shadow: 0 3px 8px rgba(60, 30, 120, .15); animation: ghBob 3s ease-in-out infinite; }
+.gh-about-in { padding: 0 18px 14px; }
+.gh-about[open] .gh-about-in > * { animation: ghRise .45s var(--gh-out) both; }
+.gh-about[open] .gh-about-in > *:nth-child(2) { animation-delay: .05s; } .gh-about[open] .gh-about-in > *:nth-child(3) { animation-delay: .1s; } .gh-about[open] .gh-about-in > *:nth-child(4) { animation-delay: .15s; } .gh-about[open] .gh-about-in > *:nth-child(5) { animation-delay: .2s; }
+.gh-about-in p { margin: 6px 0; line-height: 2; }
+.gh-about-note { padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--gold) 16%, var(--surface)); font-size: .92rem; }
+.gh-about a { color: var(--primary); font-weight: 800; }
+.gh-about .gh-mcredit::before { content: ''; }
+@media (prefers-reduced-motion: reduce) { .gh-about, .gh-about-ic, .gh-about[open] .gh-about-in > * { animation: none; } }
