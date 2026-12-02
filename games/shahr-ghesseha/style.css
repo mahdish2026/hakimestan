@@ -742,3 +742,80 @@ html[data-theme="night"] .gh-auto[aria-pressed="true"] { color: var(--ink); }
 @keyframes ghEq { to { background-size: 3px 90%, 3px 35%, 3px 100%; } }
 @media (max-width: 560px) { .gh-slidenav .gh-auto { order: 5; flex-basis: 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .gh-read.playing .gh-wave i, .gh-bub.speaking .gh-bub-in b::after { animation: none; } }
+
+/* ───────── اجرای واقعی سرودها (سرود ملّی، «ای ایران») ───────── */
+.gh-mwrap { margin-top: 12px; }
+.gh-music { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 14px; margin: 10px 0 14px; border-radius: 20px; overflow: hidden; isolation: isolate;
+  border: 1.5px solid color-mix(in srgb, var(--gold) 55%, var(--line));
+  background: radial-gradient(260px 120px at 100% 0%, color-mix(in srgb, var(--gold) 26%, transparent), transparent 70%), linear-gradient(135deg, var(--gold-soft), var(--surface) 55%, var(--primary-soft));
+  box-shadow: 0 8px 22px rgba(120, 80, 10, .12); animation: ghRise .5s var(--gh-out) both; }
+.gh-music::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%); transform: translateX(120%); }
+.gh-music.playing::before { animation: ghMShine 3.2s ease-in-out infinite; }
+@keyframes ghMShine { 0% { transform: translateX(120%); } 60%, 100% { transform: translateX(-120%); } }
+.gh-mplay { position: relative; flex: 0 0 auto; width: 74px; height: 74px; min-height: 74px; padding: 0; border-radius: 50%; border: 0; background: none; box-shadow: none; }
+.gh-mdisc { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; font-size: 26px;
+  background: radial-gradient(circle, var(--gold) 0 21%, #1f1538 22% 24%, transparent 25%), repeating-radial-gradient(circle, #2a2045 0 2px, #3a2f5c 2px 4px);
+  box-shadow: 0 6px 16px rgba(31, 21, 56, .35), inset 0 0 0 3px rgba(255, 255, 255, .12); transition: transform .3s var(--gh-spring); }
+.gh-mdisc > span { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4)); font-size: 18px; }
+.gh-music.playing .gh-mdisc { animation: ghSpin 3.5s linear infinite; }
+.gh-music.paused .gh-mdisc { animation: ghSpin 3.5s linear infinite paused; }
+@keyframes ghSpin { to { transform: rotate(360deg); } }
+.gh-mico { position: absolute; left: -2px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; line-height: 1;
+  background: var(--primary); color: var(--on-primary); box-shadow: 0 0 0 3px var(--surface), 0 4px 10px rgba(60, 30, 120, .35); transition: transform .2s var(--gh-spring); }
+html[data-theme="night"] .gh-mico { color: #1f1538; }
+.gh-mplay:hover .gh-mdisc { transform: scale(1.06); } .gh-mplay:hover .gh-mico { transform: scale(1.12); }
+.gh-mplay:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.gh-music:not(.playing):not(.paused) .gh-mico { animation: ghMPulse 2s ease-in-out infinite; }
+@keyframes ghMPulse { 0%, 100% { box-shadow: 0 0 0 3px var(--surface), 0 0 0 3px color-mix(in srgb, var(--primary) 0%, transparent); } 50% { box-shadow: 0 0 0 3px var(--surface), 0 0 0 9px color-mix(in srgb, var(--primary) 22%, transparent); } }
+.gh-minfo { flex: 1; min-width: 0; }
+.gh-mt { margin: 0; line-height: 1.6; }
+.gh-mt b { font-size: 1.02rem; }
+.gh-msub { display: inline-block; font-size: .8rem; font-weight: 800; padding: 0 9px; border-radius: 999px; background: color-mix(in srgb, var(--gold) 30%, var(--surface)); color: var(--gold-ink); }
+html[data-theme="night"] .gh-msub { color: #fde68a; background: color-mix(in srgb, var(--gold) 25%, var(--surface)); }
+.gh-mrow { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.gh-mseek { flex: 1; min-width: 80px; height: 26px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.gh-mseek::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(to left, var(--gold) var(--p), color-mix(in srgb, var(--ink) 14%, transparent) var(--p)); }
+.gh-mseek::-moz-range-track { height: 8px; border-radius: 99px; background: linear-gradient(to left, var(--gold) var(--p), color-mix(in srgb, var(--ink) 14%, transparent) var(--p)); }
+.gh-mseek::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -6px; border-radius: 50%; background: var(--surface); border: 4px solid var(--primary); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.gh-mseek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 4px solid var(--primary); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.gh-mseek:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 99px; }
+.gh-mtime { font-size: .85rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gh-meq { display: inline-flex; align-items: flex-end; gap: 2px; height: 18px; width: 22px; }
+.gh-meq i { flex: 1; height: 4px; border-radius: 2px; background: var(--primary); opacity: .45; }
+.gh-music.playing .gh-meq i { opacity: 1; animation: ghEq .9s ease-in-out infinite alternate; }
+.gh-music.playing .gh-meq i:nth-child(2) { animation-delay: -.3s; } .gh-music.playing .gh-meq i:nth-child(3) { animation-delay: -.6s; } .gh-music.playing .gh-meq i:nth-child(4) { animation-delay: -.15s; } .gh-music.playing .gh-meq i:nth-child(5) { animation-delay: -.45s; }
+@keyframes ghEq { from { height: 3px; } to { height: 18px; } }
+.gh-mparts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.gh-mparts button { min-height: 36px; padding: 3px 12px; border-radius: 999px; font-size: .86rem; background: var(--surface); border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.gh-mparts button small { color: var(--muted); font-weight: 700; }
+.gh-mparts button:hover { transform: translateY(-1px); border-color: var(--primary); }
+.gh-mparts button.now { background: var(--primary); color: var(--on-primary); border-color: transparent; box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
+.gh-mparts button.now small { color: inherit; opacity: .85; }
+html[data-theme="night"] .gh-mparts button.now { color: #1f1538; }
+.gh-mcredit { display: block; margin-top: 4px; font-size: .76rem; line-height: 1.7; color: var(--muted); }
+.gh-mcredit::before { content: '🎼 '; }
+.gh-mnotes { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.gh-mnotes i { position: absolute; bottom: -18px; font-style: normal; font-size: 18px; color: color-mix(in srgb, var(--primary) 60%, var(--gold)); opacity: 0; }
+.gh-mnotes i:nth-child(1) { left: 12%; } .gh-mnotes i:nth-child(2) { left: 30%; font-size: 22px; } .gh-mnotes i:nth-child(3) { left: 52%; } .gh-mnotes i:nth-child(4) { left: 70%; font-size: 15px; } .gh-mnotes i:nth-child(5) { left: 88%; }
+.gh-music.playing .gh-mnotes i { animation: ghNote 3.6s ease-in infinite; }
+.gh-music.playing .gh-mnotes i:nth-child(2) { animation-delay: -.8s; } .gh-music.playing .gh-mnotes i:nth-child(3) { animation-delay: -1.7s; } .gh-music.playing .gh-mnotes i:nth-child(4) { animation-delay: -2.4s; } .gh-music.playing .gh-mnotes i:nth-child(5) { animation-delay: -3.1s; }
+@keyframes ghNote { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .55; } 100% { transform: translateY(-120px) translateX(14px) rotate(18deg); opacity: 0; } }
+/* وقتی سرود ملّی در قصه پخش می‌شود، نت‌ها روی تصویر هم بالا می‌روند */
+.gh-story:has(.gh-music.playing) .gh-slide { position: relative; }
+.gh-story:has(.gh-music.playing) .gh-slide::after { content: '♪   ♫     ♪  ♬'; position: absolute; inset: auto 0 18% 0; text-align: center; white-space: pre; font-size: 26px; color: #fff; text-shadow: 0 2px 8px rgba(60, 30, 120, .55); pointer-events: none; animation: ghArtNotes 3s ease-in-out infinite; }
+@keyframes ghArtNotes { 0% { transform: translateY(14px); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-60px); opacity: 0; } }
+@media (max-width: 560px) {
+  .gh-music { gap: 10px; padding: 10px 12px; }
+  .gh-mplay { width: 60px; height: 60px; min-height: 60px; }
+  .gh-meq { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gh-music, .gh-music.playing::before, .gh-music.playing .gh-mdisc, .gh-music.playing .gh-meq i, .gh-music.playing .gh-mnotes i, .gh-music:not(.playing):not(.paused) .gh-mico, .gh-story:has(.gh-music.playing) .gh-slide::after { animation: none; }
+  .gh-story:has(.gh-music.playing) .gh-slide::after { display: none; }
+}
+@media print { .gh-music { display: none; } }
+.gh-mico svg { width: 16px; height: 16px; display: block; }
+.gh-mico .i-pause, .gh-music.playing .gh-mico .i-play { display: none; }
+.gh-music.playing .gh-mico .i-pause { display: block; }
+html[data-theme="night"] .gh-music::before { background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .10) 50%, transparent 65%); }
+@media (max-width: 560px) { .gh-music { align-items: flex-start; } }
