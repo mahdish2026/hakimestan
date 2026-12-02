@@ -241,6 +241,13 @@
       card.querySelectorAll('.gh-mparts [data-t]').forEach((b) => (b.onclick = () => playTune(card, Number(b.getAttribute('data-t')))));
     });
   }
+  /* چند صدا پشتِ سرِ هم (مثلاً مصراع اوّل و دوم یک بیت، یا همهٔ شعر)؛ لمسِ دوباره همان دکمه، پخش را می‌ایستاند */
+  function playSeq(items, btn) {
+    if (btn && voice.btn === btn && voice.key) { stopVoice(); return; }
+    let i = 0;
+    const next = () => { if (i >= items.length) return; const [k, t] = items[i++]; playClip(k, t, btn, i < items.length ? () => later(next, 250) : null); };
+    next();
+  }
   const readBtn = (id, extra) => `<button type="button" class="btn-soft gh-read${extra || ''}" id="${id}" aria-pressed="false"><span class="gh-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">بخوان</span></button>`;
   const capWords = (text) => {
     const ws = String(text).split(/\s+/).filter(Boolean), step = Math.min(0.04, 1.3 / Math.max(1, ws.length));
@@ -512,11 +519,18 @@
       <h3 id="gmT" class="gh-gtitle">${GAME_ICON[g.type] || '🎮'} ${esc(g.title)}</h3>
       <p class="gh-ask">${esc(g.ask)}</p>
       ${g.music ? musicCard(g.music, 'in-game') : ''}
+      ${g.about ? `<details class="gh-about"><summary><span class="gh-about-ic" aria-hidden="true">📜</span> ${esc(g.about.title)}</summary><div class="gh-about-in">
+        <div class="row" style="justify-content:flex-end">${readBtn('abRead')}</div>
+        ${g.about.paras.map((x) => `<p>${esc(x)}</p>`).join('')}
+        <p class="gh-about-note">${esc(g.about.note)}</p>
+        ${g.about.link ? `<p><a href="${esc(g.about.link.href)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(g.about.link.label)}</a></p>` : ''}
+        <small class="gh-mcredit">${esc(g.about.source || '')}</small></div></details>` : ''}
       <div id="gameBody" class="gh-gbody gh-t-${g.type}"></div>
       ${fbHtml()}
       <div class="row" style="margin-top:14px"><span class="spacer"></span><button type="button" class="btn-gold" id="gmNext" hidden></button></div>
     </section>`;
     bindHead(); bindTunes(main);
+    if (g.about) $('abRead').onclick = () => playClip(s.id + '-g' + GI + '-about', g.about.paras.join(' '), $('abRead'));
     main.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { GI = Number(b.getAttribute('data-g')); renderGames(s); HC()?.paintFaces(main); }));
     const body = $('gameBody');
     const complete = (r, summary) => {
@@ -568,8 +582,17 @@
           report(s, 'g' + GI + 'b' + li, m1, need.join(' '), m2, true, 1, true);
           const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'btn-primary gh-qnext';
           nx.textContent = li < g.lines.length - 1 ? 'بیت بعد ←' : 'دیدن نتیجه ←';
-          nx.onclick = () => { li++; $('fb').className = 'q-feedback'; if (li < g.lines.length) show(); else { body.innerHTML = `<div class="gh-poem">${g.lines.map((x) => `<div class="gh-poemrow"><p>${esc(x[0])}</p><p>${esc(x[1])}</p></div>`).join('')}${g.poet ? `<p class="gh-poet">— ${esc(g.poet)}</p>` : ''}</div>`; complete(total / (total + wrong), 'بیت‌ها ساخته شد'); } };
-          body.querySelector('.gh-vtools').replaceChildren(nx); later(() => nx.focus({ preventScroll: true }), 30);
+          nx.onclick = () => { li++; $('fb').className = 'q-feedback'; if (li < g.lines.length) show(); else {
+            stopVoice();
+            body.innerHTML = `<div class="gh-poem">${g.lines.map((x) => `<div class="gh-poemrow"><p>${esc(x[0])}</p><p>${esc(x[1])}</p></div>`).join('')}${g.poet ? `<p class="gh-poet">— ${esc(g.poet)}</p>` : ''}<div class="row gh-poemread">${readBtn('vsPoem')}<small>همهٔ شعر را از اوّل تا آخر بشنو</small></div></div>`;
+            $('vsPoem').onclick = () => playSeq(g.lines.flatMap((x, k) => [[s.id + '-g' + GI + '-b' + k, x[0]], [s.id + '-g' + GI + '-b' + k + '-2', x[1]]]), $('vsPoem'));
+            complete(total / (total + wrong), 'بیت‌ها ساخته شد');
+          } };
+          const vt = body.querySelector('.gh-vtools'); vt.innerHTML = readBtn('vsAll'); vt.appendChild(nx);
+          const bayt = [[s.id + '-g' + GI + '-b' + li, m1], [s.id + '-g' + GI + '-b' + li + '-2', m2]];
+          $('vsAll').onclick = () => playSeq(bayt, $('vsAll'));
+          if (profile.autoRead || profile.sound) later(() => { if ($('vsAll') && !voice.key) playSeq(bayt, $('vsAll')); }, 500); // جایزه: بیتِ کامل را بشنو
+          later(() => nx.focus({ preventScroll: true }), 30);
         }
       };
       body.querySelectorAll('[data-w]').forEach((b) => (b.onclick = () => {
