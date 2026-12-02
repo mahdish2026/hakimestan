@@ -142,3 +142,12 @@ English lyrics, rap, autotune, heavy metal, distorted guitar, sad, dark
 ```
 Instrumental, Persian children's adventure theme, santur, tar, daf, pizzicato strings, warm and bright, 100 bpm, loopable, no vocals
 ```
+
+**Exclude (بی‌کلام):**
+```
+vocals, singing, voice, choir, humming, spoken word, English
+```
+
+**مراحل در Suno:** Create ← Custom ← کلید Instrumental روشن ← Style بالا ← Exclude بالا ← Title «موسیقی لابی حکیمستان» ← Create ← از دو نسخه، نسخه‌ای که هیچ صدای آوازی ندارد ← Download ← MP3 ← تغییر نام به `lobby-bed.mp3`.
+راه دیگر (با ملودی خود سرود): منوی «⋯» روی سرود ← Get Stems (فقط در پلن‌های پولی) ← دانلود Instrumental.
+
