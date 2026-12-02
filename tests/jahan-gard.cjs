@@ -159,7 +159,8 @@ assert.ok(/HC\(\)\?\.mount\(\{ gameId: GAME_ID/.test(app) && /reportStage\(/.tes
 assert.match(read('css/hakim-worlds.css'), /body\[data-world="jahan"\]\s*\{[^}]*--hw-d1/);
 assert.match(read('js/hakim-worlds.js'), /jahan: function \(\)/, 'jahan hero scene');
 assert.match(read('js/hakim-play-motion.js'), /jahan: \{ name:/, 'jahan progress band');
-assert.ok(read('index.html').includes('href="games/jahan-gard.html"'), 'lobby card');
+assert.ok(read('motaleat.html').includes('href="games/jahan-gard.html"'), 'motaleat school card');
+assert.ok(read('index.html').includes('href="motaleat.html"'), 'lobby links the motaleat school');
 assert.ok(read('js/hakim-family.js').includes("id: 'jahan-gard'"));
 assert.ok(read('masir-yadgiri.html').includes("href: 'games/jahan-gard.html'"));
 assert.ok(read('sitemap.xml').includes('https://hakimistan.ir/games/jahan-gard.html'));

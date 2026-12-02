@@ -344,3 +344,59 @@ English lyrics, rap, autotune, EDM, heavy metal, distorted guitar, sad, minor ke
 - صفحهٔ پایان: کارت‌های حکیم، گنج حکیم، جدول حکمت، واژه‌ستان، آزمایشگاه، کسر و اعشار، هندسه، فصل ۲، یادگیری ۱، نسبتستان، الگوستان، مأموریت زمان، و باختِ وادی‌های حکیم.
 - جفت‌های جدا می‌مانند: بازی‌های تخته‌ای (board-win/next)، پیروزی وادی‌های حکیم (quest-win)، کهن دیار (music2/3).
 - رفتار: موسیقی پس‌زمینه مکث و بعد ادامه؛ گفتار فقط صدای آهنگ را کم می‌کند؛ با ✕ در همان نشست دیگر خودکار پخش نمی‌شود.
+
+---
+
+## دو موسیقی بی‌کلامِ پس‌زمینه (جایگزین music4 تا music9)
+
+music4 (Omar Akram، تجاری) و music5 تا music9 (Download1Music.ir، مجوز نامعلوم) باید با موسیقی ساختهٔ خودمان عوض شوند.
+در Suno: Custom → کلید **Instrumental** روشن. اگر کلید پیدا نشد، متن زیر را در Lyrics بگذارید. اگر باز هم صدای خواننده آمد، با Spleeter جدا می‌شود.
+پس از بارگذاری: برش، حلقهٔ بی‌درز (crossfade)، −20 LUFS برای پس‌زمینه.
+
+### ۱) «سفر حکیم» — `bed-journey.mp3` (آرام و کنجکاو)
+جایگزین: music4 (وادی‌های حکیم، قلمستان، داستان‌سرا)، music7 (جهان‌گرد، محلهٔ همدلی، آمارستان، جدول حکمت)، music9 (پیمانه‌ستان، سفر زیارتی).
+
+**Style:**
+```
+Persian instrumental background music for a children's learning adventure, calm, curious and warm, santur, ney flute, soft daf, pizzicato strings, warm pads, gentle steady groove, 92 bpm, D major, no vocals, seamless loop, consistent energy
+```
+**Exclude:**
+```
+vocals, singing, choir, humming, spoken words, EDM, heavy drums, distorted guitar, sad, minor key, fade out
+```
+**Lyrics:**
+```
+[Instrumental]
+[Intro: soft santur]
+[Main Theme: ney melody over pizzicato strings]
+[Theme B: santur and strings answer]
+[Main Theme]
+[Theme B]
+[Main Theme: full, gentle daf]
+[Outro: santur, hold last chord]
+[End]
+```
+
+### ۲) «بازی شاد» — `bed-play.mp3` (شاد و پرجنب‌وجوش)
+جایگزین: music5 (شهر قصه‌ها، سفر مهربانی، مار و پله، منچ)، music6 (واژه‌ستان، هم‌آواستان، کارت‌های حکیم)، music8 (گنج حکیم، ایران‌گرد، عددستان).
+
+**Style:**
+```
+playful Persian instrumental for kids' quiz games, bouncy and bright, tombak and hand claps, santur and marimba, plucky kamancheh, glockenspiel sparkles, 118 bpm, C major, no vocals, seamless loop, steady energy
+```
+**Exclude:**
+```
+vocals, singing, choir, humming, spoken words, EDM, heavy bass, distorted guitar, sad, minor key, fade out
+```
+**Lyrics:**
+```
+[Instrumental]
+[Intro: hand claps and tombak]
+[Main Theme: santur and marimba melody]
+[Theme B: kamancheh plucks, glockenspiel sparkles]
+[Main Theme]
+[Break: claps and tombak only]
+[Main Theme: full]
+[Outro: santur, final hit]
+[End]
+```

@@ -263,8 +263,14 @@ assert.ok(teacher.includes("'masir-yadgiri.html':"), 'PAGE_NAMES must map masir-
 
 const lobby = parse(read('index.html'));
 const lobbyHrefs = [...lobby.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
-for (const rel of ['games/farsi5-hamava.html', 'games/iran-geography.html', 'kelasyar.html', 'masir-yadgiri.html']) {
+for (const rel of ['farsi.html', 'motaleat.html', 'kelasyar.html', 'masir-yadgiri.html']) {
   assert.ok(lobbyHrefs.includes(rel), `index.html must link ${rel}`);
+}
+/* بازی‌های فارسی و مطالعات فقط از صفحهٔ مدرسهٔ خودشان باز می‌شوند (مثل مدرسهٔ ریاضی) */
+assert.ok(read('farsi.html').includes('href="games/farsi5-hamava.html"'), 'farsi school must link هم‌آواستان');
+assert.ok(read('motaleat.html').includes('href="games/iran-geography.html"'), 'motaleat school must link ایران‌گرد کوچک');
+for (const g of ['farsi5-vocab', 'farsi5-hamava', 'negaresh5-dastan', 'shahr-ghesseha', 'mahalle-hamdeli', 'iran-geography', 'jahan-gard', 'safar-ziarati']) {
+  assert.ok(!lobbyHrefs.includes('games/' + g + '.html'), `index.html must not duplicate the school game ${g}`);
 }
 const heroStats = lobby.querySelector('.hero-stats').textContent;
 assert.match(heroStats, /۲۸\s*بازی تعاملی/);

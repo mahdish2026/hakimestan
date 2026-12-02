@@ -56,7 +56,10 @@ for (const g of GAMES) {
   assert.ok(total < 700 * 1024, g.id + ' total weight must stay under 700 KB (got ' + total + ')');
   for (const f of ['app.js', 'style.css', ...g.files]) for (const m of read('games/' + g.id + '/' + f).matchAll(/data:[a-z/+]+;base64,[A-Za-z0-9+/=]+/g)) assert.ok(m[0].length < 10240, g.id + '/' + f + ' has a data URI over 10 KB');
   // ثبت در سایت
-  assert.ok(index.includes(`href="games/${g.id}.html"`), 'lobby must link ' + g.id);
+  /* بازی‌های فارسی/نگارش از صفحهٔ مدرسهٔ فارسی باز می‌شوند؛ بقیه مستقیم از لابی */
+  const SCHOOL = { 'negaresh5-dastan': 'farsi.html', 'shahr-ghesseha': 'farsi.html', 'mahalle-hamdeli': 'motaleat.html' };
+  const hub = SCHOOL[g.id] ? read(SCHOOL[g.id]) : index;
+  assert.ok(hub.includes(`href="games/${g.id}.html"`), 'lobby/school must link ' + g.id);
   assert.ok(masir.includes(`{ id: '${g.id}'`) && masir.includes(`'${g.storage}'`), 'passport must stamp ' + g.id);
   assert.ok(teacher.includes(`'${g.id}':'${g.name}'`) && teacher.includes(`'games/${g.id}.html':'${g.name}'`), 'teacher panel must name ' + g.id);
   assert.ok(judges.includes('<td>' + g.name + '</td>'), 'judges.html must introduce ' + g.name);
