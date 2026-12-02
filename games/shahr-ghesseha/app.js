@@ -638,14 +638,23 @@
     show();
   };
 
-  /* جای خالی: واژهٔ درست را در جمله بنشان */
+  /* جای خالی: واژهٔ درست را در جمله بنشان
+     g.build → «خط به خط کامل کن»: خط‌های کامل‌شده زیر پرسش، به‌ترتیب، کنار هم می‌نشینند و در پایان متن کامل نمایش داده می‌شود. */
+  const tightPost = (t) => /^[،.؛:!؟?»)]/.test(String(t || ''));
+  const fillLine = (x, a) => (x.pre ? x.pre + ' ' : '') + (a ?? x.a) + (x.post ? (tightPost(x.post) ? '' : ' ') + x.post : '');
+  const fillLineHtml = (x) => (x.pre ? esc(x.pre) + ' ' : '') + '<b>' + esc(x.a) + '</b>' + (x.post ? (tightPost(x.post) ? '' : ' ') + esc(x.post) : '');
   GAMES.fill = (s, g, body, complete) => {
     let q = 0, firstOk = 0;
+    const B = g.build;
+    const builtHtml = (n, cur) => !B ? '' : `<div class="gh-fbuilt" aria-label="${esc(B.title)} — تا این‌جا">
+        <p class="gh-fbuilt-h"><span aria-hidden="true">🎼</span> ${esc(B.title)}</p>
+        <ol>${g.qs.map((x, k) => k < n ? `<li class="on">${fillLineHtml(x)}</li>` : `<li class="${k === cur ? 'cur' : 'todo'}" aria-hidden="true"><span>${k === cur ? 'این خط…' : ''}</span></li>`).join('')}</ol></div>`;
     const show = () => {
       const it = g.qs[q]; let tries = 0;
-      body.innerHTML = `<div class="gh-fill"><p class="gh-prog">جملهٔ ${fa(q + 1)} از ${fa(g.qs.length)}</p>
-        <p class="gh-fsent" id="flSent">${esc(it.pre)} <span class="gh-blank" id="flBlank"><span class="sr-only">جای خالی</span><span aria-hidden="true">؟</span></span> ${esc(it.post)}</p>
-        <div class="gh-chips" role="group" aria-label="گزینه‌ها">${shuffle(it.options.map((t) => t)).map((t, j) => `<button type="button" class="gh-chip" style="--i:${j}" data-fo="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`;
+      body.innerHTML = `<div class="gh-fill"><p class="gh-prog">${B ? 'خط' : 'جملهٔ'} ${fa(q + 1)} از ${fa(g.qs.length)}</p>
+        <p class="gh-fsent" id="flSent">${it.pre ? esc(it.pre) + ' ' : ''}<span class="gh-blank" id="flBlank"><span class="sr-only">جای خالی</span><span aria-hidden="true">؟</span></span>${it.post ? (tightPost(it.post) ? '' : ' ') + esc(it.post) : ''}</p>
+        <div class="gh-chips" role="group" aria-label="گزینه‌ها">${shuffle(it.options.map((t) => t)).map((t, j) => `<button type="button" class="gh-chip" style="--i:${j}" data-fo="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+        ${builtHtml(q, q)}</div>`;
       body.querySelectorAll('[data-fo]').forEach((b) => (b.onclick = () => {
         const v = b.getAttribute('data-fo'); tries++;
         if (v === it.a) {
@@ -653,11 +662,16 @@
           const bl = $('flBlank'); bl.textContent = it.a; bl.classList.add('on');
           body.querySelectorAll('[data-fo]').forEach((x) => (x.disabled = true)); b.classList.add('ok');
           play(true, b); tone('pop'); burst(bl, ['✨', '⭐'], 8);
-          fb('ok', '✔ «' + esc((it.pre + ' ' + it.a + ' ' + it.post).trim()) + '»');
-          report(s, 'g' + GI + 'f' + q, it.pre + ' … ' + it.post, v, it.a, tries === 1, tries, true);
+          if (B) { const li = body.querySelectorAll('.gh-fbuilt li')[q]; if (li) { li.className = 'on new'; li.removeAttribute('aria-hidden'); li.innerHTML = fillLineHtml(it); } }
+          fb('ok', '✔ «' + esc(fillLine(it)) + '»');
+          report(s, 'g' + GI + 'f' + q, (it.pre + ' … ' + it.post).trim(), v, it.a, tries === 1, tries, true);
           const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'btn-primary gh-qnext';
-          nx.textContent = q < g.qs.length - 1 ? 'جملهٔ بعد ←' : 'دیدن نتیجه ←';
-          nx.onclick = () => { q++; $('fb').className = 'q-feedback'; if (q < g.qs.length) show(); else { body.innerHTML = `<ul class="gh-tflist">${g.qs.map((x) => `<li class="yes">${esc(x.pre)} <b>${esc(x.a)}</b> ${esc(x.post)}</li>`).join('')}</ul>`; complete(firstOk / g.qs.length, firstOk + ' از ' + g.qs.length + ' در اوّلین تلاش'); } };
+          nx.textContent = q < g.qs.length - 1 ? (B ? 'خط بعد ←' : 'جملهٔ بعد ←') : 'دیدن نتیجه ←';
+          nx.onclick = () => { q++; $('fb').className = 'q-feedback'; if (q < g.qs.length) show(); else {
+            body.innerHTML = B
+              ? `<div class="gh-poem gh-fdone"><p class="gh-fbuilt-h"><span aria-hidden="true">🎼</span> ${esc(B.title)}</p>${g.qs.map((x) => `<p class="gh-fdone-l">${fillLineHtml(x)}</p>`).join('')}${B.credit ? `<p class="gh-poet">— ${esc(B.credit)}</p>` : ''}</div>`
+              : `<ul class="gh-tflist">${g.qs.map((x) => `<li class="yes">${fillLineHtml(x)}</li>`).join('')}</ul>`;
+            complete(firstOk / g.qs.length, firstOk + ' از ' + g.qs.length + ' در اوّلین تلاش'); } };
           b.parentNode.after(nx); later(() => nx.focus({ preventScroll: true }), 30);
         } else { b.classList.add('no'); b.disabled = true; shake(b); play(false, b); tone('err'); fb('err', '✖ این واژه جمله را درست نمی‌کند؛ یکی دیگر را امتحان کن.'); }
       }));

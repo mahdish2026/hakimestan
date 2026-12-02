@@ -528,7 +528,7 @@ html[data-theme="night"] .gh-win { fill: #fde68a; }
 @keyframes ghDropS { 0%, 20% { transform: translateY(-60px) rotate(-20deg); opacity: 0; } 30% { opacity: 1; } 50% { transform: translateY(0) rotate(10deg); } 60% { transform: translateY(-6px) rotate(0); } 70%, 100% { transform: none; } }
 .gh-amb { animation: ghAmb 9s ease-in-out infinite; }
 @keyframes ghAmb { 0% { transform: translateX(-200px); } 35%, 70% { transform: translateX(20px); } 100% { transform: translateX(700px); } }
-.gh-fill { transform-box: fill-box; transform-origin: 50% 100%; animation: ghFillUp 3s ease-in-out infinite; }
+.gh-fillup { transform-box: fill-box; transform-origin: 50% 100%; animation: ghFillUp 3s ease-in-out infinite; } /* فقط برای SVG صحنه‌ها؛ نه .gh-fill بازی «جای خالی» */
 @keyframes ghFillUp { 0% { transform: scaleY(.2); } 70%, 100% { transform: scaleY(1); } }
 .gh-flowline { animation: ghFlow 1s linear infinite; }
 @keyframes ghFlow { to { stroke-dashoffset: -16; } }
@@ -574,8 +574,8 @@ html[data-theme="night"] .gh-win { fill: #fde68a; }
   .gh-bub-in p { font-size: 1rem; }
 }
 /* ═════ شهر قصه‌ها: جان صحنه‌ها و موجودات ═════ */
-.gh-wave { animation: ghWave 4s ease-in-out infinite alternate; }
-@keyframes ghWave { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+.gh-seawave { animation: ghSeaWave 4s ease-in-out infinite alternate; }
+@keyframes ghSeaWave { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
 .gh-palm, .gh-sway2, .gh-plume, .gh-tail { transform-box: fill-box; transform-origin: 50% 100%; animation: ghSway 3.6s ease-in-out infinite alternate; }
 .gh-sway2 { animation-duration: 4.4s; }
 .gh-tail { transform-origin: 50% 0; animation-duration: 2.6s; }
@@ -704,6 +704,23 @@ html[data-theme="night"] .gh-bub.nar .gh-bub-in { color: #3b2a10; }
 .gh-tflist li.no { border-inline-start-color: #b91c1c; }
 .gh-tflist li b { margin-inline-end: 6px; }
 .gh-fill { text-align: center; }
+.gh-fbuilt { max-width: 640px; margin: 18px auto 0; padding: 12px 16px 10px; border-radius: 18px; background: linear-gradient(180deg, #fffaf0, #fdf1d8); border: 2px solid #e8c98a; color: #3b2a10; text-align: center; }
+.gh-fbuilt-h { margin: 0 0 6px; font-weight: 900; font-size: .95rem; color: #92400e; }
+.gh-fbuilt ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.gh-fbuilt li { min-height: 1.9em; line-height: 1.9; font-weight: 800; border-radius: 10px; }
+.gh-fbuilt li > span { color: #a8875a; font-weight: 700; }
+.gh-fbuilt li.todo { display: flex; align-items: center; justify-content: center; }
+.gh-fbuilt li.todo > span { display: block; width: min(60%, 260px); height: 0; border-bottom: 3px dotted rgba(168, 135, 90, .55); }
+.gh-fbuilt li.cur { background: rgba(124, 58, 237, .08); outline: 2px dashed rgba(124, 58, 237, .35); outline-offset: -2px; }
+.gh-fbuilt li.cur > span { color: #6d28d9; letter-spacing: 0; }
+.gh-fbuilt li b, .gh-fdone b { color: #6d28d9; }
+.gh-fbuilt li.new { animation: ghLineIn .6s var(--gh-spring) both; background: rgba(250, 204, 21, .25); }
+@keyframes ghLineIn { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+.gh-fdone { text-align: center; }
+.gh-fdone-l { margin: 0; padding: 4px 0; font-weight: 800; line-height: 2; border-bottom: 1px dashed rgba(180, 130, 40, .35); animation: ghChipIn .45s var(--gh-out) both; }
+.gh-fdone-l:nth-of-type(2) { animation-delay: .05s; } .gh-fdone-l:nth-of-type(3) { animation-delay: .1s; } .gh-fdone-l:nth-of-type(4) { animation-delay: .15s; } .gh-fdone-l:nth-of-type(5) { animation-delay: .2s; } .gh-fdone-l:nth-of-type(6) { animation-delay: .25s; } .gh-fdone-l:nth-of-type(7) { animation-delay: .3s; } .gh-fdone-l:nth-of-type(8) { animation-delay: .35s; }
+.gh-fdone .gh-poet { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .gh-fbuilt li.new, .gh-fdone-l { animation: none; } }
 .gh-fsent { max-width: 640px; margin: 14px auto 18px; padding: 18px; border-radius: 16px; background: var(--surface-soft); border: 2px solid var(--line); font-size: 1.18rem; font-weight: 800; line-height: 2.2; }
 .gh-blank { display: inline-block; min-width: 92px; padding: 0 12px; border-bottom: 3px dashed var(--primary); color: var(--primary); }
 .gh-blank.on { border-bottom-style: solid; background: var(--primary-soft); border-radius: 10px 10px 0 0; animation: ghSlotIn .5s var(--gh-spring); }
@@ -738,8 +755,8 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 html[data-theme="night"] .gh-auto[aria-pressed="true"] { color: var(--ink); }
 .gh-bub.speaking .gh-bub-in { position: relative; border-color: var(--c, var(--primary)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--primary)) 30%, transparent), 0 8px 20px color-mix(in srgb, var(--c, var(--primary)) 25%, transparent); }
 .gh-bub.speaking .gh-bub-in b::after { content: ""; display: inline-block; width: 18px; height: 10px; margin-inline-start: 6px; vertical-align: middle;
-  background: linear-gradient(currentColor, currentColor) 0 50% / 3px 40% no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 3px 90% no-repeat, linear-gradient(currentColor, currentColor) 100% 50% / 3px 60% no-repeat; animation: ghEq .8s ease-in-out infinite alternate; }
-@keyframes ghEq { to { background-size: 3px 90%, 3px 35%, 3px 100%; } }
+  background: linear-gradient(currentColor, currentColor) 0 50% / 3px 40% no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 3px 90% no-repeat, linear-gradient(currentColor, currentColor) 100% 50% / 3px 60% no-repeat; animation: ghBubEq .8s ease-in-out infinite alternate; }
+@keyframes ghBubEq { to { background-size: 3px 90%, 3px 35%, 3px 100%; } }
 @media (max-width: 560px) { .gh-slidenav .gh-auto { order: 5; flex-basis: 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .gh-read.playing .gh-wave i, .gh-bub.speaking .gh-bub-in b::after { animation: none; } }
 
@@ -759,7 +776,6 @@ html[data-theme="night"] .gh-auto[aria-pressed="true"] { color: var(--ink); }
 .gh-mdisc > span { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4)); font-size: 18px; }
 .gh-music.playing .gh-mdisc { animation: ghSpin 3.5s linear infinite; }
 .gh-music.paused .gh-mdisc { animation: ghSpin 3.5s linear infinite paused; }
-@keyframes ghSpin { to { transform: rotate(360deg); } }
 .gh-mico { position: absolute; left: -2px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; line-height: 1;
   background: var(--primary); color: var(--on-primary); box-shadow: 0 0 0 3px var(--surface), 0 4px 10px rgba(60, 30, 120, .35); transition: transform .2s var(--gh-spring); }
 html[data-theme="night"] .gh-mico { color: #1f1538; }
