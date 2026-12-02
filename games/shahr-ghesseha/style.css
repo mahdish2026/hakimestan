@@ -794,6 +794,23 @@ html[data-theme="night"] .gh-msub { color: #fde68a; background: color-mix(in srg
 html[data-theme="night"] .gh-mparts button.now { color: #1f1538; }
 .gh-mcredit { display: block; margin-top: 4px; font-size: .76rem; line-height: 1.7; color: var(--muted); }
 .gh-mcredit::before { content: '🎼 '; }
+.gh-mai { display: inline-block; margin-inline-start: 4px; font-size: .74rem; font-weight: 800; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--primary) 14%, var(--surface)); color: var(--primary); border: 1px dashed color-mix(in srgb, var(--primary) 45%, transparent); }
+html[data-theme="night"] .gh-mai { color: #ddd6fe; }
+/* متن کامل شعرِ آهنگ (از روی کتاب) */
+.gh-lyr { margin-top: 8px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line)); }
+.gh-lyr > summary { cursor: pointer; list-style: none; padding: 6px 12px; min-height: 36px; display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: .9rem; border-radius: 14px; }
+.gh-lyr > summary::-webkit-details-marker { display: none; }
+.gh-lyr > summary::after { content: '▾'; margin-inline-start: auto; transition: transform .25s var(--gh-out); }
+.gh-lyr[open] > summary::after { transform: rotate(180deg); }
+.gh-lyr > summary small { color: var(--muted); font-weight: 700; }
+.gh-lyr > summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.gh-lyr-in { padding: 2px 12px 10px; max-height: 340px; overflow: auto; animation: ghRise .35s var(--gh-out) both; }
+.gh-lyr-by { margin: 8px 0 2px; font-size: .8rem; font-weight: 800; color: var(--gold-ink); }
+html[data-theme="night"] .gh-lyr-by { color: #fde68a; }
+.gh-lyr-b { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin: 0; padding: 4px 0; line-height: 1.95; border-bottom: 1px dashed color-mix(in srgb, var(--line) 70%, transparent); }
+.gh-lyr-b:last-child { border-bottom: 0; }
+.gh-lyr-b span:last-child { text-align: left; }
+@media (max-width: 560px) { .gh-lyr-b { grid-template-columns: 1fr; gap: 0; } .gh-lyr-b span:last-child { text-align: right; padding-inline-start: 18px; } }
 .gh-mnotes { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
 .gh-mnotes i { position: absolute; bottom: -18px; font-style: normal; font-size: 18px; color: color-mix(in srgb, var(--primary) 60%, var(--gold)); opacity: 0; }
 .gh-mnotes i:nth-child(1) { left: 12%; } .gh-mnotes i:nth-child(2) { left: 30%; font-size: 22px; } .gh-mnotes i:nth-child(3) { left: 52%; } .gh-mnotes i:nth-child(4) { left: 70%; font-size: 15px; } .gh-mnotes i:nth-child(5) { left: 88%; }

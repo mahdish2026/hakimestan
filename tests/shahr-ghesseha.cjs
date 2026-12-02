@@ -26,7 +26,7 @@ assert.equal(D.stations[0].lessonLabel, 'ستایش');
 const swSrc = read('sw.js');
 const musicRefs = [];
 Object.entries(D.music || {}).forEach(([k, m]) => {
-  assert.ok(/^real\/[a-z-]+\.mp3$/.test(m.src), k + ': music file lives in audio/real/');
+  assert.ok(m.ai ? /^suno\/[a-z-]+\.mp3$/.test(m.src) : /^real\/[a-z-]+\.mp3$/.test(m.src), k + ': real recordings live in audio/real/, AI songs in audio/suno/');
   const file = path.join(root, 'games/shahr-ghesseha/audio', m.src);
   assert.ok(fs.existsSync(file), k + ': music file exists');
   assert.ok(fs.statSync(file).size < 1.6 * 1024 * 1024, k + ': music file stays small');
@@ -34,7 +34,11 @@ Object.entries(D.music || {}).forEach(([k, m]) => {
   assert.ok(m.dur > 10, k + ': duration');
   (m.parts || []).forEach((x, i, a) => assert.ok(x.t >= 0 && x.t < m.dur && (!i || x.t > a[i - 1].t) && x.label, k + ': parts ordered inside the song'));
   const rel = 'games/shahr-ghesseha/audio/' + m.src;
-  assert.ok(new RegExp(rel.replace(/^games\/shahr-ghesseha\/audio\/real\//, '').replace(/\.mp3$/, '')).test(swSrc), k + ': service worker caches it on first play');
+  if (m.ai) {
+    assert.ok(swSrc.includes('audio\\/suno\\/[a-z-]+\\.mp3'), k + ': service worker caches AI songs on first play');
+    assert.ok(m.credit.includes('اجرای ساخته‌شده با هوش مصنوعی (Suno)'), k + ': AI song is labelled as AI');
+    assert.ok(Array.isArray(m.lyrics) && m.lyrics.length && m.lyrics.every((x) => x.by && x.lines.length && x.lines.every((l) => l.length === 2 && l[0] && l[1])), k + ': full poem text from the book');
+  } else assert.ok(new RegExp(rel.replace(/^games\/shahr-ghesseha\/audio\/real\//, '').replace(/\.mp3$/, '')).test(swSrc), k + ': service worker caches it on first play');
 });
 D.stations.forEach((s) => {
   s.story.forEach((pn, i) => pn.music && musicRefs.push([s.id + ' story ' + i, pn.music]));
@@ -54,7 +58,9 @@ D.stations.forEach((s) => s.games.forEach((g, gi) => {
   }
 }));
 musicRefs.forEach(([where, k]) => assert.ok(D.music[k], where + ': known music ' + k));
-assert.deepEqual(musicRefs.map((x) => x[0]), ['s06 story 1', 's06 game 0', 's06 game 2'], 'national anthem in the story and the fill game, «ای ایران» in its verse game');
+assert.deepEqual(musicRefs.map((x) => x[0]), ['s00 game 0', 's02 game 0', 's03 game 2', 's05 game 0', 's06 story 1', 's06 game 0', 's06 game 2', 's08 story 0', 's10 game 2', 's12 game 1', 's16 game 2', 's17 story 4', 's17 game 0'], 'national anthem in the story and the fill game, «ای ایران» in its verse game, AI songs of the classical poems where the book has them');
+assert.equal(Object.values(D.music).filter((m) => m.ai).length, 10, 'ten AI songs cover every classical poem of the book');
+assert.equal(D.music.sunoSoleiman.lyrics[0].lines.length, 16, 'سلیمان و مور: 16 beyts as in the book');
 const castIds = new Set(D.cast.map((c) => c.id));
 const TYPES = ['verse', 'tf', 'fill', 'sort', 'choose', 'order', 'match'];
 const seenTypes = new Set();

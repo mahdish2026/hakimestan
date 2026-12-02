@@ -160,6 +160,7 @@
     return true;
   }
   /* ───────── اجرای واقعی سرودها: ضبط اصلی (سرود ملّی، «ای ایران») با نوار پیشرفت، پرش به بخش‌ها و ذکر منبع ─────────
+     آهنگ‌های شعرِ کاملِ کتاب (ai: ساختهٔ هوش مصنوعی) هم همین کارت را دارند، به‌اضافهٔ «متن کامل شعر».
      جدا از صدای قصه پخش می‌شود؛ هنگام پخش، موسیقی پس‌زمینهٔ بازی ساکت می‌شود. */
   const tune = { a: null, card: null, onEnd: null };
   const mmss = (t) => { t = Math.max(0, Math.round(t || 0)); return fa(Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')); };
@@ -169,10 +170,11 @@
     return `<div class="gh-music${cls ? ' ' + cls : ''}" data-tune="${esc(k)}">
       <button type="button" class="gh-mplay" aria-pressed="false"><span class="gh-mdisc" aria-hidden="true"><span>${m.icon || '🎵'}</span></span><span class="gh-mico" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="4" height="13" rx="1.2" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.2" fill="currentColor"/></svg></span><span class="sr-only lbl">پخشِ ${esc(m.title)}</span></button>
       <div class="gh-minfo">
-        <p class="gh-mt"><b>🎶 بشنو: ${esc(m.title)}</b> <span class="gh-msub">${esc(m.sub || '')}</span></p>
+        <p class="gh-mt"><b>🎶 بشنو: ${esc(m.title)}</b> <span class="gh-msub">${esc(m.sub || '')}</span>${m.ai ? ' <span class="gh-mai">ساختهٔ هوش مصنوعی</span>' : ''}</p>
         <div class="gh-mrow"><input type="range" class="gh-mseek" min="0" max="${m.dur}" step="0.5" value="0" aria-label="جای پخشِ ${esc(m.title)}" aria-valuetext="${mmss(0)}" style="--p:0%"><span class="gh-mtime" dir="ltr" aria-hidden="true">${mmss(0)} / ${mmss(m.dur)}</span><span class="gh-meq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
         ${m.parts ? `<div class="gh-mparts" role="group" aria-label="پرش به بخش‌های سرود">${m.parts.map((x) => `<button type="button" data-t="${x.t}">${x.t ? '▶ «' + esc(x.label) + '»' : '⏮ ' + esc(x.label)} <small dir="ltr">${mmss(x.t)}</small></button>`).join('')}</div>` : ''}
         <small class="gh-mcredit">${esc(m.credit)}</small>
+        ${m.lyrics ? `<details class="gh-lyr"><summary><span aria-hidden="true">📜</span> متنِ کاملِ شعر <small>(${fa(m.lyrics.reduce((n, x) => n + x.lines.length, 0))} بیت)</small></summary><div class="gh-lyr-in">${m.lyrics.map((x) => `<div class="gh-lyr-g">${m.lyrics.length > 1 || x.by ? `<p class="gh-lyr-by">${esc(x.by)}</p>` : ''}${x.lines.map(([a, b]) => `<p class="gh-lyr-b"><span>${esc(a)}</span><span>${esc(b)}</span></p>`).join('')}</div>`).join('')}</div></details>` : ''}
       </div>
       <span class="gh-mnotes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i><i>♩</i></span>
     </div>`;
@@ -451,7 +453,7 @@
     };
     /* قصه‌گوی خودکار: اگر این تصویر سرودِ واقعی دارد، اوّل خودِ سرود پخش می‌شود و بعد گفت‌وگو ادامه می‌یابد */
     function autoStart() {
-      const card = pn.music && line === 0 ? main.querySelector('.gh-story [data-tune]') : null;
+      const card = pn.music && line === 0 && !tuneOf(pn.music)?.ai ? main.querySelector('.gh-story [data-tune]') : null; // آهنگ‌های هوش مصنوعی فقط با لمس
       if (!card) { readLine(); return; }
       const sl = slide;
       playTune(card, 0, () => { if (profile.autoRead && S === 0 && slide === sl && line === 0 && $('sRead')) later(readLine, 600); });
