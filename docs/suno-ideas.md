@@ -151,3 +151,100 @@ vocals, singing, voice, choir, humming, spoken word, English
 **مراحل در Suno:** Create ← Custom ← کلید Instrumental روشن ← Style بالا ← Exclude بالا ← Title «موسیقی لابی حکیمستان» ← Create ← از دو نسخه، نسخه‌ای که هیچ صدای آوازی ندارد ← Download ← MP3 ← تغییر نام به `lobby-bed.mp3`.
 راه دیگر (با ملودی خود سرود): منوی «⋯» روی سرود ← Get Stems (فقط در پلن‌های پولی) ← دانلود Instrumental.
 
+
+> کاربر نسخهٔ بی‌کلام را نمی‌سازد؛ `lobby-bed.mp3` را خودمان با Spleeter از سرود باکلام جدا می‌کنیم.
+
+---
+
+## ۲) بازی‌های تخته‌ای (مار و پله، مار و پلهٔ آنلاین، منچ آنلاین)
+
+### ۲الف) برندهٔ بازی — `board-win.mp3`
+
+**Style:**
+```
+Persian kids party song, celebratory and energetic, solo child vocal with kids choir and hand claps, daf, tombak, santur, bright major key, 120 bpm, clear Persian pronunciation
+```
+**Exclude:**
+```
+English lyrics, rap, autotune, sad, slow, heavy metal, distorted guitar
+```
+**Lyrics:**
+```
+[Intro]
+[Kids cheering]
+
+[Verse 1]
+تاس رو اَنداختَم، شیش اومَد
+مُهره ی مَن تُند بالا اومَد
+اَز مار گُذَشتَم، اَز پِلّه پَریدَم
+تا خونه ی آخَر، آخَر رِسیدَم
+
+[Chorus]
+بُردَم، بُردَم، هورا هورا
+دَست بِزَنید بَرای ما
+بُردَن خوبه، دوستی بِهتَر
+با هَم بازی، شادی بیشتَر
+
+[Verse 2]
+رو بِه رَفیقام می گَم با لَبخَند
+دَمِتون گَرم، بازی بود قَشَنگ
+بُرد مالِ مَن، شادی مالِ ما
+بازیِ بَعدی، باز هَم بیا
+
+[Chorus]
+بُردَم، بُردَم، هورا هورا
+دَست بِزَنید بَرای ما
+بُردَن خوبه، دوستی بِهتَر
+با هَم بازی، شادی بیشتَر
+
+[Outro]
+[Kids choir shout]
+هورا!
+
+[End]
+```
+
+### ۲ب) بازی بعدی مال توئه — `board-next.mp3`
+
+**Style:**
+```
+Persian kids encouraging song, warm and hopeful, gentle solo child vocal with soft kids choir, santur, acoustic guitar, light daf, major key, 95 bpm, clear Persian pronunciation
+```
+**Exclude:**
+```
+English lyrics, rap, autotune, sad, crying, minor key, heavy drums
+```
+**Lyrics:**
+```
+[Intro]
+
+[Verse 1]
+تاس که چَرخید، شانس با تو نَبود
+مارِ بَدجِنس تو رو پایین بُرد، زود
+اَمّا مُهِم نیست کی اَوَّل رِسید
+مُهِم اینه که دِلِت خَندید
+
+[Chorus]
+بازیِ بَعدی مالِ توئه
+غَم نَخور، فَردا روزِ توئه
+یه بار دیگه تاس رو بِنداز
+با یه لَبخَند، دوباره آغاز
+
+[Verse 2]
+هَر بار که اُفتادی، یاد گِرِفتی
+آروم آروم، تا قُلّه رَفتی
+بازی یه بَهونه ست بَرای ما
+تا دورِ هَم باشیم، شاد و با صَفا
+
+[Chorus]
+بازیِ بَعدی مالِ توئه
+غَم نَخور، فَردا روزِ توئه
+یه بار دیگه تاس رو بِنداز
+با یه لَبخَند، دوباره آغاز
+
+[Outro]
+[Soft]
+بازیِ بَعدی مالِ توئه
+
+[End]
+```
