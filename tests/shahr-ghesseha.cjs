@@ -61,7 +61,7 @@ assert.deepEqual([...seenTypes].sort(), [...TYPES].sort(), 'every game type is u
 D.cast.forEach((c) => { const svg = ART.person(c, 320, 318, 1, { mood: 'happy' }) + ART.mini([c.id], D.cast); assert.ok(!/undefined|NaN/.test(svg), 'cast ' + c.id + ' renders'); });
 // book facts that must stay exact (فارسی پنجم)
 const all = JSON.stringify(D);
-for (const fact of ['رازی', 'آریوبرزن', 'سیمرغ', 'زال', 'کاجستان', 'سلیمان', 'پروین اعتصامی', 'خواجه نصیر', '«رئیس»', 'یا صاحب الزّمان', 'دستان']) assert.ok(all.includes(fact), 'book fact present: ' + fact);
+for (const fact of ['رازی', 'آریوبرزن', 'سیمرغ', 'زال', 'کاجستان', 'سلیمان', 'پروین اعتصامی', 'خواجه نصیر', '«رئیس‌علی»', 'یا صاحب الزّمان', 'دستان']) assert.ok(all.includes(fact), 'book fact present: ' + fact);
 assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges use «تا», never an en dash');
 
 // ---- 2) full play in jsdom ---------------------------------------------------

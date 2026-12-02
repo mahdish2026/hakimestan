@@ -724,3 +724,21 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
   .gh-cover, .gh-bookl { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid-page; }
   .gh-bookst { break-inside: avoid; }
 }
+
+/* ───────── دکمهٔ «بخوان» و قصه‌گوی خودکار ───────── */
+.gh-read { display: inline-flex; align-items: center; gap: 8px; }
+.gh-wave { display: inline-flex; align-items: center; gap: 2px; height: 16px; }
+.gh-wave i { display: block; width: 3px; height: 6px; border-radius: 2px; background: currentColor; opacity: .75; transition: height .2s; }
+.gh-wave i:nth-child(2) { height: 11px; } .gh-wave i:nth-child(3) { height: 8px; } .gh-wave i:nth-child(4) { height: 12px; }
+.gh-read.playing { background: var(--primary); color: #fff; border-color: transparent; box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 22%, transparent); }
+.gh-read.playing .gh-wave i { opacity: 1; animation: ghWave .7s ease-in-out infinite alternate; }
+.gh-read.playing .gh-wave i:nth-child(2) { animation-delay: -.25s; } .gh-read.playing .gh-wave i:nth-child(3) { animation-delay: -.5s; } .gh-read.playing .gh-wave i:nth-child(4) { animation-delay: -.12s; }
+@keyframes ghWave { from { height: 3px; } to { height: 15px; } }
+.gh-auto[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 800; }
+html[data-theme="night"] .gh-auto[aria-pressed="true"] { color: var(--ink); }
+.gh-bub.speaking .gh-bub-in { position: relative; border-color: var(--c, var(--primary)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--primary)) 30%, transparent), 0 8px 20px color-mix(in srgb, var(--c, var(--primary)) 25%, transparent); }
+.gh-bub.speaking .gh-bub-in b::after { content: ""; display: inline-block; width: 18px; height: 10px; margin-inline-start: 6px; vertical-align: middle;
+  background: linear-gradient(currentColor, currentColor) 0 50% / 3px 40% no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 3px 90% no-repeat, linear-gradient(currentColor, currentColor) 100% 50% / 3px 60% no-repeat; animation: ghEq .8s ease-in-out infinite alternate; }
+@keyframes ghEq { to { background-size: 3px 90%, 3px 35%, 3px 100%; } }
+@media (max-width: 560px) { .gh-slidenav .gh-auto { order: 5; flex-basis: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .gh-read.playing .gh-wave i, .gh-bub.speaking .gh-bub-in b::after { animation: none; } }

@@ -22,7 +22,7 @@
   const nameOf = (id) => (castOf(id) || {}).name || '';
 
   /* ───────── وضعیت ───────── */
-  function blank() { return { name: '', xp: 0, sound: false, theme: 'day', p: {}, done: {}, best: 0 }; }
+  function blank() { return { name: '', xp: 0, sound: false, theme: 'day', p: {}, done: {}, best: 0, autoRead: false }; }
   function loadState() {
     const base = blank();
     try { const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); if (raw && typeof raw === 'object') Object.assign(base, raw); } catch { /* */ }
@@ -112,15 +112,53 @@
     }
   }
   function shake(el) { if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
-  function speak(text) {
+  function speak(text, onEnd) {
     try {
       if (!window.speechSynthesis) return false;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(String(text).replace(/[«»]/g, '')); u.lang = 'fa-IR'; u.rate = 0.95;
       const v = speechSynthesis.getVoices().find((x) => /^fa/i.test(x.lang)); if (!v) return false; u.voice = v;
+      if (onEnd) u.onend = onEnd;
       speechSynthesis.speak(u); return true;
     } catch { return false; }
   }
+  /* ───────── صدای قصه‌ها: فایل‌های ضبط‌شده با گوینده‌های فارسی (هر شخصیت صدای خودش) ─────────
+     audio/<ایستگاه>-<تصویر>-<جمله>.mp3 · audio/<ایستگاه>-learn.mp3 · audio/<ایستگاه>-g<بازی>-b<بیت>.mp3
+     اگر فایلی نبود، صدای فارسی مرورگر و بعد حکیم جایش را می‌گیرند. */
+  const AUDIO_DIR = 'shahr-ghesseha/audio/';
+  const voice = { a: null, key: '', btn: null };
+  function voiceBtn(b, on) {
+    if (!b || !b.isConnected) return;
+    b.classList.toggle('playing', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const l = b.querySelector('.lbl'); if (l) l.textContent = on ? 'توقف' : 'بخوان';
+  }
+  function stopVoice() {
+    if (voice.a) { voice.a.onended = voice.a.onerror = null; try { voice.a.pause(); } catch { /* */ } }
+    try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* */ }
+    voiceBtn(voice.btn, false); voice.key = ''; voice.btn = null;
+    document.querySelectorAll('.gh-bub.speaking').forEach((b) => b.classList.remove('speaking'));
+  }
+  function playClip(key, text, btn, onEnd) {
+    if (voice.key === key) { stopVoice(); return false; } // دکمهٔ «توقف»
+    stopVoice();
+    const a = voice.a || (voice.a = new Audio());
+    voice.key = key; voice.btn = btn; voiceBtn(btn, true);
+    const done = () => { if (voice.key !== key) return; voiceBtn(btn, false); voice.key = ''; voice.btn = null; document.querySelectorAll('.gh-bub.speaking').forEach((b) => b.classList.remove('speaking')); if (onEnd) onEnd(); };
+    const fallback = () => {
+      a.onended = a.onerror = null;
+      if (voice.key !== key) return;
+      if (speak(text, done)) return;
+      voiceBtn(btn, false); voice.key = ''; voice.btn = null;
+      document.querySelectorAll('.gh-bub.speaking').forEach((x) => x.classList.remove('speaking'));
+      HC()?.say(String(text).slice(0, 160), 'wise');
+      if (onEnd) later(onEnd, Math.min(9000, 1600 + String(text).length * 55)); // قصه‌گوی خودکار نایستد
+    };
+    a.onended = done; a.onerror = fallback;
+    a.src = AUDIO_DIR + key + '.mp3';
+    try { const pr = a.play(); if (pr && pr.catch) pr.catch((e) => { if (e && e.name === 'NotAllowedError' && voice.key === key) { voiceBtn(btn, false); voice.key = ''; voice.btn = null; } }); } catch { fallback(); }
+    return true;
+  }
+  const readBtn = (id, extra) => `<button type="button" class="btn-soft gh-read${extra || ''}" id="${id}" aria-pressed="false"><span class="gh-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">بخوان</span></button>`;
   const capWords = (text) => {
     const ws = String(text).split(/\s+/).filter(Boolean), step = Math.min(0.04, 1.3 / Math.max(1, ws.length));
     return `<span class="sr-only">${esc(text)}</span><span aria-hidden="true">${ws.map((w, i) => `<span class="gh-w" style="--d:${(0.12 + i * step).toFixed(3)}s">${esc(w)}</span>`).join(' ')}</span>`;
@@ -221,7 +259,7 @@
       return { done, total: 4 + s.games.length, key: s.id };
     }
   });
-  function stopAll() { timers.forEach(clearTimeout); timers = []; try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* */ } main.onkeydown = null; }
+  function stopAll() { timers.forEach(clearTimeout); timers = []; stopVoice(); main.onkeydown = null; }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function openStop(i, step) {
     L = Math.max(0, Math.min(N - 1, i));
@@ -286,7 +324,8 @@
       </div>
       <div class="row gh-slidenav no-print"><button type="button" id="sPrev" ${slide === 0 && line === 0 ? 'disabled' : ''}>→ قبلی</button>
         <div class="gh-dots" role="group" aria-label="تصویرهای قصه">${s.story.map((_, i) => `<button type="button" data-sl="${i}" aria-label="تصویر ${fa(i + 1)}" aria-current="${i === slide}"></button>`).join('')}</div>
-        <button type="button" id="sRead" class="btn-soft">🔊 بخوان</button>
+        ${readBtn('sRead')}
+        <button type="button" id="sAuto" class="btn-soft gh-auto" aria-pressed="${profile.autoRead ? 'true' : 'false'}" title="قصه خودش جمله به جمله خوانده شود و جلو برود"><span aria-hidden="true">${profile.autoRead ? '⏸' : '▶'}</span> قصه‌گوی خودکار</button>
         <button type="button" id="sNext" class="btn-primary">${lastLine && lastSlide ? 'برویم سراغ کشف ←' : lastLine ? 'تصویر بعد ←' : 'ادامهٔ گفت‌وگو ←'}</button></div>
     </section>`;
     bindHead();
@@ -296,14 +335,32 @@
     };
     talk();
     const goSlide = (k, ln) => {
-      slide = Math.max(0, Math.min(n - 1, k)); line = ln || 0;
+      stopVoice(); slide = Math.max(0, Math.min(n - 1, k)); line = ln || 0;
       if (slide > p.story - 1 && slide < n) { p.story = Math.max(p.story, slide); save(true); }
       renderStory(s); HC()?.paintFaces(main);
     };
-    $('sPrev').onclick = () => { if (line > 0) { line--; renderStory(s); HC()?.paintFaces(main); } else goSlide(slide - 1, s.story[Math.max(0, slide - 1)].say.length - 1); };
+    $('sPrev').onclick = () => { stopVoice(); if (line > 0) { line--; renderStory(s); HC()?.paintFaces(main); } else goSlide(slide - 1, s.story[Math.max(0, slide - 1)].say.length - 1); };
     main.querySelectorAll('[data-sl]').forEach((b) => (b.onclick = () => goSlide(Number(b.getAttribute('data-sl')))));
-    $('sRead').onclick = () => { const t = nameOf(pn.say[line][0]) + ': ' + pn.say[line][1]; if (!speak(t)) HC()?.say(pn.say[line][1], 'wise'); };
+    /* خواندن جملهٔ فعلی با صدای همان شخصیت؛ در حالت خودکار بعد از پایانِ صدا، قصه خودش جلو می‌رود */
+    const readLine = () => {
+      const sl = slide, ln = line, key = s.id + '-' + sl + '-' + ln;
+      const cur = main.querySelector('#chat .gh-bub.cur');
+      const started = playClip(key, s.story[sl].say[ln][1], $('sRead'), () => {
+        if (!profile.autoRead || S !== 0 || slide !== sl || line !== ln) return;
+        const endOfStory = ln >= s.story[sl].say.length - 1 && sl >= n - 1;
+        if (!endOfStory) later(() => { if (profile.autoRead && S === 0 && slide === sl && line === ln && $('sNext')) $('sNext').click(); }, 700);
+      });
+      if (started && cur) cur.classList.add('speaking');
+    };
+    $('sRead').onclick = readLine;
+    $('sAuto').onclick = () => {
+      profile.autoRead = !profile.autoRead; save(true);
+      const b = $('sAuto'); b.setAttribute('aria-pressed', profile.autoRead ? 'true' : 'false'); b.querySelector('span').textContent = profile.autoRead ? '⏸' : '▶';
+      if (profile.autoRead) { if (!voice.key) readLine(); } else stopVoice();
+    };
+    if (profile.autoRead) later(readLine, 450);
     $('sNext').onclick = () => {
+      stopVoice();
       if (line < pn.say.length - 1) {
         line++;
         const chat = $('chat');
@@ -316,6 +373,7 @@
         $('sNext').textContent = ll && lastSlide ? 'برویم سراغ کشف ←' : ll ? 'تصویر بعد ←' : 'ادامهٔ گفت‌وگو ←';
         $('sPrev').disabled = false;
         const last = chat.lastElementChild; if (last && last.scrollIntoView && !reduceMotion()) last.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        if (profile.autoRead) later(readLine, 350);
         return;
       }
       if (!lastSlide) { p.story = Math.max(p.story, slide + 1); save(true); goSlide(slide + 1); return; }
@@ -330,7 +388,7 @@
   function renderLearn(s) {
     const p = P(s), lr = s.learn, all = () => p.learn.length >= lr.points.length;
     main.innerHTML = head(s) + `<section class="card gh-learn" aria-labelledby="lnT">
-      <div class="row"><h3 id="lnT" style="margin:0">💡 ${esc(lr.title)}</h3><span class="spacer"></span><button type="button" class="btn-soft" id="lnRead">🔊 بخوان</button></div>
+      <div class="row"><h3 id="lnT" style="margin:0">💡 ${esc(lr.title)}</h3><span class="spacer"></span>${readBtn('lnRead')}</div>
       <p class="gh-ask">روی هر کارت بزن تا برگردد و نکتهٔ کتاب را کشف کنی. <span class="gh-count" id="lnCount">${fa(p.learn.length)} از ${fa(lr.points.length)}</span></p>
       <div class="gh-flips">${lr.points.map((pt, i) => `<button type="button" class="gh-flip${p.learn.includes(i) ? ' open' : ''}" data-f="${i}" style="--i:${i}" aria-expanded="${p.learn.includes(i)}">
         <span class="gh-fface front" aria-hidden="${p.learn.includes(i)}"><span class="ic" aria-hidden="true">${pt.icon}</span><b>${esc(pt.t)}</b><small>بزن تا کشف کنی ↺</small></span>
@@ -339,7 +397,7 @@
       <div class="row" style="margin-top:14px"><span class="spacer"></span><button type="button" class="btn-gold" id="lnNext" ${all() ? '' : 'hidden'}>برویم بازی کنیم ←</button></div>
     </section>`;
     bindHead();
-    $('lnRead').onclick = () => { const t = lr.title + '. ' + lr.points.map((x) => x.t + ': ' + x.d).join(' ') + ' ' + lr.note; if (!speak(t)) HC()?.say(lr.note, 'wise'); };
+    $('lnRead').onclick = () => playClip(s.id + '-learn', lr.title + '. ' + lr.points.map((x) => x.t + ': ' + x.d).join(' ') + ' ' + lr.note, $('lnRead'));
     main.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => {
       const i = Number(b.getAttribute('data-f'));
       b.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.querySelector('.front').setAttribute('aria-hidden', 'true');
@@ -403,7 +461,7 @@
         <div class="gh-m m2" id="vsLine" aria-label="مصراع دوم">${need.map((w, i) => `<span class="gh-vslot" data-vs="${i}" aria-hidden="true">${'ـ'.repeat(Math.min(4, Math.max(2, w.length - 1)))}</span>`).join('')}</div></div>
         <p class="sr-only" id="vsSr" aria-live="polite"></p>
         <div class="gh-chips gh-vchips" role="group" aria-label="واژه‌های مصراع دوم">${shuffle([...need, ...extra].map((t, i) => ({ t, i }))).map((o, j) => `<button type="button" class="gh-chip gh-vchip" style="--i:${j}" data-w="${esc(o.t)}">${esc(o.t)}</button>`).join('')}</div>
-        <div class="row gh-vtools"><button type="button" class="btn-soft" id="vsHint">💡 راهنمایی: واژهٔ بعد</button><button type="button" class="btn-soft" id="vsRead">🔊 بخوان</button></div></div>`;
+        <div class="row gh-vtools"><button type="button" class="btn-soft" id="vsHint">💡 راهنمایی: واژهٔ بعد</button>${readBtn('vsRead')}</div></div>`;
       const sr = $('vsSr');
       const put = (b) => {
         const slot = body.querySelector(`[data-vs="${k}"]`); slot.textContent = need[k]; slot.classList.add('on');
@@ -426,7 +484,7 @@
         else { wrong++; shake(b); play(false, b); tone('err'); fb('err', '✖ این واژه این‌جا نمی‌نشیند. ' + (k ? 'بعد از «' + esc(need[k - 1]) + '» چه می‌آید؟' : 'مصراع دوم با کدام واژه شروع می‌شود؟') + ' بیت را آهسته بخوان تا وزنش را بشنوی.'); }
       }));
       $('vsHint').onclick = () => { const b = [...body.querySelectorAll('[data-w]')].find((x) => !x.disabled && x.getAttribute('data-w') === need[k]); if (b) { wrong++; b.classList.remove('hint'); void b.offsetWidth; b.classList.add('hint'); } };
-      $('vsRead').onclick = () => { if (!speak(m1)) HC()?.say(m1, 'wise'); };
+      $('vsRead').onclick = () => playClip(s.id + '-g' + GI + '-b' + li, m1, $('vsRead'));
     };
     show();
   };
