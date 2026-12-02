@@ -416,7 +416,8 @@ assert.ok(/HakimPlay\.track\(\{ theme: 'safar' \}\)/.test(app), 'own progress ba
 assert.match(read('css/hakim-worlds.css'), /body\[data-world="safar"\]\s*\{[^}]*--hw-d1/);
 assert.match(read('js/hakim-worlds.js'), /safar: function \(\)/, 'safar hero scene');
 assert.match(read('js/hakim-play-motion.js'), /safar: \{ name:/, 'safar progress band');
-assert.ok(read('index.html').includes('href="games/safar-ziarati.html"'), 'lobby card');
+assert.ok(read('motaleat.html').includes('href="games/safar-ziarati.html"'), 'motaleat school card');
+assert.ok(read('index.html').includes('href="motaleat.html"'), 'lobby links the motaleat school');
 assert.ok(read('js/hakim-family.js').includes("id: 'safar-ziarati'"));
 assert.ok(read('masir-yadgiri.html').includes("href: 'games/safar-ziarati.html'"));
 assert.ok(read('sitemap.xml').includes('https://hakimistan.ir/games/safar-ziarati.html'));
