@@ -210,9 +210,9 @@
       --shadow-main: 0 12px 32px rgba(0, 0, 0, 0.6);
       --shadow-glow: 0 0 25px rgba(244, 114, 182, 0.25);
       --gradient-hero: linear-gradient(135deg, #1e1b4b 0%, #090a1a 50%, #311042 100%);
-      --gradient-accent: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+      --gradient-accent: linear-gradient(135deg, #f9a8d4 0%, #f472b6 100%);
       --gradient-purple: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
-      --btn-text-on-accent: #ffffff;
+      --btn-text-on-accent: #1f0a1a;
     }
 
     /* مقیاس فونت برای دسترس‌پذیری */
@@ -5530,7 +5530,7 @@
             : '<span class="vz-lesson-name">' + escapeHtml(title) + '</span>';
 
           const isBankCard = String(lessonKey) === '18';
-          const separatorHtml = (isBankCard && filteredLessons[filteredLessons.length - 1] == 18) ? '<div style="text-align:center; margin:18px 0 10px; padding:10px; background:var(--bg-glass); border:1px dashed var(--border-highlight); border-radius:12px; color:var(--text-secondary); font-weight:800; font-size:0.95rem;">📚 بخش پایانی کتاب — 🗂️ بانک واژگان تکمیلی<small style="display:block; margin-top:4px; font-weight:600; font-size:0.8rem; color:var(--text-muted);">بیشترِ این واژه‌ها از واژه‌نامهٔ آخر کتاب‌اند؛ چند واژهٔ عمومی و هم‌خانواده هم برای تمرین بیشتر آمده است.</small></div>' : '';
+          const separatorHtml = (isBankCard && filteredLessons[filteredLessons.length - 1] == 18) ? '<div style="text-align:center; margin:18px 0 10px; padding:10px; background:var(--bg-glass); border:1px dashed var(--border-highlight); border-radius:12px; color:var(--text-secondary); font-weight:800; font-size:0.95rem;">📚 بخش پایانی کتاب — 🗂️ بانک واژگان تکمیلی<small style="display:block; margin-top:4px; font-weight:600; font-size:0.8rem; color:var(--text-secondary);">بیشترِ این واژه‌ها از واژه‌نامهٔ آخر کتاب‌اند؛ چند واژهٔ عمومی و هم‌خانواده هم برای تمرین بیشتر آمده است.</small></div>' : '';
           let bodyHtml = '';
           if (isOpen) {
             if (pendingOpenBodies.length < 3 && filteredLessons.filter(k => openLessonsSet.has(Number(k)) || openLessonsSet.has(String(k))).length <= 3) {
