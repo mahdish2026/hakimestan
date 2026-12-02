@@ -1929,6 +1929,7 @@ const scoreEl = $('scoreEl'), flamesEl = $('flamesEl'), pfill = $('pfill'), node
 const hakimBig = $('hakimBig'), hakimMini = $('hakimMini'), qcard = $('qcard');
 
 function showScreen(name){
+  if(name !== 'result' && window.HakimEndSong) HakimEndSong.stop();
   Object.keys(screens).forEach(k => screens[k].classList.toggle('active', k === name));
   window.scrollTo({ top: 0 });
 }
@@ -2745,7 +2746,14 @@ function startGame(practice){
 function endGame(reason){
   const win = reason === 'win' || reason === 'practice';
   saveBestScore(state.score);
-  if(win){ playWin(); setHakimMood('wise'); celebrate(70); burstConfettiSafe(); }
+  if(win){
+    playWin(); setHakimMood('wise'); celebrate(70); burstConfettiSafe();
+    /* 🎵 آهنگ «از پنج وادی گذشتم» پس از صدای پیروزی */
+    clearTimeout(endGame._song);
+    endGame._song = setTimeout(() => {
+      if(window.HakimEndSong && screens.result.classList.contains('active')) HakimEndSong.play('questWin', { bg: musicEl });
+    }, 1400);
+  }
   else { setHakimMood('sad'); }
   clearProgress();
   showScreen('result');
@@ -3450,6 +3458,7 @@ renderHome();
 });
 </script>
 <script src="../back-to-lobby.js"></script>
+<script src="end-song.js" defer></script>
 <!-- 📊 ردیاب بازدید حکیمستان -->
 <script>
 (function(){

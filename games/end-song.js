@@ -2,8 +2,9 @@
    🎵 آهنگ پایان بازی‌های تخته‌ای (مار و پله، مار و پلهٔ آنلاین، منچ آنلاین)
    - win  → «بردم هورا»  (audio/suno/board-win.mp3)
    - next → «بازی بعدی مال توئه» (audio/suno/board-next.mp3)
+   - questWin → «از پنج وادی گذشتم» (audio/suno/quest-win.mp3) — وادی‌های حکیم
    ساخته‌شده با هوش مصنوعی (Suno) · متن: حکیمستان
-   API:  HakimEndSong.play('win'|'next', { bg: <audio> })
+   API:  HakimEndSong.play('win'|'next'|'questWin', { bg: <audio> })
          HakimEndSong.stop()
    ============================================================ */
 (function () {
@@ -16,7 +17,8 @@
   })();
   var SONGS = {
     win:  { src: BASE + 'audio/suno/board-win.mp3',  title: 'بردم، هورا!' },
-    next: { src: BASE + 'audio/suno/board-next.mp3', title: 'بازی بعدی مال توئه' }
+    next: { src: BASE + 'audio/suno/board-next.mp3', title: 'بازی بعدی مال توئه' },
+    questWin: { src: BASE + 'audio/suno/quest-win.mp3', title: 'از پنج وادی گذشتم' }
   };
   /* یک wav کوتاهِ بی‌صدا برای «باز کردن قفل» پخش در iOS با اولین لمس */
   var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
@@ -53,6 +55,7 @@
       'transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .3s;opacity:0}' +
       '.hes-pill.in{transform:translate(-50%,0);opacity:1}' +
       '.hes-pill.next{background:linear-gradient(135deg,#0ea5a4,#2563eb 60%,#7c3aed)}' +
+      '.hes-pill.questWin{background:linear-gradient(135deg,#b45309,#7c2d12 50%,#4c1d95)}' +
       '.hes-eq{display:flex;align-items:flex-end;gap:2px;height:18px;width:20px;flex:none}' +
       '.hes-eq i{display:block;width:4px;border-radius:2px;background:#fff;height:30%;animation:hesEq .9s ease-in-out infinite}' +
       '.hes-eq i:nth-child(2){animation-delay:-.3s}.hes-eq i:nth-child(3){animation-delay:-.6s}.hes-eq i:nth-child(4){animation-delay:-.45s}' +
@@ -78,7 +81,7 @@
     css();
     removePill(true);
     pill = document.createElement('div');
-    pill.className = 'hes-pill' + (kind === 'next' ? ' next' : '');
+    pill.className = 'hes-pill' + (kind === 'win' ? '' : ' ' + kind);
     pill.setAttribute('role', 'region');
     pill.setAttribute('aria-label', 'آهنگ پایان بازی');
     pill.innerHTML =
