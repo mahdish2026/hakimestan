@@ -2688,6 +2688,7 @@ function nextStep(fromPlay){
   const L = LANDS[st.land];
   const full = LANDS.every((_,k)=>landDone(k));
   SFX.fanfare(); confetti();
+  try{ if(window.HakimEndSong) HakimEndSong.end(); }catch(e){} /* 🎵 آهنگ پایان بازی */
   if(full){
     hkSay('آفرین قهرمان! همهٔ سرزمین‌ها را فتح کردی. گواهی‌نامه‌ات آماده است.', 'excited');
     openCeleb(L.icon+' قله فتح شد!', 'همهٔ ۵ سرزمین نسبتستان مال توست. گواهی‌نامهٔ قهرمانی آماده است!', ()=>{ showCert(); });
@@ -2973,5 +2974,6 @@ hkSay('سلام! من حکیمم. اسمت را بنویس تا با هم وار
 <!-- حرکت نقشهٔ یادگیری (مسافر هم‌موضوع با بازی) -->
 <script src="../js/hakim-map-motion.js"></script>
 <script>window.HakimMapMotion && HakimMapMotion.watch({ key: 'nesbat', container: '#lands', item: '.land', done: function (n) { return n.classList.contains('done'); }, current: function (n) { return n.classList.contains('current'); }, theme: 'balloon', tag: 'بالن نسبت' });</script>
+<script src="end-song.js" defer></script>
 </body>
 </html>

@@ -322,7 +322,7 @@
     const w = W(); if (!w) return;
     const allDone = D.lessons.every((l) => lessonDone(l) === actsOf(l).length);
     const ni = D.lessons.findIndex((l) => lessonDone(l) < actsOf(l).length);
-    setTimeout(() => w.celebrate({
+    setTimeout(() => w.celebrate({ song: false, /* بدون موسیقی برای قرآن */
       key: GAME_ID + ':L' + les.n, word: 'باغچه', title: 'درس ' + fa(les.n) + ': ' + les.title, stars: st, badge: 'گل ' + D.rules[les.rule].name, isFinal: allDone,
       text: allDone ? 'همهٔ دوازده باغچهٔ چهارباغ گل داد! گواهی‌نامه‌ات آماده است.' : 'باغچهٔ این درس گل داد 🌸 یادت نرود آیه‌ها را برای خانواده‌ات هم بخوانی.',
       onNext: ni > -1 ? () => openLesson(ni) : null, nextLabel: ni > -1 ? 'باغچهٔ بعدی ←' : '', onMap: renderHome, onCert: renderCertificate, reviewLabel: 'ماندن در همین درس'

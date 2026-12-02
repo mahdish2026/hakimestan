@@ -2754,7 +2754,14 @@ function endGame(reason){
       if(window.HakimEndSong && screens.result.classList.contains('active')) HakimEndSong.play('questWin', { bg: musicEl });
     }, 1400);
   }
-  else { setHakimMood('sad'); }
+  else {
+    setHakimMood('sad');
+    /* 🎵 «یه چراغ دیگه روشن شد» — بُردی، نَبُردی، غُصّه نَداره */
+    clearTimeout(endGame._song);
+    endGame._song = setTimeout(() => {
+      if(window.HakimEndSong && screens.result.classList.contains('active')) HakimEndSong.play('end', { bg: musicEl });
+    }, 900);
+  }
   clearProgress();
   showScreen('result');
   renderResult(reason);

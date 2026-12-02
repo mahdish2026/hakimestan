@@ -2522,6 +2522,7 @@
       playChime('complete');
       renderSuccess(stars);
       confetti();
+      try{ if(window.HakimEndSong) HakimEndSong.end(); }catch(e){} /* 🎵 آهنگ پایان بازی */
     }
     function renderLedger(){return `<ul class="ledger-list">${LEVELS.map((level,i)=>`<li class="ledger-row ${state.completed[i]?'done':''}"><span class="ledger-check">${state.completed[i]?'✓':'○'}</span><span class="ledger-name">${fa(i+1)}. ${esc(level.short)}</span>${state.completed[i]?`<span class="ledger-stars">${'⭐'.repeat(state.bestStars[i])}</span>`:''}</li>`).join('')}</ul>`;}
     function renderSuccess(stars){
@@ -2579,5 +2580,6 @@
 <!-- حرکت نقشهٔ یادگیری (مسافر هم‌موضوع با بازی) -->
 <script src="../js/hakim-map-motion.js"></script>
 <script>window.HakimMapMotion && HakimMapMotion.watch({ key: 'fasl2', container: '.level-grid', item: '.level-card', done: function (n) { return n.classList.contains('done'); }, current: function (n) { return n.classList.contains('recommended'); }, theme: 'fraction', tag: 'چرخ کسری اینجاست!' });</script>
+<script src="end-song.js" defer></script>
 </body>
 </html>

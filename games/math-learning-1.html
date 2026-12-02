@@ -1588,6 +1588,7 @@ function sendResultsToPanel(gameId, score, stars, level, duration, details = {})
 function levelComplete(){
   const idx = G.levelIdx;
   SFX.level(); confetti(90);
+  try{ if(window.HakimEndSong) HakimEndSong.end(); }catch(e){} /* 🎵 آهنگ پایان بازی */
   saved.stars[idx] = Math.max(saved.stars[idx] || 0, G.levelStarsEarned);
   saved.perfect[idx] = saved.perfect[idx] || G.levelMistakes === 0;
   saved.next = Math.max(saved.next, Math.min(idx + 2, 5));
@@ -1866,5 +1867,6 @@ init();
 <script>window.HakimPlay&&HakimPlay.track({ theme: 'hammer', screen: '#game', before: '#dots', progress: function () { return G.probs && G.probs.length ? { done: G.pi, total: G.probs.length, key: G.mode + G.levelIdx + ':' + G.levelStartTime } : null; } });</script>
 <script src="../js/hakim-map-motion.js"></script>
 <script>window.HakimMapMotion && HakimMapMotion.watch({ key: 'learning1', container: '#levelGrid', item: '.lv-card', done: function (n) { var s = n.querySelector('.st'); return !!s && s.textContent.indexOf('هنوز') < 0; }, theme: 'hammer', tag: 'چکش تقسیم' });</script>
+<script src="end-song.js" defer></script>
 </body>
 </html>

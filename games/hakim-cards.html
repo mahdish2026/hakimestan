@@ -1197,6 +1197,7 @@ function endGame(){
   if(praiseInterval){clearInterval(praiseInterval);praiseInterval=null;}
   state.gameOver=true; state.running=false; state.paused=false;
   playWin(); vibrate([20,40,20,40,90]); celebrate();
+  try{ if(window.HakimEndSong) HakimEndSong.end(); }catch(e){} /* 🎵 آهنگ پایان بازی */
   renderResult(); showScreen('screen-result'); hakimReact('win');
   document.getElementById('toast').classList.remove('show');
   announce('تمام جفت‌ها پیدا شدند.');
@@ -1711,5 +1712,6 @@ loadServerQuestions(function(){
 <script src="../js/hakim-a11y.js" defer></script>
 <script src="../js/hakim-sw-register.js" defer></script>
 <!-- hakim-core:end -->
+<script src="end-song.js" defer></script>
 </body>
 </html>
