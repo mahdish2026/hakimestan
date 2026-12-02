@@ -2579,9 +2579,11 @@ function onFinished(){
   room.endAt = room.endAt || Date.now();
   const wIdx = (room.winner != null && room.players[room.winner]) ? room.winner : -1;
   const w = wIdx >= 0 ? room.players[wIdx] : null;
-  const iWon = wIdx === room.myIndex;
+  const iWon = wIdx >= 0 && wIdx === room.myIndex;
 
   showScreen('screen-result');
+  /* 🎵 برنده «بردم هورا» و بقیه «بازی بعدی مال توئه» */
+  if(wIdx >= 0 && window.HakimEndSong) HakimEndSong.play(iWon ? 'win' : 'next', { bg: musicEl });
   $('trophy').innerHTML = TROPHY_SVG;
   $('winName').textContent = iWon ? 'تو برنده شدی!' : (w ? (w.name + ' برنده شد!') : 'بازی تمام شد');
   $('winSub').textContent = iWon ? 'عالی بود! هر چهار مهره‌ات به حوضِ خانه رسید.' :
@@ -2677,6 +2679,7 @@ function sendMyResult(wIdx, wName){
 /* ۱۹) ناوبری صفحه‌ها                                                  */
 /* ------------------------------------------------------------------ */
 function showScreen(name){
+  if(name !== 'screen-result' && window.HakimEndSong) HakimEndSong.stop();
   ['screen-home','screen-wait','screen-game','screen-result'].forEach(id =>
     $(id).classList.toggle('active', id === name));
   const inRoom = (name === 'screen-wait' || name === 'screen-game');
@@ -3089,5 +3092,6 @@ console.log('سرور:', API_URL);
 <script src="../js/hakim-a11y.js" defer></script>
 <script src="../js/hakim-sw-register.js" defer></script>
 <!-- hakim-core:end -->
+<script src="end-song.js" defer></script>
 </body>
 </html>
