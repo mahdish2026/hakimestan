@@ -132,7 +132,8 @@
     b.classList.toggle('playing', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     const l = b.querySelector('.lbl'); if (l) l.textContent = on ? 'توقف' : 'بخوان';
   }
-  function stopVoice() {
+  function stopVoice() { stopTune(); hushVoice(); }
+  function hushVoice() {
     if (voice.a) { voice.a.onended = voice.a.onerror = null; try { voice.a.pause(); } catch { /* */ } }
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* */ }
     voiceBtn(voice.btn, false); voice.key = ''; voice.btn = null;
@@ -157,6 +158,88 @@
     a.src = AUDIO_DIR + key + '.mp3';
     try { const pr = a.play(); if (pr && pr.catch) pr.catch((e) => { if (e && e.name === 'NotAllowedError' && voice.key === key) { voiceBtn(btn, false); voice.key = ''; voice.btn = null; } }); } catch { fallback(); }
     return true;
+  }
+  /* ───────── اجرای واقعی سرودها: ضبط اصلی (سرود ملّی، «ای ایران») با نوار پیشرفت، پرش به بخش‌ها و ذکر منبع ─────────
+     جدا از صدای قصه پخش می‌شود؛ هنگام پخش، موسیقی پس‌زمینهٔ بازی ساکت می‌شود. */
+  const tune = { a: null, card: null, onEnd: null };
+  const mmss = (t) => { t = Math.max(0, Math.round(t || 0)); return fa(Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')); };
+  const tuneOf = (k) => (k && D.music && D.music[k]) || null;
+  function musicCard(k, cls) {
+    const m = tuneOf(k); if (!m) return '';
+    return `<div class="gh-music${cls ? ' ' + cls : ''}" data-tune="${esc(k)}">
+      <button type="button" class="gh-mplay" aria-pressed="false"><span class="gh-mdisc" aria-hidden="true"><span>${m.icon || '🎵'}</span></span><span class="gh-mico" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="4" height="13" rx="1.2" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.2" fill="currentColor"/></svg></span><span class="sr-only lbl">پخشِ ${esc(m.title)}</span></button>
+      <div class="gh-minfo">
+        <p class="gh-mt"><b>🎶 بشنو: ${esc(m.title)}</b> <span class="gh-msub">${esc(m.sub || '')}</span></p>
+        <div class="gh-mrow"><input type="range" class="gh-mseek" min="0" max="${m.dur}" step="0.5" value="0" aria-label="جای پخشِ ${esc(m.title)}" aria-valuetext="${mmss(0)}" style="--p:0%"><span class="gh-mtime" dir="ltr" aria-hidden="true">${mmss(0)} / ${mmss(m.dur)}</span><span class="gh-meq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+        ${m.parts ? `<div class="gh-mparts" role="group" aria-label="پرش به بخش‌های سرود">${m.parts.map((x) => `<button type="button" data-t="${x.t}">${x.t ? '▶ «' + esc(x.label) + '»' : '⏮ ' + esc(x.label)} <small dir="ltr">${mmss(x.t)}</small></button>`).join('')}</div>` : ''}
+        <small class="gh-mcredit">${esc(m.credit)}</small>
+      </div>
+      <span class="gh-mnotes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i><i>♩</i></span>
+    </div>`;
+  }
+  function paintTune(card, t) {
+    const m = tuneOf(card.getAttribute('data-tune')); if (!m) return;
+    const seek = card.querySelector('.gh-mseek'), tm = card.querySelector('.gh-mtime');
+    if (seek && !card.classList.contains('dragging')) seek.value = String(t);
+    if (seek) { seek.style.setProperty('--p', Math.min(100, (t / m.dur) * 100).toFixed(2) + '%'); seek.setAttribute('aria-valuetext', mmss(t)); }
+    if (tm) tm.textContent = mmss(t) + ' / ' + mmss(m.dur);
+    const bs = [...card.querySelectorAll('.gh-mparts [data-t]')];
+    let cur = -1; bs.forEach((b, i) => { if (t + 0.25 >= Number(b.getAttribute('data-t'))) cur = i; });
+    bs.forEach((b, i) => b.classList.toggle('now', i === cur && card.classList.contains('playing')));
+  }
+  function tuneUi(card, state) {
+    if (!card) return;
+    card.classList.toggle('playing', state === 'play'); card.classList.toggle('paused', state === 'pause');
+    const b = card.querySelector('.gh-mplay'), m = tuneOf(card.getAttribute('data-tune'));
+    if (b) { b.setAttribute('aria-pressed', state === 'play' ? 'true' : 'false'); b.querySelector('.lbl').textContent = (state === 'play' ? 'مکثِ ' : 'پخشِ ') + (m ? m.title : ''); }
+    paintTune(card, tune.a && tune.card === card ? tune.a.currentTime : Number(card.dataset.at || 0));
+  }
+  function stopTune() {
+    const a = tune.a, card = tune.card;
+    if (!a || !card) return;
+    a.onended = a.onerror = a.ontimeupdate = null;
+    try { card.dataset.at = String(a.currentTime || 0); a.pause(); } catch { /* */ }
+    tune.card = null; tune.onEnd = null;
+    tuneUi(card, 'stop');
+    HC()?.duckMusic?.(false);
+  }
+  function pauseTune() {
+    if (!tune.a || !tune.card) return;
+    try { tune.a.pause(); } catch { /* */ }
+    tuneUi(tune.card, 'pause'); HC()?.duckMusic?.(false);
+  }
+  function playTune(card, from, onEnd) {
+    const m = tuneOf(card && card.getAttribute('data-tune')); if (!m) return false;
+    const same = tune.card === card && tune.a;
+    hushVoice();
+    if (!same) stopTune();
+    const a = tune.a || (tune.a = new Audio());
+    if (!same) { a.preload = 'auto'; a.src = AUDIO_DIR + m.src; tune.card = card; tune.onEnd = null; if (from == null && card.dataset.at) from = Number(card.dataset.at); }
+    if (onEnd !== undefined) tune.onEnd = onEnd;
+    if (from != null) {
+      const go = () => { try { a.currentTime = Math.max(0, Math.min(m.dur - 0.5, from)); } catch { /* */ } paintTune(card, a.currentTime); };
+      if (a.readyState >= 1) go(); else a.addEventListener('loadedmetadata', go, { once: true });
+    }
+    a.ontimeupdate = () => { if (tune.card === card) paintTune(card, a.currentTime); };
+    a.onended = () => { const cb = tune.onEnd; card.dataset.at = '0'; stopTune(); paintTune(card, 0); if (cb) cb(); };
+    a.onerror = () => { stopTune(); HC()?.say('فایل این سرود باز نشد؛ اتصال اینترنت را بررسی کن.', 'wise'); };
+    tuneUi(card, 'play'); HC()?.duckMusic?.(true);
+    try { const pr = a.play(); if (pr && pr.catch) pr.catch(() => { if (tune.card === card) pauseTune(); }); } catch { pauseTune(); }
+    return true;
+  }
+  function bindTunes(root) {
+    root.querySelectorAll('[data-tune]').forEach((card) => {
+      const seek = card.querySelector('.gh-mseek');
+      card.querySelector('.gh-mplay').onclick = () => { if (tune.card === card && tune.a && !tune.a.paused) pauseTune(); else playTune(card); };
+      seek.onpointerdown = () => card.classList.add('dragging');
+      seek.onpointerup = seek.onpointercancel = seek.onblur = () => card.classList.remove('dragging');
+      seek.oninput = () => {
+        const v = Number(seek.value);
+        if (tune.card === card && tune.a) { try { tune.a.currentTime = v; } catch { /* */ } } else card.dataset.at = String(v);
+        paintTune(card, v);
+      };
+      card.querySelectorAll('.gh-mparts [data-t]').forEach((b) => (b.onclick = () => playTune(card, Number(b.getAttribute('data-t')))));
+    });
   }
   const readBtn = (id, extra) => `<button type="button" class="btn-soft gh-read${extra || ''}" id="${id}" aria-pressed="false"><span class="gh-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">بخوان</span></button>`;
   const capWords = (text) => {
@@ -322,13 +405,14 @@
         <figure class="gh-slide"><div class="gh-art" id="stArt">${ART.panel(pn, D.cast, 'تصویر ' + fa(slide + 1) + ' قصه')}</div></figure>
         <div class="gh-chat" id="chat" aria-live="polite">${pn.say.slice(0, line + 1).map((_, k) => bubble(pn, k, k === line)).join('')}</div>
       </div>
+      ${pn.music ? `<div class="gh-mwrap">${musicCard(pn.music, 'in-story')}</div>` : ''}
       <div class="row gh-slidenav no-print"><button type="button" id="sPrev" ${slide === 0 && line === 0 ? 'disabled' : ''}>→ قبلی</button>
         <div class="gh-dots" role="group" aria-label="تصویرهای قصه">${s.story.map((_, i) => `<button type="button" data-sl="${i}" aria-label="تصویر ${fa(i + 1)}" aria-current="${i === slide}"></button>`).join('')}</div>
         ${readBtn('sRead')}
         <button type="button" id="sAuto" class="btn-soft gh-auto" aria-pressed="${profile.autoRead ? 'true' : 'false'}" title="قصه خودش جمله به جمله خوانده شود و جلو برود"><span aria-hidden="true">${profile.autoRead ? '⏸' : '▶'}</span> قصه‌گوی خودکار</button>
         <button type="button" id="sNext" class="btn-primary">${lastLine && lastSlide ? 'برویم سراغ کشف ←' : lastLine ? 'تصویر بعد ←' : 'ادامهٔ گفت‌وگو ←'}</button></div>
     </section>`;
-    bindHead();
+    bindHead(); bindTunes(main);
     const talk = () => {
       const id = pn.say[line][0];
       main.querySelectorAll('#stArt .gh-person').forEach((g) => g.classList.toggle('talking', g.getAttribute('data-id') === id));
@@ -356,11 +440,18 @@
     $('sAuto').onclick = () => {
       profile.autoRead = !profile.autoRead; save(true);
       const b = $('sAuto'); b.setAttribute('aria-pressed', profile.autoRead ? 'true' : 'false'); b.querySelector('span').textContent = profile.autoRead ? '⏸' : '▶';
-      if (profile.autoRead) { if (!voice.key) readLine(); } else stopVoice();
+      if (profile.autoRead) { if (!voice.key && !(tune.card && tune.a && !tune.a.paused)) autoStart(); } else stopVoice();
     };
-    if (profile.autoRead) later(readLine, 450);
+    /* قصه‌گوی خودکار: اگر این تصویر سرودِ واقعی دارد، اوّل خودِ سرود پخش می‌شود و بعد گفت‌وگو ادامه می‌یابد */
+    function autoStart() {
+      const card = pn.music && line === 0 ? main.querySelector('.gh-story [data-tune]') : null;
+      if (!card) { readLine(); return; }
+      const sl = slide;
+      playTune(card, 0, () => { if (profile.autoRead && S === 0 && slide === sl && line === 0 && $('sRead')) later(readLine, 600); });
+    }
+    if (profile.autoRead) later(autoStart, 450);
     $('sNext').onclick = () => {
-      stopVoice();
+      if (line < pn.say.length - 1) hushVoice(); else stopVoice(); // سرودِ در حال پخش تا آخر همین تصویر ادامه دارد
       if (line < pn.say.length - 1) {
         line++;
         const chat = $('chat');
@@ -414,16 +505,18 @@
   /* ───────── ۳) بازی‌ها ───────── */
   const GAME_ICON = { verse: '📜', tf: '✅', fill: '✏️', sort: '🗂️', choose: '💬', order: '🔢', match: '🔗' };
   function renderGames(s) {
+    stopTune();
     const p = P(s), g = s.games[GI];
     main.innerHTML = head(s) + `<section class="card gh-game" aria-labelledby="gmT">
       <div class="gh-tabs" role="group" aria-label="بازی‌های این ایستگاه">${s.games.map((x, i) => `<button type="button" data-g="${i}" aria-current="${i === GI}" class="${p.games[i] ? 'done' : ''}">${GAME_ICON[x.type] || '🎮'} ${esc(x.title)}${p.games[i] ? ' ✓' : ''}</button>`).join('')}</div>
       <h3 id="gmT" class="gh-gtitle">${GAME_ICON[g.type] || '🎮'} ${esc(g.title)}</h3>
       <p class="gh-ask">${esc(g.ask)}</p>
+      ${g.music ? musicCard(g.music, 'in-game') : ''}
       <div id="gameBody" class="gh-gbody gh-t-${g.type}"></div>
       ${fbHtml()}
       <div class="row" style="margin-top:14px"><span class="spacer"></span><button type="button" class="btn-gold" id="gmNext" hidden></button></div>
     </section>`;
-    bindHead();
+    bindHead(); bindTunes(main);
     main.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { GI = Number(b.getAttribute('data-g')); renderGames(s); HC()?.paintFaces(main); }));
     const body = $('gameBody');
     const complete = (r, summary) => {

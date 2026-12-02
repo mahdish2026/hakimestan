@@ -22,6 +22,26 @@ assert.deepEqual(D.chapters.map((l) => l.n), [1, 2, 3, 4, 5, 6]);
 assert.equal(D.stations.length, 18, 'eighteen stations: ستایش and 17 lessons');
 assert.deepEqual(D.stations.map((s) => s.ch), [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 6, 6], 'stations follow the book chapters');
 assert.equal(D.stations[0].lessonLabel, 'ستایش');
+// اجرای واقعی سرودها: هر سرود فایل خودش، منبع و (در صورت وجود) زمان بخش‌ها را دارد و فقط از قصه/بازی همان درس صدا زده می‌شود
+const swSrc = read('sw.js');
+const musicRefs = [];
+Object.entries(D.music || {}).forEach(([k, m]) => {
+  assert.ok(/^real\/[a-z-]+\.mp3$/.test(m.src), k + ': music file lives in audio/real/');
+  const file = path.join(root, 'games/shahr-ghesseha/audio', m.src);
+  assert.ok(fs.existsSync(file), k + ': music file exists');
+  assert.ok(fs.statSync(file).size < 1.6 * 1024 * 1024, k + ': music file stays small');
+  assert.ok(m.title && m.credit && m.credit.includes('منبع'), k + ': title and credit with source');
+  assert.ok(m.dur > 10, k + ': duration');
+  (m.parts || []).forEach((x, i, a) => assert.ok(x.t >= 0 && x.t < m.dur && (!i || x.t > a[i - 1].t) && x.label, k + ': parts ordered inside the song'));
+  const rel = 'games/shahr-ghesseha/audio/' + m.src;
+  assert.ok(new RegExp(rel.replace(/^games\/shahr-ghesseha\/audio\/real\//, '').replace(/\.mp3$/, '')).test(swSrc), k + ': service worker caches it on first play');
+});
+D.stations.forEach((s) => {
+  s.story.forEach((pn, i) => pn.music && musicRefs.push([s.id + ' story ' + i, pn.music]));
+  s.games.forEach((g, i) => g.music && musicRefs.push([s.id + ' game ' + i, g.music]));
+});
+musicRefs.forEach(([where, k]) => assert.ok(D.music[k], where + ': known music ' + k));
+assert.deepEqual(musicRefs.map((x) => x[0]), ['s06 story 1', 's06 game 0', 's06 game 2'], 'national anthem in the story and the fill game, «ای ایران» in its verse game');
 const castIds = new Set(D.cast.map((c) => c.id));
 const TYPES = ['verse', 'tf', 'fill', 'sort', 'choose', 'order', 'match'];
 const seenTypes = new Set();
@@ -108,6 +128,9 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
       await click(q(`[data-g="${gi}"]`));
       const body = q('#gameBody');
       assert.ok(body.classList.contains('gh-t-' + g.type));
+      const mc = q('.gh-game [data-tune]');
+      assert.equal(mc ? mc.getAttribute('data-tune') : null, g.music || null, s.id + ' game ' + gi + ': real-recording card only where the book has a song');
+      if (mc) assert.ok(mc.querySelector('.gh-mplay') && mc.querySelector('.gh-mseek') && mc.querySelector('.gh-mcredit').textContent.includes('منبع'), 'music card: play, seek and credit');
       if (g.type === 'verse') for (let li = 0; li < g.lines.length; li++) {
         const need = words(g.lines[li][1]);
         const wrong = qa('#gameBody [data-w]').find((b) => b.dataset.w !== need[0]);
