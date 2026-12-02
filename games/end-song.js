@@ -1,10 +1,12 @@
 /* ============================================================
-   🎵 آهنگ پایان بازی‌های تخته‌ای (مار و پله، مار و پلهٔ آنلاین، منچ آنلاین)
-   - win  → «بردم هورا»  (audio/suno/board-win.mp3)
+   🎵 آهنگ‌های پایان بازی حکیمستان
+   - end  → «یه چراغ دیگه روشن شد» (audio/suno/game-end.mp3) — آهنگ مشترک پایان همهٔ بازی‌ها
+            (برنده و بازنده؛ از طریق HakimWorlds.celebrate و صفحهٔ نتیجهٔ هر بازی)
+   - win  → «بردم هورا»  (audio/suno/board-win.mp3) — بازی‌های تخته‌ای
    - next → «بازی بعدی مال توئه» (audio/suno/board-next.mp3)
    - questWin → «از پنج وادی گذشتم» (audio/suno/quest-win.mp3) — وادی‌های حکیم
    ساخته‌شده با هوش مصنوعی (Suno) · متن: حکیمستان
-   API:  HakimEndSong.play('win'|'next'|'questWin', { bg: <audio> })
+   API:  HakimEndSong.play('end'|'win'|'next'|'questWin', { bg: <audio>, delay: ms })
          HakimEndSong.stop()
    ============================================================ */
 (function () {
@@ -16,6 +18,7 @@
     return s ? s.replace(/[^/]*$/, '') : '';
   })();
   var SONGS = {
+    end:  { src: BASE + 'audio/suno/game-end.mp3',   title: 'یه چراغ دیگه روشن شد' },
     win:  { src: BASE + 'audio/suno/board-win.mp3',  title: 'بردم، هورا!' },
     next: { src: BASE + 'audio/suno/board-next.mp3', title: 'بازی بعدی مال توئه' },
     questWin: { src: BASE + 'audio/suno/quest-win.mp3', title: 'از پنج وادی گذشتم' }
@@ -26,7 +29,7 @@
   var audio = new Audio();
   audio.preload = 'none';
   audio.volume = 0.8;
-  var unlocked = false, current = null, bgEl = null, bgWasPlaying = false, pill = null;
+  var unlocked = false, current = null, bgEl = null, pill = null;
 
   function unlock() {
     if (unlocked) return;
@@ -55,6 +58,7 @@
       'transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .3s;opacity:0}' +
       '.hes-pill.in{transform:translate(-50%,0);opacity:1}' +
       '.hes-pill.next{background:linear-gradient(135deg,#0ea5a4,#2563eb 60%,#7c3aed)}' +
+      '.hes-pill.end{background:linear-gradient(135deg,#0f766e,#1d4ed8 55%,#7c3aed)}' +
       '.hes-pill.questWin{background:linear-gradient(135deg,#b45309,#7c2d12 50%,#4c1d95)}' +
       '.hes-eq{display:flex;align-items:flex-end;gap:2px;height:18px;width:20px;flex:none}' +
       '.hes-eq i{display:block;width:4px;border-radius:2px;background:#fff;height:30%;animation:hesEq .9s ease-in-out infinite}' +
@@ -94,8 +98,13 @@
       if (audio.paused) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
       else audio.pause();
     });
-    pill.querySelector('.hes-x').addEventListener('click', function () { stop(); });
+    pill.querySelector('.hes-x').addEventListener('click', function () { close(); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (pill) pill.classList.add('in'); }); });
+    relayout(560);
+  }
+  /* دکمهٔ دسترس‌پذیری (♿) و دیگر دکمه‌های شناور خودشان را از سر راه نوار کنار بکشند */
+  function relayout(ms) {
+    setTimeout(function () { try { window.dispatchEvent(new CustomEvent('hakim:relayout')); } catch (e) {} }, ms || 0);
   }
   function syncPill() {
     if (!pill) return;
@@ -103,18 +112,83 @@
     pill.classList.toggle('paused', paused);
     var b = pill.querySelector('.hes-pp');
     b.innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
-    b.setAttribute('aria-label', paused ? (audio.ended ? 'پخش دوباره' : 'ادامهٔ آهنگ') : 'توقف آهنگ');
+    b.setAttribute('aria-label', paused ? (audio.ended ? 'پخش دوباره' : (audio.currentTime > 0 ? 'ادامهٔ آهنگ' : 'پخش آهنگ')) : 'توقف آهنگ');
   }
   function removePill(now) {
     var el = pill; pill = null;
     if (!el) return;
-    if (now) { el.remove(); return; }
+    if (now) { el.remove(); relayout(0); return; }
     el.classList.remove('in');
-    setTimeout(function () { el.remove(); }, 450);
+    setTimeout(function () { el.remove(); relayout(0); }, 450);
   }
 
+  /* ───── موسیقی پس‌زمینه و صدای دیگر بازی ─────
+     - هر صدای «loop» (موسیقی پس‌زمینهٔ بازی) که در حال پخش باشد، هنگام آهنگ متوقف و بعد دوباره پخش می‌شود.
+     - اگر بازی در حین آهنگ موسیقی پس‌زمینه را دوباره روشن کند، تا پایان آهنگ صبر می‌کند.
+     - گفتار و صداهای کوتاه (غیر loop) آهنگ را قطع نمی‌کنند؛ فقط صدای آهنگ را موقتاً کم می‌کنند. */
+  var VOL = 0.8, DUCK = 0.16;
+  var held = [];               /* موسیقی‌های پس‌زمینه‌ای که برای آهنگ مکث کرده‌اند */
+  var others = [];             /* همهٔ عنصرهای صوتی/تصویری دیگر صفحه که play شده‌اند */
+  var sayTimer = 0;
+  function songOn() { return !!current && !audio.paused; }
+  function hold(el) { if (el && held.indexOf(el) < 0) held.push(el); }
+  function holdLoops() {
+    if (bgEl && !bgEl.paused) { hold(bgEl); bgEl.pause(); }
+    others.forEach(function (el) { if (el.loop && !el.paused) { hold(el); el.pause(); } });
+  }
+  function resumeBg() {
+    var list = held; held = [];
+    list.forEach(function (el) { try { var p = el.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} });
+  }
+  function talking() {
+    if (others.some(function (el) { return !el.loop && !el.paused && !el.ended; })) return true;
+    try { return !!(window.speechSynthesis && window.speechSynthesis.speaking); } catch (e) { return false; }
+  }
+  function duck() { audio.volume = talking() ? DUCK : VOL; }
+  function watchSay() {
+    clearInterval(sayTimer);
+    sayTimer = setInterval(function () { duck(); if (!talking()) clearInterval(sayTimer); }, 350);
+  }
+  try {
+    var MP = window.HTMLMediaElement && HTMLMediaElement.prototype;
+    if (MP && MP.play && !MP.play.__hes) {
+      var nativePlay = MP.play;
+      var wrapped = function () {
+        var el = this, r = nativePlay.apply(el, arguments);
+        if (el !== audio) {
+          if (others.indexOf(el) < 0) {
+            others.push(el);
+            el.addEventListener('pause', duck);
+            el.addEventListener('ended', duck);
+          }
+          if (songOn()) {
+            if (el.loop) {
+              var later = function () { if (songOn() && !el.paused) { hold(el); el.pause(); } };
+              if (r && r.then) r.then(later, function () {}); else later();
+            } else { duck(); watchSay(); }
+          }
+        }
+        return r;
+      };
+      wrapped.__hes = true;
+      MP.play = wrapped;
+    }
+    if (window.speechSynthesis && speechSynthesis.speak && !speechSynthesis.speak.__hes) {
+      var nativeSpeak = speechSynthesis.speak.bind(speechSynthesis);
+      var sp = function (u) { var r = nativeSpeak(u); if (songOn()) setTimeout(function () { duck(); watchSay(); }, 60); return r; };
+      sp.__hes = true;
+      speechSynthesis.speak = sp;
+    }
+  } catch (e) {}
+
+  /* اگر کودک آهنگ را با ✕ ببندد، در همین نشست دیگر خودکار پخش نمی‌شود (نوار با دکمهٔ ▶ می‌آید). */
+  var CLOSED_KEY = 'hakim.endsong.closed';
+  function closedBefore() { try { return sessionStorage.getItem(CLOSED_KEY) === '1'; } catch (e) { return false; } }
+  function markClosed() { try { sessionStorage.setItem(CLOSED_KEY, '1'); } catch (e) {} }
+
   audio.addEventListener('play', function () {
-    if (current && bgEl && !bgEl.paused) { bgEl.pause(); bgWasPlaying = true; }
+    if (current) holdLoops();
+    duck();
     syncPill();
   });
   audio.addEventListener('pause', syncPill);
@@ -124,12 +198,9 @@
     current = null; removePill(true); resumeBg();
   });
 
-  function resumeBg() {
-    if (bgEl && bgWasPlaying) { var p = bgEl.play(); if (p && p.catch) p.catch(function () {}); }
-    bgWasPlaying = false;
-  }
-
+  var delayTimer = 0;
   function halt() {
+    clearTimeout(delayTimer);
     current = null;
     try { audio.pause(); } catch (e) {}
   }
@@ -138,18 +209,25 @@
     if (!SONGS[kind]) return;
     opts = opts || {};
     if (current === kind && pill) return; /* همان آهنگ در حال پخش است (پایان تکراری از سرور) */
-    var keepBg = current && bgWasPlaying;
+    var keep = held.slice();
     halt();
     removePill(true);
-    bgEl = opts.bg || bgEl || null;
-    bgWasPlaying = keepBg || !!(bgEl && !bgEl.paused);
-    if (bgEl && !bgEl.paused) bgEl.pause();
+    held = keep;
+    if (opts.bg) bgEl = opts.bg;
     current = kind;
-    audio.src = SONGS[kind].src;
-    buildPill(kind);
-    var p = audio.play();
-    if (p && p.catch) p.catch(function () { syncPill(); });
-    syncPill();
+    var auto = opts.autoplay !== false && !closedBefore();
+    var go = function () {
+      if (current !== kind) return;
+      audio.src = SONGS[kind].src;
+      buildPill(kind);
+      if (auto) {
+        holdLoops();
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { syncPill(); });
+      }
+      syncPill();
+    };
+    if (opts.delay > 0) delayTimer = setTimeout(go, opts.delay); else go();
   }
 
   /* توقف + برگرداندن موسیقی پس‌زمینه (اگر قبلاً روشن بود) */
@@ -159,6 +237,11 @@
     removePill(false);
     if (was) resumeBg();
   }
+  function close() { markClosed(); stop(); }
 
-  window.HakimEndSong = { play: play, stop: stop, isPlaying: function () { return !!current && !audio.paused; } };
+  window.HakimEndSong = {
+    play: play, stop: stop,
+    end: function (opts) { play('end', Object.assign({ delay: 1200 }, opts || {})); },
+    isPlaying: function () { return !!current && !audio.paused; }
+  };
 })();

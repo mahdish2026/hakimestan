@@ -1192,6 +1192,11 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(positionToolbar, 200);
     });
+    /* نوارهای شناورِ دیگر (مثل نوار آهنگ پایان بازی در games/end-song.js) با این رویداد خبر می‌دهند */
+    window.addEventListener('hakim:relayout', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(positionToolbar, 40);
+    });
 
     /* پیام‌رسان: با ورود به صفحهٔ چت، انتخاب گفتگو، باز/بسته شدن نوارهای
        ریپلای و ویرایش یا پنل‌ها، ارتفاع کادر ارسال عوض می‌شود؛

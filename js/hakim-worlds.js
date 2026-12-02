@@ -320,6 +320,17 @@
   }
 
   /* ───────────── جشن پایان ایستگاه ───────────── */
+  /* آهنگ پایان بازی را زودتر بارگذاری می‌کنیم تا قفل پخش iOS با اولین لمس باز شود */
+  (function loadEndSong() {
+    if (typeof document === 'undefined' || global.HakimEndSong) return;
+    var me = document.currentScript && document.currentScript.src;
+    if (!me || document.querySelector('script[data-hk-end-song]')) return;
+    var sc = document.createElement('script');
+    sc.src = me.replace(/[^/]*$/, '') + '../games/end-song.js';
+    sc.async = true;
+    sc.setAttribute('data-hk-end-song', '');
+    (document.head || document.documentElement).appendChild(sc);
+  })();
   var celebrated = {};
   function celebrate(o) {
     o = o || {};
@@ -409,6 +420,8 @@
     try { if (global.HakimCompanion && global.HakimCompanion.paintFaces) global.HakimCompanion.paintFaces(wrap); } catch (_) {}
     var primary = wrap.querySelector('.hw-btn-gold') || wrap.querySelector('button');
     if (primary) setTimeout(function () { try { primary.focus(); } catch (_) {} }, 60);
+    /* 🎵 آهنگ مشترک پایان بازی «یه چراغ دیگه روشن شد» (games/end-song.js) — مگر بازی song:false بدهد */
+    if (o.song !== false) { try { if (global.HakimEndSong) global.HakimEndSong.end(); } catch (_) {} }
     return wrap;
   }
 

@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.187';
+const VERSION = 'hakim-v1.5.188';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -663,7 +663,7 @@ function isPhase5Audio(url) {
   const scope = new URL(self.registration.scope);
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return false;
   const rel = url.pathname.slice(scope.pathname.length);
-  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/s(?:0\d|1[0-7])-(?:learn|\d{1,2}-\d{1,2}|g\d-(?:b\d{1,2}(?:-2)?|about))\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/real\/(?:anthem|ey-iran)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/suno\/[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel) || /^games\/audio\/suno\/(?:board-win|board-next|quest-win|hakimestan-anthem|lobby-bed)\.mp3$/.test(rel);
+  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/s(?:0\d|1[0-7])-(?:learn|\d{1,2}-\d{1,2}|g\d-(?:b\d{1,2}(?:-2)?|about))\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/real\/(?:anthem|ey-iran)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/suno\/[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel) || /^games\/audio\/suno\/(?:board-win|board-next|quest-win|game-end|hakimestan-anthem|lobby-bed)\.mp3$/.test(rel);
 }
 async function handleGeometryAudio(request) {
   let full = await matchSafe(request.url);

@@ -1237,6 +1237,7 @@ body[data-theme="dark"] .feedback-diagnostic-try{color:#fcd34d}
   }
   function nextQuestion(){state.roundIndex++;if(state.roundIndex>=state.roundQuestions.length){completeStage();return;}loadRoundQuestion();renderGame();}
   function completeStage(){
+    try{ if(window.HakimEndSong) HakimEndSong.end(); }catch(e){} /* 🎵 آهنگ پایان بازی */
     if(state.challengeMode){state.gameDone=true;soundFinish();renderGame();return;}
     const elapsed=Date.now()-state.stageStartTime,passed=state.stageScore>=4;state.visited[state.currentStage]=true;if(passed)state.completed[state.currentStage]=true;state.bestScores[state.currentStage]=Math.max(state.bestScores[state.currentStage],state.stageScore);state.stageReports[state.currentStage]={score:state.stageScore,firstTryCorrect:state.attemptStats.firstTryCorrect,retries:state.attemptStats.retries,hints:state.attemptStats.hints,date:new Date().toISOString()};if(passed&&state.darkMode)state.nightStagesCompleted++;state.gameDone=true;removePausedStage();if(passed)checkAchievements(state.currentStage,elapsed);persist();{const stage=stageData[state.currentStage];sendResultsToPanel('math-time-mission',state.stageScore,state.stageScore,state.currentStage+1,Math.round(elapsed/1000),{type:reviewMode?'review':'stage',passed:reviewMode?false:passed,perfect:!reviewMode&&state.stageScore===MAX_PER_STAGE,review:reviewMode,stageName:stage.title,totalQuestions:state.roundQuestions.length,firstTryCorrect:state.attemptStats.firstTryCorrect,retries:state.attemptStats.retries,hints:state.attemptStats.hints});}if(passed)soundFinish();else soundClick();renderGame();
   }
@@ -1777,5 +1778,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <!-- حرکت نقشهٔ یادگیری (مسافر هم‌موضوع با بازی) -->
 <script src="../js/hakim-map-motion.js"></script>
 <script>window.HakimMapMotion && HakimMapMotion.watch({ key: 'timemission', container: '#levelsGrid', item: '.level-card', done: function (n) { return n.classList.contains('completed'); }, current: function (n) { return !n.classList.contains('completed') && !n.classList.contains('locked'); }, theme: 'time', tag: 'ساعت زمان‌پیما' });</script>
+<script src="end-song.js" defer></script>
 </body>
 </html>
