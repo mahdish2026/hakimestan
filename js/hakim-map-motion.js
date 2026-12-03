@@ -12,6 +12,7 @@
   if (g.HakimMapMotion) return;
   var doc = g.document;
   var NS = 'http://www.w3.org/2000/svg';
+  var riderSeq = 0;
   var reduce = function () {
     try {
       return (g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
@@ -278,7 +279,10 @@
       rider = el('div', { 'class': 'hk-mm-rider idle' });
       var mods = ['roll', 'bob', 'wiggle', 'hop', 'spin', 'rock', 'hover'].filter(function (m) { return th[m]; });
       mods.forEach(function (m) { rider.classList.add('t-' + m); });
-      rider.innerHTML = '<svg viewBox="0 0 40 40"><g class="hk-mm-face"><g class="hk-mm-body">' + th.svg + '</g></g></svg>';
+      /* each map gets its own gradient ids, so two maps on one page never share (or lose) a fill */
+      var uid = 'hkmm' + (++riderSeq);
+      var art = th.svg.replace(/id="(hkMm\w+)"/g, 'id="$1-' + uid + '"').replace(/url\(#(hkMm\w+)\)/g, 'url(#$1-' + uid + ')');
+      rider.innerHTML = '<svg viewBox="0 0 40 40"><g class="hk-mm-face"><g class="hk-mm-body">' + art + '</g></g></svg>';
       var tag = el('span', { 'class': 'hk-mm-tag' });
       tag.style.background = th.color;
       tag.textContent = this.cfg.tag || 'اینجایی!';
