@@ -455,6 +455,10 @@ html[data-theme="night"] .gh-bookl h3 { color: color-mix(in srgb, var(--c) 45%, 
 .gh-lip { opacity: 0; transform-box: fill-box; transform-origin: 50% 8%; transform: scaleY(var(--mo, 0)); }
 .gh-person.lipsync .gh-lip { opacity: 1; }
 .gh-person.lipsync .gh-mouth { animation: none !important; opacity: calc(1 - var(--mo, 0) * 2.4); }
+/* سر با هر هجا کمی پایین می‌آید و دستِ اشاره در جمله‌های پرشور (‎--en) بالاتر می‌رود — جمع با انیمیشن‌های transform */
+.gh-person.lipsync .gh-head { translate: 0 calc(var(--mo, 0) * 1.6px); }
+.gh-person.lipsync.g-r .gh-arm.r { rotate: calc(var(--en, 0) * -18deg); }
+.gh-person.lipsync.g-l .gh-arm.l { rotate: calc(var(--en, 0) * 18deg); }
 @keyframes ghTalk { from { transform: scaleY(.45); } to { transform: scaleY(1.25); } }
 .gh-person.talking .gh-head { animation: ghTalkHead 1.4s ease-in-out infinite; }
 @keyframes ghTalkHead { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-3deg); } 70% { transform: rotate(3deg); } }

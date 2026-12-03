@@ -147,6 +147,8 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
     const step = (n) => { for (let k = 0; k < n; k++) frames.shift()(); };
     step(1); assert.ok(el.cls.has('lipsync') && Number(el.st['--mo']) < 0.2, 'lips: closed on silence');
     au.currentTime = 0.1; step(4); assert.ok(Number(el.st['--mo']) > 0.9, 'lips: opens on a loud syllable');
+    assert.ok(Number(el.st['--en']) > 0 && Number(el.st['--en']) < Number(el.st['--mo']), 'lips: --en is the slower speech energy');
+    assert.ok(/\.gh-person\.lipsync\.g-r \.gh-arm\.r \{ rotate: calc\(var\(--en, 0\) \* -18deg\); \}/.test(css) && /\.gh-person\.lipsync \.gh-head \{ translate:/.test(css), 'louder speech = higher gesture, head nods with syllables');
     au.ended = true; step(1); step(frames.length ? 1 : 0); assert.ok(!el.cls.has('lipsync') || Number(el.st['--mo']) < 0.6, 'lips: closes when the audio ends');
     lg.motion = 'reduced'; frames.length = 0; const el2 = { cls: new Set(), classList: { add: (c) => el2.cls.add(c), remove: () => {} }, style: { setProperty: () => {}, removeProperty: () => {} } };
     lg.HakimLips.run({ audio: { paused: false, ended: false, currentTime: 0.1 }, env: '0999', targets: () => [el2] }); step(1);

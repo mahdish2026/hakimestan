@@ -383,6 +383,11 @@ path.mh-grow { stroke-dasharray: 200; stroke-dashoffset: 0; animation: mhStem 1.
 /* شخصیت‌ها: ورود، نفس، پلک، سر، دست تکان دادن و پریدن از شوق */
 /* ورود: چند قدم از لبهٔ صحنه، با بالا-پایین شدن طبیعیِ بدن در هر قدم و ترمز نرم در پایان */
 .mh-in { animation: mhWalkIn 1s var(--mh-out) both; }
+/* حالِ تازه در وسطِ «بخوان»: بدون ورودِ دوباره؛ سر یک تکانِ کوچک می‌خورد و چهرهٔ تازه نرم پیدا می‌شود */
+.mh-in.mh-now, .mh-now .mh-leg-l, .mh-now .mh-leg-r { animation: none; }
+.mh-slot.mood-in { animation: mhMoodIn .55s var(--mh-out); }
+@keyframes mhMoodIn { 0% { filter: brightness(1.18); } 40% { translate: 0 -7px; } 100% { translate: 0 0; filter: none; } }
+html[data-motion="reduced"] .mh-slot.mood-in { animation: none; }
 @keyframes mhWalkIn {
   0% { opacity: 0; transform: translate(var(--wx, -60px), 0); }
   12% { opacity: 1; }
@@ -534,6 +539,9 @@ html[data-motion="reduced"] .mh-head.sad, html[data-motion="reduced"] .mh-head.t
 .mh-lip { opacity: 0; transform-box: fill-box; transform-origin: 50% 8%; transform: scaleY(var(--mo, 0)); }
 .mh-p.lipsync .mh-lip { opacity: 1; }
 .mh-p.lipsync .mh-mouth { animation: none !important; opacity: calc(1 - var(--mo, 0) * 2.4); }
+/* سر با هر هجا کمی پایین می‌آید و دستِ اشاره در جمله‌های پرشور (‎--en) بالاتر می‌رود */
+.mh-p.lipsync .mh-head { translate: 0 calc(var(--mo, 0) * 1.4px); }
+.mh-p.lipsync .mh-arm-r:not(.wave) { rotate: calc(var(--en, 0) * -20deg); }
 .mh-p.talking .mh-say path { animation: mhSayW 1s ease-out infinite; }
 .mh-p.talking .mh-say path:nth-child(2) { animation-delay: .18s; }
 .mh-p.talking .mh-say path:nth-child(3) { animation-delay: .36s; }

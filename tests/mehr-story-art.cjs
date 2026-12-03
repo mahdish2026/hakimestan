@@ -94,7 +94,7 @@ const dom = new JSDOM('<div class="mh-slide-art"></div>');
 const art = dom.window.document.querySelector('.mh-slide-art');
 const sl = D.stops[1].story[2]; // حکیم می‌پرسد، مصطفی می‌خندد
 art.innerHTML = A.panel(sl, D.cast, 't');
-const St = new Function(grab('stageCues') + grab('directStage') + 'return { stageCues, directStage };')();
+const St = new Function('ART', 'D', grab('stageCues') + grab('stageMoods') + grab('directStage') + 'return { stageCues, directStage };')(A, D);
 const cues = St.stageCues(sl);
 const who = () => [...art.querySelectorAll('.talking')].map((g) => g.getAttribute('data-id')).join(',') + '|' + [...art.querySelectorAll('.listening')].map((g) => g.getAttribute('data-id')).join(',');
 St.directStage(art, cues, 0.02);
@@ -107,6 +107,28 @@ assert.equal(who(), 'mostafa|hakim,mobin,mohammad', 'Mostafa laughs and answers'
 St.directStage(art, cues, -1);
 assert.equal(who(), '|', 'when the audio stops, everyone is back to normal');
 assert.ok(!art.classList.contains('reading'), 'stage un-dims');
+// حالِ چهره در طولِ «بخوان»: مصطفی هنگامِ پرسشِ حکیم به فکر فرو می‌رود، با خنده‌اش همه می‌خندند؛ بعد از صدا، حالِ اصلیِ تصویر
+{
+  const moodOf = (id) => art.querySelector('.mh-p[data-id="' + id + '"]').getAttribute('data-mood');
+  const slot = (id) => art.querySelector('.mh-slot[data-slot="' + id + '"]');
+  assert.equal(art.querySelectorAll('.mh-slot').length, sl.cast.length, 'one slot per character');
+  assert.ok(moodOf('mostafa') === 'happy' && moodOf('mobin') === 'wow', 'picture moods before reading');
+  St.directStage(art, cues, 0.3);
+  assert.ok(moodOf('mostafa') === 'calm' && slot('mostafa').classList.contains('mood-in') && art.querySelector('.mh-p[data-id="hakim"]').classList.contains('talking'), 'Mostafa thinks while Hakim asks (face swapped with a pop, Hakim still talking)');
+  assert.ok(slot('mostafa').querySelector('.mh-in.mh-now'), 'the re-drawn character does not walk in again');
+  St.directStage(art, cues, 0.97);
+  assert.ok(moodOf('mostafa') === 'happy' && moodOf('mobin') === 'happy' && art.querySelector('.mh-p[data-id="mostafa"]').classList.contains('talking'), 'everyone laughs with Mostafa, who now talks');
+  St.directStage(art, cues, -1);
+  assert.ok(moodOf('mostafa') === 'happy' && moodOf('mobin') === 'wow' && !art.querySelector('.talking'), 'after the audio the picture is back to its moods');
+  let moodCues = 0;
+  D.stops.forEach((st, i) => (st.story || []).forEach((p, j) => (p.say || []).forEach(([, cue, m]) => {
+    assert.ok(String(p.text).includes(cue), 'stop ' + (i + 1) + ' slide ' + (j + 1) + ': cue in text');
+    if (m) { moodCues++; Object.entries(m).forEach(([id, md]) => assert.ok(p.cast.includes(id) && MOODS.has(md), 'stop ' + (i + 1) + ' slide ' + (j + 1) + ': mood change for ' + id)); }
+  })));
+  assert.ok(moodCues >= 25, 'faces change during the dialogue (' + moodCues + ')');
+  const css2 = fs.readFileSync(path.join(root, 'games/hediyeh5-mehr/style.css'), 'utf8');
+  assert.ok(/\.mh-slot\.mood-in \{ animation: mhMoodIn/.test(css2) && /\.mh-in\.mh-now/.test(css2) && /rotate: calc\(var\(--en, 0\)/.test(css2), 'mood pop, no re-entry, louder speech = bigger gesture');
+}
 assert.ok(/playClip\(key, s\.story\[slide\]\.text, \$\('sRead'\), \(f\) => directStage\(art, cues, f\)\)/.test(appSrc), '«بخوان» drives the stage');
 // هم‌زمانی دهان با صدا: پوشِ بلندیِ همهٔ ۵۸ فایل، و گوینده‌های talking دهانشان با آن باز و بسته می‌شود
 {
