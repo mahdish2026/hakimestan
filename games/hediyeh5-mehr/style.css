@@ -487,6 +487,42 @@ path.mh-grow { stroke-dasharray: 200; stroke-dashoffset: 0; animation: mhStem 1.
   .mh-cap { font-size: 1.02rem; }
   .mh-crow input { width: 100%; }
 }
+/* حالت‌های تازهٔ شخصیت‌ها: خشم (پا کوبیدن و بخار)، غم (اشک)، شگفتی (خط‌های تعجب)، خستگی (سر افتاده) */
+.mh-p.stomp { animation: mhStomp 1.9s ease-in-out infinite; }
+@keyframes mhStomp { 0%, 40%, 100% { transform: none; } 48% { transform: translateY(-5px) rotate(-1.5deg); } 56% { transform: translateY(0) scale(1.03, .96); } 64% { transform: translateY(-4px) rotate(1.5deg); } 72% { transform: scale(1.03, .96); } 80% { transform: none; } }
+.mh-shadow.stomp { animation: mhStompSh 1.9s ease-in-out infinite; }
+@keyframes mhStompSh { 0%, 40%, 80%, 100% { transform: none; } 48%, 64% { transform: scale(.85); } }
+.mh-head.angry { animation: mhAngryHead 1.9s ease-in-out infinite; }
+@keyframes mhAngryHead { 0%, 40%, 100% { transform: rotate(0); } 50% { transform: rotate(-3deg) translateY(1px); } 66% { transform: rotate(3deg) translateY(1px); } }
+.mh-p.tired { animation: mhBreath 6s ease-in-out infinite; }
+.mh-head.tired { animation: mhTiredHead 5s ease-in-out infinite; }
+@keyframes mhTiredHead { 0%, 100% { transform: rotate(5deg) translateY(2px); } 45% { transform: rotate(9deg) translateY(4px); } 55% { transform: rotate(2deg) translateY(1px); } }
+.mh-tear { animation: mhTear 2.6s ease-in infinite; }
+@keyframes mhTear { 0%, 20% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+.mh-fume { animation: mhFume 1.2s ease-out infinite; }
+@keyframes mhFume { 0% { transform: translateY(4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-8px); opacity: 0; } }
+.mh-wowl { animation: mhWowL 1.6s ease-out infinite; transform-origin: 0 -26px; }
+@keyframes mhWowL { 0% { transform: scale(.6); opacity: 0; } 25% { opacity: 1; } 70% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1.2); opacity: 0; } }
+.mh-zz { animation: mhZz 3s ease-in-out infinite; }
+@keyframes mhZz { 0% { transform: translate(0, 4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(4px, -8px); opacity: 0; } }
+/* مردمِ دور گهواره پچ‌پچ می‌کنند؛ علامت‌های پرسش و تعجب بالا و پایین می‌روند */
+.mh-murmur { animation: mhMurmur 2.4s ease-in-out infinite; }
+@keyframes mhMurmur { 0%, 100% { transform: translate(0, 0) rotate(0); } 30% { transform: translate(-2px, -2px) rotate(-2deg); } 60% { transform: translate(2px, -1px) rotate(2deg); } }
+.mh-qm { animation: mhQm 2.6s ease-in-out infinite; }
+@keyframes mhQm { 0% { transform: translateY(8px); opacity: 0; } 25%, 70% { opacity: 1; } 100% { transform: translateY(-16px); opacity: 0; } }
+/* آب‌پاش کج می‌شود؛ آب سطل آرام بالا می‌آید؛ قطرهٔ شیر درست در سطل می‌افتد */
+.mh-pour { animation: mhPour 4s ease-in-out infinite; transform-origin: -10px 0; }
+@keyframes mhPour { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(14deg); } }
+.mh-fill { transform-box: fill-box; transform-origin: bottom; animation: mhFillUp 9s ease-out infinite; }
+@keyframes mhFillUp { 0% { transform: scaleY(.15); } 85% { transform: scaleY(.62); } 100% { transform: scaleY(.62); } }
+.mh-drip.short { animation: mhDripS 1.4s ease-in infinite; }
+@keyframes mhDripS { 0% { transform: translateY(0) scale(.6); opacity: 0; } 25% { transform: translateY(0) scale(1); opacity: 1; } 90% { transform: translateY(24px); opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+/* نوک عصای حکیم آرام می‌درخشد */
+.mh-staff-glow { animation: mhGlow 2.4s ease-in-out infinite; }
+html[data-motion="reduced"] .mh-p, html[data-motion="reduced"] .mh-head, html[data-motion="reduced"] .mh-shadow, html[data-motion="reduced"] .mh-tear, html[data-motion="reduced"] .mh-fume, html[data-motion="reduced"] .mh-wowl, html[data-motion="reduced"] .mh-zz, html[data-motion="reduced"] .mh-murmur, html[data-motion="reduced"] .mh-qm, html[data-motion="reduced"] .mh-pour, html[data-motion="reduced"] .mh-fill, html[data-motion="reduced"] .mh-drip, html[data-motion="reduced"] .mh-rain, html[data-motion="reduced"] .mh-staff-glow, html[data-motion="reduced"] .mh-in, html[data-motion="reduced"] .mh-leg, html[data-motion="reduced"] .mh-arm, html[data-motion="reduced"] .mh-eyes { animation: none !important; }
+html[data-motion="reduced"] .mh-fill { transform: scaleY(.6); }
+html[data-motion="reduced"] .mh-head.sad, html[data-motion="reduced"] .mh-head.tired { transform: rotate(6deg) translateY(2px); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
