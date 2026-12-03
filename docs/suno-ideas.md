@@ -401,25 +401,28 @@ vocals, singing, choir, humming, spoken words, EDM, heavy bass, distorted guitar
 [End]
 ```
 
-### ۳) «کهن دیار» — `bed-kohan.mp3` (حماسی، تاریخی) — جایگزین music1 (SevilMusic، مجوز نامعلوم) در فتح کهن دیار
+### ۳) «کهن دیار» — `bed-kohan.mp3` — جایگزین music1 در فتح کهن دیار
+
+تحلیل music1 («Instrumental Epic Music»، SevilMusic): ارکسترال سینمایی/تریلری، حدود ۹۹ bpm ثابت، دو دیز (C#) مینور، بم بسیار سنگین (طبل‌های بزرگ و زهی‌های بم)، صدای کشیدهٔ زهی و برنجی (ضربه‌ها کم‌سهم)، یک شکست آرام حدود ثانیهٔ ۱۰۰ و اوج دوباره از ۱۳۰. نسخهٔ جدید همین قالب حماسی را نگه می‌دارد و رنگ ایرانی (تار، کمانچه، دف و دهل) اضافه می‌کند.
 
 **Style:**
 ```
-epic Persian historical instrumental for a kids' strategy game, heroic and adventurous but not scary, tar and kamancheh melody, santur runs, big daf and dohol drums, low strings, horns, march-like groove, 100 bpm, D dorian, no vocals, seamless loop, steady energy
+epic cinematic orchestral trailer music with Persian color, heroic and powerful, driving string ostinato, big brass and french horns, deep taiko and dohol drums, daf, low cellos and contrabass, tar and kamancheh lead melody, rising build, 100 bpm, C# minor, no vocals, steady intensity, seamless loop
 ```
 **Exclude:**
 ```
-vocals, singing, choir, humming, spoken words, EDM, dubstep, distorted guitar, horror, dark ambient, fade out
+vocals, singing, choir, humming, spoken words, lyrics, EDM, dubstep, rock guitar, piano ballad, horror, fade out
 ```
 **Lyrics:**
 ```
 [Instrumental]
-[Intro: daf and low strings]
-[Main Theme: tar melody, march drums]
-[Theme B: kamancheh and horns answer]
-[Main Theme: full, santur runs]
-[Break: drums only]
-[Main Theme: full]
+[Intro: low strings and deep drums]
+[Build: string ostinato, horns enter]
+[Main Theme: kamancheh and brass, full taiko]
+[Theme B: tar melody over driving strings]
+[Breakdown: low strings only]
+[Build: drums rise]
+[Main Theme: full orchestra, epic]
 [Outro: final drum hit, hold chord]
 [End]
 ```
