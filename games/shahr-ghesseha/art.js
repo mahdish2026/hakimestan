@@ -425,6 +425,14 @@ window.GhessehaArt = (function () {
     return [160, 320, 480];
   }
   /* یک قاب قصه: صحنه + شخصیت‌ها (با حالت هرکدام) + وسیله */
+  /* وقتی وسیلهٔ قصه آسمان را می‌گیرد (کتاب، تابلو، کارت، پرچم)، خورشیدِ صحنه پشتش نماند: کنار برود یا برداشته شود */
+  const SUN_FOR_PROP = { shahnameh: 'off', car: 'off', meat: 'off', compare: 'off', flag2: 440 };
+  const SUN_RE = /<g transform="translate\(([\d.]+) ([\d.]+)\)"><g class="gh-spin">(?:(?!<\/g>)[\s\S])*<\/g><circle[^>]*\/><circle[^>]*\/><\/g>/;
+  function sceneFor(p) {
+    const sc = scene(p.scene), mv = SUN_FOR_PROP[p.prop];
+    if (mv == null) return sc;
+    return mv === 'off' ? sc.replace(SUN_RE, '') : sc.replace(SUN_RE, (m, x, y) => m.replace(`translate(${x} ${y})`, `translate(${mv} ${y})`));
+  }
   function panel(p, cast, label) {
     const people = (p.cast || []).map((id) => cast.find((c) => c.id === id)).filter(Boolean);
     const xs = slots(people.length);
@@ -433,7 +441,7 @@ window.GhessehaArt = (function () {
     const ppl = people.map((c, i) => person(c, xs[i], GY, 1.3, { idx: i, mood: moods[c.id] || 'calm', wave: i === 0 && !moods[c.id] }).replace('class="gh-person"', `class="gh-person" data-x="${xs[i]}"`)).join('');
     const z = ++uid;
     /* gh-cam: دوربین آرام روی کسی که حرف می‌زند جلو می‌رود؛ منظره و شخصیت‌ها با هم */
-    return `<svg class="gh-panel-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || ''}" preserveAspectRatio="xMidYMid slice" data-z="${z}"><g class="gh-cam">${scene(p.scene)}${prop(p.prop)}${ppl}</g></svg>`;
+    return `<svg class="gh-panel-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || ''}" preserveAspectRatio="xMidYMid slice" data-z="${z}"><g class="gh-cam">${sceneFor(p)}${prop(p.prop)}${ppl}</g></svg>`;
   }
   /* چهرهٔ بزرگ برای بازی «چهره‌ها چه می‌گویند؟» */
   const FACE_KID = [

@@ -228,8 +228,10 @@ window.MehrArt = (function () {
   function panel(p, castList, label) {
     const md = moodsOf(p);
     const ppl = stand(p, castList).map((o) => `<g class="mh-slot" data-slot="${o.c.id}">${slotHtml(o, md[o.c.id])}</g>`).join('');
+    // وقتی خودِ قصه خورشید را بزرگ نشان می‌دهد، خورشیدِ کوچکِ آسمانِ صحنه برداشته شود (دو خورشید نشود)
+    const skyFor = (q) => /lantern/.test(q.prop || '') && q.scene === 'desert' ? scene(q.scene).replace('<circle cx="120" cy="80"', '<circle cx="64" cy="70"').replace('<g transform="translate(120 80)"><g class="mh-spin">', '<g transform="translate(64 70)"><g class="mh-spin">') : /sun/.test(q.prop || '') ? scene(q.scene).replace(/<circle[^>]*class="mh-sun"[^>]*\/>/g, '').replace(/<g transform="translate\([^)]*\)"><g class="mh-spin">(?:(?!<\/g>)[\s\S])*<\/g><\/g>/g, '') : scene(q.scene);
     const h = String(p.text || p.scene || '').length, cam = [['30%', '60%', 1], ['70%', '58%', -1], ['50%', '40%', 1], ['42%', '66%', -1]][h % 4];
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || ''}" preserveAspectRatio="xMidYMid slice" style="--kbo:${cam[0]} ${cam[1]};--kbx:${cam[2] * 1.4}%">${scene(p.scene)}${prop(p.prop)}${ppl}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || ''}" preserveAspectRatio="xMidYMid slice" style="--kbo:${cam[0]} ${cam[1]};--kbx:${cam[2] * 1.4}%">${skyFor(p)}${prop(p.prop)}${ppl}</svg>`;
   }
 
   // نقشهٔ جادهٔ سفر: مسیر مارپیچ با ۱۷ ایستگاه
