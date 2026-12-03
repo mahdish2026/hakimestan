@@ -17,7 +17,7 @@
   const toEn = (v) => String(v ?? '').replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬,\s]/g, '');
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-  const reduceMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = () => (window.HakimLips && HakimLips.reduced) ? HakimLips.reduced() : ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || /^(reduced|off)$/.test(document.documentElement.getAttribute('data-motion') || ''));
   const today = () => new Date().toISOString().slice(0, 10);
   const words = (t) => (String(t || '').match(/[\u0600-\u06FFA-Za-z0-9\u200c]+/g) || []).length;
   const area = (s) => D.areas[s.area] || { name: '', color: '#117a65' };
