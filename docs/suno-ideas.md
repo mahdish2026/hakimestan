@@ -400,3 +400,26 @@ vocals, singing, choir, humming, spoken words, EDM, heavy bass, distorted guitar
 [Outro: santur, final hit]
 [End]
 ```
+
+### ۳) «کهن دیار» — `bed-kohan.mp3` (حماسی، تاریخی) — جایگزین music1 (SevilMusic، مجوز نامعلوم) در فتح کهن دیار
+
+**Style:**
+```
+epic Persian historical instrumental for a kids' strategy game, heroic and adventurous but not scary, tar and kamancheh melody, santur runs, big daf and dohol drums, low strings, horns, march-like groove, 100 bpm, D dorian, no vocals, seamless loop, steady energy
+```
+**Exclude:**
+```
+vocals, singing, choir, humming, spoken words, EDM, dubstep, distorted guitar, horror, dark ambient, fade out
+```
+**Lyrics:**
+```
+[Instrumental]
+[Intro: daf and low strings]
+[Main Theme: tar melody, march drums]
+[Theme B: kamancheh and horns answer]
+[Main Theme: full, santur runs]
+[Break: drums only]
+[Main Theme: full]
+[Outro: final drum hit, hold chord]
+[End]
+```
