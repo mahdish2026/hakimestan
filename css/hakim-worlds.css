@@ -923,7 +923,12 @@ body[data-world] .cert-skills-grid li.mastered { position: relative; }
 body[data-world] .cert-skills-grid li.mastered::after { content: '🏅'; position: absolute; inset-inline-end: 8px; top: 8px; font-size: 1.1rem; }
 
 @media (max-width: 760px) {
-  .hw-steps ol { grid-template-columns: 1fr; }
+  /* گوشی: گام‌ها یک ردیفِ فشرده (شماره و زیرش نام)، تا قصه بالای صفحه بماند و زیر پنج ردیفِ بلند گم نشود */
+  .hw-steps { margin: 2px 0 12px; }
+  .hw-steps ol { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .hw-steps button { flex-direction: column; justify-content: flex-start; gap: 3px; padding: 7px 3px 6px; min-height: 0; height: 100%; text-align: center; border-radius: 14px; }
+  .hw-step-dot { width: 28px; height: 28px; font-size: .9rem; }
+  .hw-step-label { font-size: .72rem; line-height: 1.35; overflow-wrap: anywhere; }
   .hw-split, .hw-compare { grid-template-columns: 1fr; }
   .hw-compare .vs { display: none; }
   .hw-cert-top { grid-template-columns: 1fr; justify-items: center; }

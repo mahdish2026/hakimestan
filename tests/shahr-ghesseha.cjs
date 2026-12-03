@@ -295,6 +295,18 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
   assert.deepEqual(errors, [], 'no runtime errors');
   const app = read('games/shahr-ghesseha/app.js');
   assert.ok(!/Hakim\.saveAnswer/.test(app));
+  // خورشیدِ صحنه پشتِ کتاب، تابلو، کارت یا پرچمِ قصه نمی‌ماند
+  { const sunsAt = (h) => [...h.matchAll(/<g transform="translate\(([\d.]+) ([\d.]+)\)"><g class="gh-spin">/g)].map((m) => +m[1]);
+    const gone = { shahnameh: 1, car: 1, meat: 1, compare: 1 }; let seen = 0;
+    D.stations.forEach((st, i) => (st.story || st.panels || []).forEach((p, j) => {
+      const h = ART.panel(p, D.cast, 't');
+      if (gone[p.prop]) { seen++; assert.equal(sunsAt(h).length, 0, 'station ' + i + '.' + j + ': no sun behind the ' + p.prop); }
+      if (p.prop === 'flag2') { seen++; assert.deepEqual(sunsAt(h), [440], 'station ' + i + '.' + j + ': sun steps aside from the flag'); }
+    }));
+    assert.equal(seen, 5, 'sky props checked'); }
+  // گوشی: گام‌شمار یک ردیفِ فشرده است تا قصه زیرِ پنج ردیف گم نشود
+  { const wc = fs.readFileSync(path.join(root, 'css/hakim-worlds.css'), 'utf8'), m = wc.match(/@media \(max-width: 760px\) \{[\s\S]*?\n\}/)[0];
+    assert.ok(/\.hw-steps ol \{[^}]*grid-auto-flow: column/.test(m) && !/\.hw-steps ol \{ grid-template-columns: 1fr; \}/.test(m), 'phone: lesson steps in one compact row'); }
   console.log('shahr-ghesseha: 18 stations, 54 games and every trap play through; data, art, saves and review book OK');
   w.close();
   process.exit(0);

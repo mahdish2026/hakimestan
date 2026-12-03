@@ -507,7 +507,14 @@
     const bar = main.querySelector('.mh-sbar i');
     requestAnimationFrame(() => requestAnimationFrame(() => { if (bar) bar.style.width = barTo; }));
     main.querySelectorAll('.mh-ghost').forEach((g) => g.addEventListener('animationend', () => g.remove(), { once: true }));
-    const goSlide = (k) => { hushVoice(); slideDir = k < slide ? -1 : 1; slide = Math.max(0, Math.min(n, k)); if (slide > p.story) { p.story = Math.min(n, slide); save(true); } renderStory(s); HC()?.paintFaces(main); };
+    const goSlide = (k) => { hushVoice(); slideDir = k < slide ? -1 : 1; slide = Math.max(0, Math.min(n, k)); if (slide > p.story) { p.story = Math.min(n, slide); save(true); } renderStory(s); HC()?.paintFaces(main); showSlide(); };
+    // اگر بچه برای «بعدی» پایین آمده و تصویرِ تازه زیرِ نوارِ بالا پنهان مانده، تصویر را به دید بیاور
+    const showSlide = () => {
+      const f = main.querySelector('.mh-slide'); if (!f) return;
+      const bars = [...document.querySelectorAll('header, .topbar, nav')].filter((e) => /sticky|fixed/.test(getComputedStyle(e).position)).map((e) => e.getBoundingClientRect().bottom);
+      const hb = Math.max(0, ...bars), top = f.getBoundingClientRect().top;
+      if (top < hb + 4) window.scrollBy({ top: top - hb - 10, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    };
     $('sPrev').onclick = () => goSlide(slide - 1);
     main.querySelectorAll('[data-sl]').forEach((b) => (b.onclick = () => goSlide(Number(b.getAttribute('data-sl')))));
     if ($('sRead')) {

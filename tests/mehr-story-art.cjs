@@ -171,4 +171,14 @@ assert.ok(/a\.ontimeupdate = \(\) =>/.test(appSrc) && /function endTick\(\)/.tes
 assert.ok(/max-width: 560px\)\s*\{\s*\.mh-slide-art, \.mh-see-art \{ aspect-ratio: 3 \/ 2; \}/.test(css), 'taller story art on phones');
 // غدیر: حاجیان از پشت سر، بی‌چهره
 ['caravan+pilgrims', 'minbar', 'lantern+pilgrims'].forEach((k) => { const g = A.prop(k); assert.ok(/mh-murmur/.test(g) && !/mh-eyes|mh-person/.test(g), k + ': pilgrims seen from behind'); });
+// یک آسمان، یک خورشید: وقتی قصه خورشید را بزرگ نشان می‌دهد، خورشیدِ کوچکِ صحنه و پرتوهایش برداشته می‌شود
+D.stops.forEach((st, i) => (st.story || []).forEach((p, j) => {
+  if (!/sun/.test(p.prop || '')) return;
+  const h = A.panel(p, D.cast, 't');
+  assert.equal((h.match(/class="mh-sun"/g) || []).length, 1, 'stop ' + i + ' slide ' + j + ': only one sun in the sky');
+  if (p.scene === 'garden') assert.ok(!/mh-spin/.test(h), 'stop ' + i + ' slide ' + j + ': no leftover sky-sun rays');
+}));
+{ const p8 = D.stops[8].story.find((p) => /lantern/.test(p.prop || '')); assert.ok(p8 && /<circle cx="64" cy="70"[^>]*class="mh-sun"/.test(A.panel(p8, D.cast, 't')), 'desert sun steps aside for the hanging lanterns'); }
+// «بعدی» در گوشیِ کوچک: تصویرِ تازه زیرِ نوارِ بالا پنهان نمی‌ماند
+assert.ok(/const showSlide = \(\) =>/.test(appSrc) && /renderStory\(s\); HC\(\)\?\.paintFaces\(main\); showSlide\(\);/.test(appSrc), 'next/prev bring the new picture into view');
 console.log('mehr-story-art: ' + slides + ' slides match their text; ' + moods + ' moods shown; ' + holy.length + ' holy-figure slides without faces; ' + saySlides + ' dialogue slides with speakers that talk in sync; Hakim, mother and sister drawn');
