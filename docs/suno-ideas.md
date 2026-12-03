@@ -3,14 +3,14 @@
 > الگو: فتح کهن دیار — `games/music2.mp3` «پیروزی کهن دیار» (۱۶ ستاره و بیشتر) و `games/music3.mp3` «دوباره برخیز و لبخند بزن» (کمتر از ۱۶ ستاره). هر دو ساخت Suno.
 > محل بارگذاری آهنگ‌های جدید: `games/audio/suno/` روی main (با همان نام فایل‌هایی که در جدول آمده).
 
-## یافتهٔ مهم: موسیقی‌های فعلی حق نشر دارند
+## یافتهٔ مهم: موسیقی‌های قبلی حق نشر داشتند (✅ همه جایگزین و حذف شدند)
 
 | فایل | منبع (از برچسب ID3) | کجا پخش می‌شود |
 |---|---|---|
 | `lobby-music.mp3` | Muisghi.com | لابی |
-| `games/music1.mp3` | SevilMusic (Instrumental Epic) | پس‌زمینهٔ کهن دیار |
-| `games/music4.mp3` | Omar Akram – Free as a Bird (تجاری) | قلمستان، داستان‌سرا، وادی‌های حکیم |
-| `games/music5.mp3` تا `music9.mp3` | Happy Without Words (Download1Music.ir) | بقیهٔ بازی‌ها |
+| `games/music1.mp3` | SevilMusic (Instrumental Epic) | ~~پس‌زمینهٔ کهن دیار~~ → `bed-kohan` |
+| `games/music4.mp3` | Omar Akram – Free as a Bird (تجاری) | ~~قلمستان، داستان‌سرا، وادی‌های حکیم~~ → `bed-journey` |
+| `games/music5.mp3` تا `music9.mp3` | Happy Without Words (Download1Music.ir) | ~~بقیهٔ بازی‌ها~~ → `bed-journey` / `bed-play` |
 
 ## اولویت ۱ — هویت سایت و جایگزینی موسیقی‌های دانلودی
 
@@ -436,4 +436,4 @@ vocals, singing, choir, humming, spoken words, lyrics, EDM, dubstep, rock guitar
 | — | باغ آیه‌ها: بدون موسیقی |
 
 music1 و music4 تا music9 حذف شدند. فقط music2/music3 (Suno، پیروزی و باخت کهن دیار) مانده‌اند.
-بررسی: Spleeter نشان داد سهم صدای آواز در bed-play −۳۶ dB، bed-journey −۱۵ (نی) و bed-kohan −۱۷ dB (مثل music1 با −۱۶) است؛ در طیف‌نگار بخش «آواز» هیچ هجا یا کلمه‌ای دیده نشد، فقط نت‌های کشیدهٔ ساز. حلقه: برش روی ضرب (۴ ضرب)، هم‌پوشانی ۲ تا ۳ ثانیه، −۱۴ LUFS.
+بررسی: در طیف‌نگار بخشی که Spleeter «آواز» تشخیص داد، هیچ هجا یا کلمه‌ای دیده نشد؛ فقط نت‌های کشیدهٔ نی و ساز بود (دقیقاً مثل music1 قبلی). حلقه: برش روی ضرب، هم‌پوشانی ۲ تا ۳ ثانیه، بلندی −۱۴ LUFS.
