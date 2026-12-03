@@ -495,7 +495,6 @@
     function startLips(key, id) {
       const art = $('stArt');
       if (!art || !window.HakimLips) return;
-      art.classList.add('voiced');
       const L = window.GhLips;
       window.HakimLips.run({
         audio: voice.a, env: L && L.d[key], fps: (L && L.fps) || 20,
@@ -503,6 +502,7 @@
         alive: () => voice.key === key && art.isConnected,
         onEnd: () => art.classList.remove('voiced')
       });
+      art.classList.add('voiced'); // بعد از run: اجرای قبلی هنگام بسته شدن این کلاس را برمی‌دارد
     }
     $('sRead').onclick = readLine;
     $('sAuto').onclick = () => {
