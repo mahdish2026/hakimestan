@@ -5,6 +5,8 @@
  * اگر متنِ فعلیِ منبع صدای آماده نداشته باشد (مثلاً پیام تشویقِ لحظه‌ای)، دکمه پنهان می‌ماند.
  * صفحه‌هایی که متن را پس از نمایش قالب‌بندی می‌کنند (کسر طبقاتی و…) می‌توانند متن خام را در
  * data-hk-read-text روی خود دکمه بگذارند تا کلید از همان ساخته شود.
+ * دکمه‌هایی با data-hk-read-seq (متن پویا با عددهای تصادفی، مثل حباب «چکش تقسیم»): اگر کل متن صدا نداشته باشد،
+ * با js/hakim-read-seq.js به تکه‌های ثابت + عدد شکسته و تکه‌به‌تکه پخش می‌شود؛ اگر تکه‌ای صدا نداشته باشد، پنهان.
  */
 (function(){
   'use strict';
@@ -13,6 +15,7 @@
   const me=document.currentScript&&document.currentScript.src;
   const base=me?new URL('../',me).href:new URL('../',location.href).href;
   let keys=null;              // Set کلیدهای موجود
+  let nums=new Set();         // اتم‌های عدد موجود (games/audio/read/num)
   let audio=null, currentButton=null, activeKey='';
 
   function readKey(text){
@@ -23,13 +26,14 @@
   }
   function loadKeys(){
     if(keys)return;
-    if(typeof window.HakimReadClips==='string'){keys=new Set(window.HakimReadClips.split(/\s+/).filter(Boolean));return;}
+    const numSet=()=>new Set(String(window.HakimReadNums||'').split(/\s+/).filter(Boolean));
+    if(typeof window.HakimReadClips==='string'){keys=new Set(window.HakimReadClips.split(/\s+/).filter(Boolean));nums=numSet();return;}
     if(document.querySelector('script[data-hk-read-clips]'))return;
     const s=document.createElement('script');
     s.src=base+'js/hakim-read-clips.js';
     s.async=true;
     s.dataset.hkReadClips='1';
-    s.onload=()=>{keys=new Set(String(window.HakimReadClips||'').split(/\s+/).filter(Boolean));refresh();};
+    s.onload=()=>{keys=new Set(String(window.HakimReadClips||'').split(/\s+/).filter(Boolean));nums=numSet();refresh();};
     s.onerror=()=>{keys=new Set();refresh();};
     (document.head||document.documentElement).appendChild(s);
   }
@@ -40,6 +44,16 @@
     if(button.hasAttribute('data-hk-read-text'))return readKey(button.getAttribute('data-hk-read-text'));
     const source=sourceOf(button);
     return source?readKey(source.textContent):'';
+  }
+  // برنامهٔ پخش: {key} برای صدای کامل، یا {list} برای پخش تکه‌ای، یا null
+  function planOf(button){
+    if(!keys)return null;
+    const key=keyOf(button);
+    if(key&&keys.has(key))return {key};
+    if(!button.hasAttribute('data-hk-read-seq')||button.hasAttribute('data-hk-read-text')||!window.HakimReadSeq)return null;
+    const source=sourceOf(button);
+    const list=source&&window.HakimReadSeq.plan(source,k=>keys.has(k),a=>nums.has(a));
+    return list?{key,list}:null;
   }
   function label(button){return button.dataset.hkReadAloudLabel||'شنیدن توضیح';}
   function resetButton(button){
@@ -58,8 +72,9 @@
     if(b)duck(false);
   }
   function play(button){
-    const key=keyOf(button);
-    if(!key||!keys||!keys.has(key)){refresh();return;}
+    const plan=planOf(button);
+    if(!plan){refresh();return;}
+    const key=plan.key;
     audio=audio||new Audio();
     audio.preload='auto';
     currentButton=button;activeKey=key;
@@ -70,10 +85,28 @@
     button.setAttribute('aria-pressed','true');
     duck(true);
     const done=()=>{if(currentButton===button)stop();};
-    audio.onended=done;
-    audio.onerror=done;
-    audio.src=base+'games/audio/read/'+key+'.mp3';
-    try{const p=audio.play();if(p&&p.catch)p.catch(done);}catch(_e){done();}
+    const url=name=>base+'games/audio/read/'+name+'.mp3';
+    const start=()=>{try{const p=audio.play();if(p&&p.catch)p.catch(done);}catch(_e){done();}};
+    if(!plan.list){
+      audio.onended=done;
+      audio.onerror=done;
+      audio.src=url(key);
+      start();
+      return;
+    }
+    // پخش تکه‌ای: هر تکه پس از پایان قبلی؛ تکهٔ بعدی از پیش بارگیری می‌شود تا مکث کوتاه بماند
+    const list=plan.list;let i=0;
+    const ahead=new Audio();ahead.preload='auto';
+    const next=()=>{
+      if(currentButton!==button)return;
+      if(i>=list.length){done();return;}
+      audio.src=url(list[i++]);
+      if(i<list.length)ahead.src=url(list[i]);
+      start();
+    };
+    audio.onended=next;
+    audio.onerror=next;
+    next();
   }
   function bind(button){
     if(bound.has(button))return;
@@ -91,7 +124,7 @@
     loadKeys();
     document.querySelectorAll(selector).forEach(button=>{
       bind(button);
-      const ok=!!(keys&&keys.has(keyOf(button)));
+      const ok=!!planOf(button);
       if(button.hidden===ok)button.hidden=!ok;
       if(!ok&&currentButton===button)stop();
       else if(currentButton!==button&&button.getAttribute('aria-pressed')==='true')resetButton(button);
