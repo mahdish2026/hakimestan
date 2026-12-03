@@ -13,7 +13,8 @@ const sw = read('sw.js');
 const SETS = [
   { game: 'mahalle-hamdeli', tool: 'tools/hamdeli-voice.cjs', min: 144 },
   { game: 'farsi5-hamava', tool: 'tools/hamava-voice.cjs', min: 55 },
-  { game: 'math-adad', tool: 'tools/adad-voice.cjs', min: 55 }
+  { game: 'math-adad', tool: 'tools/adad-voice.cjs', min: 55 },
+  { game: 'math-measurement', tool: 'tools/math-voice.cjs', args: ['math-measurement'], min: 70 }
 ];
 let total = 0;
 for (const set of SETS) {
@@ -37,4 +38,32 @@ for (const set of SETS) {
 for (const rel of ['js/hakim-worlds.js', 'games/shahr-ghesseha/app.js', 'games/hediyeh5-mehr/app.js']) {
   assert.ok(!/SpeechSynthesisUtterance|speechSynthesis\.speak\(/.test(read(rel)), rel + ': no browser TTS');
 }
+// هیچ صفحه یا اسکریپتی در کل سایت گفتار مرورگر را به کار نمی‌برد
+const skip = new Set(['node_modules', '.git', 'tests', 'exports', 'books']);
+const offenders = [];
+(function walk(dir) {
+  for (const ent of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
+    const rel = dir ? dir + '/' + ent.name : ent.name;
+    if (ent.isDirectory()) { if (!skip.has(ent.name) && !ent.name.startsWith('.')) walk(rel); continue; }
+    if (/\.(html|js|mjs)$/.test(ent.name) && /speechSynthesis|SpeechSynthesisUtterance/.test(read(rel))) offenders.push(rel);
+  }
+})('');
+assert.deepEqual(offenders, [], 'browser speech synthesis reads Persian as Arabic; use prepared clips instead: ' + offenders.join(', '));
+
+// دکمه‌های مشترک «🔊 شنیدن…» (js/hakim-read-aloud.js): هر فایل games/audio/read در فهرست هست و sw آن را نگه می‌دارد
+const { readKey } = require('../tools/read-voice.cjs');
+assert.equal(readKey('درس کوتاه'), readKey(' درس  کوتاه\n'), 'read keys ignore whitespace like the browser helper');
+const readDir = path.join(root, 'games/audio/read');
+const readFiles = fs.existsSync(readDir) ? fs.readdirSync(readDir).filter((f) => f.endsWith('.mp3')) : [];
+const manifest = read('js/hakim-read-clips.js').match(/HakimReadClips = "([^"]*)"/);
+assert.ok(manifest, 'js/hakim-read-clips.js must define window.HakimReadClips');
+assert.deepEqual(manifest[1].split(' ').filter(Boolean).sort(), readFiles.map((f) => f.slice(0, 8)).sort(), 'read-aloud manifest out of date: run node tools/read-voice.cjs --manifest');
+for (const f of readFiles) {
+  assert.ok(/^[0-9a-f]{8}\.mp3$/.test(f), 'bad read clip name ' + f);
+  assert.ok(fs.statSync(path.join(readDir, f)).size > 2000, 'read clip too small ' + f);
+}
+assert.ok(/\^games\\\/audio\\\/read\\\/\[0-9a-f\]\{8\}\\\.mp3\$/.test(sw), 'sw must cache games/audio/read clips');
+assert.ok(sw.includes("'./js/hakim-read-clips.js'"), 'sw must precache the read-aloud manifest');
+total += readFiles.length;
+
 console.log('voice-clips: ' + total + ' prepared Persian clips present and cached; no browser TTS in ' + SETS.length + ' games + shared players');

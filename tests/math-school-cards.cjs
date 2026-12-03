@@ -123,7 +123,7 @@ assert.match(sw, /'\.\/js\/hakim-read-aloud\.js'/);
 for (const rel of ['games/math-learning-1.html', 'games/math-olgoha.html', 'games/math-nesbat.html']) {
   assert.ok(read(rel).includes('../js/hakim-read-aloud.js'), `${rel}: local read-aloud helper missing`);
 }
-assert.ok(read('js/hakim-read-aloud.js').includes('SpeechSynthesisUtterance'), 'read-aloud speech fallback missing');
+assert.ok(!/SpeechSynthesisUtterance|speechSynthesis/.test(read('js/hakim-read-aloud.js')) && read('js/hakim-read-aloud.js').includes('games/audio/read/'), 'read-aloud must play prepared Persian clips, never browser TTS');
 
 const readme = read('README.md');
 for (const rel of ['math-adad.html', 'math-fasl2.html', 'math-learning-1.html', 'math-time-mission.html', 'math-olgoha.html', 'math-measurement.html', 'math-stats.html']) {

@@ -1644,7 +1644,7 @@ function buildLabGuide(exp){
     '<div class="lab-guide-actions">'+
       '<button class="btn ghost small" id="lab-guide-tip" type="button">'+ui('bulb')+' نکتهٔ حکیم</button>'+
       '<button class="btn ghost small" id="lab-reset" type="button">'+ui('replay')+' شروع دوباره</button>'+
-      '<button class="btn ghost small hk-read-aloud" type="button" data-hk-read-aloud="#lab-guide-message" data-hk-read-aloud-label="شنیدن پیام حکیم" aria-controls="lab-guide-message" aria-pressed="false" aria-label="شنیدن پیام حکیم با صدای مرد فارسی دستگاه" hidden>🔊 شنیدن پیام حکیم</button>'+
+      '<button class="btn ghost small hk-read-aloud" type="button" data-hk-read-aloud="#lab-guide-message" data-hk-read-aloud-label="شنیدن پیام حکیم" aria-controls="lab-guide-message" aria-pressed="false" aria-label="شنیدن پیام حکیم با صدای حکیم" hidden>🔊 شنیدن پیام حکیم</button>'+
     '</div>'+
   '</div>';
 }
@@ -7042,17 +7042,7 @@ const VOICE_CLIPS = {
 };
 let voiceOn = true, curAudio = null, curAudioFx = null, speakTimer = null, paceTimer = null, curDialogue = null;
 
-function faVoice(){
-  try{
-    if(!('speechSynthesis' in window)) return null;
-    const vs = window.speechSynthesis.getVoices() || [];
-    return vs.find(function(v){ return /^fa([-_]IR)?$/i.test(v.lang); }) ||
-           vs.find(function(v){ return /^fa/i.test(v.lang); }) || null;
-  }catch(e){ return null; }
-}
-if('speechSynthesis' in window){
-  try{ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){ faVoice(); }; }catch(e){}
-}
+/* گفتار مرورگر به کار نمی‌رود (فارسی را عربی می‌خواند)؛ بدون کلیپ، متن با تایپ آرام نمایش داده می‌شود. */
 /* ---------- تنظیم صدای شخصیت‌ها ----------
    hakim: صدای مردانهٔ انتخابی (بدون هیچ پردازش) — کلیپ‌ها از پیش ضبط و در همین فایل جاسازی شده‌اند
    برای اینکه صدای حکیم «پیرتر» یا «جوان‌تر» شود، فقط همین اعداد را تغییر بده:
@@ -7127,16 +7117,11 @@ function attachVoiceFx(el, who){
     return null;
   }
 }
-function speakerPreset(who){
-  /* صدای گویندهٔ مرورگر به‌عنوان پشتیبان: حکیم = مردانه و آرام، چراغک = بچگونه (زیر و تند) */
-  return (who === 'hakim') ? {pitch:0.92, rate:1.00} : {pitch:1.85, rate:1.12};
-}
 function stopSpeech(){
   clearTimeout(speakTimer); clearInterval(paceTimer);
   if(curAudioFx && curAudioFx.stop){ try{ curAudioFx.stop(); }catch(e){} }
   curAudioFx = null;
   if(curAudio){ try{ curAudio.pause(); }catch(e){} curAudio = null; }
-  try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
 }
 function setVoiceUI(){
   document.querySelectorAll('.voice-toggle').forEach(function(b){
@@ -7159,7 +7144,7 @@ function playDialogue(who, lines, textEl, actionsEl){
   const clipSrc = voiceOn ? VOICE_CLIPS[who] : '';
   const clipList = Array.isArray(clipSrc) ? clipSrc.filter(Boolean) : (clipSrc ? [clipSrc] : []);
   let audioFailed = false;
-  function switchToBrowserVoice(){
+  function switchToTextOnly(){
     if(audioFailed || finished) return;
     audioFailed = true;
     clearInterval(paceTimer);
@@ -7178,7 +7163,7 @@ function playDialogue(who, lines, textEl, actionsEl){
       if(finished || audioFailed) return;
       if(ci >= clipList.length){ revealAll(); finish(); return; }
       let aud = null;
-      try{ aud = new Audio(clipList[ci]); }catch(e){ switchToBrowserVoice(); return; }
+      try{ aud = new Audio(clipList[ci]); }catch(e){ switchToTextOnly(); return; }
       curAudio = aud;
       curAudioFx = attachVoiceFx(aud, who);
       if(single){
@@ -7186,14 +7171,14 @@ function playDialogue(who, lines, textEl, actionsEl){
         const t0 = Date.now();
         aud.onloadedmetadata = function(){ meta = true; if(aud.duration && isFinite(aud.duration)) dur = aud.duration/baseRate; };
         aud.onended = function(){ if(finished) return; revealAll(); finish(); };
-        aud.onerror = switchToBrowserVoice;
+        aud.onerror = switchToTextOnly;
         try{
           const pr = (typeof aud.play === 'function') ? aud.play() : null;
-          if(pr && typeof pr.catch === 'function') pr.catch(switchToBrowserVoice);
-        }catch(e){ switchToBrowserVoice(); return; }
+          if(pr && typeof pr.catch === 'function') pr.catch(switchToTextOnly);
+        }catch(e){ switchToTextOnly(); return; }
         paceTimer = setInterval(function(){
           if(finished || audioFailed){ clearInterval(paceTimer); return; }
-          if(!meta && Date.now()-t0 > 2000){ switchToBrowserVoice(); return; }
+          if(!meta && Date.now()-t0 > 2000){ switchToTextOnly(); return; }
           const seg = dur*1000/Math.max(1, lines.length);
           const target = Math.min(lines.length, Math.floor((Date.now()-t0)/seg) + 1);
           while(idx < target) addLine(lines[idx++]);
@@ -7203,23 +7188,23 @@ function playDialogue(who, lines, textEl, actionsEl){
           if(finished || audioFailed) return;
           speakTimer = setTimeout(function(){ if(finished || audioFailed) return; ci++; playNextClip(); }, gapMs);
         };
-        aud.onerror = switchToBrowserVoice;
+        aud.onerror = switchToTextOnly;
         try{
           const pr = (typeof aud.play === 'function') ? aud.play() : null;
-          if(pr && typeof pr.catch === 'function') pr.catch(switchToBrowserVoice);
-        }catch(e){ switchToBrowserVoice(); return; }
+          if(pr && typeof pr.catch === 'function') pr.catch(switchToTextOnly);
+        }catch(e){ switchToTextOnly(); return; }
         if(idx < lines.length) addLine(lines[idx++]);   /* جمله، همراه با شروع صدای همان جمله */
       }
       started = true;
     }
     try{ playNextClip(); }catch(e){ started = false; }
     if(started) return;
-    switchToBrowserVoice();
+    switchToTextOnly();
     return;
   }
   fallback();
 
-  /* ۲) گویندهٔ مرورگر با زبان fa-IR (تنظیم صدا برای مردانه/بچگونه) */
+  /* ۲) بدون کلیپ: نمایش تایپی جمله‌ها (گفتار مرورگر فارسی را عربی می‌خواند) */
   function fallback(){
     (function step(i){
       if(finished) return;
@@ -7234,18 +7219,8 @@ function playDialogue(who, lines, textEl, actionsEl){
         if(ci % 3 === 0) SND.tick();
         if(ci < line.length){ speakTimer = setTimeout(tick, 26); return; }
         textEl.insertBefore(document.createElement('div'), textEl.lastChild);
-        const p = speakerPreset(who);
-        if(voiceOn && ('speechSynthesis' in window) && faVoice()){
-          try{
-            const u = new SpeechSynthesisUtterance(line);
-            u.lang = 'fa-IR'; u.voice = faVoice(); u.pitch = p.pitch; u.rate = p.rate;
-            u.onend = function(){ speakTimer = setTimeout(function(){ step(i+1); }, 220); };
-            u.onerror = function(){ speakTimer = setTimeout(function(){ step(i+1); }, 200); };
-            window.speechSynthesis.speak(u);
-            return;
-          }catch(e){}
-        }
-        speakTimer = setTimeout(function(){ step(i+1); }, 420);
+        /* زمان خواندن هر جمله متناسب با طولش (بدون گفتار مرورگر) */
+        speakTimer = setTimeout(function(){ step(i+1); }, Math.min(2600, 420 + line.length * 18));
       })();
     })(idx);
   }

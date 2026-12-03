@@ -25,7 +25,7 @@ const num = (s) => {
 };
 const dropSpelled = (s) => s.replace(/([0-9۰-۹]+(?:[٬,][0-9۰-۹]{3})*)([^()0-9۰-۹]{0,40}?)\s*\(([^)]*)\)/g,
   (m, n, mid, par) => (par.trim().replace(/^یک هزار/, 'هزار') === num(n).replace(/^یک هزار/, 'هزار') || par.trim() === num(n) ? n + mid : m));
-const spoken = (s) => dropSpelled(String(s)).replace(/([0-9۰-۹٬]{3,}) و ([0-9۰-۹])/g, '$1، و $2').replace(/((?:^|[^0-9۰-۹٬٫])[0-9۰-۹]*[0۰]) و ([0-9۰-۹])/g, '$1، و $2').replace(/((?:^|[^0-9۰-۹٬٫])[0-9۰-۹]*[0۰]) و ([0-9۰-۹])/g, '$1، و $2') /* «۲۰ و ۱» نه «بیست و یک» */.replace(/(هزار|میلیون|میلیارد) و ([0-9۰-۹]{1,3}٬)/g, '$1، و $2').replace(/(^|[\s:«])([0-9۰-۹])\s*\)/g, (m, a, d, off, str) => { const before = str.slice(0, off); return before.lastIndexOf('(') > before.lastIndexOf(')') ? m : a + d + '، '; }).replace(/[☐□]/g, '').replace(/؟(\s*؟)+/g, '؟').replace(/\s*—\s*/g, '، ')
+const spoken = (s) => dropSpelled(String(s)).replace(/([0-9۰-۹٬]{2,}) و ([0-9۰-۹])/g, '$1، و $2').replace(/((?:^|[^0-9۰-۹٬٫])[0-9۰-۹]*[0۰]) و ([0-9۰-۹])/g, '$1، و $2').replace(/((?:^|[^0-9۰-۹٬٫])[0-9۰-۹]*[0۰]) و ([0-9۰-۹])/g, '$1، و $2') /* «۲۰ و ۱» نه «بیست و یک» */.replace(/(هزار|میلیون|میلیارد) و ([0-9۰-۹]{1,3}٬)/g, '$1، و $2').replace(/(^|[\s:«])([0-9۰-۹])\s*\)/g, (m, a, d, off, str) => { const before = str.slice(0, off); return before.lastIndexOf('(') > before.lastIndexOf(')') ? m : a + d + '، '; }).replace(/[☐□]/g, '').replace(/؟(\s*؟)+/g, '؟').replace(/\s*—\s*/g, '، ')
   .replace(/\(([^)]*)\)/g, '، $1،')
   .replace(/([0-9۰-۹]+(?:[٬,][0-9۰-۹]{3})*(?:[٫][0-9۰-۹]+)?)/g, (m) => ' ' + num(m) + ' ')
   .replace(/\s*×\s*/g, ' ضربدر ').replace(/\s*÷\s*/g, ' تقسیم بر ').replace(/\s*=\s*/g, ' مساوی ').replace(/\s*\+\s*/g, ' به‌علاوهٔ ')

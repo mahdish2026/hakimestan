@@ -153,8 +153,8 @@
     list.forEach(function (el) { try { var p = el.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} });
   }
   function talking() {
-    if (others.some(function (el) { return !el.loop && !el.paused && !el.ended; })) return true;
-    try { return !!(window.speechSynthesis && window.speechSynthesis.speaking); } catch (e) { return false; }
+    // گفتار فقط از فایل‌های آماده است (گفتار مرورگر در حکیمستان به کار نمی‌رود)
+    return others.some(function (el) { return !el.loop && !el.paused && !el.ended; });
   }
   function duck() { audio.volume = talking() ? DUCK : VOL; }
   function watchSay() {
@@ -184,12 +184,6 @@
       };
       wrapped.__hes = true;
       MP.play = wrapped;
-    }
-    if (window.speechSynthesis && speechSynthesis.speak && !speechSynthesis.speak.__hes) {
-      var nativeSpeak = speechSynthesis.speak.bind(speechSynthesis);
-      var sp = function (u) { var r = nativeSpeak(u); if (songOn()) setTimeout(function () { duck(); watchSay(); }, 60); return r; };
-      sp.__hes = true;
-      speechSynthesis.speak = sp;
     }
   } catch (e) {}
 
