@@ -14,7 +14,8 @@ const SETS = [
   { game: 'mahalle-hamdeli', tool: 'tools/hamdeli-voice.cjs', min: 144 },
   { game: 'farsi5-hamava', tool: 'tools/hamava-voice.cjs', min: 55 },
   { game: 'math-adad', tool: 'tools/adad-voice.cjs', min: 55 },
-  { game: 'math-measurement', tool: 'tools/math-voice.cjs', args: ['math-measurement'], min: 70 }
+  { game: 'math-measurement', tool: 'tools/math-voice.cjs', args: ['math-measurement'], min: 70 },
+  { game: 'math-stats', tool: 'tools/math-voice.cjs', args: ['math-stats'], min: 63 },
 ];
 let total = 0;
 for (const set of SETS) {
