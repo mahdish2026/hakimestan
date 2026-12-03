@@ -251,6 +251,22 @@
     next();
   }
   const readBtn = (id, extra) => `<button type="button" class="btn-soft gh-read${extra || ''}" id="${id}" aria-pressed="false"><span class="gh-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">بخوان</span></button>`;
+  /* ───────── صدای سؤال‌ها: سؤال و گزینه‌ها با صدای راوی، توضیحِ پاسخ با صدای حکیم ─────────
+     audio/<ایستگاه>-t<سؤال>.mp3 (تلهٔ امتحان) · audio/<ایستگاه>-g<بازی>q<سؤال>.mp3 (کدام رفتار؟/چه کسی گفت؟) · پسوند ‎-w‎ = توضیح.
+     اگر کودک یک بار سؤالی را شنیده باشد، توضیحِ جوابِ درست هم خودکار خوانده می‌شود. */
+  let listenMode = false;
+  const qRow = (qText, id) => `<div class="gh-qrow"><p class="gh-qq">${esc(qText)}</p>${readBtn(id, ' gh-qread')}</div>`;
+  function bindQRead(btn, key, text) {
+    if (!btn) return;
+    btn.onclick = () => { listenMode = true; playClip(key, text, btn); };
+  }
+  function whyFb(cls, html, key, text, auto) {
+    fb(cls, `<span class="gh-whyrow"><span>${html}</span><button type="button" class="gh-whyread" aria-label="شنیدن توضیح" aria-pressed="false"><span class="gh-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl sr-only">بخوان</span></button></span>`);
+    const b = $('fb') && $('fb').querySelector('.gh-whyread');
+    if (!b) return;
+    b.onclick = () => playClip(key + '-w', text, b);
+    if (auto && listenMode) later(() => { if (b.isConnected && voice.key !== key + '-w') playClip(key + '-w', text, b); }, 650);
+  }
   const capWords = (text) => {
     const ws = String(text).split(/\s+/).filter(Boolean), step = Math.min(0.04, 1.3 / Math.max(1, ws.length));
     return `<span class="sr-only">${esc(text)}</span><span aria-hidden="true">${ws.map((w, i) => `<span class="gh-w" style="--d:${(0.12 + i * step).toFixed(3)}s">${esc(w)}</span>`).join(' ')}</span>`;
@@ -739,20 +755,23 @@
     const show = () => {
       const it = g.qs[q]; tries = 0;
       body.innerHTML = `<div class="gh-choose"><div class="gh-art gh-chart" id="chArt"></div>
-        <div><p class="gh-prog">سؤال ${fa(q + 1)} از ${fa(g.qs.length)}</p><p class="gh-qq">${esc(it.q)}</p>
+        <div><p class="gh-prog">سؤال ${fa(q + 1)} از ${fa(g.qs.length)}</p>${qRow(it.q, 'chRead')}
         <div class="gh-opts" role="group" aria-label="گزینه‌ها">${shuffle(it.options.map((t, i) => ({ t, i }))).map((o, k) => `<button type="button" class="gh-opt" style="--i:${k}" data-o="${o.i}">${esc(o.t)}</button>`).join('')}</div></div></div>`;
       draw('calm');
+      const qk = s.id + '-g' + GI + 'q' + q;
+      hushVoice(); bindQRead($('chRead'), qk, it.q);
       body.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => {
         const i = Number(b.getAttribute('data-o')); tries++;
+        if (voice.key === qk) hushVoice();
         if (i === it.a) {
           if (tries === 1) firstOk++;
           b.classList.add('ok'); body.querySelectorAll('[data-o]').forEach((x) => (x.disabled = true));
           draw('happy'); play(true, b); tone('win'); burst(b, ['✨', '📖', '⭐'], 12);
-          fb('ok', '✔ ' + esc(it.why));
+          whyFb('ok', '✔ ' + esc(it.why), qk, it.why, true);
           report(s, 'g' + GI + 'q' + q, it.q, it.options[i], it.options[it.a], tries === 1, tries, true);
           const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'btn-primary gh-qnext';
           nx.textContent = q < g.qs.length - 1 ? 'سؤال بعد ←' : 'دیدن نتیجه ←';
-          nx.onclick = () => { q++; if (q < g.qs.length) { $('fb').className = 'q-feedback'; show(); HC()?.paintFaces(main); } else { body.innerHTML = `<div class="gh-art gh-chart">${ART.panel({ scene: s.scene, cast: [...new Set(g.qs.flatMap((x) => x.who || []))].filter(castOf).slice(0, 3), mood: Object.fromEntries(g.qs.flatMap((x) => x.who || []).map((id) => [id, 'happy'])) }, D.cast, 'همه خوشحال‌اند')}</div>`; complete(firstOk / g.qs.length, firstOk + ' از ' + g.qs.length + ' در اوّلین تلاش'); } };
+          nx.onclick = () => { hushVoice(); q++; if (q < g.qs.length) { $('fb').className = 'q-feedback'; show(); HC()?.paintFaces(main); } else { body.innerHTML = `<div class="gh-art gh-chart">${ART.panel({ scene: s.scene, cast: [...new Set(g.qs.flatMap((x) => x.who || []))].filter(castOf).slice(0, 3), mood: Object.fromEntries(g.qs.flatMap((x) => x.who || []).map((id) => [id, 'happy'])) }, D.cast, 'همه خوشحال‌اند')}</div>`; complete(firstOk / g.qs.length, firstOk + ' از ' + g.qs.length + ' در اوّلین تلاش'); } };
           b.closest('.gh-opts').after(nx); later(() => nx.focus({ preventScroll: true }), 30);
         } else {
           b.classList.add('no'); b.disabled = true; shake(b); draw('sad'); play(false, b); tone('err');
@@ -820,19 +839,22 @@
     const show = () => {
       const it = qs[q]; tries = 0;
       art.classList.remove('snap', 'safe');
-      $('trBody').innerHTML = `<p class="gh-prog">سؤال ${fa(q + 1)} از ${fa(qs.length)}</p><p class="gh-qq">${esc(it.q)}</p>
+      $('trBody').innerHTML = `<p class="gh-prog">سؤال ${fa(q + 1)} از ${fa(qs.length)}</p>${qRow(it.q, 'trRead')}
         <div class="gh-opts" role="group" aria-label="گزینه‌ها">${it.options.map((t, i) => `<button type="button" class="gh-opt" style="--i:${i}" data-o="${i}"><span class="gh-optn" aria-hidden="true">${'الف،ب،ج،د'.split('،')[i] || fa(i + 1)}</span> ${esc(t)}</button>`).join('')}</div>`;
+      const qk = s.id + '-t' + q;
+      hushVoice(); bindQRead($('trRead'), qk, it.q);
       $('trBody').querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => {
         const i = Number(b.getAttribute('data-o')); tries++;
+        if (voice.key === qk) hushVoice();
         if (i === it.a) {
           if (tries === 1) firstOk++;
           b.classList.add('ok'); $('trBody').querySelectorAll('[data-o]').forEach((x) => (x.disabled = true));
           art.classList.remove('snap'); void art.offsetWidth; art.classList.add('safe');
           play(true, b); tone('win'); burst(b, ['🧀', '✨', '⭐'], 10);
-          fb('ok', '🧀 آفرین، از تله گذشتی! ' + esc(it.why));
+          whyFb('ok', '🧀 آفرین، از تله گذشتی! ' + esc(it.why), qk, it.why, true);
           report(s, 'trap' + q, it.q, it.options[i], it.options[it.a], tries === 1, tries);
           const nx = $('trNext'); nx.hidden = false;
-          if (q < qs.length - 1) { nx.textContent = 'سؤال بعد ←'; nx.onclick = () => { q++; nx.hidden = true; $('fb').className = 'q-feedback'; show(); }; }
+          if (q < qs.length - 1) { nx.textContent = 'سؤال بعد ←'; nx.onclick = () => { hushVoice(); q++; nx.hidden = true; $('fb').className = 'q-feedback'; show(); }; }
           else {
             const r = firstOk / qs.length, first = !p.trap;
             p.trap = { r: first ? r : Math.max(r, p.trap.r) }; if (first) profile.xp += 10; save();
@@ -843,7 +865,8 @@
           b.classList.add('no'); b.disabled = true; shake(b);
           art.classList.remove('snap', 'safe'); void art.offsetWidth; art.classList.add('snap');
           play(false, b); tone('snap');
-          fb('err', '🪤 تَق! این گزینه تله بود. ' + (tries === 1 ? 'دوباره سؤال را بخوان و گزینهٔ دیگری را امتحان کن.' : esc(it.why)));
+          if (tries === 1) fb('err', '🪤 تَق! این گزینه تله بود. دوباره سؤال را بخوان و گزینهٔ دیگری را امتحان کن.');
+          else whyFb('err', '🪤 تَق! این گزینه تله بود. ' + esc(it.why), qk, it.why, false);
         }
       }));
     };

@@ -437,3 +437,104 @@ vocals, singing, choir, humming, spoken words, lyrics, EDM, dubstep, rock guitar
 
 music1 و music4 تا music9 حذف شدند. فقط music2/music3 (Suno، پیروزی و باخت کهن دیار) مانده‌اند.
 بررسی: در طیف‌نگار بخشی که Spleeter «آواز» تشخیص داد، هیچ هجا یا کلمه‌ای دیده نشد؛ فقط نت‌های کشیدهٔ نی و ساز بود (دقیقاً مثل music1 قبلی). حلقه: برش روی ضرب، هم‌پوشانی ۲ تا ۳ ثانیه، بلندی −۱۴ LUFS.
+
+---
+
+## اولویت ۵ — دو آهنگ تازه (جینگل چالش روزانه + جشن کارنامه)
+
+> گذرنامهٔ قهرمان آهنگ جدا نمی‌گیرد: مهرها داخل خود بازی‌ها می‌خورند و آن‌جا آهنگ پایان بازی پخش می‌شود. لوح‌نگار (cert-studio) ابزار معلم است؛ «جشن کارنامه» به بخش «لوح جامع حکیمِ جوان» در گذرنامه می‌رود.
+
+### ۱) «مهر طلایی» — `daily-stamp.mp3` (جینگل کوتاه)
+جا: مرور هوشمند (`morur.html`)، لحظه‌ای که سه قدمِ چالش امروز کامل می‌شود و مهر طلایی می‌خورد. Suno معمولاً آهنگ را بلندتر می‌سازد؛ بهترین ۱۵ تا ۲۰ ثانیه را خودمان جدا می‌کنیم.
+
+**Style:**
+```
+Short Persian children's celebration jingle, bright fanfare, kids choir shout, santur glissando, daf, tombak, hand claps, bright major key, 120 bpm, clear Persian pronunciation
+```
+**Exclude:**
+```
+English lyrics, rap, autotune, EDM, heavy metal, distorted guitar, sad, minor key
+```
+**Lyrics:**
+```
+[Intro]
+[Santur glissando]
+
+[Chorus]
+سه قَدَم رَفتی، تُموم شُد
+مُهرِ طَلایی مالِ تو شُد
+شُعله روشَن، دِل روشَن
+فَردا میای؟ (آره، حَتماً!)
+
+[Kids choir shout]
+یِک، دو، سه... حَکیمِستان!
+
+[End]
+```
+
+### ۲) «جشن کارنامه» — `year-end.mp3` (ترانهٔ پایان سال پنجم)
+جا: گذرنامهٔ قهرمان (`masir-yadgiri.html`)، بخش «لوح جامع حکیمِ جوان».
+
+**Style:**
+```
+Persian children's graduation celebration song, festive and heartfelt, Iranian pop-folk, solo child vocal with kids choir, call and response, daf, tombak, santur, kamancheh, hand claps, bright major key, key change in final chorus, 112 bpm, clear Persian pronunciation
+```
+**Exclude:**
+```
+English lyrics, rap, autotune, EDM, heavy metal, distorted guitar, sad, minor key
+```
+**Lyrics:**
+```
+[Intro]
+[Daf roll, santur melody]
+
+[Verse 1]
+مِهر که اومَد، کیفا نو بود
+دِلا پُر از یه آرزو بود
+از شِعرِ فِردُوسی تا کَسر و اَعشار
+یاد گِرِفتیم با هَم، یار به یار
+
+[Chorus]
+جَشنِ کارنامه، جَشنِ ما
+دَست بِزَن تا آسِمونا
+کِلاسِ پَنجُم، خُداحافِظ
+یادِت تو دِلِ ما مَحفوظ
+
+[Verse 2]
+ایرانِ عَزیز رو گَشتیم رو نَقشه
+از کَویر و دَریا تا کوه و بیشه
+تو آزمایشگاه پُرسیدیم: چِرا؟
+حَکیم خَندید و گُفت: جَوابِش با شُما!
+
+[Chorus]
+جَشنِ کارنامه، جَشنِ ما
+دَست بِزَن تا آسِمونا
+کِلاسِ پَنجُم، خُداحافِظ
+یادِت تو دِلِ ما مَحفوظ
+
+[Bridge: call and response]
+مُعَلِّمِ مَهرَبون؟ (مَمنونیم!)
+بابا و مامانِ ما؟ (مَمنونیم!)
+دوستای هَم کِلاسی؟ (مَمنونیم!)
+حَکیمِ دانا؟ (مَمنونیم! مَمنونیم!)
+
+[Key change]
+[Final Chorus]
+جَشنِ کارنامه، جَشنِ ما
+دَست بِزَن تا آسِمونا
+کِلاسِ شیشُم، سَلام، سَلام!
+ما اومَدیم با شور و اِلهام
+
+[Outro]
+[Kids choir shout]
+یِک، دو، سه... حَکیمِستان!
+
+[End]
+```
+
+### ✅ وضعیت اولویت ۵
+کاربر هر دو را در یک آهنگ ساخت («جشن کارنامه»، ۲:۳۷). جداسازی با Spleeter: آواز «مهر طلایی» از ثانیهٔ ۸٫۵ تا ۲۵٫۵، سکوتِ کامل آواز در ۲۶ تا ۲۸، بعد مقدمهٔ دف «جشن کارنامه» (۱۲۳ ضرب در دقیقه، شروع آواز روی ضربِ ۸٫۳۲).
+| فایل | برش | کجا |
+|---|---|---|
+| `games/audio/suno/daily-stamp.mp3` | ۴٫۳۵ تا ۲۶٫۶ ثانیه (۲۲ ثانیه، فید پایانی ۰٫۸) | مرور هوشمند: کامل شدن چالش امروز (`HakimEndSong.play('daily')`) |
+| `games/audio/suno/year-end.mp3` | از ۲۶٫۷ تا پایان (۲:۱۰) | گذرنامهٔ قهرمان: زبانهٔ «لوح جامع حکیمِ جوان»؛ بار اوّل هر نشست خودکار، بعد با ▶ |

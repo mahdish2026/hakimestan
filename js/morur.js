@@ -70,7 +70,7 @@
     var st = $('dcStamp');
     st.classList.toggle('on', !!r.rec.stamp);
     if (r.newly || fresh) { st.classList.remove('fresh'); void st.offsetWidth; st.classList.add('fresh'); }
-    if (r.newly) confetti();
+    if (r.newly) { confetti(); stampSong(); }
     renderStreak();
     renderCalendar();
     return r;
@@ -339,6 +339,7 @@
     $('rvProg').style.width = '100%';
     var b = $('rvCard').querySelector('[data-act="close"]'); if (b) b.focus();
     if (pct >= 60 || r.newly) confetti();
+    if (r.newly) stampSong();
     S.finished = true;
   }
   function closeSession() {
@@ -353,6 +354,10 @@
     if (t && t.focus) t.focus();
   }
 
+  /* «مهر طلایی»: جینگل کوتاهِ حکیمستان وقتی سه قدمِ چالش امروز کامل می‌شود (games/end-song.js) */
+  function stampSong() {
+    try { if (window.HakimEndSong) window.HakimEndSong.play('daily', { delay: 450 }); } catch (e) {}
+  }
   function confetti() {
     if (reduce) return;
     var box = document.createElement('div'); box.className = 'fam-confetti'; box.setAttribute('aria-hidden', 'true');

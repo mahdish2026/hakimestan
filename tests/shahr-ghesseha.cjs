@@ -57,6 +57,13 @@ D.stations.forEach((s) => s.games.forEach((g, gi) => {
     assert.ok(fs.existsSync(path.join(AUD, s.id + '-g' + gi + '-about.mp3')), s.id + ': song story recorded');
   }
 }));
+// صدای سؤال‌ها: هر سؤالِ «تلهٔ امتحان» و «کدام/چه کسی؟» با صدای راوی، و توضیحِ جوابش با صدای حکیم
+assert.ok(swSrc.includes('(?:t\\d|g\\dq\\d)(?:-w)?'), 'sw caches question and explanation clips');
+D.stations.forEach((s) => {
+  const keys = s.trap.map((_, i) => s.id + '-t' + i);
+  s.games.forEach((g, gi) => g.type === 'choose' && g.qs.forEach((_, i) => keys.push(s.id + '-g' + gi + 'q' + i)));
+  keys.forEach((k) => ['', '-w'].forEach((suf) => assert.ok(fs.existsSync(path.join(AUD, k + suf + '.mp3')), k + suf + '.mp3 recorded (' + (suf ? 'explanation' : 'question and options') + ')')));
+});
 musicRefs.forEach(([where, k]) => assert.ok(D.music[k], where + ': known music ' + k));
 assert.deepEqual(musicRefs.map((x) => x[0]), ['s00 game 0', 's02 game 0', 's03 game 2', 's05 game 0', 's06 story 1', 's06 game 0', 's06 game 2', 's08 story 0', 's10 game 2', 's12 game 1', 's16 game 2', 's17 story 4', 's17 game 0'], 'national anthem in the story and the fill game, «ای ایران» in its verse game, AI songs of the classical poems where the book has them');
 assert.equal(Object.values(D.music).filter((m) => m.ai).length, 10, 'ten AI songs cover every classical poem of the book');
@@ -109,7 +116,8 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
   const dom = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://hakim.test/games/shahr-ghesseha.html' });
   const w = dom.window;
   w.matchMedia = (q) => ({ matches: /reduce/.test(q), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
-  w.HTMLMediaElement.prototype.play = () => Promise.resolve();
+  const plays = [];
+  w.HTMLMediaElement.prototype.play = function () { plays.push(String(this.src || '')); return Promise.resolve(); };
   w.HTMLMediaElement.prototype.pause = () => {};
   w.HTMLDialogElement && (w.HTMLDialogElement.prototype.showModal = function () { this.open = true; });
   w.scrollTo = () => {};
@@ -180,9 +188,20 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
     await click(q('#gmNext'));
     assert.ok(q('#trArt'), s.id + ': trap');
     const t0 = s.trap[0];
+    assert.ok(q('#trRead.gh-qread'), s.id + ': trap question has a read button');
+    if (s.n === 1) {
+      await click(q('#trRead'));
+      assert.ok(plays.at(-1).endsWith('/shahr-ghesseha/audio/' + s.id + '-t0.mp3'), 'read button plays the recorded question: ' + plays.at(-1));
+      assert.equal(q('#trRead').getAttribute('aria-pressed'), 'true', 'read button shows it is playing');
+    }
     await click(q(`#trBody [data-o="${(t0.a + 1) % t0.options.length}"]`));
     assert.ok(q('#trArt').classList.contains('snap'), s.id + ': the trap snaps on a wrong answer');
-    for (let k = 0; k < s.trap.length; k++) { await click(q(`#trBody [data-o="${s.trap[k].a}"]`)); await click(q('#trNext')); }
+    for (let k = 0; k < s.trap.length; k++) {
+      await click(q(`#trBody [data-o="${s.trap[k].a}"]`));
+      assert.ok(q('#fb .gh-whyread'), s.id + ': explanation can be heard');
+      if (s.n === 1 && k === 0) { await wait(750); assert.ok(plays.at(-1).endsWith('/' + s.id + '-t0-w.mp3'), 'after listening to the question, the explanation is read by itself: ' + plays.at(-1)); }
+      await click(q('#trNext'));
+    }
     assert.ok(q('#badgeBtn') && !q('#badgeBtn').disabled, s.id + ': badge unlocked');
     await click(q('#badgeBtn'), 20);
     assert.equal(A.progressOf(s), 5, s.id + ': all five steps done');
