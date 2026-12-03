@@ -277,7 +277,7 @@
       return { done, total: 4 + s.work.length, key: 'L' + s.n };
     }
   });
-  function stopAll() { timers.forEach(clearTimeout); timers = []; try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* */ } }
+  function stopAll() { timers.forEach(clearTimeout); timers = []; hushVoice(); }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function openStop(i, step) {
     L = Math.max(0, Math.min(D.stops.length - 1, i));
@@ -348,6 +348,39 @@
     } catch { return false; }
   }
 
+  /* ───────── صدای قصه: فایل آماده با گویندهٔ فارسی (audio/sNN-K.mp3، ساخته با tools/mehr-voice.cjs) ─────────
+     اگر فایل پخش نشد، صدای فارسی مرورگر و بعد حبابِ حکیم جایش را می‌گیرند. */
+  const AUDIO_DIR = 'hediyeh5-mehr/audio/';
+  const voice = { a: null, key: '', btn: null };
+  const clipKey = (stop, sl) => 's' + String(stop).padStart(2, '0') + '-' + sl;
+  function voiceBtn(b, on) {
+    if (!b || !b.isConnected) return;
+    b.classList.toggle('playing', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '⏹ توقف' : '🔊 بخوان';
+  }
+  function hushVoice() {
+    if (voice.a) { voice.a.onended = voice.a.onerror = null; try { voice.a.pause(); } catch { /* */ } }
+    try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* */ }
+    voiceBtn(voice.btn, false); voice.key = ''; voice.btn = null;
+  }
+  function playClip(key, text, btn) {
+    if (voice.key === key) { hushVoice(); return; } // دکمهٔ «توقف»
+    hushVoice();
+    const a = voice.a || (voice.a = new Audio());
+    voice.key = key; voice.btn = btn; voiceBtn(btn, true);
+    const done = () => { if (voice.key !== key) return; voiceBtn(btn, false); voice.key = ''; voice.btn = null; };
+    const fallback = () => {
+      a.onended = a.onerror = null;
+      if (voice.key !== key) return;
+      done();
+      if (!speak(text)) HC()?.say(text, 'wise');
+    };
+    a.onended = done; a.onerror = fallback;
+    a.src = AUDIO_DIR + key + '.mp3';
+    try { const pr = a.play(); if (pr && pr.catch) pr.catch((e) => { if (e && e.name === 'NotAllowedError') done(); else fallback(); }); } catch { fallback(); }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hushVoice(); });
+
   /* ───────── ۱) قصهٔ تصویری ───────── */
   // متن هر تصویر کلمه به کلمه آشکار می‌شود (فقط نمایشی؛ متن کامل برای صفحه‌خوان یکجا در دسترس است)
   function capWords(text) {
@@ -376,17 +409,17 @@
           <figcaption class="mh-cap" aria-live="polite">${capWords(s.story[slide].text)}</figcaption></figure>`}
       <div class="row mh-slidenav no-print"><button type="button" id="sPrev" ${slide === 0 ? 'disabled' : ''}>→ قبلی</button>
         <div class="mh-dots" role="group" aria-label="تصویرهای قصه">${s.story.map((_, i) => `<button type="button" data-sl="${i}" aria-label="تصویر ${fa(i + 1)}" aria-current="${i === slide}"></button>`).join('')}<button type="button" data-sl="${n}" aria-label="ببین و بگو" aria-current="${onSee}" class="see">👀</button></div>
-        ${onSee ? '' : '<button type="button" id="sRead" class="btn-soft">🔊 بخوان</button>'}
+        ${onSee ? '' : '<button type="button" id="sRead" class="btn-soft" aria-pressed="false">🔊 بخوان</button>'}
         <button type="button" id="sNext" class="btn-primary">${onSee ? 'رفتیم سراغ انتخاب ←' : slide === n - 1 ? 'ببین و بگو ←' : 'بعدی ←'}</button></div>
     </section>`;
     bindHead();
     const bar = main.querySelector('.mh-sbar i');
     requestAnimationFrame(() => requestAnimationFrame(() => { if (bar) bar.style.width = barTo; }));
     main.querySelectorAll('.mh-ghost').forEach((g) => g.addEventListener('animationend', () => g.remove(), { once: true }));
-    const goSlide = (k) => { slideDir = k < slide ? -1 : 1; slide = Math.max(0, Math.min(n, k)); if (slide > p.story) { p.story = Math.min(n, slide); save(true); } renderStory(s); HC()?.paintFaces(main); };
+    const goSlide = (k) => { hushVoice(); slideDir = k < slide ? -1 : 1; slide = Math.max(0, Math.min(n, k)); if (slide > p.story) { p.story = Math.min(n, slide); save(true); } renderStory(s); HC()?.paintFaces(main); };
     $('sPrev').onclick = () => goSlide(slide - 1);
     main.querySelectorAll('[data-sl]').forEach((b) => (b.onclick = () => goSlide(Number(b.getAttribute('data-sl')))));
-    if ($('sRead')) $('sRead').onclick = () => { if (!speak(s.story[slide].text)) HC()?.say(s.story[slide].text, 'wise'); };
+    if ($('sRead')) $('sRead').onclick = () => playClip(clipKey(L, slide), s.story[slide].text, $('sRead'));
     if (onSee) {
       $('seeTxt').oninput = (e) => { p.see = e.target.value; saveSoon(); };
       $('sNext').onclick = () => { p.story = n; if (p.see.trim()) report(s, 'see', 'ببین و بگو: ' + s.see, p.see, '—', true, 1, true); save(); go(1); };
