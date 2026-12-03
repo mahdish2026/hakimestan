@@ -107,7 +107,18 @@ assert.equal(who(), 'mostafa|hakim,mobin,mohammad', 'Mostafa laughs and answers'
 St.directStage(art, cues, -1);
 assert.equal(who(), '|', 'when the audio stops, everyone is back to normal');
 assert.ok(!art.classList.contains('reading'), 'stage un-dims');
-assert.ok(/playClip\(clipKey\(L, slide\), s\.story\[slide\]\.text, \$\('sRead'\), \(f\) => directStage\(art, cues, f\)\)/.test(appSrc), '«بخوان» drives the stage');
+assert.ok(/playClip\(key, s\.story\[slide\]\.text, \$\('sRead'\), \(f\) => directStage\(art, cues, f\)\)/.test(appSrc), '«بخوان» drives the stage');
+// هم‌زمانی دهان با صدا: پوشِ بلندیِ همهٔ ۵۸ فایل، و گوینده‌های talking دهانشان با آن باز و بسته می‌شود
+{
+  const lw = {}; new Function('window', fs.readFileSync(path.join(root, 'games/hediyeh5-mehr/lips.js'), 'utf8'))(lw);
+  const clips = fs.readdirSync(path.join(root, 'games/hediyeh5-mehr/audio')).filter((f) => /^s\d\d-\d+\.mp3$/.test(f)).map((f) => f.slice(0, -4)).sort();
+  assert.deepEqual(Object.keys(lw.MehrLips.d).sort(), clips, 'every story clip has a fresh lip envelope (python3 tools/lip-env.py mehr)');
+  assert.ok(Object.values(lw.MehrLips.d).every((e) => /^[0-9]+$/.test(e) && /[5-9]/.test(e)), 'envelopes open the mouth');
+  assert.ok(/HakimLips\.run\(\{ audio: voice\.a, env: M && M\.d\[key\]/.test(appSrc) && /\.mh-p\.talking/.test(appSrc), 'talking speakers follow the audio loudness');
+  assert.ok(/class="mh-lip"/.test(fs.readFileSync(path.join(root, 'games/hediyeh5-mehr/art.js'), 'utf8')) && /\.mh-p\.lipsync \.mh-lip \{ opacity: 1; \}/.test(css), 'open mouth shape + css');
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), page = fs.readFileSync(path.join(root, 'games/hediyeh5-mehr.html'), 'utf8');
+  assert.ok(sw.includes("'./games/hediyeh5-mehr/lips.js'") && sw.includes("'./js/hakim-lips.js'") && page.includes('hediyeh5-mehr/lips.js') && page.includes('../js/hakim-lips.js'), 'lips loaded and cached offline');
+}
 assert.ok(/a\.ontimeupdate = \(\) =>/.test(appSrc) && /function endTick\(\)/.test(appSrc), 'stage follows the audio time and resets at the end');
 ['mhTalk', 'mhSayW', 'mhListen', 'mhGesture'].forEach((k) => assert.ok(css.includes('@keyframes ' + k), 'css animation ' + k));
 assert.ok(/max-width: 560px\)\s*\{\s*\.mh-slide-art, \.mh-see-art \{ aspect-ratio: 3 \/ 2; \}/.test(css), 'taller story art on phones');

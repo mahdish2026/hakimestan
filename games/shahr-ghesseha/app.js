@@ -408,14 +408,22 @@
     }
     return `<div class="gh-bub ${side}${cur ? ' cur' : ''}" style="--c:${c.shirt || '#64748b'}"><span class="gh-ava">${ART.mini([id], D.cast)}</span><div class="gh-bub-in"><b>${esc(c.name || '')}</b><p>${cur ? capWords(text) : esc(text)}</p></div></div>`;
   }
+  /* حالِ چهره‌ها در هر جمله: mood تصویر، به‌اضافهٔ تغییرهایی که جمله‌های تا این‌جا (عضو سوم say) آورده‌اند */
+  const moodAt = (pn, ln) => Object.assign({}, pn.mood || {}, ...pn.say.slice(0, ln + 1).map((x) => x[2] || {}));
+  let lastPanel = '';
   function renderStory(s) {
-    const p = P(s), n = s.story.length, pn = s.story[slide];
+    const p = P(s), n = s.story.length, pn0 = s.story[slide];
+    const mood = moodAt(pn0, line);
+    const pn = Object.assign({}, pn0, { mood });
+    /* همان تصویر و جملهٔ بعدی: شخصیت‌ها دوباره وارد صحنه نشوند؛ فقط چهرهٔ کسی که حالش عوض شده، نرم عوض شود */
+    const here = s.id + '-' + slide, still = lastPanel === here && Boolean(main.querySelector('#stArt'));
+    lastPanel = here;
     const lastLine = line >= pn.say.length - 1, lastSlide = slide >= n - 1;
     main.innerHTML = head(s) + `<section class="card gh-story" aria-labelledby="stT">
       <h3 id="stT" class="sr-only">قصهٔ ایستگاه</h3>
       <div class="gh-sbar" aria-hidden="true"><i style="width:${(((slide + (line + 1) / pn.say.length) / n) * 100).toFixed(1)}%"></i></div>
       <div class="gh-stage">
-        <figure class="gh-slide"><div class="gh-art" id="stArt">${ART.panel(pn, D.cast, 'تصویر ' + fa(slide + 1) + ' قصه')}</div></figure>
+        <figure class="gh-slide"><div class="gh-art${still ? ' still' : ''}" id="stArt">${ART.panel(pn, D.cast, 'تصویر ' + fa(slide + 1) + ' قصه')}</div></figure>
         <div class="gh-chat" id="chat" aria-live="polite">${pn.say.slice(0, line + 1).map((_, k) => bubble(pn, k, k === line)).join('')}</div>
       </div>
       ${pn.music ? `<div class="gh-mwrap">${musicCard(pn.music, 'in-story')}</div>` : ''}
@@ -431,6 +439,16 @@
     const talk = () => {
       const id = pn.say[line][0];
       const ppl = [...main.querySelectorAll('#stArt .gh-person')];
+      /* حالِ تازهٔ این جمله: فقط چهره (و حرکتِ بدن) عوض می‌شود، با یک تکانِ کوچک */
+      const now = moodAt(pn0, line);
+      ppl.forEach((g) => {
+        const pid = g.getAttribute('data-id'), m = now[pid] || 'calm', f = g.querySelector('.gh-face'), c = castOf(pid);
+        if (!f || !c || f.classList.contains('gh-m-' + m)) return;
+        f.outerHTML = ART.faceFor(c, m);
+        const body = g.querySelector('.gh-p');
+        if (body) { body.classList.remove('tremble', 'hop', 'stomp'); const mv = ART.moodMove(m); if (mv) body.classList.add(mv); }
+        g.classList.remove('mood-in'); void g.getBoundingClientRect(); g.classList.add('mood-in');
+      });
       const xOf = (g) => Number(g.getAttribute('data-x')) || 320;
       const sp = ppl.find((g) => g.getAttribute('data-id') === id);
       const others = ppl.filter((g) => g !== sp);
@@ -471,7 +489,21 @@
         if (!endOfStory) later(() => { if (profile.autoRead && S === 0 && slide === sl && line === ln && $('sNext')) $('sNext').click(); }, 700);
       });
       if (started && cur) cur.classList.add('speaking');
+      if (started) startLips(key, s.story[sl].say[ln][0]);
     };
+    /* هم‌زمانی دهان گوینده با همین صدا (js/hakim-lips.js + پوشِ بلندیِ shahr-ghesseha/lips.js) */
+    function startLips(key, id) {
+      const art = $('stArt');
+      if (!art || !window.HakimLips) return;
+      art.classList.add('voiced');
+      const L = window.GhLips;
+      window.HakimLips.run({
+        audio: voice.a, env: L && L.d[key], fps: (L && L.fps) || 20,
+        targets: () => [art.querySelector('.gh-person[data-id="' + id + '"]')],
+        alive: () => voice.key === key && art.isConnected,
+        onEnd: () => art.classList.remove('voiced')
+      });
+    }
     $('sRead').onclick = readLine;
     $('sAuto').onclick = () => {
       profile.autoRead = !profile.autoRead; save(true);

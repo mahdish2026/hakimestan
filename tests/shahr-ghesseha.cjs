@@ -126,6 +126,35 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
   const errors = [];
   w.addEventListener('error', (e) => errors.push(e.message));
   const scripts = [...html.matchAll(/<script src="([^"]+)"(?: defer)?><\/script>/g)].map((m) => m[1]).filter((s) => !/read-aloud|security|a11y|sw-register|visit/.test(s));
+  // هم‌زمانی دهان با صدا: پوشِ بلندی برای همهٔ جمله‌های صوتی قصه، دهانِ باز در همهٔ چهره‌ها، و اتّصال به «بخوان»
+  {
+    const lw = {}; new Function('window', read('games/shahr-ghesseha/lips.js'))(lw);
+    const clips = fs.readdirSync(path.join(root, 'games/shahr-ghesseha/audio')).filter((f) => /^s\d\d-\d+-\d+\.mp3$/.test(f)).map((f) => f.slice(0, -4)).sort();
+    assert.deepEqual(Object.keys(lw.GhLips.d).sort(), clips, 'every story clip has a fresh lip envelope (python3 tools/lip-env.py shahr)');
+    D.stations.forEach((st) => st.story.forEach((p, sl) => p.say.forEach((x, ln) => assert.ok(lw.GhLips.d[st.id + '-' + sl + '-' + ln], st.id + '-' + sl + '-' + ln + ': envelope'))));
+    const app = read('games/shahr-ghesseha/app.js'), css = read('games/shahr-ghesseha/style.css');
+    assert.ok(/function startLips\(key, id\)/.test(app) && /HakimLips\.run\(/.test(app), '«بخوان» starts the lip-sync');
+    assert.ok(D.cast.every((c) => /class="gh-lip"/.test(ART.person(c, 320, 318, 1, {}))), 'every character has an open-mouth shape');
+    assert.ok(/\.gh-person\.lipsync \.gh-lip \{ opacity: 1; \}/.test(css) && /scaleY\(var\(--mo, 0\)\)/.test(css), 'mouth opens with --mo');
+    assert.ok(swSrc.includes("'./games/shahr-ghesseha/lips.js'") && swSrc.includes("'./js/hakim-lips.js'"), 'lips cached offline');
+    // js/hakim-lips.js: باز بودنِ دهان از روی currentTime؛ با پایانِ صدا دهان بسته و کلاس‌ها پاک می‌شود؛ «حرکت کم» = بی‌حرکت
+    const frames = [], lg = { requestAnimationFrame: (f) => frames.push(f), document: { documentElement: { getAttribute: () => lg.motion } } };
+    new Function('window', read('js/hakim-lips.js'))(lg);
+    const el = { cls: new Set(), st: {}, classList: { add: (c) => el.cls.add(c), remove: (c) => el.cls.delete(c) }, style: { setProperty: (k, v) => (el.st[k] = v), removeProperty: (k) => delete el.st[k] } };
+    const au = { paused: false, ended: false, currentTime: 0 };
+    let ended = 0;
+    lg.HakimLips.run({ audio: au, env: '0099', fps: 20, targets: () => [el], onEnd: () => ended++ });
+    const step = (n) => { for (let k = 0; k < n; k++) frames.shift()(); };
+    step(1); assert.ok(el.cls.has('lipsync') && Number(el.st['--mo']) < 0.2, 'lips: closed on silence');
+    au.currentTime = 0.1; step(4); assert.ok(Number(el.st['--mo']) > 0.9, 'lips: opens on a loud syllable');
+    au.ended = true; step(1); step(frames.length ? 1 : 0); assert.ok(!el.cls.has('lipsync') || Number(el.st['--mo']) < 0.6, 'lips: closes when the audio ends');
+    lg.motion = 'reduced'; frames.length = 0; const el2 = { cls: new Set(), classList: { add: (c) => el2.cls.add(c), remove: () => {} }, style: { setProperty: () => {}, removeProperty: () => {} } };
+    lg.HakimLips.run({ audio: { paused: false, ended: false, currentTime: 0.1 }, env: '0999', targets: () => [el2] }); step(1);
+    assert.ok(!el2.cls.has('lipsync'), 'lips: reduced motion keeps the mouth still');
+    assert.ok(ended === 0 || ended === 1);
+  }
+  // حالِ تازه در یک جمله (عضو سوم say) فقط برای کسی است که در همان تصویر حضور دارد
+  D.stations.forEach((st) => st.story.forEach((p, sl) => p.say.forEach((x) => { if (x[2]) Object.keys(x[2]).forEach((id) => assert.ok(p.cast.includes(id) && /^(calm|happy|wow|sad|frown|angry|scared|shy)$/.test(x[2][id]), st.id + '-' + sl + ': line mood for ' + id)); })));
   assert.deepEqual(scripts.slice(-6), ['shahr-ghesseha/data.js', 'shahr-ghesseha/art.js', '../js/hakim-play-motion.js', '../js/hakim-trip.js', 'shahr-ghesseha/trip.js', 'shahr-ghesseha/app.js'], 'script order');
   for (const s of scripts) w.eval(read(path.join('games', s)));
   w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
@@ -157,6 +186,22 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
       } else assert.ok(!cam.classList.contains('on'), s.id + ': narrator line keeps the wide shot');
     }
     assert.ok(q('#chat .gh-bub'), s.id + ': first line in the chat');
+    // حالِ چهره در طولِ گفت‌وگو عوض می‌شود: دختر از تاریکی می‌ترسد، بعد به ترسش می‌خندد؛ شخصیت‌ها دوباره وارد صحنه نمی‌شوند
+    if (s.id === 's14') {
+      const sl = s.story.findIndex((p) => p.cast.includes('dokhtar'));
+      await click(q(`[data-sl="${sl}"]`));
+      const face = () => q('#stArt .gh-person[data-id="dokhtar"] .gh-face').getAttribute('class');
+      assert.ok(/gh-m-scared/.test(face()) && !q('#stArt').classList.contains('still'), 's14: scared at first, characters walk in');
+      const girl = q('#stArt .gh-person[data-id="dokhtar"]');
+      await click(q('#sNext'));
+      assert.ok(/gh-m-scared/.test(face()) && !girl.classList.contains('mood-in'), 's14: still scared while Nilo explains');
+      await click(q('#sNext'));
+      assert.ok(/gh-m-happy/.test(face()), 's14: she laughs at her fear on «هاها!»');
+      assert.ok(q('#stArt .gh-person[data-id="dokhtar"]') === girl && girl.classList.contains('mood-in') && girl.querySelector('.gh-p').classList.contains('hop') && girl.querySelector('.gh-lip'), 's14: only the face changes (with a pop and a happy hop), the character is not redrawn');
+      await click(q('#sPrev'));
+      assert.ok(/gh-m-scared/.test(face()) && q('#stArt').classList.contains('still'), 's14: going back restores the earlier mood without walking in again');
+      A.openStop(i); await wait(5);
+    }
     for (let k = 0; k < 40 && !q('#lnNext'); k++) await click(q('#sNext'), 2);
     assert.equal(qa('.gh-flip').length, s.learn.points.length, s.id + ': flip cards');
     assert.ok(q('#lnNext').hidden, s.id + ': cannot skip discovery');

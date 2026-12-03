@@ -439,7 +439,13 @@
     main.querySelectorAll('[data-sl]').forEach((b) => (b.onclick = () => goSlide(Number(b.getAttribute('data-sl')))));
     if ($('sRead')) {
       const art = main.querySelector('.mh-slide-art'), cues = stageCues(s.story[slide]);
-      $('sRead').onclick = () => playClip(clipKey(L, slide), s.story[slide].text, $('sRead'), (f) => directStage(art, cues, f));
+      $('sRead').onclick = () => {
+        const key = clipKey(L, slide);
+        playClip(key, s.story[slide].text, $('sRead'), (f) => directStage(art, cues, f));
+        // دهانِ گویندهٔ هر لحظه با بلندیِ همان لحظهٔ صدا باز و بسته می‌شود (js/hakim-lips.js + hediyeh5-mehr/lips.js)
+        const M = window.MehrLips;
+        if (voice.key === key && window.HakimLips) window.HakimLips.run({ audio: voice.a, env: M && M.d[key], fps: (M && M.fps) || 20, targets: () => [...art.querySelectorAll(':scope > svg .mh-p.talking')], alive: () => voice.key === key && art.isConnected });
+      };
     }
     if (onSee) {
       $('seeTxt').oninput = (e) => { p.see = e.target.value; saveSoon(); };

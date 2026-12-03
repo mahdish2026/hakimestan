@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.212';
+const VERSION = 'hakim-v1.5.213';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -94,7 +94,8 @@ const SHELL_ASSETS = [
   './js/hakim-sw-register.js',
   './js/hakim-read-aloud.js',
   './js/hakim-read-seq.js',
-  './js/hakim-read-clips.js'
+  './js/hakim-read-clips.js',
+  './js/hakim-lips.js'
 ];
 
 /* ── صفحات کلیدی که پیش‌بارگذاری می‌شوند (سبک‌ها) ──────────── */
@@ -208,6 +209,7 @@ const PREFETCH_PAGES = [
   './games/hediyeh5-mehr/data.js',
   './games/hediyeh5-mehr/art.js',
   './games/hediyeh5-mehr/app.js',
+  './games/hediyeh5-mehr/lips.js',
   './games/hediyeh5-mehr/trip.js',
   './games/iran-geography.html',
   './cert-studio.html',
@@ -280,6 +282,7 @@ const PREFETCH_PAGES = [
   './games/shahr-ghesseha/style.css',
   './games/shahr-ghesseha/data.js',
   './games/shahr-ghesseha/art.js',
+  './games/shahr-ghesseha/lips.js',
   './games/shahr-ghesseha/trip.js',
   './games/shahr-ghesseha/app.js',
   './kelasyar.html',

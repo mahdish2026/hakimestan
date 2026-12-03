@@ -134,7 +134,9 @@ window.MehrArt = (function () {
       `<g class="mh-eyes" style="animation-delay:-${(i * 1.7) % 4}s">${eyes(F.eye, look, dk)}</g>` +
       `<ellipse cx="-11" cy="5" rx="3.6" ry="2.2" fill="${cheek}" opacity="${F.blush}"/><ellipse cx="11" cy="5" rx="3.6" ry="2.2" fill="${cheek}" opacity="${F.blush}"/>`;
     // ریش حکیم روی دهان می‌افتد؛ دهان را بالاتر و کوچک‌تر نشان می‌دهیم
-    const mouth = kind === 'hakim' ? `<g transform="translate(0 1) scale(.8)"><g class="mh-mouth">${F.mouth}</g></g>` : `<g class="mh-mouth">${F.mouth}</g>`;
+    // دهانِ باز (mh-lip) پنهان است و هنگام «بخوان» به اندازهٔ بلندیِ صدا باز می‌شود (js/hakim-lips.js)
+    const lip = '<g class="mh-lip"><ellipse cx="0" cy="7.6" rx="4.4" ry="4.6" fill="#7a3b2e"/><ellipse cx="0" cy="10.2" rx="2.7" ry="1.7" fill="#e57373"/></g>';
+    const mouth = kind === 'hakim' ? `<g transform="translate(0 1) scale(.8)"><g class="mh-mouth">${F.mouth}</g>${lip}</g>` : `<g class="mh-mouth">${F.mouth}</g>${lip}`;
     // موج صدا جلوی دهان؛ فقط وقتی همین شخصیت حرف می‌زند پیدا می‌شود (کلاس talking روی mh-p)
     const say = `<g class="mh-say" transform="translate(${kind === 'hakim' ? 24 : 22} 6)"><path d="M0 -5 Q4 0 0 5" /><path d="M5 -9 Q11 0 5 9" /><path d="M10 -13 Q18 0 10 13" /></g>`;
     const headCls = `mh-head${md}`;
