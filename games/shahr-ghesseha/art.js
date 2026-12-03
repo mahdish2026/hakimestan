@@ -426,9 +426,11 @@ window.GhessehaArt = (function () {
     const people = (p.cast || []).map((id) => cast.find((c) => c.id === id)).filter(Boolean);
     const xs = slots(people.length);
     const moods = p.mood || {};
-    const ppl = people.map((c, i) => person(c, xs[i], GY, 1.3, { idx: i, mood: moods[c.id] || 'calm', wave: i === 0 && !moods[c.id] })).join('');
+    /* data-x: جای هر شخصیت روی صحنه، تا نگاه، اشارهٔ دست و دوربین به سمت گوینده برگردد (app.js → talk) */
+    const ppl = people.map((c, i) => person(c, xs[i], GY, 1.3, { idx: i, mood: moods[c.id] || 'calm', wave: i === 0 && !moods[c.id] }).replace('class="gh-person"', `class="gh-person" data-x="${xs[i]}"`)).join('');
     const z = ++uid;
-    return `<svg class="gh-panel-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || ''}" preserveAspectRatio="xMidYMid slice" data-z="${z}">${scene(p.scene)}${prop(p.prop)}${ppl}</svg>`;
+    /* gh-cam: دوربین آرام روی کسی که حرف می‌زند جلو می‌رود؛ منظره و شخصیت‌ها با هم */
+    return `<svg class="gh-panel-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || ''}" preserveAspectRatio="xMidYMid slice" data-z="${z}"><g class="gh-cam">${scene(p.scene)}${prop(p.prop)}${ppl}</g></svg>`;
   }
   /* چهرهٔ بزرگ برای بازی «چهره‌ها چه می‌گویند؟» */
   const FACE_KID = [
