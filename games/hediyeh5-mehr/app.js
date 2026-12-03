@@ -341,7 +341,7 @@
   /* ───────── صدای قصه: فایل آماده با گویندهٔ فارسی (audio/sNN-K.mp3، ساخته با tools/mehr-voice.cjs) ─────────
      اگر فایل پخش نشد، حبابِ حکیم متن را نشان می‌دهد (گفتار مرورگر به کار نمی‌رود؛ فارسی را عربی می‌خواند). */
   const AUDIO_DIR = 'hediyeh5-mehr/audio/';
-  const voice = { a: null, key: '', btn: null };
+  const voice = { a: null, key: '', btn: null, tick: null };
   const clipKey = (stop, sl) => 's' + String(stop).padStart(2, '0') + '-' + sl;
   function voiceBtn(b, on) {
     if (!b || !b.isConnected) return;
@@ -350,14 +350,20 @@
   }
   function hushVoice() {
     if (voice.a) { voice.a.onended = voice.a.onerror = null; try { voice.a.pause(); } catch { /* */ } }
-    voiceBtn(voice.btn, false); voice.key = ''; voice.btn = null;
+    voiceBtn(voice.btn, false); voice.key = ''; voice.btn = null; endTick();
   }
-  function playClip(key, text, btn) {
+  function endTick() { const t = voice.tick; voice.tick = null; if (voice.a) voice.a.ontimeupdate = null; if (t) t(-1); }
+  // onTick(بخش پخش‌شده از ۰ تا ۱؛ ‎-1 یعنی پایان) برای کارگردانی تصویر هم‌زمان با صدا
+  function playClip(key, text, btn, onTick) {
     if (voice.key === key) { hushVoice(); return; } // دکمهٔ «توقف»
     hushVoice();
     const a = voice.a || (voice.a = new Audio());
     voice.key = key; voice.btn = btn; voiceBtn(btn, true);
-    const done = () => { if (voice.key !== key) return; voiceBtn(btn, false); voice.key = ''; voice.btn = null; };
+    const done = () => { if (voice.key !== key) return; voiceBtn(btn, false); voice.key = ''; voice.btn = null; endTick(); };
+    if (onTick) {
+      voice.tick = onTick;
+      a.ontimeupdate = () => { if (voice.key === key && a.duration > 0) onTick(a.currentTime / a.duration); };
+    }
     const fallback = () => {
       a.onended = a.onerror = null;
       if (voice.key !== key) return;
@@ -369,6 +375,29 @@
     try { const pr = a.play(); if (pr && pr.catch) pr.catch((e) => { if (e && e.name === 'NotAllowedError') done(); else fallback(); }); } catch { fallback(); }
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) hushVoice(); });
+
+  /* کارگردانی هنگام «بخوان»: هر تکه از متن گویندهٔ خودش را دارد (say: [[شناسه‌ها، آغاز جمله در متن]]).
+     گوینده دهانش می‌جنبد و موج صدا دارد، بقیه رو به او گوش می‌دهند و سر تکان می‌دهند؛ بخش روایت، بی‌گوینده است.
+     زمان هر تکه به نسبت جای جمله در متن تخمین زده می‌شود (گفتار فارسی تقریباً هم‌سرعت با شمار حروف است). */
+  function stageCues(p) {
+    const t = String((p && p.text) || ''), n = t.length || 1;
+    return ((p && p.say) || []).map(([ids, cue]) => ({ ids: ids ? String(ids).split(',') : [], at: Math.max(0, t.indexOf(cue)) / n })).sort((x, y) => x.at - y.at);
+  }
+  function directStage(art, cues, frac) {
+    if (!art || !art.isConnected) return;
+    let ids = [];
+    cues.forEach((c) => { if (frac >= c.at) ids = c.ids; });
+    const key = frac < 0 ? 'off' : 'on:' + ids.join(',');
+    if (art.getAttribute('data-say') === key) return;
+    art.setAttribute('data-say', key);
+    art.classList.toggle('reading', frac >= 0);
+    art.querySelectorAll(':scope > svg .mh-p[data-id]').forEach((g) => {
+      const on = frac >= 0 && ids.includes(g.getAttribute('data-id'));
+      g.classList.toggle('talking', on);
+      g.classList.toggle('listening', frac >= 0 && ids.length > 0 && !on);
+    });
+  }
+  window.MehrStage = { stageCues, directStage };
 
   /* ───────── ۱) قصهٔ تصویری ───────── */
   // متن هر تصویر کلمه به کلمه آشکار می‌شود (فقط نمایشی؛ متن کامل برای صفحه‌خوان یکجا در دسترس است)
@@ -408,7 +437,10 @@
     const goSlide = (k) => { hushVoice(); slideDir = k < slide ? -1 : 1; slide = Math.max(0, Math.min(n, k)); if (slide > p.story) { p.story = Math.min(n, slide); save(true); } renderStory(s); HC()?.paintFaces(main); };
     $('sPrev').onclick = () => goSlide(slide - 1);
     main.querySelectorAll('[data-sl]').forEach((b) => (b.onclick = () => goSlide(Number(b.getAttribute('data-sl')))));
-    if ($('sRead')) $('sRead').onclick = () => playClip(clipKey(L, slide), s.story[slide].text, $('sRead'));
+    if ($('sRead')) {
+      const art = main.querySelector('.mh-slide-art'), cues = stageCues(s.story[slide]);
+      $('sRead').onclick = () => playClip(clipKey(L, slide), s.story[slide].text, $('sRead'), (f) => directStage(art, cues, f));
+    }
     if (onSee) {
       $('seeTxt').oninput = (e) => { p.see = e.target.value; saveSoon(); };
       $('sNext').onclick = () => { p.story = n; if (p.see.trim()) report(s, 'see', 'ببین و بگو: ' + s.see, p.see, '—', true, 1, true); save(); go(1); };

@@ -194,7 +194,8 @@ mehr.stops.forEach((s, i) => {
   assert.ok(Array.isArray(s.story) && s.story.length >= 3, 'stop ' + s.n + ' needs a picture story');
   for (const p of s.story) {
     assert.ok(mehrArt.includes(p.scene + ':') || mehrArt.includes(p.scene + ': ('), 'art.js must draw scene ' + p.scene);
-    assert.ok(mehrArt.includes(p.prop + ':') || mehrArt.includes(p.prop + ': ('), 'art.js must draw prop ' + p.prop);
+    // چند وسیله با هم («minbar+pilgrims»): هر کدام باید کشیده شود
+    for (const k of String(p.prop).split('+')) assert.ok(mehrArt.includes(k + ':') || mehrArt.includes(k + ': ('), 'art.js must draw prop ' + k);
     for (const c of p.cast) assert.ok(mehr.cast.some((m) => m.id === c), 'unknown cast ' + c);
   }
   assert.ok(s.dilemma && s.dilemma.options.filter((o) => o.best).length === 1, 'stop ' + s.n + ' needs one kind choice');
