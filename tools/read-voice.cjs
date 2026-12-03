@@ -73,8 +73,8 @@ const PAGES = {
 
 function build() {
   const spoken = makeSpoken(loadKit());
-  const say = (html) => spoken(textOf(html).replace(/■/g, '').replace(/\bn\b/g, 'اِن')
-    .replace(/([آ-ی]+)\/([آ-ی]+)/g, '$1 بر $2').replace(/(^|[^0-9۰-۹\s])\s*٪/g, '$1 «درصد»'));
+  const say = (html) => spoken(textOf(html).replace(/([0-9۰-۹])٬(?=[0-9۰-۹]{3})/g, '$1').replace(/■/g, '').replace(/\bn\b/g, 'اِن')
+    .replace(/([آ-ی]+)\/([آ-ی]+)/g, '$1 بر $2').replace(/(^|[^0-9۰-۹\s])\s*٪/g, '$1 «درصد»')).replace(/،(\s*،)+/g, '،');
   const items = [], seen = new Map();
   const add = (page, kind, html, speech) => {
     const text = textOf(html);
