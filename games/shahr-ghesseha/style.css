@@ -758,6 +758,20 @@ html[data-theme="night"] .gh-auto[aria-pressed="true"] { color: var(--ink); }
   background: linear-gradient(currentColor, currentColor) 0 50% / 3px 40% no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 3px 90% no-repeat, linear-gradient(currentColor, currentColor) 100% 50% / 3px 60% no-repeat; animation: ghBubEq .8s ease-in-out infinite alternate; }
 @keyframes ghBubEq { to { background-size: 3px 90%, 3px 35%, 3px 100%; } }
 @media (max-width: 560px) { .gh-slidenav .gh-auto { order: 5; flex-basis: 100%; justify-content: center; } }
+/* صدای سؤال‌ها و توضیح‌ها */
+.gh-qrow { display: flex; align-items: flex-start; gap: 10px; margin: 6px 0 10px; }
+.gh-qrow .gh-qq { flex: 1; margin: 0; padding-top: 4px; }
+.gh-qread { flex: 0 0 auto; padding: 6px 12px; font-size: .86rem; min-height: 38px; }
+.gh-whyrow { display: flex; align-items: center; gap: 10px; }
+.gh-whyrow > span { flex: 1; }
+.gh-whyread { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid currentColor; background: color-mix(in srgb, currentColor 10%, transparent); color: inherit; cursor: pointer; transition: transform .15s, background .2s; }
+.gh-whyread:hover { transform: scale(1.06); background: color-mix(in srgb, currentColor 18%, transparent); }
+.gh-whyread:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.gh-whyread.playing { background: currentColor; }
+.gh-whyread.playing .gh-wave i { background: #fff; opacity: 1; animation: ghWave .7s ease-in-out infinite alternate; }
+.gh-whyread.playing .gh-wave i:nth-child(2) { animation-delay: -.25s; } .gh-whyread.playing .gh-wave i:nth-child(3) { animation-delay: -.5s; } .gh-whyread.playing .gh-wave i:nth-child(4) { animation-delay: -.12s; }
+@media (max-width: 520px) { .gh-qread .lbl { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .gh-qread { padding: 6px 10px; } }
+@media (prefers-reduced-motion: reduce) { .gh-whyread.playing .gh-wave i { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .gh-read.playing .gh-wave i, .gh-bub.speaking .gh-bub-in b::after { animation: none; } }
 
 /* ───────── اجرای واقعی سرودها (سرود ملّی، «ای ایران») ───────── */
