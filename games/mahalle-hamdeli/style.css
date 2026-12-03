@@ -166,6 +166,10 @@ html[data-theme="night"] .hd-bub-in b { color: color-mix(in srgb, var(--c) 45%, 
 .hd-fface.front small { opacity: .9; font-weight: 700; }
 .hd-fface.back { transform: rotateY(180deg); background: var(--paper); border: 2px solid var(--primary); color: var(--ink); align-items: stretch; text-align: start; justify-content: flex-start; font-weight: 600; line-height: 1.95; }
 .hd-fface.back b { color: var(--primary-2); }
+.hd-flip.reading .hd-fface.back { box-shadow: 0 0 0 4px rgba(124, 58, 237, .35), var(--shadow); animation: hdReadGlow 1.6s ease-in-out infinite; }
+@keyframes hdReadGlow { 50% { box-shadow: 0 0 0 7px rgba(124, 58, 237, .18), var(--shadow); } }
+.btn-soft.playing { box-shadow: 0 0 0 3px rgba(124, 58, 237, .35); }
+@media (prefers-reduced-motion: reduce) { .hd-flip.reading .hd-fface.back { animation: none; } }
 .hd-flip:not(.open):hover .hd-fface.front { filter: brightness(1.08); }
 .hd-flip:nth-child(4n+2) .hd-fface.front { background: linear-gradient(135deg, #2563eb, #0d9488); }
 .hd-flip:nth-child(4n+3) .hd-fface.front { background: linear-gradient(135deg, #ea580c, #db2777); }

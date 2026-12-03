@@ -485,7 +485,6 @@
   }
   function stopAudio() {
     try { if (player.audio) { player.audio.pause(); } } catch (_) {}
-    try { if (player.speaking && global.speechSynthesis) global.speechSynthesis.cancel(); } catch (_) {}
     player.speaking = false;
     cancelAnimationFrame(player.raf);
     if (player.btn) { player.btn.textContent = '▶ گوش کن'; player.btn.setAttribute('aria-pressed', 'false'); }
@@ -500,16 +499,9 @@
       var time = box.querySelector('.hw-audio-time');
       var src = box.getAttribute('data-src');
       var text = (box.querySelector('.hw-audio-tx p') || {}).textContent || '';
+      /* گفتار مرورگر فارسی را عربی می‌خواند، پس جایگزین صوتی ندارد: متن کامل گفتار زیر همین کارت هست */
       function speakFallback() {
-        if (!global.speechSynthesis || !text) { toast('پخش صدا در این مرورگر ممکن نیست؛ متن کامل گفتار را باز کن و بخوان.'); return; }
-        /* تلفظ درست برای موتور گفتار مرورگر: «هم‌آوا» → «هَم آوا» (نه «هماوا») */
-        var u = new SpeechSynthesisUtterance(text.replace(/هم[\u200c ]?آوا/g, 'هَم آوا').replace(/هم[\u200c ]?نگاره/g, 'هَم نِگاره'));
-        u.lang = 'fa-IR'; u.rate = 0.95;
-        u.onend = function () { player.speaking = false; btn.textContent = '▶ گوش کن'; btn.setAttribute('aria-pressed', 'false'); };
-        global.speechSynthesis.cancel();
-        global.speechSynthesis.speak(u);
-        player.speaking = true;
-        btn.textContent = '⏸ توقف'; btn.setAttribute('aria-pressed', 'true');
+        toast('فایل صوتی این گفتار باز نشد؛ متن کامل گفتار را باز کن و بخوان.');
       }
       function tick() {
         var a = player.audio;

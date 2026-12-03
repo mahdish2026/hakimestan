@@ -64,7 +64,8 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
   const dom = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://hakim.test/games/mahalle-hamdeli.html' });
   const w = dom.window;
   w.matchMedia = (q) => ({ matches: /reduce/.test(q), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
-  w.HTMLMediaElement.prototype.play = () => Promise.resolve();
+  const played = [];
+  w.HTMLMediaElement.prototype.play = function () { played.push(this.src); return Promise.resolve(); };
   w.HTMLMediaElement.prototype.pause = () => {};
   w.HTMLDialogElement && (w.HTMLDialogElement.prototype.showModal = function () { this.open = true; });
   w.scrollTo = () => {};
@@ -89,9 +90,22 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
     A.openStop(i); await wait(5);
     assert.ok(q('#stArt svg.hd-panel-svg'), s.id + ': story art');
     assert.equal(qa('#stArt .hd-person.talking').length, 1, s.id + ': the speaker is talking');
+    if (i === 0) {
+      // «بخوان» = فایل آمادهٔ همان جمله با صدای همان شخصیت؛ زدن دوباره = توقف
+      played.length = 0; await click(q('#sRead'));
+      assert.ok(/mahalle-hamdeli\/audio\/s00-0-0\.mp3$/.test(played[0] || ''), 'story line plays its own clip: ' + played[0]);
+      assert.equal(q('#sRead').getAttribute('aria-pressed'), 'true');
+      await click(q('#sRead')); assert.equal(q('#sRead').getAttribute('aria-pressed'), 'false', 'second tap stops');
+    }
     for (let k = 0; k < 40 && !q('#lnNext'); k++) await click(q('#sNext'), 2);
     assert.equal(qa('.hd-flip').length, s.learn.points.length, s.id + ': flip cards');
     assert.ok(q('#lnNext').hidden, s.id + ': cannot skip discovery');
+    if (i === 0) {
+      played.length = 0; await click(q('#lnRead'));
+      assert.ok(/audio\/s00-l-0\.mp3$/.test(played[0] || ''), 'learn reading starts with the title clip');
+      assert.equal(played.length, 1, 'one clip at a time');
+      await click(q('#lnRead')); assert.equal(q('#lnRead').getAttribute('aria-pressed'), 'false');
+    }
     for (const f of qa('[data-f]')) await click(f, 1);
     assert.ok(!q('#lnNext').hidden && q('#lnNote').classList.contains('show'));
     await click(q('#lnNext'));
@@ -135,6 +149,21 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
   assert.deepEqual(errors, [], 'no runtime errors');
   const app = read('games/mahalle-hamdeli/app.js');
   assert.ok(!/Hakim\.saveAnswer/.test(app));
+  // صدا: فایل آماده برای هر جملهٔ ماجرا و هر کارت کشف؛ گفتار مرورگر ممنوع (فارسی را عربی می‌خواند)
+  assert.ok(!/speechSynthesis|SpeechSynthesisUtterance/.test(app), 'no browser TTS');
+  const sw = read('sw.js'), swRe = /\/\^games\\\/mahalle-hamdeli\\\/audio[^\n]*?\.test\(rel\)/.exec(sw);
+  assert.ok(swRe, 'sw caches the hamdeli voice clips');
+  const clipRe = new Function('return ' + swRe[0].replace(/\.test\(rel\)$/, ''))();
+  const pad = (n) => String(n).padStart(2, '0'), keys = [];
+  D.stations.forEach((st, i) => {
+    st.story.forEach((pn, p) => pn.say.forEach((_, l) => keys.push(`s${pad(i)}-${p}-${l}`)));
+    for (let k = 0; k <= st.learn.points.length + 1; k++) keys.push(`s${pad(i)}-l-${k}`);
+  });
+  for (const k of keys) {
+    const rel = 'games/mahalle-hamdeli/audio/' + k + '.mp3';
+    assert.ok(fs.existsSync(path.join(root, rel)), 'voice clip exists: ' + rel);
+    assert.ok(clipRe.test(rel), 'sw regex covers ' + rel);
+  }
   console.log('mahalle-hamdeli: 12 stations, 24 games and 24 traps play through; data, saves and review book OK');
   w.close();
   process.exit(0);

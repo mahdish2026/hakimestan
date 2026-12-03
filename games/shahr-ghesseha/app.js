@@ -112,19 +112,9 @@
     }
   }
   function shake(el) { if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
-  function speak(text, onEnd) {
-    try {
-      if (!window.speechSynthesis) return false;
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text).replace(/[«»]/g, '')); u.lang = 'fa-IR'; u.rate = 0.95;
-      const v = speechSynthesis.getVoices().find((x) => /^fa/i.test(x.lang)); if (!v) return false; u.voice = v;
-      if (onEnd) u.onend = onEnd;
-      speechSynthesis.speak(u); return true;
-    } catch { return false; }
-  }
   /* ───────── صدای قصه‌ها: فایل‌های ضبط‌شده با گوینده‌های فارسی (هر شخصیت صدای خودش) ─────────
      audio/<ایستگاه>-<تصویر>-<جمله>.mp3 · audio/<ایستگاه>-learn.mp3 · audio/<ایستگاه>-g<بازی>-b<بیت>.mp3
-     اگر فایلی نبود، صدای فارسی مرورگر و بعد حکیم جایش را می‌گیرند. */
+     اگر فایلی نبود، حباب حکیم متن را نشان می‌دهد (گفتار مرورگر به کار نمی‌رود؛ فارسی را عربی می‌خواند). */
   const AUDIO_DIR = 'shahr-ghesseha/audio/';
   const voice = { a: null, key: '', btn: null };
   function voiceBtn(b, on) {
@@ -135,7 +125,6 @@
   function stopVoice() { stopTune(); hushVoice(); }
   function hushVoice() {
     if (voice.a) { voice.a.onended = voice.a.onerror = null; try { voice.a.pause(); } catch { /* */ } }
-    try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* */ }
     voiceBtn(voice.btn, false); voice.key = ''; voice.btn = null;
     document.querySelectorAll('.gh-bub.speaking').forEach((b) => b.classList.remove('speaking'));
   }
@@ -148,7 +137,6 @@
     const fallback = () => {
       a.onended = a.onerror = null;
       if (voice.key !== key) return;
-      if (speak(text, done)) return;
       voiceBtn(btn, false); voice.key = ''; voice.btn = null;
       document.querySelectorAll('.gh-bub.speaking').forEach((x) => x.classList.remove('speaking'));
       HC()?.say(String(text).slice(0, 160), 'wise');

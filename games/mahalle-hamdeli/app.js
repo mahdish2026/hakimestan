@@ -19,7 +19,6 @@
   const ST = D.stations, N = ST.length;
   const lessonOf = (s) => D.lessons[s.lesson - 1];
   const castOf = (id) => D.cast.find((c) => c.id === id);
-  const nameOf = (id) => (castOf(id) || {}).name || '';
 
   /* ───────── وضعیت ───────── */
   function blank() { return { name: '', xp: 0, sound: false, theme: 'day', p: {}, done: {}, best: 0 }; }
@@ -112,15 +111,44 @@
     }
   }
   function shake(el) { if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
-  function speak(text) {
-    try {
-      if (!window.speechSynthesis) return false;
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text).replace(/[«»]/g, '')); u.lang = 'fa-IR'; u.rate = 0.95;
-      const v = speechSynthesis.getVoices().find((x) => /^fa/i.test(x.lang)); if (!v) return false; u.voice = v;
-      speechSynthesis.speak(u); return true;
-    } catch { return false; }
+  /* ───────── صدا: فایل‌های آماده با گویندهٔ فارسی (audio/<کلید>.mp3، ساخته با tools/hamdeli-voice.cjs) ─────────
+     گفت‌وگوی ماجرا: sNN-P-L (ایستگاه، تصویر، جمله) با صدای همان شخصیت؛ کارت‌های کشف: sNN-l-K با صدای حکیم.
+     گفتار مرورگر به کار نمی‌رود (فارسی را عربی می‌خواند)؛ اگر فایلی نرسید، حباب حکیم متن را نشان می‌دهد. */
+  const AUDIO_DIR = 'mahalle-hamdeli/audio/';
+  const voice = { a: null, id: 0, btn: null };
+  const pad2 = (n) => String(n).padStart(2, '0');
+  function voiceBtn(b, on) {
+    if (!b || !b.isConnected) return;
+    b.classList.toggle('playing', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '⏹ توقف' : '🔊 بخوان';
   }
+  function hushVoice() {
+    voice.id++;
+    if (voice.a) { voice.a.onended = voice.a.onerror = null; try { voice.a.pause(); } catch { /* */ } }
+    voiceBtn(voice.btn, false); voice.btn = null;
+    try { HC()?.duckMusic?.(false); } catch { /* */ }
+  }
+  // پخش پشت‌سرهم چند فایل؛ زدن دوبارهٔ همان دکمه = توقف
+  function playClips(keys, btn, fallbackText, onEach) {
+    if (btn && voice.btn === btn) { hushVoice(); return; }
+    hushVoice();
+    const id = voice.id, a = voice.a || (voice.a = new Audio());
+    voice.btn = btn; voiceBtn(btn, true);
+    try { HC()?.duckMusic?.(true); } catch { /* */ }
+    let i = 0;
+    const done = () => { if (voice.id !== id) return; voiceBtn(btn, false); voice.btn = null; try { HC()?.duckMusic?.(false); } catch { /* */ } onEach && onEach(-1); };
+    const fail = () => { if (voice.id !== id) return; a.onended = a.onerror = null; done(); if (fallbackText) HC()?.say(fallbackText, 'wise'); };
+    const next = () => {
+      if (voice.id !== id) return;
+      if (i >= keys.length) { done(); return; }
+      onEach && onEach(i);
+      a.onended = () => { i++; next(); }; a.onerror = fail;
+      a.src = AUDIO_DIR + keys[i] + '.mp3';
+      try { const pr = a.play(); if (pr && pr.catch) pr.catch((e) => { if (e && e.name === 'NotAllowedError') done(); else fail(); }); } catch { fail(); }
+    };
+    next();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hushVoice(); });
   const capWords = (text) => {
     const ws = String(text).split(/\s+/).filter(Boolean), step = Math.min(0.04, 1.3 / Math.max(1, ws.length));
     return `<span class="sr-only">${esc(text)}</span><span aria-hidden="true">${ws.map((w, i) => `<span class="hd-w" style="--d:${(0.12 + i * step).toFixed(3)}s">${esc(w)}</span>`).join(' ')}</span>`;
@@ -222,7 +250,7 @@
       return { done, total: 4 + s.games.length, key: s.id };
     }
   });
-  function stopAll() { timers.forEach(clearTimeout); timers = []; try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* */ } main.onkeydown = null; }
+  function stopAll() { timers.forEach(clearTimeout); timers = []; hushVoice(); main.onkeydown = null; }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function openStop(i, step) {
     L = Math.max(0, Math.min(N - 1, i));
@@ -294,12 +322,14 @@
     const goSlide = (k, ln) => {
       slide = Math.max(0, Math.min(n - 1, k)); line = ln || 0;
       if (slide > p.story - 1 && slide < n) { p.story = Math.max(p.story, slide); save(true); }
-      renderStory(s); HC()?.paintFaces(main);
+      hushVoice(); renderStory(s); HC()?.paintFaces(main);
     };
-    $('sPrev').onclick = () => { if (line > 0) { line--; renderStory(s); HC()?.paintFaces(main); } else goSlide(slide - 1, s.story[Math.max(0, slide - 1)].say.length - 1); };
+    $('sPrev').onclick = () => { hushVoice(); if (line > 0) { line--; renderStory(s); HC()?.paintFaces(main); } else goSlide(slide - 1, s.story[Math.max(0, slide - 1)].say.length - 1); };
     main.querySelectorAll('[data-sl]').forEach((b) => (b.onclick = () => goSlide(Number(b.getAttribute('data-sl')))));
-    $('sRead').onclick = () => { const t = nameOf(pn.say[line][0]) + ': ' + pn.say[line][1]; if (!speak(t)) HC()?.say(pn.say[line][1], 'wise'); };
+    // «بخوان» جملهٔ فعلی را با صدای همان شخصیت می‌خواند
+    $('sRead').onclick = () => playClips([`s${pad2(L)}-${slide}-${line}`], $('sRead'), pn.say[line][1]);
     $('sNext').onclick = () => {
+      hushVoice();
       if (line < pn.say.length - 1) {
         line++;
         const chat = $('chat');
@@ -335,7 +365,15 @@
       <div class="row" style="margin-top:14px"><span class="spacer"></span><button type="button" class="btn-gold" id="lnNext" ${all() ? '' : 'hidden'}>برویم بازی کنیم ←</button></div>
     </section>`;
     bindHead();
-    $('lnRead').onclick = () => { const t = lr.title + '. ' + lr.points.map((x) => x.t + ': ' + x.d).join(' ') + ' ' + lr.note; if (!speak(t)) HC()?.say(lr.note, 'wise'); };
+    // «بخوان» عنوان، همهٔ کارت‌ها و نکتهٔ پایانی را با صدای حکیم پشت‌سرهم می‌خواند و کارتِ در حال خواندن را برجسته می‌کند
+    $('lnRead').onclick = () => {
+      const keys = [0, ...lr.points.map((_, j) => j + 1), lr.points.length + 1].map((k) => `s${pad2(L)}-l-${k}`);
+      playClips(keys, $('lnRead'), lr.note, (i) => {
+        main.querySelectorAll('.hd-flip.reading').forEach((b) => b.classList.remove('reading'));
+        const b = i >= 1 && i <= lr.points.length && main.querySelector(`[data-f="${i - 1}"]`);
+        if (b) { b.classList.add('reading'); if (!b.classList.contains('open')) b.click(); }
+      });
+    };
     main.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => {
       const i = Number(b.getAttribute('data-f'));
       b.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.querySelector('.front').setAttribute('aria-hidden', 'true');

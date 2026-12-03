@@ -338,18 +338,8 @@
     }
   }
 
-  function speak(text) {
-    try {
-      if (!window.speechSynthesis) return false;
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text.replace(/[«»]/g, '')); u.lang = 'fa-IR'; u.rate = 0.95;
-      const v = speechSynthesis.getVoices().find((x) => /^fa/i.test(x.lang)); if (v) u.voice = v;
-      speechSynthesis.speak(u); return true;
-    } catch { return false; }
-  }
-
   /* ───────── صدای قصه: فایل آماده با گویندهٔ فارسی (audio/sNN-K.mp3، ساخته با tools/mehr-voice.cjs) ─────────
-     اگر فایل پخش نشد، صدای فارسی مرورگر و بعد حبابِ حکیم جایش را می‌گیرند. */
+     اگر فایل پخش نشد، حبابِ حکیم متن را نشان می‌دهد (گفتار مرورگر به کار نمی‌رود؛ فارسی را عربی می‌خواند). */
   const AUDIO_DIR = 'hediyeh5-mehr/audio/';
   const voice = { a: null, key: '', btn: null };
   const clipKey = (stop, sl) => 's' + String(stop).padStart(2, '0') + '-' + sl;
@@ -360,7 +350,6 @@
   }
   function hushVoice() {
     if (voice.a) { voice.a.onended = voice.a.onerror = null; try { voice.a.pause(); } catch { /* */ } }
-    try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* */ }
     voiceBtn(voice.btn, false); voice.key = ''; voice.btn = null;
   }
   function playClip(key, text, btn) {
@@ -373,7 +362,7 @@
       a.onended = a.onerror = null;
       if (voice.key !== key) return;
       done();
-      if (!speak(text)) HC()?.say(text, 'wise');
+      HC()?.say(text, 'wise');
     };
     a.onended = done; a.onerror = fallback;
     a.src = AUDIO_DIR + key + '.mp3';

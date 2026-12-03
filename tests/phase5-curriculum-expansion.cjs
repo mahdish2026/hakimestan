@@ -340,7 +340,7 @@ const worldsJs = read('js/hakim-worlds.js');
 for (const fn of ['isLocked', 'steps', 'audioCard', 'bindAudio', 'seal', 'signature', 'certHakim', 'certStats']) {
   assert.ok(new RegExp('function ' + fn + '\\b').test(worldsJs), 'hakim-worlds.js must provide ' + fn + '()');
 }
-assert.ok(/speechSynthesis/.test(worldsJs) && /fa-IR/.test(worldsJs), 'audio card must fall back to fa-IR speech synthesis');
+assert.ok(!/speechSynthesis|SpeechSynthesisUtterance/.test(worldsJs), 'audio card must not fall back to browser TTS (it reads Persian as Arabic)');
 for (const g of GAMES) {
   const app = read(`games/${g.id}/app.js`);
   assert.ok(/function isLocked\(/.test(app) && /locked: isLocked\(/.test(app), g.id + ' must lock stages until the previous one is complete');
