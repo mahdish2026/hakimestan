@@ -379,17 +379,36 @@
   /* کارگردانی هنگام «بخوان»: هر تکه از متن گویندهٔ خودش را دارد (say: [[شناسه‌ها، آغاز جمله در متن]]).
      گوینده دهانش می‌جنبد و موج صدا دارد، بقیه رو به او گوش می‌دهند و سر تکان می‌دهند؛ بخش روایت، بی‌گوینده است.
      زمان هر تکه به نسبت جای جمله در متن تخمین زده می‌شود (گفتار فارسی تقریباً هم‌سرعت با شمار حروف است). */
+  /* عضو سومِ هر تکه (اختیاری) حالِ چهره را از همان جمله عوض می‌کند: [['mostafa', 'مصطفی خندید', { mostafa: 'happy' }]] —
+     مثلاً کسی اوّل شگفت‌زده گوش می‌دهد و با جوابِ دیگری لبخند می‌زند؛ وقتی صدا تمام شود، تصویر به حالِ اصلی‌اش برمی‌گردد. */
   function stageCues(p) {
     const t = String((p && p.text) || ''), n = t.length || 1;
-    return ((p && p.say) || []).map(([ids, cue]) => ({ ids: ids ? String(ids).split(',') : [], at: Math.max(0, t.indexOf(cue)) / n })).sort((x, y) => x.at - y.at);
+    const cues = ((p && p.say) || []).map(([ids, cue, mood]) => ({ ids: ids ? String(ids).split(',') : [], at: Math.max(0, t.indexOf(cue)) / n, mood: mood || null })).sort((x, y) => x.at - y.at);
+    cues.p = p;
+    return cues;
+  }
+  function stageMoods(art, cues, frac) {
+    const p = cues.p;
+    if (!p || !ART.restyle) return '';
+    const want = ART.moodsOf(p);
+    if (frac >= 0) cues.forEach((c) => { if (frac >= c.at && c.mood) Object.assign(want, c.mood); });
+    art.querySelectorAll(':scope > svg .mh-slot').forEach((slot) => {
+      const id = slot.getAttribute('data-slot'), g = slot.querySelector('.mh-p'), m = want[id] || 'calm';
+      if (!g || g.getAttribute('data-mood') === m) return;
+      slot.innerHTML = ART.restyle(p, D.cast, id, m);
+      slot.classList.remove('mood-in'); void slot.getBoundingClientRect(); slot.classList.add('mood-in');
+    });
+    return Object.keys(want).map((k) => k + '=' + want[k]).join(',');
   }
   function directStage(art, cues, frac) {
     if (!art || !art.isConnected) return;
     let ids = [];
     cues.forEach((c) => { if (frac >= c.at) ids = c.ids; });
-    const key = frac < 0 ? 'off' : 'on:' + ids.join(',');
-    if (art.getAttribute('data-say') === key) return;
-    art.setAttribute('data-say', key);
+    const moods = stageMoods(art, cues, frac);
+    const key = (frac < 0 ? 'off' : 'on:' + ids.join(',')) + '|' + moods;
+    if (art.getAttribute('data-stage') === key) return;
+    art.setAttribute('data-stage', key);
+    art.setAttribute('data-say', frac < 0 ? 'off' : 'on:' + ids.join(','));
     art.classList.toggle('reading', frac >= 0);
     art.querySelectorAll(':scope > svg .mh-p[data-id]').forEach((g) => {
       const on = frac >= 0 && ids.includes(g.getAttribute('data-id'));

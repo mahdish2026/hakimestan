@@ -207,16 +207,27 @@ window.MehrArt = (function () {
   // چند وسیله با هم: «minbar+pilgrims»
   function prop(id) { return String(id || 'none').split('+').map((k) => (P[k] || P.none)()).join(''); }
 
-  function panel(p, castList, label) {
+  // جای هر شخصیت روی صحنه (برای panel و برای عوض کردنِ حالِ یک نفر در وسطِ «بخوان»)
+  function stand(p, castList) {
     const people = (p.cast || []).map((id) => castList.find((c) => c.id === id)).filter(Boolean);
     // چهار نفر نزدیک‌تر می‌ایستند تا در کادر بلندتر گوشی هم کسی از لبه بیرون نیفتد
     const n = people.length, gap = n > 1 ? Math.min(150, 360 / (n - 1)) : 0;
     const x0 = 320 - (gap * (n - 1)) / 2;
-    // حال هر شخصیت: یک حالت برای همه («sad») یا جدا برای هر نفر ({ farhad: 'angry', amin: 'sad' })
-    const moodOf = (c) => (p.mood && typeof p.mood === 'object' ? p.mood[c.id] : p.mood) || 'calm';
     // وقتی چند نفر در صحنه‌اند، نگاهشان به سوی هم است (نیمهٔ راست قرینه شده، پس «جلو» همیشه رو به وسط است)
     const look = n > 1 ? 1 : 0;
-    const ppl = people.map((c, i) => person(c, x0 + i * gap, 236, 1.15, i >= n / 2 && n > 1, moodOf(c), i, look)).join('');
+    return people.map((c, i) => ({ c, x: x0 + i * gap, flip: i >= n / 2 && n > 1, i, look }));
+  }
+  // حال هر شخصیت: یک حالت برای همه («sad») یا جدا برای هر نفر ({ farhad: 'angry', amin: 'sad' })
+  const moodsOf = (p) => Object.fromEntries((p.cast || []).map((id) => [id, (p.mood && typeof p.mood === 'object' ? p.mood[id] : p.mood) || 'calm']));
+  const slotHtml = (o, mood) => person(o.c, o.x, 236, 1.15, o.flip, mood, o.i, o.look);
+  /* حالِ تازهٔ یک نفر در وسطِ گفت‌وگو: همان شخصیت با چهرهٔ تازه، بی‌آن‌که دوباره وارد صحنه شود (mh-now) */
+  function restyle(p, castList, id, mood) {
+    const o = stand(p, castList).find((x) => x.c.id === id);
+    return o ? slotHtml(o, mood).replace('class="mh-in"', 'class="mh-in mh-now"') : '';
+  }
+  function panel(p, castList, label) {
+    const md = moodsOf(p);
+    const ppl = stand(p, castList).map((o) => `<g class="mh-slot" data-slot="${o.c.id}">${slotHtml(o, md[o.c.id])}</g>`).join('');
     const h = String(p.text || p.scene || '').length, cam = [['30%', '60%', 1], ['70%', '58%', -1], ['50%', '40%', 1], ['42%', '66%', -1]][h % 4];
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label || ''}" preserveAspectRatio="xMidYMid slice" style="--kbo:${cam[0]} ${cam[1]};--kbx:${cam[2] * 1.4}%">${scene(p.scene)}${prop(p.prop)}${ppl}</svg>`;
   }
@@ -260,5 +271,5 @@ window.MehrArt = (function () {
     return `<svg viewBox="0 0 320 170" role="img" aria-label="گل صدبرگ: ${Math.round(f * 100)} درصد شکوفا"><rect width="320" height="170" rx="16" fill="#fff5f8"/><g transform="translate(160 86)">${Array.from({ length: petals }, (_, i) => `<ellipse rx="10" ry="${i % 2 ? 44 : 34}" cy="${i % 2 ? -36 : -28}" fill="${i < on ? (i % 2 ? '#ec407a' : '#f48fb1') : '#f3e5ea'}" transform="rotate(${i * 18})" class="${i < on ? 'mh-pop' : ''}"/>`).join('')}<circle r="20" fill="#ffd54f"/><text y="6" text-anchor="middle" font-family="Vazirmatn,sans-serif" font-size="13" font-weight="900" fill="#7a4a00">${Math.round(f * 100)}٪</text></g></svg>`;
   }
 
-  return { scene, prop, person, panel, roadPoints, smoothPath, growArt, glow, cloud, tree, bird, butterfly };
+  return { scene, prop, person, panel, restyle, moodsOf, roadPoints, smoothPath, growArt, glow, cloud, tree, bird, butterfly };
 })();

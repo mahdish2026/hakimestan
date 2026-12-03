@@ -62,11 +62,28 @@ const BASE = 'http://localhost:8000/';
     // ۳) همراه قاری: با شروع و هر «خواندم»، صدای سطر جاری پخش می‌شود؛ زمانِ همراه قاری به‌عنوان رکورد ثبت نمی‌شود
     assert.equal(await page.$eval('#rdFollow', (x) => x.checked), true, 'follow-the-reciter is on by default');
     await page.evaluate(() => { window.__plays = []; window.__clipMs = 3000; });
+    // «خواندم» با اسکرولِ نرم به سطر بعد می‌رود؛ کلیکِ واقعی وسطِ اسکرول ممکن است جای دیگری بخورد (علّتِ شکستِ گاه‌به‌گاهِ CI).
+    // پس پیش از هر کلیک صبر می‌کنیم دکمه فعال شود و جایش دو قابِ پشت سر هم ثابت بماند.
+    const settle = (sel) => page.waitForFunction((q) => {
+      const b = document.querySelector(q); if (!b || b.disabled) return false;
+      const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      const y = Math.round(r.top), ok = window.__lastY === y && window.__lastQ === q && Boolean(hit) && (hit === b || b.contains(hit));
+      window.__lastY = y; window.__lastQ = q; return ok;
+    }, { timeout: 8000, polling: 'raf' }, sel);
+    // کلیکِ واقعی روی «خواندم» سطر i، و صبر تا سطر واقعاً «خوانده‌شده» شود
+    const clickDid = async (i) => {
+      const did = `.bg-lines li[data-i="${i}"] [data-did]`;
+      await settle(did);
+      await page.click(did);
+      await page.waitForFunction((k) => document.querySelector(`.bg-lines li[data-i="${k}"]`).classList.contains('done'), { timeout: 3000 }, i);
+    };
     await page.click('#rdStart');
     for (let i = 0; i < n; i++) {
-      assert.equal(await page.evaluate(() => window.__plays.at(-1)), '/games/quran5-bagh/audio/afasy/L02-' + i + '.mp3', 'line ' + i + ' plays when reached');
+      const want = '/games/quran5-bagh/audio/afasy/L02-' + i + '.mp3';
+      await page.waitForFunction((w) => window.__plays.at(-1) === w, { timeout: 5000 }, want).catch(() => {});
+      assert.equal(await page.evaluate(() => window.__plays.at(-1)), want, 'line ' + i + ' plays when reached');
       assert.ok(await page.$eval(`.bg-lines li[data-i="${i}"]`, (li) => li.classList.contains('cur') && li.classList.contains('reciting')));
-      await page.click(`.bg-lines li[data-i="${i}"] [data-did]`);
+      await clickDid(i);
     }
     assert.equal(await page.$$eval('.reciting', (x) => x.length), 0, 'recitation stops when reading is finished');
     assert.match(await page.$eval('#fb', (x) => x.textContent), /همراه قاری/);
@@ -76,7 +93,7 @@ const BASE = 'http://localhost:8000/';
     await page.click('#rdFollow');
     await page.evaluate(() => { window.__plays = []; });
     await page.click('#rdStart');
-    for (let i = 0; i < n; i++) await page.click(`.bg-lines li[data-i="${i}"] [data-did]`);
+    for (let i = 0; i < n; i++) await clickDid(i);
     assert.equal(await page.evaluate(() => window.__plays.length), 0);
     assert.ok(await page.evaluate(() => window.BaghApp.getState().best.L2 >= 1));
     assert.equal(await page.evaluate(() => window.BaghApp.getState().follow), false, 'the follow choice is remembered');
