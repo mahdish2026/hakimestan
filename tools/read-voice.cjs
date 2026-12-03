@@ -56,7 +56,7 @@ function fnSource(src, name) {
 }
 
 // «قرمز = تکیه‌گاه» → «قرمز یعنی تکیه‌گاه»؛ «۲۱.۵» → «۲۱ و نیم»
-const labSpeech = (t) => t.replace(/\s=\s/g, ' یعنی ').replace(/([0-9۰-۹]+)[.٫][5۵](?![0-9۰-۹])/g, '$1 و نیم');
+const labSpeech = (t) => t.replace(/\s*←\s*/g, '، بعد ').replace(/\s=\s/g, ' یعنی ').replace(/([0-9۰-۹]+)[.٫][5۵](?![0-9۰-۹])/g, '$1 و نیم');
 // آزمایشگاه دوبعدی: پیام‌های «حکیم» در #lab-guide-message (K.say → textContent). همهٔ حالت‌ها شمرده می‌شوند.
 function labMessages(src) {
   const out = [];
