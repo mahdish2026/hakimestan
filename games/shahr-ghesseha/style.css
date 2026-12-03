@@ -398,6 +398,13 @@ html[data-theme="night"] .gh-bookl h3 { color: color-mix(in srgb, var(--c) 45%, 
 
 /* ───── شخصیت‌ها (مختصات محلی: پاها روی ۰، سر روی ‎-۹۲) ───── */
 .gh-in { animation: ghWalkIn 1s var(--gh-out) both; }
+/* جملهٔ بعدیِ همان تصویر: بدون ورودِ دوباره؛ چهره‌ای که حالش عوض شده، با یک تکانِ کوچک عوض می‌شود */
+.gh-art.still .gh-in { animation: none; }
+.gh-face { transform-box: fill-box; transform-origin: 50% 40%; }
+.gh-person.mood-in .gh-face { animation: ghMoodIn .55s var(--gh-out) both; }
+.gh-person.mood-in .gh-head { animation: ghMoodHead .6s var(--gh-out); }
+@keyframes ghMoodIn { 0% { opacity: .2; scale: .7; } 55% { opacity: 1; scale: 1.14; } 100% { scale: 1; } }
+@keyframes ghMoodHead { 0%, 100% { transform: none; } 40% { transform: translateY(-3px) rotate(-3deg); } }
 @keyframes ghWalkIn { 0% { opacity: 0; transform: translate(var(--wx, -60px), 0); } 12% { opacity: 1; } 20% { transform: translate(calc(var(--wx, -60px) * .66), -3px); } 40% { transform: translate(calc(var(--wx, -60px) * .36), 0); } 60% { transform: translate(calc(var(--wx, -60px) * .14), -2.5px); } 80% { transform: translate(calc(var(--wx, -60px) * .03), 0); } 100% { transform: none; } }
 .gh-leg.l { transform-origin: -7px -36px; animation: ghStepL .45s linear 2; }
 .gh-leg.r { transform-origin: 7px -36px; animation: ghStepR .45s linear 2; }
@@ -442,7 +449,12 @@ html[data-theme="night"] .gh-bookl h3 { color: color-mix(in srgb, var(--c) 45%, 
 .gh-dot { animation: ghDot 1s ease-in-out infinite; }
 @keyframes ghDot { 0%, 100% { transform: translateY(0); opacity: .5; } 40% { transform: translateY(-3px); opacity: 1; } }
 .gh-mouth { transform-box: fill-box; transform-origin: center; }
-.gh-person.talking .gh-mouth { animation: ghTalk .26s ease-in-out infinite alternate; }
+.gh-person.talking .gh-mouth { animation: ghTalk .26s ease-in-out 8 alternate; } /* بی‌صدا: فقط لحظهٔ گفتن */
+.gh-art.voiced .gh-person.talking .gh-mouth { animation: ghTalk .26s ease-in-out infinite alternate; } /* صدا بدون پوش: باز و بسته */
+/* هم‌زمانی با صدا: دهانِ باز به اندازهٔ بلندیِ همان لحظهٔ صدا (‎--mo از js/hakim-lips.js) */
+.gh-lip { opacity: 0; transform-box: fill-box; transform-origin: 50% 8%; transform: scaleY(var(--mo, 0)); }
+.gh-person.lipsync .gh-lip { opacity: 1; }
+.gh-person.lipsync .gh-mouth { animation: none !important; opacity: calc(1 - var(--mo, 0) * 2.4); }
 @keyframes ghTalk { from { transform: scaleY(.45); } to { transform: scaleY(1.25); } }
 .gh-person.talking .gh-head { animation: ghTalkHead 1.4s ease-in-out infinite; }
 @keyframes ghTalkHead { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-3deg); } 70% { transform: rotate(3deg); } }

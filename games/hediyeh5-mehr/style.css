@@ -530,6 +530,10 @@ html[data-motion="reduced"] .mh-head.sad, html[data-motion="reduced"] .mh-head.t
 .mh-p.talking .mh-mouth { animation: mhTalk .62s ease-in-out infinite; }
 @keyframes mhTalk { 0%, 100% { transform: scaleY(.35); } 22% { transform: scaleY(1.25); } 40% { transform: scaleY(.6); } 62% { transform: scaleY(1.1); } 80% { transform: scaleY(.45); } }
 .mh-p.talking .mh-say { opacity: 1; }
+/* هم‌زمانی با صدا: دهانِ باز به اندازهٔ بلندیِ همان لحظه (‎--mo)؛ دهانِ حالت (لبخند، اخم…) کم‌رنگ می‌شود */
+.mh-lip { opacity: 0; transform-box: fill-box; transform-origin: 50% 8%; transform: scaleY(var(--mo, 0)); }
+.mh-p.lipsync .mh-lip { opacity: 1; }
+.mh-p.lipsync .mh-mouth { animation: none !important; opacity: calc(1 - var(--mo, 0) * 2.4); }
 .mh-p.talking .mh-say path { animation: mhSayW 1s ease-out infinite; }
 .mh-p.talking .mh-say path:nth-child(2) { animation-delay: .18s; }
 .mh-p.talking .mh-say path:nth-child(3) { animation-delay: .36s; }

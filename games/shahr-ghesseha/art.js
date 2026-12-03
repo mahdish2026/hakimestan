@@ -317,7 +317,10 @@ window.GhessehaArt = (function () {
     return '';
   }
   const glassesSvg = '<g fill="none" stroke="#1f2937" stroke-width="1.6"><circle cx="-6.5" cy="-2.5" r="5.4"/><circle cx="6.5" cy="-2.5" r="5.4"/><path d="M-1.1 -3H1.1M-12 -3L-16 -5M12 -3L16 -5"/></g>';
-  const faceG = (mood, beak) => `<g class="gh-face gh-m-${mood || 'calm'}">${brow(mood)}${eyes(mood)}${moodFx(mood)}${beak ? `<path class="gh-mouth" d="M-5 4L0 12L5 4Z" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>` : mouth(mood)}</g>`;
+  /* دهانِ باز برای هم‌زمانی با صدا (js/hakim-lips.js): پنهان است و هنگام «بخوان» به اندازهٔ بلندیِ صدا باز می‌شود */
+  const LIP = '<g class="gh-lip"><ellipse cx="0" cy="7.8" rx="4.4" ry="4.6" fill="#7a2e1f"/><ellipse cx="0" cy="10.4" rx="2.7" ry="1.7" fill="#f87171"/></g>';
+  const LIP_BEAK = '<g class="gh-lip"><path d="M-4.4 5L0 13L4.4 5Z" fill="#7a2e1f"/></g>';
+  const faceG = (mood, beak) => `<g class="gh-face gh-m-${mood || 'calm'}">${brow(mood)}${eyes(mood)}${moodFx(mood)}${beak ? `<path class="gh-mouth" d="M-5 4L0 12L5 4Z" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>` + LIP_BEAK : mouth(mood) + LIP}</g>`;
   /* سرِ موجودات (برای چهرهٔ کوچک و آواتار گفت‌وگو) */
   function creatureHead(c, mood) {
     const f = c.form, k = c.c || '#16a34a';
@@ -347,7 +350,7 @@ window.GhessehaArt = (function () {
     }
     const r = k === 'girl' || k === 'woman' || k === 'oldwoman' ? 15.5 : 17;
     return back + `<ellipse cx="0" cy="0" rx="${r}" ry="${r + 0.6}" fill="${sk}"/>` + (k === 'oldwoman' || k === 'oldman' ? '<path d="M-9 -9q3 1 6 0M3 -9q3 1 6 0" stroke="#c08457" stroke-width=".8" fill="none" opacity=".6"/>' : '') + front +
-      `<g class="gh-face gh-m-${mood || 'calm'}">${brow(mood)}${eyes(mood)}${moodFx(mood)}${mouth(mood)}</g>` + (c.glasses ? glassesSvg : '') + hatSvg(c);
+      `<g class="gh-face gh-m-${mood || 'calm'}">${brow(mood)}${eyes(mood)}${moodFx(mood)}${mouth(mood)}${LIP}</g>` + (c.glasses ? glassesSvg : '') + hatSvg(c);
   }
   const sayBubble = (x) => `<g class="gh-say" transform="translate(${x < W / 2 ? 18 : -18} -128)"><g class="gh-say-in"><path d="M-18 -14H18Q24 -14 24 -8V4Q24 10 18 10H4L-2 18L-4 10H-18Q-24 10 -24 4V-8Q-24 -14 -18 -14Z" fill="#fff" stroke="#334155" stroke-width="1.6"/><circle class="gh-dot" cx="-9" cy="-2" r="2.6" fill="#334155"/><circle class="gh-dot" cx="0" cy="-2" r="2.6" fill="#334155" style="animation-delay:.15s"/><circle class="gh-dot" cx="9" cy="-2" r="2.6" fill="#334155" style="animation-delay:.3s"/></g></g>`;
   /* موجودات قصه: بلبل، چنار، کدو، سیمرغ، کاج و مور */
@@ -448,6 +451,12 @@ window.GhessehaArt = (function () {
     if (!ppl.length) return '';
     return `<svg class="gh-mini" viewBox="${ppl.length > 1 ? '-60' : '-30'} -32 ${ppl.length > 1 ? 120 : 60} 60" aria-hidden="true" focusable="false">${ppl.map((c, i) => `<g transform="translate(${ppl.length > 1 ? (i ? 28 : -28) : 0} 0)">${head(c, 'calm')}</g>`).join('')}</svg>`;
   }
-  return { W, H, GY, scene, prop, person, panel, face, head, mini, tree, cloud, house, sun, bird, butterfly, flowerRow };
+  /* عوض کردنِ حالِ چهره در وسطِ گفت‌وگو، بی‌آن‌که شخصیت دوباره کشیده شود (app.js → talk) */
+  function faceFor(c, mood) {
+    if (c.kind === 'creature') return faceG(mood, c.form === 'bird' || c.form === 'simorgh');
+    return `<g class="gh-face gh-m-${mood || 'calm'}">${brow(mood)}${eyes(mood)}${moodFx(mood)}${mouth(mood)}${LIP}</g>`;
+  }
+  const moodMove = (mood) => (mood === 'scared' ? 'tremble' : mood === 'happy' ? 'hop' : mood === 'angry' ? 'stomp' : '');
+  return { W, H, GY, scene, prop, person, panel, face, head, mini, tree, cloud, house, sun, bird, butterfly, flowerRow, faceFor, moodMove };
 })();
 
