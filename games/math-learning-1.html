@@ -515,7 +515,7 @@ body[data-theme="dark"] .est-box{ background:#172554; border-color:#3b82f6; colo
       <div class="mascot" id="mascot">👨‍🏫</div>
       <div class="bubble">
         <div id="bubbleText"></div>
-        <button class="bubble-read-aloud" data-hk-read-aloud="#bubbleText" aria-controls="bubbleText" aria-pressed="false" aria-label="شنیدن توضیح با صدای حکیم" title="صدای آمادهٔ حکیم؛ پخش فقط با انتخاب تو" hidden>🔊 شنیدن توضیح</button>
+        <button class="bubble-read-aloud" data-hk-read-aloud="#bubbleText" data-hk-read-seq aria-controls="bubbleText" aria-pressed="false" aria-label="شنیدن توضیح با صدای حکیم" title="صدای آمادهٔ حکیم؛ پخش فقط با انتخاب تو" hidden>🔊 شنیدن توضیح</button>
         <div id="opts" class="opts"></div>
         <div id="actions" class="actions"></div>
       </div>
@@ -1494,7 +1494,7 @@ function startGame(li, mode = 'game'){
   setMascot('👨‍🏫');
   const intro = mode === 'tutorial'
     ? `سلام! من حکیم هستم! امروز با هم تقسیم چکشی یاد می‌گیریم!<br>عدد بزرگ (مقسوم) زیر خط، عدد کوچک‌تر (مقسوم‌علیه) کنار آن، و خارج‌قسمت را زیر خطِ کنار مقسوم‌علیه می‌نویسیم.<br>حالا مرحله‌به‌مرحله <span class="m" dir="ltr">${N(204)} ÷ ${N(4)}</span> را انجام می‌دهیم. آماده‌ای؟`
-    : `سلام <b>${playerName()}</b>! ${LEVELS[li].icon} <b>مرحلهٔ ${toFa(li+1)}: ${LEVELS[li].name}</b><br>${LEVELS[li].desc}<br>۵ مسئله داریم. ${G.stepMode === 'self' ? 'این بار همهٔ چرخه با خودت است: <b>چند بار؟ ← ضرب ← تفریق ← پایین آوردن</b>. مثل حل روی کاغذ! ✍️' : 'تو بگو مقسوم‌علیه چند بار جا می‌شود، ما با هم می‌نویسیمش!'} بزن بریم! 🚀`;
+    : `سلام <b data-hk-read-skip>${playerName()}</b>! ${LEVELS[li].icon} <b>مرحلهٔ ${toFa(li+1)}: ${LEVELS[li].name}</b><br>${LEVELS[li].desc}<br>۵ مسئله داریم. ${G.stepMode === 'self' ? 'این بار همهٔ چرخه با خودت است: <b>چند بار؟ ← ضرب ← تفریق ← پایین آوردن</b>. مثل حل روی کاغذ! ✍️' : 'تو بگو مقسوم‌علیه چند بار جا می‌شود، ما با هم می‌نویسیمش!'} بزن بریم! 🚀`;
   setBubbleText(intro);
   waitAction(mode === 'tutorial' ? 'بزن بریم! 🚀' : 'شروع! 🚀', () => { if(tok === G.token) playProblem(); });
 }
@@ -1802,6 +1802,7 @@ init();
 </script>
 <section id="hakimPanelMount" class="reveal" aria-label="پیام از حکیم"></section>
 <script>(function(){const audio=document.getElementById("hakimGuideAudio");if(audio){audio.preload="none";audio.src="audio/guide-math-learning-1.mp3";}})();</script>
+<script src="../js/hakim-read-seq.js" defer></script>
 <script src="../js/hakim-read-aloud.js" defer></script>
 <!-- 📊 ردیاب بازدید حکیمستان -->
 <script>

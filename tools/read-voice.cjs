@@ -197,8 +197,12 @@ function build() {
 function writeManifest() {
   const dir = path.join(root, AUDIO);
   const have = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^[0-9a-f]{8}\.mp3$/.test(f)).map((f) => f.slice(0, 8)).sort() : [];
+  const numDir = path.join(dir, 'num');
+  const nums = fs.existsSync(numDir) ? fs.readdirSync(numDir).filter((f) => /^(?:v?n\d{1,2}|v?h[1-9]|hz)\.mp3$/.test(f)).map((f) => f.slice(0, -4)).sort() : [];
   const out = '/* ساخته‌شده با tools/read-voice.cjs --manifest — دستی ویرایش نکنید.\n   کلید متن‌هایی که صدای آمادهٔ فارسی دارند (games/audio/read/<key>.mp3). */\n' +
-    'window.HakimReadClips = ' + JSON.stringify(have.join(' ')) + ';\n';
+    'window.HakimReadClips = ' + JSON.stringify(have.join(' ')) + ';\n' +
+    '/* اتم‌های عدد برای پخش تکه‌ای (games/audio/read/num/<atom>.mp3 — js/hakim-read-seq.js) */\n' +
+    'window.HakimReadNums = ' + JSON.stringify(nums.join(' ')) + ';\n';
   fs.writeFileSync(path.join(root, 'js/hakim-read-clips.js'), out);
   return have.length;
 }
