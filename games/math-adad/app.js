@@ -154,18 +154,37 @@
   }
 
 
-  function speakText(txt) {
-    if (!txt) return;
-    try {
-      if (window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = 'fa-IR';
-        u.rate = 0.95;
-        window.speechSynthesis.speak(u);
-      }
-    } catch {}
+  /* ───────── صدا: فایل‌های آماده با گویندهٔ فارسی (audio/*.mp3، ساخته با tools/adad-voice.cjs) ─────────
+     LNN-s داستان درسنامه، LNN-w قاعده و نمونه، t-<id> صورت سؤال، num-<n> خواندن عددِ جمعیت (kit.js).
+     گفتار مرورگر به کار نمی‌رود (فارسی را عربی می‌خواند و عددهای بزرگ را غلط). */
+  const AUDIO_DIR = 'math-adad/audio/';
+  const voice = { a: null, key: '', btn: null };
+  function voiceBtn(b, on) {
+    if (!b || !b.isConnected) return;
+    if (!b.dataset.label) b.dataset.label = b.textContent;
+    b.classList.toggle('playing', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '⏹ توقف' : b.dataset.label;
   }
+  function hushVoice() {
+    if (voice.a) { voice.a.onended = voice.a.onerror = null; try { voice.a.pause(); } catch {} }
+    voiceBtn(voice.btn, false); voice.key = ''; voice.btn = null;
+    try { HC()?.duckMusic?.(false); } catch {}
+  }
+  function playClip(key, btn, fallbackText) {
+    if (voice.key === key) { hushVoice(); return; } // دکمهٔ «توقف»
+    hushVoice();
+    const a = voice.a || (voice.a = new Audio());
+    voice.key = key; voice.btn = btn; voiceBtn(btn, true);
+    try { HC()?.duckMusic?.(true); } catch {}
+    const done = () => { if (voice.key === key) hushVoice(); };
+    const fail = () => { if (voice.key !== key) return; done(); if (fallbackText) HC()?.say?.(String(fallbackText).slice(0, 180), 'wise'); };
+    a.onended = done; a.onerror = fail;
+    a.src = AUDIO_DIR + key + '.mp3';
+    try { const pr = a.play(); if (pr && pr.catch) pr.catch((e) => { if (e && e.name === 'NotAllowedError') done(); else fail(); }); } catch { fail(); }
+  }
+  window.MathAdadVoice = { play: playClip, hush: hushVoice };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hushVoice(); });
+
 
   /* پیشرفت هر ایستگاه = بردن بازی ایستگاه + سؤال‌های طلایی کتاب؛ ستاره‌ها از بازی می‌آیند (جان‌های باقی‌مانده) */
   const tasksSolved = (stage) => stage.tasks.filter((t) => profile.done[t.id]?.ok).length;
@@ -284,6 +303,7 @@
   }
 
   function renderMap() {
+    hushVoice();
     view = 'map';
     destroyTools();
     const done = totalSolved();
@@ -407,6 +427,7 @@
   }
   let arcadeApi = null;
   function destroyTools() {
+    hushVoice();
     labApi = null;
     demoApi = null;
     arcadeApi?.destroy();
@@ -538,7 +559,7 @@
     if ($('btnTrap')) $('btnTrap').onclick = () => { trapOpen = true; playTone('coin'); drawLesson(); $('btnNextLesson')?.focus(); };
     if ($('demoMount')) demoApi = K.mount($('demoMount'), s.demoKind, DEMO_CFG[s.demoKind] || {}, () => playTone('tap'));
     main.querySelectorAll('[data-lstep]').forEach((b) => (b.onclick = () => { lessonStep = Number(b.dataset.lstep); drawLesson(); }));
-    if ($('btnSpeakLesson')) $('btnSpeakLesson').onclick = () => speakText(lessonStep === 0 ? s.lesson.story : `${s.lesson.formula}. ${s.lesson.worked}`);
+    if ($('btnSpeakLesson')) $('btnSpeakLesson').onclick = () => playClip('L' + String(si).padStart(2, '0') + (lessonStep === 0 ? '-s' : '-w'), $('btnSpeakLesson'), lessonStep === 0 ? s.lesson.story : s.lesson.formula);
     $('btnPrevLesson').onclick = () => { if (lessonStep > 0) { lessonStep--; drawLesson(); } };
     $('btnNextLesson').onclick = () => {
       if (lessonStep < 2) { lessonStep++; playTone('coin'); drawLesson(); return; }
@@ -688,7 +709,7 @@
 
     bindShellButtons();
     main.querySelectorAll('[data-goto-task]').forEach((b) => (b.onclick = () => openTask(si, Number(b.dataset.gotoTask))));
-    $('btnReadPrompt').onclick = () => speakText(t.prompt);
+    $('btnReadPrompt').onclick = () => playClip('t-' + t.id, $('btnReadPrompt'), t.prompt);
 
     if (t.kind === 'lab') labApi = K.mount($('labMount'), t.lab.type, t.lab, () => playTone('tap'));
 
