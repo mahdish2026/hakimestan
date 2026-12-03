@@ -5,8 +5,10 @@
    - win  → «بردم هورا»  (audio/suno/board-win.mp3) — بازی‌های تخته‌ای
    - next → «بازی بعدی مال توئه» (audio/suno/board-next.mp3)
    - questWin → «از پنج وادی گذشتم» (audio/suno/quest-win.mp3) — وادی‌های حکیم
+   - daily → «مهر طلایی» (audio/suno/daily-stamp.mp3) — کامل شدن چالش امروز در مرور هوشمند
+   - yearEnd → «جشن کارنامه» (audio/suno/year-end.mp3) — لوح جامع حکیمِ جوان در گذرنامهٔ قهرمان
    ساخته‌شده با هوش مصنوعی (Suno) · متن: حکیمستان
-   API:  HakimEndSong.play('end'|'win'|'next'|'questWin', { bg: <audio>, delay: ms })
+   API:  HakimEndSong.play('end'|'win'|'next'|'questWin'|'daily'|'yearEnd', { bg: <audio>, delay: ms })
          HakimEndSong.stop()
    ============================================================ */
 (function () {
@@ -21,7 +23,9 @@
     end:  { src: BASE + 'audio/suno/game-end.mp3',   title: 'یه چراغ دیگه روشن شد' },
     win:  { src: BASE + 'audio/suno/board-win.mp3',  title: 'بردم، هورا!' },
     next: { src: BASE + 'audio/suno/board-next.mp3', title: 'بازی بعدی مال توئه' },
-    questWin: { src: BASE + 'audio/suno/quest-win.mp3', title: 'از پنج وادی گذشتم' }
+    questWin: { src: BASE + 'audio/suno/quest-win.mp3', title: 'از پنج وادی گذشتم' },
+    daily: { src: BASE + 'audio/suno/daily-stamp.mp3', title: 'مهر طلایی' },
+    yearEnd: { src: BASE + 'audio/suno/year-end.mp3', title: 'جشن کارنامه' }
   };
   /* یک wav کوتاهِ بی‌صدا برای «باز کردن قفل» پخش در iOS با اولین لمس */
   var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
@@ -60,6 +64,8 @@
       '.hes-pill.next{background:linear-gradient(135deg,#0ea5a4,#2563eb 60%,#7c3aed)}' +
       '.hes-pill.end{background:linear-gradient(135deg,#0f766e,#1d4ed8 55%,#7c3aed)}' +
       '.hes-pill.questWin{background:linear-gradient(135deg,#b45309,#7c2d12 50%,#4c1d95)}' +
+      '.hes-pill.daily{background:linear-gradient(135deg,#b45309,#c2410c 55%,#be123c)}' +
+      '.hes-pill.yearEnd{background:linear-gradient(135deg,#1d4ed8,#7c3aed 50%,#be185d)}' +
       '.hes-eq{display:flex;align-items:flex-end;gap:2px;height:18px;width:20px;flex:none}' +
       '.hes-eq i{display:block;width:4px;border-radius:2px;background:#fff;height:30%;animation:hesEq .9s ease-in-out infinite}' +
       '.hes-eq i:nth-child(2){animation-delay:-.3s}.hes-eq i:nth-child(3){animation-delay:-.6s}.hes-eq i:nth-child(4){animation-delay:-.45s}' +

@@ -693,6 +693,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
 <script src="js/hakim-companion.js"></script>
 <script src="js/hakim-worlds.js"></script>
 <script src="js/hakim-family.js"></script>
+<script src="games/end-song.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1300,6 +1301,15 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
     renderAll();
   };
 
+  /* «جشن کارنامه»: ترانهٔ پایان سال پنجم کنار لوح جامع؛ بار اوّلِ هر نشست خودش پخش می‌شود، بعد فقط با ▶ */
+  const yearEndSong = () => {
+    try {
+      if (!window.HakimEndSong) return;
+      let first = true;
+      try { first = sessionStorage.getItem('hakim.yearend.auto') !== '1'; sessionStorage.setItem('hakim.yearend.auto', '1'); } catch (e) {}
+      window.HakimEndSong.play('yearEnd', { delay: 500, autoplay: first });
+    } catch (e) {}
+  };
   document.querySelectorAll('.section-tab').forEach((btn) => {
     btn.onclick = () => {
       currentView = btn.dataset.view;
@@ -1307,6 +1317,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
         b.setAttribute('aria-selected', String(b === btn));
       });
       renderAll();
+      if (currentView === 'certificate') yearEndSong();
     };
   });
 
