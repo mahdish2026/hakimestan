@@ -949,7 +949,7 @@
   $('helpBtn').onclick = () => $('helpDialog').showModal();
   $('closeHelpBtn').onclick = () => $('helpDialog').close();
   hud();
-  HC()?.mount({ gameId: GAME_ID, music: 'music5.mp3', name: profile.name, intro: 'سلام قصه‌خوان! من حکیمم. با قالیچهٔ پرنده به شهر قصه‌ها می‌رویم؛ هر محلّه یک فصل کتاب فارسی است. قصه ببین، کشف کن، بیت بساز و نشان جمع کن!' });
+  HC()?.mount({ gameId: GAME_ID, music: 'audio/suno/bed-play.mp3', name: profile.name, intro: 'سلام قصه‌خوان! من حکیمم. با قالیچهٔ پرنده به شهر قصه‌ها می‌رویم؛ هر محلّه یک فصل کتاب فارسی است. قصه ببین، کشف کن، بیت بساز و نشان جمع کن!' });
   renderHome();
 
   window.GhessehaApp = { getState: () => profile, openStop, renderHome, renderBook, renderCertificate, starsOf, progressOf, go: (k) => go(k) };

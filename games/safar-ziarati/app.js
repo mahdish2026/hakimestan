@@ -738,7 +738,7 @@
         : fa(done) + ' مرحله از ' + fa(GRAND_TOTAL) + ' را پشت سر گذاشته‌ای. ادامهٔ سفر: «' + (next ? next.title : '') + '».';
     hc.decorateHome(main, msg);
   };
-  HC()?.mount({ gameId: GAME_ID, music: 'music9.mp3', name: profile.name, intro: 'سلام زائر کوچک! من حکیمم. امروز با هم به سفر حج می‌رویم، قبله را پیدا می‌کنیم، همراه پیامبر به مدینه هجرت می‌کنیم و بعد به نجف و کربلا سر می‌زنیم. آماده‌ای؟' });
+  HC()?.mount({ gameId: GAME_ID, music: 'audio/suno/bed-journey.mp3', name: profile.name, intro: 'سلام زائر کوچک! من حکیمم. امروز با هم به سفر حج می‌رویم، قبله را پیدا می‌کنیم، همراه پیامبر به مدینه هجرت می‌کنیم و بعد به نجف و کربلا سر می‌زنیم. آماده‌ای؟' });
   renderMap();
 
   window.SafarApp = {

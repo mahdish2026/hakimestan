@@ -697,7 +697,7 @@
         : fa(done) + ' مرحله از ' + fa(GRAND_TOTAL) + ' را پشت سر گذاشته‌ای. ادامهٔ سفر: «' + (next ? next.title : '') + '».';
     hc.decorateHome(main, msg);
   };
-  HC()?.mount({ gameId: GAME_ID, music: 'music7.mp3', name: profile.name, intro: 'سلام! من حکیمم. امروز جهان‌گرد می‌شویم: از فضا شروع می‌کنیم، زمین را می‌چرخانیم، با کشتی مختصات را پیدا می‌کنیم و به سه سرزمین شگفت سفر می‌کنیم. آماده‌ای؟' });
+  HC()?.mount({ gameId: GAME_ID, music: 'audio/suno/bed-journey.mp3', name: profile.name, intro: 'سلام! من حکیمم. امروز جهان‌گرد می‌شویم: از فضا شروع می‌کنیم، زمین را می‌چرخانیم، با کشتی مختصات را پیدا می‌کنیم و به سه سرزمین شگفت سفر می‌کنیم. آماده‌ای؟' });
   renderMap();
 
   window.JahanApp = {

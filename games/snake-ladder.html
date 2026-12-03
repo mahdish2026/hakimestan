@@ -656,7 +656,7 @@ body[data-theme="dark"] .snake-hakim-slot .hakim-fallback{background:#12282e;col
 
 <!-- افکت‌ها -->
 <div id="fx" aria-hidden="true"></div>
-<audio id="music" src="music5.mp3" loop preload="none"></audio>
+<audio id="music" src="audio/suno/bed-play.mp3" loop preload="none"></audio>
 
 <div id="app">
 
@@ -1211,19 +1211,19 @@ function playLadder(){ tone(300, 700, 0.16, 'sine', 0.16); tone(500, 1100, 0.2, 
 function playWin(){ [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => tone(f, f, 0.3, 'sine', 0.16, i * 0.13)); }
 
 /* ------------------------------------------------------------------ */
-/* ۶) موسیقی پس‌زمینه (music5.mp3)                                      */
+/* ۶) موسیقی پس‌زمینه (audio/suno/bed-play.mp3)                                      */
 /* ------------------------------------------------------------------ */
 const musicEl = document.getElementById('music');
 const musicBtn = document.getElementById('musicBtn');
 const musicIcon = document.getElementById('musicIcon');
 let musicOn = false, musicOk = true, musicTried = false;
 const MUSIC_KEY = 'hakimestan_snake_music';
-musicEl.src = 'music5.mp3';
+musicEl.src = 'audio/suno/bed-play.mp3';
 musicEl.volume = 0.35;
 musicEl.addEventListener('error', () => {
   musicOk = false; musicOn = false;
   updateMusicUI(false);
-  if(musicTried) toast('فایل music5.mp3 پیدا نشد. بازی بدون موسیقی ادامه دارد.');
+  if(musicTried) toast('موسیقی پس‌زمینه بارگیری نشد. بازی بدون موسیقی ادامه دارد.');
 });
 try { if(localStorage.getItem(MUSIC_KEY) === 'off') musicOn = false; } catch(e){}
 function updateMusicUI(playing){
@@ -1239,7 +1239,7 @@ function tryPlayMusic(){
 }
 musicBtn.addEventListener('click', () => {
   musicTried = true;
-  if(!musicOk){ toast('فایل music5.mp3 پیدا نشد. بازی بدون موسیقی ادامه دارد.'); return; }
+  if(!musicOk){ toast('موسیقی پس‌زمینه بارگیری نشد. بازی بدون موسیقی ادامه دارد.'); return; }
   musicOn = !musicOn;
   try { localStorage.setItem(MUSIC_KEY, musicOn ? 'on' : 'off'); } catch(e){}
   if(musicOn) tryPlayMusic();

@@ -1094,11 +1094,11 @@ const sWin     = () => [523.25,659.25,783.99,1046.5,1318.5,1568].forEach((f,i)=>
 const musicEl = $('music'), musicBtn = $('musicBtn'), musicIcon = $('musicIcon');
 let musicOn = false, musicOk = true, musicTried = false;
 const MUSIC_KEY = 'hakimestan_mancheh_music';
-musicEl.src = 'music5.mp3';
+musicEl.src = 'audio/suno/bed-play.mp3';
 musicEl.volume = 0.3;
 musicEl.addEventListener('error', () => {
   musicOk = false; musicOn = false; updateMusicUI(false);
-  if(musicTried) toast('فایل music5.mp3 پیدا نشد. بازی بدون موسیقی ادامه دارد.');
+  if(musicTried) toast('موسیقی پس‌زمینه بارگیری نشد. بازی بدون موسیقی ادامه دارد.');
 });
 try{ if(localStorage.getItem(MUSIC_KEY) === 'on') musicOn = true; }catch(e){}
 function updateMusicUI(p){
@@ -1114,7 +1114,7 @@ function tryPlayMusic(){
 }
 musicBtn.addEventListener('click', () => {
   musicTried = true;
-  if(!musicOk){ toast('فایل music5.mp3 پیدا نشد. بازی بدون موسیقی ادامه دارد.'); return; }
+  if(!musicOk){ toast('موسیقی پس‌زمینه بارگیری نشد. بازی بدون موسیقی ادامه دارد.'); return; }
   musicOn = !musicOn;
   try{ localStorage.setItem(MUSIC_KEY, musicOn ? 'on' : 'off'); }catch(e){}
   if(musicOn) tryPlayMusic(); else { musicEl.pause(); updateMusicUI(false); }

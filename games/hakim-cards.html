@@ -237,7 +237,7 @@ body[data-theme="light"] .progress-track{background:#e6dcef}
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="magic-sigil" viewBox="0 0 100 130"><path d="M50 9C24 9 12 29 12 53v52h76V53C88 29 76 9 50 9Z"/><path d="M50 17c-23 0-31 20-31 39v42h62V56c0-19-8-39-31-39Z" opacity=".35"/><circle cx="50" cy="63" r="26"/><circle cx="50" cy="63" r="21" stroke-dasharray="1 5"/><path d="m50 35 7 21 21 7-21 7-7 21-7-21-21-7 21-7Z"/><path d="m50 52 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="currentColor" fill-opacity=".22"/><path d="M50 20v7m-3-3h6M31 116h38m-28 5h18"/><circle cx="50" cy="110" r="1.5" fill="currentColor"/></symbol>
 </svg>
-<audio id="music" src="music6.mp3" loop preload="none"></audio>
+<audio id="music" src="audio/suno/bed-play.mp3" loop preload="none"></audio>
 <div class="shell" id="siteChrome">
 <header class="site-header">
   <div class="brand"><span class="brand-mark"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><div><b>حکیمستان</b><small>سرزمین کوچکِ کشف‌های بزرگ</small></div></div>
@@ -944,7 +944,7 @@ function playWrong(){ tone(220, 160, 0.28, 'sine', 0.09); tone(180, 120, 0.3, 's
 function playWin(){ [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => tone(f, f, 0.3, 'sine', 0.15, i * 0.12)); }
 
 /* ------------------------------------------------------------------ */
-/* ۵) موسیقی پس‌زمینه (music6.mp3)                                      */
+/* ۵) موسیقی پس‌زمینه (audio/suno/bed-play.mp3)                                      */
 /* ------------------------------------------------------------------ */
 const musicEl = document.getElementById('music');
 const musicBtn = document.getElementById('musicBtn');
@@ -957,7 +957,7 @@ function updateMusicUI(playing){
   musicBtn.classList.toggle('playing', playing);
   musicBtn.setAttribute('aria-pressed', String(musicOn));
   musicBtn.setAttribute('aria-label', musicOn ? 'خاموش کردن موسیقی' : 'روشن کردن موسیقی');
-  musicBtn.title = !musicOk ? 'فایل music6.mp3 در دسترس نیست؛ بازی بدون موسیقی ادامه دارد' : musicOn ? 'خاموش کردن موسیقی' : 'روشن کردن موسیقی';
+  musicBtn.title = !musicOk ? 'موسیقی پس‌زمینه در دسترس نیست؛ بازی بدون موسیقی ادامه دارد' : musicOn ? 'خاموش کردن موسیقی' : 'روشن کردن موسیقی';
 }
 function finishMusicAttempt(){
   musicPending = false;

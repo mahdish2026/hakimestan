@@ -795,7 +795,7 @@
   $('helpBtn').onclick = () => $('helpDialog').showModal();
   $('closeHelpBtn').onclick = () => $('helpDialog').close();
   hud();
-  HC()?.mount({ gameId: GAME_ID, music: 'music7.mp3', name: profile.name, intro: 'سلام همسایه! من حکیمم. با دوچرخهٔ همدلی در چهار کوچهٔ محله می‌چرخیم: گفت‌وگوی خوب، احساس‌ها، همدلی و کار گروهی. ماجرا ببین، کشف کن، بازی کن و نشان جمع کن!' });
+  HC()?.mount({ gameId: GAME_ID, music: 'audio/suno/bed-journey.mp3', name: profile.name, intro: 'سلام همسایه! من حکیمم. با دوچرخهٔ همدلی در چهار کوچهٔ محله می‌چرخیم: گفت‌وگوی خوب، احساس‌ها، همدلی و کار گروهی. ماجرا ببین، کشف کن، بازی کن و نشان جمع کن!' });
   renderHome();
 
   window.HamdeliApp = { getState: () => profile, openStop, renderHome, renderBook, renderCertificate, starsOf, progressOf, go: (k) => go(k) };

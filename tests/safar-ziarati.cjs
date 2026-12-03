@@ -404,7 +404,7 @@ assert.ok(doc.querySelector('main#main') && doc.querySelector('link[rel="canonic
 const css = read(G + 'style.css');
 assert.match(css, /@media print/); assert.match(css, /size:\s*A4/); assert.match(css, /prefers-reduced-motion/);
 const app = read(G + 'app.js');
-assert.ok(app.includes("music: 'music9.mp3'"), 'background music');
+assert.ok(app.includes("music: 'audio/suno/bed-journey.mp3'"), 'background music');
 assert.ok(!/music[123]\.mp3/.test(app + html), 'music1–3 are exclusive to Fath-e Kohan');
 assert.ok(app.includes('hakim.safar.v1') && app.includes('window.SafarApp') && app.includes("'safar-ziarati'"));
 assert.match(app, /گواهی‌نامه/, 'certificate (with ZWNJ)');
@@ -423,7 +423,7 @@ assert.ok(read('masir-yadgiri.html').includes("href: 'games/safar-ziarati.html'"
 assert.ok(read('sitemap.xml').includes('https://hakimistan.ir/games/safar-ziarati.html'));
 assert.ok(read('README.md').includes('`safar-ziarati.html`'));
 assert.ok(read('judges.html').includes('<td>سفر زیارتی</td>'));
-assert.ok(exists('games/music9.mp3'));
+assert.ok(exists('games/audio/suno/bed-journey.mp3'));
 assert.ok(html.includes('../js/hakim-visit.js'), 'site visit tracker');
 const teacherSrc = read('panels/teacher.html');
 assert.ok(teacherSrc.includes("'safar-ziarati':'سفر زیارتی'") && teacherSrc.includes("'games/safar-ziarati.html':'سفر زیارتی'") && teacherSrc.includes('<option value="safar-ziarati">'), 'teacher panel names results and visits');

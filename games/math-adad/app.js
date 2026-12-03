@@ -1015,7 +1015,7 @@
     HC()?.taskStart();
     baseOpenTask(a, b);
   };
-  HC()?.mount({ gameId: GAME_ID, music: 'music8.mp3', name: profile.name, intro: 'سلام! من حکیمم. در عددستان با جدول ارزش مکانی و ماشین ×۱۰ بازی می‌کنیم و پله‌پله تا یک میلیارد بالا می‌رویم. آماده‌ای؟' });
+  HC()?.mount({ gameId: GAME_ID, music: 'audio/suno/bed-play.mp3', name: profile.name, intro: 'سلام! من حکیمم. در عددستان با جدول ارزش مکانی و ماشین ×۱۰ بازی می‌کنیم و پله‌پله تا یک میلیارد بالا می‌رویم. آماده‌ای؟' });
   renderMap();
 
   window.AdadApp = {

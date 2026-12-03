@@ -150,7 +150,7 @@ const order = ['world.js', 'data.js', 'art.js', 'scenes12.js', 'scenes13.js', 'a
 assert.ok(order.every((v, i) => i === 0 || v > order[i - 1]), 'scripts load in dependency order');
 assert.match(html, /Natural Earth/, 'footer credits the map data');
 const app = read('games/jahan-gard/app.js');
-assert.ok(app.includes("music: 'music7.mp3'"), 'background music');
+assert.ok(app.includes("music: 'audio/suno/bed-journey.mp3'"), 'background music');
 assert.ok(!/music[123]\.mp3/.test(app + html), 'music1–3 are exclusive to Fath-e Kohan');
 assert.ok(app.includes('hakim.jahan.v1') && app.includes('window.JahanApp'));
 assert.ok(/function openGame\(stageIndex, autoStart\) \{[\s\S]{0,400}profile\.lessons\[s\.id\][\s\S]{0,200}openLesson\(stageIndex\)/.test(app), 'the station game opens only after the lesson');
@@ -165,7 +165,7 @@ assert.ok(read('js/hakim-family.js').includes("id: 'jahan-gard'"));
 assert.ok(read('masir-yadgiri.html').includes("href: 'games/jahan-gard.html'"));
 assert.ok(read('sitemap.xml').includes('https://hakimistan.ir/games/jahan-gard.html'));
 assert.ok(read('README.md').includes('`jahan-gard.html`'));
-assert.ok(exists('games/music7.mp3'));
+assert.ok(exists('games/audio/suno/bed-journey.mp3'));
 assert.ok(html.includes('../js/hakim-visit.js'), 'site visit tracker');
 const teacherSrc = read('panels/teacher.html');
 assert.ok(teacherSrc.includes("'jahan-gard':'جهان‌گرد کوچک'") && teacherSrc.includes("'games/jahan-gard.html':'جهان‌گرد کوچک'") && teacherSrc.includes('<option value="jahan-gard">'), 'teacher panel names results and visits');

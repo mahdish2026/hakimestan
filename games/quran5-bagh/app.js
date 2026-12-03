@@ -999,7 +999,8 @@
   $('helpBtn').onclick = () => $('helpDialog').showModal();
   $('closeHelpBtn').onclick = () => $('helpDialog').close();
   hud();
-  HC()?.mount({ gameId: GAME_ID, music: 'music9.mp3', name: profile.name, intro: 'سلام! من حکیمم. به باغ آیه‌ها خوش آمدی. تلاوت هر آیه را بشنو، بعد خودت بخوان، قاعدهٔ هر درس را تمرین کن و پیام قرآن را به زندگی‌ات بیاور تا باغچه‌ها گل بدهند.' });
+  /* باغ آیه‌ها: بدون موسیقی پس‌زمینه (احترام به تلاوت قرآن) */
+  HC()?.mount({ gameId: GAME_ID, name: profile.name, intro: 'سلام! من حکیمم. به باغ آیه‌ها خوش آمدی. تلاوت هر آیه را بشنو، بعد خودت بخوان، قاعدهٔ هر درس را تمرین کن و پیام قرآن را به زندگی‌ات بیاور تا باغچه‌ها گل بدهند.' });
   renderHome();
 
   window.BaghApp = { getState: () => profile, stopRecite, openLesson, renderHome, renderCertificate, renderSummer, parseUnread, actsOf };

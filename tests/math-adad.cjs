@@ -126,7 +126,7 @@ for (const f of ['style.css', 'data.js', 'kit.js', 'arcade.js', 'app.js']) {
 }
 assert.ok(html.indexOf('math-adad/kit.js') < html.indexOf('math-adad/arcade.js') && html.indexOf('math-adad/arcade.js') < html.indexOf('math-adad/app.js'), 'kit → arcade → app');
 const app = read('games/math-adad/app.js');
-assert.ok(app.includes("music: 'music8.mp3'"), 'background music');
+assert.ok(app.includes("music: 'audio/suno/bed-play.mp3'"), 'background music');
 assert.ok(!/music[123]\.mp3/.test(app + html), 'music1–3 are exclusive to Fath-e Kohan');
 assert.ok(app.includes('hakim.adad.v1') && app.includes('window.AdadApp'));
 assert.ok(/stepsShown\+\+/.test(app), 'tasks reveal guidance one step at a time');
@@ -141,7 +141,7 @@ assert.ok(read('js/hakim-family.js').includes("id: 'math-adad'"));
 assert.ok(read('masir-yadgiri.html').includes("href: 'games/math-adad.html'"));
 assert.ok(read('sitemap.xml').includes('https://hakimistan.ir/games/math-adad.html'));
 assert.ok(read('README.md').includes('`math-adad.html`'));
-assert.ok(exists('games/music8.mp3'));
+assert.ok(exists('games/audio/suno/bed-play.mp3'));
 // ردیاب بازدید سایت + گزارش پاسخ/ایستگاه به پنل معلم + شخصیت حکیم
 assert.ok(html.includes('../js/hakim-visit.js'), 'site visit tracker must be loaded');
 assert.ok(/action: 'logVisit'/.test(read('js/hakim-visit.js')) && /hk_no_stats/.test(read('js/hakim-visit.js')), 'visit tracker logs visits and honours opt-out');
