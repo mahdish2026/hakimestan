@@ -94,7 +94,8 @@ const dom = new JSDOM('<div class="mh-slide-art"></div>');
 const art = dom.window.document.querySelector('.mh-slide-art');
 const sl = D.stops[1].story[2]; // حکیم می‌پرسد، مصطفی می‌خندد
 art.innerHTML = A.panel(sl, D.cast, 't');
-const St = new Function('ART', 'D', grab('stageCues') + grab('stageMoods') + grab('directStage') + 'return { stageCues, directStage };')(A, D);
+const reachedSrc = appSrc.match(/  const reached = [^\n]+\n/)[0];
+const St = new Function('ART', 'D', grab('cueClock') + grab('stageCues') + reachedSrc + grab('stageMoods') + grab('directStage') + 'return { stageCues, directStage };')(A, D);
 const cues = St.stageCues(sl);
 const who = () => [...art.querySelectorAll('.talking')].map((g) => g.getAttribute('data-id')).join(',') + '|' + [...art.querySelectorAll('.listening')].map((g) => g.getAttribute('data-id')).join(',');
 St.directStage(art, cues, 0.02);
@@ -129,7 +130,31 @@ assert.ok(!art.classList.contains('reading'), 'stage un-dims');
   const css2 = fs.readFileSync(path.join(root, 'games/hediyeh5-mehr/style.css'), 'utf8');
   assert.ok(/\.mh-slot\.mood-in \{ animation: mhMoodIn/.test(css2) && /\.mh-in\.mh-now/.test(css2) && /rotate: calc\(var\(--en, 0\)/.test(css2), 'mood pop, no re-entry, louder speech = bigger gesture');
 }
-assert.ok(/playClip\(key, s\.story\[slide\]\.text, \$\('sRead'\), \(f\) => directStage\(art, cues, f\)\)/.test(appSrc), '«بخوان» drives the stage');
+assert.ok(/playClip\(key, s\.story\[slide\]\.text, \$\('sRead'\), \(f, t\) => directStage\(art, cues, f, t\)\)/.test(appSrc) && /cues = stageCues\(s\.story\[slide\], M && M\.d\[key\], M && M\.fps\)/.test(appSrc), '«بخوان» drives the stage with audio-timed cues');
+assert.ok(/requestAnimationFrame\(frame\)/.test(appSrc), 'the stage follows the audio every frame, not only on timeupdate');
+// زمانِ تکه‌ها از روی مکث‌های واقعیِ صدا: گوینده و چهره سرِ همان مکث عوض می‌شوند (نه وسطِ کلمه)
+{
+  const lw2 = {}; new Function('window', fs.readFileSync(path.join(root, 'games/hediyeh5-mehr/lips.js'), 'utf8'))(lw2);
+  const E = lw2.MehrLips.d, quietAt = (env, t) => { const k = Math.round(t * 20); return [k - 1, k, k - 2].some((x) => x >= 0 && (x >= env.length || env.charCodeAt(x) - 48 <= 1)); };
+  let n = 0, inPause = 0;
+  D.stops.forEach((st, i) => (st.story || []).forEach((p, j) => {
+    if (!p.say) return;
+    const key = 's' + String(i).padStart(2, '0') + '-' + j, c = St.stageCues(p, E[key], 20);
+    assert.ok(c.secs && c.every((x, k) => k === 0 || x.t >= c[k - 1].t), key + ': cues timed in order');
+    c.filter((x) => x.at >= 0.02).forEach((x) => { n++; if (quietAt(E[key], x.t)) inPause++; });
+  }));
+  assert.ok(inPause / n >= 0.9, 'cue changes land in real pauses of the audio (' + inPause + '/' + n + ')'); console.log('  cue changes in real pauses: ' + inPause + '/' + n);
+  const t = (st, sl, cue) => { const p = D.stops[st].story[sl]; return St.stageCues(p, E['s' + String(st).padStart(2, '0') + '-' + sl], 20).find((x) => p.text.indexOf(cue) === x.i).t; };
+  assert.ok(t(15, 2, '«از روی') > 12.4 && t(15, 2, '«از روی') < 13.3, 'نادر starts talking after «پیشنهاد کرد:», not in the middle of the narration');
+  assert.ok(t(12, 1, '«قطره') > 4.4 && t(12, 1, '«قطره') < 5.3, 'mother speaks after «گفت:» (not at the comma inside her proverb)');
+  assert.ok(t(7, 2, 'ببخشید، دیر') > 5.0 && t(7, 2, 'ببخشید، دیر') < 5.9, 'Farhad is surprised right after «سلام!»');
+  const cs = St.stageCues(sl, E['s01-2'], 20), mo = cs.find((x) => x.ids[0] === 'mostafa');
+  St.directStage(art, cs, 0.5, mo.t - 0.1);
+  assert.ok(art.querySelector('.mh-p[data-id="hakim"]').classList.contains('talking'), 'just before the pause: still Hakim');
+  St.directStage(art, cs, 0.5, mo.t + 0.05);
+  assert.ok(art.querySelector('.mh-p[data-id="mostafa"]').classList.contains('talking'), 'audio seconds (not the text fraction) decide the switch');
+  St.directStage(art, cs, -1);
+}
 // هم‌زمانی دهان با صدا: پوشِ بلندیِ همهٔ ۵۸ فایل، و گوینده‌های talking دهانشان با آن باز و بسته می‌شود
 {
   const lw = {}; new Function('window', fs.readFileSync(path.join(root, 'games/hediyeh5-mehr/lips.js'), 'utf8'))(lw);

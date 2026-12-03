@@ -153,6 +153,21 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
     lg.motion = 'reduced'; frames.length = 0; const el2 = { cls: new Set(), classList: { add: (c) => el2.cls.add(c), remove: () => {} }, style: { setProperty: () => {}, removeProperty: () => {} } };
     lg.HakimLips.run({ audio: { paused: false, ended: false, currentTime: 0.1 }, env: '0999', targets: () => [el2] }); step(1);
     assert.ok(!el2.cls.has('lipsync'), 'lips: reduced motion keeps the mouth still');
+    // کلاس hk-reduce-motion (مثل js/hakim-play-motion.js) هم «حرکت کم» است
+    lg.motion = ''; const cl = new Set(['hk-reduce-motion']); lg.document.documentElement.classList = { contains: (c) => cl.has(c) };
+    assert.equal(lg.HakimLips.reduced(), true, 'lips: hk-reduce-motion class = reduced'); cl.clear();
+    assert.equal(lg.HakimLips.reduced(), false, 'lips: normal motion');
+    // فقط یک گوینده هم‌زمان: اجرای تازه، اجرای قبلی را می‌بندد و دهانِ قبلی بسته می‌شود
+    frames.length = 0;
+    const mk = () => { const e = { cls: new Set(), st: {}, classList: { add: (c) => e.cls.add(c), remove: (c) => e.cls.delete(c) }, style: { setProperty: (k, v) => (e.st[k] = v), removeProperty: (k) => delete e.st[k] } }; return e; };
+    const e1 = mk(), e2 = mk(), loud = { paused: false, ended: false, currentTime: 0.1 };
+    let end1 = 0;
+    lg.HakimLips.run({ audio: loud, env: '0999', targets: () => [e1], onEnd: () => end1++ }); step(1);
+    assert.ok(e1.cls.has('lipsync'), 'lips: first run active');
+    lg.HakimLips.run({ audio: loud, env: '0999', targets: () => [e2] });
+    assert.ok(end1 === 1 && !e1.cls.has('lipsync'), 'lips: a new run stops the previous one (double «بخوان»)');
+    step(3);
+    assert.ok(e2.cls.has('lipsync') && !e1.cls.has('lipsync'), 'lips: only the new speaker moves');
     assert.ok(ended === 0 || ended === 1);
   }
   // حالِ تازه در یک جمله (عضو سوم say) فقط برای کسی است که در همان تصویر حضور دارد

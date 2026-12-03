@@ -15,15 +15,22 @@
     return Math.max(0, Math.min(9, a + (b - a) * k)) / 9;
   }
   function clear(el) { el.classList.remove('lipsync'); el.style.removeProperty('--mo'); el.style.removeProperty('--en'); }
+  // «حرکت کم»: همان سنجشِ js/hakim-play-motion.js (تنظیمِ دستگاه، data-motion روی html/body، کلاس hk-reduce-motion)
   function reduced() {
-    const d = g.document && g.document.documentElement;
-    return Boolean((d && /^(reduced|off)$/.test(d.getAttribute('data-motion') || '')) || (g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches));
+    const doc = g.document, d = doc && doc.documentElement, re = /^(reduced|off)$/;
+    return Boolean((g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+      (d && (re.test(d.getAttribute('data-motion') || '') || Boolean(d.classList && d.classList.contains('hk-reduce-motion')))) ||
+      (doc && doc.body && re.test(doc.body.getAttribute('data-motion') || '')));
   }
+  // در هر صفحه فقط یک گوینده با صدا هم‌زمان است: اجرای تازه، اجرای قبلی را می‌بندد (دو بار زدنِ تندِ «بخوان»)
+  let active = null;
   function run(o) {
     const fps = o.fps || 20, raf = g.requestAnimationFrame || ((f) => setTimeout(() => f(Date.now()), 33));
     const sync = Boolean(o.env) && !reduced();
     let cur = 0, en = 0, on = new Set(), live = true;
-    const stop = () => { if (!live) return; live = false; on.forEach(clear); on = new Set(); if (o.onEnd) o.onEnd(); };
+    const stop = () => { if (!live) return; live = false; if (active === stop) active = null; on.forEach(clear); on = new Set(); if (o.onEnd) o.onEnd(); };
+    if (active) active();
+    active = stop;
     const tick = () => {
       if (!live) return;
       if (o.alive && !o.alive()) { stop(); return; }

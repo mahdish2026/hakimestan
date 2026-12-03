@@ -362,7 +362,11 @@
     const done = () => { if (voice.key !== key) return; voiceBtn(btn, false); voice.key = ''; voice.btn = null; endTick(); };
     if (onTick) {
       voice.tick = onTick;
-      a.ontimeupdate = () => { if (voice.key === key && a.duration > 0) onTick(a.currentTime / a.duration); };
+      // هر قاب (تا تغییرِ گوینده و چهره درست سرِ مکثِ صدا بیفتد)؛ timeupdate فقط پشتیبان است (حدود ۴ بار در ثانیه)
+      const tick = () => { if (voice.key === key && a.duration > 0) onTick(a.currentTime / a.duration, a.currentTime); };
+      a.ontimeupdate = () => tick();
+      const frame = () => { if (voice.key !== key || voice.tick !== onTick) return; if (!a.paused) tick(); requestAnimationFrame(frame); };
+      if (window.requestAnimationFrame) requestAnimationFrame(frame);
     }
     const fallback = () => {
       a.onended = a.onerror = null;
@@ -381,17 +385,67 @@
      زمان هر تکه به نسبت جای جمله در متن تخمین زده می‌شود (گفتار فارسی تقریباً هم‌سرعت با شمار حروف است). */
   /* عضو سومِ هر تکه (اختیاری) حالِ چهره را از همان جمله عوض می‌کند: [['mostafa', 'مصطفی خندید', { mostafa: 'happy' }]] —
      مثلاً کسی اوّل شگفت‌زده گوش می‌دهد و با جوابِ دیگری لبخند می‌زند؛ وقتی صدا تمام شود، تصویر به حالِ اصلی‌اش برمی‌گردد. */
-  function stageCues(p) {
+  /* زمانِ دقیق: اگر پوشِ بلندیِ صدا (hediyeh5-mehr/lips.js) باشد، نشانه‌های مکثِ متن (. ! ؟ : … » ، ؛) به ترتیب با مکث‌های
+     واقعیِ صدا جفت می‌شوند (برنامه‌ریزیِ پویا: نزدیکیِ زمان، نشانه‌های قوی ↔ مکث‌های بلند) و زمانِ هر تکه میان این
+     نقطه‌های لنگر درون‌یابی می‌شود؛ پس گوینده و چهره درست سرِ مکثِ واقعی عوض می‌شوند. زمان‌ها به ثانیه در c.t. */
+  function cueClock(text, env, fps) {
+    const f = fps || 20, len = env.length / f, n = text.length || 1, est = (i) => (i / n) * len;
+    const pauses = [];
+    for (let k = 0, st = -1; k <= env.length; k++) {
+      const quiet = k < env.length && env.charCodeAt(k) - 48 <= 1;
+      if (quiet) { if (st < 0) st = k; } else { if (st >= 0 && k - st >= 3) pauses.push({ a: st / f, b: k / f }); st = -1; }
+    }
+    const lead = pauses.length && pauses[0].a === 0 ? pauses.shift().b : 0; // سکوتِ آغاز
+    const breaks = [...text.matchAll(/[.!?؟:…»،؛]+[\s«»]*/g)].map((m) => ({ i: m.index + m[0].length, strong: /[.!?؟:…»]/.test(m[0]) })).filter((x) => x.i < n - 2);
+    const M = breaks.length, N = pauses.length, NEG = -1e9;
+    const dp = Array.from({ length: M + 1 }, () => new Array(N + 1).fill(NEG)), bk = Array.from({ length: M + 1 }, () => new Array(N + 1).fill(0));
+    dp[0][0] = 0;
+    for (let i = 0; i <= M; i++) for (let j = 0; j <= N; j++) {
+      if (i === 0 && j === 0) continue;
+      let best = NEG, how = 0;
+      if (i > 0 && dp[i - 1][j] > NEG) { const v = dp[i - 1][j] - (breaks[i - 1].strong ? 1 : 0.25); if (v > best) { best = v; how = 1; } }
+      if (j > 0 && dp[i][j - 1] > NEG) { const v = dp[i][j - 1] - 2 * (pauses[j - 1].b - pauses[j - 1].a); if (v > best) { best = v; how = 2; } }
+      if (i > 0 && j > 0 && dp[i - 1][j - 1] > NEG) {
+        const br = breaks[i - 1], pz = pauses[j - 1], d = Math.abs(est(br.i) - (pz.a + pz.b) / 2);
+        if (d <= 2.5) { const v = dp[i - 1][j - 1] + 2 + (br.strong ? 2 : 0.5) * (pz.b - pz.a) - 1.2 * d; if (v > best) { best = v; how = 3; } }
+      }
+      dp[i][j] = best; bk[i][j] = how;
+    }
+    const anchors = [{ i: n, t: len }];
+    for (let i = M, j = N; i > 0 || j > 0;) {
+      const how = bk[i][j];
+      if (how === 3) { anchors.push({ i: breaks[i - 1].i, t: pauses[j - 1].b }); i--; j--; } else if (how === 1) i--; else j--;
+    }
+    anchors.push({ i: 0, t: lead });
+    anchors.sort((x, y) => x.i - y.i);
+    return (ci) => {
+      for (let k = 1; k < anchors.length; k++) {
+        const A = anchors[k - 1], B = anchors[k];
+        if (ci <= B.i) return B.i === A.i ? A.t : A.t + ((ci - A.i) / (B.i - A.i)) * (B.t - A.t);
+      }
+      return len;
+    };
+  }
+  function stageCues(p, env, fps) {
     const t = String((p && p.text) || ''), n = t.length || 1;
-    const cues = ((p && p.say) || []).map(([ids, cue, mood]) => ({ ids: ids ? String(ids).split(',') : [], at: Math.max(0, t.indexOf(cue)) / n, mood: mood || null })).sort((x, y) => x.at - y.at);
+    const cues = ((p && p.say) || []).map(([ids, cue, mood]) => ({ ids: ids ? String(ids).split(',') : [], i: Math.max(0, t.indexOf(cue)), mood: mood || null })).sort((x, y) => x.i - y.i);
+    cues.forEach((c) => (c.at = c.i / n));
     cues.p = p;
+    if (env && env.length) {
+      const clock = cueClock(t, env, fps);
+      let prev = 0;
+      cues.forEach((c) => { c.t = Math.max(prev, c.at < 0.02 ? 0 : clock(c.i)); prev = c.t; });
+      cues.secs = true;
+    }
     return cues;
   }
-  function stageMoods(art, cues, frac) {
+  // آیا تکهٔ c رسیده است؟ با زمانِ ثانیه (اگر پوش هست) یا با نسبتِ پیشرفت
+  const reached = (cues, c, frac, sec) => frac >= 0 && (cues.secs && sec != null ? sec >= c.t : frac >= c.at);
+  function stageMoods(art, cues, frac, sec) {
     const p = cues.p;
     if (!p || !ART.restyle) return '';
     const want = ART.moodsOf(p);
-    if (frac >= 0) cues.forEach((c) => { if (frac >= c.at && c.mood) Object.assign(want, c.mood); });
+    cues.forEach((c) => { if (c.mood && reached(cues, c, frac, sec)) Object.assign(want, c.mood); });
     art.querySelectorAll(':scope > svg .mh-slot').forEach((slot) => {
       const id = slot.getAttribute('data-slot'), g = slot.querySelector('.mh-p'), m = want[id] || 'calm';
       if (!g || g.getAttribute('data-mood') === m) return;
@@ -400,11 +454,11 @@
     });
     return Object.keys(want).map((k) => k + '=' + want[k]).join(',');
   }
-  function directStage(art, cues, frac) {
+  function directStage(art, cues, frac, sec) {
     if (!art || !art.isConnected) return;
     let ids = [];
-    cues.forEach((c) => { if (frac >= c.at) ids = c.ids; });
-    const moods = stageMoods(art, cues, frac);
+    cues.forEach((c) => { if (reached(cues, c, frac, sec)) ids = c.ids; });
+    const moods = stageMoods(art, cues, frac, sec);
     const key = (frac < 0 ? 'off' : 'on:' + ids.join(',')) + '|' + moods;
     if (art.getAttribute('data-stage') === key) return;
     art.setAttribute('data-stage', key);
@@ -457,12 +511,11 @@
     $('sPrev').onclick = () => goSlide(slide - 1);
     main.querySelectorAll('[data-sl]').forEach((b) => (b.onclick = () => goSlide(Number(b.getAttribute('data-sl')))));
     if ($('sRead')) {
-      const art = main.querySelector('.mh-slide-art'), cues = stageCues(s.story[slide]);
+      const art = main.querySelector('.mh-slide-art');
       $('sRead').onclick = () => {
-        const key = clipKey(L, slide);
-        playClip(key, s.story[slide].text, $('sRead'), (f) => directStage(art, cues, f));
+        const key = clipKey(L, slide), M = window.MehrLips, cues = stageCues(s.story[slide], M && M.d[key], M && M.fps);
+        playClip(key, s.story[slide].text, $('sRead'), (f, t) => directStage(art, cues, f, t));
         // دهانِ گویندهٔ هر لحظه با بلندیِ همان لحظهٔ صدا باز و بسته می‌شود (js/hakim-lips.js + hediyeh5-mehr/lips.js)
-        const M = window.MehrLips;
         if (voice.key === key && window.HakimLips) window.HakimLips.run({ audio: voice.a, env: M && M.d[key], fps: (M && M.fps) || 20, targets: () => [...art.querySelectorAll(':scope > svg .mh-p.talking')], alive: () => voice.key === key && art.isConnected });
       };
     }
