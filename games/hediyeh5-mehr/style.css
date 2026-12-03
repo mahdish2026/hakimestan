@@ -523,6 +523,31 @@ html[data-motion="reduced"] .mh-p, html[data-motion="reduced"] .mh-head, html[da
 html[data-motion="reduced"] .mh-fill { transform: scaleY(.6); }
 html[data-motion="reduced"] .mh-head.sad, html[data-motion="reduced"] .mh-head.tired { transform: rotate(6deg) translateY(2px); }
 
+/* «بخوان»: گوینده حرف می‌زند (دهان باز و بسته، موج صدا، سرِ پرحرکت)، بقیه گوش می‌دهند و سر تکان می‌دهند */
+.mh-mouth { transform-origin: 0px 6px; }
+.mh-say { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; opacity: 0; transition: opacity .2s; }
+.mh-say path { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .45)); }
+.mh-p.talking .mh-mouth { animation: mhTalk .62s ease-in-out infinite; }
+@keyframes mhTalk { 0%, 100% { transform: scaleY(.35); } 22% { transform: scaleY(1.25); } 40% { transform: scaleY(.6); } 62% { transform: scaleY(1.1); } 80% { transform: scaleY(.45); } }
+.mh-p.talking .mh-say { opacity: 1; }
+.mh-p.talking .mh-say path { animation: mhSayW 1s ease-out infinite; }
+.mh-p.talking .mh-say path:nth-child(2) { animation-delay: .18s; }
+.mh-p.talking .mh-say path:nth-child(3) { animation-delay: .36s; }
+@keyframes mhSayW { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+.mh-p.talking .mh-head:not(.sad):not(.tired) { animation: mhTalkHead 1.8s ease-in-out infinite; }
+@keyframes mhTalkHead { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg) translateY(-1px); } 50% { transform: rotate(2deg); } 75% { transform: rotate(-1deg) translateY(-1px); } }
+.mh-p.talking .mh-arm-r:not(.wave) { animation: mhGesture 2.2s ease-in-out infinite; }
+@keyframes mhGesture { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-38deg); } 55% { transform: rotate(-26deg); } 75% { transform: rotate(-34deg); } }
+.mh-p.listening .mh-head:not(.sad):not(.tired):not(.angry) { animation: mhListen 2.6s ease-in-out infinite; }
+@keyframes mhListen { 0%, 100% { transform: rotate(3deg); } 40% { transform: rotate(5deg) translateY(1.5px); } 60% { transform: rotate(2deg); } }
+.mh-slide-art.reading::after { background: radial-gradient(ellipse at 50% 60%, transparent 50%, rgba(20, 20, 40, .26)); transition: background .4s; }
+html[data-motion="reduced"] .mh-p.talking .mh-mouth, html[data-motion="reduced"] .mh-p.talking .mh-say path, html[data-motion="reduced"] .mh-p.talking .mh-head, html[data-motion="reduced"] .mh-p.listening .mh-head, html[data-motion="reduced"] .mh-p.talking .mh-arm-r { animation: none !important; }
+html[data-motion="reduced"] .mh-p.talking .mh-mouth { transform: scaleY(1.2); }
+/* گوشی: تصویر قصه بلندتر تا شخصیت‌ها و چهره‌هایشان بزرگ‌تر دیده شوند (کناره‌های صحنه کمی بریده می‌شود) */
+@media (max-width: 560px) {
+  .mh-slide-art, .mh-see-art { aspect-ratio: 3 / 2; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

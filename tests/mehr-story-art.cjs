@@ -66,4 +66,51 @@ assert.ok(/mh-drip short/.test(kit) && /mh-fill/.test(kit), 'kitchen: the faucet
 const css = fs.readFileSync(path.join(root, 'games/hediyeh5-mehr/style.css'), 'utf8');
 ['mhStomp', 'mhTear', 'mhFume', 'mhWowL', 'mhTiredHead', 'mhMurmur', 'mhPour', 'mhFillUp', 'mhDripS'].forEach((k) => assert.ok(css.includes('@keyframes ' + k), 'css animation ' + k));
 assert.ok(/html\[data-motion="reduced"\] \.mh-p[ ,]/.test(css), 'site reduced-motion setting stops the character animations');
-console.log('mehr-story-art: ' + slides + ' slides match their text; ' + moods + ' moods shown; ' + holy.length + ' holy-figure slides without faces; Hakim, mother and sister drawn');
+
+// ۶) «بخوان»: هر جملهٔ نقل‌قول گویندهٔ خودش را دارد؛ گوینده دهانش می‌جنبد، بقیه گوش می‌دهند
+let saySlides = 0;
+D.stops.forEach((s, i) => (s.story || []).forEach((p, j) => {
+  if (!p.say) return;
+  saySlides++;
+  const at = 'stop ' + (i + 1) + ' slide ' + (j + 1);
+  p.say.forEach(([ids, cue]) => {
+    assert.ok(p.text.includes(cue), at + ': speaker cue «' + cue + '» is in the text');
+    String(ids).split(',').filter(Boolean).forEach((id) => assert.ok(p.cast.includes(id), at + ': speaker ' + id + ' is on stage'));
+  });
+}));
+assert.ok(saySlides >= 20, 'speakers marked on the dialogue slides (' + saySlides + ')');
+// هر جا متن «X گفت/پرسید/خندید» دارد و X روی صحنه است، X گوینده است
+const NAMES = { 'حکیم': 'hakim', 'مصطفی': 'mostafa', 'مبین': 'mobin', 'فرهاد': 'farhad', 'مادر': 'mother', 'آقای معلّم': 'teacher' };
+D.stops.forEach((s, i) => (s.story || []).forEach((p, j) => Object.entries(NAMES).forEach(([nm, id]) => {
+  if ((p.cast || []).includes(id) && new RegExp('(^|\\s)' + nm + ' (گفت|پرسید|خندید|آه کشید)').test(p.text)) assert.ok((p.say || []).some(([ids]) => String(ids).split(',').includes(id)), 'stop ' + (i + 1) + ' slide ' + (j + 1) + ': ' + id + ' speaks');
+})));
+const one = A.person(kid, 320, 236, 1, false, 'calm', 0, 1);
+assert.ok(/class="mh-mouth"/.test(one) && /class="mh-say"/.test(one), 'every character has a moving mouth and speech waves');
+assert.ok(/class="mh-mouth"/.test(hk), 'Hakim speaks through his beard too');
+const appSrc = fs.readFileSync(path.join(root, 'games/hediyeh5-mehr/app.js'), 'utf8');
+const grab = (name) => { const a = appSrc.indexOf('  function ' + name + '('); const b = appSrc.indexOf('\n  }\n', a); assert.ok(a > 0 && b > a, name + ' in app.js'); return appSrc.slice(a, b + 4); };
+const { JSDOM } = require('jsdom');
+const dom = new JSDOM('<div class="mh-slide-art"></div>');
+const art = dom.window.document.querySelector('.mh-slide-art');
+const sl = D.stops[1].story[2]; // حکیم می‌پرسد، مصطفی می‌خندد
+art.innerHTML = A.panel(sl, D.cast, 't');
+const St = new Function(grab('stageCues') + grab('directStage') + 'return { stageCues, directStage };')();
+const cues = St.stageCues(sl);
+const who = () => [...art.querySelectorAll('.talking')].map((g) => g.getAttribute('data-id')).join(',') + '|' + [...art.querySelectorAll('.listening')].map((g) => g.getAttribute('data-id')).join(',');
+St.directStage(art, cues, 0.02);
+assert.equal(who(), '|', 'before the first quote the narrator reads; nobody talks');
+St.directStage(art, cues, 0.3);
+assert.equal(who(), 'hakim|mobin,mostafa,mohammad', 'Hakim asks; the boys listen');
+assert.ok(art.classList.contains('reading'), 'the stage dims while reading');
+St.directStage(art, cues, 0.97);
+assert.equal(who(), 'mostafa|hakim,mobin,mohammad', 'Mostafa laughs and answers');
+St.directStage(art, cues, -1);
+assert.equal(who(), '|', 'when the audio stops, everyone is back to normal');
+assert.ok(!art.classList.contains('reading'), 'stage un-dims');
+assert.ok(/playClip\(clipKey\(L, slide\), s\.story\[slide\]\.text, \$\('sRead'\), \(f\) => directStage\(art, cues, f\)\)/.test(appSrc), '«بخوان» drives the stage');
+assert.ok(/a\.ontimeupdate = \(\) =>/.test(appSrc) && /function endTick\(\)/.test(appSrc), 'stage follows the audio time and resets at the end');
+['mhTalk', 'mhSayW', 'mhListen', 'mhGesture'].forEach((k) => assert.ok(css.includes('@keyframes ' + k), 'css animation ' + k));
+assert.ok(/max-width: 560px\)\s*\{\s*\.mh-slide-art, \.mh-see-art \{ aspect-ratio: 3 \/ 2; \}/.test(css), 'taller story art on phones');
+// غدیر: حاجیان از پشت سر، بی‌چهره
+['caravan+pilgrims', 'minbar', 'lantern+pilgrims'].forEach((k) => { const g = A.prop(k); assert.ok(/mh-murmur/.test(g) && !/mh-eyes|mh-person/.test(g), k + ': pilgrims seen from behind'); });
+console.log('mehr-story-art: ' + slides + ' slides match their text; ' + moods + ' moods shown; ' + holy.length + ' holy-figure slides without faces; ' + saySlides + ' dialogue slides with speakers that talk in sync; Hakim, mother and sister drawn');
