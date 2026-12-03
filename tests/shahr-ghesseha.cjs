@@ -143,6 +143,19 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
     A.openStop(i); await wait(5);
     assert.ok(q('#stArt svg.gh-panel-svg'), s.id + ': story art');
     assert.equal(qa('#stArt .gh-person.talking').length, s.story[0].cast.includes(s.story[0].say[0][0]) ? 1 : 0, s.id + ': the speaker is talking');
+    // کارگردانی: شنونده‌ها رو به گوینده، گوینده رو به یکی از آنها و با دستِ همان سمت اشاره می‌کند؛ دوربین روی گوینده
+    {
+      const sp = q('#stArt .gh-person.talking'), xOf = (g) => Number(g.getAttribute('data-x'));
+      const cam = q('#stArt .gh-cam');
+      assert.ok(cam, s.id + ': scene is wrapped in a camera group');
+      qa('#stArt .gh-person').forEach((g) => assert.ok(g.hasAttribute('data-x'), s.id + ': every character knows its place on stage'));
+      if (sp) {
+        assert.equal(cam.style.getPropertyValue('--cx'), xOf(sp) + 'px', s.id + ': camera moves toward the speaker');
+        qa('#stArt .gh-person.listening').forEach((g) => assert.equal(Number(g.style.getPropertyValue('--look')), Math.sign(xOf(sp) - xOf(g)), s.id + ': listeners look at the speaker'));
+        const look = Number(sp.style.getPropertyValue('--look'));
+        if (qa('#stArt .gh-person').length > 1) assert.ok(look !== 0 && sp.classList.contains(look > 0 ? 'g-r' : 'g-l'), s.id + ': speaker turns to a listener and gestures with that hand');
+      } else assert.ok(!cam.classList.contains('on'), s.id + ': narrator line keeps the wide shot');
+    }
     assert.ok(q('#chat .gh-bub'), s.id + ': first line in the chat');
     for (let k = 0; k < 40 && !q('#lnNext'); k++) await click(q('#sNext'), 2);
     assert.equal(qa('.gh-flip').length, s.learn.points.length, s.id + ': flip cards');

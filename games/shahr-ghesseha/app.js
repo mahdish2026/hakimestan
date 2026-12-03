@@ -426,9 +426,32 @@
         <button type="button" id="sNext" class="btn-primary">${lastLine && lastSlide ? 'برویم سراغ کشف ←' : lastLine ? 'تصویر بعد ←' : 'ادامهٔ گفت‌وگو ←'}</button></div>
     </section>`;
     bindHead(); bindTunes(main);
+    /* کارگردانی هر جمله: گوینده دهان می‌جنباند و با دست به سوی شنونده اشاره می‌کند؛ شنونده‌ها سر و چشم را به سوی او
+       برمی‌گردانند و آرام سر تکان می‌دهند؛ دوربین نرم روی گوینده جلو می‌رود. راوی (بیرون از صحنه) = همه رو به ما، دوربین باز. */
     const talk = () => {
       const id = pn.say[line][0];
-      main.querySelectorAll('#stArt .gh-person').forEach((g) => g.classList.toggle('talking', g.getAttribute('data-id') === id));
+      const ppl = [...main.querySelectorAll('#stArt .gh-person')];
+      const xOf = (g) => Number(g.getAttribute('data-x')) || 320;
+      const sp = ppl.find((g) => g.getAttribute('data-id') === id);
+      const others = ppl.filter((g) => g !== sp);
+      /* گوینده به کسی نگاه می‌کند که پیش از او حرف زد (اگر روی صحنه است)، وگرنه به نزدیک‌ترین شنونده */
+      const prev = pn.say.slice(0, line).reverse().map((x) => others.find((g) => g.getAttribute('data-id') === x[0])).find(Boolean);
+      const near = sp && others.slice().sort((a, b) => Math.abs(xOf(a) - xOf(sp)) - Math.abs(xOf(b) - xOf(sp)))[0];
+      const target = prev || near;
+      ppl.forEach((g) => {
+        const me = g === sp;
+        const look = sp ? (me ? (target ? Math.sign(xOf(target) - xOf(g)) : 0) : Math.sign(xOf(sp) - xOf(g))) : 0;
+        g.classList.toggle('talking', me);
+        g.classList.toggle('listening', Boolean(sp) && !me);
+        g.classList.toggle('g-r', me && look > 0);
+        g.classList.toggle('g-l', me && look < 0);
+        g.style.setProperty('--look', String(look));
+      });
+      const cam = main.querySelector('#stArt .gh-cam');
+      if (cam) {
+        cam.style.setProperty('--cx', (sp ? xOf(sp) : 320) + 'px');
+        cam.classList.toggle('on', Boolean(sp) && ppl.length > 1);
+      }
     };
     talk();
     const goSlide = (k, ln) => {
