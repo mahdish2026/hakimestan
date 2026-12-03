@@ -996,13 +996,13 @@ html,body{overflow-x:clip;max-width:100%}
             <div class="page-badge" id="pageBadge"></div>
       <h2 class="q-title" id="qTitle"></h2>
       <p class="q-body" id="qBody"></p>
-      <button class="question-read-aloud" data-hk-read-aloud="#qBody" data-hk-read-aloud-label="شنیدن متن پرسش" data-hk-read-aloud-stop="توقف خواندن پرسش" aria-controls="qBody" aria-pressed="false" aria-label="شنیدن متن پرسش با صدای مرد فارسی دستگاه" title="خواندن متن با صدای مردانهٔ فارسیِ موجود در دستگاه؛ پخش فقط با انتخاب تو" hidden>🔊 شنیدن متن پرسش</button>
+      <button class="question-read-aloud" data-hk-read-aloud="#qBody" data-hk-read-aloud-label="شنیدن متن پرسش" data-hk-read-aloud-stop="توقف خواندن پرسش" aria-controls="qBody" aria-pressed="false" aria-label="شنیدن متن پرسش با صدای حکیم" title="صدای آمادهٔ حکیم؛ پخش فقط با انتخاب تو" hidden>🔊 شنیدن متن پرسش</button>
       <div id="learnBox" class="learn-box hidden"></div>
       <div class="visual" id="visual"></div>
       <div class="bubble">
         <div class="face" id="playFace"></div>
         <p id="hakimText"></p>
-        <button class="bubble-read-aloud" data-hk-read-aloud="#hakimText" aria-controls="hakimText" aria-pressed="false" aria-label="شنیدن توضیح با صدای مرد فارسی دستگاه" title="خواندن متن با صدای مردانهٔ فارسیِ موجود در دستگاه؛ پخش فقط با انتخاب تو" hidden>🔊 شنیدن توضیح</button>
+        <button class="bubble-read-aloud" data-hk-read-aloud="#hakimText" aria-controls="hakimText" aria-pressed="false" aria-label="شنیدن توضیح با صدای حکیم" title="صدای آمادهٔ حکیم؛ پخش فقط با انتخاب تو" hidden>🔊 شنیدن توضیح</button>
       </div>
       <div id="answerBox"></div>
       <div id="feed"></div>
@@ -2310,7 +2310,7 @@ function renderPlay(){
   $('#qTitle').innerHTML = fracify(st.title);
   $('#qBody').innerHTML = fracify(st.body||'');
   const lb=$('#learnBox');
-  if(lb){ if(st.learn && st.learn.length){ lb.classList.remove('hidden'); lb.innerHTML='<div id="learnBoxContent"><b>🧭 قدم‌به‌قدم یاد بگیر:</b><ol>'+st.learn.map(x=>'<li>'+fracify(x)+'</li>').join('')+'</ol></div><button class="question-read-aloud" data-hk-read-aloud="#learnBoxContent" data-hk-read-aloud-label="شنیدن درس کوتاه" data-hk-read-aloud-stop="توقف خواندن درس" aria-controls="learnBoxContent" aria-pressed="false" aria-label="شنیدن درس کوتاه با صدای مرد فارسی دستگاه" title="خواندن متن با صدای مردانهٔ فارسیِ موجود در دستگاه؛ پخش فقط با انتخاب تو" hidden>🔊 شنیدن درس کوتاه</button>'; } else { lb.classList.add('hidden'); lb.innerHTML=''; } }
+  if(lb){ if(st.learn && st.learn.length){ lb.classList.remove('hidden'); lb.innerHTML='<div id="learnBoxContent"><b>🧭 قدم‌به‌قدم یاد بگیر:</b><ol>'+st.learn.map(x=>'<li>'+fracify(x)+'</li>').join('')+'</ol></div><button class="question-read-aloud" data-hk-read-aloud="#learnBoxContent" data-hk-read-aloud-label="شنیدن درس کوتاه" data-hk-read-aloud-stop="توقف خواندن درس" aria-controls="learnBoxContent" aria-pressed="false" aria-label="شنیدن درس کوتاه با صدای حکیم" title="صدای آمادهٔ حکیم؛ پخش فقط با انتخاب تو" hidden>🔊 شنیدن درس کوتاه</button>'; } else { lb.classList.add('hidden'); lb.innerHTML=''; } }
   if(window.HakimReadAloud)window.HakimReadAloud.refresh();
   const vis = st.visual ? st.visual() : '';
   $('#visual').innerHTML = vis;

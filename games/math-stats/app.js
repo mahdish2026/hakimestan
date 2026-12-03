@@ -208,18 +208,36 @@
     } catch {}
   }
 
-  function speakText(txt) {
-    if (!txt) return;
-    try {
-      if (window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = 'fa-IR';
-        u.rate = 0.95;
-        window.speechSynthesis.speak(u);
-      }
-    } catch {}
+  /* ───────── صدا: فایل‌های آماده با گویندهٔ فارسی (audio/*.mp3، ساخته با tools/math-voice.cjs math-stats) ─────────
+     LNN-s داستان درسنامه، LNN-w قاعده و نمونه، t-<id> صورت سؤال.
+     گفتار مرورگر به کار نمی‌رود (فارسی را عربی می‌خواند و عددها و کسرها را غلط). */
+  const AUDIO_DIR = 'math-stats/audio/';
+  const voice = { a: null, key: '', btn: null };
+  function voiceBtn(b, on) {
+    if (!b || !b.isConnected) return;
+    if (!b.dataset.label) b.dataset.label = b.textContent;
+    b.classList.toggle('playing', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '⏹ توقف' : b.dataset.label;
   }
+  function hushVoice() {
+    if (voice.a) { voice.a.onended = voice.a.onerror = null; try { voice.a.pause(); } catch {} }
+    voiceBtn(voice.btn, false); voice.key = ''; voice.btn = null;
+    try { HC()?.duckMusic?.(false); } catch {}
+  }
+  function playClip(key, btn, fallbackText) {
+    if (voice.key === key) { hushVoice(); return; } // دکمهٔ «توقف»
+    hushVoice();
+    const a = voice.a || (voice.a = new Audio());
+    voice.key = key; voice.btn = btn; voiceBtn(btn, true);
+    try { HC()?.duckMusic?.(true); } catch {}
+    const done = () => { if (voice.key === key) hushVoice(); };
+    const fail = () => { if (voice.key !== key) return; done(); if (fallbackText) HC()?.say?.(String(fallbackText).slice(0, 180), 'wise'); };
+    a.onended = done; a.onerror = fail;
+    a.src = AUDIO_DIR + key + '.mp3';
+    try { const pr = a.play(); if (pr && pr.catch) pr.catch((e) => { if (e && e.name === 'NotAllowedError') done(); else fail(); }); } catch { fail(); }
+  }
+  window.MathStatsVoice = { play: playClip, hush: hushVoice };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hushVoice(); });
 
   function stageSolvedCount(stage) {
     return stage.tasks.filter((t) => profile.done[t.id]?.ok).length;
@@ -375,6 +393,7 @@
 
   /* ── Screens ── */
   function renderMap() {
+    hushVoice();
     view = 'map';
     const done = totalSolved();
     const pct = Math.round((done / allTasks.length) * 100);
@@ -539,6 +558,7 @@
   }
 
   function openLesson(stageIndex) {
+    hushVoice();
     if (isLocked(stageIndex)) { lockedNotice(stageIndex); renderMap(); return; }
     si = stageIndex;
     view = 'lesson';
@@ -632,7 +652,7 @@
     }
     if ($('btnSpeakLesson')) {
       $('btnSpeakLesson').onclick = () => {
-        speakText(lessonStep === 0 ? s.lesson.story : `${s.lesson.formula}. ${s.lesson.worked}`);
+        playClip('L' + String(si).padStart(2, '0') + (lessonStep === 0 ? '-s' : '-w'), $('btnSpeakLesson'), lessonStep === 0 ? s.lesson.story : s.lesson.formula);
       };
     }
     $('btnPrevLesson').onclick = () => {
@@ -668,6 +688,7 @@
 
   function openTask(stageIndex, taskIndex) {
     if (isLocked(stageIndex)) { lockedNotice(stageIndex); renderMap(); return; }
+    hushVoice();
     const us = D.stages[stageIndex];
     if (!profile.lessons[us.id] && stageSolvedCount(us) === 0) {
       W()?.toast?.('اول درسنامهٔ این ایستگاه را ببین؛ بعد تمرین‌ها باز می‌شوند 📖');
@@ -771,7 +792,7 @@
     main.querySelectorAll('[data-goto-task]').forEach((b) => {
       b.onclick = () => openTask(si, Number(b.dataset.gotoTask));
     });
-    $('btnReadPrompt').onclick = () => speakText(t.prompt);
+    $('btnReadPrompt').onclick = () => playClip('t-' + t.id, $('btnReadPrompt'), t.prompt);
 
     main.querySelectorAll('[data-pt-idx]').forEach((inp) => {
       inp.oninput = () => {

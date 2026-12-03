@@ -429,7 +429,8 @@
         `<div class="ak-readout"><b class="ak-num" dir="ltr">${fmt(n)}</b><span class="ak-words ak-words-c">${colored(n)}</span></div>
         <div class="ak-tools"><button type="button" class="btn-gold" data-say>🔊 بخوان</button></div>`;
       el.querySelectorAll('[data-n]').forEach((b) => (b.onclick = () => { sel = +b.dataset.n; draw(); emit(); }));
-      el.querySelector('[data-say]').onclick = () => { try { if (root.speechSynthesis) { root.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(words(n)); u.lang = 'fa-IR'; u.rate = 0.9; root.speechSynthesis.speak(u); } } catch (_) {} };
+      // صدای آماده (audio/num-<n>.mp3، از tools/adad-voice.cjs) — نه گفتار مرورگر
+      el.querySelector('[data-say]').onclick = (e) => { try { root.MathAdadVoice && root.MathAdadVoice.play('num-' + n, e.currentTarget, words(n)); } catch (_) {} };
     }
     draw();
     return { value: () => NUMS[sel][1] };

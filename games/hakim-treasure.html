@@ -3000,7 +3000,8 @@ function buildChest(){
     '<path d="M330 214 h140 l-10 14 l10 14 h-140 l10 -14Z" fill="#c0453a"/><text x="400" y="236" text-anchor="middle" font-size="24" fill="#fff6dc" font-family="Lalezar,Vazirmatn,sans-serif">تو</text></g>';
 }
 function showResult(){
-  try{ if(window.HakimEndSong) HakimEndSong.end(); }catch(e){} /* 🎵 آهنگ پایان بازی */
+  /* 🎵 گنج پیدا شد (پایان «گنج‌یاب دانا» یا بهتر) ← ترانهٔ «گنج حکیم»؛ وگرنه آهنگ مشترک پایان بازی */
+  try{ if(window.HakimEndSong){ if(finalRatio() >= 0.72) HakimEndSong.play('treasureWin', { delay:1200 }); else HakimEndSong.end(); } }catch(e){}
   var e = endingFor(finalRatio()), total = S.score + S.bonus;
   var chest = $('chestSvg');
   chest.classList.remove('open');

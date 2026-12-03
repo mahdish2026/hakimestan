@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { JSDOM } = require('jsdom');
+const { readKey } = require('../tools/read-voice.cjs');
 
 const helper = fs.readFileSync(path.join(__dirname, '../js/hakim-read-aloud.js'), 'utf8');
 const games = ['math-learning-1', 'math-olgoha', 'math-nesbat'];
@@ -54,48 +55,41 @@ for (const game of games) {
     const { document } = dom.window;
     const guidePlayer = document.getElementById('hakimGuideAudio');
     assert.ok(guidePlayer && guidePlayer.src.endsWith('/games/audio/guide-' + game + '.mp3') && guidePlayer.preload === 'none', `${game}: guide audio should load lazily from its file`);
-    let voices = [];
-    let voicesChanged;
+    // گفتار مرورگر نباید هرگز صدا زده شود (فارسی را عربی می‌خواند)؛ فقط فایل‌های آماده
     const spoken = [];
-    let cancellations = 0;
-    const speechSynthesis = {
-      speaking: false,
-      getVoices: () => voices,
-      speak(utterance) { spoken.push(utterance); this.speaking = true; },
-      cancel() { cancellations += 1; this.speaking = false; },
-      addEventListener(type, listener) { if (type === 'voiceschanged') voicesChanged = listener; }
-    };
-    Object.defineProperty(dom.window, 'speechSynthesis', { configurable: true, value: speechSynthesis });
+    Object.defineProperty(dom.window, 'speechSynthesis', { configurable: true, value: { speaking: false, getVoices: () => [{ lang: 'fa-IR', name: 'Persian male test voice' }], speak(u) { spoken.push(u); }, cancel() {}, addEventListener() {} } });
     dom.window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+    const played = [];
+    dom.window.HTMLMediaElement.prototype.play = function () { played.push(this.src); return Promise.resolve(); };
+    dom.window.HTMLMediaElement.prototype.pause = function () {};
+    const TEXT = 'توضیح آموزشی برای شنیدن', DYN = 'درس کوتاه';
+    dom.window.HakimReadClips = [readKey(TEXT), readKey(DYN)].join(' ');
     dom.window.eval(helper);
 
     let buttons = [...document.querySelectorAll('[data-hk-read-aloud]')];
     assert.ok(buttons.length > 0, `${game}: expected read-aloud controls`);
     for (const button of buttons) {
       assert.ok(document.querySelector(button.getAttribute('data-hk-read-aloud')), `${game}: narration source missing`);
-      assert.equal(button.hidden, true, `${game}: controls should hide when there is no Persian voice`);
+      assert.equal(button.hidden, true, `${game}: a control must stay hidden while its current text has no prepared clip`);
     }
-
-    voices = [{ lang: 'fa-IR', name: 'Persian female test voice' }];
-    voicesChanged();
-    assert.ok(buttons.every(button => button.hidden), `${game}: controls must not select a voice identified as feminine`);
-    voices.push({ lang: 'fa-IR', name: 'Persian male test voice' });
-    voicesChanged();
-    buttons = [...document.querySelectorAll('[data-hk-read-aloud]')];
-    assert.ok(buttons.every(button => !button.hidden), `${game}: controls should appear with a masculine Persian voice`);
+    for (const button of buttons) document.querySelector(button.getAttribute('data-hk-read-aloud')).textContent = TEXT;
+    dom.window.HakimReadAloud.refresh();
+    assert.ok(buttons.every(button => !button.hidden), `${game}: controls should appear when the shown text has a prepared clip`);
 
     for (const button of buttons) {
-      const source = document.querySelector(button.getAttribute('data-hk-read-aloud'));
-      source.textContent = 'توضیح آموزشی برای شنیدن';
       button.click();
-      assert.equal(spoken.at(-1).text, 'توضیح آموزشی برای شنیدن', `${game}: current text should be spoken`);
-      assert.equal(spoken.at(-1).lang, 'fa-IR', `${game}: speech should use Persian`);
+      assert.ok(played.at(-1).endsWith('/games/audio/read/' + readKey(TEXT) + '.mp3'), `${game}: the prepared clip of the current text should play (${played.at(-1)})`);
       assert.equal(button.getAttribute('aria-pressed'), 'true');
       assert.match(button.getAttribute('aria-label'), /توقف/);
       button.click();
       assert.equal(button.getAttribute('aria-pressed'), 'false');
       assert.equal(button.textContent, `🔊 ${button.dataset.hkReadAloudLabel}`);
     }
+    // متن لحظه‌ای (تشویق/اشتباه) صدای آماده ندارد → دکمه پنهان می‌شود
+    const first = buttons[0];
+    document.querySelector(first.getAttribute('data-hk-read-aloud')).textContent = 'آفرین! عالی بود';
+    dom.window.HakimReadAloud.refresh();
+    assert.equal(first.hidden, true, `${game}: a live message without a clip must hide the control`);
 
     const dynamicButton = document.createElement('button');
     dynamicButton.dataset.hkReadAloud = '#dynamicLessonText';
@@ -104,16 +98,16 @@ for (const game of games) {
     dynamicButton.hidden = true;
     const dynamicSource = document.createElement('p');
     dynamicSource.id = 'dynamicLessonText';
-    dynamicSource.textContent = 'درس کوتاه';
+    dynamicSource.textContent = DYN;
     document.body.append(dynamicSource, dynamicButton);
     dom.window.HakimReadAloud.refresh();
     assert.equal(dynamicButton.hidden, false, `${game}: dynamically rendered lesson button should be wired`);
     dynamicButton.click();
-    assert.equal(spoken.at(-1).text, 'درس کوتاه');
+    assert.ok(played.at(-1).endsWith('/games/audio/read/' + readKey(DYN) + '.mp3'));
     dynamicButton.click();
-    assert.ok(cancellations >= buttons.length + 1);
+    assert.equal(spoken.length, 0, `${game}: browser speech synthesis must never be used`);
 
-    console.log(`PASS ${game}: Persian voice detection, no-voice fallback, speech, stop state, dynamic controls`);
+    console.log(`PASS ${game}: prepared-clip lookup, hidden without clip, playback, stop state, dynamic controls, no browser TTS`);
   } finally {
     dom.window.close();
   }

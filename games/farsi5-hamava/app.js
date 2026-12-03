@@ -214,19 +214,53 @@
     } catch {}
   }
 
-  function speakText(txt) {
-    try {
-      if (window.speechSynthesis && txt) {
-        window.speechSynthesis.cancel();
-        // تلفظ درست: «هم‌آوا/هم‌آواستان» → «هَم آوا»، «هم‌نگاره» → «هَم نِگاره»
-        const spoken = String(txt).replace(/هم[\u200c ]?آوا/g, 'هَم آوا').replace(/هم[\u200c ]?نگاره/g, 'هَم نِگاره');
-        const u = new SpeechSynthesisUtterance(spoken);
-        u.lang = 'fa-IR';
-        u.rate = 0.94;
-        window.speechSynthesis.speak(u);
-      }
-    } catch {}
+  /* ───────── صدا: فایل‌های آماده با گویندهٔ فارسی (audio/v-*.mp3، ساخته با tools/hamava-voice.cjs) ─────────
+     گفتار مرورگر به کار نمی‌رود (فارسی را عربی می‌خواند و «هم‌آوا»ها را غلط تلفظ می‌کند). */
+  const AUDIO_DIR = 'farsi5-hamava/audio/';
+  const voice = { a: null, id: 0, btn: null };
+  // رمزهای مرور فصل ۶ همان رمزهای فصل‌های قبل‌اند و فایل مشترک دارند
+  function pairKey(ci, j) {
+    const p = D.chapters[ci].pairs[j], same = (q) => q.a === p.a && q.b === p.b && q.tip === p.tip;
+    for (let c = 0; c <= ci; c++) {
+      const k = D.chapters[c].pairs.findIndex(same);
+      if (k > -1 && (c < ci || k <= j)) return `v-ch${c + 1}-p${k + 1}`;
+    }
+    return `v-ch${ci + 1}-p${j + 1}`;
   }
+  function voiceBtn(b, on) {
+    if (!b || !b.isConnected) return;
+    if (!b.dataset.label) b.dataset.label = b.textContent;
+    b.classList.toggle('playing', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '⏹ توقف' : b.dataset.label;
+  }
+  function hushVoice() {
+    voice.id++;
+    if (voice.a) { voice.a.onended = voice.a.onerror = null; try { voice.a.pause(); } catch {} }
+    voiceBtn(voice.btn, false); voice.btn = null;
+    document.querySelectorAll('.pair-card.reading, .hm-more li.reading').forEach((c) => c.classList.remove('reading'));
+    try { HC()?.duckMusic?.(false); } catch {}
+  }
+  // پخش پشت‌سرهم؛ زدن دوبارهٔ همان دکمه = توقف. onEach(i) برای برجسته کردن کارتِ در حال خواندن
+  function playClips(keys, btn, fallbackText, onEach) {
+    if (btn && voice.btn === btn) { hushVoice(); return; }
+    hushVoice();
+    const id = voice.id, a = voice.a || (voice.a = new Audio());
+    voice.btn = btn; voiceBtn(btn, true);
+    try { HC()?.duckMusic?.(true); } catch {}
+    let i = 0;
+    const done = () => { if (voice.id !== id) return; hushVoice(); };
+    const fail = () => { if (voice.id !== id) return; done(); if (fallbackText) HC()?.say(fallbackText, 'wise'); };
+    const next = () => {
+      if (voice.id !== id) return;
+      if (i >= keys.length) { done(); return; }
+      if (onEach) onEach(i);
+      a.onended = () => { i++; next(); }; a.onerror = fail;
+      a.src = AUDIO_DIR + keys[i] + '.mp3';
+      try { const pr = a.play(); if (pr && pr.catch) pr.catch((e) => { if (e && e.name === 'NotAllowedError') done(); else fail(); }); } catch { fail(); }
+    };
+    next();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hushVoice(); });
 
   function chapterSolved(ch) {
     return ch.tasks.filter((t) => profile.done[t.id]?.ok).length;
@@ -259,6 +293,7 @@
   }
 
   function renderMap() {
+    hushVoice();
     const done = totalSolved();
     const pct = Math.round((done / allTasks.length) * 100);
     const nextIdx = Math.max(0, D.chapters.findIndex((c) => chapterSolved(c) < c.tasks.length));
@@ -398,6 +433,7 @@
   const STEP_LABELS = ['بشنو و مقایسه کن', 'رمز تصویری و هم‌خانواده‌ها', 'خودآزمایی کوتاه'];
 
   function openLesson(chapterIdx, step) {
+    hushVoice();
     if (isLocked(chapterIdx)) { lockedNotice(chapterIdx); renderMap(); return; }
     if (chapterIdx !== ci || step === undefined) { lessonChecks = {}; lessonSeenMax = profile.lessons[D.chapters[chapterIdx].id] ? 2 : 0; }
     ci = chapterIdx;
@@ -419,7 +455,7 @@
           <div class="hm-letters" aria-hidden="true">${L.letters.map((l, i) => `<span class="hm-tile" style="--d:${i * 0.12}s">${esc(l)}</span>${i < L.letters.length - 1 ? '<span class="hm-eq">=</span>' : ''}`).join('')}<span class="hm-wave">🔊 «${esc(L.sound)}»</span></div>
           <p>${esc(L.concept)}</p>
         </div>
-        ${w ? w.audioCard({ src: L.audio || '', text: L.narration, title: 'حکیم رمزهای این فصل را می‌گوید', sub: (L.audio ? 'صدای فارسی حکیم' : 'صدای مرورگر') + ' · فصل ' + fa(ci + 1) }) : ''}
+        ${w ? w.audioCard({ src: L.audio || '', text: L.narration, title: 'حکیم رمزهای این فصل را می‌گوید', sub: 'صدای فارسی حکیم · فصل ' + fa(ci + 1) }) : ''}
         <h3 class="hw-stage-title">${L.steps ? 'چهار گام سرویراستار' : 'جفت‌های هم‌آوای این فصل را مقایسه کن'}</h3>
         ${L.steps ? `<ol class="hm-editor-steps">${L.steps.map((s) => `<li><span aria-hidden="true">${s.i}</span><b>${esc(s.t)}</b><small>${esc(s.d)}</small></li>`).join('')}</ol>` : ''}
         <div class="hm-pairs">${L.pairs.map((p) => `
@@ -442,6 +478,7 @@
           </article>`).join('')}</div>
         <div class="hw-exam" style="margin-top:12px"><h3>📏 ${esc(L.rule.t)}</h3><p style="margin:0;line-height:2.1">${esc(L.rule.d)}</p></div>
         <details class="hm-more"><summary>📚 رمزهای کتاب برای این فصل (${fa(ch.pairs.length)} جفت)</summary>
+          <button type="button" class="btn-soft" id="btnReadPairs" style="margin:8px 0 0">🔊 شنیدن رمزهای این فصل</button>
           <ul>${ch.pairs.map((p) => `<li><b>${esc(p.a)}</b> ⚡ <b>${esc(p.b)}</b><br><small>${esc(p.tip)}</small></li>`).join('')}</ul></details>`;
     } else {
       body = `
@@ -477,6 +514,7 @@
       </div>`;
 
     $('lessonBackMap').onclick = renderMap;
+    if ($('btnReadPairs')) $('btnReadPairs').onclick = () => readPairs(ch, '.hm-more li');
     w?.bind(main, {});
     w?.bindAudio(main);
     main.querySelectorAll('[data-hw-step]').forEach((b) => { b.onclick = () => openLesson(ci, Number(b.dataset.hwStep)); });
@@ -520,7 +558,14 @@
       </div>`;
     $('lessonBackMap').onclick = renderMap;
     $('btnStartChapterTasks').onclick = () => openTask(ci, Math.max(0, ch.tasks.findIndex((t) => !profile.done[t.id]?.ok)));
-    $('btnReadPairs').onclick = () => speakText(ch.pairs.map((p) => `${p.a} در برابر ${p.b}. ${p.tip}`).join(' '));
+    $('btnReadPairs').onclick = () => readPairs(ch, '.pair-card');
+  }
+  function readPairs(ch, sel) {
+    playClips(ch.pairs.map((_, j) => pairKey(ci, j)), $('btnReadPairs'), ch.pairs[0] && ch.pairs[0].tip, (i) => {
+      const cards = main.querySelectorAll(sel);
+      cards.forEach((c, k) => c.classList.toggle('reading', k === i));
+      if (cards[i] && cards[i].scrollIntoView && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) cards[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
   }
 
   function openTask(chapterIdx, taskIdx) {
@@ -531,7 +576,7 @@
       openLesson(chapterIdx, 0);
       return;
     }
-    W()?.stopAudio?.();
+    W()?.stopAudio?.(); hushVoice();
     ci = chapterIdx;
     qi = taskIdx;
     selectedIdx = null;
@@ -590,7 +635,7 @@
 
     $('btnBackLesson').onclick = () => openLesson(ci);
     $('btnBackMap').onclick = renderMap;
-    $('btnSpeakSentence').onclick = () => speakText(t.sentence.replace('___', 'جای خالی'));
+    $('btnSpeakSentence').onclick = () => playClips(['v-' + t.id], $('btnSpeakSentence'), t.sentence.replace('___', '…'));
     main.querySelectorAll('[data-qjump]').forEach((b) => {
       b.onclick = () => openTask(ci, Number(b.dataset.qjump));
     });
@@ -664,7 +709,7 @@
   }
 
   function renderLexicon() {
-    W()?.stopAudio?.();
+    W()?.stopAudio?.(); hushVoice();
     const q = searchQuery.trim();
     const list = D.lexicon.filter((item) => !q || item.a.includes(q) || item.b.includes(q) || item.tip.includes(q));
 

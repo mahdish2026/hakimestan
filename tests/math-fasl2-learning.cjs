@@ -6,23 +6,17 @@ const assert = require('node:assert/strict');
 let html = fs.readFileSync('games/math-fasl2.html', 'utf8');
 const core = fs.readFileSync('hakim-core.js', 'utf8');
 html = html.replace('<script src="../hakim-core.js"></script>', `<script>${core.replace(/<\/script/gi, '<\\/script')}</script>`);
+// «🔊 شنیدن» فقط صدای آماده پخش می‌کند؛ کلیدها همان‌هایی است که tools/read-voice.cjs می‌سازد
+const { build: buildReadItems, readKey } = require('../tools/read-voice.cjs');
+const readHelper = fs.readFileSync('js/hakim-read-aloud.js', 'utf8');
+const faslKeys = buildReadItems().filter((it) => it.pages.includes('math-fasl2')).map((it) => it.k);
+html = html.replace('<script src="../js/hakim-read-aloud.js" defer></script>', `<script>${readHelper}</script>`);
 html = html.replace('    const state = {name:', '    window.__LEVELS = LEVELS;\n    const state = {name:');
 
 const errors = [];
 const spoken = [];
-const persianVoices = [];
-const speechListeners = new Map();
-let speechCancellations = 0;
-const speechSynthesis = {
-  getVoices: () => persianVoices,
-  cancel() { speechCancellations += 1; },
-  speak(utterance) { spoken.push(utterance); },
-  addEventListener(type, listener) {
-    if (!speechListeners.has(type)) speechListeners.set(type, []);
-    speechListeners.get(type).push(listener);
-  },
-  dispatch(type) { (speechListeners.get(type) || []).forEach(listener => listener({ type })); }
-};
+const played = [];
+const speechSynthesis = { getVoices: () => [{ lang: 'fa-IR', name: 'Persian male test voice' }], cancel() {}, speak(utterance) { spoken.push(utterance); }, addEventListener() {} };
 const virtualConsole = new VirtualConsole();
 virtualConsole.on('jsdomError', error => errors.push(error.message));
 const dom = new JSDOM(html, {
@@ -39,6 +33,9 @@ const dom = new JSDOM(html, {
     window.fetch = () => Promise.resolve({ json: () => Promise.resolve({ ok: true }) });
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
     window.speechSynthesis = speechSynthesis;
+    window.HakimReadClips = faslKeys.join(' ');
+    window.HTMLMediaElement.prototype.play = function () { played.push(this.src); return Promise.resolve(); };
+    window.HTMLMediaElement.prototype.pause = function () {};
   }
 });
 
@@ -114,7 +111,10 @@ try {
     assert.ok($$('#exampleSteps li').length >= 3, 'worked steps must be retained');
     assert.ok(!$('.lesson-reference').open, 'the detailed rules and notes should start collapsed');
     assert.equal($$('[data-prediction-choice]').length, 3);
-    assert.ok($$('[data-read-aloud]').every(button => button.hidden), 'read-aloud controls should stay unobtrusive when no Persian voice exists');
+    const readButtons = $$('[data-hk-read-aloud]');
+    assert.ok(readButtons.length >= 2, `island ${index + 1}: read-aloud controls missing`);
+    const silent = readButtons.filter(button => button.hidden).map(button => button.id || button.className);
+    assert.deepEqual(silent, [], `island ${index + 1}: every read-aloud control needs a prepared clip for its text`);
 
     const hintButton = $('#showPredictionHint');
     click(hintButton);
@@ -149,32 +149,27 @@ try {
     click($('#backToMap'));
   }
 
-  // With a Persian voice available, the same controls become visible and read both the question and the drawing step.
-  persianVoices.push({ lang: 'fa-IR', name: 'Persian female test voice' });
-  speechSynthesis.dispatch('voiceschanged');
-  assert.ok($$('[data-read-aloud]').every(button => button.hidden), 'a feminine Persian system voice must not be selected for Hakim');
-  persianVoices.push({ lang: 'fa-IR', name: 'Persian male test voice' });
-  speechSynthesis.dispatch('voiceschanged');
+  // صدای آماده: پرسش پیش‌بینی، گام رسم، قانون جزیره و صورت تمرین هر کدام فایل خودشان را پخش می‌کنند
+  const clipOf = text => '/games/audio/read/' + readKey(text) + '.mp3';
   click($('.level-card[data-level="2"]'));
-  assert.ok(!$('#listenPrediction').hidden, 'read-aloud controls should appear when a Persian voice exists');
-  assert.ok($$('[data-read-aloud]').every(button => !button.hidden), 'every drawing step should offer Persian speech');
   click($('#listenPrediction'));
-  assert.equal(spoken.at(-1).text, levels[2].example.guess.prompt, 'the prediction question should be read aloud');
-  assert.equal(spoken.at(-1).voice.lang, 'fa-IR', 'speech must use the Persian voice');
+  assert.ok(played.at(-1).endsWith(clipOf(levels[2].example.guess.prompt)), 'the prediction question should play its prepared clip');
+  click($('#listenPrediction'));
   click($('[data-speak-step]'));
-  assert.match(spoken.at(-1).text, /یک مستطیل کامل/, 'the current drawing step should be read aloud');
+  assert.ok(played.at(-1).endsWith(clipOf($('[data-speak-step]').getAttribute('data-hk-read-text'))), 'the current drawing step should play its prepared clip');
+  assert.match($('[data-speak-step]').getAttribute('data-hk-read-text'), /گام/, 'drawing step key must follow the shown step');
   $('.lesson-reference').open = true;
-  assert.ok(!$('#listenLessonReference').hidden, 'the island rules should offer Persian read-aloud');
   click($('#listenLessonReference'));
-  assert.ok(spoken.at(-1).text.includes(levels[2].story), 'the lesson rule and explanation should be read aloud');
+  const L2 = levels[2];
+  assert.ok(played.at(-1).endsWith(clipOf([L2.story, L2.intro, ...L2.keys, L2.formula].join(' '))), 'the lesson rules should play their prepared clip');
   click($('#toPractice'));
-  assert.ok(!$('#listenTaskPrompt').hidden, 'practice questions should offer Persian read-aloud');
+  assert.ok(!$('#listenTaskPrompt').hidden, 'practice questions should offer the prepared read-aloud');
   click($('#listenTaskPrompt'));
-  assert.equal(spoken.at(-1).text, levels[2].practice[0].prompt, 'the current practice question should be read aloud');
-  assert.equal(speechCancellations, 4, 'each new speech request should replace the previous one');
+  assert.ok(played.at(-1).endsWith(clipOf(levels[2].practice[0].prompt)), 'the current practice question should play its prepared clip');
+  assert.equal(spoken.length, 0, 'browser speech synthesis must never be used (it reads Persian as Arabic)');
 
   assert.equal(errors.length, 0, `unexpected jsdom errors: ${errors.join(' | ')}`);
-  console.log(JSON.stringify({ islands: levels.length, activities: activityCount, predictions: levels.length, noPersianVoiceFallback: 'hidden controls', persianVoiceReadAloud: true, bookPageRefsRemoved: true, linkedViews: 3, reviewPrompts: 3, whyPanels: truthWhy.length, jsdomErrors: errors.length }, null, 2));
+  console.log(JSON.stringify({ islands: levels.length, activities: activityCount, predictions: levels.length, preparedReadAloud: true, browserTts: false, bookPageRefsRemoved: true, linkedViews: 3, reviewPrompts: 3, whyPanels: truthWhy.length, jsdomErrors: errors.length }, null, 2));
 } finally {
   dom.window.close();
 }
