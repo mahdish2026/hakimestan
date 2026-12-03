@@ -856,7 +856,7 @@
     justOpened = true; renderFamily(s); HC()?.paintFaces(main);
     const allDone = D.stops.every(stopDone), ni = D.stops.findIndex((x) => !stopDone(x));
     const w = W();
-    if (w) later(() => w.celebrate({ key: GAME_ID + ':L' + s.n, word: 'ایستگاه', title: 'ایستگاه ' + fa(s.n) + ': ' + s.title, stars, badge: s.souvenir.icon + ' ' + s.souvenir.name, isFinal: allDone,
+    if (w) later(() => w.celebrate({ key: GAME_ID + ':L' + s.n, word: 'ایستگاه', title: 'ایستگاه ' + fa(s.n) + ': ' + s.title, stars, badge: s.souvenir.icon + ' ' + s.souvenir.name, isFinal: allDone, song: 'mehr',
       text: allDone ? 'هر هفده ایستگاه سفر مهربانی را گشتی و کوله‌ات پر از سوغاتی شد! حالا وقت آن است که این مهربانی‌ها را در زندگی‌ات خرج کنی.' : 'سوغاتی «' + s.souvenir.name + '» در کوله‌ات نشست. ون مهربانی آمادهٔ ایستگاه بعد است!',
       onNext: ni > -1 ? () => openStop(ni) : null, nextLabel: ni > -1 ? 'ایستگاه بعد ←' : '', onMap: renderHome, onCert: renderCertificate, reviewLabel: 'دیدن سوغاتی' }), 900);
   }

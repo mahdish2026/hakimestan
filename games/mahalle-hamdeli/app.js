@@ -776,7 +776,7 @@
     justDone = true; renderBadge(s); HC()?.paintFaces(main);
     const allDone = ST.every(stopDone), ni = ST.findIndex((x) => !stopDone(x)), lDone = lessonDone(s.lesson);
     const w = W();
-    if (w) later(() => w.celebrate({ key: GAME_ID + ':' + s.id, word: 'ایستگاه', title: 'ایستگاه ' + fa(s.n) + ': ' + s.title, stars, badge: s.badge.icon + ' ' + s.badge.name.replace(/^نشانِ?\s*/, ''), isFinal: allDone,
+    if (w) later(() => w.celebrate({ key: GAME_ID + ':' + s.id, word: 'ایستگاه', title: 'ایستگاه ' + fa(s.n) + ': ' + s.title, stars, badge: s.badge.icon + ' ' + s.badge.name.replace(/^نشانِ?\s*/, ''), isFinal: allDone, song: 'hamdeli',
       text: allDone ? 'هر دوازده ایستگاه محلهٔ همدلی را گشتی و چهار درس اوّل کتاب را کامل کردی! حالا گواهی‌نامه‌ات آماده است.' : lDone ? 'درس ' + fa(s.lesson) + ' («' + lessonOf(s).title + '») کامل شد! نشان «' + s.badge.name + '» روی سینه‌ات نشست.' : 'نشان «' + s.badge.name + '» روی سینه‌ات نشست. دوچرخهٔ همدلی آمادهٔ ایستگاه بعد است!',
       onNext: ni > -1 ? () => openStop(ni) : null, nextLabel: ni > -1 ? 'ایستگاه بعد ←' : '', onMap: renderHome, onCert: renderCertificate, reviewLabel: 'دیدن نشان' }), 900);
   }

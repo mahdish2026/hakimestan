@@ -7,8 +7,11 @@
    - questWin → «از پنج وادی گذشتم» (audio/suno/quest-win.mp3) — وادی‌های حکیم
    - daily → «مهر طلایی» (audio/suno/daily-stamp.mp3) — کامل شدن چالش امروز در مرور هوشمند
    - yearEnd → «جشن کارنامه» (audio/suno/year-end.mp3) — لوح جامع حکیمِ جوان در گذرنامهٔ قهرمان
+   - hamdeli → «دست در دست» (audio/suno/hamdeli-song.mp3) — پایان ایستگاه‌های محلهٔ همدلی
+   - mehr → «بوی گل» (audio/suno/mehr-song.mp3) — پایان ایستگاه‌های هدیه‌های مهر
+   - treasureWin → «گنج حکیم» (audio/suno/treasure-win.mp3) — پیدا کردن گنج حکیم
    ساخته‌شده با هوش مصنوعی (Suno) · متن: حکیمستان
-   API:  HakimEndSong.play('end'|'win'|'next'|'questWin'|'daily'|'yearEnd', { bg: <audio>, delay: ms })
+   API:  HakimEndSong.play('end'|'win'|'next'|'questWin'|'daily'|'yearEnd'|'hamdeli'|'mehr'|'treasureWin', { bg: <audio>, delay: ms })
          HakimEndSong.stop()
    ============================================================ */
 (function () {
@@ -25,7 +28,10 @@
     next: { src: BASE + 'audio/suno/board-next.mp3', title: 'بازی بعدی مال توئه' },
     questWin: { src: BASE + 'audio/suno/quest-win.mp3', title: 'از پنج وادی گذشتم' },
     daily: { src: BASE + 'audio/suno/daily-stamp.mp3', title: 'مهر طلایی' },
-    yearEnd: { src: BASE + 'audio/suno/year-end.mp3', title: 'جشن کارنامه' }
+    yearEnd: { src: BASE + 'audio/suno/year-end.mp3', title: 'جشن کارنامه' },
+    hamdeli: { src: BASE + 'audio/suno/hamdeli-song.mp3', title: 'دست در دست' },
+    mehr: { src: BASE + 'audio/suno/mehr-song.mp3', title: 'بوی گل' },
+    treasureWin: { src: BASE + 'audio/suno/treasure-win.mp3', title: 'گنج حکیم' }
   };
   /* یک wav کوتاهِ بی‌صدا برای «باز کردن قفل» پخش در iOS با اولین لمس */
   var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';

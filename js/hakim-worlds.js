@@ -420,8 +420,13 @@
     try { if (global.HakimCompanion && global.HakimCompanion.paintFaces) global.HakimCompanion.paintFaces(wrap); } catch (_) {}
     var primary = wrap.querySelector('.hw-btn-gold') || wrap.querySelector('button');
     if (primary) setTimeout(function () { try { primary.focus(); } catch (_) {} }, 60);
-    /* 🎵 آهنگ مشترک پایان بازی «یه چراغ دیگه روشن شد» (games/end-song.js) — مگر بازی song:false بدهد */
-    if (o.song !== false) { try { if (global.HakimEndSong) global.HakimEndSong.end(); } catch (_) {} }
+    /* 🎵 آهنگ مشترک پایان بازی «یه چراغ دیگه روشن شد» (games/end-song.js) — مگر بازی song:false بدهد،
+       یا آهنگ ویژهٔ خودش را با نام بخواهد (song:'hamdeli' | 'mehr' | …) */
+    if (o.song !== false) {
+      try {
+        if (global.HakimEndSong) { if (typeof o.song === 'string') global.HakimEndSong.play(o.song, { delay: 1200 }); else global.HakimEndSong.end(); }
+      } catch (_) {}
+    }
     return wrap;
   }
 

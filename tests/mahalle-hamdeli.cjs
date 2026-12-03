@@ -151,6 +151,9 @@ assert.ok(!/[0-9]\s*[–-]\s*[0-9]|[۰-۹]\s*–\s*[۰-۹]/.test(all), 'ranges u
   assert.ok(!/Hakim\.saveAnswer/.test(app));
   // صدا: فایل آماده برای هر جملهٔ ماجرا و هر کارت کشف؛ گفتار مرورگر ممنوع (فارسی را عربی می‌خواند)
   assert.ok(!/speechSynthesis|SpeechSynthesisUtterance/.test(app), 'no browser TTS');
+  // ترانهٔ ویژهٔ پایان «دست در دست»
+  assert.ok(/song: 'hamdeli'/.test(app) && /hamdeli: \{ src: BASE \+ 'audio\/suno\/hamdeli-song\.mp3'/.test(read('games/end-song.js')), 'hamdeli end song wired');
+  assert.ok(fs.statSync(path.join(root, 'games/audio/suno/hamdeli-song.mp3')).size > 300000, 'hamdeli-song.mp3 present');
   const sw = read('sw.js'), swRe = /\/\^games\\\/mahalle-hamdeli\\\/audio[^\n]*?\.test\(rel\)/.exec(sw);
   assert.ok(swRe, 'sw caches the hamdeli voice clips');
   const clipRe = new Function('return ' + swRe[0].replace(/\.test\(rel\)$/, ''))();
