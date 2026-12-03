@@ -690,6 +690,8 @@ input,select,textarea{font-size:16px} /* iOS: no auto-zoom */
 .hero-scene{gap:12px}
 .gate-scene-card{border-radius:22px;padding:10px 7px 8px}
 .gate-scene-card figcaption{font-size:.72rem}
+/* نامِ ایستگاه کامل خوانده شود، نه «باغ شربت نسب…»: در دو خط می‌شکند */
+.gate-scene-card figcaption{white-space:normal;text-overflow:clip;overflow:visible;min-height:2.9em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
 .name-row{min-height:60px;border-radius:18px}
 .name-row input{font-size:1.08rem!important}
 /* map = journey */
@@ -762,6 +764,8 @@ body[data-theme="light"]::before{
     radial-gradient(480px 320px at 50% 38%, rgba(251,191,36,.14), transparent 70%);
 }
 body[data-theme="light"] .sky .star,body[data-theme="light"] .aurora{opacity:.2}
+/* حالتِ روشن: عنوانِ رنگین‌کمانی با رنگ‌های پررنگ، تا روی کارتِ روشن خوانا بماند (رنگ‌های کم‌رنگ برای حالت شب است) */
+body:not([data-theme="dark"]) .title{background-image:linear-gradient(90deg,#0f766e,#6d28d9,#b45309,#be185d,#0f766e);text-shadow:none;filter:drop-shadow(0 2px 0 rgba(255,255,255,.8)) drop-shadow(0 6px 10px rgba(15,118,110,.25))}
 body[data-theme="light"] .hud{background:rgba(255,255,255,.94);color:#134e4a;border-color:#99f6e4;box-shadow:0 10px 24px rgba(15,118,110,.12)}
 body[data-theme="light"] .hud .bar{background:#ccfbf1}
 body[data-theme="light"] .hud-dots i{background:rgba(13,148,136,.25)}
@@ -893,6 +897,9 @@ html,body{overflow-x:clip;max-width:100%}
   .cert-list li{break-inside:avoid;margin:5px 0!important;padding:7px 10px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .seal{animation:none!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* لمس راحت روی گوشی: هدف لمسی دست‌کم ۴۴ پیکسل */
+@media (max-width: 700px), (pointer: coarse) { #nameIn { min-height: 44px; } }
 </style>
 <link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
 <script src="../js/hakim-play-motion.js"></script>

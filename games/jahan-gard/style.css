@@ -1181,6 +1181,8 @@ html[data-theme="night"] .jg-regions, html[data-theme="night"] .jg-sort { backgr
 .jg-twinkle { animation: jgTwinkle 3.2s ease-in-out infinite; }
 @keyframes jgTwinkle { 0%, 100% { opacity: .9; } 50% { opacity: .2; } }
 .jg-sun-rays { transform-box: fill-box; transform-origin: center; animation: jgSpin 26s linear infinite; }
+/* خورشید دکمه نیست؛ هاله‌اش نباید لمسِ زمین و عطارد را که پشتش می‌گردند بگیرد */
+.jg-sun { pointer-events: none; }
 .jg-sun-halo { transform-box: fill-box; transform-origin: center; animation: jgHalo 3.6s ease-in-out infinite; }
 @keyframes jgSpin { to { transform: rotate(360deg); } }
 @keyframes jgHalo { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.1); opacity: 1; } }
