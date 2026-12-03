@@ -150,7 +150,10 @@ html[data-theme="night"] .gh-bub-in b { color: color-mix(in srgb, var(--c) 45%, 
 .gh-w { display: inline-block; animation: ghWord .45s var(--gh-out) both; animation-delay: var(--d, 0s); }
 @keyframes ghWord { from { opacity: 0; transform: translateY(.4em); filter: blur(2px); } }
 .gh-slidenav { margin-top: 12px; }
-.gh-dots { display: flex; gap: 6px; align-items: center; margin-inline: auto; }
+.gh-dots { display: flex; gap: 10px; align-items: center; margin-inline: auto; }
+/* ناحیهٔ لمسِ هر نقطه: ۴۴ پیکسل بلند و تا نیمهٔ فاصله با همسایه — بی‌هم‌پوشانی، تا زدنِ نقطهٔ ۲ به ۳ نرود */
+.gh-dots button { position: relative; }
+.gh-dots button::after, .gh-dots button.a11y-hit::after { content: ''; position: absolute; top: 50%; bottom: auto; left: -5px; right: -5px; width: auto; height: 44px; transform: translateY(-50%); z-index: 1; }
 .gh-dots button { width: 14px; height: 14px; min-height: 0; padding: 0; border-radius: 50%; background: var(--line); border: 0; }
 .gh-dots button[aria-current="true"] { background: var(--primary); width: 30px; border-radius: 8px; }
 

@@ -173,7 +173,10 @@ h2, h3 { line-height: 1.5; }
 @keyframes mhCap { from { opacity: 0; transform: translateY(12px); } }
 .mh-cap { margin: 0; font-size: 1.12rem; line-height: 2.1; background: var(--paper); border: 1px solid #efe1c3; border-radius: 14px; padding: 12px 16px; min-height: 4.6em; }
 .mh-slidenav { margin-top: 12px; }
-.mh-dots { display: flex; gap: 6px; align-items: center; margin-inline: auto; }
+.mh-dots { display: flex; gap: 10px; align-items: center; margin-inline: auto; }
+/* ناحیهٔ لمسِ هر نقطه: ۴۴ پیکسل بلند و تا نیمهٔ فاصله با همسایه — بی‌هم‌پوشانی، تا زدنِ نقطهٔ ۲ به ۳ نرود */
+.mh-dots button { position: relative; }
+.mh-dots button::after, .mh-dots button.a11y-hit::after { content: ''; position: absolute; top: 50%; bottom: auto; left: -5px; right: -5px; width: auto; height: 44px; transform: translateY(-50%); z-index: 1; }
 .mh-dots button { width: 14px; height: 14px; min-height: 0; padding: 0; border-radius: 50%; background: var(--line); border: 0; }
 .mh-dots button[aria-current="true"] { background: var(--primary); width: 30px; border-radius: 8px; }
 .mh-dots button.see { width: 30px; height: 30px; background: var(--gold-soft); font-size: .9rem; }

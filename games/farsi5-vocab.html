@@ -2765,7 +2765,10 @@
     @media (prefers-reduced-motion: reduce) { .vz-cc-art svg { animation: none; } }
     [data-motion="reduced"] .vz-cc-art svg { animation: none; }
     @media print { .vz-cert-center, .vz-lobby, .vz-toolbar { display: none !important; } }
-  </style>
+  
+/* لمس راحت روی گوشی: هدف لمسی دست‌کم ۴۴ پیکسل */
+@media (max-width: 700px), (pointer: coarse) { .word-example-action { min-height: 40px; padding-block: 6px; } }
+</style>
 <link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
 <link rel="stylesheet" href="../css/hakim-trip.css"><link rel="stylesheet" href="farsi5-vocab/fx.css">
 </head>
