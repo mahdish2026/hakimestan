@@ -892,7 +892,7 @@
   $('helpBtn').onclick = () => $('helpDialog').showModal();
   $('closeHelpBtn').onclick = () => $('helpDialog').close();
   hud();
-  HC()?.mount({ gameId: GAME_ID, music: 'music5.mp3', name: profile.name, intro: 'سلام همسفر! من حکیمم. با ون مهربانی هفده ایستگاه کتاب هدیه‌های آسمان را می‌گردیم؛ قصه می‌بینیم، انتخاب می‌کنیم، دست به کار می‌شویم و سوغاتی جمع می‌کنیم.' });
+  HC()?.mount({ gameId: GAME_ID, music: 'audio/suno/bed-play.mp3', name: profile.name, intro: 'سلام همسفر! من حکیمم. با ون مهربانی هفده ایستگاه کتاب هدیه‌های آسمان را می‌گردیم؛ قصه می‌بینیم، انتخاب می‌کنیم، دست به کار می‌شویم و سوغاتی جمع می‌کنیم.' });
   renderHome();
 
   window.MehrApp = { getState: () => profile, openStop, renderHome, renderBag, renderCertificate, starsOf, progressOf };

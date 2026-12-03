@@ -742,7 +742,7 @@
   $('helpBtn').onclick = () => $('helpDialog').showModal();
   $('closeHelpBtn').onclick = () => $('helpDialog').close();
   hud();
-  HC()?.mount({ gameId: GAME_ID, music: 'music4.mp3', name: profile.name, intro: 'سلام نویسندهٔ کوچک! من حکیمم. در داستان‌سرا با هم ایده پیدا می‌کنیم، نقشه می‌کشیم، می‌نویسیم و نوشته‌ات را منتشر می‌کنیم.' });
+  HC()?.mount({ gameId: GAME_ID, music: 'audio/suno/bed-journey.mp3', name: profile.name, intro: 'سلام نویسندهٔ کوچک! من حکیمم. در داستان‌سرا با هم ایده پیدا می‌کنیم، نقشه می‌کشیم، می‌نویسیم و نوشته‌ات را منتشر می‌کنیم.' });
   renderHome();
 
   window.DastanApp = { getState: () => profile, openLesson, renderHome, renderLibrary, renderCertificate, analyse, stepsOf };

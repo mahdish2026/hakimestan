@@ -4181,11 +4181,11 @@ html { scrollbar-gutter: stable; }
 
     // ============================================================
     // موسیقی خارجی از GitHub
-    // music1.mp3 = موسیقی زمینه هنگام بازی
+    // audio/suno/bed-kohan.mp3 = موسیقی زمینهٔ حماسی هنگام بازی (Suno)
     // music2.mp3 = موسیقی پیروزی در پایان بازی
     // فایل‌ها باید کنار index.html در همان پوشه قرار داشته باشند.
     // ============================================================
-    const MUSIC1_URL = './music1.mp3';
+    const MUSIC1_URL = './audio/suno/bed-kohan.mp3';
     const MUSIC2_URL = './music2.mp3';
     const MUSIC3_URL = './music3.mp3';
 
@@ -4208,7 +4208,7 @@ html { scrollbar-gutter: stable; }
       if (!bgMusicAudio) bgMusicAudio = createRemoteAudio(MUSIC1_URL, true);
       bgMusicOn = true;
       bgMusicAudio.play().then(() => { bgMusicOn = true; updateMusicBtn(); }).catch(e => {
-        bgMusicOn = false; updateMusicBtn(); console.warn('پخش music1.mp3 انجام نشد:', e);
+        bgMusicOn = false; updateMusicBtn(); console.warn('پخش موسیقی پس‌زمینه انجام نشد:', e);
       });
       updateMusicBtn();
     }

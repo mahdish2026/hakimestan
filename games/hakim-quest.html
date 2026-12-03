@@ -1842,12 +1842,12 @@ function playValleyChime(){
 const musicEl = document.getElementById('music');
 const musicBtn = document.getElementById('musicBtn');
 let musicOn = false, musicOk = true, musicTried = false;
-musicEl.src = 'music4.mp3';
+musicEl.src = 'audio/suno/bed-journey.mp3';
 musicEl.addEventListener('error', () => {
   if(musicOk){
     musicOk = false; musicOn = false;
     musicBtn.classList.add('off');
-    if(musicTried) toast('فایل music4.mp3 پیدا نشد. بازی بدون موسیقی ادامه دارد.', true);
+    if(musicTried) toast('موسیقی پس‌زمینه بارگیری نشد. بازی بدون موسیقی ادامه دارد.', true);
   }
 });
 function updateMusicBtn(){
@@ -1857,7 +1857,7 @@ function updateMusicBtn(){
 }
 function toggleMusic(){
   ensureAudio(); musicTried = true;
-  if(!musicOk){ toast('فایل music4.mp3 پیدا نشد. بازی بدون موسیقی ادامه دارد.', true); return; }
+  if(!musicOk){ toast('موسیقی پس‌زمینه بارگیری نشد. بازی بدون موسیقی ادامه دارد.', true); return; }
   musicOn = !musicOn;
   if(musicOn){
     musicEl.volume = 0.35;

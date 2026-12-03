@@ -2791,7 +2791,7 @@
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
   <!-- موسیقی بی‌کلام پس‌زمینه؛ پخش فقط پس از انتخاب دانش‌آموز و تعامل او -->
-  <audio id="bgMusic" src="music6.mp3" loop preload="none"></audio>
+  <audio id="bgMusic" src="audio/suno/bed-play.mp3" loop preload="none"></audio>
 
   <!-- کانتینر پیام‌های فوری (Toast) -->
   <!-- ⬆️ دکمه بازگشت به بالای صفحه (نمایان‌شونده پس از اسکرول) -->
@@ -8210,7 +8210,7 @@
           broadcastMusicPause();
           const playPromise = audio.play();
           if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => showToast('⚠️ پخش موسیقی ممکن نشد؛ فایل music6.mp3 را بررسی کنید.'));
+            playPromise.catch(() => showToast('⚠️ پخش موسیقی ممکن نشد؛ اتصال اینترنت را بررسی کنید.'));
           }
         } else {
           audio.pause();

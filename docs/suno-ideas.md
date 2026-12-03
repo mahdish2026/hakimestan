@@ -3,14 +3,14 @@
 > الگو: فتح کهن دیار — `games/music2.mp3` «پیروزی کهن دیار» (۱۶ ستاره و بیشتر) و `games/music3.mp3` «دوباره برخیز و لبخند بزن» (کمتر از ۱۶ ستاره). هر دو ساخت Suno.
 > محل بارگذاری آهنگ‌های جدید: `games/audio/suno/` روی main (با همان نام فایل‌هایی که در جدول آمده).
 
-## یافتهٔ مهم: موسیقی‌های فعلی حق نشر دارند
+## یافتهٔ مهم: موسیقی‌های قبلی حق نشر داشتند (✅ همه جایگزین و حذف شدند)
 
 | فایل | منبع (از برچسب ID3) | کجا پخش می‌شود |
 |---|---|---|
 | `lobby-music.mp3` | Muisghi.com | لابی |
-| `games/music1.mp3` | SevilMusic (Instrumental Epic) | پس‌زمینهٔ کهن دیار |
-| `games/music4.mp3` | Omar Akram – Free as a Bird (تجاری) | قلمستان، داستان‌سرا، وادی‌های حکیم |
-| `games/music5.mp3` تا `music9.mp3` | Happy Without Words (Download1Music.ir) | بقیهٔ بازی‌ها |
+| `games/music1.mp3` | SevilMusic (Instrumental Epic) | ~~پس‌زمینهٔ کهن دیار~~ → `bed-kohan` |
+| `games/music4.mp3` | Omar Akram – Free as a Bird (تجاری) | ~~قلمستان، داستان‌سرا، وادی‌های حکیم~~ → `bed-journey` |
+| `games/music5.mp3` تا `music9.mp3` | Happy Without Words (Download1Music.ir) | ~~بقیهٔ بازی‌ها~~ → `bed-journey` / `bed-play` |
 
 ## اولویت ۱ — هویت سایت و جایگزینی موسیقی‌های دانلودی
 
@@ -400,3 +400,40 @@ vocals, singing, choir, humming, spoken words, EDM, heavy bass, distorted guitar
 [Outro: santur, final hit]
 [End]
 ```
+
+### ۳) «کهن دیار» — `bed-kohan.mp3` — جایگزین music1 در فتح کهن دیار
+
+تحلیل music1 («Instrumental Epic Music»، SevilMusic): ارکسترال سینمایی/تریلری، حدود ۹۹ bpm ثابت، دو دیز (C#) مینور، بم بسیار سنگین (طبل‌های بزرگ و زهی‌های بم)، صدای کشیدهٔ زهی و برنجی (ضربه‌ها کم‌سهم)، یک شکست آرام حدود ثانیهٔ ۱۰۰ و اوج دوباره از ۱۳۰. نسخهٔ جدید همین قالب حماسی را نگه می‌دارد و رنگ ایرانی (تار، کمانچه، دف و دهل) اضافه می‌کند.
+
+**Style:**
+```
+epic cinematic orchestral trailer music with Persian color, heroic and powerful, driving string ostinato, big brass and french horns, deep taiko and dohol drums, daf, low cellos and contrabass, tar and kamancheh lead melody, rising build, 100 bpm, C# minor, no vocals, steady intensity, seamless loop
+```
+**Exclude:**
+```
+vocals, singing, choir, humming, spoken words, lyrics, EDM, dubstep, rock guitar, piano ballad, horror, fade out
+```
+**Lyrics:**
+```
+[Instrumental]
+[Intro: low strings and deep drums]
+[Build: string ostinato, horns enter]
+[Main Theme: kamancheh and brass, full taiko]
+[Theme B: tar melody over driving strings]
+[Breakdown: low strings only]
+[Build: drums rise]
+[Main Theme: full orchestra, epic]
+[Outro: final drum hit, hold chord]
+[End]
+```
+
+### ✅ وضعیت موسیقی پس‌زمینه (همه ساختهٔ حکیمستان با Suno)
+| فایل | بازی‌ها |
+|---|---|
+| `audio/suno/bed-journey.mp3` (۲:۳۱، حلقهٔ بی‌درز) | وادی‌های حکیم، قلمستان، داستان‌سرا، جدول حکمت، جهان‌گرد، محلهٔ همدلی، آمارستان، پیمانه‌ستان، سفر زیارتی |
+| `audio/suno/bed-play.mp3` (۱:۵۸) | شهر قصه‌ها، سفر مهربانی، مار و پله (دو نسخه)، منچ، واژه‌ستان، هم‌آواستان، کارت‌های حکیم، گنج حکیم، ایران‌گرد، عددستان |
+| `audio/suno/bed-kohan.mp3` (۲:۴۵) | فتح کهن دیار |
+| — | باغ آیه‌ها: بدون موسیقی |
+
+music1 و music4 تا music9 حذف شدند. فقط music2/music3 (Suno، پیروزی و باخت کهن دیار) مانده‌اند.
+بررسی: در طیف‌نگار بخشی که Spleeter «آواز» تشخیص داد، هیچ هجا یا کلمه‌ای دیده نشد؛ فقط نت‌های کشیدهٔ نی و ساز بود (دقیقاً مثل music1 قبلی). حلقه: برش روی ضرب، هم‌پوشانی ۲ تا ۳ ثانیه، بلندی −۱۴ LUFS.
