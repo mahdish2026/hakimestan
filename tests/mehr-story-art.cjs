@@ -1,0 +1,69 @@
+/* سفر مهربانی — درستی تصویر قصه‌ها نسبت به متن
+   ۱) هر صحنه، وسیله و شخصیتی که داده نام می‌برد واقعاً کشیده می‌شود (نه جایگزینِ پیش‌فرض)
+   ۲) هر جا متن از حکیم، مادر یا خواهر مصطفی می‌گوید، همان شخصیت در تصویر هست
+   ۳) چهرهٔ پیامبران، امامان و بانوان بزرگوار کشیده نمی‌شود: تصویرهای بی‌شخصیت هیچ چهره‌ای ندارند
+   ۴) حالت‌ها (خشم، غم، شادی، شگفتی، خستگی) شناخته‌شده‌اند و روی همان شخصیت می‌نشینند
+   ۵) کنار رود، پای آدم‌ها روی کرانه است نه در آب؛ آشپزخانه و اتاق شب آفتاب و پروانه ندارند؛ قطرهٔ شیر در سطل می‌افتد */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const root = path.join(__dirname, '..');
+const w = {};
+new Function('window', fs.readFileSync(path.join(root, 'games/hediyeh5-mehr/art.js'), 'utf8'))(w);
+new Function('window', fs.readFileSync(path.join(root, 'games/hediyeh5-mehr/data.js'), 'utf8'))(w);
+const A = w.MehrArt, D = w.MehrData;
+assert.ok(A && D, 'MehrArt and MehrData load');
+const castIds = new Set(D.cast.map((c) => c.id));
+const MOODS = new Set(['calm', 'happy', 'sad', 'wow', 'angry', 'tired']);
+const garden = A.scene('garden'), none = A.prop('none');
+let slides = 0, moods = 0;
+D.stops.forEach((s, i) => (s.story || []).forEach((p, j) => {
+  const at = 'stop ' + (i + 1) + ' slide ' + (j + 1);
+  slides++;
+  assert.ok(p.scene === 'garden' || A.scene(p.scene) !== garden, at + ': scene «' + p.scene + '» is drawn');
+  assert.ok(!p.prop || p.prop === 'none' || A.prop(p.prop) !== none, at + ': prop «' + p.prop + '» is drawn');
+  (p.cast || []).forEach((id) => assert.ok(castIds.has(id), at + ': cast member ' + id + ' exists'));
+  const list = p.mood == null ? [] : typeof p.mood === 'string' ? [p.mood] : Object.entries(p.mood).map(([id, m]) => { assert.ok(p.cast.includes(id), at + ': mood for someone on stage (' + id + ')'); return m; });
+  list.forEach((m) => assert.ok(MOODS.has(m), at + ': known mood ' + m));
+  const svg = A.panel(p, D.cast, 'test');
+  assert.equal((svg.match(/class="mh-person /g) || []).length, (p.cast || []).length, at + ': exactly the cast is drawn');
+  if (/(^|[^ء-ی])حکیم([^ء-یه]|$)/.test(p.text)) assert.ok(p.cast.includes('hakim'), at + ': «حکیم» in the text → Hakim is in the picture');
+  if ((p.cast || []).length && /(^|\s)مادر(\s|$)/.test(p.text) && !/مادر مریم|مادرش|مادرم/.test(p.text)) assert.ok(p.cast.includes('mother'), at + ': the mother in the text is in the picture');
+  if (/خواهر مصطفی/.test(p.text)) assert.ok(p.cast.includes('sister'), at + ': the sister is in the picture');
+  (p.cast || []).forEach((id) => {
+    const m = (p.mood && typeof p.mood === 'object' ? p.mood[id] : p.mood) || 'calm';
+    assert.ok(svg.includes('data-id="' + id + '" data-mood="' + m + '"'), at + ': ' + id + ' shows ' + m);
+    if (m !== 'calm') { moods++; assert.ok(new RegExp('class="mh-person mh-p[a-z ]* ' + m + '" data-id="' + id + '"').test(svg), at + ': ' + id + ' gets the ' + m + ' class'); }
+  });
+}));
+assert.ok(slides >= 55, 'all story slides checked (' + slides + ')');
+assert.ok(moods >= 30, 'the story uses moods, not one frozen smile (' + moods + ')');
+// ۳) قصه‌های پیامبران و امامان: هیچ چهره‌ای؛ مردمِ دور گهواره از پشت سرند
+const holy = D.stops.flatMap((s) => (s.story || []).filter((p) => /حضرت|امام|پیامبر|مریم/.test(p.text) && !(p.cast || []).length));
+assert.ok(holy.length >= 12, 'holy-figure slides found (' + holy.length + ')');
+holy.forEach((p) => assert.ok(!/mh-eyes|mh-person/.test(A.panel(p, D.cast, 't')), 'no face drawn: ' + p.text.slice(0, 40)));
+assert.ok(!/mh-eyes|mh-person/.test(A.prop('crowd')), 'the crowd around the cradle is seen from behind');
+// چهره‌ها با حالت عوض می‌شوند
+const kid = D.cast.find((c) => c.id === 'mobin');
+const faces = [...MOODS].map((m) => A.person(kid, 320, 236, 1.15, false, m, 0, 0));
+assert.equal(new Set(faces).size, MOODS.size, 'every mood draws a different face');
+assert.ok(/mh-tear/.test(faces[2]) && /mh-wowl/.test(faces[3]) && /mh-fume/.test(faces[4]), 'tear, surprise lines and fume');
+assert.notEqual(A.person(kid, 320, 236, 1, false, 'calm', 0, 1), A.person(kid, 320, 236, 1, false, 'calm', 0, 0), 'gaze shifts the eyes');
+// شخصیت‌های تازه
+const hk = A.person(D.cast.find((c) => c.id === 'hakim'), 320, 236, 1.15, false, 'calm', 0, 0);
+assert.ok(/#6d28d9/.test(hk) && /mh-staff/.test(hk) && !/mh-leg/.test(hk), 'Hakim: purple robe and hat, golden staff');
+const mo = A.person(D.cast.find((c) => c.id === 'mother'), 320, 236, 1.15, false, 'happy', 0, 0);
+assert.ok(!/mh-leg/.test(mo) && !/mh-arm/.test(mo), 'the mother wears a chador to the ground');
+const si = A.person(D.cast.find((c) => c.id === 'sister'), 320, 236, 1.15, false, 'calm', 0, 0);
+assert.ok(/#7e57c2/.test(si), 'the sister wears a maghnaeh');
+// ۵) رود و صحنه‌های شب
+const feet = 236 + 86 * 1.15;
+assert.ok(A.scene('river').includes('<path d="M0 248 Q200 240 320 256 T640 250 V360 H0z"') && feet > 256 + 40, 'river: feet stand on the near bank, below the water');
+['kitchen', 'bedroom'].forEach((k) => assert.ok(!/mh-spin|mh-wing|mh-flap/.test(A.scene(k)), k + ': no sun rays, butterflies or birds indoors at night'));
+const kit = A.scene('kitchen');
+assert.ok(/mh-drip short/.test(kit) && /mh-fill/.test(kit), 'kitchen: the faucet drips into a filling bucket');
+const css = fs.readFileSync(path.join(root, 'games/hediyeh5-mehr/style.css'), 'utf8');
+['mhStomp', 'mhTear', 'mhFume', 'mhWowL', 'mhTiredHead', 'mhMurmur', 'mhPour', 'mhFillUp', 'mhDripS'].forEach((k) => assert.ok(css.includes('@keyframes ' + k), 'css animation ' + k));
+assert.ok(/html\[data-motion="reduced"\] \.mh-p[ ,]/.test(css), 'site reduced-motion setting stops the character animations');
+console.log('mehr-story-art: ' + slides + ' slides match their text; ' + moods + ' moods shown; ' + holy.length + ' holy-figure slides without faces; Hakim, mother and sister drawn');
