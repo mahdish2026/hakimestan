@@ -12,11 +12,12 @@ const sw = read('sw.js');
 // ابزار هر بازی فهرست کلیدها را می‌دهد؛ در فرایند جدا اجرا می‌شود تا window سراسری آلوده نشود
 const SETS = [
   { game: 'mahalle-hamdeli', tool: 'tools/hamdeli-voice.cjs', min: 144 },
-  { game: 'farsi5-hamava', tool: 'tools/hamava-voice.cjs', min: 55 }
+  { game: 'farsi5-hamava', tool: 'tools/hamava-voice.cjs', min: 55 },
+  { game: 'math-adad', tool: 'tools/adad-voice.cjs', min: 55 }
 ];
 let total = 0;
 for (const set of SETS) {
-  const items = JSON.parse(execFileSync(process.execPath, [path.join(root, set.tool)], { encoding: 'utf8', maxBuffer: 1 << 24 }));
+  const items = JSON.parse(execFileSync(process.execPath, [path.join(root, set.tool), ...(set.args || [])], { encoding: 'utf8', maxBuffer: 1 << 24 }));
   assert.ok(items.length >= set.min, set.game + ': ' + items.length + ' voice items');
   const res = [...sw.matchAll(new RegExp('/\\^games\\\\/' + set.game.replace(/-/g, '\\-') + '\\\\/audio[^\\n]*?\\.test\\(rel\\)', 'g'))]
     .map((m) => new Function('return ' + m[0].replace(/\.test\(rel\)$/, ''))());
