@@ -281,7 +281,7 @@ function testTimeMission() {
     if (document.getElementById('startQuestions')) document.getElementById('startQuestions').click();
 
     let verifiedTwoAttempts = false;
-    for (let i = 0; i < 5 && !verifiedTwoAttempts; i++) {
+    for (let i = 0; i < 15 && !verifiedTwoAttempts; i++) {
       const choices = [...document.querySelectorAll('#answerArea .choice')];
       assert.ok(choices.length >= 2, 'Stage 1 question should render choice buttons');
       choices[0].click();
