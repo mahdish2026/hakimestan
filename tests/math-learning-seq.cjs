@@ -43,6 +43,7 @@ const nums = new Set(numList.split(' ').filter(Boolean));
 const numDir = path.join(root, 'games/audio/read/num');
 const numFiles = fs.existsSync(numDir) ? fs.readdirSync(numDir).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)) : [];
 assert.deepEqual([...nums].sort(), numFiles.sort(), 'number-atom manifest out of date');
+assert.equal(nums.size, atomText.size, 'every number atom (0–99, «و …», hundreds, «هزار») must be voiced so any bubble number up to 999999 can be read');
 for (const a of nums) {
   assert.ok(atomText.has(a), 'unknown number atom ' + a);
   assert.ok(fs.statSync(path.join(numDir, a + '.mp3')).size > 1200, 'number atom too small ' + a);
