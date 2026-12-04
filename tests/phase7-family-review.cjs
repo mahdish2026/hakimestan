@@ -315,7 +315,12 @@ function boot(page, seed) {
   assert.equal(cards[0].querySelectorAll('.fc-bars i').length, 7, '7-day mini chart');
   assert.match(pri, /آمار بازدید: خاموش/); assert.match(pri, /روی همین دستگاه/); assert.match(pri, /(بایت|کیلوبایت)/);
   assert.match(pas, /۲ از ۳۰ مهر/);
-  for (const a of cards) { const t = a.getAttribute('aria-labelledby'); assert.ok(t && d.getElementById(t).textContent.trim(), 'each card is named by its title'); }
+  for (const a of cards) {
+    // named by its own visible text (title first), so the accessible name matches what is on screen (WCAG 2.5.3)
+    assert.ok(!a.hasAttribute('aria-labelledby') && !a.hasAttribute('aria-label'), 'card name comes from its visible text');
+    const title = a.querySelector('.fc-hd b'); assert.ok(title && title.textContent.trim() && a.textContent.includes(title.textContent.trim()), 'each card shows its title');
+    assert.equal(a.querySelector('.fc-cta').getAttribute('aria-hidden'), 'true', 'the decorative call-to-action is not read twice');
+  }
   assert.doesNotMatch(d.querySelector('main').innerHTML, /<p class="fam-foot">/, 'the old text-only footer links are gone');
   assert.match(read('morur.html'), /<noscript>[^]*href="privacy\.html"[^]*<\/noscript>/, 'no-JS fallback keeps the links');
   const g = boot('gozaresh-khanevadeh.html', seed);
