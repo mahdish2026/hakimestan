@@ -1843,7 +1843,9 @@ function makeKit(exp, host, panel){
     if(!node || node.parentNode === dock){ if(node) node.remove(); else dock.innerHTML = ''; }
     if(!dock.children.length) dock.hidden = true;
   };
-  K.destroy = function(){ K.timers.forEach(clearTimeout); K.timers.length = 0; if(dock){ dock.innerHTML = ''; dock.hidden = true; } };
+  K.byes = [];
+  K.onDestroy = function(fn){ K.byes.push(fn); };
+  K.destroy = function(){ K.byes.forEach(function(fn){ try{ fn(); }catch(e){} }); K.byes.length = 0; K.timers.forEach(clearTimeout); K.timers.length = 0; if(dock){ dock.innerHTML = ''; dock.hidden = true; } };
   return K;
 }
 
@@ -4007,12 +4009,50 @@ BENCH['hakim-goosh'] = function(K){
   const handMv = labMover(K, handT, {x:560, y:502, label:'دست: پشت لالهٔ گوش بگذار یا بردار', drop:function(x, y){ if(nearEar(x, y)) putTool('hand'); return false; }, auto:function(){ putTool(tool === 'hand' ? 'none' : 'hand'); }});
   const HEARD = {2:'سلام… … امروز… … علوم…', 3:'سلام دوست… امروز زنگ … داریم.', 4:'سلام دوست من! امروز زنگ علوم داریم.'};
   let bubble = null;
+  /* صدای دوست: یک کلیپ، اما شنیدنش به وسیلهٔ روی گوش بستگی دارد.
+     بی‌وسیله: آرام و گنگ و تکه‌تکه (همان «سلام… … امروز… … علوم…»)؛ دست: روشن‌تر؛ لیوان: کامل و واضح.
+     بازه‌های افت = «دوست من»، «زنگ» و «داریم» در کلیپ (ثانیه). */
+  const FRIEND_CLIP = '../assets/audio/games-lab2d-friend-ear.mp3';
+  const EAR_FX = {2:{vol:.34, lp:700, dips:[[.78, 1.14], [2.09, 2.42], [2.89, 3.3]]}, 3:{vol:.62, lp:1800}, 4:{vol:1, lp:0}};
+  let friendAud = null, friendNodes = [];
+  function stopFriend(){
+    if(friendAud){ try{ friendAud.pause(); }catch(e){} friendAud = null; }
+    friendNodes.forEach(function(n){ try{ n.disconnect(); }catch(e){} }); friendNodes = [];
+  }
+  K.onDestroy(stopFriend);
+  function friendSay(lv){
+    stopFriend();
+    if(!voiceOn) return;
+    let a; try{ a = new Audio(FRIEND_CLIP); }catch(e){ return; }
+    const fx = EAR_FX[lv] || EAR_FX[4], ctx = audioCtx();
+    let gain = null;
+    if(ctx && ctx.createMediaElementSource){
+      try{
+        const src = ctx.createMediaElementSource(a); let node = src; friendNodes.push(src);
+        if(fx.lp){ const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = fx.lp; f.Q.value = .7; node.connect(f); node = f; friendNodes.push(f); }
+        gain = ctx.createGain(); gain.gain.value = fx.vol; node.connect(gain); gain.connect(ctx.destination); friendNodes.push(gain);
+      }catch(e){ gain = null; a.volume = fx.vol; }
+    } else a.volume = fx.vol;
+    if(gain && fx.dips) a.addEventListener('playing', function once(){
+      a.removeEventListener('playing', once);
+      const t0 = ctx.currentTime - (a.currentTime || 0), G = gain.gain;
+      fx.dips.forEach(function(d){
+        G.setValueAtTime(fx.vol, t0 + d[0]); G.linearRampToValueAtTime(fx.vol * .07, t0 + d[0] + .05);
+        G.setValueAtTime(fx.vol * .07, t0 + d[1] - .05); G.linearRampToValueAtTime(fx.vol, t0 + d[1]);
+      });
+    });
+    a.addEventListener('ended', function(){ if(friendAud === a) friendAud = null; });
+    friendAud = a;
+    const pr = a.play(); if(pr && pr.catch) pr.catch(function(){ if(friendAud === a) friendAud = null; });
+  }
+  function friendTalking(){ return !!(friendAud && !friendAud.ended && !friendAud.paused); }
   function speak(){
     if(speaking) return;
     speaking = true; spT = 0; emitT = 0; heard = 0; setMeter(0);
     if(bubble){ bubble.remove(); bubble = null; }
+    friendSay(lvFor[tool]);
     const sb = labBubble(K, yard, 170, 196, 'سلام دوست من! امروز زنگ علوم داریم.', {fs:14});
-    K.later(function(){ sb.remove(); }, 2600);
+    K.later(function(){ sb.remove(); }, 3400);
     if(yCard) yCard.fb('دوستت با صدای معمولی جمله را می‌گوید… گوش کن!', '');
   }
   function endSpeak(){
@@ -4050,8 +4090,8 @@ BENCH['hakim-goosh'] = function(K){
   function tickWaves(dt){
     if(speaking){
       spT += dt; emitT -= dt;
-      if(emitT <= 0 && spT < 1.9){ emitT = .32; const g = sv('path', {fill:'none', stroke:'#0d9488', 'stroke-width':5, 'stroke-linecap':'round'}, waves); wv.push({n:g, r:20}); }
-      if(spT > 2.9 && !wv.length){ endSpeak(); }
+      if(emitT <= 0 && (spT < 1.9 || (friendTalking() && spT < 4.5))){ emitT = .32; const g = sv('path', {fill:'none', stroke:'#0d9488', 'stroke-width':5, 'stroke-linecap':'round'}, waves); wv.push({n:g, r:20}); }
+      if((spT > 2.9 && !wv.length && !friendTalking()) || spT > 6){ endSpeak(); }
     }
     for(let i = wv.length - 1; i >= 0; i--){
       const w = wv[i]; w.r += dt * 260;

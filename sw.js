@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.219';
+const VERSION = 'hakim-v1.5.220';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -341,6 +341,7 @@ const LAB_APPS = [
   './assets/audio/games-lab2d-voice-3.mp3',
   './assets/audio/games-lab2d-voice-4.mp3',
   './assets/audio/games-lab2d-voice-5.mp3',
+  './assets/audio/games-lab2d-friend-ear.mp3',
   './assets/fonts/aref-ruqaa-400.woff2',
   './assets/fonts/aref-ruqaa-700.woff2',
   './assets/fonts/estedad-400.woff2',
