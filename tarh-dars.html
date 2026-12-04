@@ -43,8 +43,8 @@
 <meta property="og:description" content="کارگاه آفلاین طرح درس حکیمستان؛ بانک تألیفی، ویرایشگر آزاد و خروجی Word و Excel">
 <meta property="og:url" content="https://hakimistan.ir/tarh-dars.html">
 <meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="720">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="کارگاه طرح درس حکیمستان">
@@ -331,7 +331,7 @@ function head(title,desc,tools=''){return `<div class="page-head"><div><div clas
 function empty(title,desc,act='new',label='یک طرح تازه'){return `<div class="empty"><div class="symbol">${ic('book')}</div><h2>${E(title)}</h2><p>${E(desc)}</p>${act?btn(act,label,'plus','','primary'):''}</div>`}
 function stat(v,label,icon){return `<div class="stat"><div class="s-icon">${ic(icon)}</div><div><strong>${E(v)}</strong><small>${E(label)}</small></div></div>`}
 function go(tab){++importJob;if(ui.tab==='books'&&typeof bookDirty!=='undefined'&&bookDirty&&!saveBook(true))return;if(active&&dirty&&!savePlan(true))return;ui.tab=tab;ui.q='';ui.limit=18;render();$('#viewTitle')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
-function render(){const fid=document.activeElement?.id;themeApply();$('#nav').innerHTML=NAV.map(([key,label,icon])=>`<button id="nav-${key}" role="tab" aria-controls="main" aria-selected="${ui.tab===key}" tabindex="${ui.tab===key?0:-1}" data-act="go" data-tab="${key}">${ic(icon)}<span data-copy="nav-${key}">${E(copyText('nav-'+key,label))}</span></button>`).join('');$('#main').classList.toggle('wide',['editor','books'].includes(ui.tab));$('#main').setAttribute('aria-labelledby','nav-'+ui.tab);$('#main').innerHTML='<div class="screen-enter">'+VIEWS[ui.tab]()+'</div>';if($('#quickNote')){try{const qn=localStorage.getItem(QNOTE_KEY);if(qn&&!$('#quickNote').value)$('#quickNote').value=qn}catch(e){}}applyCopies();status();$('#nav-'+ui.tab)?.scrollIntoView({inline:'nearest',block:'nearest'});if(ui.tab==='books')scheduleBookPreview();if(fid&&document.getElementById(fid))document.getElementById(fid).focus({preventScroll:true});}
+function render(){const fid=document.activeElement?.id;themeApply();$('#nav').innerHTML=NAV.map(([key,label,icon])=>`<button id="nav-${key}" role="tab" aria-controls="main" aria-selected="${ui.tab===key}" tabindex="${ui.tab===key?0:-1}" data-act="go" data-tab="${key}">${ic(icon)}<span data-copy="nav-${key}">${E(copyText('nav-'+key,label))}</span></button>`).join('');$('#main').classList.toggle('wide',['editor','books'].includes(ui.tab));$('#main').setAttribute('aria-labelledby','nav-'+ui.tab);$('#main').innerHTML='<div class="screen-enter">'+VIEWS[ui.tab]()+'</div>';{const sh=document.querySelector('main.page-landmark>h1.sr-only');if(sh)sh.hidden=!!$('#main').querySelector('h1');}if($('#quickNote')){try{const qn=localStorage.getItem(QNOTE_KEY);if(qn&&!$('#quickNote').value)$('#quickNote').value=qn}catch(e){}}applyCopies();status();$('#nav-'+ui.tab)?.scrollIntoView({inline:'nearest',block:'nearest'});if(ui.tab==='books')scheduleBookPreview();if(fid&&document.getElementById(fid))document.getElementById(fid).focus({preventScroll:true});}
 setInterval(()=>{if(dirty&&active)savePlan(true);if(typeof bookDirty!=='undefined'&&bookDirty)saveBook(true)},30000);
 function flushAllBeforeHide(){if(typeof bookDirty!=='undefined'&&bookDirty)saveBook(true);if(dirty&&active){if(!savePlan(true))flushDraftNow()}}
 window.addEventListener('beforeunload',e=>{flushAllBeforeHide();if(unsaved||(dirty&&active)||(typeof bookDirty!=='undefined'&&bookDirty)){e.preventDefault();e.returnValue=''}});

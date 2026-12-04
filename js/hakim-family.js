@@ -187,7 +187,8 @@
         chips: ['🧠 ' + (D.due ? fa(D.due) + ' کارت منتظر توست' : 'کارت‌های امروز تمام') , '⭐ چالش امروز ' + fa(D.tasksDone) + '/۳'], cta: 'شروع مرور' };
     }
     var id = 'fc-' + kind;
-    return '<a class="fc-card fc-' + kind + '" href="' + c.href + '" aria-labelledby="' + id + '-t" aria-describedby="' + id + '-d ' + id + '-s">' +
+        /* نام دسترس‌پذیر از خودِ متن کارت (عنوان، توضیح، وضعیت) ساخته می‌شود تا با متن دیدنی یکی باشد (WCAG 2.5.3)؛ دکمهٔ «←» پنهان است. */
+    return '<a class="fc-card fc-' + kind + '" href="' + c.href + '">' +
       '<span class="fc-top"><span class="fc-art">' + CORNER_ART[kind] + '</span><span class="fc-hd"><small>' + esc(c.kick) + '</small><b id="' + id + '-t">' + esc(c.title) + '</b></span>' + c.viz + '</span>' +
       '<span class="fc-desc" id="' + id + '-d">' + esc(c.desc) + '</span>' +
       '<span class="fc-chips" id="' + id + '-s">' + c.chips.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('<span class="sr-only">، </span>') + '</span>' +

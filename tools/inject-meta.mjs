@@ -143,8 +143,8 @@ async function main() {
       if (desc) lines.push(`<meta property="og:description" content="${escapeAttr(desc)}">`);
       lines.push(`<meta property="og:url" content="${url}">`);
       lines.push(`<meta property="og:image" content="${OG_IMAGE}">`);
-      lines.push(`<meta property="og:image:width" content="1280">`);
-      lines.push(`<meta property="og:image:height" content="720">`);
+      lines.push(`<meta property="og:image:width" content="1200">`);
+      lines.push(`<meta property="og:image:height" content="630">`);
       lines.push(`<meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">`);
       lines.push(`<meta name="twitter:card" content="summary_large_image">`);
       lines.push(`<meta name="twitter:title" content="${escapeAttr(title)}">`);
