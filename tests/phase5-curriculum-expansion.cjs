@@ -273,10 +273,11 @@ for (const g of ['farsi5-vocab', 'farsi5-hamava', 'negaresh5-dastan', 'shahr-ghe
   assert.ok(!lobbyHrefs.includes('games/' + g + '.html'), `index.html must not duplicate the school game ${g}`);
 }
 const heroStats = lobby.querySelector('.hero-stats').textContent;
-assert.match(heroStats, /۲۸\s*بازی تعاملی/);
-assert.match(heroStats, /۸\s*ابزار معلم/);
+assert.match(heroStats, /۳۰\s*بازی تعاملی/);
+assert.match(heroStats, /۹\s*ابزار معلم/);
 const toolCount = lobby.querySelector('[data-count-for="grid-tools"]').textContent.trim();
-assert.equal(toolCount, '۸', 'tools kicker must say ۸');
+assert.equal(toolCount, '۹', 'tools kicker must say ۹');
+assert.equal(lobby.querySelectorAll('#grid-tools .bento-card').length, 9, 'lobby must list 9 tools');
 assert.doesNotMatch(read('index.html'), /۱۷ بازی/, 'stale ۱۷-game wording remains in the lobby');
 
 const judges = read('judges.html');
