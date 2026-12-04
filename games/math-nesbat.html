@@ -165,6 +165,7 @@ body::before{
 }
 .num-in:focus{outline:none;border-color:#8b7cf7;box-shadow:0 0 0 4px rgba(102,84,232,.18)}
 .num-in.err, .tbl input.err{border-color:#fb7185;background:#fff1f2}
+.tbl input.cell-bad{border-color:#e11d48;background:#fff1f2;box-shadow:0 0 0 3px rgba(225,29,72,.22)}
 #answerBox.err{box-shadow:0 0 0 3px rgba(251,113,133,.45);border-radius:16px}
 .unit{font-weight:800;color:#6b6588}
 .choices{display:grid;gap:8px}
@@ -817,6 +818,7 @@ body[data-theme="dark"] .choice,body[data-theme="dark"] .pick{background:linear-
 body[data-theme="dark"] .choice.ok,body[data-theme="dark"] .pick.ok{background:#064e3b;border-color:#10b981;color:#d1fae5}
 body[data-theme="dark"] .choice.bad,body[data-theme="dark"] .pick.bad{background:#4c0519;border-color:#fb7185;color:#ffe4e6}
 body[data-theme="dark"] .num-in,body[data-theme="dark"] .tbl input{background:#0f172a;border-color:#475569;color:#fde68a;box-shadow:none}
+body[data-theme="dark"] .tbl input.cell-bad{border-color:#fb7185;background:#3b0d18;box-shadow:0 0 0 3px rgba(251,113,133,.3)}
 body[data-theme="dark"] .tbl td{background:#1e293b;color:#f8fafc}
 body[data-theme="dark"] .tbl.ptable td.given{background:#1e3a5f;color:#bae6fd}
 body[data-theme="dark"] .tbl .lab,body[data-theme="dark"] .tbl.ptable .lab{background:#134e4a;color:#ccfbf1}
@@ -2513,6 +2515,10 @@ function diagnoseNesbat(st, info){
     const badCols = Object.keys(st.table.answers).filter(k => info.tableVals[k] !== Number(st.table.answers[k])).map(k => toFa(Number(k)+1));
     return 'ستون ' + badCols.join(' و ') + ' هنوز با رابطهٔ ستون اول هماهنگ نیست؛ ضریب هر ستون را جداگانه بررسی کن.';
   }
+  if(st.type==='table2' && info.cells && info.cells.length){
+    const msg = diagTable2(st, info.cells, info.entered);
+    if(msg) return msg;
+  }
   if(st.type==='table2' && info.wrongCells){
     return 'در جدول تناسب، نسبتِ دو ردیف در هر ستون باید با ستون معلوم برابر بماند (' + toFa(info.wrongCells) + ' خانه نیاز به اصلاح دارد؛ ببین آیا جمع کردی به جای ضرب؟).';
   }
@@ -2541,6 +2547,62 @@ function diagnoseNesbat(st, info){
   return 'به ترتیب مقدارها و رابطهٔ ضربی در صورت سؤال دوباره دقت کن.';
 }
 window.diagnoseNesbat = diagnoseNesbat;
+
+/* خانه‌های نادرستِ جدول تا وقتی بچه آن‌ها را عوض نکرده قرمز می‌مانند؛ درست‌ها سبز نمی‌شوند تا پاسخ لو نرود. */
+function markBadCells(inps, badKeys, keyOf){
+  const bad = new Set(badKeys.map(String));
+  inps.forEach(inp=>{
+    const on = bad.has(String(keyOf(inp)));
+    inp.classList.toggle('cell-bad', on);
+    if(on) inp.setAttribute('aria-invalid','true'); else inp.removeAttribute('aria-invalid');
+    if(on && !inp.dataset.badWatch){ inp.dataset.badWatch='1'; inp.addEventListener('input', ()=>{ inp.classList.remove('cell-bad'); inp.removeAttribute('aria-invalid'); }); }
+  });
+}
+/* «چرا این خانه غلط است؟» برای جدول‌های دوردیفهٔ تناسب. فقط وقتی پیام می‌دهد که پاسخ دقیقاً با یک خطای رایج جور باشد. */
+function diagTable2(st, cells, entered){
+  entered = entered || {};
+  const t = st.table2, rows = t.rows, n = t.head.length - 1;
+  const num = x => { const q = fromFa(String(x)); return /^\d+(\.\d+)?$/.test(q) ? Number(q) : NaN; };
+  const truth = (r,k) => { const R = rows[r]; if(R.given && R.given[k]!=null) return num(R.given[k]); if(R.answers && R.answers[k]!=null) return Number(R.answers[k]); return NaN; };
+  const known = (r,k) => rows[r].given && rows[r].given[k]!=null;
+  const seen = (r,k) => known(r,k) ? num(rows[r].given[k]) : (entered[r+':'+k]!=null ? Number(entered[r+':'+k]) : NaN);
+  const col = k => toFa(String(t.head[k+1]==null ? ('ستون '+(k+1)) : t.head[k+1]));
+  const cellName = c => '«' + String(rows[c.r].lab).replace(/^[^\u0600-\u06FF]+/,'') + '، ' + col(c.k) + '»';
+  const names = list => { const x = list.slice(0,3).map(cellName); return (x.length<2 ? x.join('') : x.slice(0,-1).join('، ') + ' و ' + x[x.length-1]) + (list.length>3 ? ' و…' : ''); };
+  const codeOf = c => {
+    const o = 1 - c.r, v = c.v;
+    const fr = known(o,c.k) ? fromFa(String(rows[o].given[c.k])).match(/^(\d+)\/(\d+)$/) : null;
+    if(fr) return {code:'pct', a:+fr[1], d:+fr[2], denom: v===+fr[2]||v===+fr[1]};
+    if(!isFinite(v)) return null;
+    for(let ref=0; ref<n; ref++){
+      if(ref===c.k || !known(c.r,ref) || !known(o,ref)) continue;
+      const add = seen(o,c.k) + (truth(c.r,ref) - truth(o,ref));
+      if(isFinite(add) && v===add && add!==truth(c.r,c.k)) return {code:'add'};
+      const pos = truth(c.r,ref) * (c.k+1) / (ref+1);
+      if(ref===0 && isFinite(pos) && v===pos && pos!==truth(c.r,c.k) && truth(o,c.k)!==truth(o,ref)*(c.k+1)/(ref+1)) return {code:'pos'};
+    }
+    if(isFinite(seen(o,c.k)) && v===seen(o,c.k)) return {code:'copy'};
+    return null;
+  };
+  const tagged = cells.map(c => ({c, d:codeOf(c)})).filter(x => x.d);
+  if(!tagged.length){
+    return (cells.length===1 ? 'خانهٔ ' : 'خانه‌های ') + names(cells) + ' هنوز با بقیهٔ جدول جور نیست. ' + (cells.length===1 ? 'بپرس:' : 'برای هر خانه بپرس:') + ' ردیفِ دیگرِ همین ستون چند برابرِ ستونِ معلوم شده؟ همین ضریب را برای این ردیف هم به کار ببر.';
+  }
+  const pick = ['pct','add','pos','copy'].find(code => tagged.some(x => x.d.code===code));
+  const group = tagged.filter(x => x.d.code===pick), d = group[0].d, where = names(group.map(x => x.c));
+  const one = cellName(group[0].c);
+  const rest = cells.length - group.length;
+  const tail = rest > 0 ? ' (خانه‌های قرمزِ دیگر را هم بعد از این بررسی کن.)' : '';
+  if(pick==='pct'){
+    const f = 100 / d.d, a = toFa(d.a), dd = toFa(d.d);
+    const start = group.some(x => x.d.denom) ? 'درصد، صورت یا مخرجِ کسر نیست. ' : '';
+    return start + (group.length===1 ? 'خانهٔ ' : 'خانه‌های ') + where + ' را دوباره حساب کن. ' + (group.length===1 ? 'بپرس: ' : ('مثلاً در ' + one + ' بپرس: ')) + a + '/' + dd + ' یعنی چند از ۱۰۰؟ ' + (Number.isInteger(f) ? ('مخرجِ ' + dd + ' را در ' + toFa(f) + ' ضرب کن تا ۱۰۰ شود و صورت را هم در همان عدد ضرب کن؛ صورتِ تازه همان درصد است.') : 'مخرج را با ضرب به ۱۰۰ برسان و صورت را هم در همان عدد ضرب کن.') + tail;
+  }
+  if(pick==='add') return 'در ' + where + ' جمع و تفریق کرده‌ای: ردیفِ دیگر هر چند تا بیشتر یا کمتر شده، این ردیف را هم همان‌قدر بیشتر یا کمتر کرده‌ای. در تناسب «چند تا بیشتر» ثابت نمی‌ماند؛ «چند برابر» ثابت می‌ماند. ببین ردیفِ دیگرِ همین ستون چند برابرِ ستونِ معلوم شده و این ردیف را هم همان‌قدر برابر کن.' + tail;
+  if(pick==='pos') return 'در ' + where + ' ضریب را از شمارهٔ ستون حدس زده‌ای (۲ برابر، ۳ برابر، ۴ برابر…). ستون‌ها به ترتیب ضریب نیستند؛ ضریبِ هر ستون را از ردیفِ دیگرِ همان ستون پیدا کن.' + tail;
+  if(pick==='copy') return 'در ' + where + ' عددِ ردیفِ دیگر را تکرار کرده‌ای. دو ردیف با هم برابر نیستند؛ نسبتِ آن‌ها (مثل ستونِ معلوم) باید در همهٔ ستون‌ها یکی بماند.' + tail;
+  return '';
+}
 
 function sendAnswerToPanel(st, ok, info, attemptNo, diagText){
   try{
@@ -2579,8 +2641,10 @@ function checkCurrent(st){
     if(!inps.length || inps.some(inp=>!String(inp.value).trim())){ shake(); return; }
     let ok=true, wrongCells=0;
     const parts=[];
-    inps.forEach(inp=>{ const row=st.table2.rows[+inp.dataset.r]; const v=Number(fromFa(inp.value)); parts.push(v); if(!isFinite(v)||v!==Number(row.answers[+inp.dataset.k])){ ok=false; wrongCells++; } });
-    grade(ok, st, null, null, {wrongCells, userAnswer:parts.join(',')}); return;
+    const cells=[], entered={};
+    inps.forEach(inp=>{ const row=st.table2.rows[+inp.dataset.r]; const v=Number(fromFa(inp.value)); parts.push(v); entered[inp.dataset.r+':'+inp.dataset.k]=v; if(!isFinite(v)||v!==Number(row.answers[+inp.dataset.k])){ ok=false; wrongCells++; cells.push({r:+inp.dataset.r,k:+inp.dataset.k,v}); } });
+    markBadCells(inps, cells.map(c=>c.r+':'+c.k), inp=>inp.dataset.r+':'+inp.dataset.k);
+    grade(ok, st, null, null, {wrongCells, cells, entered, userAnswer:parts.join(',')}); return;
   }
   if(st.type==='multi'){
     const vals=st.fields.map((f,fi)=>{ const el=$('#mf'+fi); return el? Number(fromFa(el.value)) : NaN; });
@@ -2618,6 +2682,7 @@ function checkCurrent(st){
       tableVals[k]=v;
       if(!isFinite(v) || v!==Number(t.answers[k])) ok=false;
     });
+    markBadCells(inps, Object.keys(tableVals).filter(k=>tableVals[k]!==Number(t.answers[k])), inp=>inp.dataset.k);
     grade(ok, st, null, null, {tableVals, userAnswer:Object.keys(tableVals).map(k=>tableVals[k]).join(',')});
   }
 }
