@@ -78,13 +78,16 @@
       '.hes-pill.paused .hes-eq i{animation:none;height:25%}' +
       '@keyframes hesEq{0%,100%{height:25%}50%{height:100%}}' +
       '.hes-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}' +
+      '.hes-txt b,.hes-txt small{margin:0;color:inherit}' +
       '.hes-txt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.hes-txt small{font-size:11px;opacity:.92;white-space:nowrap}' +
-      '.hes-btn{flex:none;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;' +
+      /* «.hes-pill .hes-btn» تا قاعدهٔ عمومیِ button صفحه‌ها (min-height:44px، padding) دکمهٔ گرد را بیضی نکند و ✕ را پنهان نکند */
+      '.hes-pill .hes-btn{flex:none;box-sizing:border-box;width:36px;height:36px;min-width:0;min-height:0;max-height:none;margin:0;padding:0;' +
+      'line-height:1;font:inherit;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;' +
       'background:rgba(255,255,255,.95);color:#5b21b6;box-shadow:0 2px 8px rgba(0,0,0,.18)}' +
-      '.hes-btn:focus-visible{outline:3px solid #fde68a;outline-offset:2px}' +
-      '.hes-btn svg{width:16px;height:16px;fill:currentColor}' +
-      '.hes-x{background:rgba(255,255,255,.25);color:#fff;width:28px;height:28px}' +
+      '.hes-pill .hes-btn:focus-visible{outline:3px solid #fde68a;outline-offset:2px}' +
+      '.hes-pill .hes-btn svg{display:block;width:16px;height:16px;fill:currentColor}' +
+      '.hes-pill .hes-x{background:rgba(255,255,255,.25);color:#fff;width:28px;height:28px}' +
       '@media (prefers-reduced-motion:reduce){.hes-pill{transition:none}.hes-eq i{animation:none;height:60%}}';
     document.head.appendChild(st);
   }
