@@ -1383,9 +1383,66 @@
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
   }
 
+  /* ── توقف حرکت‌های بی‌پایانِ بیرون از دید ─────────────────────────
+     انیمیشن‌های تزئینیِ بی‌پایان (ستاره‌ها، ابرها، پرچم‌ها، دانهٔ فیلم و …)
+     حتی وقتی دیده نمی‌شوند مرورگر را وادار به بازترسیم هر فریم می‌کنند و
+     اسکرول را روی گوشی‌های معمولی کُند می‌کنند. هر «محدوده» (بیرونی‌ترین
+     svg یا خودِ عنصر HTML) که از دید خارج شود، فقط انیمیشن‌های بی‌پایانش
+     مکث می‌کنند و با برگشتن به دید از همان‌جا ادامه می‌دهند؛ ظاهر صفحه
+     تغییری نمی‌کند و انیمیشن‌های یک‌باره (ورود، بازخورد) دست نمی‌خورند. */
+  function pauseOffscreenMotion() {
+    if (!global.IntersectionObserver || !document.getAnimations) return;
+    var scopes = new Map();   // محدوده ← { visible, paused: [] }
+    function scopeOf(el) {
+      var s = el;
+      while (s && s.ownerSVGElement) s = s.ownerSVGElement;
+      return s || el;
+    }
+    function loops(scope) {
+      return scope.getAnimations({ subtree: true }).filter(function (a) {
+        var t = a.effect && a.effect.getTiming && a.effect.getTiming();
+        return t && t.iterations === Infinity && a.playState === 'running';
+      });
+    }
+    function pause(scope, st) {
+      loops(scope).forEach(function (a) { a.pause(); st.paused.push(a); });
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var st = scopes.get(en.target);
+        if (!st) return;
+        st.visible = en.isIntersecting;
+        if (st.visible) {
+          st.paused.forEach(function (a) { if (a.playState === 'paused') a.play(); });
+          st.paused = [];
+        } else {
+          pause(en.target, st);
+        }
+      });
+    }, { rootMargin: '120px 0px' });
+    function scan() {
+      if (document.hidden) return;
+      document.getAnimations().forEach(function (a) {
+        var t = a.effect && a.effect.getTiming && a.effect.getTiming();
+        var el = a.effect && a.effect.target;
+        if (!el || !t || t.iterations !== Infinity) return;
+        var scope = scopeOf(el);
+        var st = scopes.get(scope);
+        if (!st) { scopes.set(scope, { visible: true, paused: [] }); io.observe(scope); }
+        else if (!st.visible && a.playState === 'running') { a.pause(); st.paused.push(a); }
+      });
+      scopes.forEach(function (st, scope) {
+        if (!scope.isConnected) { io.unobserve(scope); scopes.delete(scope); }
+      });
+    }
+    scan();
+    setInterval(scan, 2000);
+  }
+
   function init() {
     applyPrefs();
     getLiveRegion();          // ناحیهٔ اعلان باید پیش از بازرسی وجود داشته باشد
+    try { pauseOffscreenMotion(); } catch (e) {}
     run(false);
     buildToolbar();
     keyboardShortcuts();

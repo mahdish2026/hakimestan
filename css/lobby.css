@@ -1390,3 +1390,25 @@ body[data-theme="kashi"] textarea{color-scheme:light !important}
    فاصلهٔ بالای قاب hero از ارتفاع واقعی هدر (--site-header-h که اسکریپت صفحه می‌سنجد) پیروی می‌کند تا هدر لبهٔ قاب را نپوشاند. */
 @media(max-width:900px){.hero{padding-top:calc(var(--site-header-h,112px) + 12px)}:target{scroll-margin-top:calc(var(--site-header-h,112px) + 10px)}}
 @media(max-width:550px){.hero-stats li{flex-direction:column;gap:2px}.hero-actions .btn{height:auto;min-height:46px;padding:9px 10px;white-space:normal;text-align:center;line-height:1.45;overflow-wrap:anywhere}.hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-actions svg{flex-shrink:0}}
+
+/* ── صیقل ۱۴۰۵: کارت شاخص با تصویر واقعی بازی، کارت‌های فشرده‌تر موبایل، نقش زمینهٔ آرام‌تر ── */
+.b-feature .feature-visual.has-art{place-items:stretch;background:#2a1d10}
+.b-feature .feature-visual.has-art::before{display:none}
+.feature-visual.has-art .feature-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 42%;transition:transform .8s var(--ease)}
+.feature-visual.has-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,14,6,.42),rgba(20,14,6,0) 46%);pointer-events:none}
+.b-feature:hover .feature-art,.b-feature:focus-visible .feature-art{transform:scale(1.04)}
+html.hk-reduce-motion .feature-visual.has-art .feature-art{transition:none;transform:none}
+@media (prefers-reduced-motion:reduce){.feature-visual.has-art .feature-art{transition:none;transform:none}}
+/* نقش اسلیمیِ تم کاشی پشت متن‌ها کمی آرام‌تر؛ لایهٔ ثابت است و هزینهٔ اسکرول ندارد */
+@media(max-width:900px){.feature-visual.has-art{border-radius:14px;overflow:hidden}}
+body[data-theme="kashi"] .bg::after{content:"";position:absolute;inset:0;background:rgba(251,248,241,.38)}
+/* موبایل: آیکون کنار عنوان؛ همان محتوا با ارتفاع کمتر و اسکرول کوتاه‌تر */
+@media(max-width:550px){
+  .bento-card:not(.b-feature){display:grid;grid-template-columns:46px minmax(0,1fr) auto;grid-template-areas:"icon title cta" "icon desc desc" "tags tags tags";column-gap:12px;align-items:start;min-height:0;padding:14px}
+  .bento-card:not(.b-feature) .card-top{display:contents}
+  .bento-card:not(.b-feature) .card-icon{grid-area:icon}
+  .bento-card:not(.b-feature) .card-cta{grid-area:cta;align-self:center}
+  .bento-card:not(.b-feature) .card-title{grid-area:title;margin-top:0;align-self:center}
+  .bento-card:not(.b-feature) .card-desc{grid-area:desc;margin-top:2px}
+  .bento-card:not(.b-feature) .card-tags{grid-area:tags;margin-top:10px}
+}
