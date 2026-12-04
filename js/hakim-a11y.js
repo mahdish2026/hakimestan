@@ -1198,6 +1198,27 @@
       resizeTimer = setTimeout(positionToolbar, 40);
     });
 
+    /* کنار رفتن هنگام خواندن: با اسکرول رو به پایین، دکمه به لبهٔ صفحه
+       می‌خزد (نواری باریک پیدا می‌ماند) تا روی متن و دکمه‌های صفحه نیفتد؛
+       با اسکرول رو به بالا یا ۹۰۰ میلی‌ثانیه پس از ایستادن برمی‌گردد.
+       وقتی منو باز است یا فوکوس کیبورد روی آن است، هرگز کنار نمی‌رود. */
+    var lastY = window.scrollY || 0, tuckTimer = null, tuckRaf = 0;
+    function untuck() { bar.classList.remove('is-tucked'); }
+    window.addEventListener('scroll', function () {
+      if (tuckRaf) return;
+      tuckRaf = requestAnimationFrame(function () {
+        tuckRaf = 0;
+        var y = window.scrollY || 0, dy = y - lastY;
+        lastY = y;
+        if (bar.classList.contains('open') || bar.contains(document.activeElement)) { untuck(); return; }
+        if (dy > 4 && y > 160) bar.classList.add('is-tucked');
+        else if (dy < -4) untuck();
+        clearTimeout(tuckTimer);
+        tuckTimer = setTimeout(untuck, 900);
+      });
+    }, { passive: true });
+    bar.addEventListener('focusin', untuck);
+
     /* پیام‌رسان: با ورود به صفحهٔ چت، انتخاب گفتگو، باز/بسته شدن نوارهای
        ریپلای و ویرایش یا پنل‌ها، ارتفاع کادر ارسال عوض می‌شود؛
        در آن لحظه‌ها هم دکمه باید دوباره جای‌گذاری شود.
@@ -1392,20 +1413,15 @@
      تغییری نمی‌کند و انیمیشن‌های یک‌باره (ورود، بازخورد) دست نمی‌خورند. */
   function pauseOffscreenMotion() {
     if (!global.IntersectionObserver || !document.getAnimations) return;
-    var scopes = new Map();   // محدوده ← { visible, paused: [] }
+    var scopes = new Map();   // محدوده ← { visible, anims: Set, paused: [] }
     function scopeOf(el) {
       var s = el;
       while (s && s.ownerSVGElement) s = s.ownerSVGElement;
       return s || el;
     }
-    function loops(scope) {
-      return scope.getAnimations({ subtree: true }).filter(function (a) {
-        var t = a.effect && a.effect.getTiming && a.effect.getTiming();
-        return t && t.iterations === Infinity && a.playState === 'running';
-      });
-    }
-    function pause(scope, st) {
-      loops(scope).forEach(function (a) { a.pause(); st.paused.push(a); });
+    function isLoop(a) {
+      var t = a.effect && a.effect.getTiming && a.effect.getTiming();
+      return !!(t && t.iterations === Infinity);
     }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -1416,27 +1432,37 @@
           st.paused.forEach(function (a) { if (a.playState === 'paused') a.play(); });
           st.paused = [];
         } else {
-          pause(en.target, st);
+          st.anims.forEach(function (a) {
+            if (a.playState === 'running') { a.pause(); st.paused.push(a); }
+            else if (a.playState === 'idle') st.anims.delete(a);   // انیمیشن حذف‌شده
+          });
         }
       });
     }, { rootMargin: '120px 0px' });
-    function scan() {
-      if (document.hidden) return;
-      document.getAnimations().forEach(function (a) {
-        var t = a.effect && a.effect.getTiming && a.effect.getTiming();
-        var el = a.effect && a.effect.target;
-        if (!el || !t || t.iterations !== Infinity) return;
-        var scope = scopeOf(el);
-        var st = scopes.get(scope);
-        if (!st) { scopes.set(scope, { visible: true, paused: [] }); io.observe(scope); }
-        else if (!st.visible && a.playState === 'running') { a.pause(); st.paused.push(a); }
-      });
+    function track(a) {
+      var el = a.effect && a.effect.target;
+      if (!el || !isLoop(a)) return;
+      var scope = scopeOf(el);
+      var st = scopes.get(scope);
+      if (!st) { st = { visible: true, anims: new Set(), paused: [] }; scopes.set(scope, st); io.observe(scope); }
+      st.anims.add(a);
+      if (!st.visible && a.playState === 'running') { a.pause(); st.paused.push(a); }
+    }
+    // یک بار همهٔ انیمیشن‌های موجود؛ پس از آن فقط انیمیشن‌های تازه (رویداد animationstart)
+    document.getAnimations().forEach(track);
+    /* getAnimations محاسبهٔ سبک را اجباری می‌کند؛ پس رویدادها جمع می‌شوند و
+       پس از آرام شدن صفحه یک بار (نه به ازای هر رویداد) بررسی می‌شوند. */
+    var batch = null;
+    document.addEventListener('animationstart', function () {
+      if (batch) return;
+      batch = setTimeout(function () { batch = null; document.getAnimations().forEach(track); }, 400);
+    }, true);
+    // پاک‌سازی محدوده‌هایی که از صفحه حذف شده‌اند (کم‌هزینه، هر ۱۵ ثانیه)
+    setInterval(function () {
       scopes.forEach(function (st, scope) {
         if (!scope.isConnected) { io.unobserve(scope); scopes.delete(scope); }
       });
-    }
-    scan();
-    setInterval(scan, 2000);
+    }, 15000);
   }
 
   function init() {

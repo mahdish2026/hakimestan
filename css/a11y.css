@@ -446,3 +446,10 @@ html {
     display: none !important;
   }
 }
+
+/* کنار رفتن دکمهٔ ♿ هنگام اسکرول رو به پایین (js/hakim-a11y.js) — نواری باریک پیدا می‌ماند */
+#a11y-toolbar { transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.28s ease; }
+#a11y-toolbar.is-tucked { transform: translateX(34px); opacity: 0.6; }
+[dir='rtl'] #a11y-toolbar.is-tucked { transform: translateX(-34px); }
+html.hk-reduce-motion #a11y-toolbar { transition-duration: 0.01ms; }
+@media (prefers-reduced-motion: reduce) { #a11y-toolbar { transition-duration: 0.01ms; } }

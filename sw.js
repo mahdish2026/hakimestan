@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.227';
+const VERSION = 'hakim-v1.5.228';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -64,7 +64,7 @@ const SHELL_ASSETS = [
   './css/azmoon-fonts.css',
   './css/a11y.css',
   './css/folio.css',
-  './css/lobby.css?v=1405-09-polish',
+  './css/lobby.css?v=1405-09-polish2',
   './css/hakim-ui.css?v=1405-08-kashi-light',
   './js/hakim-a11y.js',
   './js/hakim-companion.js',
@@ -422,6 +422,7 @@ const EXTRACTED_IMAGES = [
   './assets/img/games-kohan-diyar-art-3.png',
   './assets/img/games-kohan-diyar-art-4.png',
   './assets/img/kohan-hero.webp',
+  './assets/img/azmoon-desk.webp',
   './assets/img/kohan-cmd-abumuslim.webp',
   './assets/img/kohan-cmd-nizam.webp',
   './assets/img/kohan-cmd-yaghub.webp',
