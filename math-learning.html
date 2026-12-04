@@ -173,6 +173,22 @@ body {
 .measurement-card { --chalk:#0b6460; --pastel:#93e5db; }
 .stats-card { --chalk:#51389e; --pastel:#d5c4ff; }
 .adad-card { --chalk:#1d4fa8; --pastel:#b9d3ff; }
+/* پیشرفت هر بازی از ذخیرهٔ همین دستگاه (هم‌شکل مدرسهٔ فارسی و مطالعات) */
+.atlas-total { grid-column:1 / -1; margin:10px 0 0; color:#ffe2a1; font-weight:700; font-size:.9rem; }
+.atlas-total[hidden] { display:none; }
+.trip-progress { flex-basis:100%; display:flex; align-items:center; gap:10px; margin:4px 0 6px; font-size:.8rem; font-weight:700; color:var(--muted); }
+.tp-bar { position:relative; flex:0 0 30%; height:10px; border-radius:99px; overflow:hidden;
+  background:color-mix(in srgb,var(--pastel) 22%,var(--surface)); border:1px solid color-mix(in srgb,var(--chalk) 28%,var(--surface)); }
+.tp-bar i { position:absolute; inset:0 0 0 auto; width:0; border-radius:inherit;
+  background:linear-gradient(270deg,var(--chalk),color-mix(in srgb,var(--chalk) 50%,var(--pastel)));
+  transition:width 1s cubic-bezier(.2,.8,.2,1) .35s; }
+.tp-bar i::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,#ffffff70 50%,transparent 70%); transform:translateX(120%); }
+.trip-progress.is-done .tp-txt { color:var(--lesson-ink); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt { color:var(--ink); }
+@media (prefers-reduced-motion:no-preference) {
+  .tp-bar i::after { animation:tp-shine 2.8s 1.4s ease-in-out infinite; }
+  @keyframes tp-shine { 0% { transform:translateX(120%); } 45%,100% { transform:translateX(-120%); } }
+}
 .game-card {
   position:relative; overflow:hidden; --lesson-ink:var(--chalk);
   background:radial-gradient(ellipse at 5% 0%,color-mix(in srgb,var(--pastel) 23%,transparent),transparent 65%),var(--surface);
@@ -679,6 +695,7 @@ body[data-theme="kashi"] .tag.educational{
         <span class="board-label"><svg class="class-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-4v-3a5 5 0 0 0-10 0v3zm5 2a2 2 0 0 0 4 0M12 3V1M3 6l-2-2m20 2 2-2"/></svg> زنگ بازی · پایهٔ پنجم</span>
         <h1 class="page-title"><span class="board-title-ink">مدرسه ریاضی</span></h1>
         <p class="page-subtitle">زنگ ریاضی است! از میان ده بازی و هر هفت فصل کتاب پنجم، درس امروزت را انتخاب کن.</p>
+        <p class="atlas-total" id="atlasTotal" hidden></p>
         <svg class="board-axis" viewBox="0 0 182 25" fill="none" aria-hidden="true" focusable="false">
           <path d="M5 17h170l-5-3m5 3-5 3M13 13v8m32-8v8m32-8v8m32-8v8m32-8v8" stroke="#a5daca" stroke-width="1.5" stroke-linecap="round"/>
           <path d="M13 14q16-21 32 0m0 0q16-21 32 0m0 0q16-21 32 0" stroke="#ffda84" stroke-dasharray="3 2"/><circle cx="109" cy="17" r="3" fill="#ffda84"/>
@@ -731,7 +748,7 @@ body[data-theme="kashi"] .tag.educational{
     <main class="games-grid has-heading" id="main" aria-labelledby="lessonList">
     <div class="lesson-heading" id="lessonList"><span class="class-register" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="m5 8 4 1m6 0 4-1m-14 4 4 1m6 0 4-1"/></svg></span>کلاس امروزت را انتخاب کن</div>
       <!-- Game 0: عددستان — جدول ارزش مکانی و معرفی میلیارد (فصل اول) -->
-      <a href="games/math-adad.html" class="game-card adad-card" data-game="math-adad" aria-label="ورود به عددستان؛ جدول ارزش مکانی، ماشین ضرب در ده و معرفی میلیارد در ده ایستگاه">
+      <a href="games/math-adad.html" class="game-card adad-card" data-prog="adad" data-game="math-adad" aria-label="ورود به عددستان؛ جدول ارزش مکانی، ماشین ضرب در ده و معرفی میلیارد در ده ایستگاه">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="22" height="22" rx="4"/><rect x="29" y="12" width="22" height="22" rx="4"/><rect x="54" y="12" width="22" height="22" rx="4"/><path d="M4 7h72" stroke-dasharray="2 4"/><path d="M10 40h60" /><path d="m64 36 6 4-6 4"/></svg></div><span class="lesson-stamp" aria-hidden="true">۱٬۰۰۰٬۰۰۰٬۰۰۰</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -748,14 +765,15 @@ body[data-theme="kashi"] .tag.educational{
         </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">ارزش مکانی</span><span class="topic">میلیارد</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ جدول ارزش مکانی منتظر توست!</span></div>
           <span class="tag">۱۰ ایستگاه، ۵۹ تمرین</span>
         </div>
-        <span class="card-cta">ورود به عددستان <span class="arrow" aria-hidden="true">←</span>
+        <span class="card-cta"><span class="cta-text">ورود به عددستان</span> <span class="arrow" aria-hidden="true">←</span>
         </span>
       </a>
 
       <!-- Game 1: تقسیم چکشی -->
-      <a href="games/math-learning-1.html" class="game-card division-card">
+      <a href="games/math-learning-1.html" class="game-card division-card" data-prog="learning-1">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h25m9 0h25" stroke-dasharray="3 4"/><g fill="currentColor" stroke="none"><circle cx="15" cy="16" r="2.5"/><circle cx="15" cy="30" r="2.5"/><circle cx="26" cy="16" r="2.5"/><circle cx="26" cy="30" r="2.5"/><circle cx="49" cy="16" r="2.5"/><circle cx="49" cy="30" r="2.5"/><circle cx="60" cy="16" r="2.5"/><circle cx="60" cy="30" r="2.5"/></g><rect x="7" y="8" width="27" height="30" rx="5"/><rect x="41" y="8" width="27" height="30" rx="5"/></svg></div><span class="lesson-stamp" aria-hidden="true">۸ ÷ ۲</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -770,14 +788,15 @@ body[data-theme="kashi"] .tag.educational{
         </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">تقسیم</span><span class="topic">باقی‌مانده</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ چکش تقسیم منتظر توست!</span></div>
           <span class="tag">✨ ۵ مرحله</span>
         </div>
-        <span class="card-cta">ورود به تقسیم چکشی <span class="arrow" aria-hidden="true">←</span>
+        <span class="card-cta"><span class="cta-text">ورود به تقسیم چکشی</span> <span class="arrow" aria-hidden="true">←</span>
         </span>
       </a>
 
       <!-- Game 2: مأموریت زمان -->
-      <a href="games/math-time-mission.html" class="game-card time-card">
+      <a href="games/math-time-mission.html" class="game-card time-card" data-prog="time-mission">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="23" r="18"/><path d="M40 8v3m15 12h-3m-12 15v-3m-15-12h3M40 23l2-9m-2 9v12"/><circle cx="40" cy="23" r="2" fill="currentColor"/></svg></div><span class="lesson-stamp" aria-hidden="true">۱۲:۳۰</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -792,14 +811,15 @@ body[data-theme="kashi"] .tag.educational{
         </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">ساعت</span><span class="topic">گذر زمان</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ ساعت‌های رصدخانه منتظر تواند!</span></div>
           <span class="tag">⏱️ ۸ مرحله</span>
         </div>
-        <span class="card-cta">ورود به مأموریت زمان <span class="arrow" aria-hidden="true">←</span>
+        <span class="card-cta"><span class="cta-text">ورود به مأموریت زمان</span> <span class="arrow" aria-hidden="true">←</span>
         </span>
       </a>
 
       <!-- Game 3: الگوستان -->
-      <a href="games/math-olgoha.html" class="game-card pattern-card">
+      <a href="games/math-olgoha.html" class="game-card pattern-card" data-prog="olgoha">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 34 10-18 10 18zm25 0 10-18 10 18zm0-15L39 2l10 17zm24 15 10-18 10 18z"/><path d="M52 10h22" stroke-dasharray="2 4"/></svg></div><span class="lesson-stamp" aria-hidden="true">۲، ۴، ۶</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -814,14 +834,15 @@ body[data-theme="kashi"] .tag.educational{
         </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">الگوی عددی</span><span class="topic">الگوی شکلی</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ اولین الگو منتظر توست!</span></div>
           <span class="tag">✨ ۵ سرزمین</span>
         </div>
-        <span class="card-cta">ورود به الگوستان <span class="arrow" aria-hidden="true">←</span>
+        <span class="card-cta"><span class="cta-text">ورود به الگوستان</span> <span class="arrow" aria-hidden="true">←</span>
         </span>
       </a>
 
       <!-- Game 4: کسرستان — کارت با هویت رنگی کسرستان -->
-      <a href="games/math-fasl2.html" class="game-card kasrestan-card" data-game="math-fasl2" aria-label="ورود به کسرستان؛ کسر‌ها و چهار عمل در شش جزیره و ۵۸ فعالیت">
+      <a href="games/math-fasl2.html" class="game-card kasrestan-card" data-prog="fasl2" data-game="math-fasl2" aria-label="ورود به کسرستان؛ کسر‌ها و چهار عمل در شش جزیره و ۵۸ فعالیت">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="23" r="18"/><path d="M40 5a18 18 0 1 0 18 18H40Z" fill="currentColor" opacity=".3"/><path d="M22 23h36M40 5v36"/></svg></div><span class="lesson-stamp" aria-hidden="true">¾</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -837,14 +858,15 @@ body[data-theme="kashi"] .tag.educational{
         </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">کسر</span><span class="topic">عدد مخلوط</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ قایق‌های کسرستان منتظر تواند!</span></div>
           <span class="tag ks">✨ ۶ جزیره · ۵۸ فعالیت</span>
           <span class="tag ks">🔗 پنل معلم</span>
         </div>
-        <span class="card-cta">ورود به کسرستان <span class="arrow" aria-hidden="true">←</span>
+        <span class="card-cta"><span class="cta-text">ورود به کسرستان</span> <span class="arrow" aria-hidden="true">←</span>
         </span>
       </a>
       <!-- Game 5: نسبتستان — کارت اختصاصی نسبت، تناسب و درصد -->
-      <a href="games/math-nesbat.html" class="game-card nesbat-card" data-game="math-nesbat" aria-label="ورود به نسبتستان؛ نسبت، تناسب و درصد در پنج سرزمین">
+      <a href="games/math-nesbat.html" class="game-card nesbat-card" data-prog="nesbat" data-game="math-nesbat" aria-label="ورود به نسبتستان؛ نسبت، تناسب و درصد در پنج سرزمین">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="15" width="68" height="16" rx="3"/><path d="M7 17h15v12H7z" fill="currentColor" opacity=".5"/><path d="M22 15v16m17-16v16m17-16v16"/></svg></div><span class="lesson-stamp" aria-hidden="true">۲۵٪</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -860,44 +882,49 @@ body[data-theme="kashi"] .tag.educational{
         </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">تناسب</span><span class="topic">درصد</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ اولین سرزمین منتظر توست!</span></div>
           <span class="tag ns">✨ ۵ سرزمین · ۶۷ فعالیت</span>
           <span class="tag ns">🔗 پنل معلم</span>
         </div>
-        <span class="card-cta">ورود به نسبتستان <span class="arrow" aria-hidden="true">←</span>
+        <span class="card-cta"><span class="cta-text">ورود به نسبتستان</span> <span class="arrow" aria-hidden="true">←</span>
         </span>
       </a>
       <!-- Game 6: نقشستان -->
-      <a href="games/math-geometry.html" class="game-card geometry-card" data-game="math-geometry" aria-label="ورود به نقشستان؛ تقارن و چندضلعی‌ها در دوازده ایستگاه">
+      <a href="games/math-geometry.html" class="game-card geometry-card" data-prog="geometry" data-game="math-geometry" aria-label="ورود به نقشستان؛ تقارن و چندضلعی‌ها در دوازده ایستگاه">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 35 26-28 26 28z"/><path d="M40 3v39" stroke-dasharray="3 3"/><path d="M40 29h6v6"/></svg></div><span class="lesson-stamp" aria-hidden="true">۹۰°</span><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m24 5 6 13 13 6-13 6-6 13-6-13-13-6 13-6Z"/><path d="M24 5v38M5 24h38"/></svg></div>
           <div class="card-info"><h2 class="card-name">نقشستان</h2><p class="card-desc">تقارن، زاویه و چندضلعی‌ها را با ساختن یاد بگیر؛ نقطه‌ها را قرینه کن، نیمساز بساز و راز قطرها را کشف کن. همراه حکیم، تمرین‌ها را انجام بده و گواهیِ فهرست‌دار پیشرفتت را بگیر.</p></div>
         </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">تقارن</span><span class="topic">چندضلعی</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ آینهٔ تقارن منتظر توست!</span></div>
           <span class="tag">✨ ۱۲ ایستگاه · ۴۸ تمرین</span><span class="tag">🔗 پنل معلم</span></div>
-        <span class="card-cta">ورود به نقشستان <span class="arrow" aria-hidden="true">←</span></span>
+        <span class="card-cta"><span class="cta-text">ورود به نقشستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
-      <a href="games/math-decimals.html" class="game-card decimals-card" data-game="math-decimals" aria-label="ورود به ممیزستان؛ عددهای اعشاری ریاضی پنجم">
+      <a href="games/math-decimals.html" class="game-card decimals-card" data-prog="decimals" data-game="math-decimals" aria-label="ورود به ممیزستان؛ عددهای اعشاری ریاضی پنجم">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28h70m-4-4 4 4-4 4M7 22v12m6-9v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-9v12"/><circle cx="49" cy="28" r="4" fill="currentColor"/><path d="M49 11v9"/></svg></div><span class="lesson-stamp" aria-hidden="true">۰٫۷</span><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="6"/><path d="M18 8v32M30 8v32M6 24h36"/></svg></div><div class="card-info"><h2 class="card-name">ممیزستان</h2><p class="card-desc">بین صفر و یک چه عددهایی پنهان شده‌اند؟ با دهم‌ها و صدم‌ها عدد بساز، جایش را روی محور پیدا کن و با شکل‌ها نشان بده وقتی دو عدد اعشاری را جمع می‌کنی چه اتفاقی می‌افتد.</p></div></div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">اعشار</span><span class="topic">محور اعداد</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ اولین ممیز منتظر توست!</span></div>
           <span class="tag">۱۱ ایستگاه · ۷۶ تمرین</span><span class="tag">🔗 پنل معلم</span></div>
-        <span class="card-cta">ورود به ممیزستان <span class="arrow" aria-hidden="true">←</span></span>
+        <span class="card-cta"><span class="cta-text">ورود به ممیزستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
       <!-- Game 8: پیمانه‌ستان — فصل ششم (اندازه‌گیری: مساحت، محیط دایره، حجم و گنجایش) -->
-      <a href="games/math-measurement.html" class="game-card measurement-card" data-game="math-measurement" aria-label="ورود به پیمانه‌ستان؛ مساحت، محیط دایره، حجم و گنجایش ریاضی پنجم">
+      <a href="games/math-measurement.html" class="game-card measurement-card" data-prog="measurement" data-game="math-measurement" aria-label="ورود به پیمانه‌ستان؛ مساحت، محیط دایره، حجم و گنجایش ریاضی پنجم">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="24,8 42,23 24,38 6,23"/><rect x="49" y="10" width="22" height="28" rx="3"/><path d="M49 24h22"/><path d="M53 17h6M53 31h6"/></svg></div><span class="lesson-stamp" aria-hidden="true">۱ L</span><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><polygon points="24,6 40,20 24,34 8,20"/><path d="M14 38h20M18 43h12"/></svg></div><div class="card-info"><h2 class="card-name">پیمانه‌ستان</h2><p class="card-desc">مساحت لوزی و ذوزنقه را با برش و چسباندن شکل‌ها کشف کن، محیط دایره را با عدد پی اندازه بگیر و در کارگاه سه‌بعدی حجم مکعب‌مستطیل و گنجایش لیتر و سی‌سی را بساز.</p></div></div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">مساحت و حجم</span><span class="topic">گنجایش</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ خط‌کش و پیمانه منتظر تواند!</span></div>
           <span class="tag">✨ ۱۰ ایستگاه · ۵۰ تمرین</span><span class="tag">🔗 پنل معلم</span></div>
-        <span class="card-cta">ورود به پیمانه‌ستان <span class="arrow" aria-hidden="true">←</span></span>
+        <span class="card-cta"><span class="cta-text">ورود به پیمانه‌ستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
       <!-- Game 9: آمارستان — فصل هفتم (آمار، نمودار خط شکسته، میانگین و احتمال) -->
-      <a href="games/math-stats.html" class="game-card stats-card" data-game="math-stats" aria-label="ورود به آمارستان؛ نمودار خط شکسته، میانگین و احتمال ریاضی پنجم">
+      <a href="games/math-stats.html" class="game-card stats-card" data-prog="stats" data-game="math-stats" aria-label="ورود به آمارستان؛ نمودار خط شکسته، میانگین و احتمال ریاضی پنجم">
         <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38V10M10 38h60"/><polyline points="16,32 30,20 44,20 62,11"/><circle cx="16" cy="32" r="2.5" fill="currentColor"/><circle cx="30" cy="20" r="2.5" fill="currentColor"/><circle cx="44" cy="20" r="2.5" fill="currentColor"/><circle cx="62" cy="11" r="2.5" fill="currentColor"/></svg></div><span class="lesson-stamp" aria-hidden="true">میانگین</span><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40V10M8 40h32"/><polyline points="14,32 23,21 31,25 39,13"/><circle cx="39" cy="13" r="3"/></svg></div><div class="card-info"><h2 class="card-name">آمارستان</h2><p class="card-desc">جدول داده‌ها و نمودار خط شکسته را گام‌به‌گام رسم کن، برج‌های نابرابر را هم‌قد کن تا راز میانگین را بیابی و با چرخندهٔ شانس و دو تاس احتمال را آزمایش کن.</p></div></div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">میانگین</span><span class="topic">نمودار و احتمال</span></div>
+          <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ اولین نمودار منتظر توست!</span></div>
           <span class="tag">✨ ۹ ایستگاه · ۴۵ تمرین</span><span class="tag">🔗 پنل معلم</span></div>
-        <span class="card-cta">ورود به آمارستان <span class="arrow" aria-hidden="true">←</span></span>
+        <span class="card-cta"><span class="cta-text">ورود به آمارستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
     </main>
 
@@ -975,6 +1002,139 @@ body[data-theme="kashi"] .tag.educational{
 })();
 </script>
 <script src="hakim-core.js"></script>
+<script>
+/* ── مدرسهٔ ریاضی: پیشرفت هر بازی از ذخیرهٔ همین دستگاه ──
+   فقط می‌خواند؛ چیزی نوشته یا فرستاده نمی‌شود. بازی‌هایی که برای هر نام جدا ذخیره می‌کنند، اول ذخیرهٔ دانش‌آموز فعلی را می‌خوانند.
+   عددستان ۱۰ ایستگاه (۳ تمرین + بازی) · تقسیم چکشی ۵ مرحله · مأموریت زمان ۸ مرحله · الگوستان ۵ سرزمین/۳۹ پرسش · کسرستان ۶ جزیره
+   نسبتستان ۵ سرزمین/۶۷ پرسش · نقشستان ۱۲×۴ · ممیزستان ۷۶ تمرین · پیمانه‌ستان ۱۰×۵ · آمارستان ۹×۵ */
+(function () {
+  'use strict';
+  var FA = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); }
+  function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function obj(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+  function read(key) { try { var v = JSON.parse(raw(key) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : null; } catch (e) { return null; } }
+  function str(key) { try { var v = JSON.parse(raw(key) || 'null'); return typeof v === 'string' ? v : ''; } catch (e) { return ''; } }
+  function list(v, n) { var out = []; for (var i = 0; i < n; i++) out.push(Array.isArray(v) ? v[i] : 0); return out; }
+  function stars3(v) { return Math.max(0, Math.min(3, Math.floor(Number(v) || 0))); }
+  function student() { try { return window.HakimStudent ? String(HakimStudent.get() || '') : ''; } catch (e) { return ''; } }
+  // per-name saves: the current student first, otherwise the furthest save on this device
+  function profile(keyOf, names, prefix, score) {
+    for (var i = 0; i < names.length; i++) if (String(names[i] || '').trim()) { var p = read(keyOf(names[i])); if (p) return p; }
+    var best = {}, top = 0;
+    try {
+      for (var j = 0; j < localStorage.length; j++) {
+        var k = localStorage.key(j), q = k && k.indexOf(prefix) === 0 ? read(k) : null;
+        if (q && score(q) > top) { top = score(q); best = q; }
+      }
+    } catch (e) {}
+    return best;
+  }
+  // solved tasks per station; task ids start with the station prefix («pv-num-1», «tr2»)
+  function tally(done, flag) {
+    var d = obj(done), c = {};
+    for (var id in d) if (obj(d[id])[flag] === true) { var m = /^[a-z]+/.exec(id); if (m) c[m[0]] = (c[m[0]] || 0) + 1; }
+    return c;
+  }
+  function solvedCount(done, flag) { var c = tally(done, flag), n = 0; for (var k in c) n += c[k]; return n; }
+  function stations(done, flag, prefixes, per) {
+    var c = tally(done, flag), solved = 0, full = 0, all = prefixes.length, total = all * per;
+    prefixes.forEach(function (p) { var n = Math.min(per, c[p] || 0); solved += n; if (n === per) full++; });
+    return { pct: solved / total, label: full === all ? 'همهٔ ' + fa(all) + ' ایستگاه، ' + fa(total) + ' تمرین'
+      : solved ? fa(full) + ' از ' + fa(all) + ' ایستگاه کامل، ' + fa(solved) + ' از ' + fa(total) + ' تمرین' : '' };
+  }
+  // question-based lands (الگوستان، نسبتستان): best score per answered question, land index from the key
+  function lands(save, q, landOf, word) {
+    var s = obj(save), best = obj(s.maxByQ), cleared = obj(s.landCleared), per = q.map(function () { return 0; }), answered = 0, full = 0, total = 0;
+    for (var k in best) { var l = landOf(k); if (l >= 0 && l < q.length) per[l]++; }
+    q.forEach(function (n, l) { var a = cleared[l] ? n : Math.min(n, per[l]); answered += a; total += n; if (a === n) full++; });
+    var st = Math.max(0, Math.floor(Number(s.stars) || 0));
+    return { pct: answered / total, label: full === q.length ? 'همهٔ ' + fa(q.length) + ' ' + word + '، ' + fa(st) + ' ستاره'
+      : answered ? fa(full) + ' از ' + fa(q.length) + ' ' + word + '، ' + fa(st) + ' ستاره' : '' };
+  }
+  function steps(done, total, word, stars) {
+    var tail = stars ? '، ' + fa(stars) + ' ستاره' : '';
+    return { pct: done / total, label: done === total ? 'همهٔ ' + fa(total) + ' ' + word + tail : done ? fa(done) + ' از ' + fa(total) + ' ' + word + tail : '' };
+  }
+  var ADAD = [['pv', 'pv-table'], ['tt', 'times-ten'], ['ba', 'bundles-axis'], ['ac', 'add-compare'], ['zr', 'zeros'],
+    ['bl', 'billion'], ['rw', 'read-write'], ['ca', 'compare-axis'], ['rd', 'rounding'], ['pb', 'problems']];
+  var GAMES = {
+    adad: function () {
+      var s = read('hakim.adad.v1') || {}, c = tally(s.done, 'ok'), g = obj(s.games), units = 0, full = 0, st = 0;
+      ADAD.forEach(function (a) {
+        var n = Math.min(3, c[a[0]] || 0), r = obj(g[a[1]]), won = !!r.won;
+        units += n + (won ? 1 : 0); if (n === 3 && won) full++; if (won) st += stars3(r.stars);
+      });
+      return { pct: units / 40, label: full === 10 ? 'همهٔ ۱۰ ایستگاه، ' + fa(st) + ' ستاره' : units ? fa(full) + ' از ۱۰ ایستگاه کامل، ' + fa(st) + ' ستاره' : '' };
+    },
+    'learning-1': function () {
+      var s = read('tagsim-game-v1') || {}, next = Math.floor(Number(s.next) || 1), n = 0, st = 0;
+      list(s.stars, 5).forEach(function (v, i) { var k = stars3(v); st += k; if (k || i < next - 1) n++; });
+      return steps(n, 5, 'مرحله', st);
+    },
+    'time-mission': function () {
+      var me = student(), s = me && read('mission-time-entry-profile-v1:' + encodeURIComponent(me.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase()));
+      s = s || read('mission-time-entry-progress-v1') || read('ma-mission-clock-progress-v2') || {};
+      return steps(list(s.completed, 8).filter(function (v) { return v === true; }).length, 8, 'مرحله', 0);
+    },
+    olgoha: function () {
+      var START = [0, 16, 24, 33, 40];
+      return lands(read('hakimestan_olgo_v1'), [12, 6, 7, 5, 9], function (k) {
+        var i = Number(k), l = -1; if (i >= 0 && i < 51) START.forEach(function (b, j) { if (i >= b) l = j; }); return l;
+      }, 'سرزمین');
+    },
+    fasl2: function () {
+      var P = 'hakim_fasl2_profile_v1_', s = profile(function (n) { return P + encodeURIComponent(String(n).trim().toLocaleLowerCase('fa-IR')); },
+        [student(), raw('hakim_fasl2_active_name_v1')], P, function (p) { return list(p.completed, 6).filter(Boolean).length + 1; });
+      var b = list(s.bestStars, 6), st = 0;
+      b.forEach(function (v) { st += stars3(v); });
+      return steps(list(s.completed, 6).filter(Boolean).length, 6, 'جزیره', st);
+    },
+    nesbat: function () {
+      return lands(read('hakimestan_nesbat_v2'), [12, 18, 12, 11, 14], function (k) { return /^\d+\|/.test(k) ? parseInt(k, 10) : -1; }, 'سرزمین');
+    },
+    geometry: function () {
+      var P = 'hakim.geometry.v1.player.', norm = function (v) { return String(v || '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/\s+/g, ' ').trim().slice(0, 40); };
+      var s = profile(function (n) { return P + norm(n); }, [student(), str('hakim.geometry.v1.last')], P, function (p) { return solvedCount(p.done, 'correct') + 1; });
+      return stations(s.done, 'correct', ['m', 'a', 't', 'c', 'tr', 'b', 'f', 's', 'd', 'bu', 'r', 'z'], 4);
+    },
+    decimals: function () {
+      var P = 'hakim.decimals.v1.player.', norm = function (v) { return String(v || '').replace(/\s+/g, ' ').trim().slice(0, 40); };
+      var s = profile(function (n) { return P + norm(n); }, [student(), str('hakim.decimals.v1.last'), 'کاوشگر مهمان'], P, function (p) { return solvedCount(p.done, 'correct') + 1; });
+      return steps(Math.min(76, solvedCount(s.done, 'correct')), 76, 'تمرین', 0);
+    },
+    measurement: function () {
+      return stations(obj(read('hakim.measurement.v1')).done, 'ok', ['rh', 'tr', 'ca', 'ci', 'cp', 'uc', 'pv', 'cv', 'cu', 'mm'], 5);
+    },
+    stats: function () {
+      return stations(obj(read('hakim.stats.v1')).done, 'ok', ['dt', 'bp', 'bl', 'cc', 'mv', 'mf', 'mmn', 'ps', 'fg'], 5);
+    }
+  };
+  var sum = 0, count = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('.game-card[data-prog]'), function (card) {
+    var fn = GAMES[card.getAttribute('data-prog')], box = card.querySelector('.trip-progress');
+    if (!fn || !box) return;
+    var p; try { p = fn(); } catch (e) { p = { pct: 0, label: '' }; }
+    p.pct = Math.max(0, Math.min(1, Number(p.pct) || 0));
+    var bar = box.querySelector('.tp-bar i'), txt = box.querySelector('.tp-txt'), name = card.querySelector('.card-name').textContent;
+    sum += p.pct; count++;
+    if (p.label) {
+      txt.textContent = p.label;
+      var base = card.getAttribute('aria-label') || ('ورود به ' + name + '؛ ' + card.querySelector('.card-desc').textContent.trim());
+      card.setAttribute('aria-label', base + ' — ' + p.label);
+      var cta = card.querySelector('.cta-text');
+      if (cta && p.pct < 1) cta.textContent = 'ادامه در ' + name;
+    }
+    box.classList.toggle('is-done', p.pct >= 1);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (bar) bar.style.width = Math.round(p.pct * 100) + '%'; }); });
+  });
+  var total = document.getElementById('atlasTotal');
+  if (total && count && sum > 0) {
+    total.textContent = '🧮 تا این‌جا ' + fa(Math.max(1, Math.round(sum / count * 100))) + '٪ از مسیر مدرسهٔ ریاضی را رفته‌ای.';
+    total.hidden = false;
+  }
+})();
+</script>
 <!-- 📊 ردیاب بازدید حکیمستان -->
 <script>
 (function(){
