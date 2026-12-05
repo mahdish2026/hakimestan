@@ -338,7 +338,7 @@
     P(roof, 'M-300 0 L0 -70 L300 0 Z', '#1e88e5', '#0d47a1', 4); T(roof, 0, -24, 'حکومت', { size: 30, fill: '#fff' });
     var ms = [0, 1, 2, 3].map(function (i) { return man(sv, 0, 0, { s: .48, suit: ['#37474f', '#5d4037', '#1565c0', '#00695c'][i], beard: i % 2 === 0, ph: i }); });
     var ppl = [];
-    for (var i = 0; i < 9; i++) ppl.push(i % 3 === 1 ? man(sv, 0, 0, { s: .32, suit: ['#8d6e63', '#7e57c2', '#26a69a'][i % 3], chador: i === 4, ph: i }) : kidK(sv, i, 0, 0, .3));
+    for (var i = 0; i < 9; i++) ppl.push(i % 3 === 1 ? man(sv, 0, 0, { s: .32, suit: ['#8d6e63', '#7e57c2', '#26a69a'][i % 3], ph: i }) : kidK(sv, i, 0, 0, .3));
     var arrs = [0, 1, 2].map(function (i) { return arrow(g, 260 + i * 120, 290, 260 + i * 120, 330, C.blue, { sw: 5 }); });
     var lb = pill(sv, g, 'ادارهٔ امور مردم', { size: 24, stroke: C.blue, fill: C.blueD }), lb2 = pill(sv, g, 'مردم', { size: 24, stroke: C.or, fill: C.orD });
     return function (u, sp) {
@@ -360,9 +360,9 @@
       if (k === 2) { extra = [['school', 'آموزش و پرورش'], ['hospital', 'بهداشت و درمان'], ['job', 'ایجاد شغل'], ['road', 'جادّه'], ['bridge', 'پل']].map(function (q) { var b = G(g); circ(b, 0, 0, 40, '#fff', C.green, 3); ico(b, q[0], 0, -4, .62); var p = pill(sv, b, q[1], { size: 16, stroke: C.green, fill: C.greenD, shadow: false }); tr(p.g, 0, 56); return b; }); }
       var sc = k === 3 ? scales(g) : null, sh = k === 4 ? shield(g, '#283593', 'check') : null, fl = k === 5 ? flag(sv, g, 120, { pole: 170 }) : null, scr = k === 1 ? scroll(g, 180, 160, 'قانون') : null;
       var pen = k === 1 ? G(g) : null; if (pen) { rrect(pen, -5, -40, 10, 54, 4, '#1565c0'); P(pen, 'M-5 14 L0 26 L5 14 Z', '#263238'); }
-      var sol = k === 5 ? [0, 1, 2].map(function (i) { return man(sv, 0, 0, { s: .4, suit: '#558b2f', cap: '#33691e', tie: false, ph: i }); }) : null;
+      var sol = k === 5 ? [0, 1, 2].map(function (i) { return man(sv, 0, 0, { s: .4, suit: '#558b2f', cap: '#33691e', ph: i }); }) : null;
       var ppl = k === 3 ? [kidK(sv, 0, 0, 0, .4), kidK(sv, 2, 0, 0, .4, { flip: true })] : null;
-      var police = k === 4 ? man(sv, 0, 0, { s: .55, suit: '#1a237e', cap: '#1a237e', tie: false }) : null;
+      var police = k === 4 ? man(sv, 0, 0, { s: .55, suit: '#1a237e', cap: '#1a237e' }) : null;
       return function (u, sp) {
         var P2 = clock(u, sp);
         pop(head, 380, 40, seg(u, .05, .4));

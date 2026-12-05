@@ -115,24 +115,19 @@
     rrect(g, -24, 110, 20, 74, 8, o.pants || '#37474f'); rrect(g, 4, 110, 20, 74, 8, o.pants || '#37474f');
     S(g, 'ellipse', { cx: -14, cy: 184, rx: 16, ry: 7, fill: '#212121' }); S(g, 'ellipse', { cx: 14, cy: 184, rx: 16, ry: 7, fill: '#212121' });
     var arm2 = G(g); rrect(arm2, -8, 0, 16, 62, 8, o.suit || '#455a64'); circ(arm2, 0, 64, 9, '#f3c299');
-    if (o.chador) {
-      P(g, 'M-40 120 Q-46 40 -30 10 Q0 -70 30 10 Q46 40 40 120 L42 186 H-42 Z', '#1b1b1b');
-    } else {
-      P(g, 'M-34 30 Q-36 16 -20 14 H20 Q36 16 34 30 L32 118 H-32 Z', o.suit || '#455a64');
-      P(g, 'M-12 14 L0 46 L12 14 Z', '#fff'); if (o.tie !== false) P(g, 'M-4 18 L4 18 L6 44 L0 52 L-6 44 Z', o.tie || '#c62828');
-      if (o.vest) { P(g, 'M-34 30 Q-36 16 -20 14 H20 Q36 16 34 30 L32 118 H-32 Z', 'none', o.vest, 0); P(g, 'M-33 56 H33 M-32 84 H32', 'none', '#ffeb3b', 6); }
-    }
+    /* همهٔ بزرگ‌ترها مرد و بدون کراوات (یقهٔ باز) */
+    P(g, 'M-34 30 Q-36 16 -20 14 H20 Q36 16 34 30 L32 118 H-32 Z', o.suit || '#455a64');
+    P(g, 'M-12 14 L0 34 L12 14 Z', '#fff'); P(g, 'M-12 14 L0 34 L12 14', 'none', 'rgba(0,0,0,.18)', 2);
+    if (o.vest) { P(g, 'M-34 30 Q-36 16 -20 14 H20 Q36 16 34 30 L32 118 H-32 Z', 'none', o.vest, 0); P(g, 'M-33 56 H33 M-32 84 H32', 'none', '#ffeb3b', 6); }
     var head = G(g);
     circ(head, 0, -16, 32, skin);
-    if (o.chador) P(head, 'M-36 -6 Q-40 -58 0 -58 Q40 -58 36 -6 Q30 -44 0 -46 Q-30 -44 -36 -6 Z', '#1b1b1b');
-    else P(head, 'M-32 -18 Q-34 -54 0 -52 Q32 -54 32 -20 Q26 -38 4 -36 Q-14 -42 -32 -18 Z', o.hair || '#3e2723');
+    P(head, 'M-32 -18 Q-34 -54 0 -52 Q32 -54 32 -20 Q26 -38 4 -36 Q-14 -42 -32 -18 Z', o.hair || '#3e2723');
     if (o.beard) P(head, 'M-28 -8 Q-26 22 0 24 Q26 22 28 -8 Q20 8 0 8 Q-20 8 -28 -8 Z', o.hair || '#3e2723');
     if (o.cap) { P(head, 'M-34 -28 Q-30 -62 0 -62 Q30 -62 34 -28 Z', o.cap); P(head, 'M10 -30 H50 Q48 -24 34 -24 H10 Z', o.cap); }
     if (o.glasses) { circ(head, -11, -18, 8, 'none', '#263238', 2.5); circ(head, 11, -18, 8, 'none', '#263238', 2.5); P(head, 'M-3 -18 H3', 'none', '#263238', 2.5); }
     var eyes = [S(head, 'ellipse', { cx: -11, cy: -18, rx: 3.4, ry: 4.4, fill: '#2b1a10' }), S(head, 'ellipse', { cx: 11, cy: -18, rx: 3.4, ry: 4.4, fill: '#2b1a10' })];
     var mouth = P(head, '', 'none', '#7b2a1f', 2.2);
-    var arm = G(g); rrect(arm, -8, 0, 16, 62, 8, o.chador ? '#1b1b1b' : (o.suit || '#455a64')); var hand = G(arm); circ(hand, 0, 64, 9, '#f3c299'); hand.setAttribute('transform', 'translate(0 0)');
-    if (o.chador) { arm2.firstChild.setAttribute('fill', '#1b1b1b'); }
+    var arm = G(g); rrect(arm, -8, 0, 16, 62, 8, o.suit || '#455a64'); var hand = G(arm); circ(hand, 0, 64, 9, '#f3c299'); hand.setAttribute('transform', 'translate(0 0)');
     var ph = o.ph || 0;
     function set(t, p) {
       p = p || {};
@@ -150,7 +145,7 @@
   }
   function kid(sv, x, y, o) { return F.kid(sv, x, y, o); }
   /* بچه‌های رنگی آماده */
-  var KIDS = [{ shirt: '#ef5350' }, { girl: true, shirt: '#26a69a', scarf: '#3949ab' }, { shirt: '#42a5f5', hair: '#212121' }, { girl: true, shirt: '#ffb300', scarf: '#6a1b9a' }, { shirt: '#66bb6a' }, { girl: true, shirt: '#ec407a', scarf: '#283593' }];
+  var KIDS = [{ shirt: '#ef5350' }, { shirt: '#26a69a', hair: '#212121' }, { shirt: '#42a5f5', hair: '#5d4037' }, { shirt: '#ffb300', hair: '#3e2723' }, { shirt: '#66bb6a', hair: '#212121' }, { shirt: '#7e57c2', hair: '#4e342e' }];
   function kidK(sv, i, x, y, s, extra) { var o = {}; for (var k in KIDS[i % KIDS.length]) o[k] = KIDS[i % KIDS.length][k]; o.s = s || .7; o.ph = i * .37; for (var e in extra || {}) o[e] = extra[e]; return F.kid(sv, x, y, o); }
   function tree(g, x, y, s, kind) {
     var t = G(g); rrect(t, -9, -10, 18, 70, 6, '#795548');
@@ -714,7 +709,7 @@
     P(roof, 'M-300 0 L0 -70 L300 0 Z', '#1e88e5', '#0d47a1', 4); T(roof, 0, -24, 'حکومت', { size: 30, fill: '#fff' });
     var ms = [0, 1, 2, 3].map(function (i) { return man(sv, 0, 0, { s: .48, suit: ['#37474f', '#5d4037', '#1565c0', '#00695c'][i], beard: i % 2 === 0, ph: i }); });
     var ppl = [];
-    for (var i = 0; i < 9; i++) ppl.push(i % 3 === 1 ? man(sv, 0, 0, { s: .32, suit: ['#8d6e63', '#7e57c2', '#26a69a'][i % 3], chador: i === 4, ph: i }) : kidK(sv, i, 0, 0, .3));
+    for (var i = 0; i < 9; i++) ppl.push(i % 3 === 1 ? man(sv, 0, 0, { s: .32, suit: ['#8d6e63', '#7e57c2', '#26a69a'][i % 3], ph: i }) : kidK(sv, i, 0, 0, .3));
     var arrs = [0, 1, 2].map(function (i) { return arrow(g, 260 + i * 120, 290, 260 + i * 120, 330, C.blue, { sw: 5 }); });
     var lb = pill(sv, g, 'ادارهٔ امور مردم', { size: 24, stroke: C.blue, fill: C.blueD }), lb2 = pill(sv, g, 'مردم', { size: 24, stroke: C.or, fill: C.orD });
     return function (u, sp) {
@@ -736,9 +731,9 @@
       if (k === 2) { extra = [['school', 'آموزش و پرورش'], ['hospital', 'بهداشت و درمان'], ['job', 'ایجاد شغل'], ['road', 'جادّه'], ['bridge', 'پل']].map(function (q) { var b = G(g); circ(b, 0, 0, 40, '#fff', C.green, 3); ico(b, q[0], 0, -4, .62); var p = pill(sv, b, q[1], { size: 16, stroke: C.green, fill: C.greenD, shadow: false }); tr(p.g, 0, 56); return b; }); }
       var sc = k === 3 ? scales(g) : null, sh = k === 4 ? shield(g, '#283593', 'check') : null, fl = k === 5 ? flag(sv, g, 120, { pole: 170 }) : null, scr = k === 1 ? scroll(g, 180, 160, 'قانون') : null;
       var pen = k === 1 ? G(g) : null; if (pen) { rrect(pen, -5, -40, 10, 54, 4, '#1565c0'); P(pen, 'M-5 14 L0 26 L5 14 Z', '#263238'); }
-      var sol = k === 5 ? [0, 1, 2].map(function (i) { return man(sv, 0, 0, { s: .4, suit: '#558b2f', cap: '#33691e', tie: false, ph: i }); }) : null;
+      var sol = k === 5 ? [0, 1, 2].map(function (i) { return man(sv, 0, 0, { s: .4, suit: '#558b2f', cap: '#33691e', ph: i }); }) : null;
       var ppl = k === 3 ? [kidK(sv, 0, 0, 0, .4), kidK(sv, 2, 0, 0, .4, { flip: true })] : null;
-      var police = k === 4 ? man(sv, 0, 0, { s: .55, suit: '#1a237e', cap: '#1a237e', tie: false }) : null;
+      var police = k === 4 ? man(sv, 0, 0, { s: .55, suit: '#1a237e', cap: '#1a237e' }) : null;
       return function (u, sp) {
         var P2 = clock(u, sp);
         pop(head, 380, 40, seg(u, .05, .4));
@@ -839,7 +834,7 @@
     var g = G(sv), bx = ballot(g), papers = [0, 1, 2, 3, 4, 5].map(function () { var p = G(g); rrect(p, -22, -14, 44, 28, 4, '#fff', '#90a4ae', 2); T(p, 0, 1, 'آری', { size: 13, fill: C.green }); return p; });
     var bar = G(g); rrect(bar, -300, -26, 600, 52, 26, '#eceff1', '#90a4ae', 3); var fillR = rrect(bar, 300, -22, 10, 44, 22, C.green), fillN = rrect(bar, -296, -22, 4, 44, 22, C.red);
     var pct = T(g, 0, 0, '', { size: 46, fill: C.greenD }), lbA = T(g, 0, 0, 'آری', { size: 26, fill: C.greenD }), lbN = T(g, 0, 0, 'نه', { size: 20, fill: C.redD });
-    var ppl = [0, 1, 2, 3, 4, 5].map(function (i) { return i % 2 ? man(sv, 0, 0, { s: .38, suit: ['#5d4037', '#37474f', '#1565c0'][i % 3], chador: i === 3, ph: i }) : kidK(sv, i, 0, 0, .3); });
+    var ppl = [0, 1, 2, 3, 4, 5].map(function (i) { return i % 2 ? man(sv, 0, 0, { s: .38, suit: ['#5d4037', '#37474f', '#1565c0'][i % 3], ph: i }) : kidK(sv, i, 0, 0, .3); });
     return function (u, sp) {
       var P2 = clock(u, sp);
       tr(bx, 380, 160); op(bx, seg(u, .1, .4));

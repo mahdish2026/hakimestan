@@ -49,7 +49,7 @@
     var g = G(sv), bx = ballot(g), papers = [0, 1, 2, 3, 4, 5].map(function () { var p = G(g); rrect(p, -22, -14, 44, 28, 4, '#fff', '#90a4ae', 2); T(p, 0, 1, 'آری', { size: 13, fill: C.green }); return p; });
     var bar = G(g); rrect(bar, -300, -26, 600, 52, 26, '#eceff1', '#90a4ae', 3); var fillR = rrect(bar, 300, -22, 10, 44, 22, C.green), fillN = rrect(bar, -296, -22, 4, 44, 22, C.red);
     var pct = T(g, 0, 0, '', { size: 46, fill: C.greenD }), lbA = T(g, 0, 0, 'آری', { size: 26, fill: C.greenD }), lbN = T(g, 0, 0, 'نه', { size: 20, fill: C.redD });
-    var ppl = [0, 1, 2, 3, 4, 5].map(function (i) { return i % 2 ? man(sv, 0, 0, { s: .38, suit: ['#5d4037', '#37474f', '#1565c0'][i % 3], chador: i === 3, ph: i }) : kidK(sv, i, 0, 0, .3); });
+    var ppl = [0, 1, 2, 3, 4, 5].map(function (i) { return i % 2 ? man(sv, 0, 0, { s: .38, suit: ['#5d4037', '#37474f', '#1565c0'][i % 3], ph: i }) : kidK(sv, i, 0, 0, .3); });
     return function (u, sp) {
       var P2 = clock(u, sp);
       tr(bx, 380, 160); op(bx, seg(u, .1, .4));
