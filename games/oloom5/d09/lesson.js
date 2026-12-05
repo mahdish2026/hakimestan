@@ -258,14 +258,14 @@
   /* پسری که با یک دست چیزی را می‌گیرد: hold(t, x, tx, ty) — بدن روی x می‌ایستد و دستش به (tx,ty) می‌رسد */
   function puller(sv, y, o) {
     o = o || {}; var s = o.s || 1, k = boy(sv, 0, y, { s: s, shirt: o.shirt || '#1565c0', pants: o.pants || '#263238', flip: o.flip, ph: o.ph || 0 });
-    k.arm.style.display = 'none'; var arm = ikArm(sv, o.shirt || '#1565c0', 34 * s, 36 * s, 13 * s), x0 = 0;
+    k.arm.style.display = 'none'; var arm = ikArm(sv, o.shirt || '#1565c0', 37 * s, 38 * s, 13 * s), x0 = 0;
     return { kid: k, hold: function (t, x, tx, ty, p) {
       x0 = x; k.g.setAttribute('data-x', x); /* بدن */
       var bob = Math.sin(t * 2 + (o.ph || 0)) * 2;
       k.set(t, p || {});
       k.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + (y + bob).toFixed(1) + ') scale(' + (o.flip ? -s : s) + ' ' + s + ')');
       var sx = x + (o.flip ? 24 : -24) * s, sy = y + bob + 30 * s;
-      return arm.set(sx, sy, tx, ty, o.flip ? -1 : 1);
+      return arm.set(sx, sy, tx, ty, (ty < sy - 10 ? -1 : 1) * (o.flip ? -1 : 1));
     } };
   }
 
@@ -350,8 +350,9 @@
   /* سطح شیب‌دار با کتاب، کش و پسری که می‌کشد. set({h, s, L, t, tape}) — h ارتفاع، s جای کیسه روی تخته، L طول کش (همه سانتی‌متر) */
   function rampRig(sv, o) {
     o = o || {}; var x0 = o.x0 || 90, gy = o.gy || 420, len = o.len || 60, PX = o.px || CMPX, th = 12;
+    var kid = o.kid === false ? null : puller(sv, gy - 152 * (o.ks || 1.25), { s: o.ks || 1.25, shirt: o.shirt || '#00897b', ph: .4 });
     var stack = bookStack(sv), pl = S(sv, 'g', {}); plankG(pl, sv, len * PX, th);
-    var bagW = S(sv, 'g', {}), bag = bookBag(bagW, true), band = bandG(sv), tape = tapeG(sv, PX), kid = o.kid === false ? null : puller(sv, gy - 152 * (o.ks || 1.6), { s: o.ks || 1.6, shirt: o.shirt || '#00897b', ph: .4 });
+    var bagW = S(sv, 'g', {}), bag = bookBag(bagW, true), band = bandG(sv), tape = tapeG(sv, PX);
     var shadow = S(sv, 'ellipse', { rx: 40, ry: 5, fill: 'rgba(0,0,0,.15)' }); sv.insertBefore(shadow, bagW);
     function W(lx, ly, c, s) { return [x0 + lx * c + ly * s, gy - lx * s + ly * c]; }
     var api = { set: function (st) {
@@ -372,21 +373,22 @@
   }
   /* بالا بردن عمودی: set({h, y, L, t, tape, target}) — y ارتفاع کف کیسه از زمین */
   function liftRig(sv, o) {
-    o = o || {}; var x = o.x || 560, gy = o.gy || 420, PX = o.px || CMPX;
-    var board = S(sv, 'g', {}); S(board, 'rect', { x: x - 82, y: gy - 36 * PX, width: 26, height: 36 * PX, rx: 3, fill: '#fffde7', stroke: '#bcaaa4', 'stroke-width': 2 });
-    for (var c = 0; c <= 35; c++) S(board, 'path', { d: 'M' + (x - 56) + ' ' + (gy - c * PX) + ' h' + (c % 5 ? -6 : -12), stroke: '#795548', 'stroke-width': c % 5 ? 1 : 1.8 });
-    for (var c2 = 10; c2 <= 30; c2 += 10) F.text(board, x - 90, gy - c2 * PX + 5, FA(c2), { size: 14, anchor: 'end', fill: '#6d4c41' });
+    o = o || {}; var x = o.x || 560, gy = o.gy || 420, PX = o.px || 4.5;
+    var kid = o.kid === false ? null : puller(sv, gy - 152 * (o.ks || 1.25), { s: o.ks || 1.25, shirt: o.shirt || '#5e35b1', ph: .9 });
+    var board = S(sv, 'g', {}); S(board, 'rect', { x: x - 126, y: gy - 36 * PX, width: 26, height: 36 * PX, rx: 3, fill: '#fffde7', stroke: '#bcaaa4', 'stroke-width': 2 });
+    for (var c = 0; c <= 35; c++) S(board, 'path', { d: 'M' + (x - 100) + ' ' + (gy - c * PX) + ' h' + (c % 5 ? -6 : -12), stroke: '#795548', 'stroke-width': c % 5 ? 1 : 1.8 });
+    for (var c2 = 10; c2 <= 30; c2 += 10) F.text(board, x - 134, gy - c2 * PX + 5, FA(c2), { size: 14, anchor: 'end', fill: '#6d4c41' });
     var tgt = S(sv, 'path', { stroke: GRN, 'stroke-width': 2.5, 'stroke-dasharray': '7 6', fill: 'none' });
-    var bagW = S(sv, 'g', {}), bag = bookBag(bagW, false), band = bandG(sv), tape = tapeG(sv, PX), kid = o.kid === false ? null : puller(sv, gy - 152 * (o.ks || 1.7), { s: o.ks || 1.7, shirt: o.shirt || '#5e35b1', ph: .9 });
+    var bagW = S(sv, 'g', {}), bag = bookBag(bagW, false), band = bandG(sv), tape = tapeG(sv, PX);
     var shadow = S(sv, 'ellipse', { cx: x, cy: gy + 2, rx: 40, ry: 5, fill: 'rgba(0,0,0,.15)' }); sv.insertBefore(shadow, bagW);
     return { set: function (st) {
       var by = gy - st.y * PX; bagW.setAttribute('transform', 'translate(' + x + ' ' + by.toFixed(1) + ')');
       shadow.setAttribute('rx', (40 - Math.min(25, st.y * 1.2)).toFixed(1));
-      tgt.setAttribute('d', st.target ? 'M' + (x - 60) + ' ' + (gy - st.target * PX) + ' H' + (x + 50) : '');
+      tgt.setAttribute('d', st.target ? 'M' + (x - 100) + ' ' + (gy - st.target * PX) + ' H' + (x + 50) : '');
       var k = [x, by + bag.ay], hd = [x, by + bag.ay - st.L * PX], hand = hd;
-      if (kid) hand = kid.hold(st.t || 0, x + 78, hd[0] + 6, hd[1], { look: -8 });
+      if (kid) hand = kid.hold(st.t || 0, x + 58, hd[0] + 4, hd[1], { look: -8 });
       band.set(k[0], k[1], hand[0], hand[1], REST * PX);
-      if (st.tape) { tape.g.setAttribute('opacity', 1); tape.set(k[0], k[1], hand[0], hand[1], Math.hypot(hand[0] - k[0], hand[1] - k[1]) / PX, 1, 52); } else tape.g.setAttribute('opacity', 0);
+      if (st.tape) { tape.g.setAttribute('opacity', 1); tape.set(k[0], k[1], hand[0], hand[1], Math.hypot(hand[0] - k[0], hand[1] - k[1]) / PX, -1, 56); } else tape.g.setAttribute('opacity', 0);
       return { knot: k, hand: hand };
     }, board: board };
   }
@@ -521,22 +523,22 @@
       halves.push(h);
     });
     var crack = S(g, 'path', { stroke: '#4e342e', 'stroke-width': 2.5, fill: 'none' });
-    return { g: g, set: function (x, y, open, rot) {
+    return { g: g, set: function (x, y, open, rot, rk) {
       g.setAttribute('transform', 'translate(' + P(x, y) + ')');
-      halves.forEach(function (h, i) { var sd = i ? 1 : -1, o2 = open * 32; h.setAttribute('transform', 'translate(' + (sd * o2).toFixed(1) + ' 0) rotate(' + (sd * open * (rot || 14)).toFixed(1) + ' 0 2)'); });
+      halves.forEach(function (h, i) { var sd = i ? 1 : -1, k = i && rk != null ? rk : 1, o2 = open * 32 * k; h.setAttribute('transform', 'translate(' + (sd * o2).toFixed(1) + ' 0) rotate(' + (sd * open * k * (rot || 14)).toFixed(1) + ' 0 2)'); });
       crack.setAttribute('d', open > .02 && open < .25 ? 'M0 2 L-3 -40 L2 -60 L-2 -90' : '');
     } };
   }
   function appleG(parent, sv) {
-    var g = S(parent, 'g', {}), L = S(g, 'g', {}), R = S(g, 'g', {});
+    var g = S(parent, 'g', {}), L = S(g, 'g', {}), R = S(g, 'g', {}), fl = [];
     [[L, 1], [R, 0]].forEach(function (q) {
       S(q[0], 'path', { d: q[1] ? 'M0 -54 Q-30 -66 -52 -40 Q-70 -6 -46 26 Q-24 50 0 36 Z' : 'M0 -54 Q30 -66 52 -40 Q70 -6 46 26 Q24 50 0 36 Z', fill: F.grad(sv, [['#ef5350', 0], ['#b71c1c', 1]], { radial: 1, cx: q[1] ? '35%' : '65%', cy: '30%' }) });
-      S(q[0], 'path', { d: q[1] ? 'M0 -52 Q-14 -10 0 34' : 'M0 -52 Q14 -10 0 34', fill: '#fff8e1', stroke: '#f9e1b0', 'stroke-width': 2 });
+      fl.push(S(q[0], 'path', { d: q[1] ? 'M0 -52 Q-14 -10 0 34' : 'M0 -52 Q14 -10 0 34', fill: '#fff8e1', stroke: '#f9e1b0', 'stroke-width': 2 }));
     });
     S(g, 'ellipse', { cx: -24, cy: -32, rx: 9, ry: 14, fill: '#fff', opacity: .35, transform: 'rotate(-30 -24 -32)' });
     S(g, 'path', { d: 'M0 -54 Q2 -70 8 -76', stroke: '#5d4037', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' });
     S(g, 'path', { d: 'M6 -70 Q24 -84 36 -70 Q22 -62 6 -70 Z', fill: '#66bb6a', stroke: '#2e7d32', 'stroke-width': 1.5 });
-    return { g: g, set: function (x, y, open) { g.setAttribute('transform', 'translate(' + P(x, y) + ')'); L.setAttribute('transform', 'translate(' + (-open * 22).toFixed(1) + ' 0) rotate(' + (-open * 9).toFixed(1) + ' 0 36)'); R.setAttribute('transform', 'translate(' + (open * 22).toFixed(1) + ' 0) rotate(' + (open * 9).toFixed(1) + ' 0 36)'); } };
+    return { g: g, set: function (x, y, open) { fl.forEach(function (f) { op(f, open > .015 ? 1 : 0); }); g.setAttribute('transform', 'translate(' + P(x, y) + ')'); L.setAttribute('transform', 'translate(' + (-open * 22).toFixed(1) + ' 0) rotate(' + (-open * 9).toFixed(1) + ' 0 36)'); R.setAttribute('transform', 'translate(' + (open * 22).toFixed(1) + ' 0) rotate(' + (open * 9).toFixed(1) + ' 0 36)'); } };
   }
   function knifeG(parent, sv) {   /* مبدأ: نوک تیغه، تیغه رو به پایین */
     var g = S(parent, 'g', {});
@@ -796,22 +798,22 @@
       var cr = craneG(sv, GY, { mx: 726, top: 52, j0: 360 });
       var dig = person(sv, sv, { s: 1, dir: 1, shirt: '#1565c0', pants: '#37474f', helmet: '#ffca28', vest: '#ff7043', beard: '#4e342e' }), pick = S(sv, 'g', {});
       S(pick, 'rect', { x: -4, y: -90, width: 8, height: 100, rx: 3, fill: '#a1887f' }); S(pick, 'path', { d: 'M-44 -92 Q0 -112 48 -86 L46 -80 Q0 -100 -42 -84 Z', fill: '#78909c', stroke: '#37474f', 'stroke-width': 2 });
-      var hole = S(sv, 'ellipse', { cx: 200, cy: GY + 8, rx: 34, ry: 8, fill: '#5d4037' }), dirt = fixedBurst(sv, 12, { col: '#795548', cols: ['#795548', '#a1887f', '#5d4037'], v: 190, spread: 1.6, ang: -Math.PI / 2 - .3, life: .7 });
+      var hole = S(sv, 'ellipse', { cx: 150, cy: GY + 8, rx: 34, ry: 8, fill: '#5d4037' }), dirt = fixedBurst(sv, 12, { col: '#795548', cols: ['#795548', '#a1887f', '#5d4037'], v: 190, spread: 1.6, ang: -Math.PI / 2 - .3, life: .7 });
       var pusher = person(sv, sv, { s: .95, dir: 1, shirt: '#2e7d32', pants: '#263238', helmet: '#fb8c00', beard: '#3e2723', ph: .4 }), bw = barrowG(sv, sv);
       var ham = person(sv, sv, { s: .78, dir: -1, shirt: '#6a1b9a', pants: '#37474f', helmet: '#e0e0e0', ph: .8 }), hm = S(sv, 'g', {}); hammerG(hm, sv); var spark = fixedBurst(sv, 6, { col: '#ffeb3b', v: 140, life: .35, r: 2.5, g: 300 });
       var glow = S(sv, 'circle', { r: 70, fill: 'none', stroke: '#fff176', 'stroke-width': 8, opacity: 0 });
-      var T = [tag(sv, 150, 250, 'فرغون: جابه‌جا کردن خاک', { size: 19, fill: '#1b5e20', stroke: '#a5d6a7' }), tag(sv, 160, 170, 'کلنگ و بیل: کندن زمین', { size: 19, fill: '#0d47a1', stroke: '#90caf9' }), tag(sv, 500, 130, 'جرثقیل و قرقره: بالا بردن بار', { size: 19, fill: '#e65100', stroke: '#ffcc80' }), tag(sv, 560, 300, 'چکش و پیچ: محکم کردن', { size: 19, fill: '#4a148c', stroke: '#ce93d8' })];
+      var T = [tag(sv, 260, 240, 'فرغون: جابه‌جا کردن خاک', { size: 19, fill: '#1b5e20', stroke: '#a5d6a7' }), tag(sv, 160, 170, 'کلنگ و بیل: کندن زمین', { size: 19, fill: '#0d47a1', stroke: '#90caf9' }), tag(sv, 500, 130, 'جرثقیل و قرقره: بالا بردن بار', { size: 19, fill: '#e65100', stroke: '#ffcc80' }), tag(sv, 560, 300, 'چکش و پیچ: محکم کردن', { size: 19, fill: '#4a148c', stroke: '#ce93d8' })];
       var TT = [0.5, 3.6, 7.2, 11];
       return function (u) {
         sky(u);
         /* کلنگ‌زن */
-        var c = (u * .8) % 1, sw = c < .3 ? ease(c / .3) : 1 - ease((c - .3) / .7), hx = 112 + sw * 20, hy = GY - 100 + sw * 50, ang = -150 + sw * 185;
-        dig.set({ x: 92, y: GY, lean: 8 + sw * 22, hands: [[hx, hy], [hx - 10, hy + 8]], t: u, crouch: sw * 6 });
+        var c = (u * .8) % 1, sw = c < .3 ? ease(c / .3) : 1 - ease((c - .3) / .7), hx = 62 + sw * 20, hy = GY - 100 + sw * 50, ang = -150 + sw * 185;
+        dig.set({ x: 42, y: GY, lean: 8 + sw * 22, hands: [[hx, hy], [hx - 10, hy + 8]], t: u, crouch: sw * 6 });
         tr(pick, hx, hy, 1, ang + 90);
-        dirt.set(c - .28, 200, GY); op(hole, .6 + .4 * Math.min(1, u / 6));
+        dirt.set(c - .28, 150, GY); op(hole, .6 + .4 * Math.min(1, u / 6));
         /* فرغون */
-        var px = 200 + ((u * 34) % 250), ph = (px - 200) / 250, a = bw.set(px, GY, 0, 7, (px - 200) * 3.8);
-        pusher.set({ x: a[0] - 34, y: GY, lean: 14, walk: (px - 200) / 26 * Math.PI, stride: 26, hands: [[a[0], a[1]], [a[0] + 4, a[1] - 3]], t: u });
+        var px = 250 + ((u * 34) % 190), ph = (px - 250) / 190, a = bw.set(px, GY, 0, 7, (px - 250) * 3.8);
+        pusher.set({ x: a[0] - 34, y: GY, lean: 14, walk: (px - 250) / 26 * Math.PI, stride: 26, hands: [[a[0], a[1]], [a[0] + 4, a[1] - 3]], t: u });
         var fo = Math.min(1, ph * 10, (1 - ph) * 10); op(bw.g, fo); op(pusher.g, fo);
         /* جرثقیل: بالا بردن آجرها به بام */
         var q = (u / 8) % 1, tx = 420 + 160 * seg(q, .38, .2) - 160 * seg(q, .84, .12), hookY;
@@ -823,7 +825,7 @@
         tr(hm, hhx, hhy, .55, 30 - hs * 172); spark.set(hc - .24, 576, GY - 80);
         T.forEach(function (tg, i) { tg.show(seg(u, TT[i], .5)); });
         var cur = -1; TT.forEach(function (x, i) { if (u > x) cur = i; });
-        var G2 = [[px - 30, GY - 60], [150, GY - 60], [tx, hookY + 10], [612, GY - 120]][Math.max(0, cur)];
+        var G2 = [[px - 30, GY - 60], [100, GY - 60], [tx, hookY + 10], [612, GY - 120]][Math.max(0, cur)];
         glow.setAttribute('cx', G2[0].toFixed(1)); glow.setAttribute('cy', G2[1].toFixed(1)); op(glow, cur < 0 ? 0 : .35 + .35 * Math.sin(u * 5));
       };
     },
@@ -837,7 +839,7 @@
       var man1 = person(sv, sv, { s: 1.05, dir: 1, shirt: '#1565c0', pants: '#37474f', helmet: '#ffca28', beard: '#4e342e', vest: '#ff7043' }), bw = barrowG(sv, sv), sw = sweat(sv);
       var big = arrow(sv, '#d32f2f', 9), small = arrow(sv, '#2e7d32', 6);
       var t1 = tag(sv, 290, 150, 'مستقیم بالا بردن: خیلی سخت!', { size: 21, fill: '#c62828', stroke: '#ef9a9a' }), t2 = tag(sv, 230, 120, 'روی سطح شیب‌دار: نیروی کمتر', { size: 21, fill: '#1b5e20', stroke: '#a5d6a7' });
-      var t3 = tag(sv, 300, 330, 'راه بلندتر', { size: 19, fill: '#2e7d32', stroke: '#a5d6a7' }), t4 = tag(sv, 380, 250, 'راه کوتاه', { size: 19, fill: '#c62828', stroke: '#ef9a9a' });
+      var t3 = tag(sv, 330, 408, 'راه بلندتر', { size: 19, fill: '#2e7d32', stroke: '#a5d6a7' }), t4 = tag(sv, 530, 365, 'راه کوتاه', { size: 19, fill: '#c62828', stroke: '#ef9a9a' });
       var path = [[-260, 430], A, B, [700, 300]];
       function pt(p) { for (var i = 0; i < path.length - 1; i++) { var a = path[i], b = path[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (p <= L || i === path.length - 2) { var k = p / L; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; } p -= L; } }
       var p0 = Math.hypot(A[0] + 260, 0);
@@ -867,33 +869,30 @@
     /* s2. ۱ و ۲: سطح شیب‌دار و کیسهٔ کتاب */
     bandSetup: function (sv) {
       classroom(sv, 420); var rig = rampRig(sv, { x0: 70, gy: 420, len: 60, kid: false });
-      var t1 = tag(sv, 260, 250, '۱. تخته + چند کتاب = سطح شیب‌دار', { size: 20, fill: '#5d4037', stroke: '#ffcc80' }), t2 = tag(sv, 470, 300, '۲. دو کتاب در کیسه، نخ و کش', { size: 20, fill: '#bf360c', stroke: '#ffab91' });
-      var hand = S(sv, 'g', {}); S(hand, 'path', { d: 'M0 0 Q-10 -6 -22 -4 Q-30 6 -16 10 Q-4 12 0 8 Z', fill: SKIN, stroke: SKIND, 'stroke-width': 1.5 }); S(hand, 'rect', { x: 0, y: -6, width: 70, height: 20, rx: 9, fill: '#1565c0' });
+      var t1 = tag(sv, 260, 250, '۱. تخته + چند کتاب = سطح شیب‌دار', { size: 20, fill: '#5d4037', stroke: '#ffcc80' }), t2 = tag(sv, 330, 296, '۲. دو کتاب در کیسه، نخ و کش', { size: 20, fill: '#bf360c', stroke: '#ffab91' });
       return function (u) {
         var h = 20 * ease((u - .4) / 3.2), ba = seg(u, 4.2, .6);
-        var r = rig.set({ h: Math.max(.5, h), s: 0, L: 9, t: u });
+        rig.set({ h: Math.max(.5, h), s: 0, L: 9, t: u });
         rig.g[2].style.opacity = ba;
         t1.show(seg(u, .6, .5)); t2.show(seg(u, 5, .5));
-        var k = r.knot, hx = k[0] + 60 * (1 - seg(u, 6, 1)) + 10, hy = k[1] - 34 + Math.sin(u * 6) * 2;
-        tr(hand, hx + 20 + 34 * seg(u, 8.4, .8), hy - 4); op(hand, seg(u, 5.6, .4) * (1 - seg(u, 8.6, .5)));
         op(rig.band.el, seg(u, 7, .6));
       };
     },
     /* s2. ۳: مستقیم بالا بردن کیسه با کش */
     bandUp: function (sv) {
       classroom(sv, 420); var rig = liftRig(sv, { x: 420, gy: 420 }), Lv = bandLen(1);
-      var t1 = tag(sv, 200, 250, 'به آرامی و مستقیم بالا', { size: 21, fill: '#4527a0', stroke: '#b39ddb' }), up = arrow(sv, '#5e35b1', 6), t2 = tag(sv, 200, 300, 'ارتفاع معیّن: ۲۰ سانتی‌متر', { size: 18, fill: '#2e7d32', stroke: '#a5d6a7' });
+      var t1 = tag(sv, 148, 250, 'به آرامی و مستقیم بالا', { size: 21, fill: '#4527a0', stroke: '#b39ddb' }), up = arrow(sv, '#5e35b1', 6), t2 = tag(sv, 148, 300, 'ارتفاع معیّن: ۲۰ سانتی‌متر', { size: 18, fill: '#2e7d32', stroke: '#a5d6a7' });
       return function (u) {
         var L = lerp(9, Lv, ease((u - .6) / 1.4)), y = 20 * ease((u - 2.2) / 4.2);
         rig.set({ y: y, L: L, t: u, tape: u > 6.6, target: u > 1 ? 20 : 0 });
-        setArrow(up, 486, 330 - y * 5, 486, 270 - y * 5); op(up, seg(u, 2.2, .4) * (1 - seg(u, 6.4, .4)));
+        setArrow(up, 350, 380 - y * 4.5, 350, 320 - y * 4.5); op(up, seg(u, 2.2, .4) * (1 - seg(u, 6.4, .4)));
         t1.show(seg(u, 2.4, .5)); t2.show(seg(u, 1.2, .5));
       };
     },
     /* s2. ۴: بالا بردن روی سطح شیب‌دار */
     bandRamp: function (sv) {
       classroom(sv, 420); var rig = rampRig(sv, { x0: 70, gy: 420, len: 60 }), Lr = bandLen(needF(20, 60));
-      var t1 = tag(sv, 230, 200, 'به آرامی، روی شیب بالا', { size: 21, fill: '#00695c', stroke: '#80cbc4' }), ar = arrow(sv, '#00897b', 6);
+      var t1 = tag(sv, 230, 120, 'به آرامی، روی شیب بالا', { size: 21, fill: '#00695c', stroke: '#80cbc4' }), ar = arrow(sv, '#00897b', 6);
       return function (u) {
         var L = lerp(9, Lr, ease((u - .5) / 1.3)), s = 38 * ease((u - 2) / 4.8);
         var r = rig.set({ h: 20, s: s, L: L, t: u, tape: u > 7 });
@@ -928,7 +927,7 @@
     },
     /* s4. ارتفاع‌های مختلف: کش ۱۳/۶، ۱۵/۲، ۱۶/۷ */
     rampHeights: function (sv) {
-      classroom(sv, 430); var PX4 = 4, rig = rampRig(sv, { x0: 40, gy: 430, len: 60, px: PX4, ks: 1.45 });
+      classroom(sv, 430); var PX4 = 4, rig = rampRig(sv, { x0: 40, gy: 430, len: 60, px: PX4, ks: 1.1 });
       var HS = [10, 20, 30], LS = HS.map(function (h) { return bandLen(needF(h, 60)); });
       var ch = S(sv, 'g', {}); S(ch, 'rect', { x: 500, y: 60, width: 246, height: 300, rx: 18, fill: 'rgba(255,255,255,.92)', stroke: '#bcaaa4', 'stroke-width': 3 });
       F.text(ch, 623, 92, 'طول کش (سانتی‌متر)', { size: 17, fill: '#4e342e' }); S(ch, 'path', { d: 'M520 320 H730', stroke: '#8d6e63', 'stroke-width': 2 });
@@ -948,24 +947,24 @@
     rampTrade: function (sv) {
       var GY = 430, sky = outdoor(sv, GY, { sx: 690, sy: 300, sun: false }); var TOP = [600, 200];
       brickWall(sv, sv, 600, 200, 160, 230); S(sv, 'rect', { x: 596, y: 190, width: 164, height: 12, fill: '#90a4ae' }); S(sv, 'path', { d: 'M640 190 V130 M640 132 L690 146 L640 160', stroke: '#e53935', 'stroke-width': 4, fill: '#ef5350' });
-      var R = [{ x: 470, col: '#e53935', name: 'تند: نیروی زیاد، راه کوتاه' }, { x: 300, col: '#fb8c00', name: 'متوسط' }, { x: 60, col: '#43a047', name: 'ملایم: نیروی کم، راه بلند' }];
+      var R = [{ x: 470, col: '#e53935', name: 'تند: نیروی زیاد' }, { x: 300, col: '#fb8c00', name: 'متوسط' }, { x: 60, col: '#43a047', name: 'ملایم: نیروی کم' }];
       R.forEach(function (r, i) {
         r.L = Math.hypot(TOP[0] - r.x, TOP[1] - GY); r.a = Math.atan2(TOP[1] - GY, TOP[0] - r.x); r.F = needF(GY - TOP[1], r.L);
         S(sv, 'path', { d: 'M' + P(r.x, GY) + ' L' + P(TOP[0], TOP[1]), stroke: r.col, 'stroke-width': 10, 'stroke-linecap': 'round', opacity: .85 });
         S(sv, 'path', { d: 'M' + P(r.x, GY) + ' L' + P(TOP[0], TOP[1]), stroke: 'rgba(255,255,255,.4)', 'stroke-width': 2, 'stroke-dasharray': '12 10' });
         r.box = S(sv, 'g', {}); S(r.box, 'rect', { x: -15, y: -30, width: 30, height: 26, rx: 3, fill: '#ffcc80', stroke: '#e65100', 'stroke-width': 2 }); S(r.box, 'path', { d: 'M-15 -17 H15 M0 -30 V-4', stroke: '#e65100', 'stroke-width': 1.5 });
-        r.ar = arrow(sv, r.col, 6); r.tg = tag(sv, 0, 0, r.name, { size: i === 1 ? 17 : 18, fill: r.col, stroke: '#fff' });
+        r.ar = arrow(sv, r.col, 6); r.tg = tag(sv, 0, 0, r.name, { size: 18, fill: r.col, stroke: r.col });
       });
       var fin = tag(sv, 300, 60, 'شیب ملایم‌تر ← نیروی کمتر، امّا راه بلندتر', { size: 23, fill: '#1b5e20', stroke: '#a5d6a7' });
-      var TP = [[440, 250], [330, 300], [170, 320]];
+      var TP = [[528, 404], [338, 404], [140, 404]];
       return function (u) {
         sky(u);
         R.forEach(function (r, i) {
           var d = Math.min(r.L - 34, Math.max(0, u - 1) * 62), x = r.x + Math.cos(r.a) * (d + 14), y = GY + Math.sin(r.a) * (d + 14);
           r.box.setAttribute('transform', 'translate(' + P(x, y) + ') rotate(' + (r.a * 180 / Math.PI).toFixed(1) + ')');
           var len = 120 * r.F, nx = Math.sin(r.a) * 38, ny = -Math.cos(r.a) * 38; setArrow(r.ar, x - nx, y - ny, x - nx + Math.cos(r.a) * len, y - ny + Math.sin(r.a) * len);
-          op(r.ar, seg(u, .6, .4) * (d < r.L - 35 ? 1 : .35));
-          r.tg.show(seg(u, 2 + i * 1.6, .5), TP[i][1], TP[i][0]);
+          var arr = Math.max(0, u - 1) * 62 >= r.L - 34, ta = arr ? (u - 1 - (r.L - 34) / 62) : 0; op(r.ar, seg(u, .6, .4) * (1 - cl(ta / .4))); op(r.box, 1 - cl(ta / .5));
+          r.tg.show(seg(u, 1.4 + i * 1.2, .5), TP[i][1], TP[i][0]);
         });
         fin.show(seg(u, 8, .6));
       };
@@ -1044,9 +1043,9 @@
           S2.drops.forEach(function (e, i) {
             var ph = (u * .5 + i / 16) % 1, sx = S2.x0 + 150 + ((i * 37) % 50), lx = S2.x0 + 30 + ((i * 97) % 290), fyl = S2.fy(lx);
             if (u < (i / 16) * 2) { op(e, 0); return; }
-            if (ph < .3) { var k = ph / .3; tr(e, lerp(sx, lx, k), lerp(96, fyl - 4, k * k)); op(e, 1); }
-            else if (si === 1) { var k2 = cl((ph - .3) / .6), dx = (S2.x0 + 175) - lx, x = lx + dx * ease(k2); tr(e, x, S2.fy(x) - 4, 1, 0); op(e, k2 < .95 ? 1 : 0); }
-            else { tr(e, lx, fyl - 3, 1); op(e, 1 - cl((ph - .3) / .2)); }
+            if (ph < .3) { var k = ph / .3; tr(e, lerp(sx, lx, k), lerp(96, fyl - 4, k * k), 1.6); op(e, 1); }
+            else if (si === 1) { var k2 = cl((ph - .3) / .6), dx = (S2.x0 + 175) - lx, x = lx + dx * ease(k2); tr(e, x, S2.fy(x) - 5, 1.6); op(e, k2 < .95 ? 1 : 0); }
+            else { tr(e, lx, fyl - 4, 1.6); op(e, 1 - cl((ph - .3) / .2)); }
           });
         });
         A.pud.setAttribute('rx', (Math.min(150, u * 26)).toFixed(1));
@@ -1063,7 +1062,7 @@
       var noM = check(sv, false), okM = check(sv, true);
       var t1 = tag(sv, 190, 130, 'دستهٔ پهن قاشق: فرو نمی‌رود', { size: 19, fill: '#c62828', stroke: '#ef9a9a' }), t2 = tag(sv, 560, 130, 'لبهٔ نازک چاقو: فرو می‌رود', { size: 19, fill: '#1b5e20', stroke: '#a5d6a7' });
       var ins = S(sv, 'g', {}); S(ins, 'circle', { r: 74, fill: '#fff', stroke: '#1e88e5', 'stroke-width': 4, filter: F.filt(sv, 'shadow', 3) }); S(ins, 'path', { d: 'M0 46 L-20 -44 L20 -44 Z', fill: F.grad(sv, [['#eceff1', 0], ['#90a4ae', 1]], { x2: 1, y2: 0 }), stroke: '#455a64', 'stroke-width': 2 });
-      F.text(ins, 40, -40, 'پهن', { size: 17, fill: '#0d47a1', anchor: 'start' }); F.text(ins, 16, 50, 'نازک', { size: 17, fill: '#c62828', anchor: 'start' });
+      F.text(ins, 0, -52, 'پهن', { size: 17, fill: '#0d47a1' }); F.text(ins, 0, 66, 'نازک', { size: 17, fill: '#c62828' });
       return function (u) {
         var sp = ease((u - .4) / 1.4), press = u > 1.8 && u < 3.6 ? Math.sin((u - 1.8) * 9) * .5 + .5 : 0, sq = 1 - press * .05 * (u < 3.6 ? 1 : 0);
         apA.set(0, 0, 0); sqA.setAttribute('transform', 'translate(190 ' + (370 + 40 * (1 - sq)).toFixed(1) + ') scale(' + (1 + (1 - sq) * .6).toFixed(3) + ' ' + sq.toFixed(3) + ')');
@@ -1096,7 +1095,7 @@
         C.forEach(function (c, i) {
           var a = seg(u, .2 + i * .5, .5); c.g.setAttribute('opacity', a.toFixed(2));
           var cyc = Math.max(0, u - 2.4 - i * .25) % 1.6, dip = cyc < .25 ? ease(cyc / .25) * 8 : cyc < .6 ? 8 : 8 * (1 - ease((cyc - .6) / .4));
-          if (c.kind === 'axe') c.tg.setAttribute('transform', 'translate(' + (c.cx + 64) + ' ' + (262 + dip) + ') rotate(-90) scale(.72)');
+          if (c.kind === 'axe') c.tg.setAttribute('transform', 'translate(' + (c.cx + 72) + ' ' + (268 + dip) + ') rotate(-90) scale(.92)');
           else if (c.kind === 'knife') c.tg.setAttribute('transform', 'translate(' + c.cx + ' ' + (322 + dip) + ') scale(.95)');
           else if (c.kind === 'nail') c.tg.setAttribute('transform', 'translate(' + c.cx + ' ' + (322 + dip * 1.5) + ') scale(1.2)');
           else c.tg.setAttribute('transform', 'translate(' + c.cx + ' ' + (322 + dip) + ') scale(1.15)');
@@ -1120,13 +1119,13 @@
         sky(u);
         var n = 0; HITS.forEach(function (h) { if (u >= h) n++; });
         var depth = Math.min(4, n) * 15 + (n >= 5 ? 10 : 0), last = n ? HITS[n - 1] : -9, kick = n ? Math.exp(-(u - last) * 18) : 0;
-        var open = Math.max(0, n - 1) * .12 + (n >= 5 ? ease((u - 7.0) / .7) * 1.3 : 0);
-        lg.set(LX, GY - 2, open, n >= 5 ? 18 : 10);
+        var open = Math.max(0, n - 1) * .12 + (n >= 5 ? ease((u - 7.0) / .7) * .85 : 0);
+        lg.set(LX, GY - 2, open, n >= 5 ? 14 : 10, n >= 5 ? lerp(1, .3, ease((u - 7.0) / .7)) : 1);
         var tipY = 314 + depth + kick * 4; tr(wd, LX, tipY); op(wd, n >= 5 ? 1 - seg(u, 7.2, .5) : 1);
         var cyc = u < .3 ? 0 : ((u - .3) % 1.4) / 1.4, raise = n >= 5 ? 1 - seg(u, 7.1, .8) : (cyc < .64 ? ease(cyc / .64) : cyc < .79 ? 1 - ease((cyc - .64) / .15) : 0);
         if (n >= 5) raise = 0;
-        var topY = tipY - 80, hx = lerp(LX + 92, LX + 100, raise), hy = lerp(topY + 44, topY - 70, raise), rot = lerp(-60, 50, raise);
-        man1.set({ x: LX + 150, y: GY, lean: 14 - raise * 14, hands: [[hx, hy], [hx + 12, hy + 10]], t: u, strain: raise > .5 });
+        var topY = tipY - 80, hx = lerp(LX + 92, LX + 126, raise), hy = lerp(topY + 44, 238, raise), rot = lerp(-60, 40, raise);
+        man1.set({ x: LX + 160, y: GY, lean: 14 - raise * 14, hands: [[hx, hy], [hx + 12, hy + 10]], t: u, strain: raise > .5 });
         tr(hm, hx, hy, 1, rot);
         bursts.forEach(function (b, k) { b.set(u - HITS[k], LX, k < 4 ? topY + 40 : GY - 60); });
         var aa = seg(u, 3, .4) * (n >= 5 ? 1 - seg(u, 7, .4) : 1); setArrow(aL, LX - 26, tipY - 30, LX - 80, tipY - 30); setArrow(aR, LX + 26, tipY - 30, LX + 80, tipY - 30); op(aL, aa); op(aR, aa);
@@ -1170,7 +1169,7 @@
       var back = S(sv, 'path', { stroke: 'rgba(229,57,53,.35)', 'stroke-width': 3, fill: 'none', 'stroke-dasharray': '4 4' }), front = S(sv, 'path', { stroke: '#e53935', 'stroke-width': 4.5, fill: 'none', 'stroke-linecap': 'round' });
       var tri = S(sv, 'path', { fill: F.grad(sv, [['#fffde7', 0], ['#fff59d', 1]]), stroke: '#bdbdbd', 'stroke-width': 2 }), hyp = S(sv, 'path', { stroke: '#e53935', 'stroke-width': 5, 'stroke-linecap': 'round' });
       var rl = tag(sv, 400, 200, 'لبهٔ شیب‌دار = سطح شیب‌دار', { size: 19, fill: '#c62828', stroke: '#ef9a9a' });
-      var sc = screwG(sv, sv, 230, 18, { pitch: 30, col: '#8e24aa' }); var t2 = tag(sv, 560, 70, 'پیچ = سطح شیب‌دارِ پیچیده دور میله', { size: 20, fill: '#6a1b9a', stroke: '#ce93d8' });
+      var sc = screwG(sv, sv, 230, 18, { pitch: 30, col: '#8e24aa' }); var t2 = tag(sv, 470, 470, 'پیچ = سطح شیب‌دارِ پیچیده دور میله', { size: 20, fill: '#6a1b9a', stroke: '#ce93d8' });
       var arc = S(sv, 'path', { d: 'M230 250 Q340 170 450 250', stroke: '#8e24aa', 'stroke-width': 4, fill: 'none', 'stroke-dasharray': '8 6' }), arh = arrow(sv, '#8e24aa', 4);
       return function (u) {
         var w = ease((u - 1.6) / 5.6), l = w * W;
@@ -1210,7 +1209,7 @@
       var GY = 440, sky = outdoor(sv, GY, { sx: 660, sy: 80, g1: '#cfd8dc', g2: '#90a4ae' });
       var PX = 330, TOPY = 60, R = 12;
       S(sv, 'path', { d: 'M' + (PX - 30) + ' ' + GY + ' h60 l-10 -16 h-40 Z', fill: '#78909c' }); S(sv, 'rect', { x: PX - 5, y: TOPY - 6, width: 10, height: GY - TOPY - 10, fill: F.grad(sv, [['#eceff1', 0], ['#90a4ae', 1]], { x2: 1, y2: 0 }) }); S(sv, 'circle', { cx: PX, cy: TOPY - 12, r: 8, fill: '#fdd835', stroke: '#f57f17', 'stroke-width': 2 });
-      var rope = S(sv, 'path', { stroke: '#8d6e63', 'stroke-width': 3, fill: 'none' }), pw = wheelG(sv, sv, R, { spokes: 4, c1: '#e0e0e0', c2: '#757575' });
+      var rope = S(sv, 'path', { stroke: '#5d4037', 'stroke-width': 4, fill: 'none' }), pw = wheelG(sv, sv, R, { spokes: 4, c1: '#e0e0e0', c2: '#757575' });
       var marks = []; for (var i = 0; i < 14; i++) marks.push(S(sv, 'circle', { r: 2.6, fill: '#4e342e' }));
       var fl = flagG(sv, sv, 110, 70), clip = S(sv, 'rect', { width: 6, height: 74, fill: '#455a64' });
       var kid = person(sv, sv, { s: .95, dir: 1, kid: 1, shirt: '#1565c0', pants: '#37474f', hair: '#3e2723' });
@@ -1224,8 +1223,8 @@
         pw.set(PX, TOPY, d / R * 57.3);
         marks.forEach(function (m, i) { var p = ((i / 14) * 760 + d * 1) % 760, x, y; if (p < 370) { x = lx; y = TOPY + 370 - p; } else if (p < 390) { x = PX; y = TOPY - R; } else { x = rx; y = TOPY + (p - 390); } m.setAttribute('cx', x.toFixed(1)); m.setAttribute('cy', y.toFixed(1)); op(m, y > TOPY - R - 1 && y < GY - 30 ? 1 : 0); });
         fl.g.setAttribute('transform', 'translate(' + P(rx + 4, ft) + ')'); fl.set(u, 1); tr(clip, rx - 1, ft - 2);
-        var mv = u > .6 && u < 7, cyc = (Math.max(0, u - .6) * travel / 6.4 / 70) % 2, hA = cyc < 1 ? 250 + cyc * 70 : 320 - (cyc - 1) * 70, hB = cyc < 1 ? 320 - cyc * 70 : 250 + (cyc - 1) * 70;
-        if (!mv) { hA = 260; hB = 300; }
+        var mv = u > .6 && u < 7, cyc = (Math.max(0, u - .6) * travel / 6.4 / 70) % 2, hA = cyc < 1 ? 318 + cyc * 70 : 388 - (cyc - 1) * 70, hB = cyc < 1 ? 388 - cyc * 70 : 318 + (cyc - 1) * 70;
+        if (!mv) { hA = 330; hB = 368; }
         kid.set({ x: lx - 50, y: GY, lean: 4, hands: [[lx, hA], [lx, hB]], t: u, look: -14 });
         setArrow(aD, lx - 110, 270, lx - 110, 330); op(aD, seg(u, 1, .4) * (mv ? 1 : .3)); setArrow(aU, rx + 160, ft + 120, rx + 160, ft + 60); op(aU, seg(u, 1.4, .4) * (mv ? 1 : .3));
         t1.show(seg(u, 1.2, .5)); t2.show(seg(u, 1.8, .5), Math.max(110, ft + 150)); t3.show(seg(u, 5, .5));
@@ -1237,9 +1236,10 @@
       var CX = 320, CY = 230;
       S(sv, 'ellipse', { cx: CX - 30, cy: 330, rx: 124, ry: 26, fill: '#455a64' }); S(sv, 'ellipse', { cx: CX - 30, cy: 334, rx: 108, ry: 20, fill: F.grad(sv, [['#0277bd', 0], ['#01579b', 1]]) });
       var wl = windlassG(sv, CX, CY, { WR: 52, gy: GY });
-      var rope = S(sv, 'path', { stroke: '#a1887f', 'stroke-width': 4, fill: 'none' }), bucket = S(sv, 'g', {});
+      var wcid = F.id('wl'), wcp = S(F.defs(sv), 'clipPath', { id: wcid }); S(wcp, 'rect', { x: 0, y: 0, width: 760, height: GY - 6 });
+      var inWell = S(sv, 'g', { 'clip-path': 'url(#' + wcid + ')' }), rope = S(inWell, 'path', { stroke: '#a1887f', 'stroke-width': 4, fill: 'none' }), bucket = S(inWell, 'g', {});
       S(bucket, 'path', { d: 'M-26 0 L26 0 L20 44 L-20 44 Z', fill: F.grad(sv, [['#90a4ae', 0], ['#546e7a', 1]], { x2: 1, y2: 0 }), stroke: '#37474f', 'stroke-width': 2 }); S(bucket, 'path', { d: 'M-26 0 Q0 -26 26 0', stroke: '#37474f', 'stroke-width': 3, fill: 'none' }); S(bucket, 'ellipse', { cx: 0, cy: 3, rx: 24, ry: 5, fill: '#4fc3f7' });
-      var drips = fixedBurst(sv, 8, { col: '#29b6f6', v: 40, spread: .6, ang: Math.PI / 2, life: .8, r: 3, g: 500 });
+      var drips = fixedBurst(inWell, 8, { col: '#29b6f6', v: 40, spread: .6, ang: Math.PI / 2, life: .8, r: 3, g: 500 });
       var wall = S(sv, 'path', { d: 'M' + (CX - 154) + ' 330 Q' + (CX - 30) + ' 362 ' + (CX + 94) + ' 330 V' + GY + ' H' + (CX - 154) + ' Z', fill: F.grad(sv, [['#bcaaa4', 0], ['#8d6e63', 1]]), stroke: '#5d4037', 'stroke-width': 3 });
       for (var r = 0; r < 4; r++) for (var c = 0; c < 7; c++) S(sv, 'path', { d: 'M' + (CX - 150 + c * 36 + (r % 2) * 18) + ' ' + (350 + r * 22) + ' h30', stroke: 'rgba(80,50,30,.4)', 'stroke-width': 2 });
       void wall;
@@ -1305,13 +1305,13 @@
       S(trophy, 'path', { d: 'M-50 -60 Q-82 -58 -74 -28 Q-66 -8 -40 -14 M50 -60 Q82 -58 74 -28 Q66 -8 40 -14', stroke: '#f9a825', 'stroke-width': 8, fill: 'none' }); S(trophy, 'rect', { x: -10, y: 12, width: 20, height: 30, fill: '#f9a825' }); S(trophy, 'rect', { x: -40, y: 40, width: 80, height: 18, rx: 4, fill: '#6d4c41' });
       F.star(trophy, 0, -36, 20, '#fff');
       var kinds = ['ramp', 'wedge', 'screw', 'wheel', 'pulley', 'lever'], ic = kinds.map(function (k) { var g = S(sv, 'g', {}); S(g, 'circle', { r: 50, fill: '#fff', stroke: MCOL[k], 'stroke-width': 4, filter: F.filt(sv, 'shadow', 3) }); var m = machineIcon(g, sv, k); m.g.setAttribute('transform', 'scale(.62)'); return { g: g, m: m }; });
-      var k1 = boy(sv, 150, 300, { s: .8, shirt: '#e53935' }), k2 = boy(sv, 610, 300, { s: .8, shirt: '#1e88e5', flip: 1, ph: .6 });
+      var k1 = boy(sv, 92, 300, { s: .8, shirt: '#e53935' }), k2 = boy(sv, 668, 300, { s: .8, shirt: '#1e88e5', flip: 1, ph: .6 });
       var ttl = tag(sv, 380, 60, 'آفرین! شش ماشین ساده را شناختی', { size: 24, fill: '#2e7d32', stroke: '#a5d6a7' }), st = sparkles(sv, 14, [40, 40, 680, 380], '#fff59d');
       return function (u) {
         conf.forEach(function (c) { var y = ((u * c.sp + c.ph * 140) % 600) - 40; tr(c.e, c.x + Math.sin(u * 2 + c.ph) * 20, y, 1, u * 160 + c.ph * 100); });
         F.pop(trophy, 380, 270, seg(u, .2, .7), 1.1);
-        ic.forEach(function (o, i) { var a = u * .5 + i * Math.PI / 3, p = seg(u, .6 + i * .2, .5); F.pop(o.g, 380 + Math.cos(a) * 230, 260 + Math.sin(a) * 120, p, .9); o.m.set(u); });
-        k1.set(u, { jump: 1, arm: -150, arm2: -30 }); k2.set(u, { jump: 1, arm: -150, arm2: -30 });
+        ic.forEach(function (o, i) { var a = u * .5 + i * Math.PI / 3, p = seg(u, .6 + i * .2, .5); F.pop(o.g, 380 + Math.cos(a) * 178, 268 + Math.sin(a) * 128, p, .82); o.m.set(u); });
+        [k1, k2].forEach(function (k, i) { var w = Math.sin(u * 7 + i * 2) * 18; k.set(u, { jump: 1, arm: 150 + w, arm2: -150 - w, talk: true }); });
         ttl.show(seg(u, .5, .6)); twinkleAll(st, u, .9);
       };
     }
@@ -1377,7 +1377,7 @@
     root.innerHTML = ''; var M = 0, done2 = {}, run = -1, rt = 0, h = 20, rig, BAR = {};
     para(root, G, '<b>آزمایش صفحهٔ ۷۲:</b> ارتفاع سطح شیب‌دار را عوض کن و هر بار «آزمایش کن» را بزن. دست‌کم <b>سه ارتفاع مختلف</b> را امتحان کن و نمودار را نگاه کن.');
     var sv = sim(root, G, 760, 450, 'سطح شیب‌دار با ارتفاع قابل تغییر و نمودار طول کش', 700);
-    classroom(sv, 430); rig = rampRig(sv, { x0: 40, gy: 430, len: 60, px: 4, ks: 1.4 });
+    classroom(sv, 430); rig = rampRig(sv, { x0: 40, gy: 430, len: 60, px: 4, ks: 1.1 });
     var ch = S(sv, 'g', {}); S(ch, 'rect', { x: 490, y: 40, width: 260, height: 330, rx: 18, fill: 'rgba(255,255,255,.94)', stroke: '#bcaaa4', 'stroke-width': 3 });
     F.text(ch, 620, 70, 'طول کش (سانتی‌متر)', { size: 16, fill: '#4e342e' }); S(ch, 'path', { d: 'M505 330 H738', stroke: '#8d6e63', 'stroke-width': 2 });
     var refY = 330 - (bandLen(1) - 8) * 20; S(ch, 'path', { d: 'M505 ' + refY + ' H738', stroke: '#5e35b1', 'stroke-width': 2, 'stroke-dasharray': '6 5' }); F.text(ch, 735, refY - 6, 'مستقیم: ۲۰', { size: 13, fill: '#5e35b1', anchor: 'start' });
