@@ -1,0 +1,76 @@
+/* نسخهٔ مستقل درس — پنجرهٔ نام، جشن بازی، گواهی‌نامهٔ A4 */
+.topbar .brand { cursor: default; }
+.solo-dlg { border: 0; border-radius: 22px; padding: 0; width: min(420px, 92vw); box-shadow: 0 24px 60px rgba(20, 40, 90, .3); direction: rtl; font-family: Vazirmatn, Tahoma, sans-serif; }
+.solo-dlg::backdrop { background: rgba(20, 32, 60, .55); }
+.solo-dlg form { padding: 22px 22px 18px; text-align: center; }
+.solo-dlg .sd-ic { font-size: 40px; }
+.solo-dlg h2 { margin: 6px 0 4px; font-size: 1.25rem; color: var(--ink); }
+.solo-dlg p { margin: 0 0 12px; color: var(--mut); }
+.solo-dlg input { width: 100%; box-sizing: border-box; font: 800 1.1rem Vazirmatn, Tahoma, sans-serif; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; text-align: center; }
+.solo-dlg input:focus { outline: none; border-color: var(--b); box-shadow: 0 0 0 4px var(--bl); }
+.solo-dlg .sd-msg { min-height: 1.4em; color: var(--r); font-weight: 800; font-size: .9rem; margin: 6px 0; }
+.solo-dlg .sd-row { display: flex; gap: 10px; justify-content: center; }
+
+.solo-cel { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(15, 30, 60, .55); direction: rtl; font-family: Vazirmatn, Tahoma, sans-serif; animation: scFade .25s ease-out; }
+.solo-cel .sc-box { position: relative; width: min(380px, 90vw); text-align: center; color: #fff; padding: 26px 22px 22px; border-radius: 26px; background: radial-gradient(circle at 50% 0, #2f9b72, #0f5a45 70%); box-shadow: 0 30px 70px rgba(0, 0, 0, .35); animation: scPop .45s cubic-bezier(.2, 1.4, .4, 1); }
+.solo-cel .sc-badge { width: 84px; height: 84px; margin: -64px auto 6px; border-radius: 50%; background: #fff8e1; border: 5px solid #f4b400; display: grid; place-items: center; font-size: 42px; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
+.solo-cel .sc-k { font-size: .85rem; opacity: .85; font-weight: 700; }
+.solo-cel .sc-t { font-size: 1.35rem; font-weight: 900; margin: 4px 0 8px; }
+.solo-cel .sc-st span { font-size: 44px; color: rgba(255, 255, 255, .25); display: inline-block; animation: scStar .5s both cubic-bezier(.2, 1.6, .4, 1); }
+.solo-cel .sc-st span.on { color: #ffd54a; text-shadow: 0 3px 0 #c98a00; }
+.solo-cel p { margin: 8px 0 16px; font-weight: 700; line-height: 1.8; }
+.solo-cel .sc-conf { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.solo-cel .sc-conf i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation: scFall 2.4s linear infinite; }
+@keyframes scFade { from { opacity: 0; } }
+@keyframes scPop { from { transform: scale(.6); opacity: 0; } }
+@keyframes scStar { from { transform: scale(0) rotate(-90deg); } }
+@keyframes scFall { to { transform: translateY(110vh) rotate(540deg); } }
+
+/* ───── گواهی‌نامه ───── */
+.solo-cert-host { position: relative; width: 100%; max-width: 794px; margin: 0 auto; }
+.solo-cert { position: absolute; top: 0; right: 0; width: 794px; height: 1123px; transform-origin: top right; box-sizing: border-box; padding: 70px 76px 60px; direction: rtl; font-family: Vazirmatn, Tahoma, sans-serif; color: #1f2a44;
+  background: radial-gradient(circle at 50% 38%, #fffdf6, #fbf3df); box-shadow: 0 10px 34px rgba(60, 40, 10, .18); display: flex; flex-direction: column; overflow: hidden; }
+.solo-cert .cf1 { position: absolute; inset: 18px; border: 6px solid var(--a1); border-radius: 6px; pointer-events: none; }
+.solo-cert .cf2 { position: absolute; inset: 32px; border: 2px solid var(--a2); border-radius: 4px; pointer-events: none; }
+.solo-cert .cf2::before, .solo-cert .cf2::after { content: '❖'; position: absolute; color: var(--a2); font-size: 26px; top: -16px; right: 50%; transform: translateX(50%); background: #fdf8ea; padding: 0 8px; }
+.solo-cert .cf2::after { top: auto; bottom: -16px; }
+.solo-cert .ch { display: flex; justify-content: space-between; align-items: flex-start; }
+.solo-cert .cb { font-family: olAmiri, serif; font-size: 22px; color: var(--a1); font-weight: 700; }
+.solo-cert .csch { text-align: left; line-height: 1.5; }
+.solo-cert .csch b { display: block; color: var(--a1); font-size: 17px; }
+.solo-cert .csch span { font-size: 12px; color: #6b5a3a; }
+.solo-cert .ct { margin: 10px 0 0; text-align: center; font-family: olNastaliq, olAmiri, serif; font-size: 76px; line-height: 1.4; color: var(--a1); font-weight: 400; }
+.solo-cert .csub { text-align: center; color: var(--a2); font-weight: 800; font-size: 15px; margin-top: -6px; }
+.solo-cert .ctx { margin: 20px 0 14px; font-size: 16.5px; line-height: 2.15; text-align: justify; }
+.solo-cert .cn { font-size: 21px; color: var(--a1); border-bottom: 2px dotted var(--a2); padding: 0 6px; }
+.solo-cert .cstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.solo-cert .cs { border: 2px solid color-mix(in srgb, var(--a2) 55%, #fff); background: #fff; border-radius: 12px; text-align: center; padding: 8px 4px; }
+.solo-cert .cs b { display: block; font-size: 20px; color: var(--a1); }
+.solo-cert .cs span { font-size: 11.5px; color: #6b5a3a; font-weight: 700; }
+.solo-cert .csk { margin-top: 14px; flex: 1; min-height: 0; overflow: hidden; }
+.solo-cert .csk h3 { margin: 0 0 6px; font-size: 14px; color: var(--a1); }
+.solo-cert .csk ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+.solo-cert .csk li { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; font-weight: 700; line-height: 1.45; border-bottom: 1px dashed #e8dcc0; padding-bottom: 3px; }
+.solo-cert .csk li i { font-style: normal; flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: #eee; color: #999; }
+.solo-cert .csk li.ok i { background: var(--a1); color: #fff; }
+.solo-cert .csk li small { display: block; font-size: 10px; color: #8a7a5a; font-weight: 500; }
+.solo-cert .csk.c3 ul { grid-template-columns: 1fr 1fr 1fr; gap: 3px 10px; }
+.solo-cert .csk.c3 li { font-size: 11px; }
+.solo-cert .cq { margin: 10px 0 8px; text-align: center; font-size: 15px; font-weight: 800; color: var(--a1); }
+.solo-cert .cfoot { display: flex; justify-content: space-between; align-items: center; }
+.solo-cert .cfi { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 170px; font-size: 12px; color: #6b5a3a; }
+.solo-cert .cfi b { font-size: 16px; color: #1f2a44; }
+.solo-cert .cfi .sig { margin-top: 14px; border-top: 1px solid #b8a67e; padding-top: 2px; width: 120px; text-align: center; }
+.solo-cert .cseal { width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle, #fff 55%, color-mix(in srgb, var(--a2) 25%, #fff)); border: 4px double var(--a2); display: grid; place-items: center; transform: rotate(-8deg); }
+.solo-cert .cseal div { text-align: center; display: flex; flex-direction: column; line-height: 1.35; }
+.solo-cert .cseal b { color: var(--a1); font-size: 14px; }
+.solo-cert .cseal span { font-size: 11px; color: var(--a2); font-weight: 800; }
+.solo-cert .cseal em { font-style: normal; color: var(--a2); font-size: 12px; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  body.solo-p .ol-end, body.solo-p .ol-row, body.solo-p .ol-banner, body.solo-p .solo-cel { display: none !important; }
+  body.solo-p .solo-cert:not(.pt) { display: none !important; }
+  body.solo-p .solo-cert-host { max-width: none; height: auto !important; }
+  body.solo-p .solo-cert { position: static; transform: none !important; width: 210mm; height: 297mm; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
