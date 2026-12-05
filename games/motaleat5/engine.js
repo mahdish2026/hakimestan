@@ -1,0 +1,988 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   مطالعات اجتماعی پنجم حکیمستان — موتور فیلم و برنامهٔ درس (برگرفته از موتور ریاضی پنجم و مدرسهٔ علوم)
+   نشانه‌گذاری ریاضی در متن‌ها: $…$ ← عبارت چپ‌به‌راست، {a/b} ← کسر
+   هر درس:  oloom5/dNN/data.js   ← OLOOM.data({...})   (ساختهٔ tools/oloom5/build.py: متن، زمان‌بندی صدا، پاسخ‌ها، آزمون)
+            oloom5/dNN/lesson.js ← OLOOM.lesson({ scenes:{s1:fn,...}, games:[{id,tab,title,intro,mount(root,G)}] })
+            سپس OLOOM.start()
+   فیلم درس: صحنهٔ ۱۲۸۰×۷۲۰ که هر قاب آن تابعی از (صحنه، زمان، زمان‌بندی جمله‌ها) است؛ سر هر پرسش صبر می‌کند.
+   پنل معلم: HakimCompanion.reportAnswer / reportStage (game_id = oloom5-dNN) — گواهی: HakimCert
+   پیشرفت: localStorage «hakim.oloom5.v1» ← صفحهٔ مدرسهٔ علوم (oloom.html) درصد هر درس را از همین‌جا می‌خواند.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function (G) {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 1280, H = 720;
+  var KEY = 'hakim.motaleat5.v1';
+  var D = null, LS = null;
+  var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var eo = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var eio = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var ap = function (t, t0, d) { return eo((t - t0) / (d || .55)); };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+  var FA = function (n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  /* ریاضی: $…$ ← عبارت چپ‌به‌راست؛ {a/b} ← کسر روی هم */
+  var MX = function (v) {
+    return esc(v).replace(/\$([^$]+)\$/g, function (_, m) {
+      return '<span class="mx" dir="ltr">' + m.replace(/[\u200e\u200f]/g, '').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, function (_, a, b) { return '<span class="mf"><b>' + a + '</b><i>' + b + '</i></span>'; }) + '</span>';
+    }).replace(/\n/g, '<br>');
+  };
+  /* نسخهٔ تک‌فایل (برای درایو): صدا و تصویر از HAKIM_ASSETS (data URI) */
+  var AS = function (u) { return (G.HAKIM_ASSETS && G.HAKIM_ASSETS[u]) || u; };
+  var MXT = function (v) { return String(v == null ? '' : v).replace(/\$([^$]+)\$/g, function (_, m) { return m.replace(/[\u200e\u200f]/g, '').replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '$1/$2'); }); };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduced = function () { try { return G.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+
+  /* ───────────── stage kit (برای نقاشی صحنه‌ها در lesson.js) ───────────── */
+  function el(tag, cls, parent, html) {
+    var e = document.createElement(tag); if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e;
+  }
+  function box(parent, cls, x, y, w, h, html) {
+    var e = el('div', 'bx ' + (cls || ''), parent, html);
+    e.style.left = x + 'px'; e.style.top = y + 'px';
+    if (w != null) e.style.width = w + 'px'; if (h != null) e.style.height = h + 'px';
+    return e;
+  }
+  function img(parent, src, x, y, w, h, cls) {
+    var e = el('img', 'bx ' + (cls || ''), parent); e.src = src; e.alt = ''; e.decoding = 'async';
+    e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.width = w + 'px'; if (h) e.style.height = h + 'px';
+    return e;
+  }
+  function svg(parent, x, y, w, h, vb) {
+    var s = document.createElementNS(NS, 'svg');
+    s.setAttribute('class', 'bx'); s.setAttribute('width', w); s.setAttribute('height', h);
+    s.setAttribute('viewBox', vb || ('0 0 ' + w + ' ' + h)); s.style.left = x + 'px'; s.style.top = y + 'px';
+    parent.appendChild(s); return s;
+  }
+  function S(parent, tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e); return e;
+  }
+  function show(e, a, dy, sc, extra) {
+    e.style.opacity = a.toFixed(3);
+    e.style.visibility = a <= 0.001 ? 'hidden' : 'visible';
+    var tr = '';
+    if (dy) tr += 'translateY(' + ((1 - a) * dy).toFixed(1) + 'px) ';
+    if (sc) tr += 'scale(' + lerp(sc, 1, a).toFixed(3) + ') ';
+    if (extra) tr += extra;
+    e.style.transform = tr;
+  }
+  function moveTo(e, x, y) { e.style.left = x.toFixed(1) + 'px'; e.style.top = y.toFixed(1) + 'px'; }
+  function pulse(t, t0, t1, amp, per) {
+    if (t < t0 || t > t1) return 1;
+    var k = Math.min(1, (t - t0) / .3, (t1 - t) / .3);
+    return 1 + amp * k * (.5 + .5 * Math.sin((t - t0) * 2 * Math.PI / (per || .9) - Math.PI / 2));
+  }
+
+  /* ───── جعبه‌ابزار پویانمایی (KIT.fx): گرادیان، درخشش، خورشید خندان، ابر، بچه‌ها، ستاره و برچسب — برای صحنه‌های همهٔ درس‌ها ───── */
+  var FX = (function () {
+    var n = 0;
+    function nid(p) { return 'fx' + (p || '') + (++n); }
+    function defs(sv) { var d = sv.querySelector('defs'); if (!d) { d = document.createElementNS(NS, 'defs'); sv.insertBefore(d, sv.firstChild); } return d; }
+    function grad(sv, stops, o) {
+      o = o || {}; var id = nid('g');
+      var g = S(defs(sv), o.radial ? 'radialGradient' : 'linearGradient', o.radial ? { id: id, cx: o.cx || '50%', cy: o.cy || '50%', r: o.r || '60%' } : { id: id, x1: o.x1 || 0, y1: o.y1 || 0, x2: o.x2 != null ? o.x2 : 0, y2: o.y2 != null ? o.y2 : 1 });
+      stops.forEach(function (s, k) { S(g, 'stop', { offset: s[1] != null ? s[1] : k / Math.max(1, stops.length - 1), 'stop-color': s[0], 'stop-opacity': s[2] != null ? s[2] : 1 }); });
+      return 'url(#' + id + ')';
+    }
+    function filt(sv, kind, v) {
+      var id = nid('f'), f = S(defs(sv), 'filter', { id: id, x: '-60%', y: '-60%', width: '220%', height: '220%' });
+      if (kind === 'shadow') S(f, 'feDropShadow', { dx: 0, dy: v || 6, stdDeviation: (v || 6) * 1.1, 'flood-color': '#0b1d3a', 'flood-opacity': .22 });
+      else { S(f, 'feGaussianBlur', { stdDeviation: v || 6, result: 'b' }); if (kind === 'glow') { var m = S(f, 'feMerge', {}); S(m, 'feMergeNode', { in: 'b' }); S(m, 'feMergeNode', { in: 'SourceGraphic' }); } }
+      return 'url(#' + id + ')';
+    }
+    function back(x) { x = clamp(x); var c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+    function seg(u, a, d) { return eio(clamp((u - a) / d)); }
+    function star(g, x, y, r, col) { return S(g, 'path', { d: 'M0 ' + (-r) + ' Q' + r * .18 + ' ' + (-r * .18) + ' ' + r + ' 0 Q' + r * .18 + ' ' + r * .18 + ' 0 ' + r + ' Q' + (-r * .18) + ' ' + r * .18 + ' ' + (-r) + ' 0 Q' + (-r * .18) + ' ' + (-r * .18) + ' 0 ' + (-r) + 'Z', fill: col || '#fff', transform: 'translate(' + x + ' ' + y + ')' }); }
+    function twinkle(el, x, y, t, ph, sc) { var k = .5 + .5 * Math.sin(t * 4 + (ph || 0) * 6.28); el.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + (t * 40 + (ph || 0) * 90).toFixed(1) + ') scale(' + ((sc || 1) * (.45 + .65 * k)).toFixed(3) + ')'); el.setAttribute('opacity', (.35 + .65 * k).toFixed(2)); }
+    /* خورشید خندان با هاله و پرتوهای چرخان */
+    function sun(sv, x, y, r, o) {
+      o = o || {};
+      var g = S(sv, 'g', {});
+      var halo = S(g, 'circle', { cx: x, cy: y, r: r * 2.3, fill: grad(sv, [['#fff59d', 0, .75], ['#ffe082', .45, .35], ['#ffe082', 1, 0]], { radial: 1 }) });
+      var rays = S(g, 'g', {});
+      for (var i = 0; i < 12; i++) S(rays, 'path', { d: 'M' + (-r * .16) + ' ' + (-r * 1.22) + ' L0 ' + (-r * (i % 2 ? 1.62 : 1.85)) + ' L' + (r * .16) + ' ' + (-r * 1.22) + ' Z', fill: '#ffb300', transform: 'rotate(' + i * 30 + ')' });
+      rays.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+      S(g, 'circle', { cx: x, cy: y, r: r, fill: grad(sv, [['#fff8c4', 0], ['#ffd54f', .55], ['#ffb300', 1]], { radial: 1, cx: '38%', cy: '35%', r: '70%' }), stroke: '#ffa000', 'stroke-width': Math.max(2, r * .06) });
+      var eyes = [];
+      if (o.face !== false) {
+        eyes.push(S(g, 'ellipse', { cx: x - r * .32, cy: y - r * .12, rx: r * .09, ry: r * .13, fill: '#6d3b00' }), S(g, 'ellipse', { cx: x + r * .32, cy: y - r * .12, rx: r * .09, ry: r * .13, fill: '#6d3b00' }));
+        S(g, 'path', { d: 'M' + (x - r * .36) + ' ' + (y + r * .18) + ' Q' + x + ' ' + (y + r * .55) + ' ' + (x + r * .36) + ' ' + (y + r * .18), fill: 'none', stroke: '#6d3b00', 'stroke-width': Math.max(2, r * .08), 'stroke-linecap': 'round' });
+        S(g, 'circle', { cx: x - r * .55, cy: y + r * .18, r: r * .13, fill: '#ff8a65', opacity: .55 }); S(g, 'circle', { cx: x + r * .55, cy: y + r * .18, r: r * .13, fill: '#ff8a65', opacity: .55 });
+      }
+      return { g: g, set: function (t) {
+        rays.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + (t * 14).toFixed(1) + ') scale(' + (1 + .05 * Math.sin(t * 3)).toFixed(3) + ')');
+        halo.setAttribute('r', (r * (2.2 + .15 * Math.sin(t * 2))).toFixed(1));
+        var bl = ((t * .35 + .3) % 1) < .05 ? .15 : 1; eyes.forEach(function (e) { e.setAttribute('ry', (r * .13 * bl).toFixed(1)); });
+      } };
+    }
+    function cloud(sv, x, y, s, o) {
+      o = o || {};
+      var g = S(sv, 'g', { transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')' });
+      S(g, 'path', { d: 'M-90 30 Q-110 30 -110 8 Q-110 -16 -84 -16 Q-80 -50 -42 -50 Q-20 -76 14 -62 Q40 -82 66 -54 Q104 -56 104 -18 Q126 -12 120 12 Q116 30 94 30 Z', fill: o.fill || grad(sv, [['#ffffff', 0], ['#dde9f5', 1]]), stroke: o.stroke || 'rgba(120,150,190,.35)', 'stroke-width': 3 });
+      return g;
+    }
+    /* بچه (پسر یا دختر با مقنعه): {g, set(t, {talk, arm, arm2, look, jump})} */
+    function kid(sv, x, y, o) {
+      o = o || {}; var s = o.s || 1;
+      var root = S(sv, 'g', {}), g = S(root, 'g', {});
+      var skin = grad(sv, [['#ffe0c2', 0], ['#f6c79f', 1]], { radial: 1, cx: '40%', cy: '35%', r: '75%' });
+      S(g, 'ellipse', { cx: 0, cy: 150, rx: 44, ry: 8, fill: 'rgba(0,0,0,.12)' });
+      S(g, 'rect', { x: -22, y: 92, width: 18, height: 56, rx: 8, fill: o.pants || '#37474f' }); S(g, 'rect', { x: 4, y: 92, width: 18, height: 56, rx: 8, fill: o.pants || '#37474f' });
+      S(g, 'ellipse', { cx: -13, cy: 148, rx: 14, ry: 7, fill: '#263238' }); S(g, 'ellipse', { cx: 13, cy: 148, rx: 14, ry: 7, fill: '#263238' });
+      var arm2 = S(g, 'g', { transform: 'translate(24 30)' }); S(arm2, 'rect', { x: -7, y: 0, width: 14, height: 50, rx: 7, fill: o.shirt || '#42a5f5' }); S(arm2, 'circle', { cx: 0, cy: 52, r: 8, fill: '#f6c79f' });
+      S(g, 'path', { d: 'M-30 34 Q-32 22 -18 20 H18 Q32 22 30 34 L28 100 H-28 Z', fill: o.shirt || '#42a5f5' });
+      if (o.girl) S(g, 'path', { d: 'M-34 -30 Q-40 30 -26 40 L26 40 Q40 30 34 -30 Q30 -70 0 -70 Q-30 -70 -34 -30 Z', fill: o.scarf || '#283593' });
+      var head = S(g, 'g', {});
+      S(head, 'circle', { cx: 0, cy: -22, r: 30, fill: skin });
+      if (o.girl) S(head, 'path', { d: 'M-30 -26 Q-30 -56 0 -56 Q30 -56 30 -26 Q24 -44 0 -44 Q-24 -44 -30 -26 Z', fill: o.scarf || '#283593' });
+      else S(head, 'path', { d: 'M-31 -22 Q-34 -58 0 -56 Q30 -58 31 -24 Q24 -40 6 -38 Q-10 -46 -31 -22 Z', fill: o.hair || '#4e342e' });
+      var eyes = [S(head, 'ellipse', { cx: -10, cy: -22, rx: 3.6, ry: 4.6, fill: '#2b1a10' }), S(head, 'ellipse', { cx: 10, cy: -22, rx: 3.6, ry: 4.6, fill: '#2b1a10' })];
+      S(head, 'circle', { cx: -18, cy: -12, r: 4.5, fill: '#ff8a80', opacity: .45 }); S(head, 'circle', { cx: 18, cy: -12, r: 4.5, fill: '#ff8a80', opacity: .45 });
+      var mouth = S(head, 'path', { fill: '#b23b2e', stroke: '#8d2a1f', 'stroke-width': 2, 'stroke-linecap': 'round' });
+      var arm = S(g, 'g', { transform: 'translate(-24 30)' }); S(arm, 'rect', { x: -7, y: 0, width: 14, height: 50, rx: 7, fill: o.shirt || '#42a5f5' }); var hand = S(arm, 'circle', { cx: 0, cy: 52, r: 8, fill: '#f6c79f' });
+      var ph = o.ph || 0;
+      function set(t, p) {
+        p = p || {};
+        var jump = p.jump ? Math.abs(Math.sin(t * 5)) * 12 * p.jump : 0, bob = Math.sin(t * 2 + ph) * 2;
+        root.setAttribute('transform', 'translate(' + x + ' ' + (y - jump + bob).toFixed(1) + ') scale(' + (o.flip ? -s : s) + ' ' + s + ')');
+        head.setAttribute('transform', 'rotate(' + ((p.look || 0) + Math.sin(t * 1.3 + ph) * 3).toFixed(1) + ' 0 -10)');
+        var bl = ((t * .3 + ph) % 1) < .05 ? .12 : 1; eyes.forEach(function (e) { e.setAttribute('ry', (4.6 * bl).toFixed(2)); });
+        var open = p.talk ? (.5 + .5 * Math.sin(t * 16)) * 6 : 0, smile = p.sad ? -4 : 6;
+        mouth.setAttribute('d', 'M-9 -6 Q0 ' + (-6 + smile + open) + ' 9 -6' + (open > .5 ? ' Q0 ' + (-6 + open * .4) + ' -9 -6' : ''));
+        mouth.setAttribute('fill', open > .5 ? '#b23b2e' : 'none');
+        arm.setAttribute('transform', 'translate(-24 30) rotate(' + (p.arm != null ? p.arm : 8) + ')');
+        arm2.setAttribute('transform', 'translate(24 30) rotate(' + (p.arm2 != null ? p.arm2 : -8) + ')');
+      }
+      set(0);
+      return { g: root, arm: arm, hand: hand, set: set };
+    }
+    /* برچسب گرد با متن فارسی */
+    function pill(sv, x, y, txt, o) {
+      o = o || {}; var fs = o.size || 22;
+      var g = S(sv, 'g', { transform: 'translate(' + x + ' ' + y + ')' });
+      var r = S(g, 'rect', { y: -fs * .95, height: fs * 1.75, rx: fs * .87, fill: o.bg || '#fff', stroke: o.stroke || 'none', 'stroke-width': 3, filter: o.shadow === false ? null : o.filter || '' });
+      var t = S(g, 'text', { x: 0, y: fs * .1, 'text-anchor': 'middle', 'dominant-baseline': 'middle', direction: 'rtl', 'font-size': fs, 'font-weight': 900, fill: o.fill || '#1f2a44', 'font-family': 'Vazirmatn, Tahoma, sans-serif' });
+      function setText(s) { t.textContent = s; var w = Math.max(fs * 2, s.length * fs * .56 + fs * 1.4); r.setAttribute('x', (-w / 2).toFixed(1)); r.setAttribute('width', w.toFixed(1)); }
+      setText(txt || '');
+      return { g: g, setText: setText, text: t, rect: r };
+    }
+    function text(g, x, y, s, o) { o = o || {}; var t = S(g, 'text', { x: x, y: y, 'text-anchor': o.anchor || 'middle', direction: 'rtl', 'font-size': o.size || 24, 'font-weight': o.weight || 900, fill: o.fill || '#1f2a44', 'font-family': 'Vazirmatn, Tahoma, sans-serif' }); if (o.stroke) { t.setAttribute('stroke', o.stroke); t.setAttribute('stroke-width', o.sw || 5); t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke-linejoin', 'round'); } t.textContent = s; return t; }
+    function line(g, a) { return S(g, 'line', a || {}); }
+    function setL(l, x1, y1, x2, y2) { l.setAttribute('x1', x1.toFixed(1)); l.setAttribute('y1', y1.toFixed(1)); l.setAttribute('x2', x2.toFixed(1)); l.setAttribute('y2', y2.toFixed(1)); }
+    function pop(el, x, y, a, base) { var b = back(a) * (base || 1); el.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + Math.max(.001, b).toFixed(3) + ')'); el.setAttribute('opacity', clamp(a * 3).toFixed(2)); }
+    return { id: nid, defs: defs, grad: grad, filt: filt, back: back, seg: seg, star: star, twinkle: twinkle, sun: sun, cloud: cloud, kid: kid, pill: pill, text: text, line: line, setL: setL, pop: pop };
+  })();
+  /* پس‌زمینهٔ متحرک پیش‌فرض صحنه‌ها: حباب‌های رنگی نرم و ستاره‌های ریز */
+  function defaultBg(sv) {
+    var cols = ['#bbdefb', '#c8e6c9', '#fff9c4', '#f8bbd0', '#d1c4e9', '#b2ebf2'], bub = [], st = [];
+    for (var i = 0; i < 14; i++) bub.push(S(sv, 'circle', { r: 30 + (i * 37) % 70, fill: cols[i % cols.length], opacity: .35 }));
+    for (var j = 0; j < 12; j++) st.push(FX.star(sv, 0, 0, 7 + j % 3 * 3, '#ffd54f'));
+    return function (t) {
+      bub.forEach(function (b, i) { var x = (i * 97 + t * (8 + i % 4 * 3)) % 1400 - 60, y = 690 - ((i * 53 + t * (10 + i % 5 * 4)) % 760); b.setAttribute('cx', x.toFixed(1)); b.setAttribute('cy', y.toFixed(1)); });
+      st.forEach(function (s, i) { FX.twinkle(s, (i * 211) % 1260 + 10, 70 + (i * 131) % 600, t, i / 12, .9); });
+    };
+  }
+  var KIT = { W: W, H: H, el: el, box: box, img: img, svg: svg, S: S, show: show, moveTo: moveTo, pulse: pulse, ap: ap, eo: eo, eio: eio, lerp: lerp, clamp: clamp, FA: FA, esc: esc, fx: FX };
+
+  /* ───────────── ذخیرهٔ پیشرفت ───────────── */
+  function loadAll() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function saveAll(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  var store = null, rec = null;
+  function pct() {
+    var ns = D.scenes.length, seen = D.scenes.filter(function (s) { return rec.seen[s.id]; }).length;
+    var gs = LS.games || [], gsum = 0;
+    gs.forEach(function (g) { gsum += Math.min(3, rec.games[g.id] || 0) / 3; });
+    var q = rec.quiz ? rec.quiz.best / rec.quiz.tot : 0;
+    var p = gs.length ? (seen / ns) * .4 + (gsum / gs.length) * .3 + q * .3 : (seen / ns) * .6 + q * .4;
+    return Math.round(100 * p);
+  }
+  function persist() {
+    rec.pct = pct(); rec.title = D.title; rec.t = Date.now();
+    store.lessons = store.lessons || {}; store.lessons[D.n] = rec; saveAll(store);
+  }
+
+  /* ───────────── پنل معلم و حکیم ───────────── */
+  var GAME_ID = '';
+  var HC = function () { return G.HakimCompanion; };
+  function kidName() { try { return (G.HakimStudent && G.HakimStudent.name('')) || ''; } catch (e) { return ''; } }
+  function report(o) { try { HC() && HC().reportAnswer(Object.assign({ gameId: GAME_ID, name: kidName() || 'دانش‌آموز' }, o)); } catch (e) {} }
+  function reportStage(o) { try { HC() && HC().reportStage(Object.assign({ gameId: GAME_ID, name: kidName() || 'دانش‌آموز' }, o)); } catch (e) {} }
+
+  /* ───────────── صدا ───────────── */
+  var BASE = 'motaleat5/', cache = {}, clip = null, sfxOn = true;
+  function audioUrl(id) {
+    var tl = (D.timeline && D.timeline.scenes || []).filter(function (x) { return x.id === id; })[0];
+    return tl && tl.src ? tl.src : BASE + 'd' + D.nn + '/a/' + id + '.mp3';   /* src: صدای مشترک (مثل بسم‌الله با تلاوت عفاسی) */
+  }
+  function getA(url) { if (!cache[url]) { cache[url] = new Audio(AS(url)); cache[url].preload = 'auto'; } return cache[url]; }
+  function stopClip() { if (clip) { try { clip.pause(); } catch (e) {} clip = null; } }
+  function fb(ok) {
+    if (!sfxOn) return;
+    stopClip(); var a = getA(BASE + 'audio/' + (ok ? 'ok' : 'no') + '.mp3'); clip = a;
+    try { a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+
+  /* ═════════════════════════ اجرا ═════════════════════════ */
+  function start(cfg) {
+    cfg = cfg || {};
+    if (!D || !LS) { console.error('OLOOM: data.js or lesson.js missing'); return; }
+    D.nn = (D.n < 10 ? '0' : '') + D.n; GAME_ID = cfg.gameId || ('motaleat5-d' + D.nn); if (cfg.base) BASE = cfg.base;
+    store = loadAll(); store.lessons = store.lessons || {};
+    rec = store.lessons[D.n] || {}; rec.seen = rec.seen || {}; rec.games = rec.games || {};
+    try { sfxOn = localStorage.getItem('hakim.motaleat5.sfx') !== '0'; } catch (e) {}
+    BOOK = !D.timeline;
+    buildShell();
+    if (BOOK) initBook(); else { initPlayer(); if (D.book) initBook(); }
+    initGames();
+    initAnswers();
+    initQuiz();
+    initTop();
+    try { HC() && HC().mount({ gameId: GAME_ID, name: kidName(), intro: BOOK ? 'سلام! من حکیمم. درس را صفحه به صفحه، مثل کتاب، بخوان و سر هر پرسش اول خودت فکر کن. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' : 'سلام! من حکیمم. اول فیلم درس را ببین؛ سر هر پرسش صبر می‌کنم تا فکر کنی. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' }); } catch (e) {}
+    persist();
+  }
+
+  var TABS = [], BOOK = false;
+  function buildShell() {
+    var main = $('#main');
+    var games = LS.games || [];
+    TABS = [{ id: 'lesson', label: BOOK ? '📖 درس صفحه به صفحه' : '🎬 فیلم درس' }].concat(!BOOK && D.book ? [{ id: 'book', label: '📖 صفحه‌های کتاب' }] : []).concat(games.map(function (g) { return { id: 'g-' + g.id, label: g.tab, game: g }; }),
+      [{ id: 'ans', label: '✍ پاسخ‌ها' }, { id: 'quiz', label: '🏆 آزمون پایانی', cls: 'qt' }, { id: 'cert', label: '📜 گواهی‌نامه', hidden: true }]);
+    var tabs = '<nav class="ol-tabs" role="tablist" aria-label="بخش‌های درس">' + TABS.filter(function (t) { return !t.hidden; }).map(function (t, i) {
+      return '<button type="button" role="tab" id="tab-' + t.id + '" aria-controls="p-' + t.id + '" aria-selected="' + (i === 0) + '" data-p="' + t.id + '"' + (t.cls ? ' class="' + t.cls + '"' : '') + '>' + FA(i + 1) + '. ' + t.label + (t.game ? ' <span class="st" aria-hidden="true"></span>' : '') + '</button>';
+    }).join('') + '</nav>';
+    var panes = TABS.map(function (t, i) { return '<section class="ol-pane' + (i === 0 ? ' on' : '') + '" id="p-' + t.id + '" role="tabpanel" aria-labelledby="tab-' + t.id + '"></section>'; }).join('');
+    main.innerHTML = tabs + panes;
+    $$('.ol-tabs button').forEach(function (b) { b.onclick = function () { openTab(b.dataset.p); }; });
+    paintTabStars();
+  }
+  function openTab(id) {
+    $$('.ol-tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x.dataset.p === id)); });
+    $$('.ol-pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + id); });
+    stopClip();
+    if (id !== 'lesson') lessonPause(); else if (!BOOK) fit();
+    if (id === 'cert') renderCert($('#p-cert'));
+    var tb = $('#tab-' + id); if (tb && tb.scrollIntoView) try { tb.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    G.scrollTo(0, 0);
+  }
+  function paintTabStars() {
+    (LS.games || []).forEach(function (g) {
+      var s = $('#tab-g-' + g.id + ' .st'), n = rec.games[g.id] || 0;
+      if (s) s.textContent = n ? '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n) : '';
+    });
+  }
+
+  /* ═════════════════════════ فیلم درس ═════════════════════════ */
+  var stage = { scenes: [], header: null, overlay: null, cur: -1 };
+  var TL, NSC, cur = 0, t = 0, playing = false, last = 0, waitFor = null, doneP = {}, stopAtQ = true;
+  function initPlayer() {
+    var p = $('#p-lesson');
+    p.innerHTML = '<div class="ol-banner"><span>📽 فیلم درس را قبلاً دیده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b> و گواهی‌نامه‌ات را بگیر.</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>' +
+      '<div id="olHolder"><div id="olStage" aria-hidden="true"></div></div>' +
+      '<div class="ol-sub" id="olSub" aria-live="off"></div>' +
+      '<div class="ol-ctl"><button type="button" class="ol-btn" id="olPlay">▶ پخش</button>' +
+      '<button type="button" class="ol-btn ghost" id="olPrev" aria-label="بخش قبل">→</button>' +
+      '<button type="button" class="ol-btn ghost" id="olNext" aria-label="بخش بعد">←</button>' +
+      '<div class="ol-prog" id="olBar" role="slider" tabindex="0" aria-label="جای پخش فیلم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>' +
+      '<span class="ol-time" id="olTime"></span></div>' +
+      '<div class="ol-wait" id="olWait" role="status"><span>⏸ وقت فکر کردن! <b id="olWaitQ"></b> جوابت را بگو، بعد ادامه بده.</span><button type="button" class="ol-btn green" id="olGo">ادامه ←</button></div>' +
+      '<div class="ol-sw" style="margin-top:8px"><button type="button" id="olStop" aria-pressed="true">⏸ سر هر پرسش صبر کن</button><button type="button" id="olSubBtn" aria-pressed="true">💬 زیرنویس</button><button type="button" id="olFull" aria-pressed="false">⛶ تمام‌صفحه (برای ضبط فیلم)</button></div>' +
+      '<div class="ol-scenes" id="olScenes"></div>';
+    TL = D.timeline; NSC = D.scenes.length;
+    var t0 = 0; TL.scenes.forEach(function (s) { s.start = t0; t0 += s.dur; });
+    stageInit($('#olStage'));
+    var lsc = $('#olScenes');
+    D.scenes.forEach(function (s, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ol-sc';
+      b.innerHTML = '<b>' + FA(i + 1) + '</b><span>' + esc(s.name) + '<small>صفحهٔ ' + esc(s.page) + ' کتاب</small></span>';
+      b.onclick = function () { go(i, 0); lessonPlay(); G.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); }; lsc.appendChild(b);
+    });
+    $('#olPlay').onclick = function () { if (playing) lessonPause(); else { if (cur === NSC - 1 && t >= sc().dur - .05) go(0, 0); lessonPlay(); } };
+    $('#olGo').onclick = function () { if (waitFor) t = Math.max(t, waitFor.e - .3); lessonPlay(); };
+    $('#olPrev').onclick = function () { var p = playing; go(t > 2 ? cur : cur - 1, 0); if (p) lessonPlay(); };
+    $('#olNext').onclick = function () { var p = playing; markSeen(cur); go(cur + 1, 0); if (p) lessonPlay(); };
+    $('#olBar').onclick = function (e) { var r = this.getBoundingClientRect(); seekFrac((r.right - e.clientX) / r.width); };
+    $('#olBar').onkeydown = function (e) {
+      var g = sc().start + t, tot = total();
+      if (e.key === 'ArrowLeft') { e.preventDefault(); seekFrac((g + 5) / tot); } else if (e.key === 'ArrowRight') { e.preventDefault(); seekFrac((g - 5) / tot); }
+    };
+    $('#olStop').onclick = function () { stopAtQ = !stopAtQ; this.setAttribute('aria-pressed', String(stopAtQ)); };
+    $('#olFull').onclick = function () {
+      var h = $('#olHolder'); if (!h) return;
+      if (document.fullscreenElement) { document.exitFullscreen && document.exitFullscreen(); return; }
+      try { var pr = h.requestFullscreen ? h.requestFullscreen() : (h.webkitRequestFullscreen && h.webkitRequestFullscreen()); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    };
+    document.addEventListener('fullscreenchange', function () { var on = document.fullscreenElement === $('#olHolder'); $('#olHolder').classList.toggle('fs', on); $('#olFull').setAttribute('aria-pressed', String(on)); fit(); });
+    $('#olSubBtn').onclick = function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', String(on)); $('#olSub').hidden = !on; };
+    $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.go); }); });
+    G.addEventListener('resize', fit); fit();
+    G.addEventListener('keydown', function (e) {
+      if (e.code === 'Space' && $('#p-lesson').classList.contains('on') && (e.target === document.body || e.target === $('#main'))) { e.preventDefault(); $('#olPlay').click(); }
+    });
+    paint(); G.requestAnimationFrame(function (n) { last = n; tick(n); });
+  }
+  function total() { var s = TL.scenes[NSC - 1]; return s.start + s.dur; }
+  function seekFrac(f) {
+    f = clamp(f); var g = f * total(), i = 0;
+    while (i < NSC - 1 && g >= TL.scenes[i].start + TL.scenes[i].dur) i++;
+    var p = playing; lessonPause(); go(i, g - TL.scenes[i].start);
+    TL.scenes[i].pauses.forEach(function (pp, k) { if (pp.s + .6 <= t) doneP[k] = 1; });
+    if (p) lessonPlay();
+  }
+  function fit() {
+    var holder = $('#olHolder'); if (!holder || !holder.parentNode.clientWidth) return;
+    var w = holder.parentNode.clientWidth, k = Math.min(w, 1176, (G.innerHeight - 200) * 16 / 9) / W;
+    k = Math.max(k, Math.min(w, 1176) / W * .62);
+    if (holder.classList.contains('fs')) k = Math.min(G.innerWidth / W, G.innerHeight / H);
+    $('#olStage').style.transform = 'scale(' + k + ')'; holder.style.width = W * k + 'px'; holder.style.height = H * k + 'px';
+  }
+  function sc() { return TL.scenes[cur]; }
+  function aud() { return getA(audioUrl(sc().id)); }
+  function go(i, tt) {
+    try { aud().pause(); } catch (e) {}
+    cur = Math.max(0, Math.min(NSC - 1, i)); t = tt || 0; doneP = {}; waitFor = null; $('#olWait').classList.remove('on');
+    var a2 = aud(); try { a2.pause(); a2.currentTime = 0; } catch (e) {}
+    paint();
+  }
+  function lessonPlay() { stopClip(); playing = true; waitFor = null; $('#olWait').classList.remove('on'); syncA(true); $('#olPlay').textContent = '❚❚ توقف'; }
+  function lessonPause() { if (!TL) return; playing = false; try { aud().pause(); } catch (e) {} var b = $('#olPlay'); if (b) b.textContent = '▶ پخش'; }
+  function syncA(force) {
+    var a = aud(), s = sc(), at = t - TL.lead;
+    if (playing && at >= 0 && at < s.adur) { if (a.paused || force) { try { a.currentTime = at; } catch (e) {} var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+    else a.pause();
+  }
+  function markSeen(i) {
+    var id = D.scenes[i].id; if (rec.seen[id]) return;
+    rec.seen[id] = 1; persist();
+    var n = D.scenes.filter(function (s) { return rec.seen[s.id]; }).length;
+    if (n === NSC) {
+      reportStage({ stage: (BOOK ? 'خواندن درس: ' : 'فیلم درس: ') + D.title, stageId: BOOK ? 'book' : 'film', solved: n, total: NSC, stars: 3, durationSec: BOOK ? (Date.now() - bookT0) / 1000 : total() });
+      try { HC() && HC().stageDone(BOOK ? 'خواندن همهٔ صفحه‌های درس' : 'فیلم درس', true); } catch (e) {}
+    }
+  }
+  function curSentence() {
+    var s = sc(), k = -1;
+    for (var i = 0; i < s.cues.length; i++) if (t >= s.cues[i] - .05) k = i;
+    if (k < 0) return '';
+    if (t > s.ends[k] + 1.2 && !(k + 1 < s.cues.length)) return D.scenes[cur].text[k];
+    return D.scenes[cur].text[k];
+  }
+  var lastSub = null;
+  function paint() {
+    stageDraw(cur, t, sc());
+    var tot = total(), g = sc().start + t, f = 100 * g / tot;
+    $('#olBar i').style.width = f.toFixed(2) + '%'; $('#olBar').setAttribute('aria-valuenow', String(Math.round(f)));
+    var mm = function (x) { return FA(Math.floor(x / 60) + ':' + ('0' + Math.floor(x % 60)).slice(-2)); };
+    $('#olTime').textContent = mm(g) + ' / ' + mm(tot);
+    var sub = curSentence(); if (sub !== lastSub) { $('#olSub').textContent = sub || '…'; lastSub = sub; }
+    $$('.ol-sc', $('#olScenes')).forEach(function (b, i) { b.classList.toggle('on', i === cur); b.classList.toggle('seen', !!rec.seen[D.scenes[i].id] && i !== cur); });
+  }
+  function tick(now) {
+    var dt = Math.min(.1, (now - last) / 1000); last = now;
+    if (playing) {
+      var s = sc(), a = aud(), at = t - TL.lead;
+      if (!a.paused && at >= 0 && at < s.adur) t = TL.lead + a.currentTime; else t += dt;
+      if (a.paused && t - TL.lead >= 0 && t - TL.lead < s.adur - .05) syncA();
+      if (stopAtQ) s.pauses.forEach(function (p, k) {
+        if (!doneP[k] && t >= p.s + .6) { doneP[k] = 1; t = p.s + .6; lessonPause(); waitFor = p; $('#olWaitQ').textContent = p.q; $('#olWait').classList.add('on'); }
+      });
+      if (t >= s.dur) {
+        markSeen(cur);
+        if (cur < NSC - 1) { go(cur + 1, 0); playing = true; $('#olPlay').textContent = '❚❚ توقف'; }
+        else { t = s.dur; lessonPause(); }
+      }
+    }
+    if ($('#p-lesson').classList.contains('on')) paint();
+    G.requestAnimationFrame(tick);
+  }
+
+  /* صحنه‌ها */
+  function stageInit(root) {
+    root.classList.add('stage'); root.innerHTML = '';
+    KIT.A = function (f) { return AS(BASE + 'd' + D.nn + '/img/' + f); };
+    KIT.D = D;
+    stage.header = box(root, 'hdr', 0, 0, W, 64, '<span class="hn"></span><span class="hp"></span><span class="hb">' + esc(D.course || 'مطالعات اجتماعی پنجم') + ' · ' + esc(D.lesson || D.title) + ' · ' + esc(D.short || '') + '</span>');
+    D.scenes.forEach(function (s) {
+      var st = box(root, 'scene', 0, 0, W, H, ''); st.style.display = 'none';
+      var mk = LS.scenes[s.id] || (s.id === 's0' ? introScene(s) : s.vis ? autoScene(s) : null);
+      stage.scenes.push({ el: st, draw: mk ? mk(st, KIT) : function () {} });
+    });
+    stage.overlay = box(root, 'pause', 300, 632, 680, 76, '<svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" class="pr0"/><circle cx="27" cy="27" r="23" class="pr1"/><text x="27" y="36">؟</text></svg><div><b>فکر کن…</b><span class="pq"></span></div>');
+  }
+
+  /* ───── آغاز هر فیلم (صحنهٔ s0): «بسم الله الرحمن الرحیم» با خط و قاب ویژهٔ هر درس، سپس شناسهٔ درس ───── */
+  var BSM = [
+    { f: 'olAmiri', c1: '#0f4c81', c2: '#d4a017', bg: ['#fffaf0', '#f3e7c9'], frame: 'arch', anim: 'write' },
+    { f: 'olNastaliq', c1: '#1d5e3a', c2: '#c8962e', bg: ['#f4fbf6', '#dcefe2'], frame: 'shamse', anim: 'words' },
+    { f: 'olRuqaa', c1: '#5b2a86', c2: '#e0a526', bg: ['#fbf7ff', '#eadcf7'], frame: 'corners', anim: 'glow' },
+    { f: 'olScheherazade', c1: '#7a2e1d', c2: '#d9a441', bg: ['#fff8f1', '#f6e0c8'], frame: 'tile', anim: 'blur' },
+    { f: 'olMirza', c1: '#0e6b78', c2: '#e2b13c', bg: ['#f1fbfc', '#d3eef1'], frame: 'arch', anim: 'words' },
+    { f: 'olNotoNastaliq', c1: '#8a1c3b', c2: '#cf9b2e', bg: ['#fff5f8', '#f7dbe3'], frame: 'shamse', anim: 'write' },
+    { f: 'olAmiri', c1: '#284b9c', c2: '#e2a93b', bg: ['#f5f8ff', '#dde6fb'], frame: 'tile', anim: 'glow' },
+    { f: 'olRuqaa', c1: '#2f6b2a', c2: '#d8a12c', bg: ['#f7fcf3', '#e0f0d4'], frame: 'corners', anim: 'blur' },
+    { f: 'olNastaliq', c1: '#6b3a12', c2: '#c9962f', bg: ['#fffaf3', '#f2e2c9'], frame: 'arch', anim: 'glow' },
+    { f: 'olScheherazade', c1: '#174f5f', c2: '#d6a33a', bg: ['#f2fafc', '#d6ebf1'], frame: 'shamse', anim: 'words' },
+    { f: 'olMirza', c1: '#4a2a7a', c2: '#e3b03e', bg: ['#f8f5ff', '#e3dbf6'], frame: 'tile', anim: 'write' },
+    { f: 'olNotoNastaliq', c1: '#0f5a46', c2: '#d4a53b', bg: ['#f2fbf7', '#d5eee4'], frame: 'corners', anim: 'blur' }
+  ];
+  function frameSvg(kind, c1, c2) {
+    var g = '';
+    if (kind === 'arch') g = '<path d="M140 640 V300 Q140 110 640 70 Q1140 110 1140 300 V640 Z" fill="none" stroke="' + c2 + '" stroke-width="10"/><path d="M170 640 V310 Q170 140 640 102 Q1110 140 1110 310 V640" fill="none" stroke="' + c1 + '" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>';
+    else if (kind === 'shamse') { g = '<g transform="translate(640 360)">'; for (var i = 0; i < 24; i++) g += '<path d="M0 -330 L18 -300 L0 -270 L-18 -300 Z" fill="' + (i % 2 ? c1 : c2) + '" opacity=".75" transform="rotate(' + (i * 15) + ')"/>'; g += '<circle r="262" fill="none" stroke="' + c2 + '" stroke-width="6"/><circle r="250" fill="none" stroke="' + c1 + '" stroke-width="2"/></g>'; }
+    else if (kind === 'corners') { [[90, 90, 0], [1190, 90, 90], [1190, 630, 180], [90, 630, 270]].forEach(function (p) { g += '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')"><path d="M0 120 Q0 0 120 0" fill="none" stroke="' + c2 + '" stroke-width="10"/><path d="M26 120 Q26 26 120 26" fill="none" stroke="' + c1 + '" stroke-width="3"/><circle cx="34" cy="34" r="12" fill="' + c2 + '"/></g>'; }); g += '<rect x="70" y="70" width="1140" height="580" rx="40" fill="none" stroke="' + c1 + '" stroke-width="2" opacity=".5"/>'; }
+    else { g = '<rect x="60" y="60" width="1160" height="600" rx="30" fill="none" stroke="' + c2 + '" stroke-width="12"/><rect x="84" y="84" width="1112" height="552" rx="20" fill="none" stroke="' + c1 + '" stroke-width="3"/>'; for (var j = 0; j < 22; j++) g += '<path d="M' + (120 + j * 50) + ' 60 l12 -14 l12 14 l-12 14 Z" fill="' + c1 + '"/><path d="M' + (120 + j * 50) + ' 660 l12 -14 l12 14 l-12 14 Z" fill="' + c1 + '"/>'; }
+    return '<svg width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">' + g + '</svg>';
+  }
+  /* شناسهٔ درس — همان شناسهٔ برنامهٔ صفحهٔ ۳۹ و ۴۰ */
+  var IDINFO = { teacher: 'مهدی شریفیان', grade: 'پنجم دبستان', school: 'دبستان حکمت', place: 'استان گلستان، شهرستان گنبدکاووس', placeShort: 'گلستان — گنبدکاووس', year: '۱۴۰۵–۱۴۰۶' };
+  var IDIC = {
+    teacher: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
+    grade: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+    school: '<path d="M3 21V10l9-6 9 6v11z"/><path d="M9 21v-6h6v6"/>',
+    place: '<path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+    year: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    pages: '<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/>'
+  };
+  /* صحنهٔ s0: تلاوت «بسم الله الرحمن الرحیم» (استاد مشاری العفاسی) با خط و قاب ویژهٔ هر درس، سپس شناسهٔ درس (بی‌صدا)
+     tm.bism = پایان بخش بسم‌الله (ثانیه)؛ از آن‌جا تا پایان صحنه، شناسه */
+  function introScene(meta) {
+    return function (st, K) {
+      var I = D.intro || {}, sty = BSM[((I.style == null ? D.n - 1 : I.style) % BSM.length + BSM.length) % BSM.length];
+      var bg = K.box(st, 'ol-bsmbg', 0, 0, W, H); bg.style.background = 'radial-gradient(900px 520px at 50% 45%, ' + sty.bg[0] + ', ' + sty.bg[1] + ')';
+      var fr = K.box(st, '', 0, 0, W, H, frameSvg(sty.frame, sty.c1, sty.c2));
+      var words = ['بِسْمِ', 'اللّٰهِ', 'الرَّحْمٰنِ', 'الرَّحِیمِ'];
+      var bs = K.box(st, 'ol-bsm', 140, 215, 1000, 220, '<div class="in">' + words.map(function (w) { return '<span>' + w + '</span>'; }).join(' ') + '</div>');
+      var inn = bs.firstChild, maxW = sty.frame === 'shamse' ? 470 : sty.frame === 'arch' ? 860 : 920, fitted = 0;
+      bs.style.fontFamily = sty.f + ', olAmiri, serif'; bs.style.color = sty.c1; bs.style.textShadow = '0 3px 0 ' + sty.c2 + '55';
+      var ws = Array.prototype.slice.call(bs.querySelectorAll('span'));
+      var sh = K.box(st, 'ol-bsmsh', 140, 215, 1000, 220);
+      var tr = K.box(st, 'ol-bsmf', 140, 450, 1000, null, 'به نام خداوند بخشندهٔ مهربان'); tr.style.color = sty.c1;
+      /* شناسه */
+      var card = K.box(st, 'ol-id', 110, 64, 1060, 592);
+      var top = K.el('div', 'idtop', card, '<span class="ids">' + IDINFO.school + '</span><span class="idp">' + IDINFO.place + '</span>');
+      top.style.background = 'linear-gradient(90deg,' + sty.c1 + ',' + sty.c1 + 'bb)';
+      var ttl = K.el('div', 'idttl', card, '<div class="s" style="color:' + sty.c1 + '">' + esc(D.course || 'مطالعات اجتماعی پنجم') + (D.chapter ? ' · ' + esc(D.chapter) : '') + '</div><div class="l" style="border-color:' + sty.c2 + '">' + esc(I.icon ? I.icon + ' ' : '') + esc(D.lesson ? 'درس «' + D.lesson + '» — ' + (D.short || '') : D.title) + '</div>');
+      var grid = K.el('div', 'idgrid', card, '');
+      var pg = String(D.pages || ''), pages = (/تا| و /.test(pg) ? 'صفحه‌های ' : 'صفحهٔ ') + pg + ' کتاب';
+      var rows = [['teacher', 'آموزگار', IDINFO.teacher], ['grade', 'پایه', IDINFO.grade], ['pages', 'محتوا', pages],
+        ['school', 'آموزشگاه', IDINFO.school], ['place', 'استان / شهرستان', IDINFO.placeShort], ['year', 'سال تحصیلی', IDINFO.year]];
+      var items = rows.map(function (r) {
+        var e = K.el('div', 'iditem', grid, '<svg viewBox="0 0 24 24">' + IDIC[r[0]] + '</svg><div><small>' + r[1] + '</small><b>' + esc(r[2]) + '</b></div>');
+        e.querySelector('svg').style.background = sty.c1; return e;
+      });
+      return function (t, C, tm) {
+        tm = tm || {};
+        if (!fitted && inn.offsetWidth) { fitted = 1; var k = Math.min(1, maxW / inn.offsetWidth); inn.style.transform = 'scale(' + k.toFixed(3) + ')'; }   /* خط‌های پهن (نستعلیق) داخل قاب بمانند */
+        var a0 = tm.adur || 6, B = tm.bism || (TL.lead + a0 + 1.6), end = tm.dur || B + 9;
+        var out = 1 - ap(t, B - .9, .8);
+        show(bg, 1); show(fr, ap(t, .1, 1.2) * out, 0, .94);
+        var p = clamp((t - TL.lead) / (a0 * .85));
+        ws.forEach(function (w) { w.style.opacity = 1; w.style.transform = ''; });
+        bs.style.clipPath = ''; bs.style.filter = ''; bs.style.transform = '';
+        if (sty.anim === 'write') { bs.style.clipPath = 'inset(0 0 0 ' + ((1 - eio(p)) * 100).toFixed(1) + '%)'; bs.style.opacity = ((p > 0 ? 1 : 0) * out).toFixed(3); }
+        else if (sty.anim === 'words') { bs.style.opacity = out.toFixed(3); ws.forEach(function (w, i) { var q = ap(t, TL.lead + i * a0 * .85 / 4, .55); w.style.opacity = q.toFixed(3); w.style.transform = 'translateY(' + ((1 - q) * 30).toFixed(1) + 'px)'; }); }
+        else if (sty.anim === 'glow') { var g = ap(t, TL.lead - .3, 1.6); bs.style.opacity = (g * out).toFixed(3); bs.style.transform = 'scale(' + lerp(.86, 1, g).toFixed(3) + ')'; bs.style.textShadow = '0 0 ' + (30 * (1 - g) + 8).toFixed(0) + 'px ' + sty.c2 + ', 0 3px 0 ' + sty.c2 + '55'; }
+        else { var b = ap(t, TL.lead - .3, 1.5); bs.style.opacity = (b * out).toFixed(3); bs.style.filter = 'blur(' + (12 * (1 - b)).toFixed(1) + 'px)'; }
+        show(tr, ap(t, TL.lead + a0 * .6, .8) * out, 14);
+        var sx = clamp((t - TL.lead - a0 * .85) / 1.2); sh.style.opacity = (sx > 0 && sx < 1 ? .9 : 0) * out; sh.style.background = 'linear-gradient(100deg, transparent ' + (sx * 120 - 30).toFixed(0) + '%, rgba(255,255,255,.7) ' + (sx * 120 - 15).toFixed(0) + '%, transparent ' + (sx * 120).toFixed(0) + '%)';
+        /* شناسه — مثل صفحهٔ ۳۹ و ۴۰ */
+        var u = t - B, cout = 1 - ap(t, end - .7, .6);
+        show(card, ap(u, .05, .6) * cout, 30, .97);
+        show(top, ap(u, .3, .5)); show(ttl, ap(u, .55, .6), 16);
+        items.forEach(function (e, k) { show(e, ap(u, 1.1 + k * .28, .5), 18); });
+      };
+    };
+  }
+
+  /* ───── صحنهٔ خودکار: برای هر جمله یک تصویر/کارت (vis) که با صدای حکیم می‌آید؛ نکته‌های کلیدی در ستون کنار ─────
+     vis[k] (برای جملهٔ k؛ اگر نباشد تصویر قبلی می‌ماند): {img} | {imgs:[…]} | {big:'متن', em:'🧪', sub} | {cmp:[[عنوان, [موارد]], [عنوان, [موارد]]]} | {anim:'نام'} (پویانمایی از OLOOM.lesson({anims}))
+     و اختیاری: pt:'نکتهٔ کلیدی' (به ستون نکته‌ها اضافه می‌شود)، cap:'زیرنویس تصویر'، tone:'ok|warn|blue' */
+  function autoScene(meta) {
+    return function (st, K) {
+      var vis = meta.vis || [], layers = [], pts = [];
+      var bgs = K.svg(st, 0, 0, W, H); bgs.classList.add('ol-fx');
+      var bgUpd = (LS.bg || defaultBg)(bgs, K);
+      var still = reduced();   /* کاربرانِ «حرکت کمتر»: پس‌زمینه ثابت می‌ماند */
+      var panel = K.box(st, 'ol-mp', 36, 86, 760, 528);
+      var side = K.box(st, 'ol-side', 820, 86, 424, 528, '<div class="sh">' + esc(meta.name) + '</div><ul></ul>');
+      var ul = side.querySelector('ul');
+      /* حکیمِ گوینده: هنگام صحبت سر تکان می‌دهد و موج صدا دارد؛ سر پرسش‌ها به فکر فرو می‌رود */
+      var hk = K.box(st, 'ol-hk', 836, 486, 392, 118, '<div class="hf"></div><div class="hw"><b>حکیم</b><span class="wv"><i></i><i></i><i></i><i></i><i></i></span></div>');
+      var hf = hk.querySelector('.hf'), wv = Array.prototype.slice.call(hk.querySelectorAll('.wv i')), mood = '';
+      vis.forEach(function (v, k) {
+        if (!v) return;
+        if (v.img || v.imgs || v.big || v.cmp || v.anim) {
+          var L = K.el('div', 'ol-ly', panel), upd = null, words = [], em = null;
+          if (v.anim) {   /* پویانمایی درس: LS.anims[نام](svg, K) ← تابعِ (ثانیه از آغاز لایه) */
+            L.classList.add('anim');
+            var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 760 528'); sv.setAttribute('aria-hidden', 'true'); L.appendChild(sv);
+            if (v.cap) K.el('div', 'ly-cap', L, MX(v.cap));
+            upd = LS.anims && LS.anims[v.anim] ? LS.anims[v.anim](sv, K) : null;
+          } else if (v.img) L.innerHTML = '<div class="ph"><img src="' + K.A(v.img) + '" alt=""><i class="shine"></i></div>' + (v.cap ? '<div class="ly-cap">' + esc(v.cap) + '</div>' : '');
+          else if (v.imgs) { L.classList.add('g' + Math.min(4, v.imgs.length)); L.innerHTML = v.imgs.map(function (f, i) { return '<figure><img src="' + K.A(f) + '" alt="">' + ((v.caps || [])[i] ? '<figcaption>' + esc(v.caps[i]) + '</figcaption>' : '') + '</figure>'; }).join(''); }
+          else if (v.big) {
+            L.classList.add('big', 'tone-' + (v.tone || 'blue'));
+            L.innerHTML = (v.em ? '<div class="em">' + esc(v.em) + '</div>' : '') + '<div class="bt">' + String(v.big).split(' ').map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' ') + '</div>' + (v.sub ? '<div class="bs">' + esc(v.sub) + '</div>' : '');
+            words = Array.prototype.slice.call(L.querySelectorAll('.bt span')); em = L.querySelector('.em');
+          }
+          else { L.classList.add('cmp'); L.innerHTML = v.cmp.map(function (c, j) { return '<div class="col c' + j + '"><h4>' + esc(c[0]) + '</h4>' + c[1].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>'; }).join(''); }
+          layers.push({ k: k, el: L, upd: upd, words: words, em: em, bs: L.querySelector('.bs'), shine: L.querySelector('.shine'), ph: L.querySelector('.ph'), cols: Array.prototype.slice.call(L.querySelectorAll('.col')), items: Array.prototype.slice.call(L.querySelectorAll('.col span')), figs: Array.prototype.slice.call(L.querySelectorAll('figure')) });
+        }
+        if (v.pt) { var li = K.el('li', v.tone ? 'tone-' + v.tone : '', ul, MX(v.pt)); pts.push({ k: k, el: li }); }
+      });
+      return function (t, C, tm) {
+        bgUpd(still ? 0 : t);
+        var curL = -1;
+        layers.forEach(function (L, i) { if (t >= C(L.k) - .25) curL = i; });
+        if (curL < 0 && layers.length) curL = 0;
+        layers.forEach(function (L, i) {
+          var tin = i === 0 ? 0 : C(L.k) - .25, a = i === curL ? ap(t, tin, .6) : (i === curL - 1 ? 1 - ap(t, C(layers[curL].k) - .25, .6) : 0);
+          L.el.style.opacity = a.toFixed(3); L.el.style.visibility = a > .001 ? 'visible' : 'hidden';
+          if (a <= .001) return;
+          var next = i + 1 < layers.length ? C(layers[i + 1].k) : (C.end(99) < 1e8 ? C.end(99) : tin + 12);
+          if (next > 1e8) next = tin + 12;
+          var kb = clamp((t - tin) / Math.max(3, next - tin + 1)), e = FX.back(clamp((t - tin) / .7));
+          if (L.upd) { var se = tm && tm.ends && tm.ends[L.k] != null ? tm.ends[L.k] - tin + .3 : 0; L.upd(Math.max(0, t - tin), Math.max(1, se > 1 ? Math.min(se, next - tin) : next - tin)); L.el.style.transform = ''; }
+          else if (L.cols.length) {
+            var n = L.items.length, span = Math.min(n * .45, Math.max(1.5, (next - tin) - 1));
+            L.cols.forEach(function (c, j) { var q = ap(t, tin + j * .25, .6); c.style.transform = 'translateX(' + ((1 - q) * (j ? -60 : 60)).toFixed(1) + 'px)'; c.style.opacity = q.toFixed(3); });
+            L.items.forEach(function (x, j) { var q = clamp((t - tin - .5 - j * span / Math.max(1, n)) / .45); x.style.opacity = clamp(q * 2).toFixed(3); x.style.transform = 'scale(' + lerp(.5, 1, FX.back(q)).toFixed(3) + ')'; });
+            L.el.style.transform = '';
+          } else if (L.figs.length) {
+            L.figs.forEach(function (f, j) { var q = clamp((t - tin - j * .3) / .6); f.style.opacity = clamp(q * 2).toFixed(3); f.style.transform = 'translateY(' + ((1 - eo(q)) * 30).toFixed(1) + 'px) rotate(' + ((1 - FX.back(q)) * (j % 2 ? 4 : -4)).toFixed(2) + 'deg) scale(' + (lerp(.85, 1, FX.back(q)) * lerp(1, 1.04, kb)).toFixed(3) + ')'; });
+          } else if (L.words.length) {
+            L.words.forEach(function (w, j) { var q = clamp((t - tin - .15 - j * .14) / .4); w.style.opacity = clamp(q * 2.5).toFixed(3); w.style.transform = 'translateY(' + ((1 - eo(q)) * 26).toFixed(1) + 'px) scale(' + lerp(.4, 1, FX.back(q)).toFixed(3) + ')'; });
+            if (L.em) L.em.style.transform = 'scale(' + (lerp(.2, 1, e) * (1 + .06 * Math.sin(t * 4))).toFixed(3) + ') rotate(' + (Math.sin(t * 2.6) * 7).toFixed(1) + 'deg) translateY(' + (Math.sin(t * 3.2) * -6).toFixed(1) + 'px)';
+            if (L.bs) { var qb = ap(t, tin + .3 + L.words.length * .14, .5); L.bs.style.opacity = qb.toFixed(3); L.bs.style.transform = 'translateY(' + ((1 - qb) * 16).toFixed(1) + 'px)'; }
+            L.el.style.transform = '';
+          } else {
+            var dir = (L.k % 2 ? 1 : -1);
+            L.el.style.transform = 'scale(' + (lerp(.86, 1, e) * lerp(1, 1.07, eio(kb))).toFixed(3) + ') translateX(' + (dir * 14 * eio(kb)).toFixed(1) + 'px) rotate(' + ((1 - e) * dir * -3).toFixed(2) + 'deg)';
+            if (L.shine) L.shine.style.transform = 'translateX(' + lerp(-140, 160, clamp((t - tin - .3) / 1.1)).toFixed(0) + '%) skewX(-18deg)';
+          }
+        });
+        var shown = pts.filter(function (p) { return t >= C(p.k) - .1; }), keep = shown.slice(-4);
+        pts.forEach(function (p) {
+          var on = keep.indexOf(p) >= 0, a = on ? clamp((t - C(p.k) + .1) / .5) : 0;
+          p.el.style.display = on ? '' : 'none'; p.el.style.opacity = clamp(a * 2).toFixed(3); p.el.style.transform = 'translateX(' + ((1 - eo(a)) * -40).toFixed(1) + 'px) scale(' + lerp(.8, 1, FX.back(a)).toFixed(3) + ')';
+          p.el.classList.toggle('now', p === shown[shown.length - 1]);
+        });
+        /* حکیم */
+        var cues = (tm && tm.cues) || [], ends = (tm && tm.ends) || [], talk = false, think = false, ok = false;
+        for (var q = 0; q < cues.length; q++) if (t >= cues[q] && t <= (ends[q] || cues[q] + 2)) { talk = true; ok = vis[q] && vis[q].tone === 'ok'; }
+        ((tm && tm.pauses) || []).forEach(function (p) { if (t >= p.s && t <= p.e) think = true; });
+        var m = think ? 'thinking' : ok ? 'excited' : talk ? 'happy' : 'wise';
+        if (m !== mood && G.Hakim && G.Hakim.renderFace) { mood = m; try { G.Hakim.renderFace(m, hf); } catch (er) {} }
+        hf.style.transform = 'translateY(' + (talk ? -Math.abs(Math.sin(t * 7)) * 5 : Math.sin(t * 1.6) * 3).toFixed(1) + 'px) rotate(' + (talk ? Math.sin(t * 5) * 4 : think ? -8 : 0).toFixed(1) + 'deg)';
+        wv.forEach(function (b, j) { b.style.transform = 'scaleY(' + (talk ? .25 + .75 * Math.abs(Math.sin(t * (9 + j * 2.3) + j)) : .18).toFixed(3) + ')'; });
+        hk.classList.toggle('talk', talk); hk.classList.toggle('think', think);
+        show(panel, ap(t, 0, .5), 16); show(side, ap(t, .15, .5), 0, .97); show(hk, ap(t, .3, .5), 20);
+      };
+    };
+  }
+  function stageDraw(i, tt, tm) {
+    if (i !== stage.cur) { stage.scenes.forEach(function (s, k) { s.el.style.display = k === i ? 'block' : 'none'; }); stage.cur = i; }
+    var meta = D.scenes[i];
+    stage.header.querySelector('.hn').textContent = meta.name;
+    stage.header.querySelector('.hp').textContent = 'صفحهٔ ' + meta.page + ' کتاب';
+    stage.header.style.visibility = meta.id === 's0' ? 'hidden' : 'visible';
+    var cues = tm.cues || [], ends = tm.ends || [];
+    var C = function (k, f) {
+      if (k >= cues.length) return 1e9;
+      return cues[k] + (f || 0) * Math.max(.3, (ends[k] || cues[k] + 2) - cues[k]);
+    };
+    C.end = function (k) { return k < ends.length ? ends[k] : 1e9; };
+    C.pause = function (k) { var p = (tm.pauses || [])[k || 0]; return p ? p.s : 1e9; };
+    try { stage.scenes[i].draw(tt, C, tm); } catch (e) { if (!stage.err) { stage.err = 1; console.error(e); } }
+    var pz = null; (tm.pauses || []).forEach(function (p) { if (tt >= p.s - .05 && tt <= p.e + .1) pz = p; });
+    var ov = stage.overlay;
+    if (pz) {
+      ov.querySelector('.pq').textContent = pz.q;
+      var f = clamp((tt - pz.s) / Math.max(.1, pz.e - pz.s));
+      ov.querySelector('.pr1').style.strokeDashoffset = (144.5 * (1 - f)).toFixed(1);
+      show(ov, Math.min(ap(tt, pz.s, .3), 1 - ap(tt, pz.e - .15, .25)), 20);
+    } else show(ov, 0);
+  }
+
+
+  /* ═════════════════════ درس صفحه به صفحه (درس‌های بدون فیلم) ═════════════════════
+     هر بخش = یک صفحهٔ کتاب: { id:'p7', name, page:'۷', blocks:[…] }
+     blocks: {t:'p',x} متن کتاب · {t:'h',x} تیتر · {t:'img',f,cap} · {t:'imgs',f:[…],cap:[…]}
+             {t:'box',k:'kav|fekr|faal|hoshdar|goft|jam|azm',title,x:[…],steps:[…],mat:'img.jpg'}
+             {t:'q',x,a} پرسش با «پاسخ حکیم» · {t:'table',head:[…],rows:[[…]]} · {t:'game',id,x} */
+  var bookCur = 0, bookT0 = Date.now(), bookTimer = null, PG = [], BHOST = '#p-lesson';
+  var BOXK = { kav: ['🔎', 'کاوشگری'], fekr: ['💡', 'فکر کنید'], faal: ['✅', 'فعّالیت'], hoshdar: ['⚠️', 'هشدار'], goft: ['💬', 'گفت‌وگو'], jam: ['📚', 'جمع‌آوری اطّلاعات'], azm: ['🧪', 'آزمایش کنید'], behd: ['🧼', 'نکتهٔ بهداشتی'], ramz: ['🗝️', 'رمزگشایی'] };
+  function A(f) { return AS(BASE + 'd' + D.nn + '/img/' + f); }
+  function blockHtml(b, sid, k) {
+    var id = sid + '-' + k;
+    if (b.t === 'p') return '<p class="bk-p">' + esc(b.x) + '</p>';
+    if (b.t === 'h') return '<h3 class="bk-h">' + esc(b.x) + '</h3>';
+    if (b.t === 'img') return '<figure class="bk-fig' + (b.small ? ' sm' : '') + '"><img src="' + A(b.f) + '" alt="' + esc(b.cap || b.alt || '') + '" loading="lazy">' + (b.cap ? '<figcaption>' + esc(b.cap) + '</figcaption>' : '') + '</figure>';
+    if (b.t === 'imgs') return '<div class="bk-grid">' + b.f.map(function (f, i) { var c = (b.cap || [])[i] || ''; return '<figure class="bk-fig"><img src="' + A(f) + '" alt="' + esc(c || (b.alt || [])[i] || '') + '" loading="lazy">' + (c ? '<figcaption>' + esc(c) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div>';
+    if (b.t === 'q') return '<div class="bk-q"><div class="bk-qq">🤔 ' + esc(b.x) + '</div><button type="button" class="bk-reveal" aria-expanded="false" aria-controls="' + id + '">اول خودت فکر کن… بعد «پاسخ حکیم» را ببین</button><div class="bk-a" id="' + id + '" hidden>' + esc(b.a) + '</div></div>';
+    if (b.t === 'table') return '<div class="bk-tw"><table class="bk-table"><thead><tr>' + b.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      b.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (b.cap ? '<p class="bk-cap">' + esc(b.cap) + '</p>' : '');
+    if (b.t === 'game') return '<button type="button" class="bk-game" data-go="g-' + b.id + '">🎮 ' + esc(b.x) + ' ←</button>';
+    if (b.t === 'box') {
+      var kk = BOXK[b.k] || ['📌', ''];
+      var inner = (b.title ? '<div class="bk-bt">' + esc(b.title) + '</div>' : '') +
+        (b.mat ? '<figure class="bk-mat"><img src="' + A(b.mat) + '" alt="وسایل و موادّ لازم" loading="lazy"></figure>' : '') +
+        (b.x || []).map(function (x) { return typeof x === 'string' ? '<p class="bk-p">' + esc(x) + '</p>' : blockHtml(x, id, 'x' + (b.x.indexOf(x))); }).join('') +
+        (b.steps ? '<ol class="bk-steps">' + b.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +
+        (b.after || []).map(function (x, j) { return typeof x === 'string' ? '<p class="bk-p">' + esc(x) + '</p>' : blockHtml(x, id, 'a' + j); }).join('');
+      return '<section class="bk-box k-' + b.k + '"><div class="bk-tag"><span aria-hidden="true">' + kk[0] + '</span> ' + esc(kk[1]) + '</div><div class="bk-in">' + inner + '</div></section>';
+    }
+    return '';
+  }
+  function initBook() {
+    PG = BOOK ? D.scenes : D.book; BHOST = BOOK ? '#p-lesson' : '#p-book';
+    if (BOOK) NSC = PG.length;
+    var p = $(BHOST);
+    p.innerHTML = '<div class="ol-banner"><span>📖 ' + (BOOK ? 'درس را مثل کتاب، صفحه به صفحه بخوان. درس را قبلاً خوانده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b>.' : 'متن و تصویرهای کتاب، صفحه به صفحه؛ سر هر پرسش اول خودت فکر کن، بعد «پاسخ حکیم» را ببین.') + '</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>' +
+      '<nav class="bk-nav" id="bkNav" aria-label="صفحه‌های درس"></nav><article class="ol-card bk-page" id="bkPage" tabindex="-1" aria-live="polite"></article>' +
+      '<div class="ol-ctl bk-ctl"><button type="button" class="ol-btn ghost" id="bkPrev">→ صفحهٔ قبل</button><span class="ol-time" id="bkCount"></span><button type="button" class="ol-btn" id="bkNext">صفحهٔ بعد ←</button></div>';
+    var nav = $('#bkNav');
+    PG.forEach(function (s, i) {
+      var b = el('button', 'bk-pg', nav); b.type = 'button'; b.innerHTML = '<b>' + esc(s.page) + '</b><span>' + esc(s.name) + '</span>';
+      b.title = 'صفحهٔ ' + s.page + ': ' + s.name; b.onclick = function () { bookGo(i, true); };
+    });
+    $('#bkPrev').onclick = function () { bookGo(bookCur - 1, true); };
+    $('#bkNext').onclick = function () {
+      if (BOOK) markSeen(bookCur);
+      if (bookCur < PG.length - 1) bookGo(bookCur + 1, true);
+      else openTab((LS.games && LS.games.length) ? 'g-' + LS.games[0].id : 'ans');
+    };
+    $$('[data-go]', p).forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.go); }); });
+    var first = 0; if (BOOK) for (var i = 0; i < PG.length; i++) if (!rec.seen[PG[i].id]) { first = i; break; }
+    bookGo(first, false);
+  }
+  function bookGo(i, focus) {
+    bookCur = Math.max(0, Math.min(PG.length - 1, i));
+    var s = PG[bookCur], pg = $('#bkPage');
+    pg.innerHTML = '<header class="bk-head"><span class="bk-no">صفحهٔ ' + esc(s.page) + ' کتاب</span><h2>' + esc(s.name) + '</h2></header>' + s.blocks.map(function (b, k) { return blockHtml(b, s.id, k); }).join('');
+    $$('.bk-reveal', pg).forEach(function (b) {
+      b.onclick = function () { var a = document.getElementById(b.getAttribute('aria-controls')); a.hidden = false; b.setAttribute('aria-expanded', 'true'); b.remove(); fb(true); };
+    });
+    $$('[data-go]', pg).forEach(function (b) { b.onclick = function () { openTab(b.dataset.go); }; });
+    $$('.bk-pg', $('#bkNav')).forEach(function (b, k) { b.classList.toggle('on', k === bookCur); b.classList.toggle('seen', BOOK && !!rec.seen[PG[k].id]); if (k === bookCur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    $('#bkPrev').disabled = bookCur === 0;
+    $('#bkNext').textContent = bookCur < PG.length - 1 ? 'صفحهٔ بعد ←' : ((LS.games && LS.games.length) ? 'تمام شد؛ برو سراغ بازی‌ها ←' : 'تمام شد؛ برو سراغ پاسخ‌ها ←');
+    $('#bkCount').textContent = FA(bookCur + 1) + ' از ' + FA(PG.length);
+    var cb = $('#tab-lesson'); if (cb && focus) try { var nb = $('.bk-pg.on'); nb && nb.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    if (focus) { try { pg.focus({ preventScroll: true }); } catch (e) {} G.scrollTo({ top: Math.max(0, $('#bkNav').getBoundingClientRect().top + G.scrollY - 70), behavior: reduced() ? 'auto' : 'smooth' }); }
+    clearTimeout(bookTimer); var at = bookCur; if (!BOOK) return;
+    bookTimer = setTimeout(function () { if (at === bookCur && $('#p-lesson').classList.contains('on')) { markSeen(at); var b = $$('.bk-pg', $('#bkNav'))[at]; if (b) b.classList.add('seen'); } }, 8000);
+  }
+
+  /* ═════════════════════════ بازی‌ها ═════════════════════════ */
+  function initGames() {
+    (LS.games || []).forEach(function (g) {
+      var p = $('#p-g-' + g.id);
+      p.innerHTML = '<div class="ol-card"><div class="ol-h">' + esc(g.title) + '</div>' + (g.intro ? '<p class="ol-p">' + g.intro + '</p>' : '') + '<div class="ol-game"></div></div>';
+      var api = gameApi(g);
+      try { g.mount(p.querySelector('.ol-game'), api); } catch (e) { console.error(e); }
+    });
+  }
+  function gameApi(g) {
+    var startedAt = Date.now();
+    var api = {
+      el: el, FA: FA, esc: esc, shuffle: shuffle, kit: KIT, fb: fb, reduced: reduced,
+      img: function (f) { return AS(BASE + 'd' + D.nn + '/img/' + f); },
+      say: function (m, mood) { try { HC() && HC().say(m, mood); } catch (e) {} },
+      answer: function (o) {
+        report({ stage: 'بازی: ' + g.title, questionId: g.id + ':' + (o.id || ''), questionText: o.q || '', studentAnswer: o.ans, correctAnswer: o.correct, isCorrect: !!o.ok, attempts: o.attempts || 1 });
+        fb(!!o.ok);
+      },
+      /* پایان بازی: stars ۱ تا ۳ */
+      done: function (stars, solved, totalN) {
+        stars = Math.max(1, Math.min(3, stars | 0));
+        var best = Math.max(rec.games[g.id] || 0, stars); rec.games[g.id] = best; persist(); paintTabStars();
+        reportStage({ stage: 'بازی: ' + g.title, stageId: g.id, solved: solved == null ? 1 : solved, total: totalN || 1, stars: stars, durationSec: (Date.now() - startedAt) / 1000, startedAt: startedAt });
+        startedAt = Date.now();
+        try { G.HakimWorlds && G.HakimWorlds.celebrate({ title: g.title, stars: stars, text: stars === 3 ? 'بی‌اشتباه! آفرین شهروند آگاه کوچک.' : 'آفرین! می‌توانی دوباره بازی کنی تا ستاره‌هایت بیشتر شود.', key: g.id + ':' + Date.now() }); } catch (e) {}
+        try { HC() && HC().stageDone(g.title, stars === 3); } catch (e) {}
+      }
+    };
+    api.sort = function (root, o) { return sortGame(root, o, api); };
+    api.order = function (root, o) { return orderGame(root, o, api); };
+    api.blanks = function (root, o) { return blanksGame(root, o, api); };
+    api.starsFor = function (mistakes) { return mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1; };
+    return api;
+  }
+
+  /* کشیدن یا «زدن و زدن»: chip ← bin */
+  function dragDrop(chip, bins, onDrop, selected) {
+    var sx = 0, sy = 0, ghost = null, moved = false, hot = null;
+    chip.addEventListener('pointerdown', function (e) {
+      if (chip.classList.contains('ok')) return;
+      sx = e.clientX; sy = e.clientY; moved = false;
+      try { chip.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    chip.addEventListener('pointermove', function (e) {
+      if (!chip.hasPointerCapture || !chip.hasPointerCapture(e.pointerId)) return;
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return;
+      if (!moved) { moved = true; ghost = chip.cloneNode(true); ghost.classList.add('drag'); ghost.style.width = chip.offsetWidth + 'px'; document.body.appendChild(ghost); chip.style.opacity = '.35'; }
+      ghost.style.left = (e.clientX - chip.offsetWidth / 2) + 'px'; ghost.style.top = (e.clientY - 22) + 'px';
+      var under = document.elementFromPoint(e.clientX, e.clientY), b = null;
+      bins().forEach(function (x) { if (under && x.contains(under)) b = x; });
+      if (hot !== b) { if (hot) hot.classList.remove('hot'); hot = b; if (hot) hot.classList.add('hot'); }
+    });
+    function end(e) {
+      if (!moved) return;
+      moved = false; chip.style.opacity = ''; if (ghost) { ghost.remove(); ghost = null; }
+      if (hot) { hot.classList.remove('hot'); var b = hot; hot = null; onDrop(chip, b); }
+      chip.dataset.justDragged = '1'; setTimeout(function () { delete chip.dataset.justDragged; }, 60);
+    }
+    chip.addEventListener('pointerup', end); chip.addEventListener('pointercancel', end);
+    chip.addEventListener('click', function () { if (chip.dataset.justDragged || chip.classList.contains('ok')) return; selected(chip); });
+  }
+
+  /* بازی دسته‌بندی: o = { bins:[{k,title}], items:[{t,k,why?}], doneText } */
+  function sortGame(root, o, api) {
+    var mistakes = 0, sel = null, left = 0;
+    function build() {
+      mistakes = 0; sel = null;
+      root.innerHTML = '<div class="ol-pool" data-pool></div><div class="ol-bins">' + o.bins.map(function (b) {
+        return '<div class="ol-bin" tabindex="0" role="button" data-k="' + b.k + '" aria-label="جعبهٔ ' + esc(b.title) + '"><h3>' + esc(b.title) + '</h3><div class="ol-pool"></div></div>';
+      }).join('') + '</div><div class="ol-msg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn ghost" data-again>از اول</button></div>';
+      var pool = root.querySelector('[data-pool]'), msg = root.querySelector('.ol-msg');
+      var bins = function () { return $$('.ol-bin', root); };
+      var items = shuffle(o.items); left = items.length;
+      items.forEach(function (it) {
+        var c = el('button', 'ol-chip', pool, esc(it.t)); c.type = 'button'; c._it = it;
+        dragDrop(c, bins, drop, function (ch) { if (sel) sel.classList.remove('sel'); sel = sel === ch ? null : ch; if (sel) sel.classList.add('sel'); });
+      });
+      bins().forEach(function (b) {
+        var act = function () { if (sel) { var s = sel; sel.classList.remove('sel'); sel = null; drop(s, b); } };
+        b.addEventListener('click', function (e) { if (e.target.closest('.ol-chip')) return; act(); });
+        b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+      function drop(c, b) {
+        var it = c._it, ok = b.dataset.k === it.k;
+        api.answer({ id: it.t, q: (o.q || 'دسته‌بندی') + ': ' + it.t, ans: b.querySelector('h3').textContent, correct: o.bins.filter(function (x) { return x.k === it.k; })[0].title, ok: ok, attempts: (c._tries || 0) + 1 });
+        if (ok) {
+          c.classList.add('ok'); c.disabled = true; b.querySelector('.ol-pool').appendChild(c); left--;
+          msg.className = 'ol-msg ok'; msg.textContent = it.why || 'آفرین! درست است.';
+          if (!left) { msg.textContent = o.doneText || 'همه را درست گذاشتی!'; if (o.onDone) o.onDone(mistakes); else api.done(api.starsFor(mistakes), o.items.length - Math.min(mistakes, o.items.length), o.items.length); }
+        } else {
+          mistakes++; c._tries = (c._tries || 0) + 1; c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad');
+          msg.className = 'ol-msg no'; msg.textContent = it.hint || 'نه، دوباره فکر کن.';
+        }
+      }
+      root.querySelector('[data-again]').onclick = build;
+    }
+    build();
+  }
+
+  /* بازی ترتیب: o = { steps:[متن به ترتیب درست], q } — به ترتیب روی مرحله‌ها بزن */
+  function orderGame(root, o, api) {
+    var mistakes = 0, k = 0;
+    function build() {
+      mistakes = 0; k = 0;
+      root.innerHTML = '<ol class="ol-ord" style="padding:0 22px 0 0;margin:0 0 10px;line-height:1.9;font-weight:800"></ol><div class="ol-pool" data-pool style="flex-direction:column;align-items:stretch"></div><div class="ol-msg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn ghost" data-again>از اول</button></div>';
+      var pool = root.querySelector('[data-pool]'), list = root.querySelector('.ol-ord'), msg = root.querySelector('.ol-msg');
+      shuffle(o.steps.map(function (s, i) { return [s, i]; })).forEach(function (p) {
+        var c = el('button', 'ol-chip', pool, esc(p[0])); c.type = 'button'; c.style.textAlign = 'right';
+        c.onclick = function () {
+          var ok = p[1] === k;
+          api.answer({ id: 'step' + (k + 1), q: (o.q || 'ترتیب مراحل') + ' — مرحلهٔ ' + FA(k + 1), ans: p[0], correct: o.steps[k], ok: ok });
+          if (ok) {
+            el('li', '', list, esc(p[0])); c.remove(); k++;
+            msg.className = 'ol-msg ok'; msg.textContent = 'درست! مرحلهٔ ' + FA(k) + '.';
+            if (k === o.steps.length) { msg.textContent = o.doneText || 'همهٔ مراحل به ترتیب درست چیده شد!'; if (o.onDone) o.onDone(mistakes); else api.done(api.starsFor(mistakes), o.steps.length, o.steps.length); }
+          } else { mistakes++; c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad'); msg.className = 'ol-msg no'; msg.textContent = 'این مرحلهٔ ' + FA(k + 1) + ' نیست؛ دوباره فکر کن.'; }
+        };
+      });
+      root.querySelector('[data-again]').onclick = build;
+    }
+    build();
+  }
+
+  /* جای خالی: o = { text: 'فرفره‌ای که ... [[دیرتر]] ...', extra:['زودتر',...], q } */
+  function blanksGame(root, o, api) {
+    var mistakes = 0;
+    function build() {
+      mistakes = 0;
+      var answers = [], html = esc(o.text).replace(/\[\[(.+?)\]\]/g, function (_, w) { answers.push(w); return '<button type="button" class="ol-blank" data-i="' + (answers.length - 1) + '" aria-label="جای خالی ' + FA(answers.length) + '">……</button>'; });
+      root.innerHTML = '<div class="ol-btext" style="font-size:19px;line-height:2.4;font-weight:800;background:#fff8e1;border:2px solid #f4c84a;border-radius:16px;padding:12px 16px">' + html + '</div>' +
+        '<p class="ol-count" style="margin:10px 0 4px">اول یک جای خالی را انتخاب کن، بعد کلمهٔ درست را بزن.</p><div class="ol-pool" data-pool></div><div class="ol-msg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn ghost" data-again>از اول</button></div>';
+      var pool = root.querySelector('[data-pool]'), msg = root.querySelector('.ol-msg'), blanks = $$('.ol-blank', root), cur = null, left = answers.length;
+      blanks.forEach(function (b) {
+        b.style.cssText = 'font:inherit;font-weight:900;min-width:96px;border:0;border-bottom:3px dotted #b3261e;background:#fff;border-radius:8px;padding:0 10px;cursor:pointer;color:#b3261e';
+        b.onclick = function () { if (b.disabled) return; blanks.forEach(function (x) { x.style.boxShadow = ''; }); cur = b; b.style.boxShadow = '0 0 0 3px #e3a008'; };
+      });
+      function pickFirst() { cur = blanks.filter(function (b) { return !b.disabled; })[0] || null; if (cur) cur.style.boxShadow = '0 0 0 3px #e3a008'; }
+      pickFirst();
+      var words = []; answers.forEach(function (w) { if (words.indexOf(w) < 0) words.push(w); }); (o.extra || []).forEach(function (w) { if (words.indexOf(w) < 0) words.push(w); });
+      shuffle(words).forEach(function (w) {
+        var c = el('button', 'ol-chip', pool, esc(w)); c.type = 'button';
+        c.onclick = function () {
+          if (!cur) { msg.className = 'ol-msg no'; msg.textContent = 'اول یک جای خالی را انتخاب کن.'; return; }
+          var i = +cur.dataset.i, ok = answers[i] === w;
+          api.answer({ id: 'blank' + (i + 1), q: (o.q || 'کامل کردن جمله') + ' — جای خالی ' + FA(i + 1), ans: w, correct: answers[i], ok: ok });
+          if (ok) {
+            cur.textContent = w; cur.disabled = true; cur.style.boxShadow = ''; cur.style.color = '#1d6b3d'; cur.style.borderBottomColor = '#1f9d55'; left--;
+            msg.className = 'ol-msg ok'; msg.textContent = 'آفرین!';
+            if (!left) { msg.textContent = o.doneText || 'جمله کامل شد!'; if (o.onDone) o.onDone(mistakes); else api.done(api.starsFor(mistakes), answers.length, answers.length); }
+            else pickFirst();
+          } else { mistakes++; c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad'); msg.className = 'ol-msg no'; msg.textContent = 'این کلمه این‌جا درست نیست؛ دوباره فکر کن.'; }
+        };
+      });
+      root.querySelector('[data-again]').onclick = build;
+    }
+    build();
+  }
+
+  /* ═════════════════════════ پاسخ‌ها ═════════════════════════ */
+  function initAnswers() {
+    var p = $('#p-ans');
+    p.innerHTML = '<div class="ol-card"><div class="ol-h">✍ پاسخ پرسش‌های کتاب (صفحه‌های ' + esc(D.pages) + ')</div><p class="ol-p">اول خودت فکر کن و جواب بده، بعد روی «پاسخ را ببین» بزن و در کتابت بنویس.</p><div id="olAns"></div><div class="ol-center" style="margin-top:10px"><button type="button" class="ol-btn ghost" id="olAnsAll">همهٔ پاسخ‌ها را نشان بده</button></div></div>';
+    var al = $('#olAns');
+    D.answers.forEach(function (qa, i) {
+      var d = el('div', 'ol-ans', al);
+      d.innerHTML = '<div class="q"><b>' + FA(i + 1) + '</b><span></span></div><button type="button">پاسخ را ببین</button><div class="a" hidden></div>';
+      d.querySelector('.q span').innerHTML = MX(qa[0]); d.querySelector('.a').innerHTML = MX(qa[1]);
+      d.querySelector('button').onclick = function () { d.querySelector('.a').hidden = false; this.remove(); };
+    });
+    $('#olAnsAll').onclick = function () { $$('.ol-ans', al).forEach(function (d) { d.querySelector('.a').hidden = false; var b = d.querySelector('button'); if (b) b.remove(); }); this.remove(); };
+  }
+
+  /* ═════════════════════════ آزمون پایانی ═════════════════════════ */
+  var qbox, order = [], qi = 0, qres = [], qStarted = 0, lastResult = null;
+  function initQuiz() {
+    $('#p-quiz').innerHTML = '<div class="ol-card" id="olQuiz"></div>';
+    qbox = $('#olQuiz'); qIntro();
+    try { G.HakimStudent && G.HakimStudent.onChange(function () { if (!order.length || qi >= order.length) { if (!lastResult) qIntro(); } }); } catch (e) {}
+  }
+  function qIntro() {
+    var n = kidName(), best = rec.quiz;
+    qbox.innerHTML = '<div class="ol-qin"><div class="ic" aria-hidden="true">🏆</div><div class="ol-h">آزمون پایانی: ' + esc(D.title) + '</div>' +
+      '<p class="ol-p">' + FA(D.quiz.length) + ' سؤال از همهٔ صفحه‌های درس. اگر جوابی اشتباه بود، دوباره امتحان کن؛ امّا فقط جواب‌های بار اول امتیاز دارند. در پایان، گواهی‌نامه‌ات ساخته می‌شود و نتیجه برای آموزگار فرستاده می‌شود.</p>' +
+      (n ? '<div class="ol-name">👤 ' + esc(n) + ' <button type="button" class="ol-btn ghost" id="olEditName" style="min-height:34px;padding:4px 10px;font-size:13px">تغییر نام</button></div>' : '<p class="ol-msg no" style="font-size:15px">پیش از شروع، نام و نام خانوادگی‌ات را ثبت کن.</p>') +
+      (best ? '<p class="ol-count">بهترین نتیجهٔ تو تا حالا: ' + FA(best.best) + ' از ' + FA(best.tot) + '</p>' : '') +
+      '<div class="ol-row" style="justify-content:center"><button type="button" class="ol-btn yel big" id="olQStart">شروع آزمون ←</button>' + (best ? '<button type="button" class="ol-btn ghost" id="olQCert">📜 گواهی‌نامه‌ام</button>' : '') + '</div></div>';
+    var en = $('#olEditName'); if (en) en.onclick = function () { G.HakimStudent && G.HakimStudent.edit({ returnFocus: en }); };
+    var qc = $('#olQCert'); if (qc) qc.onclick = function () { openTab('cert'); };
+    $('#olQStart').onclick = function () {
+      if (G.HakimStudent && !G.HakimStudent.has()) { G.HakimStudent.require(function () { qStart(); }); return; }
+      qStart();
+    };
+  }
+  function qStart() {
+    order = shuffle(D.quiz.map(function (_, i) { return i; })); qi = 0; qres = []; qStarted = Date.now(); lastResult = null;
+    try { HC() && HC().setName(kidName()); HC() && HC().taskStart(); } catch (e) {}
+    qShow();
+  }
+  function qShow() {
+    stopClip();
+    if (qi >= order.length) return qEnd();
+    var q = D.quiz[order[qi]], tries = 0, picked = [];
+    var bar = '<div class="ol-qbar" aria-hidden="true">' + order.map(function (_, k) { return '<i class="' + (k < qi ? (qres[k] ? 'ok' : 'no') : k === qi ? 'cur' : '') + '"></i>'; }).join('') + '</div>';
+    qbox.innerHTML = bar + '<div class="ol-count">سؤال ' + FA(qi + 1) + ' از ' + FA(order.length) + '</div><div class="ol-q" id="olQText" tabindex="-1">' + MX(q[0]) + '</div><div class="ol-opts" role="group" aria-labelledby="olQText"></div><div class="ol-msg" id="olQMsg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn" id="olQNext" hidden>سؤال بعد ←</button></div>';
+    var bx = $('.ol-opts', qbox), done = false;
+    shuffle(q[1].map(function (o, k) { return [o, k === 0]; })).forEach(function (o) {
+      var b = el('button', 'ol-opt', bx); b.type = 'button'; b.innerHTML = MX(o[0]);
+      b.onclick = function () {
+        if (done || b.classList.contains('no')) return;
+        picked.push(o[0]);
+        if (o[1]) {
+          done = true; b.classList.add('ok'); qres[qi] = tries === 0;
+          $('#olQMsg').textContent = 'آفرین! درست گفتی.'; $('#olQMsg').className = 'ol-msg ok'; fb(true);
+          report({ stage: 'آزمون پایانی', questionId: 'quiz:' + (order[qi] + 1), questionNum: qi + 1, questionText: MXT(q[0]), studentAnswer: MXT(picked.join(' ← ')), correctAnswer: MXT(q[1][0]), isCorrect: tries === 0, attempts: tries + 1 });
+          try { HC() && HC().answer(tries === 0); } catch (e) {}
+          var nx = $('#olQNext'); nx.hidden = false; nx.focus();
+        } else { tries++; b.classList.add('no'); $('#olQMsg').textContent = 'نه، دوباره فکر کن.'; $('#olQMsg').className = 'ol-msg no'; fb(false); }
+      };
+    });
+    $('#olQNext').onclick = function () { qi++; qShow(); var qt = $('#olQText'); if (qt) qt.focus({ preventScroll: true }); };
+  }
+  function starsOf(n, tot) { var r = n / tot; return r >= .9 ? 3 : r >= .7 ? 2 : 1; }
+  function qEnd() {
+    var n = qres.filter(Boolean).length, tot = order.length, stars = starsOf(n, tot);
+    var prev = rec.quiz || { best: 0, tot: tot, tries: 0 };
+    rec.quiz = { best: Math.max(prev.best || 0, n), tot: tot, last: n, tries: (prev.tries || 0) + 1, date: Date.now(), name: kidName() };
+    if (n >= (prev.best || 0)) rec.quiz.res = qres.slice();
+    persist();
+    lastResult = { n: n, tot: tot };
+    reportStage({ stage: 'آزمون پایانی: ' + D.title, stageId: 'quiz', solved: n, total: tot, stars: stars, durationSec: (Date.now() - qStarted) / 1000, startedAt: qStarted });
+    var msg = n === tot ? 'عالی! همه را با تلاش اول درست جواب دادی.' : n >= tot * .7 ? 'خیلی خوب بود! یک بار دیگر بخش‌هایی را که اشتباه کردی در ' + (BOOK ? 'درس بخوان.' : 'فیلم ببین.') : 'خوب تلاش کردی! ' + (BOOK ? 'صفحه‌های درس' : 'فیلم درس') + ' را دوباره ببین و باز امتحان کن.';
+    qbox.innerHTML = '<div class="ol-end"><div class="big">' + FA(n) + ' از ' + FA(tot) + '</div><div style="font-size:34px;color:#e3a008" aria-label="' + FA(stars) + ' ستاره">' + '★★★'.slice(0, stars) + '<span style="color:#d6dbe6">' + '★★★'.slice(0, 3 - stars) + '</span></div>' +
+      '<p class="ol-p" style="font-size:18px;font-weight:800;color:var(--ink)">' + msg + '</p><p class="ol-count">نتیجه برای آموزگار فرستاده شد. گواهی‌نامه‌ات این پایین است؛ می‌توانی آن را چاپ کنی یا PDF بگیری.</p>' +
+      '<div class="ol-row no-print" style="justify-content:center"><button type="button" class="ol-btn green" id="olPrint">🖨️ چاپ / ذخیرهٔ PDF گواهی‌نامه</button><button type="button" class="ol-btn ghost" id="olQAgain">دوباره امتحان کن</button></div></div>' +
+      '<div class="ol-certwrap" id="olQCertBox"></div>';
+    $('#olQAgain').onclick = function () { HakimEndSongStop(); lastResult = null; qIntro(); };
+    $('#olPrint').onclick = printCert;
+    renderCert($('#olQCertBox'), true);
+    try { HC() && HC().finish(n === tot ? 'همه را درست جواب دادی! تو یک شهروند آگاه هستی.' : 'آزمون تمام شد! آفرین به تلاشت.'); } catch (e) {}
+    try { if (G.HakimEndSong) G.HakimEndSong.play('end', { delay: 900 }); } catch (e) {}
+  }
+  function HakimEndSongStop() { try { G.HakimEndSong && G.HakimEndSong.stop(); } catch (e) {} }
+  function printCert() { if (G.HakimCert) G.HakimCert.print(); else G.print(); }
+
+  /* ═════════════════════════ گواهی‌نامه ═════════════════════════ */
+  function renderCert(host, inline) {
+    var q = rec.quiz;
+    if (!inline) {
+      host.innerHTML = q ? '<div class="ol-row no-print" style="justify-content:space-between;margin-bottom:12px"><button type="button" class="ol-btn ghost" id="olCertBack">🎬 بازگشت به درس</button><button type="button" class="ol-btn green" id="olCertPrint">🖨️ چاپ استاندارد A4 / ذخیرهٔ PDF</button></div><div id="olCertMount"></div>'
+        : '<div class="ol-card ol-qin"><div class="ic" aria-hidden="true">📜</div><div class="ol-h">گواهی‌نامه هنوز آماده نیست</div><p class="ol-p">اول آزمون پایانی این درس را بده؛ بعد گواهی‌نامه‌ات این‌جا ساخته می‌شود.</p><button type="button" class="ol-btn yel" id="olCertQuiz">برو به آزمون ←</button></div>';
+      if (!q) { $('#olCertQuiz').onclick = function () { openTab('quiz'); }; return; }
+      $('#olCertBack').onclick = function () { openTab('lesson'); };
+      $('#olCertPrint').onclick = printCert;
+      host = $('#olCertMount');
+    }
+    if (!G.HakimCert || !q) return;
+    var seen = D.scenes.filter(function (s) { return rec.seen[s.id]; }).length, gs = LS.games || [];
+    var gDone = gs.filter(function (g) { return rec.games[g.id]; }).length, gStars = gs.reduce(function (a, g) { return a + (rec.games[g.id] || 0); }, 0);
+    var full = q.best === q.tot;
+    var name = q.name || kidName();
+    var TZ = G.OloomTazhib;
+    var sheet = G.HakimCert.mount(host, {
+      world: 'مطالعات اجتماعی پنجم', program: 'مطالعات اجتماعی پنجم — حکیمستان',
+      subtitle: (D.course || 'مطالعات اجتماعی پنجم') + ' · ' + (D.lesson || D.title) + ' · ' + (D.short || ''),
+      name: name, grade: 'پنجم دبستان',
+      number: 'HK-MT' + FA(D.nn) + '-' + FA(q.best) + FA(q.tot),
+      course: 'برنامهٔ تعاملی «' + (D.lesson || D.title) + '» — ' + (D.course || 'مطالعات اجتماعی پنجم') + '، ' + (D.chapter || '') + '، صفحه‌های ' + D.pages + ' کتاب',
+      achievement: (full ? 'به همهٔ ' + FA(q.tot) + ' سؤال آزمون پایانی با تلاش اول پاسخ درست داده' : 'در آزمون پایانی به ' + FA(q.best) + ' سؤال از ' + FA(q.tot) + ' سؤال با تلاش اول پاسخ درست داده') + ' و ' + D.summary + ' را آموخته',
+      stats: [
+        { icon: '🏆', value: FA(q.best) + ' / ' + FA(q.tot), label: 'آزمون پایانی' },
+        { icon: BOOK ? '📖' : '🎬', value: FA(seen) + ' / ' + FA(D.scenes.length), label: BOOK ? 'صفحهٔ درس' : 'بخش فیلم درس' },
+        { icon: '🎮', value: FA(gDone) + ' / ' + FA(gs.length), label: 'بازی و آزمایش' },
+        { icon: '⭐', value: FA(gStars) + ' / ' + FA(gs.length * 3), label: 'ستارهٔ بازی‌ها' }
+      ],
+      skillsTitle: 'کارنامهٔ بخش‌های درس',
+      skills: D.scenes.filter(function (s) { return s.id !== 's0'; }).map(function (s) { return { title: s.name, sub: 'صفحهٔ ' + s.page + ' کتاب', done: !!rec.seen[s.id] }; })
+        .concat(gs.map(function (g) { return { title: g.title, sub: rec.games[g.id] ? FA(rec.games[g.id]) + ' ستاره' : 'هنوز بازی نشده', done: !!rec.games[g.id] }; })),
+      quote: full ? 'خوب یاد گرفتی کشور ما چگونه اداره می‌شود: رهبری، سه قوّه و مردم. آفرین!' : 'هر بار که دوباره امتحان کنی، آگاه‌تر می‌شوی!',
+      seal: { label: 'مطالعات اجتماعی', sub: full ? 'مهر شهروند آگاه' : 'مهر پیشرفت' },
+      accent: '#0d5546', accent2: '#c08a2c',
+      /* تذهیب ویژهٔ علوم (oloom5/tazhib.js): نوار زمرّدی با زنجیرهٔ مولکولی، شمسه‌های اتم/جوانه/ذرّه‌بین/ارلن و مهر حکیمستان */
+      theme: TZ ? 'oloom' : '', artHtml: TZ ? TZ.sheet() : '',
+      sealHtml: TZ ? TZ.seal(full) + TZ.stamp('', '۱۴۰۵–۱۴۰۶') : ''
+    });
+    if (!TZ || !sheet) return;
+    /* سخن حکیم با چهرهٔ خودش، مثل «لوح جامع حکیمِ جوان» */
+    var qt = sheet.querySelector('.hk-a4-quote');
+    if (qt) {
+      qt.insertAdjacentHTML('afterbegin', '<span class="olz-face" data-hk-face="' + (full ? 'happy' : 'wise') + '" aria-hidden="true"></span>');
+      try { HC() && HC().paintFaces && HC().paintFaces(qt); } catch (e) {}
+      if (G.HakimCert.fit) G.HakimCert.fit(sheet);
+    }
+  }
+
+  /* ═════════════════════════ نوار بالا ═════════════════════════ */
+  function initTop() {
+    var cb = $('#certNavBtn'); if (cb) cb.onclick = function () { openTab('cert'); };
+    var sb = $('#soundBtn');
+    var paint = function () { sb.textContent = sfxOn ? '🔊 صدای بازی: روشن' : '🔇 صدای بازی: خاموش'; sb.setAttribute('aria-pressed', String(sfxOn)); };
+    if (sb) { paint(); sb.onclick = function () { sfxOn = !sfxOn; try { localStorage.setItem('hakim.motaleat5.sfx', sfxOn ? '1' : '0'); } catch (e) {} paint(); }; }
+    var hb = $('#helpBtn'), hd = $('#helpDialog');
+    if (hb && hd) { hb.onclick = function () { if (hd.showModal) hd.showModal(); }; $('#closeHelpBtn').onclick = function () { hd.close(); }; }
+  }
+
+  G.OLOOM = { data: function (d) { D = d; }, lesson: function (l) { LS = l; }, start: start, kit: KIT, KEY: KEY,
+    _state: function () { return { D: D, rec: rec, cur: cur, t: t, playing: playing }; }, _go: function (i, tt) { if (BOOK) bookGo(i, false); else go(i, tt); }, _open: openTab };
+})(window);
