@@ -605,7 +605,7 @@
              {t:'box',k:'kav|fekr|faal|hoshdar|goft|jam|azm',title,x:[…],steps:[…],mat:'img.jpg'}
              {t:'q',x,a} پرسش با «پاسخ حکیم» · {t:'table',head:[…],rows:[[…]]} · {t:'game',id,x} */
   var bookCur = 0, bookT0 = Date.now(), bookTimer = null, PG = [], BHOST = '#p-lesson';
-  var BOXK = { kav: ['🔎', 'کاوشگری'], fekr: ['💡', 'فکر کنید'], faal: ['✅', 'فعّالیت'], hoshdar: ['⚠️', 'هشدار'], goft: ['💬', 'گفت‌وگو'], jam: ['📚', 'جمع‌آوری اطّلاعات'], azm: ['🧪', 'آزمایش کنید'] };
+  var BOXK = { kav: ['🔎', 'کاوشگری'], fekr: ['💡', 'فکر کنید'], faal: ['✅', 'فعّالیت'], hoshdar: ['⚠️', 'هشدار'], goft: ['💬', 'گفت‌وگو'], jam: ['📚', 'جمع‌آوری اطّلاعات'], azm: ['🧪', 'آزمایش کنید'], behd: ['🧼', 'نکتهٔ بهداشتی'], ramz: ['🗝️', 'رمزگشایی'] };
   function A(f) { return BASE + 'd' + D.nn + '/img/' + f; }
   function blockHtml(b, sid, k) {
     var id = sid + '-' + k;
