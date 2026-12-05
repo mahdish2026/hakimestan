@@ -515,8 +515,228 @@
     });
   }
 
+  /* ═════════ پویانمایی‌های فیلم درس (vis.anim) — هر کدام تابعی خالص از زمانِ u (ثانیه) است تا جلو و عقب بردن فیلم درست کار کند ═════════ */
+  var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var ez = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
+  var seg = function (u, a, d) { return ez((u - a) / d); };
+  function arcPath(cx, cy, r) { return 'M' + (cx - r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy; }
+  function label(g, x, y, txt, size, fill) { var t = S(g, 'text', { x: x, y: y, 'text-anchor': 'middle', 'font-size': size || 24, 'font-weight': 900, fill: fill || '#123', 'font-family': 'Vazirmatn, Tahoma, sans-serif' }); t.textContent = txt; return t; }
+  function rays(g, n) { var a = []; for (var i = 0; i < n; i++) a.push(S(g, 'line', { 'stroke-linecap': 'round' })); return a; }
+  function setL(l, x1, y1, x2, y2) { l.setAttribute('x1', x1.toFixed(1)); l.setAttribute('y1', y1.toFixed(1)); l.setAttribute('x2', x2.toFixed(1)); l.setAttribute('y2', y2.toFixed(1)); }
+  function bigSun(g, x, y, r) { var s = S(g, 'g', {}); for (var i = 0; i < 16; i++) { var a = i * Math.PI / 8; S(s, 'line', { x1: x + Math.cos(a) * (r + 6), y1: y + Math.sin(a) * (r + 6), x2: x + Math.cos(a) * (r + 22), y2: y + Math.sin(a) * (r + 22), stroke: '#f9a825', 'stroke-width': 5, 'stroke-linecap': 'round' }); } S(s, 'circle', { cx: x, cy: y, r: r, fill: '#ffd54f', stroke: '#f9a825', 'stroke-width': 4 }); return s; }
+
+  var ANIMS = {
+    /* باران می‌بارد، خورشید از پشت ابر بیرون می‌آید و رنگین‌کمان کشیده می‌شود */
+    rain: function (sv) {
+      var sky = S(sv, 'rect', { width: 760, height: 528, fill: '#90a4ae' });
+      var sun = bigSun(sv, 640, 110, 46);
+      S(sv, 'path', { d: 'M0 420 Q120 360 260 400 T520 390 T760 380 V528 H0 Z', fill: '#7cb342' });
+      S(sv, 'path', { d: 'M0 460 Q180 420 380 450 T760 440 V528 H0 Z', fill: '#558b2f' });
+      [[90, 418], [140, 412], [200, 420], [560, 402], [610, 398]].forEach(function (h) { S(sv, 'rect', { x: h[0], y: h[1] - 26, width: 34, height: 26, fill: '#d7a86e', stroke: '#8d6e63', 'stroke-width': 2 }); S(sv, 'path', { d: 'M' + (h[0] - 4) + ' ' + (h[1] - 26) + ' L' + (h[0] + 17) + ' ' + (h[1] - 42) + ' L' + (h[0] + 38) + ' ' + (h[1] - 26) + ' Z', fill: '#a1543a' }); });
+      var arcs = RB.map(function (c, i) { var r = 300 - i * 13, p = S(sv, 'path', { d: arcPath(330, 440, r), fill: 'none', stroke: c[1], 'stroke-width': 13, opacity: .85 }); var L = Math.PI * r; p.setAttribute('stroke-dasharray', L.toFixed(0)); p._L = L; return p; });
+      var drops = S(sv, 'g', {}), dl = [];
+      for (var i = 0; i < 70; i++) dl.push(S(drops, 'line', { stroke: '#e3f2fd', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: .8 }));
+      var cloud = S(sv, 'g', {});
+      [[560, 120, 70], [640, 96, 80], [720, 126, 64], [600, 150, 70], [690, 158, 60]].forEach(function (c) { S(cloud, 'circle', { cx: c[0], cy: c[1], r: c[2], fill: '#cfd8dc' }); });
+      var cap = label(sv, 380, 60, '', 30, '#fff');
+      return function (u) {
+        var clear = seg(u, 1.2, 2.2), bow = seg(u, 2.6, 3.4);
+        sky.setAttribute('fill', clear < .5 ? '#90a4ae' : '#81d4fa'); sky.setAttribute('opacity', 1);
+        sky.style.fill = 'rgb(' + Math.round(144 - 15 * clear) + ',' + Math.round(164 + 48 * clear) + ',' + Math.round(174 + 76 * clear) + ')';
+        cloud.setAttribute('transform', 'translate(' + (clear * 260).toFixed(0) + ' ' + (-clear * 40).toFixed(0) + ')'); cloud.setAttribute('opacity', (1 - clear * .7).toFixed(2));
+        sun.setAttribute('opacity', (.3 + .7 * clear).toFixed(2));
+        var rainA = 1 - seg(u, 2.2, 2.4);
+        dl.forEach(function (l, i) { var x = (i * 53) % 760, y = ((i * 97) + u * 520) % 600 - 60; setL(l, x, y, x - 8, y + 26); l.setAttribute('opacity', (rainA * .8).toFixed(2)); });
+        arcs.forEach(function (p, i) { var q = cl(bow * 1.15 - i * .02); p.setAttribute('stroke-dashoffset', (p._L * (1 - q)).toFixed(0)); });
+        cap.textContent = u < 1.6 ? '🌧️ باران می‌بارد…' : u < 3 ? '☀️ خورشید نمایان شد' : '🌈 رنگین‌کمان!';
+        cap.setAttribute('fill', u < 1.6 ? '#fff' : '#0d47a1');
+      };
+    },
+    /* نور سفید وارد قطرهٔ آب می‌شود و به هفت رنگ تجزیه می‌شود */
+    disperse: function (sv) {
+      S(sv, 'rect', { width: 760, height: 528, fill: '#0f1b33' });
+      for (var i = 0; i < 40; i++) S(sv, 'circle', { cx: (i * 137) % 760, cy: (i * 71) % 528, r: 1.4, fill: '#fff', opacity: .35 });
+      S(sv, 'circle', { cx: 330, cy: 264, r: 130, fill: 'rgba(144,202,249,.25)', stroke: '#90caf9', 'stroke-width': 4 });
+      S(sv, 'ellipse', { cx: 290, cy: 210, rx: 30, ry: 16, fill: '#fff', opacity: .35, transform: 'rotate(-30 290 210)' });
+      var win = S(sv, 'line', { stroke: '#fff', 'stroke-width': 10, 'stroke-linecap': 'round' });
+      var inside = rays(sv, 7), out = rays(sv, 7);
+      inside.forEach(function (l, i) { l.setAttribute('stroke', RB[i][1]); l.setAttribute('stroke-width', 4); });
+      out.forEach(function (l, i) { l.setAttribute('stroke', RB[i][1]); l.setAttribute('stroke-width', 8); });
+      var names = RB.map(function (c, i) { return label(sv, 0, 0, c[0], 20, c[1] === '#3949ab' ? '#7986cb' : c[1]); });
+      var l1 = label(sv, 110, 140, 'نور سفید خورشید', 24, '#fff'), l2 = label(sv, 330, 440, 'قطرهٔ آب', 24, '#90caf9');
+      var A = { x: 205, y: 230 }, B = { x: 430, y: 330 };
+      return function (u) {
+        var p1 = seg(u, .2, 1.2), p2 = seg(u, 1.2, 1.2), p3 = seg(u, 2.3, 1.6);
+        setL(win, 0, 160, lerp(0, A.x, p1), lerp(160, A.y, p1));
+        inside.forEach(function (l, i) { var ty = B.y + (i - 3) * 9; setL(l, A.x, A.y, lerp(A.x, B.x, p2), lerp(A.y, ty, p2)); l.setAttribute('opacity', p2 > 0 ? 1 : 0); });
+        out.forEach(function (l, i) { var sy = B.y + (i - 3) * 9, ex = 740, ey = 300 + (i - 3) * 46 + 80; setL(l, B.x, sy, lerp(B.x, ex, p3), lerp(sy, ey, p3)); l.setAttribute('opacity', p3 > 0 ? 1 : 0); });
+        names.forEach(function (t, i) { t.setAttribute('x', 690); t.setAttribute('y', 300 + (i - 3) * 46 + 72); t.setAttribute('opacity', cl((p3 - .7) / .3 - i * .05).toFixed(2)); });
+        l1.setAttribute('opacity', p1.toFixed(2)); l2.setAttribute('opacity', seg(u, .6, .6).toFixed(2));
+      };
+    },
+    /* پشت به آفتاب، با آب‌فشان در هوا آب بپاش */
+    spray: function (sv) {
+      S(sv, 'rect', { width: 760, height: 528, fill: '#bbdefb' });
+      S(sv, 'rect', { y: 420, width: 760, height: 108, fill: '#a5d6a7' });
+      bigSun(sv, 680, 80, 40);
+      var arcs = S(sv, 'g', {});
+      RB.forEach(function (c, i) { S(arcs, 'path', { d: arcPath(250, 420, 170 - i * 9), fill: 'none', stroke: c[1], 'stroke-width': 9, opacity: .75 }); });
+      var mist = S(sv, 'g', {}), md = [];
+      for (var i = 0; i < 90; i++) md.push(S(mist, 'circle', { r: 2 + (i % 3), fill: '#e3f2fd', opacity: .9 }));
+      var kid = S(sv, 'g', { transform: 'translate(560 0)' });
+      S(kid, 'circle', { cx: 0, cy: 250, r: 30, fill: '#ffcc80', stroke: '#8d6e63', 'stroke-width': 3 });
+      S(kid, 'path', { d: 'M-30 246 Q-26 212 0 214 Q28 212 30 246 Q20 232 0 232 Q-20 232 -30 246 Z', fill: '#4e342e' });
+      S(kid, 'circle', { cx: -12, cy: 252, r: 3.5, fill: '#3e2723' });
+      S(kid, 'rect', { x: -28, y: 282, width: 56, height: 90, rx: 14, fill: '#3f51b5' });
+      S(kid, 'rect', { x: -24, y: 368, width: 20, height: 56, fill: '#37474f' }); S(kid, 'rect', { x: 4, y: 368, width: 20, height: 56, fill: '#37474f' });
+      S(kid, 'line', { x1: -20, y1: 300, x2: -70, y2: 286, stroke: '#ffcc80', 'stroke-width': 13, 'stroke-linecap': 'round' });
+      S(kid, 'rect', { x: -96, y: 272, width: 28, height: 40, rx: 6, fill: '#e53935' }); S(kid, 'rect', { x: -110, y: 278, width: 16, height: 8, fill: '#90a4ae' });
+      var c1 = label(sv, 380, 50, '☀️ خورشید پشتِ سر', 26, '#0d47a1');
+      return function (u) {
+        var sp = seg(u, .5, .8), bw = seg(u, 1.4, 1.6);
+        md.forEach(function (c, i) { var life = ((u * .9 + i / 90) % 1), ang = -2.6 + (i % 9) * .1, d = life * 300; c.setAttribute('cx', (450 + Math.cos(ang) * d).toFixed(1)); c.setAttribute('cy', (282 + Math.sin(ang) * d * .6 + life * life * 140).toFixed(1)); c.setAttribute('opacity', (sp * (1 - life) * .9).toFixed(2)); });
+        arcs.setAttribute('opacity', (bw * (.75 + .1 * Math.sin(u * 3))).toFixed(2));
+        c1.textContent = u < 1.4 ? '☀️ خورشید پشتِ سر — آب در هوا' : '🌈 رنگین‌کمان در قطره‌های آب';
+      };
+    },
+    /* آینهٔ کج در ظرف آب نور خورشید را تجزیه می‌کند و رنگ‌ها روی دیوار می‌افتد */
+    mirror: function (sv) {
+      S(sv, 'rect', { width: 760, height: 528, fill: '#fff8e1' });
+      S(sv, 'rect', { width: 90, height: 528, fill: '#d7ccc8' }); label(sv, 45, 510, 'دیوار', 22, '#5d4037');
+      bigSun(sv, 680, 70, 34);
+      S(sv, 'path', { d: 'M300 330 L320 470 H690 L710 330', fill: '#e3f2fd', stroke: '#78909c', 'stroke-width': 5 });
+      S(sv, 'rect', { x: 306, y: 368, width: 398, height: 98, fill: '#81d4fa', opacity: .55 });
+      S(sv, 'line', { x1: 450, y1: 452, x2: 560, y2: 390, stroke: '#455a64', 'stroke-width': 9, 'stroke-linecap': 'round' });
+      var inR = S(sv, 'line', { stroke: '#fbc02d', 'stroke-width': 7, 'stroke-linecap': 'round' });
+      var fan = rays(sv, 7); fan.forEach(function (l, i) { l.setAttribute('stroke', RB[i][1]); l.setAttribute('stroke-width', 5); l.setAttribute('opacity', .8); });
+      var band = S(sv, 'g', {}); RB.forEach(function (c, i) { S(band, 'rect', { x: 80, y: 120 + i * 18, width: 14, height: 18, fill: c[1] }); });
+      var P = { x: 505, y: 420 };
+      return function (u) {
+        var a = seg(u, .2, 1), b = seg(u, 1.3, 1.5), c = seg(u, 2.7, .6);
+        setL(inR, 660, 100, lerp(660, P.x, a), lerp(100, P.y, a));
+        fan.forEach(function (l, i) { var ty = 129 + i * 18; setL(l, P.x, P.y, lerp(P.x, 94, b), lerp(P.y, ty, b)); l.setAttribute('opacity', b > 0 ? .8 : 0); });
+        band.setAttribute('opacity', c.toFixed(2));
+      };
+    },
+    /* اتاق تاریک: باریکهٔ نور از منشور می‌گذرد و هفت رنگ روی پرده می‌افتد */
+    prism: function (sv) {
+      S(sv, 'rect', { width: 760, height: 528, fill: '#141a26' });
+      S(sv, 'rect', { x: 20, y: 236, width: 50, height: 56, rx: 8, fill: '#455a64' }); S(sv, 'rect', { x: 66, y: 252, width: 12, height: 24, fill: '#ffee58' });
+      S(sv, 'rect', { x: 672, y: 120, width: 40, height: 300, fill: '#fafafa', opacity: .9 });
+      var beam = S(sv, 'line', { stroke: '#fff', 'stroke-width': 8, 'stroke-linecap': 'round' });
+      var inner = S(sv, 'path', { fill: '#fff', opacity: .25 });
+      S(sv, 'path', { d: 'M330 150 L420 330 H240 Z', fill: 'rgba(179,229,252,.25)', stroke: '#b3e5fc', 'stroke-width': 4 });
+      var fan = S(sv, 'g', {}), fp = RB.map(function (c) { return S(fan, 'path', { fill: c[1], opacity: .7 }); });
+      var band = S(sv, 'g', {}), bp = RB.map(function (c, i) { return S(band, 'rect', { x: 674, y: 0, width: 36, height: 0, fill: c[1] }); });
+      var cap = label(sv, 380, 60, '🔦 باریکهٔ نور', 28, '#fff');
+      return function (u) {
+        var a = seg(u, .2, 1), b = seg(u, 1.2, .6), c = seg(u, 1.8, 1.6);
+        setL(beam, 78, 264, lerp(78, 285, a), lerp(264, 250, a));
+        inner.setAttribute('d', b ? 'M285 250 L' + lerp(285, 375, b).toFixed(0) + ' ' + lerp(250, 262, b).toFixed(0) + ' L' + lerp(285, 375, b).toFixed(0) + ' ' + lerp(250, 270, b).toFixed(0) + ' Z' : '');
+        var spread = 140 * c, x2 = lerp(375, 672, c);
+        fp.forEach(function (p, i) { var y0 = 266 - spread + i * spread * 2 / 7 + 30 * c, y1 = y0 + spread * 2 / 7; p.setAttribute('d', c ? 'M375 262 L375 270 L' + x2.toFixed(0) + ' ' + y1.toFixed(0) + ' L' + x2.toFixed(0) + ' ' + y0.toFixed(0) + ' Z' : ''); });
+        bp.forEach(function (r, i) { var y0 = 266 - spread + i * spread * 2 / 7 + 30 * c; r.setAttribute('y', y0.toFixed(0)); r.setAttribute('height', (c > .98 ? spread * 2 / 7 + .5 : 0).toFixed(0)); });
+        cap.textContent = c > .9 ? '🌈 هفت رنگ، بسیار واضح!' : '🔦 باریکهٔ نور ← منشور';
+      };
+    },
+    /* ذرّه‌بین روی نوشته‌های ریز حرکت می‌کند و آن‌ها را درشت نشان می‌دهد */
+    magnify: function (sv, K) {
+      var id = 'olmg' + (++uid);
+      S(sv, 'rect', { width: 760, height: 528, fill: '#f5efe0' });
+      var lines = ['رنگین‌کمان پس از باران در آسمان دیده می‌شود.', 'منشور نور خورشید را به هفت رنگ تجزیه می‌کند.', 'ذرّه‌بین چیزهای ریز را درشت‌تر نشان می‌دهد.', 'لیوان پر از آب هم مانند ذرّه‌بین عمل می‌کند.', 'نقطهٔ روشن ذرّه‌بین را کانون عدسی می‌نامند.', 'ساعت‌سازها با لوپ قطعه‌های ریز را می‌بینند.'];
+      function txt(g) { lines.forEach(function (l, i) { var t = S(g, 'text', { x: 380, y: 110 + i * 62, 'text-anchor': 'middle', direction: 'rtl', 'font-size': 16, 'font-weight': 700, fill: '#333', 'font-family': 'Vazirmatn, Tahoma, sans-serif' }); t.textContent = l; }); }
+      txt(S(sv, 'g', {}));
+      var defs = S(sv, 'defs', {}), cp = S(defs, 'clipPath', { id: id }), cc = S(cp, 'circle', { r: 92 });
+      var bg = S(sv, 'g', { 'clip-path': 'url(#' + id + ')' }); var bgr = S(bg, 'rect', { width: 760, height: 528, fill: '#fffaf0' });
+      var big = S(bg, 'g', {}); txt(big);
+      var rim = S(sv, 'circle', { r: 92, fill: 'none', stroke: '#37474f', 'stroke-width': 12 });
+      var hd = S(sv, 'line', { stroke: '#6d4c41', 'stroke-width': 18, 'stroke-linecap': 'round' });
+      return function (u) {
+        var p = (u * .16) % 1, cx = 640 - Math.abs(Math.sin(p * Math.PI)) * 420 + 20, cy = 150 + Math.sin(u * .9) * 90 + 90;
+        cc.setAttribute('cx', cx); cc.setAttribute('cy', cy); rim.setAttribute('cx', cx); rim.setAttribute('cy', cy);
+        big.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') scale(2.2) translate(' + (-cx) + ' ' + (-cy) + ')');
+        setL(hd, cx + 70, cy + 60, cx + 150, cy + 130);
+      };
+    },
+    /* ذرّه‌بین پرتوهای موازی خورشید را در کانون جمع می‌کند */
+    focus: function (sv) {
+      S(sv, 'rect', { width: 760, height: 528, fill: '#fffde7' });
+      bigSun(sv, 80, 60, 32);
+      S(sv, 'rect', { x: 180, y: 440, width: 400, height: 18, fill: '#fff', stroke: '#b0bec5', 'stroke-width': 3 });
+      var rs = rays(sv, 7), rs2 = rays(sv, 7);
+      rs.forEach(function (l) { l.setAttribute('stroke', '#ffca28'); l.setAttribute('stroke-width', 4); });
+      rs2.forEach(function (l) { l.setAttribute('stroke', '#ff8f00'); l.setAttribute('stroke-width', 3); });
+      var lens = S(sv, 'ellipse', { cx: 380, rx: 140, ry: 16, fill: '#b3e5fc', stroke: '#0277bd', 'stroke-width': 5, opacity: .9 });
+      var hand = S(sv, 'line', { stroke: '#5d4037', 'stroke-width': 14, 'stroke-linecap': 'round' });
+      var glow = S(sv, 'circle', { cx: 380, cy: 442, fill: '#fff59d', stroke: '#ffb300', 'stroke-width': 2 });
+      var smoke = S(sv, 'g', {}), sm = [0, 1, 2].map(function (i) { return S(smoke, 'path', { d: 'M' + (372 + i * 8) + ' 430 q-10 -16 0 -30 q10 -14 0 -28', fill: 'none', stroke: '#9e9e9e', 'stroke-width': 4, 'stroke-linecap': 'round' }); });
+      var cap = label(sv, 560, 60, '', 26, '#bf360c');
+      return function (u) {
+        var d = 260 - 160 * seg(u, .3, 2.6), ly = 442 - d, f = 120, fy = ly + f;
+        lens.setAttribute('cy', ly); setL(hand, 520, ly, 640, ly);
+        rs.forEach(function (l, i) { var x = 260 + i * 40; setL(l, x, 0, x, ly); });
+        rs2.forEach(function (l, i) { var x = 260 + i * 40, tx = x + (380 - x) * (442 - ly) / (fy - ly); setL(l, x, ly, tx, 442); });
+        var sr = Math.max(5, Math.abs(1 - (442 - ly) / f) * 140); glow.setAttribute('r', sr.toFixed(1)); glow.setAttribute('opacity', Math.min(1, .3 + 12 / sr).toFixed(2));
+        var hot = sr < 8 ? seg(u, 3.2, 1) : 0;
+        smoke.setAttribute('transform', 'translate(0 ' + (-(u * 20) % 20).toFixed(1) + ')'); smoke.setAttribute('opacity', (hot * .8).toFixed(2));
+        cap.textContent = sr < 8 ? '🎯 کانون: نقطهٔ روشن و داغ' : 'ذرّه‌بین را نزدیک و دور کن…';
+      };
+    },
+    /* شمع، ذرّه‌بین و کاغذ: تصویر شعله وارونه روی کاغذ */
+    candle: function (sv) {
+      S(sv, 'rect', { width: 760, height: 528, fill: '#232834' });
+      S(sv, 'rect', { y: 400, width: 760, height: 128, fill: '#6d4c41' });
+      S(sv, 'rect', { x: 80, y: 290, width: 40, height: 110, rx: 6, fill: '#fdd835' });
+      S(sv, 'line', { x1: 100, y1: 290, x2: 100, y2: 276, stroke: '#222', 'stroke-width': 3 });
+      var fl = S(sv, 'path', { d: 'M100 200 Q74 246 84 266 Q100 284 116 266 Q126 246 100 200 Z', fill: '#ffb300' });
+      S(sv, 'path', { d: 'M100 232 Q90 256 94 266 Q100 274 106 266 Q110 256 100 232 Z', fill: '#fff59d' });
+      S(sv, 'ellipse', { cx: 360, cy: 250, rx: 14, ry: 80, fill: '#b3e5fc', stroke: '#0288d1', 'stroke-width': 4, opacity: .85 });
+      S(sv, 'line', { x1: 360, y1: 330, x2: 360, y2: 400, stroke: '#5d4037', 'stroke-width': 10 });
+      S(sv, 'rect', { x: 660, y: 120, width: 24, height: 280, fill: '#fafafa' });
+      var r1 = S(sv, 'line', { stroke: '#ffcc80', 'stroke-width': 3, 'stroke-dasharray': '8 6' }), r2 = S(sv, 'line', { stroke: '#ffcc80', 'stroke-width': 3, 'stroke-dasharray': '8 6' });
+      var img = S(sv, 'g', {});
+      S(img, 'path', { d: 'M0 0 Q-26 -46 -16 -66 Q0 -84 16 -66 Q26 -46 0 0 Z', fill: '#ffb300' });
+      S(img, 'path', { d: 'M0 -32 Q-10 -56 -6 -66 Q0 -74 6 -66 Q10 -56 0 -32 Z', fill: '#fff59d' });
+      var cap = label(sv, 380, 60, '', 28, '#fff');
+      return function (u) {
+        var a = seg(u, .3, 1.2), b = seg(u, 1.5, 1), fk = 1 + Math.sin(u * 13) * .05;
+        fl.setAttribute('transform', 'translate(100 266) scale(1 ' + fk.toFixed(3) + ') translate(-100 -266)');
+        setL(r1, 100, 205, lerp(100, 672, a), lerp(205, 325, a)); setL(r2, 100, 266, lerp(100, 672, a), lerp(266, 236, a));
+        img.setAttribute('transform', 'translate(672 325) scale(1.1 ' + (1.1 * fk).toFixed(3) + ')');   /* مسیر خودش وارونه کشیده شده: نوک پایین */ img.setAttribute('opacity', b.toFixed(2));
+        cap.textContent = b > .5 ? '🔃 تصویر شعله روی کاغذ وارونه است' : 'شمع ← ذرّه‌بین ← کاغذ';
+      };
+    },
+    /* آب در لیوان می‌ریزیم و پیکانِ پشت لیوان برعکس و پهن‌تر دیده می‌شود */
+    arrow: function (sv) {
+      var id = 'olgl' + (++uid);
+      S(sv, 'rect', { width: 760, height: 528, fill: '#eceff1' });
+      S(sv, 'rect', { x: 80, y: 120, width: 600, height: 300, fill: '#fff', stroke: '#b0bec5', 'stroke-width': 3 });
+      function arr(g) { S(g, 'path', { d: 'M300 270 H420', stroke: '#2e7d32', 'stroke-width': 24, 'stroke-linecap': 'round' }); S(g, 'path', { d: 'M412 232 L470 270 L412 308 Z', fill: '#2e7d32' }); }
+      arr(S(sv, 'g', {}));
+      var fl = S(sv, 'g', { transform: 'translate(160 270)' }); [[0, -30], [30, 0], [0, 30], [-30, 0]].forEach(function (c) { S(fl, 'circle', { cx: c[0], cy: c[1], r: 24, fill: '#fff59d', stroke: '#1e88e5', 'stroke-width': 4 }); }); S(fl, 'circle', { r: 14, fill: '#fff', stroke: '#e53935', 'stroke-width': 4 });
+      var fish = S(sv, 'g', { transform: 'translate(600 270)', fill: 'none', stroke: '#e53935', 'stroke-width': 4 }); S(fish, 'path', { d: 'M-50 0 Q-10 -36 36 0 Q-10 36 -50 0 Z', fill: '#fff' }); S(fish, 'path', { d: 'M-50 0 L-72 -18 L-72 18 Z' }); S(fish, 'circle', { cx: 16, cy: -5, r: 4, fill: '#e53935' });
+      var defs = S(sv, 'defs', {}), cp = S(defs, 'clipPath', { id: id }); S(cp, 'rect', { x: 260, y: 90, width: 240, height: 360, rx: 16 });
+      var inG = S(sv, 'g', { 'clip-path': 'url(#' + id + ')' });
+      S(inG, 'rect', { x: 260, y: 90, width: 240, height: 360, fill: '#fff' });
+      var flip = S(inG, 'g', {}); arr(flip);
+      var water = S(inG, 'rect', { x: 260, width: 240, fill: 'rgba(100,181,246,.28)' });
+      S(sv, 'rect', { x: 260, y: 90, width: 240, height: 360, rx: 16, fill: 'none', stroke: '#90caf9', 'stroke-width': 6 });
+      var stream = S(sv, 'line', { x1: 380, y1: 0, x2: 380, stroke: '#64b5f6', 'stroke-width': 10, 'stroke-linecap': 'round' });
+      var cap = label(sv, 380, 490, '', 28, '#1b5e20');
+      return function (u) {
+        var w = seg(u, .4, 1.8), f = seg(u, 2.2, 1.4), k = lerp(1, -1.5, f);
+        water.setAttribute('y', (450 - 330 * w).toFixed(0)); water.setAttribute('height', (330 * w).toFixed(0));
+        stream.setAttribute('y2', (u > .3 && u < 2.3 ? 450 - 330 * w : 0).toFixed(0)); stream.setAttribute('opacity', u > .3 && u < 2.3 ? 1 : 0);
+        flip.setAttribute('transform', 'translate(380 270) scale(' + (Math.abs(k) < .06 ? .06 : k).toFixed(3) + ' 1) translate(-380 -270)');
+        cap.textContent = u < 2.2 ? '💧 درون لیوان آب می‌ریزیم…' : '⬅️ پیکان برعکس و پهن‌تر شد!';
+      };
+    }
+  };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+
   OLOOM.lesson({
     scenes: {},
+    anims: ANIMS,
     games: [
       { id: 'rainbow', tab: '🌈 رنگین‌کمان بساز', title: 'رنگین‌کمان بساز (صفحهٔ ۱۸)', intro: 'درست بایست، با آب‌فشان در هوا آب بپاش و رنگ‌های رنگین‌کمان را به ترتیب بچین.', mount: rainbowGame },
       { id: 'mirror', tab: '🪞 آینه در آب', title: 'آزمایش آینه در ظرف آب (صفحهٔ ۱۹)', intro: 'مرحله‌ها را به ترتیب بچین؛ بعد آینه را کج کن تا رنگ‌های نور روی دیوار بیفتد.', mount: mirrorGame },
