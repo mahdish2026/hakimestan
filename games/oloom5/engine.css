@@ -152,7 +152,7 @@ dialog::backdrop { background: rgba(15, 25, 50, .45); }
 .bk-steps { margin: 0 0 10px; padding: 0 26px 0 0; } .bk-steps li { font-size: 17px; line-height: 2; font-weight: 600; margin-bottom: 4px; }
 .bk-steps li::marker { color: var(--kc, #f08a24); font-weight: 900; }
 .k-kav { --kc: #109447; --kb: #f3fbf5; } .k-fekr { --kc: #e8a400; --kb: #fffbea; } .k-faal { --kc: #ea7a1e; --kb: #fff8f1; }
-.k-hoshdar { --kc: #d32f2f; --kb: #fff5f5; } .k-goft { --kc: #5b8fd0; --kb: #f4f8fe; } .k-jam { --kc: #b0408a; --kb: #fdf4fa; }
+.k-hoshdar { --kc: #d32f2f; --kb: #fff5f5; } .k-goft { --kc: #5b8fd0; --kb: #f4f8fe; } .k-jam { --kc: #b0408a; --kb: #fdf4fa; } .k-azm { --kc: #0f8fd6; --kb: #f2f9fe; }
 .bk-q { background: #fff; border: 2px dashed #9fb7e6; border-radius: 14px; padding: 10px 12px; margin: 8px 0 12px; clear: both; }
 .bk-qq { font-weight: 900; font-size: 17px; line-height: 1.9; color: var(--ink); }
 .bk-reveal { margin-top: 6px; border: 0; background: var(--bl); color: var(--b); font-weight: 800; border-radius: 10px; padding: 7px 12px; cursor: pointer; min-height: 40px; font-size: 14px; }
@@ -360,3 +360,29 @@ dialog::backdrop { background: rgba(15, 25, 50, .45); }
 /* «مهر حکیمستان» زیر امضا: مهر جوهری گرد و کمی کج */
 .hk-a4--oloom .olz-stamp { order: 3; display: grid; justify-items: center; width: 8.6em; margin-inline-start: -1.4em; transform: rotate(-11deg); opacity: .95; mix-blend-mode: multiply; }
 .hk-a4--oloom .olz-stamp svg { width: 8.4em; height: auto; display: block; }
+
+/* درس ۳: شبیه‌سازها (لغزنده، روزنامه و ذرّه‌بین، لیوان و نقّاشی) */
+.ol-sim { max-width: 460px; margin: 6px auto 4px; }
+.ol-sim svg { width: 100%; height: auto; display: block; border-radius: 16px; border: 2px solid var(--line); }
+.ol-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
+.ol-tools .ol-btn[aria-pressed="true"] { background: var(--b2); color: #fff; box-shadow: 0 0 0 3px var(--y); }
+.ol-rng { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin: 8px auto; max-width: 460px; font-weight: 800; }
+.ol-rng input { flex: 1 1 200px; accent-color: var(--b2); min-height: 32px; }
+.ol-rng output { min-width: 96px; text-align: center; background: var(--bl); color: var(--b); border-radius: 10px; padding: 3px 8px; }
+.ol-rng input:focus-visible, .ol-news:focus-visible { outline: 3px solid var(--y); outline-offset: 2px; }
+.ol-news { position: relative; overflow: hidden; height: 200px; max-width: 460px; margin: 8px auto; background: #f7f3e8; border: 2px solid #d9cfb4; border-radius: 10px; cursor: crosshair; touch-action: none; user-select: none; }
+.ol-news .nw { padding: 10px 12px; font-size: 6.5px; line-height: 1.55; color: #444; text-align: justify; }
+.ol-news .nw .hd { font-size: 6.5px; color: #111; }
+.ol-news .lens { position: absolute; width: 128px; height: 128px; border-radius: 50%; overflow: hidden; pointer-events: none; background: #f7f3e8; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.ol-news .lin { position: absolute; left: 0; top: 0; }
+.ol-news .rim { position: absolute; inset: 0; border-radius: 50%; border: 6px solid rgba(160, 190, 210, .8); }
+.ol-news .lens[data-t="water"] { background: #eaf4fb; } .ol-news .lens[data-t="water"] .rim { border-color: rgba(100, 181, 246, .85); }
+.ol-news .lens[data-t="mag"] .rim { border-color: #37474f; border-width: 8px; }
+.ol-glass { position: relative; max-width: 440px; margin: 18px auto 10px; }
+.ol-glass .dw svg { width: 100%; height: auto; display: block; border: 2px solid var(--line); border-radius: 8px; }
+.ol-glass .gl { position: absolute; left: 30%; width: 40%; top: -6%; height: 112%; border: 3px solid rgba(120, 170, 210, .9); border-radius: 8px 8px 22px 22px; overflow: hidden; background: rgba(255,255,255,.3); }
+.ol-glass .gin { position: absolute; inset: 0; overflow: hidden; }
+.ol-glass .gdw { position: absolute; width: 250%; left: -75%; height: 89.3%; top: 5.36%; transition: transform .35s, filter .35s; }
+.ol-glass .gdw svg { width: 100%; height: 100%; display: block; }
+.ol-glass .wt { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: rgba(100, 181, 246, .22); border-top: 2px solid rgba(66, 165, 245, .7); transition: height .8s; }
+@media (prefers-reduced-motion: reduce) { .ol-glass .gdw, .ol-glass .wt { transition: none; } }
