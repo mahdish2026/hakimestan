@@ -538,7 +538,7 @@
       var h = headX(sv, { x: 220, y: 290, s: 1.35 });
       var fl = S(sv, 'g', {}); flower(fl, 0, 0, .9); tr(fl, 600, 300);
       var sc = scent(sv, 14, '#ab47bc'), d = dots(h.g, 3, '#ffeb3b', 6);
-      var t1 = tag(sv, 450, 432, '۱. ذرّه‌های بودار با هوا وارد بینی می‌شوند', { size: 18, fill: '#6a1b9a', stroke: '#ce93d8' }), t2 = tag(sv, 575, 150, '۲. به گیرنده‌های بالای بینی می‌رسند', { size: 18, fill: '#e65100', stroke: '#ffcc80' }), t3 = tag(sv, 560, 70, '۳. پیام به مغز می‌رود', { size: 18, fill: '#4a148c', stroke: '#e1bee7' });
+      var t1 = tag(sv, 450, 432, '۱. ذرّه‌های بودار با هوا وارد بینی می‌شوند', { size: 18, fill: '#6a1b9a', stroke: '#ce93d8' }), t2 = tag(sv, 556, 150, '۲. به گیرنده‌های بالای بینی می‌رسند', { size: 18, fill: '#e65100', stroke: '#ffcc80' }), t3 = tag(sv, 560, 70, '۳. پیام به مغز می‌رود', { size: 18, fill: '#4a148c', stroke: '#e1bee7' });
       return function (u) {
         var n = wp(h, 136, 34), r = wp(h, 80, -22);
         sc.forEach(function (e, i) { var p = ((u * .32) + i / sc.length) % 1, x, y; if (p < .6) { var q = p / .6; x = lerp(600, n[0], q); y = lerp(270, n[1], q) + Math.sin(q * 8 + i) * 14; } else { var q2 = (p - .6) / .4; x = lerp(n[0], r[0], q2); y = lerp(n[1], r[1], q2); } e.setAttribute('cx', x.toFixed(1)); e.setAttribute('cy', y.toFixed(1)); op(e, seg(u, .3, .5) * (p > .95 ? 0 : 1)); });
