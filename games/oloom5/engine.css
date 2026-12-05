@@ -9,6 +9,8 @@
 :root {
   --b: #2b59c3; --b2: #3b6fd8; --bl: #eaf0fd; --g: #1f9d55; --gl: #e8f7ee; --r: #d9534f; --y: #e3a008; --yl: #fff8e1;
   --ink: #1f2a44; --mut: #55658a; --bg: #f3f7ff; --surface: #fff; --line: #dbe5f8; --shadow: 0 6px 22px rgba(30, 60, 120, .09);
+  /* متغیرهای مشترک دنیاها (حباب حکیم در hakim-core.js از این‌ها رنگ می‌گیرد) */
+  --surface-soft: #f2f6ff; --primary: var(--b); --hw-d1: #13285a; --hw-d2: #2a4a8f;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -307,3 +309,54 @@ dialog::backdrop { background: rgba(15, 25, 50, .45); }
 .stage .ol-side li.now { background: #fff8e1; border-right-color: #e3a008; color: #1f2a44; }
 .stage .ol-side li.tone-ok { border-right-color: #34a36a; } .stage .ol-side li.tone-warn { border-right-color: #e0703f; }
 #olHolder.fs { background: #000; display: flex; align-items: center; justify-content: center; }
+
+/* ======================= حباب حرف‌های حکیم (پایین صفحه) =======================
+   حباب روشن و یکدست با متن تیرهٔ پررنگ؛ پنل کاملاً مات تا متن روی محتوای پشتش گم نشود. */
+.hk-companion .hakim-panel { opacity: 1; background: #fff; border: 1.5px solid #c9d8f5; box-shadow: 0 10px 28px rgba(20, 45, 100, .2); }
+.hk-companion .hakim-bubble { background: #f2f6ff; border-color: #c9d8f5; }
+.hk-companion .hakim-text { color: #14203a; font-weight: 600; }
+.hk-companion .hakim-name { color: #1d3f86; background: #e6eeff; border-color: #c9d8f5; }
+
+/* ======================= گواهی‌نامهٔ علوم: تذهیب زمرّدی و طلایی (oloom5/tazhib.js) ======================= */
+.hk-a4.hk-a4--oloom {
+  --hk-ink: #13322b; --hk-gold: #c08a2c;
+  background:
+    radial-gradient(circle at 50% 54%, rgba(255, 255, 250, .97), rgba(250, 253, 245, 0) 60%),
+    radial-gradient(circle at 10% 7%, rgba(54, 185, 170, .13), transparent 34%),
+    radial-gradient(circle at 90% 95%, rgba(54, 185, 170, .13), transparent 34%),
+    #f7fbf1;
+  box-shadow: 0 1.4em 3.2em -1.2em rgba(8, 54, 45, .55), 0 0 0 1px rgba(13, 85, 70, .35);
+  animation: olzIn .9s ease both;
+}
+@keyframes olzIn { from { opacity: 0; transform: translateY(1.2em) scale(.985); } }
+@media (prefers-reduced-motion: reduce) { .hk-a4.hk-a4--oloom { animation: none; } }
+.hk-a4--oloom .hk-a4-art { position: absolute; inset: 0; pointer-events: none; }
+.hk-a4--oloom .hk-a4-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hk-a4.hk-a4--oloom .hk-a4-in { inset: 6.95em 6.2em 5.6em; }
+.hk-a4--oloom .hk-a4-box { background: rgba(250, 254, 248, .94); border-color: rgba(13, 85, 70, .45); border-top: .28em solid #0d5546; }
+.hk-a4--oloom .hk-a4-box-t { color: #0d5546; border-bottom-color: rgba(192, 138, 44, .6); }
+.hk-a4--oloom .hk-a4-sub { color: #0d5546; font-weight: 900; }
+.hk-a4--oloom .hk-a4-name { color: #0d5546; border-bottom: .12em double #c08a2c; }
+.hk-a4--oloom .hk-a4-rule::before { border-top: .22em double #c08a2c; }
+.hk-a4--oloom .hk-a4-rule::after { width: .95em; height: .95em; border-radius: 0; background: #0d5546; box-shadow: 0 0 0 .14em #e2b54a; clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%); transform: translate(-50%, -50%); }
+/* کارت‌های آمار با نوار رنگی بالای هر کارت، مثل «لوح جامع حکیمِ جوان» */
+.hk-a4--oloom .hk-a4-stat { background: rgba(250, 254, 248, .95); border-color: rgba(13, 85, 70, .25); border-top: .32em solid var(--hk-c); }
+.hk-a4--oloom .hk-a4-skills h3 { color: #0d5546; }
+.hk-a4--oloom .hk-a4-skills li { background: rgba(255, 255, 252, .85); border-color: rgba(13, 85, 70, .22); }
+.hk-a4--oloom .hk-a4-skills li.done { background: rgba(228, 246, 238, .92); border-color: rgba(22, 119, 95, .4); }
+.hk-a4--oloom .hk-a4-skills li.done > i { color: #16775f; }
+.hk-a4--oloom .hk-a4-quote {
+  display: flex; align-items: center; gap: .7em;
+  background: linear-gradient(90deg, rgba(228, 246, 238, .95), rgba(255, 249, 230, .95));
+  border: .08em solid rgba(13, 85, 70, .3); border-inline-start: .3em solid #0d5546;
+}
+.hk-a4--oloom .olz-face { flex: none; width: 3.4em; height: 3.4em; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 35%, #fff9e6, #ffe7a8); box-shadow: 0 0 0 .16em #c08a2c, 0 0 0 .32em #fff, 0 0 0 .4em #0d5546; }
+.hk-a4--oloom .olz-face svg { width: 100%; height: 100%; display: block; }
+.hk-a4--oloom .hk-a4-sign .hk-a4-dev { color: #0d5546; }
+.hk-a4--oloom .hk-a4-foot { gap: 1.4em; align-items: center; }
+.hk-a4--oloom .olz-seal { width: 7.4em; }
+.hk-a4--oloom .olz-seal svg { width: 6.4em; filter: drop-shadow(0 .15em .25em rgba(8, 54, 45, .35)); }
+.hk-a4--oloom .olz-seal small { color: #0d5546; }
+/* «مهر حکیمستان» زیر امضا: مهر جوهری گرد و کمی کج */
+.hk-a4--oloom .olz-stamp { order: 3; display: grid; justify-items: center; width: 8.6em; margin-inline-start: -1.4em; transform: rotate(-11deg); opacity: .95; mix-blend-mode: multiply; }
+.hk-a4--oloom .olz-stamp svg { width: 8.4em; height: auto; display: block; }

@@ -787,10 +787,11 @@
     var gDone = gs.filter(function (g) { return rec.games[g.id]; }).length, gStars = gs.reduce(function (a, g) { return a + (rec.games[g.id] || 0); }, 0);
     var full = q.best === q.tot;
     var name = q.name || kidName();
-    G.HakimCert.mount(host, {
+    var TZ = G.OloomTazhib;
+    var sheet = G.HakimCert.mount(host, {
       world: 'مدرسهٔ علوم', program: 'مدرسهٔ علوم پنجم — حکیمستان',
       subtitle: 'علوم پنجم · درس ' + FA(D.n) + ': ' + D.title,
-      name: name, grade: 'پایهٔ پنجم دبستان',
+      name: name, grade: 'پنجم دبستان',
       number: 'HK-OL' + FA(D.nn) + '-' + FA(q.best) + FA(q.tot),
       course: 'برنامهٔ تعاملی «درس ' + FA(D.n) + ': ' + D.title + '» — علوم تجربی پنجم، صفحه‌های ' + D.pages + ' کتاب',
       achievement: (full ? 'به همهٔ ' + FA(q.tot) + ' سؤال آزمون پایانی با تلاش اول پاسخ درست داده' : 'در آزمون پایانی به ' + FA(q.best) + ' سؤال از ' + FA(q.tot) + ' سؤال با تلاش اول پاسخ درست داده') + ' و ' + D.summary + ' را آموخته',
@@ -805,8 +806,19 @@
         .concat(gs.map(function (g) { return { title: g.title, sub: rec.games[g.id] ? FA(rec.games[g.id]) + ' ستاره' : 'هنوز بازی نشده', done: !!rec.games[g.id] }; })),
       quote: full ? 'مثل یک دانشمند فکر کن: بپرس، پیش‌بینی کن، آزمایش کن و نتیجه بگیر. آفرین!' : 'هر بار که دوباره امتحان کنی، دانشمندتر می‌شوی!',
       seal: { label: 'مدرسهٔ علوم', sub: full ? 'مهر دانشمند کوچک' : 'مهر پیشرفت' },
-      accent: '#2b59c3', accent2: '#12a37a'
+      accent: '#0d5546', accent2: '#c08a2c',
+      /* تذهیب ویژهٔ علوم (oloom5/tazhib.js): نوار زمرّدی با زنجیرهٔ مولکولی، شمسه‌های اتم/جوانه/ذرّه‌بین/ارلن و مهر حکیمستان */
+      theme: TZ ? 'oloom' : '', artHtml: TZ ? TZ.sheet() : '',
+      sealHtml: TZ ? TZ.seal(full) + TZ.stamp('', '۱۴۰۵–۱۴۰۶') : ''
     });
+    if (!TZ || !sheet) return;
+    /* سخن حکیم با چهرهٔ خودش، مثل «لوح جامع حکیمِ جوان» */
+    var qt = sheet.querySelector('.hk-a4-quote');
+    if (qt) {
+      qt.insertAdjacentHTML('afterbegin', '<span class="olz-face" data-hk-face="' + (full ? 'happy' : 'wise') + '" aria-hidden="true"></span>');
+      try { HC() && HC().paintFaces && HC().paintFaces(qt); } catch (e) {}
+      if (G.HakimCert.fit) G.HakimCert.fit(sheet);
+    }
   }
 
   /* ═════════════════════════ نوار بالا ═════════════════════════ */
