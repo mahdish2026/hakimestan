@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.230';
+const VERSION = 'hakim-v1.5.231';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -106,6 +106,7 @@ const PREFETCH_PAGES = [
   './privacy.html',
   './math-learning.html',
   './motaleat.html',
+  './oloom.html',
   './farsi.html',
   './games/math-geometry.html',
   './games/math-decimals.html',
@@ -189,6 +190,11 @@ const PREFETCH_PAGES = [
   './games/khat5-qalam/trip.js',
   './games/khat5-qalam/qalam-nastaliq.woff2',
   './games/khat5-qalam/OFL.txt',
+  './games/oloom5/engine.css',
+  './games/oloom5/engine.js',
+  './games/oloom5-d01.html',
+  './games/oloom5/d01/data.js',
+  './games/oloom5/d01/lesson.js',
   './games/quran5-bagh.html',
   './games/quran5-bagh/style.css',
   './games/quran5-bagh/data.js',
@@ -670,7 +676,7 @@ function isPhase5Audio(url) {
   const scope = new URL(self.registration.scope);
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return false;
   const rel = url.pathname.slice(scope.pathname.length);
-  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/v-(?:ch[1-6]-p\d|f[1-6]-[1-9])\.mp3$/.test(rel) || /^games\/audio\/read\/[0-9a-f]{8}\.mp3$/.test(rel) || /^games\/audio\/read\/num\/(?:v?n\d{1,2}|v?h[1-9]|hz)\.mp3$/.test(rel) || /^games\/math-measurement\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-stats\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-adad\/audio\/(?:L\d\d-[sw]|t-[a-z]+-[a-z]+-\d|num-\d{6,12})\.mp3$/.test(rel) || /^games\/hediyeh5-mehr\/audio\/s(?:0\d|1[0-6])-\d\.mp3$/.test(rel) || /^games\/mahalle-hamdeli\/audio\/s(?:0\d|1[01])-(?:\d-\d|l-\d)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/s(?:0\d|1[0-7])-(?:learn|\d{1,2}-\d{1,2}|g\d-(?:b\d{1,2}(?:-2)?|about)|(?:t\d|g\dq\d)(?:-w)?)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/real\/(?:anthem|ey-iran)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/suno\/[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel) || /^games\/audio\/suno\/(?:board-win|board-next|quest-win|game-end|bed-journey|bed-play|bed-kohan|hakimestan-anthem|lobby-bed|daily-stamp|year-end|hamdeli-song|mehr-song|treasure-win)\.mp3$/.test(rel);
+  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/v-(?:ch[1-6]-p\d|f[1-6]-[1-9])\.mp3$/.test(rel) || /^games\/audio\/read\/[0-9a-f]{8}\.mp3$/.test(rel) || /^games\/audio\/read\/num\/(?:v?n\d{1,2}|v?h[1-9]|hz)\.mp3$/.test(rel) || /^games\/math-measurement\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-stats\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-adad\/audio\/(?:L\d\d-[sw]|t-[a-z]+-[a-z]+-\d|num-\d{6,12})\.mp3$/.test(rel) || /^games\/hediyeh5-mehr\/audio\/s(?:0\d|1[0-6])-\d\.mp3$/.test(rel) || /^games\/mahalle-hamdeli\/audio\/s(?:0\d|1[01])-(?:\d-\d|l-\d)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/s(?:0\d|1[0-7])-(?:learn|\d{1,2}-\d{1,2}|g\d-(?:b\d{1,2}(?:-2)?|about)|(?:t\d|g\dq\d)(?:-w)?)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/real\/(?:anthem|ey-iran)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/suno\/[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel) || /^games\/oloom5\/(?:audio\/(?:ok|no)|d(?:0[1-9]|1[0-2])\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/audio\/suno\/(?:board-win|board-next|quest-win|game-end|bed-journey|bed-play|bed-kohan|hakimestan-anthem|lobby-bed|daily-stamp|year-end|hamdeli-song|mehr-song|treasure-win)\.mp3$/.test(rel);
 }
 async function handleGeometryAudio(request) {
   let full = await matchSafe(request.url);

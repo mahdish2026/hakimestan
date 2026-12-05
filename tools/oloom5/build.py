@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""مدرسهٔ علوم (علوم پنجم) — سازندهٔ صدا، زمان‌بندی و صفحهٔ هر درس.
+
+  python3 tools/oloom5/build.py prep  01   # batches of narration for TTS → WORK/d01/batches.json (+ prints texts)
+  python3 tools/oloom5/build.py split 01   # WORK/d01/raw/b<i>.wav → one wav per sentence (WORK/d01/items/<key>.wav)
+  python3 tools/oloom5/build.py build 01   # scene audio (games/oloom5/d01/a/*.mp3) + data.js + games/oloom5-d01.html
+
+Source of every lesson: tools/oloom5/dNN.json (scenes with spoken sentences, {"pause": q} markers,
+answers, quiz). Scene drawings and lesson games live in games/oloom5/dNN/lesson.js.
+Narration voice: synthetic «حکیم» (fa-IR). Each sentence is a separate item, so the timeline is exact:
+  scene audio = s0 + GAP + s1 + … ; after a sentence followed by {"pause"} → PAUSE seconds of silence.
+WORK defaults to .drive-export/oloom5s (git-ignored); override with env OLOOM_WORK.
+"""
+import importlib.util, json, os, re, subprocess, sys
+import imageio_ffmpeg
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+GAME = os.path.join(ROOT, 'games', 'oloom5')
+WORK = os.environ.get('OLOOM_WORK', os.path.join(ROOT, '.drive-export', 'oloom5s'))
+FF = os.environ.get('FFMPEG') or imageio_ffmpeg.get_ffmpeg_exe()
+os.environ['FFMPEG'] = FF
+LEAD, TAIL, GAP, PAUSE, SR = 0.8, 1.4, 0.42, 5.0, 24000
+BATCH = 1350
+FEEDBACK = [('ok', 'آفرین! درست گفتی.'), ('no', 'نه، دوباره فکر کن.')]
+
+_spec = importlib.util.spec_from_file_location('vsplit', os.path.join(ROOT, 'tools', 'voice-split.py'))
+vsplit = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(vsplit)
+
+
+def run(args, check=True):
+    r = subprocess.run([FF, '-hide_banner', '-nostdin', '-y', '-loglevel', 'error'] + args, capture_output=True, text=True)
+    if check and r.returncode: raise SystemExit(r.stderr[-1500:])
+    return r
+
+
+def duration(path):
+    r = subprocess.run([FF, '-hide_banner', '-i', path, '-f', 'null', '-'], capture_output=True, text=True).stderr
+    h, m, s = re.findall(r'time=(\d+):(\d+):([\d.]+)', r)[-1]
+    return int(h) * 3600 + int(m) * 60 + float(s)
+
+
+def load(n):
+    return json.load(open(os.path.join(HERE, 'd%02d.json' % n), encoding='utf-8'))
+
+
+def items_of(L, n):
+    """[(key, text)] for every spoken sentence of the lesson (+ shared feedback once)."""
+    out = []
+    for sc in L['scenes']:
+        k = 0
+        for p in sc['parts']:
+            if isinstance(p, str): out.append(('%s-%02d' % (sc['id'], k), p)); k += 1
+    if not all(os.path.exists(os.path.join(GAME, 'audio', f + '.mp3')) for f, _ in FEEDBACK):
+        out += [('fb-' + f, t) for f, t in FEEDBACK]
+    return out
+
+
+def prep(n):
+    L = load(n); d = os.path.join(WORK, 'd%02d' % n); os.makedirs(os.path.join(d, 'raw'), exist_ok=True)
+    batches, cur, size = [], [], 0
+    for key, text in items_of(L, n):
+        if cur and size + len(text) + 2 > BATCH: batches.append(cur); cur, size = [], 0
+        cur.append((key, text)); size += len(text) + 2
+    if cur: batches.append(cur)
+    clips = [{'keys': [k for k, _ in b], 'text': '\n\n'.join(t for _, t in b)} for b in batches]
+    json.dump(clips, open(os.path.join(d, 'batches.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    for i, c in enumerate(clips):
+        open(os.path.join(d, 'b%d.txt' % i), 'w', encoding='utf-8').write(c['text'])
+        print('batch %d: %d items, %d chars → raw/b%d.wav' % (i, len(c['keys']), len(c['text']), i))
+
+
+def split(n):
+    d = os.path.join(WORK, 'd%02d' % n); clips = json.load(open(os.path.join(d, 'batches.json'), encoding='utf-8'))
+    it = os.path.join(d, 'items'); os.makedirs(it, exist_ok=True)
+    trim = ('silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.05,areverse,'
+            'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.12,areverse,afade=t=in:d=0.02')
+    bad = 0
+    for i, c in enumerate(clips):
+        wav = os.path.join(d, 'raw', 'b%d.wav' % i)
+        texts = c['text'].split('\n\n')
+        segs, sils, rates, dur = vsplit.cuts_for(wav, texts)
+        spread = max(rates) / min(rates)
+        flag = '' if spread < 1.45 else '  <-- CHECK'
+        bad += bool(flag)
+        print('b%d: %d items, %.0fs, cut silences %.2f..%.2fs, spread %.2f%s' % (
+            i, len(texts), dur, min(sils) if sils else 0, max(sils) if sils else 0, spread, flag))
+        r = subprocess.run([FF, '-hide_banner', '-i', wav, '-af', 'loudnorm=I=-17:TP=-2:LRA=11:print_format=json', '-f', 'null', '-'],
+                           capture_output=True, text=True).stderr
+        j = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
+        norm = ('loudnorm=I=-17:TP=-2:LRA=11:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true'
+                % (j['input_i'], j['input_tp'], j['input_lra'], j['input_thresh'], j['target_offset']))
+        tmp = wav[:-4] + '-n.wav'
+        run(['-i', wav, '-af', norm, '-ar', str(SR), '-ac', '1', tmp])
+        for k, (key, (a, b)) in enumerate(zip(c['keys'], segs)):
+            last = k == len(segs) - 1
+            run(['-ss', '%.3f' % a] + ([] if last else ['-to', '%.3f' % b]) + ['-i', tmp, '-af', trim, '-ar', str(SR), '-ac', '1',
+                os.path.join(it, key + '.wav')])
+            if rates[k] / (sum(rates) / len(rates)) > 1.35 or rates[k] / (sum(rates) / len(rates)) < .7:
+                print('   ? %s rate %.2f× avg: %s' % (key, rates[k] / (sum(rates) / len(rates)), texts[k][:40]))
+    if bad: print('%d batch(es) need a look' % bad)
+
+
+def fa(s): return str(s).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
+
+
+def build(n):
+    L = load(n); d = os.path.join(WORK, 'd%02d' % n); it = os.path.join(d, 'items')
+    out = os.path.join(GAME, 'd%02d' % n); A = os.path.join(out, 'a'); os.makedirs(A, exist_ok=True)
+    tl = []
+    for sc in L['scenes']:
+        pieces, cues, ends, pauses, t, k = [], [], [], [], 0.0, 0
+        for p in sc['parts']:
+            if isinstance(p, dict):
+                s = t + 0.15; pauses.append({'s': round(LEAD + s, 3), 'e': round(LEAD + s + PAUSE, 3), 'q': p['pause']})
+                pieces.append(('sil', PAUSE)); t += PAUSE
+                continue
+            if k: pieces.append(('sil', GAP)); t += GAP
+            f = os.path.join(it, '%s-%02d.wav' % (sc['id'], k)); dd = duration(f)
+            cues.append(round(LEAD + t, 3)); pieces.append(('wav', f)); t += dd; ends.append(round(LEAD + t, 3)); k += 1
+        # concat
+        lst = os.path.join(d, 'cat-%s.txt' % sc['id']); lines = []
+        for kind, v in pieces:
+            if kind == 'wav': lines.append("file '%s'" % v)
+            else:
+                sf = os.path.join(d, 'sil-%d.wav' % round(v * 1000))
+                if not os.path.exists(sf): run(['-f', 'lavfi', '-i', 'anullsrc=r=%d:cl=mono' % SR, '-t', '%.3f' % v, sf])
+                lines.append("file '%s'" % sf)
+        open(lst, 'w').write('\n'.join(lines) + '\n')
+        mp3 = os.path.join(A, sc['id'] + '.mp3')
+        run(['-f', 'concat', '-safe', '0', '-i', lst, '-ar', str(SR), '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '40k', '-map_metadata', '-1', mp3])
+        adur = duration(mp3)
+        tl.append({'id': sc['id'], 'adur': round(adur, 3), 'dur': round(LEAD + adur + TAIL, 3), 'cues': cues, 'ends': ends, 'pauses': pauses})
+        print('  %s %-28s %5.1fs  %d sentences, %d pauses' % (sc['id'], sc['name'][:28], adur, len(cues), len(pauses)))
+    for f, _ in FEEDBACK:
+        src = os.path.join(it, 'fb-%s.wav' % f); dst = os.path.join(GAME, 'audio', f + '.mp3')
+        if os.path.exists(src) and not os.path.exists(dst):
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            run(['-i', src, '-ar', str(SR), '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '40k', '-map_metadata', '-1', dst])
+    data = {k: L[k] for k in ('n', 'title', 'pages', 'summary', 'answers', 'quiz')}
+    data['scenes'] = [{'id': s['id'], 'name': s['name'], 'page': s['page'],
+                       'text': [p for p in s['parts'] if isinstance(p, str)]} for s in L['scenes']]
+    data['timeline'] = {'lead': LEAD, 'scenes': tl}
+    js = ('/* generated by tools/oloom5/build.py from tools/oloom5/d%02d.json — do not edit */\n'
+          'OLOOM.data(%s);\n' % (n, json.dumps(data, ensure_ascii=False, separators=(',', ':'))))
+    open(os.path.join(out, 'data.js'), 'w', encoding='utf-8').write(js)
+    total = sum(s['dur'] for s in tl)
+    print('  data.js written, narration total %d:%02d' % (total // 60, total % 60))
+    page(n, L)
+
+
+def page(n, L=None):
+    L = L or load(n)
+    tpl = open(os.path.join(HERE, 'lesson.tpl'), encoding='utf-8').read()
+    nn = '%02d' % n
+    html = (tpl.replace('{{NN}}', nn).replace('{{N}}', fa(n)).replace('{{TITLE}}', L['title'])
+            .replace('{{PAGES}}', L['pages']).replace('{{SUMMARY}}', L['summary']))
+    dst = os.path.join(ROOT, 'games', 'oloom5-d%s.html' % nn)
+    old = open(dst, encoding='utf-8').read() if os.path.exists(dst) else ''
+    # keep blocks injected by tools/inject-*.mjs (between hakim-*:start/end markers)
+    for tag in ('hakim-csp', 'hakim-core', 'hakim-meta'):
+        m = re.search(r'<!-- %s:start -->.*?<!-- %s:end -->' % (tag, tag), old, re.S)
+        if m and ('<!-- %s:start -->' % tag) in html:
+            html = re.sub(r'<!-- %s:start -->.*?<!-- %s:end -->' % (tag, tag), lambda _: m.group(0), html, flags=re.S)
+    open(dst, 'w', encoding='utf-8').write(html)
+    print('  wrote games/oloom5-d%s.html' % nn)
+
+
+if __name__ == '__main__':
+    cmd, n = sys.argv[1], int(sys.argv[2])
+    {'prep': prep, 'split': split, 'build': build, 'page': page}[cmd](n)

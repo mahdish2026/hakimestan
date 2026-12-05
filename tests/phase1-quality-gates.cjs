@@ -119,7 +119,10 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
 // 5. Mission 5: Semantic <h1> Across All 50 Pages, Sitemap & SW Offline Coverage
 {
   const htmlFiles = execFileSync('git', ['ls-files', '*.html'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
-  assert.equal(htmlFiles.length, 59, 'expected 59 tracked HTML files (incl. privacy.html, motaleat.html, farsi.html, mahalle-hamdeli.html, shahr-ghesseha.html and the four tiny lab2d-apps redirect pages)');
+  // مدرسهٔ علوم: oloom.html + یک صفحه برای هر درس ساخته‌شده (games/oloom5-dNN.html)
+  const oloomLessons = htmlFiles.filter((f) => /^games\/oloom5-d\d\d\.html$/.test(f)).length;
+  assert.ok(oloomLessons >= 1 && oloomLessons <= 12, 'science-school lesson pages');
+  assert.equal(htmlFiles.length, 60 + oloomLessons, 'expected 59 tracked HTML files + oloom.html + science lessons (incl. privacy.html, motaleat.html, farsi.html, mahalle-hamdeli.html, shahr-ghesseha.html and the four tiny lab2d-apps redirect pages)');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;
