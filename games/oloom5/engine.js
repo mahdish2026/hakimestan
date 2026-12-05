@@ -23,6 +23,24 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduced = function () { try { return G.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  /* ───────────── پوسته‌ها: روشن · کاغذی · شب (html[data-theme]) ─────────────
+     انتخاب کاربر در «hakim.oloom5.theme»؛ اگر هنوز انتخاب نکرده، پوستهٔ تیرهٔ لابی/مدرسه یا حالت تیرهٔ دستگاه ← شب. */
+  var THEMES = [['light', '☀️', 'روشن'], ['paper', '📜', 'کاغذی'], ['night', '🌙', 'شب']], TKEY = 'hakim.oloom5.theme';
+  function themeNow() {
+    var v = null, lob = '';
+    try { v = localStorage.getItem(TKEY); lob = localStorage.getItem('hakimestan_lobby_theme') || ''; } catch (e) {}
+    if (v === 'light' || v === 'paper' || v === 'night') return v;
+    if (/^(night|ocean|forest)$/.test(lob)) return 'night';
+    try { if (G.matchMedia('(prefers-color-scheme: dark)').matches) return 'night'; } catch (e) {}
+    return 'light';
+  }
+  function applyTheme(v) {
+    var r = document.documentElement;
+    if (v === 'light') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', v);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', v === 'night' ? '#101a2e' : v === 'paper' ? '#f4ecdc' : '#2b59c3');
+  }
+  try { applyTheme(themeNow()); } catch (e) {}
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 
   /* ───────────── stage kit (برای نقاشی صحنه‌ها در lesson.js) ───────────── */
@@ -269,10 +287,21 @@
   /* ═════════════════════════ فیلم درس ═════════════════════════ */
   var stage = { scenes: [], header: null, overlay: null, cur: -1 };
   var TL, NSC, cur = 0, t = 0, playing = false, last = 0, waitFor = null, doneP = {}, stopAtQ = true;
+  var RATES = [0.75, 1, 1.25], RATE = 1, posT = 0, cvReady = false;
+  function resumeAt(i, tt) {
+    go(i, tt);
+    TL.scenes[cur].pauses.forEach(function (pp, k) { if (pp.s + .6 <= t) doneP[k] = 1; });
+  }
+  function savePos(clear) {
+    if (!TL) return;
+    if (clear) delete rec.pos; else rec.pos = { s: cur, t: Math.round(t * 10) / 10 };
+    persist();
+  }
   function initPlayer() {
     var p = $('#p-lesson');
-    p.innerHTML = '<div class="ol-banner"><span>📽 فیلم درس را قبلاً دیده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b> و گواهی‌نامه‌ات را بگیر.</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>' +
-      '<div id="olHolder"><div id="olStage" aria-hidden="true"></div></div>' +
+    p.innerHTML = '<div id="olHolder"><div id="olStage" aria-hidden="true"></div>' +
+      '<div class="ol-cover" id="olCover"><span class="cv-n">درس ' + FA(D.n) + ' علوم پنجم</span><span class="cv-t">' + esc(D.title) + '</span>' +
+      '<button type="button" class="cv-play" id="olCvPlay" aria-label="پخش فیلم درس">▶</button><span class="cv-p" id="olCvSub"></span><div class="cv-res" id="olCvRes" hidden></div></div></div>' +
       '<div class="ol-sub" id="olSub" aria-live="off"></div>' +
       '<div class="ol-ctl"><button type="button" class="ol-btn" id="olPlay">▶ پخش</button>' +
       '<button type="button" class="ol-btn ghost" id="olPrev" aria-label="بخش قبل">→</button>' +
@@ -280,7 +309,8 @@
       '<div class="ol-prog" id="olBar" role="slider" tabindex="0" aria-label="جای پخش فیلم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>' +
       '<span class="ol-time" id="olTime"></span></div>' +
       '<div class="ol-wait" id="olWait" role="status"><span>⏸ وقت فکر کردن! <b id="olWaitQ"></b> جوابت را بگو، بعد ادامه بده.</span><button type="button" class="ol-btn green" id="olGo">ادامه ←</button></div>' +
-      '<div class="ol-sw" style="margin-top:8px"><button type="button" id="olStop" aria-pressed="true">⏸ سر هر پرسش صبر کن</button><button type="button" id="olSubBtn" aria-pressed="true">💬 زیرنویس</button><button type="button" id="olFull" aria-pressed="false">⛶ تمام‌صفحه (برای ضبط فیلم)</button></div>' +
+      '<div class="ol-sw" style="margin-top:8px"><button type="button" id="olStop" aria-pressed="true">⏸ سر هر پرسش صبر کن</button><button type="button" id="olSubBtn" aria-pressed="true">💬 زیرنویس</button><button type="button" id="olRate" aria-pressed="false"></button><button type="button" id="olFull" aria-pressed="false">⛶ تمام‌صفحه (برای ضبط فیلم)</button></div>' +
+      '<div class="ol-banner" style="margin:12px 0 0"><span>📽 فیلم درس را قبلاً دیده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b> و گواهی‌نامه‌ات را بگیر.</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>' +
       '<div class="ol-scenes" id="olScenes"></div>';
     TL = D.timeline; NSC = D.scenes.length;
     var t0 = 0; TL.scenes.forEach(function (s) { s.start = t0; t0 += s.dur; });
@@ -308,12 +338,36 @@
     };
     document.addEventListener('fullscreenchange', function () { var on = document.fullscreenElement === $('#olHolder'); $('#olHolder').classList.toggle('fs', on); $('#olFull').setAttribute('aria-pressed', String(on)); fit(); });
     $('#olSubBtn').onclick = function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', String(on)); $('#olSub').hidden = !on; };
+    /* سرعت پخش: ۰٫۷۵ / ۱ / ۱٫۲۵ (صدا با همان زیر و بمی) */
+    try { RATE = parseFloat(localStorage.getItem('hakim.oloom5.rate')) || 1; } catch (e) {}
+    if (RATES.indexOf(RATE) < 0) RATE = 1;
+    var paintRate = function () { var b = $('#olRate'); b.textContent = (RATE < 1 ? '🐢' : RATE > 1 ? '🐇' : '⏱') + ' سرعت: ' + FA(String(RATE).replace('.', '٫')) + '×'; b.setAttribute('aria-pressed', String(RATE !== 1)); b.setAttribute('aria-label', 'سرعت پخش فیلم: ' + FA(String(RATE).replace('.', '٫')) + ' برابر — برای تغییر بزن'); };
+    $('#olRate').onclick = function () { RATE = RATES[(RATES.indexOf(RATE) + 1) % RATES.length]; try { localStorage.setItem('hakim.oloom5.rate', String(RATE)); } catch (e) {} paintRate(); try { aud().playbackRate = RATE; } catch (e) {} };
+    paintRate();
+    /* پردهٔ شروع: پخش از اول یا ادامه از جای قبلی */
+    var pos = rec.pos, cvSub = $('#olCvSub'), cvRes = $('#olCvRes');
+    cvSub.textContent = 'صفحه‌های ' + FA(D.pages || '') + ' کتاب · ' + FA(NSC) + ' بخش · ' + (function (x) { return FA(Math.round(x / 60)); })(total()) + ' دقیقه';
+    if (!D.pages) cvSub.textContent = FA(NSC) + ' بخش · ' + FA(Math.round(total() / 60)) + ' دقیقه';
+    if (pos && pos.s >= 0 && pos.s < NSC && (pos.s > 0 || pos.t > 5)) {
+      resumeAt(pos.s, pos.t);
+      cvRes.hidden = false;
+      cvRes.innerHTML = '<span>دفعهٔ قبل تا «' + esc(D.scenes[pos.s].name) + '» دیدی.</span><button type="button" id="olCvAgain">↺ از اول ببین</button>';
+      $('#olCvPlay').setAttribute('aria-label', 'ادامهٔ فیلم از «' + D.scenes[pos.s].name + '»');
+      $('#olCvAgain').onclick = function () { go(0, 0); lessonPlay(); };
+    }
+    $('#olCvPlay').onclick = function () { lessonPlay(); };
+    $('#olStage').addEventListener('click', function () { $('#olPlay').click(); });
     $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.go); }); });
     G.addEventListener('resize', fit); fit();
     G.addEventListener('keydown', function (e) {
-      if (e.code === 'Space' && $('#p-lesson').classList.contains('on') && (e.target === document.body || e.target === $('#main'))) { e.preventDefault(); $('#olPlay').click(); }
+      if (!$('#p-lesson').classList.contains('on') || e.ctrlKey || e.metaKey || e.altKey) return;
+      var free = e.target === document.body || e.target === $('#main') || e.target === $('#olStage');
+      if (!free) return;
+      if (e.code === 'Space') { e.preventDefault(); $('#olPlay').click(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); var g = sc().start + t; seekFrac((g + (e.key === 'ArrowLeft' ? 5 : -5)) / total()); }
+      else if (e.code === 'KeyF') { e.preventDefault(); $('#olFull').click(); }
     });
-    paint(); G.requestAnimationFrame(function (n) { last = n; tick(n); });
+    paint(); cvReady = true; G.requestAnimationFrame(function (n) { last = n; tick(n); });
   }
   function total() { var s = TL.scenes[NSC - 1]; return s.start + s.dur; }
   function seekFrac(f) {
@@ -321,7 +375,7 @@
     while (i < NSC - 1 && g >= TL.scenes[i].start + TL.scenes[i].dur) i++;
     var p = playing; lessonPause(); go(i, g - TL.scenes[i].start);
     TL.scenes[i].pauses.forEach(function (pp, k) { if (pp.s + .6 <= t) doneP[k] = 1; });
-    if (p) lessonPlay();
+    if (p) lessonPlay(); else savePos();
   }
   function fit() {
     var holder = $('#olHolder'); if (!holder || !holder.parentNode.clientWidth) return;
@@ -335,14 +389,15 @@
   function go(i, tt) {
     try { aud().pause(); } catch (e) {}
     cur = Math.max(0, Math.min(NSC - 1, i)); t = tt || 0; doneP = {}; waitFor = null; $('#olWait').classList.remove('on');
+    if (cvReady) { var cv = $('#olCover'); if (cv) cv.hidden = true; }
     var a2 = aud(); try { a2.pause(); a2.currentTime = 0; } catch (e) {}
     paint();
   }
-  function lessonPlay() { stopClip(); playing = true; waitFor = null; $('#olWait').classList.remove('on'); syncA(true); $('#olPlay').textContent = '❚❚ توقف'; }
-  function lessonPause() { if (!TL) return; playing = false; try { aud().pause(); } catch (e) {} var b = $('#olPlay'); if (b) b.textContent = '▶ پخش'; }
+  function lessonPlay() { stopClip(); playing = true; waitFor = null; $('#olWait').classList.remove('on'); var cv = $('#olCover'); if (cv) cv.hidden = true; syncA(true); $('#olPlay').textContent = '❚❚ توقف'; }
+  function lessonPause() { if (!TL) return; var was = playing; playing = false; try { aud().pause(); } catch (e) {} var b = $('#olPlay'); if (b) b.textContent = '▶ پخش'; if (was) savePos(); }
   function syncA(force) {
     var a = aud(), s = sc(), at = t - TL.lead;
-    if (playing && at >= 0 && at < s.adur) { if (a.paused || force) { try { a.currentTime = at; } catch (e) {} var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+    if (playing && at >= 0 && at < s.adur) { if (a.paused || force) { try { a.currentTime = at; a.playbackRate = RATE; } catch (e) {} var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     else a.pause();
   }
   function markSeen(i) {
@@ -375,7 +430,8 @@
     var dt = Math.min(.1, (now - last) / 1000); last = now;
     if (playing) {
       var s = sc(), a = aud(), at = t - TL.lead;
-      if (!a.paused && at >= 0 && at < s.adur) t = TL.lead + a.currentTime; else t += dt;
+      if (!a.paused && at >= 0 && at < s.adur) t = TL.lead + a.currentTime; else t += dt * RATE;
+      if ((posT += dt) > 5) { posT = 0; savePos(); }
       if (a.paused && t - TL.lead >= 0 && t - TL.lead < s.adur - .05) syncA();
       if (stopAtQ) s.pauses.forEach(function (p, k) {
         if (!doneP[k] && t >= p.s + .6) { doneP[k] = 1; t = p.s + .6; lessonPause(); waitFor = p; $('#olWaitQ').textContent = p.q; $('#olWait').classList.add('on'); }
@@ -383,7 +439,7 @@
       if (t >= s.dur) {
         markSeen(cur);
         if (cur < NSC - 1) { go(cur + 1, 0); playing = true; $('#olPlay').textContent = '❚❚ توقف'; }
-        else { t = s.dur; lessonPause(); }
+        else { t = s.dur; lessonPause(); savePos(true); }
       }
     }
     if ($('#p-lesson').classList.contains('on')) paint();
@@ -967,7 +1023,40 @@
   function initTop() {
     var cb = $('#certNavBtn'); if (cb) cb.onclick = function () { openTab('cert'); };
     var sb = $('#soundBtn');
-    var paint = function () { sb.textContent = sfxOn ? '🔊 صدای بازی: روشن' : '🔇 صدای بازی: خاموش'; sb.setAttribute('aria-pressed', String(sfxOn)); };
+    var paint = function () { sb.innerHTML = '<span class="ic" aria-hidden="true">' + (sfxOn ? '🔊' : '🔇') + '</span><span class="tx">صدای بازی: ' + (sfxOn ? 'روشن' : 'خاموش') + '</span>'; sb.setAttribute('aria-label', 'صدای بازی: ' + (sfxOn ? 'روشن' : 'خاموش')); sb.setAttribute('aria-pressed', String(sfxOn)); };
+    /* دکمهٔ پوسته (روشن ← کاغذی ← شب) */
+    var nav = $('.top-nav'), hbtn = $('#helpBtn');
+    if (nav && !$('#themeBtn')) {
+      var tb = document.createElement('button'); tb.type = 'button'; tb.id = 'themeBtn';
+      nav.insertBefore(tb, hbtn && hbtn.parentNode === nav ? hbtn : null);
+      var tpaint = function () {
+        var v = themeNow(), th = THEMES.filter(function (x) { return x[0] === v; })[0];
+        tb.innerHTML = '<span class="ic" aria-hidden="true">' + th[1] + '</span><span class="tx">پوسته: ' + th[2] + '</span>';
+        tb.setAttribute('aria-label', 'پوستهٔ صفحه: ' + th[2] + ' — برای تغییر بزن'); tb.title = 'پوستهٔ صفحه: روشن، کاغذی یا شب';
+      };
+      tb.onclick = function () {
+        var v = themeNow(), i = 0; THEMES.forEach(function (x, k) { if (x[0] === v) i = k; });
+        var n = THEMES[(i + 1) % THEMES.length][0];
+        try { localStorage.setItem(TKEY, n); } catch (e) {}
+        applyTheme(n); tpaint();
+        try { G.HakimA11y && G.HakimA11y.announce && G.HakimA11y.announce('پوستهٔ ' + THEMES[(i + 1) % THEMES.length][2]); } catch (e) {}
+      };
+      tpaint();
+    }
+    /* نشانه و متن جدا تا در گوشی فقط نشانه بماند */
+    $$('.top-nav > a, .top-nav > button').forEach(function (b) {
+      if (b.id === 'soundBtn' || b.id === 'themeBtn' || b.querySelector('.tx')) return;
+      var m = (b.textContent || '').trim().match(/^([^\s\u0621-\u064A\u0660-\u06FFa-zA-Z0-9]+)\s+(.+)$/);
+      if (!m) return;
+      b.innerHTML = '<span class="ic" aria-hidden="true">' + esc(m[1]) + '</span><span class="tx">' + esc(m[2]) + '</span>';
+      if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', m[2]);
+    });
+    var hdl = $('#helpDialog');
+    if (hdl && !$('#olHelpKeys')) {
+      var hp = document.createElement('div'); hp.id = 'olHelpKeys';
+      hp.innerHTML = '<p><b>⌨ میان‌بُرهای فیلم:</b> «فاصله» پخش و توقف · «←» و «→» پنج ثانیه جلو و عقب · «F» تمام‌صفحه. دکمهٔ <b>⏱ سرعت</b> فیلم را آهسته‌تر یا تندتر می‌کند و فیلم از همان جایی که ماندی ادامه پیدا می‌کند.</p><p><b>🎨 پوسته:</b> با دکمهٔ ☀️/📜/🌙 بالای صفحه، پوستهٔ روشن، کاغذی (برای خواندن راحت) یا شب را انتخاب کن.</p>';
+      hdl.appendChild(hp);
+    }
     if (sb) { paint(); sb.onclick = function () { sfxOn = !sfxOn; try { localStorage.setItem('hakim.oloom5.sfx', sfxOn ? '1' : '0'); } catch (e) {} paint(); }; }
     var hb = $('#helpBtn'), hd = $('#helpDialog');
     if (hb && hd) { hb.onclick = function () { if (hd.showModal) hd.showModal(); }; $('#closeHelpBtn').onclick = function () { hd.close(); }; }
