@@ -83,6 +83,7 @@ def split(n):
     bad = 0
     for i, c in enumerate(clips):
         wav = os.path.join(d, 'raw', 'b%d.wav' % i)
+        if not os.path.exists(wav): print('b%d: raw/b%d.wav missing — skipped' % (i, i)); bad += 1; continue
         texts = c['text'].split('\n\n')
         segs, sils, rates, dur = vsplit.cuts_for(wav, texts)
         spread = max(rates) / min(rates)
