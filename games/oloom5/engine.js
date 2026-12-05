@@ -379,7 +379,7 @@
   }
 
   /* ───── صحنهٔ خودکار: برای هر جمله یک تصویر/کارت (vis) که با صدای حکیم می‌آید؛ نکته‌های کلیدی در ستون کنار ─────
-     vis[k] (برای جملهٔ k؛ اگر نباشد تصویر قبلی می‌ماند): {img} | {imgs:[…]} | {big:'متن', em:'🧪', sub} | {cmp:[[عنوان, [موارد]], [عنوان, [موارد]]]}
+     vis[k] (برای جملهٔ k؛ اگر نباشد تصویر قبلی می‌ماند): {img} | {imgs:[…]} | {big:'متن', em:'🧪', sub} | {cmp:[[عنوان, [موارد]], [عنوان, [موارد]]]} | {anim:'نام'} (پویانمایی از OLOOM.lesson({anims}))
      و اختیاری: pt:'نکتهٔ کلیدی' (به ستون نکته‌ها اضافه می‌شود)، cap:'زیرنویس تصویر'، tone:'ok|warn|blue' */
   function autoScene(meta) {
     return function (st, K) {
@@ -389,13 +389,18 @@
       var ul = side.querySelector('ul');
       vis.forEach(function (v, k) {
         if (!v) return;
-        if (v.img || v.imgs || v.big || v.cmp) {
-          var L = K.el('div', 'ol-ly', panel);
-          if (v.img) L.innerHTML = '<img src="' + K.A(v.img) + '" alt="">' + (v.cap ? '<div class="ly-cap">' + esc(v.cap) + '</div>' : '');
+        if (v.img || v.imgs || v.big || v.cmp || v.anim) {
+          var L = K.el('div', 'ol-ly', panel), upd = null;
+          if (v.anim) {   /* پویانمایی درس: LS.anims[نام](svg, K) ← تابعِ (ثانیه از آغاز لایه) */
+            L.classList.add('anim');
+            var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 760 528'); sv.setAttribute('aria-hidden', 'true'); L.appendChild(sv);
+            if (v.cap) K.el('div', 'ly-cap', L, esc(v.cap));
+            upd = LS.anims && LS.anims[v.anim] ? LS.anims[v.anim](sv, K) : null;
+          } else if (v.img) L.innerHTML = '<img src="' + K.A(v.img) + '" alt="">' + (v.cap ? '<div class="ly-cap">' + esc(v.cap) + '</div>' : '');
           else if (v.imgs) { L.classList.add('g' + Math.min(4, v.imgs.length)); L.innerHTML = v.imgs.map(function (f, i) { return '<figure><img src="' + K.A(f) + '" alt="">' + ((v.caps || [])[i] ? '<figcaption>' + esc(v.caps[i]) + '</figcaption>' : '') + '</figure>'; }).join(''); }
           else if (v.big) { L.classList.add('big', 'tone-' + (v.tone || 'blue')); L.innerHTML = (v.em ? '<div class="em">' + esc(v.em) + '</div>' : '') + '<div class="bt">' + esc(v.big) + '</div>' + (v.sub ? '<div class="bs">' + esc(v.sub) + '</div>' : ''); }
           else { L.classList.add('cmp'); L.innerHTML = v.cmp.map(function (c, j) { return '<div class="col c' + j + '"><h4>' + esc(c[0]) + '</h4>' + c[1].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>'; }).join(''); }
-          layers.push({ k: k, el: L, items: Array.prototype.slice.call(L.querySelectorAll('.col span')), figs: Array.prototype.slice.call(L.querySelectorAll('figure')) });
+          layers.push({ k: k, el: L, upd: upd, items: Array.prototype.slice.call(L.querySelectorAll('.col span')), figs: Array.prototype.slice.call(L.querySelectorAll('figure')) });
         }
         if (v.pt) { var li = K.el('li', v.tone ? 'tone-' + v.tone : '', ul, esc(v.pt)); pts.push({ k: k, el: li }); }
       });
@@ -409,7 +414,8 @@
           var next = i + 1 < layers.length ? C(layers[i + 1].k) : (C.end(99) < 1e8 ? C.end(99) : tin + 12);
           if (next > 1e8) next = tin + 12;
           var kb = clamp((t - tin) / Math.max(3, next - tin + 1));
-          if (L.el.classList.contains('cmp')) {
+          if (L.upd) { if (a > .001) L.upd(Math.max(0, t - tin), Math.max(1, next - tin)); L.el.style.transform = ''; }
+          else if (L.el.classList.contains('cmp')) {
             var n = L.items.length, span = Math.max(1.5, (next - tin) - 1);
             L.items.forEach(function (x, j) { var q = ap(t, tin + .5 + j * span / Math.max(1, n), .4); x.style.opacity = q.toFixed(3); x.style.transform = 'scale(' + lerp(.8, 1, q).toFixed(3) + ')'; });
             L.el.style.transform = '';
