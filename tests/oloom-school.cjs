@@ -1,0 +1,121 @@
+// Run with: npm install --no-save --package-lock=false jsdom@26 && node tests/oloom-school.cjs
+// «مدرسهٔ علوم»: ۱۲ کارت درس به ترتیب کتاب، پیشرفت از ذخیرهٔ محلی (hakim.oloom5.v1)،
+// برنامهٔ هر درس (فیلم با صدای حکیم + بازی + پاسخ‌ها + آزمون) و سیم‌کشی سایت.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const { JSDOM } = require('jsdom');
+
+const root = path.resolve(__dirname, '..');
+const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const exists = (rel) => fs.existsSync(path.join(root, rel));
+const src = read('oloom.html');
+
+function load(seed) {
+  const dom = new JSDOM(src, {
+    url: 'https://hakimistan.ir/oloom.html',
+    runScripts: 'dangerously',
+    pretendToBeVisual: true,
+    beforeParse(w) {
+      for (const k in seed || {}) w.localStorage.setItem(k, JSON.stringify(seed[k]));
+      w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+      w.fetch = () => Promise.resolve({});
+    }
+  });
+  return dom.window;
+}
+
+// ---- 1) صفحهٔ مدرسه -------------------------------------------------------
+const doc = new JSDOM(src).window.document;
+assert.equal(doc.querySelector('h1').textContent.trim(), 'مدرسه علوم');
+assert.equal(doc.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://hakimistan.ir/oloom.html');
+assert.match(doc.querySelector('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'), /object-src 'none'/);
+assert.doesNotMatch(src, /مطالعات|motaleat|atlasMap/, 'no leftovers from the studies template');
+const TITLES = ['زنگ علوم', 'مادّه تغییر می‌کند', 'رنگین کمان', 'برگی از تاریخ زمین', 'حرکت بدن', 'چه خبر؟ (۱)', 'چه خبر؟ (۲)', 'کارها آسان می‌شود (۱)', 'کارها آسان می‌شود (۲)', 'خاک با ارزش', 'بخورید و بکارید', 'از برگ تا ریشه'];
+const cards = [...doc.querySelectorAll('main.games-grid > .game-card[data-lesson]')];
+assert.equal(cards.length, 12, 'one card per lesson');
+assert.deepEqual(cards.map((c) => c.querySelector('.card-name').textContent), TITLES, 'textbook order');
+cards.forEach((card, i) => {
+  const nn = String(i + 1).padStart(2, '0');
+  assert.equal(card.getAttribute('data-lesson'), String(i + 1));
+  assert.deepEqual([...card.children].map((el) => el.className), ['card-top', 'card-tags', 'card-cta']);
+  assert.ok(card.getAttribute('aria-label'));
+  assert.equal(card.querySelectorAll('.topic').length, 2);
+  assert.ok(card.querySelector('.trip-progress[aria-hidden="true"] .tp-bar i'));
+  const live = exists(`games/oloom5-d${nn}.html`);
+  if (live) {
+    assert.equal(card.tagName, 'A', `lesson ${i + 1} is built, its card must link`);
+    assert.equal(card.getAttribute('href'), `games/oloom5-d${nn}.html`);
+  } else {
+    assert.ok(card.classList.contains('is-soon') && card.tagName !== 'A', `lesson ${i + 1} not built yet → «به‌زودی»`);
+  }
+});
+assert.ok(doc.querySelector('#labDrawing[aria-hidden="true"] .lab-spin'), 'animated lab header');
+assert.match(src, /@media \(prefers-reduced-motion:no-preference\)[\s\S]*\.lab-spin/, 'header motion only without reduced-motion');
+
+// ---- 2) پیشرفت از ذخیرهٔ محلی ----------------------------------------------
+let w = load({});
+assert.ok(w.document.getElementById('atlasTotal').hidden, 'no total before any play');
+assert.match(w.document.querySelector('.game-card').querySelector('.tp-txt').textContent, /شروع نشده/);
+assert.equal(w.document.querySelector('.game-card .cta-text').textContent, 'ورود به درس ۱');
+w = load({ 'hakim.oloom5.v1': { lessons: { 1: { pct: 60, quiz: { best: 10, tot: 12 } } } } });
+let c1 = w.document.querySelector('.game-card');
+assert.equal(c1.querySelector('.tp-txt').textContent, '۶۰٪ از درس، آزمون ۱۰ از ۱۲');
+assert.equal(c1.querySelector('.cta-text').textContent, 'ادامهٔ درس ۱');
+assert.equal(w.document.getElementById('atlasTotal').textContent, '🧳 تا این‌جا ۵٪ از کل سفر علوم را رفته‌ای.');
+w = load({ 'hakim.oloom5.v1': { lessons: { 1: { pct: 100, quiz: { best: 12, tot: 12 } } } } });
+c1 = w.document.querySelector('.game-card');
+assert.equal(c1.querySelector('.tp-txt').textContent, 'درس کامل شد! آزمون ۱۲ از ۱۲');
+assert.ok(c1.querySelector('.trip-progress').classList.contains('is-done'));
+
+// ---- 3) برنامهٔ هر درس --------------------------------------------------------
+const built = cards.map((c, i) => i + 1).filter((n) => exists(`games/oloom5-d${String(n).padStart(2, '0')}.html`));
+assert.ok(built.length >= 1);
+for (const n of built) {
+  const nn = String(n).padStart(2, '0'), page = `games/oloom5-d${nn}.html`, html = read(page);
+  for (const s of ['oloom5/engine.js', `oloom5/d${nn}/data.js`, `oloom5/d${nn}/lesson.js`, '../js/hakim-companion.js', '../js/hakim-cert.js', 'end-song.js', '../js/hakim-visit.js']) {
+    assert.ok(html.includes(`src="${s}"`), `${page} loads ${s}`);
+  }
+  assert.ok(html.includes(`OLOOM.start({ gameId: 'oloom5-d${nn}' })`), 'game id for the teacher panel');
+  assert.ok(html.includes('<a class="top-link" href="../oloom.html">← مدرسهٔ علوم</a>'), 'links back to the school');
+  assert.ok(html.includes('طراحی و توسعه: مهدی شریفیان'), 'credit');
+  assert.doesNotMatch(html, /بسم الله|بسم‌الله|شناسه/, 'no Bismillah / ID card in science-school lessons');
+  // data.js: صحنه‌ها با متن کامل، صدای هر صحنه، پاسخ‌ها و آزمون
+  let D = null;
+  vm.runInNewContext(read(`games/oloom5/d${nn}/data.js`), { OLOOM: { data: (d) => { D = d; } } });
+  assert.equal(D.n, n);
+  assert.equal(D.title.replace(/\s/g, ''), TITLES[n - 1].replace(/\s/g, ''), 'lesson title');
+  assert.equal(D.scenes.length, D.timeline.scenes.length);
+  D.scenes.forEach((s, i) => {
+    const t = D.timeline.scenes[i];
+    assert.equal(t.id, s.id);
+    assert.equal(t.cues.length, s.text.length, `${s.id}: one cue per sentence`);
+    assert.ok(exists(`games/oloom5/d${nn}/a/${s.id}.mp3`), `${s.id}.mp3 (صدای حکیم)`);
+    assert.ok(t.dur > t.adur && t.adur > 5);
+  });
+  assert.ok(D.answers.length >= 5, 'book questions answered');
+  assert.ok(D.quiz.length >= 10, 'final quiz');
+  for (const q of D.quiz) assert.ok(q[1].length >= 2 && new Set(q[1]).size === q[1].length, 'distinct options: ' + q[0]);
+  // lesson.js: هر صحنه یک رسم‌کننده دارد، تصاویر وجود دارند
+  const L = read(`games/oloom5/d${nn}/lesson.js`);
+  for (const s of D.scenes) assert.ok(L.includes(`SC.${s.id} = function`), `lesson.js draws ${s.id}`);
+  for (const m of L.matchAll(/K\.A\('([^']+)'\)/g)) assert.ok(exists(`games/oloom5/d${nn}/img/${m[1]}`), 'image ' + m[1]);
+}
+assert.ok(exists('games/oloom5/audio/ok.mp3') && exists('games/oloom5/audio/no.mp3'));
+
+// ---- 4) سیم‌کشی سایت ----------------------------------------------------------
+assert.ok(read('index.html').includes('<a href="oloom.html" class="bento-card'), 'lobby card');
+assert.ok(read('sitemap.xml').includes('<loc>https://hakimistan.ir/oloom.html</loc>'), 'sitemap');
+assert.match(read('sw.js'), /'\.\/oloom\.html'/, 'sw precache');
+assert.match(read('sw.js'), /games\\\/oloom5\\\//, 'sw caches lesson audio');
+assert.ok(read('README.md').includes('oloom.html'), 'README');
+assert.ok(read('masir-yadgiri.html').includes('href="oloom.html"'), 'learning-path link');
+const teacher = read('panels/teacher.html');
+assert.ok(teacher.includes("'oloom.html':'مدرسه علوم'"), 'teacher page name');
+for (const n of built) {
+  const id = 'oloom5-d' + String(n).padStart(2, '0');
+  assert.ok(teacher.includes(`'${id}':'`) && teacher.includes(`<option value="${id}">`), 'teacher panel knows ' + id);
+  assert.ok(read('sw.js').includes(`'./games/${id}.html'`), 'sw precache ' + id);
+}
+console.log(`oloom-school: 12 lessons in textbook order (${built.length} built), progress and site wiring OK`);

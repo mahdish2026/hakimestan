@@ -1,0 +1,603 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   مدرسهٔ علوم پنجم — موتور مشترک درس‌ها
+   هر درس:  oloom5/dNN/data.js   ← OLOOM.data({...})   (ساختهٔ tools/oloom5/build.py: متن، زمان‌بندی صدا، پاسخ‌ها، آزمون)
+            oloom5/dNN/lesson.js ← OLOOM.lesson({ scenes:{s1:fn,...}, games:[{id,tab,title,intro,mount(root,G)}] })
+            سپس OLOOM.start()
+   فیلم درس: صحنهٔ ۱۲۸۰×۷۲۰ که هر قاب آن تابعی از (صحنه، زمان، زمان‌بندی جمله‌ها) است؛ سر هر پرسش صبر می‌کند.
+   پنل معلم: HakimCompanion.reportAnswer / reportStage (game_id = oloom5-dNN) — گواهی: HakimCert
+   پیشرفت: localStorage «hakim.oloom5.v1» ← صفحهٔ مدرسهٔ علوم (oloom.html) درصد هر درس را از همین‌جا می‌خواند.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function (G) {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 1280, H = 720;
+  var KEY = 'hakim.oloom5.v1';
+  var D = null, LS = null;
+  var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var eo = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var eio = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var ap = function (t, t0, d) { return eo((t - t0) / (d || .55)); };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+  var FA = function (n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduced = function () { try { return G.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+
+  /* ───────────── stage kit (برای نقاشی صحنه‌ها در lesson.js) ───────────── */
+  function el(tag, cls, parent, html) {
+    var e = document.createElement(tag); if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e;
+  }
+  function box(parent, cls, x, y, w, h, html) {
+    var e = el('div', 'bx ' + (cls || ''), parent, html);
+    e.style.left = x + 'px'; e.style.top = y + 'px';
+    if (w != null) e.style.width = w + 'px'; if (h != null) e.style.height = h + 'px';
+    return e;
+  }
+  function img(parent, src, x, y, w, h, cls) {
+    var e = el('img', 'bx ' + (cls || ''), parent); e.src = src; e.alt = ''; e.decoding = 'async';
+    e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.width = w + 'px'; if (h) e.style.height = h + 'px';
+    return e;
+  }
+  function svg(parent, x, y, w, h, vb) {
+    var s = document.createElementNS(NS, 'svg');
+    s.setAttribute('class', 'bx'); s.setAttribute('width', w); s.setAttribute('height', h);
+    s.setAttribute('viewBox', vb || ('0 0 ' + w + ' ' + h)); s.style.left = x + 'px'; s.style.top = y + 'px';
+    parent.appendChild(s); return s;
+  }
+  function S(parent, tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e); return e;
+  }
+  function show(e, a, dy, sc, extra) {
+    e.style.opacity = a.toFixed(3);
+    e.style.visibility = a <= 0.001 ? 'hidden' : 'visible';
+    var tr = '';
+    if (dy) tr += 'translateY(' + ((1 - a) * dy).toFixed(1) + 'px) ';
+    if (sc) tr += 'scale(' + lerp(sc, 1, a).toFixed(3) + ') ';
+    if (extra) tr += extra;
+    e.style.transform = tr;
+  }
+  function moveTo(e, x, y) { e.style.left = x.toFixed(1) + 'px'; e.style.top = y.toFixed(1) + 'px'; }
+  function pulse(t, t0, t1, amp, per) {
+    if (t < t0 || t > t1) return 1;
+    var k = Math.min(1, (t - t0) / .3, (t1 - t) / .3);
+    return 1 + amp * k * (.5 + .5 * Math.sin((t - t0) * 2 * Math.PI / (per || .9) - Math.PI / 2));
+  }
+  var KIT = { W: W, H: H, el: el, box: box, img: img, svg: svg, S: S, show: show, moveTo: moveTo, pulse: pulse, ap: ap, eo: eo, eio: eio, lerp: lerp, clamp: clamp, FA: FA, esc: esc };
+
+  /* ───────────── ذخیرهٔ پیشرفت ───────────── */
+  function loadAll() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function saveAll(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  var store = null, rec = null;
+  function pct() {
+    var ns = D.scenes.length, seen = D.scenes.filter(function (s) { return rec.seen[s.id]; }).length;
+    var gs = LS.games || [], gsum = 0;
+    gs.forEach(function (g) { gsum += Math.min(3, rec.games[g.id] || 0) / 3; });
+    var q = rec.quiz ? rec.quiz.best / rec.quiz.tot : 0;
+    var p = gs.length ? (seen / ns) * .4 + (gsum / gs.length) * .3 + q * .3 : (seen / ns) * .6 + q * .4;
+    return Math.round(100 * p);
+  }
+  function persist() {
+    rec.pct = pct(); rec.title = D.title; rec.t = Date.now();
+    store.lessons = store.lessons || {}; store.lessons[D.n] = rec; saveAll(store);
+  }
+
+  /* ───────────── پنل معلم و حکیم ───────────── */
+  var GAME_ID = '';
+  var HC = function () { return G.HakimCompanion; };
+  function kidName() { try { return (G.HakimStudent && G.HakimStudent.name('')) || ''; } catch (e) { return ''; } }
+  function report(o) { try { HC() && HC().reportAnswer(Object.assign({ gameId: GAME_ID, name: kidName() || 'دانش‌آموز' }, o)); } catch (e) {} }
+  function reportStage(o) { try { HC() && HC().reportStage(Object.assign({ gameId: GAME_ID, name: kidName() || 'دانش‌آموز' }, o)); } catch (e) {} }
+
+  /* ───────────── صدا ───────────── */
+  var BASE = 'oloom5/', cache = {}, clip = null, sfxOn = true;
+  function audioUrl(id) { return BASE + 'd' + D.nn + '/a/' + id + '.mp3'; }
+  function getA(url) { if (!cache[url]) { cache[url] = new Audio(url); cache[url].preload = 'auto'; } return cache[url]; }
+  function stopClip() { if (clip) { try { clip.pause(); } catch (e) {} clip = null; } }
+  function fb(ok) {
+    if (!sfxOn) return;
+    stopClip(); var a = getA(BASE + 'audio/' + (ok ? 'ok' : 'no') + '.mp3'); clip = a;
+    try { a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+
+  /* ═════════════════════════ اجرا ═════════════════════════ */
+  function start(cfg) {
+    cfg = cfg || {};
+    if (!D || !LS) { console.error('OLOOM: data.js or lesson.js missing'); return; }
+    D.nn = (D.n < 10 ? '0' : '') + D.n; GAME_ID = cfg.gameId || ('oloom5-d' + D.nn);
+    store = loadAll(); store.lessons = store.lessons || {};
+    rec = store.lessons[D.n] || {}; rec.seen = rec.seen || {}; rec.games = rec.games || {};
+    try { sfxOn = localStorage.getItem('hakim.oloom5.sfx') !== '0'; } catch (e) {}
+    buildShell();
+    initPlayer();
+    initGames();
+    initAnswers();
+    initQuiz();
+    initTop();
+    try { HC() && HC().mount({ gameId: GAME_ID, name: kidName(), intro: 'سلام! من حکیمم. اول فیلم درس را ببین؛ سر هر پرسش صبر می‌کنم تا فکر کنی. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' }); } catch (e) {}
+    persist();
+  }
+
+  var TABS = [];
+  function buildShell() {
+    var main = $('#main');
+    var games = LS.games || [];
+    TABS = [{ id: 'lesson', label: '🎬 فیلم درس' }].concat(games.map(function (g) { return { id: 'g-' + g.id, label: g.tab, game: g }; }),
+      [{ id: 'ans', label: '✍ پاسخ‌ها' }, { id: 'quiz', label: '🏆 آزمون پایانی', cls: 'qt' }, { id: 'cert', label: '📜 گواهی‌نامه', hidden: true }]);
+    var tabs = '<nav class="ol-tabs" role="tablist" aria-label="بخش‌های درس">' + TABS.filter(function (t) { return !t.hidden; }).map(function (t, i) {
+      return '<button type="button" role="tab" id="tab-' + t.id + '" aria-controls="p-' + t.id + '" aria-selected="' + (i === 0) + '" data-p="' + t.id + '"' + (t.cls ? ' class="' + t.cls + '"' : '') + '>' + FA(i + 1) + '. ' + t.label + (t.game ? ' <span class="st" aria-hidden="true"></span>' : '') + '</button>';
+    }).join('') + '</nav>';
+    var panes = TABS.map(function (t, i) { return '<section class="ol-pane' + (i === 0 ? ' on' : '') + '" id="p-' + t.id + '" role="tabpanel" aria-labelledby="tab-' + t.id + '"></section>'; }).join('');
+    main.innerHTML = tabs + panes;
+    $$('.ol-tabs button').forEach(function (b) { b.onclick = function () { openTab(b.dataset.p); }; });
+    paintTabStars();
+  }
+  function openTab(id) {
+    $$('.ol-tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x.dataset.p === id)); });
+    $$('.ol-pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + id); });
+    stopClip();
+    if (id !== 'lesson') lessonPause(); else fit();
+    if (id === 'cert') renderCert($('#p-cert'));
+    var tb = $('#tab-' + id); if (tb && tb.scrollIntoView) try { tb.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    G.scrollTo(0, 0);
+  }
+  function paintTabStars() {
+    (LS.games || []).forEach(function (g) {
+      var s = $('#tab-g-' + g.id + ' .st'), n = rec.games[g.id] || 0;
+      if (s) s.textContent = n ? '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n) : '';
+    });
+  }
+
+  /* ═════════════════════════ فیلم درس ═════════════════════════ */
+  var stage = { scenes: [], header: null, overlay: null, cur: -1 };
+  var TL, NSC, cur = 0, t = 0, playing = false, last = 0, waitFor = null, doneP = {}, stopAtQ = true;
+  function initPlayer() {
+    var p = $('#p-lesson');
+    p.innerHTML = '<div class="ol-banner"><span>📽 فیلم درس را قبلاً دیده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b> و گواهی‌نامه‌ات را بگیر.</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>' +
+      '<div id="olHolder"><div id="olStage" aria-hidden="true"></div></div>' +
+      '<div class="ol-sub" id="olSub" aria-live="off"></div>' +
+      '<div class="ol-ctl"><button type="button" class="ol-btn" id="olPlay">▶ پخش</button>' +
+      '<button type="button" class="ol-btn ghost" id="olPrev" aria-label="بخش قبل">→</button>' +
+      '<button type="button" class="ol-btn ghost" id="olNext" aria-label="بخش بعد">←</button>' +
+      '<div class="ol-prog" id="olBar" role="slider" tabindex="0" aria-label="جای پخش فیلم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>' +
+      '<span class="ol-time" id="olTime"></span></div>' +
+      '<div class="ol-wait" id="olWait" role="status"><span>⏸ وقت فکر کردن! <b id="olWaitQ"></b> جوابت را بگو، بعد ادامه بده.</span><button type="button" class="ol-btn green" id="olGo">ادامه ←</button></div>' +
+      '<div class="ol-sw" style="margin-top:8px"><button type="button" id="olStop" aria-pressed="true">⏸ سر هر پرسش صبر کن</button><button type="button" id="olSubBtn" aria-pressed="true">💬 زیرنویس</button></div>' +
+      '<div class="ol-scenes" id="olScenes"></div>';
+    TL = D.timeline; NSC = D.scenes.length;
+    var t0 = 0; TL.scenes.forEach(function (s) { s.start = t0; t0 += s.dur; });
+    stageInit($('#olStage'));
+    var lsc = $('#olScenes');
+    D.scenes.forEach(function (s, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ol-sc';
+      b.innerHTML = '<b>' + FA(i + 1) + '</b><span>' + esc(s.name) + '<small>صفحهٔ ' + esc(s.page) + ' کتاب</small></span>';
+      b.onclick = function () { go(i, 0); lessonPlay(); G.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); }; lsc.appendChild(b);
+    });
+    $('#olPlay').onclick = function () { if (playing) lessonPause(); else { if (cur === NSC - 1 && t >= sc().dur - .05) go(0, 0); lessonPlay(); } };
+    $('#olGo').onclick = function () { if (waitFor) t = Math.max(t, waitFor.e - .3); lessonPlay(); };
+    $('#olPrev').onclick = function () { var p = playing; go(t > 2 ? cur : cur - 1, 0); if (p) lessonPlay(); };
+    $('#olNext').onclick = function () { var p = playing; markSeen(cur); go(cur + 1, 0); if (p) lessonPlay(); };
+    $('#olBar').onclick = function (e) { var r = this.getBoundingClientRect(); seekFrac((r.right - e.clientX) / r.width); };
+    $('#olBar').onkeydown = function (e) {
+      var g = sc().start + t, tot = total();
+      if (e.key === 'ArrowLeft') { e.preventDefault(); seekFrac((g + 5) / tot); } else if (e.key === 'ArrowRight') { e.preventDefault(); seekFrac((g - 5) / tot); }
+    };
+    $('#olStop').onclick = function () { stopAtQ = !stopAtQ; this.setAttribute('aria-pressed', String(stopAtQ)); };
+    $('#olSubBtn').onclick = function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', String(on)); $('#olSub').hidden = !on; };
+    $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.go); }); });
+    G.addEventListener('resize', fit); fit();
+    G.addEventListener('keydown', function (e) {
+      if (e.code === 'Space' && $('#p-lesson').classList.contains('on') && (e.target === document.body || e.target === $('#main'))) { e.preventDefault(); $('#olPlay').click(); }
+    });
+    paint(); G.requestAnimationFrame(function (n) { last = n; tick(n); });
+  }
+  function total() { var s = TL.scenes[NSC - 1]; return s.start + s.dur; }
+  function seekFrac(f) {
+    f = clamp(f); var g = f * total(), i = 0;
+    while (i < NSC - 1 && g >= TL.scenes[i].start + TL.scenes[i].dur) i++;
+    var p = playing; lessonPause(); go(i, g - TL.scenes[i].start);
+    TL.scenes[i].pauses.forEach(function (pp, k) { if (pp.s + .6 <= t) doneP[k] = 1; });
+    if (p) lessonPlay();
+  }
+  function fit() {
+    var holder = $('#olHolder'); if (!holder || !holder.parentNode.clientWidth) return;
+    var w = holder.parentNode.clientWidth, k = Math.min(w, 1176, (G.innerHeight - 200) * 16 / 9) / W;
+    k = Math.max(k, Math.min(w, 1176) / W * .62);
+    $('#olStage').style.transform = 'scale(' + k + ')'; holder.style.width = W * k + 'px'; holder.style.height = H * k + 'px';
+  }
+  function sc() { return TL.scenes[cur]; }
+  function aud() { return getA(audioUrl(sc().id)); }
+  function go(i, tt) {
+    try { aud().pause(); } catch (e) {}
+    cur = Math.max(0, Math.min(NSC - 1, i)); t = tt || 0; doneP = {}; waitFor = null; $('#olWait').classList.remove('on');
+    var a2 = aud(); try { a2.pause(); a2.currentTime = 0; } catch (e) {}
+    paint();
+  }
+  function lessonPlay() { stopClip(); playing = true; waitFor = null; $('#olWait').classList.remove('on'); syncA(true); $('#olPlay').textContent = '❚❚ توقف'; }
+  function lessonPause() { if (!TL) return; playing = false; try { aud().pause(); } catch (e) {} var b = $('#olPlay'); if (b) b.textContent = '▶ پخش'; }
+  function syncA(force) {
+    var a = aud(), s = sc(), at = t - TL.lead;
+    if (playing && at >= 0 && at < s.adur) { if (a.paused || force) { try { a.currentTime = at; } catch (e) {} var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+    else a.pause();
+  }
+  function markSeen(i) {
+    var id = D.scenes[i].id; if (rec.seen[id]) return;
+    rec.seen[id] = 1; persist();
+    var n = D.scenes.filter(function (s) { return rec.seen[s.id]; }).length;
+    if (n === NSC) {
+      reportStage({ stage: 'فیلم درس: ' + D.title, stageId: 'film', solved: n, total: NSC, stars: 3, durationSec: total() });
+      try { HC() && HC().stageDone('فیلم درس', true); } catch (e) {}
+    }
+  }
+  function curSentence() {
+    var s = sc(), k = -1;
+    for (var i = 0; i < s.cues.length; i++) if (t >= s.cues[i] - .05) k = i;
+    if (k < 0) return '';
+    if (t > s.ends[k] + 1.2 && !(k + 1 < s.cues.length)) return D.scenes[cur].text[k];
+    return D.scenes[cur].text[k];
+  }
+  var lastSub = null;
+  function paint() {
+    stageDraw(cur, t, sc());
+    var tot = total(), g = sc().start + t, f = 100 * g / tot;
+    $('#olBar i').style.width = f.toFixed(2) + '%'; $('#olBar').setAttribute('aria-valuenow', String(Math.round(f)));
+    var mm = function (x) { return FA(Math.floor(x / 60) + ':' + ('0' + Math.floor(x % 60)).slice(-2)); };
+    $('#olTime').textContent = mm(g) + ' / ' + mm(tot);
+    var sub = curSentence(); if (sub !== lastSub) { $('#olSub').textContent = sub || '…'; lastSub = sub; }
+    $$('.ol-sc', $('#olScenes')).forEach(function (b, i) { b.classList.toggle('on', i === cur); b.classList.toggle('seen', !!rec.seen[D.scenes[i].id] && i !== cur); });
+  }
+  function tick(now) {
+    var dt = Math.min(.1, (now - last) / 1000); last = now;
+    if (playing) {
+      var s = sc(), a = aud(), at = t - TL.lead;
+      if (!a.paused && at >= 0 && at < s.adur) t = TL.lead + a.currentTime; else t += dt;
+      if (a.paused && t - TL.lead >= 0 && t - TL.lead < s.adur - .05) syncA();
+      if (stopAtQ) s.pauses.forEach(function (p, k) {
+        if (!doneP[k] && t >= p.s + .6) { doneP[k] = 1; t = p.s + .6; lessonPause(); waitFor = p; $('#olWaitQ').textContent = p.q; $('#olWait').classList.add('on'); }
+      });
+      if (t >= s.dur) {
+        markSeen(cur);
+        if (cur < NSC - 1) { go(cur + 1, 0); playing = true; $('#olPlay').textContent = '❚❚ توقف'; }
+        else { t = s.dur; lessonPause(); }
+      }
+    }
+    if ($('#p-lesson').classList.contains('on')) paint();
+    G.requestAnimationFrame(tick);
+  }
+
+  /* صحنه‌ها */
+  function stageInit(root) {
+    root.classList.add('stage'); root.innerHTML = '';
+    KIT.A = function (f) { return BASE + 'd' + D.nn + '/img/' + f; };
+    KIT.D = D;
+    stage.header = box(root, 'hdr', 0, 0, W, 64, '<span class="hn"></span><span class="hp"></span><span class="hb">علوم پنجم · درس ' + FA(D.n) + ' · ' + esc(D.title) + '</span>');
+    D.scenes.forEach(function (s) {
+      var st = box(root, 'scene', 0, 0, W, H, ''); st.style.display = 'none';
+      var mk = LS.scenes[s.id];
+      stage.scenes.push({ el: st, draw: mk ? mk(st, KIT) : function () {} });
+    });
+    stage.overlay = box(root, 'pause', 300, 632, 680, 76, '<svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" class="pr0"/><circle cx="27" cy="27" r="23" class="pr1"/><text x="27" y="36">؟</text></svg><div><b>فکر کن…</b><span class="pq"></span></div>');
+  }
+  function stageDraw(i, tt, tm) {
+    if (i !== stage.cur) { stage.scenes.forEach(function (s, k) { s.el.style.display = k === i ? 'block' : 'none'; }); stage.cur = i; }
+    var meta = D.scenes[i];
+    stage.header.querySelector('.hn').textContent = meta.name;
+    stage.header.querySelector('.hp').textContent = 'صفحهٔ ' + meta.page + ' کتاب';
+    var cues = tm.cues || [], ends = tm.ends || [];
+    var C = function (k, f) {
+      if (k >= cues.length) return 1e9;
+      return cues[k] + (f || 0) * Math.max(.3, (ends[k] || cues[k] + 2) - cues[k]);
+    };
+    C.end = function (k) { return k < ends.length ? ends[k] : 1e9; };
+    C.pause = function (k) { var p = (tm.pauses || [])[k || 0]; return p ? p.s : 1e9; };
+    try { stage.scenes[i].draw(tt, C, tm); } catch (e) { if (!stage.err) { stage.err = 1; console.error(e); } }
+    var pz = null; (tm.pauses || []).forEach(function (p) { if (tt >= p.s - .05 && tt <= p.e + .1) pz = p; });
+    var ov = stage.overlay;
+    if (pz) {
+      ov.querySelector('.pq').textContent = pz.q;
+      var f = clamp((tt - pz.s) / Math.max(.1, pz.e - pz.s));
+      ov.querySelector('.pr1').style.strokeDashoffset = (144.5 * (1 - f)).toFixed(1);
+      show(ov, Math.min(ap(tt, pz.s, .3), 1 - ap(tt, pz.e - .15, .25)), 20);
+    } else show(ov, 0);
+  }
+
+  /* ═════════════════════════ بازی‌ها ═════════════════════════ */
+  function initGames() {
+    (LS.games || []).forEach(function (g) {
+      var p = $('#p-g-' + g.id);
+      p.innerHTML = '<div class="ol-card"><div class="ol-h">' + esc(g.title) + '</div>' + (g.intro ? '<p class="ol-p">' + g.intro + '</p>' : '') + '<div class="ol-game"></div></div>';
+      var api = gameApi(g);
+      try { g.mount(p.querySelector('.ol-game'), api); } catch (e) { console.error(e); }
+    });
+  }
+  function gameApi(g) {
+    var startedAt = Date.now();
+    var api = {
+      el: el, FA: FA, esc: esc, shuffle: shuffle, kit: KIT, fb: fb, reduced: reduced,
+      img: function (f) { return BASE + 'd' + D.nn + '/img/' + f; },
+      say: function (m, mood) { try { HC() && HC().say(m, mood); } catch (e) {} },
+      answer: function (o) {
+        report({ stage: 'بازی: ' + g.title, questionId: g.id + ':' + (o.id || ''), questionText: o.q || '', studentAnswer: o.ans, correctAnswer: o.correct, isCorrect: !!o.ok, attempts: o.attempts || 1 });
+        fb(!!o.ok);
+      },
+      /* پایان بازی: stars ۱ تا ۳ */
+      done: function (stars, solved, totalN) {
+        stars = Math.max(1, Math.min(3, stars | 0));
+        var best = Math.max(rec.games[g.id] || 0, stars); rec.games[g.id] = best; persist(); paintTabStars();
+        reportStage({ stage: 'بازی: ' + g.title, stageId: g.id, solved: solved == null ? 1 : solved, total: totalN || 1, stars: stars, durationSec: (Date.now() - startedAt) / 1000, startedAt: startedAt });
+        startedAt = Date.now();
+        try { G.HakimWorlds && G.HakimWorlds.celebrate({ title: g.title, stars: stars, text: stars === 3 ? 'بی‌اشتباه! آفرین دانشمند کوچک.' : 'آفرین! می‌توانی دوباره بازی کنی تا ستاره‌هایت بیشتر شود.', key: g.id + ':' + Date.now() }); } catch (e) {}
+        try { HC() && HC().stageDone(g.title, stars === 3); } catch (e) {}
+      }
+    };
+    api.sort = function (root, o) { return sortGame(root, o, api); };
+    api.order = function (root, o) { return orderGame(root, o, api); };
+    api.blanks = function (root, o) { return blanksGame(root, o, api); };
+    api.starsFor = function (mistakes) { return mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1; };
+    return api;
+  }
+
+  /* کشیدن یا «زدن و زدن»: chip ← bin */
+  function dragDrop(chip, bins, onDrop, selected) {
+    var sx = 0, sy = 0, ghost = null, moved = false, hot = null;
+    chip.addEventListener('pointerdown', function (e) {
+      if (chip.classList.contains('ok')) return;
+      sx = e.clientX; sy = e.clientY; moved = false;
+      try { chip.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    chip.addEventListener('pointermove', function (e) {
+      if (!chip.hasPointerCapture || !chip.hasPointerCapture(e.pointerId)) return;
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return;
+      if (!moved) { moved = true; ghost = chip.cloneNode(true); ghost.classList.add('drag'); ghost.style.width = chip.offsetWidth + 'px'; document.body.appendChild(ghost); chip.style.opacity = '.35'; }
+      ghost.style.left = (e.clientX - chip.offsetWidth / 2) + 'px'; ghost.style.top = (e.clientY - 22) + 'px';
+      var under = document.elementFromPoint(e.clientX, e.clientY), b = null;
+      bins().forEach(function (x) { if (under && x.contains(under)) b = x; });
+      if (hot !== b) { if (hot) hot.classList.remove('hot'); hot = b; if (hot) hot.classList.add('hot'); }
+    });
+    function end(e) {
+      if (!moved) return;
+      moved = false; chip.style.opacity = ''; if (ghost) { ghost.remove(); ghost = null; }
+      if (hot) { hot.classList.remove('hot'); var b = hot; hot = null; onDrop(chip, b); }
+      chip.dataset.justDragged = '1'; setTimeout(function () { delete chip.dataset.justDragged; }, 60);
+    }
+    chip.addEventListener('pointerup', end); chip.addEventListener('pointercancel', end);
+    chip.addEventListener('click', function () { if (chip.dataset.justDragged || chip.classList.contains('ok')) return; selected(chip); });
+  }
+
+  /* بازی دسته‌بندی: o = { bins:[{k,title}], items:[{t,k,why?}], doneText } */
+  function sortGame(root, o, api) {
+    var mistakes = 0, sel = null, left = 0;
+    function build() {
+      mistakes = 0; sel = null;
+      root.innerHTML = '<div class="ol-pool" data-pool></div><div class="ol-bins">' + o.bins.map(function (b) {
+        return '<div class="ol-bin" tabindex="0" role="button" data-k="' + b.k + '" aria-label="جعبهٔ ' + esc(b.title) + '"><h3>' + esc(b.title) + '</h3><div class="ol-pool"></div></div>';
+      }).join('') + '</div><div class="ol-msg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn ghost" data-again>از اول</button></div>';
+      var pool = root.querySelector('[data-pool]'), msg = root.querySelector('.ol-msg');
+      var bins = function () { return $$('.ol-bin', root); };
+      var items = shuffle(o.items); left = items.length;
+      items.forEach(function (it) {
+        var c = el('button', 'ol-chip', pool, esc(it.t)); c.type = 'button'; c._it = it;
+        dragDrop(c, bins, drop, function (ch) { if (sel) sel.classList.remove('sel'); sel = sel === ch ? null : ch; if (sel) sel.classList.add('sel'); });
+      });
+      bins().forEach(function (b) {
+        var act = function () { if (sel) { var s = sel; sel.classList.remove('sel'); sel = null; drop(s, b); } };
+        b.addEventListener('click', function (e) { if (e.target.closest('.ol-chip')) return; act(); });
+        b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+      function drop(c, b) {
+        var it = c._it, ok = b.dataset.k === it.k;
+        api.answer({ id: it.t, q: (o.q || 'دسته‌بندی') + ': ' + it.t, ans: b.querySelector('h3').textContent, correct: o.bins.filter(function (x) { return x.k === it.k; })[0].title, ok: ok, attempts: (c._tries || 0) + 1 });
+        if (ok) {
+          c.classList.add('ok'); c.disabled = true; b.querySelector('.ol-pool').appendChild(c); left--;
+          msg.className = 'ol-msg ok'; msg.textContent = it.why || 'آفرین! درست است.';
+          if (!left) { msg.textContent = o.doneText || 'همه را درست گذاشتی!'; if (o.onDone) o.onDone(mistakes); else api.done(api.starsFor(mistakes), o.items.length - Math.min(mistakes, o.items.length), o.items.length); }
+        } else {
+          mistakes++; c._tries = (c._tries || 0) + 1; c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad');
+          msg.className = 'ol-msg no'; msg.textContent = it.hint || 'نه، دوباره فکر کن.';
+        }
+      }
+      root.querySelector('[data-again]').onclick = build;
+    }
+    build();
+  }
+
+  /* بازی ترتیب: o = { steps:[متن به ترتیب درست], q } — به ترتیب روی مرحله‌ها بزن */
+  function orderGame(root, o, api) {
+    var mistakes = 0, k = 0;
+    function build() {
+      mistakes = 0; k = 0;
+      root.innerHTML = '<ol class="ol-ord" style="padding:0 22px 0 0;margin:0 0 10px;line-height:1.9;font-weight:800"></ol><div class="ol-pool" data-pool style="flex-direction:column;align-items:stretch"></div><div class="ol-msg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn ghost" data-again>از اول</button></div>';
+      var pool = root.querySelector('[data-pool]'), list = root.querySelector('.ol-ord'), msg = root.querySelector('.ol-msg');
+      shuffle(o.steps.map(function (s, i) { return [s, i]; })).forEach(function (p) {
+        var c = el('button', 'ol-chip', pool, esc(p[0])); c.type = 'button'; c.style.textAlign = 'right';
+        c.onclick = function () {
+          var ok = p[1] === k;
+          api.answer({ id: 'step' + (k + 1), q: (o.q || 'ترتیب مراحل') + ' — مرحلهٔ ' + FA(k + 1), ans: p[0], correct: o.steps[k], ok: ok });
+          if (ok) {
+            el('li', '', list, esc(p[0])); c.remove(); k++;
+            msg.className = 'ol-msg ok'; msg.textContent = 'درست! مرحلهٔ ' + FA(k) + '.';
+            if (k === o.steps.length) { msg.textContent = o.doneText || 'همهٔ مراحل به ترتیب درست چیده شد!'; if (o.onDone) o.onDone(mistakes); else api.done(api.starsFor(mistakes), o.steps.length, o.steps.length); }
+          } else { mistakes++; c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad'); msg.className = 'ol-msg no'; msg.textContent = 'این مرحلهٔ ' + FA(k + 1) + ' نیست؛ دوباره فکر کن.'; }
+        };
+      });
+      root.querySelector('[data-again]').onclick = build;
+    }
+    build();
+  }
+
+  /* جای خالی: o = { text: 'فرفره‌ای که ... [[دیرتر]] ...', extra:['زودتر',...], q } */
+  function blanksGame(root, o, api) {
+    var mistakes = 0;
+    function build() {
+      mistakes = 0;
+      var answers = [], html = esc(o.text).replace(/\[\[(.+?)\]\]/g, function (_, w) { answers.push(w); return '<button type="button" class="ol-blank" data-i="' + (answers.length - 1) + '" aria-label="جای خالی ' + FA(answers.length) + '">……</button>'; });
+      root.innerHTML = '<div class="ol-btext" style="font-size:19px;line-height:2.4;font-weight:800;background:#fff8e1;border:2px solid #f4c84a;border-radius:16px;padding:12px 16px">' + html + '</div>' +
+        '<p class="ol-count" style="margin:10px 0 4px">اول یک جای خالی را انتخاب کن، بعد کلمهٔ درست را بزن.</p><div class="ol-pool" data-pool></div><div class="ol-msg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn ghost" data-again>از اول</button></div>';
+      var pool = root.querySelector('[data-pool]'), msg = root.querySelector('.ol-msg'), blanks = $$('.ol-blank', root), cur = null, left = answers.length;
+      blanks.forEach(function (b) {
+        b.style.cssText = 'font:inherit;font-weight:900;min-width:96px;border:0;border-bottom:3px dotted #b3261e;background:#fff;border-radius:8px;padding:0 10px;cursor:pointer;color:#b3261e';
+        b.onclick = function () { if (b.disabled) return; blanks.forEach(function (x) { x.style.boxShadow = ''; }); cur = b; b.style.boxShadow = '0 0 0 3px #e3a008'; };
+      });
+      function pickFirst() { cur = blanks.filter(function (b) { return !b.disabled; })[0] || null; if (cur) cur.style.boxShadow = '0 0 0 3px #e3a008'; }
+      pickFirst();
+      var words = []; answers.forEach(function (w) { if (words.indexOf(w) < 0) words.push(w); }); (o.extra || []).forEach(function (w) { if (words.indexOf(w) < 0) words.push(w); });
+      shuffle(words).forEach(function (w) {
+        var c = el('button', 'ol-chip', pool, esc(w)); c.type = 'button';
+        c.onclick = function () {
+          if (!cur) { msg.className = 'ol-msg no'; msg.textContent = 'اول یک جای خالی را انتخاب کن.'; return; }
+          var i = +cur.dataset.i, ok = answers[i] === w;
+          api.answer({ id: 'blank' + (i + 1), q: (o.q || 'کامل کردن جمله') + ' — جای خالی ' + FA(i + 1), ans: w, correct: answers[i], ok: ok });
+          if (ok) {
+            cur.textContent = w; cur.disabled = true; cur.style.boxShadow = ''; cur.style.color = '#1d6b3d'; cur.style.borderBottomColor = '#1f9d55'; left--;
+            msg.className = 'ol-msg ok'; msg.textContent = 'آفرین!';
+            if (!left) { msg.textContent = o.doneText || 'جمله کامل شد!'; if (o.onDone) o.onDone(mistakes); else api.done(api.starsFor(mistakes), answers.length, answers.length); }
+            else pickFirst();
+          } else { mistakes++; c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad'); msg.className = 'ol-msg no'; msg.textContent = 'این کلمه این‌جا درست نیست؛ دوباره فکر کن.'; }
+        };
+      });
+      root.querySelector('[data-again]').onclick = build;
+    }
+    build();
+  }
+
+  /* ═════════════════════════ پاسخ‌ها ═════════════════════════ */
+  function initAnswers() {
+    var p = $('#p-ans');
+    p.innerHTML = '<div class="ol-card"><div class="ol-h">✍ پاسخ پرسش‌های کتاب (صفحه‌های ' + esc(D.pages) + ')</div><p class="ol-p">اول خودت فکر کن و جواب بده، بعد روی «پاسخ را ببین» بزن و در کتابت بنویس.</p><div id="olAns"></div><div class="ol-center" style="margin-top:10px"><button type="button" class="ol-btn ghost" id="olAnsAll">همهٔ پاسخ‌ها را نشان بده</button></div></div>';
+    var al = $('#olAns');
+    D.answers.forEach(function (qa, i) {
+      var d = el('div', 'ol-ans', al);
+      d.innerHTML = '<div class="q"><b>' + FA(i + 1) + '</b><span></span></div><button type="button">پاسخ را ببین</button><div class="a" hidden></div>';
+      d.querySelector('.q span').textContent = qa[0]; d.querySelector('.a').textContent = qa[1];
+      d.querySelector('button').onclick = function () { d.querySelector('.a').hidden = false; this.remove(); };
+    });
+    $('#olAnsAll').onclick = function () { $$('.ol-ans', al).forEach(function (d) { d.querySelector('.a').hidden = false; var b = d.querySelector('button'); if (b) b.remove(); }); this.remove(); };
+  }
+
+  /* ═════════════════════════ آزمون پایانی ═════════════════════════ */
+  var qbox, order = [], qi = 0, qres = [], qStarted = 0, lastResult = null;
+  function initQuiz() {
+    $('#p-quiz').innerHTML = '<div class="ol-card" id="olQuiz"></div>';
+    qbox = $('#olQuiz'); qIntro();
+    try { G.HakimStudent && G.HakimStudent.onChange(function () { if (!order.length || qi >= order.length) { if (!lastResult) qIntro(); } }); } catch (e) {}
+  }
+  function qIntro() {
+    var n = kidName(), best = rec.quiz;
+    qbox.innerHTML = '<div class="ol-qin"><div class="ic" aria-hidden="true">🏆</div><div class="ol-h">آزمون پایانی درس ' + FA(D.n) + ': ' + esc(D.title) + '</div>' +
+      '<p class="ol-p">' + FA(D.quiz.length) + ' سؤال از همهٔ صفحه‌های درس. اگر جوابی اشتباه بود، دوباره امتحان کن؛ امّا فقط جواب‌های بار اول امتیاز دارند. در پایان، گواهی‌نامه‌ات ساخته می‌شود و نتیجه برای آموزگار فرستاده می‌شود.</p>' +
+      (n ? '<div class="ol-name">👤 ' + esc(n) + ' <button type="button" class="ol-btn ghost" id="olEditName" style="min-height:34px;padding:4px 10px;font-size:13px">تغییر نام</button></div>' : '<p class="ol-msg no" style="font-size:15px">پیش از شروع، نام و نام خانوادگی‌ات را ثبت کن.</p>') +
+      (best ? '<p class="ol-count">بهترین نتیجهٔ تو تا حالا: ' + FA(best.best) + ' از ' + FA(best.tot) + '</p>' : '') +
+      '<div class="ol-row" style="justify-content:center"><button type="button" class="ol-btn yel big" id="olQStart">شروع آزمون ←</button>' + (best ? '<button type="button" class="ol-btn ghost" id="olQCert">📜 گواهی‌نامه‌ام</button>' : '') + '</div></div>';
+    var en = $('#olEditName'); if (en) en.onclick = function () { G.HakimStudent && G.HakimStudent.edit({ returnFocus: en }); };
+    var qc = $('#olQCert'); if (qc) qc.onclick = function () { openTab('cert'); };
+    $('#olQStart').onclick = function () {
+      if (G.HakimStudent && !G.HakimStudent.has()) { G.HakimStudent.require(function () { qStart(); }); return; }
+      qStart();
+    };
+  }
+  function qStart() {
+    order = shuffle(D.quiz.map(function (_, i) { return i; })); qi = 0; qres = []; qStarted = Date.now(); lastResult = null;
+    try { HC() && HC().setName(kidName()); HC() && HC().taskStart(); } catch (e) {}
+    qShow();
+  }
+  function qShow() {
+    stopClip();
+    if (qi >= order.length) return qEnd();
+    var q = D.quiz[order[qi]], tries = 0, picked = [];
+    var bar = '<div class="ol-qbar" aria-hidden="true">' + order.map(function (_, k) { return '<i class="' + (k < qi ? (qres[k] ? 'ok' : 'no') : k === qi ? 'cur' : '') + '"></i>'; }).join('') + '</div>';
+    qbox.innerHTML = bar + '<div class="ol-count">سؤال ' + FA(qi + 1) + ' از ' + FA(order.length) + '</div><div class="ol-q" id="olQText" tabindex="-1">' + esc(q[0]) + '</div><div class="ol-opts" role="group" aria-labelledby="olQText"></div><div class="ol-msg" id="olQMsg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn" id="olQNext" hidden>سؤال بعد ←</button></div>';
+    var bx = $('.ol-opts', qbox), done = false;
+    shuffle(q[1].map(function (o, k) { return [o, k === 0]; })).forEach(function (o) {
+      var b = el('button', 'ol-opt', bx); b.type = 'button'; b.textContent = o[0];
+      b.onclick = function () {
+        if (done || b.classList.contains('no')) return;
+        picked.push(o[0]);
+        if (o[1]) {
+          done = true; b.classList.add('ok'); qres[qi] = tries === 0;
+          $('#olQMsg').textContent = 'آفرین! درست گفتی.'; $('#olQMsg').className = 'ol-msg ok'; fb(true);
+          report({ stage: 'آزمون پایانی', questionId: 'quiz:' + (order[qi] + 1), questionNum: qi + 1, questionText: q[0], studentAnswer: picked.join(' ← '), correctAnswer: q[1][0], isCorrect: tries === 0, attempts: tries + 1 });
+          try { HC() && HC().answer(tries === 0); } catch (e) {}
+          var nx = $('#olQNext'); nx.hidden = false; nx.focus();
+        } else { tries++; b.classList.add('no'); $('#olQMsg').textContent = 'نه، دوباره فکر کن.'; $('#olQMsg').className = 'ol-msg no'; fb(false); }
+      };
+    });
+    $('#olQNext').onclick = function () { qi++; qShow(); var qt = $('#olQText'); if (qt) qt.focus({ preventScroll: true }); };
+  }
+  function starsOf(n, tot) { var r = n / tot; return r >= .9 ? 3 : r >= .7 ? 2 : 1; }
+  function qEnd() {
+    var n = qres.filter(Boolean).length, tot = order.length, stars = starsOf(n, tot);
+    var prev = rec.quiz || { best: 0, tot: tot, tries: 0 };
+    rec.quiz = { best: Math.max(prev.best || 0, n), tot: tot, last: n, tries: (prev.tries || 0) + 1, date: Date.now(), name: kidName() };
+    if (n >= (prev.best || 0)) rec.quiz.res = qres.slice();
+    persist();
+    lastResult = { n: n, tot: tot };
+    reportStage({ stage: 'آزمون پایانی: ' + D.title, stageId: 'quiz', solved: n, total: tot, stars: stars, durationSec: (Date.now() - qStarted) / 1000, startedAt: qStarted });
+    var msg = n === tot ? 'عالی! همه را با تلاش اول درست جواب دادی.' : n >= tot * .7 ? 'خیلی خوب بود! یک بار دیگر بخش‌هایی را که اشتباه کردی در فیلم ببین.' : 'خوب تلاش کردی! فیلم درس را دوباره ببین و باز امتحان کن.';
+    qbox.innerHTML = '<div class="ol-end"><div class="big">' + FA(n) + ' از ' + FA(tot) + '</div><div style="font-size:34px;color:#e3a008" aria-label="' + FA(stars) + ' ستاره">' + '★★★'.slice(0, stars) + '<span style="color:#d6dbe6">' + '★★★'.slice(0, 3 - stars) + '</span></div>' +
+      '<p class="ol-p" style="font-size:18px;font-weight:800;color:var(--ink)">' + msg + '</p><p class="ol-count">نتیجه برای آموزگار فرستاده شد. گواهی‌نامه‌ات این پایین است؛ می‌توانی آن را چاپ کنی یا PDF بگیری.</p>' +
+      '<div class="ol-row no-print" style="justify-content:center"><button type="button" class="ol-btn green" id="olPrint">🖨️ چاپ / ذخیرهٔ PDF گواهی‌نامه</button><button type="button" class="ol-btn ghost" id="olQAgain">دوباره امتحان کن</button></div></div>' +
+      '<div class="ol-certwrap" id="olQCertBox"></div>';
+    $('#olQAgain').onclick = function () { HakimEndSongStop(); lastResult = null; qIntro(); };
+    $('#olPrint').onclick = printCert;
+    renderCert($('#olQCertBox'), true);
+    try { HC() && HC().finish(n === tot ? 'همه را درست جواب دادی! تو یک دانشمند کوچک هستی.' : 'آزمون تمام شد! آفرین به تلاشت.'); } catch (e) {}
+    try { if (G.HakimEndSong) G.HakimEndSong.play('end', { delay: 900 }); } catch (e) {}
+  }
+  function HakimEndSongStop() { try { G.HakimEndSong && G.HakimEndSong.stop(); } catch (e) {} }
+  function printCert() { if (G.HakimCert) G.HakimCert.print(); else G.print(); }
+
+  /* ═════════════════════════ گواهی‌نامه ═════════════════════════ */
+  function renderCert(host, inline) {
+    var q = rec.quiz;
+    if (!inline) {
+      host.innerHTML = q ? '<div class="ol-row no-print" style="justify-content:space-between;margin-bottom:12px"><button type="button" class="ol-btn ghost" id="olCertBack">🎬 بازگشت به درس</button><button type="button" class="ol-btn green" id="olCertPrint">🖨️ چاپ استاندارد A4 / ذخیرهٔ PDF</button></div><div id="olCertMount"></div>'
+        : '<div class="ol-card ol-qin"><div class="ic" aria-hidden="true">📜</div><div class="ol-h">گواهی‌نامه هنوز آماده نیست</div><p class="ol-p">اول آزمون پایانی این درس را بده؛ بعد گواهی‌نامه‌ات این‌جا ساخته می‌شود.</p><button type="button" class="ol-btn yel" id="olCertQuiz">برو به آزمون ←</button></div>';
+      if (!q) { $('#olCertQuiz').onclick = function () { openTab('quiz'); }; return; }
+      $('#olCertBack').onclick = function () { openTab('lesson'); };
+      $('#olCertPrint').onclick = printCert;
+      host = $('#olCertMount');
+    }
+    if (!G.HakimCert || !q) return;
+    var seen = D.scenes.filter(function (s) { return rec.seen[s.id]; }).length, gs = LS.games || [];
+    var gDone = gs.filter(function (g) { return rec.games[g.id]; }).length, gStars = gs.reduce(function (a, g) { return a + (rec.games[g.id] || 0); }, 0);
+    var full = q.best === q.tot;
+    var name = q.name || kidName();
+    G.HakimCert.mount(host, {
+      world: 'مدرسهٔ علوم', program: 'مدرسهٔ علوم پنجم — حکیمستان',
+      subtitle: 'علوم پنجم · درس ' + FA(D.n) + ': ' + D.title,
+      name: name, grade: 'پایهٔ پنجم دبستان',
+      number: 'HK-OL' + FA(D.nn) + '-' + FA(q.best) + FA(q.tot),
+      course: 'برنامهٔ تعاملی «درس ' + FA(D.n) + ': ' + D.title + '» — علوم تجربی پنجم، صفحه‌های ' + D.pages + ' کتاب',
+      achievement: (full ? 'به همهٔ ' + FA(q.tot) + ' سؤال آزمون پایانی با تلاش اول پاسخ درست داده' : 'در آزمون پایانی به ' + FA(q.best) + ' سؤال از ' + FA(q.tot) + ' سؤال با تلاش اول پاسخ درست داده') + ' و ' + D.summary + ' را آموخته',
+      stats: [
+        { icon: '🏆', value: FA(q.best) + ' / ' + FA(q.tot), label: 'آزمون پایانی' },
+        { icon: '🎬', value: FA(seen) + ' / ' + FA(D.scenes.length), label: 'بخش فیلم درس' },
+        { icon: '🎮', value: FA(gDone) + ' / ' + FA(gs.length), label: 'بازی و آزمایش' },
+        { icon: '⭐', value: FA(gStars) + ' / ' + FA(gs.length * 3), label: 'ستارهٔ بازی‌ها' }
+      ],
+      skillsTitle: 'کارنامهٔ بخش‌های درس',
+      skills: D.scenes.map(function (s) { return { title: s.name, sub: 'صفحهٔ ' + s.page + ' کتاب', done: !!rec.seen[s.id] }; })
+        .concat(gs.map(function (g) { return { title: g.title, sub: rec.games[g.id] ? FA(rec.games[g.id]) + ' ستاره' : 'هنوز بازی نشده', done: !!rec.games[g.id] }; })),
+      quote: full ? 'مثل یک دانشمند فکر کن: بپرس، پیش‌بینی کن، آزمایش کن و نتیجه بگیر. آفرین!' : 'هر بار که دوباره امتحان کنی، دانشمندتر می‌شوی!',
+      seal: { label: 'مدرسهٔ علوم', sub: full ? 'مهر دانشمند کوچک' : 'مهر پیشرفت' },
+      accent: '#2b59c3', accent2: '#12a37a'
+    });
+  }
+
+  /* ═════════════════════════ نوار بالا ═════════════════════════ */
+  function initTop() {
+    var cb = $('#certNavBtn'); if (cb) cb.onclick = function () { openTab('cert'); };
+    var sb = $('#soundBtn');
+    var paint = function () { sb.textContent = sfxOn ? '🔊 صدای بازی: روشن' : '🔇 صدای بازی: خاموش'; sb.setAttribute('aria-pressed', String(sfxOn)); };
+    if (sb) { paint(); sb.onclick = function () { sfxOn = !sfxOn; try { localStorage.setItem('hakim.oloom5.sfx', sfxOn ? '1' : '0'); } catch (e) {} paint(); }; }
+    var hb = $('#helpBtn'), hd = $('#helpDialog');
+    if (hb && hd) { hb.onclick = function () { if (hd.showModal) hd.showModal(); }; $('#closeHelpBtn').onclick = function () { hd.close(); }; }
+  }
+
+  G.OLOOM = { data: function (d) { D = d; }, lesson: function (l) { LS = l; }, start: start, kit: KIT, KEY: KEY,
+    _state: function () { return { D: D, rec: rec, cur: cur, t: t, playing: playing }; }, _go: function (i, tt) { go(i, tt); }, _open: openTab };
+})(window);
