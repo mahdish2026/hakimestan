@@ -80,26 +80,57 @@ for (const n of built) {
   assert.ok(html.includes(`OLOOM.start({ gameId: 'oloom5-d${nn}' })`), 'game id for the teacher panel');
   assert.ok(html.includes('<a class="top-link" href="../oloom.html">← مدرسهٔ علوم</a>'), 'links back to the school');
   assert.ok(html.includes('طراحی و توسعه: مهدی شریفیان'), 'credit');
-  assert.doesNotMatch(html, /بسم الله|بسم‌الله|شناسه/, 'no Bismillah / ID card in science-school lessons');
   // data.js: صحنه‌ها با متن کامل، صدای هر صحنه، پاسخ‌ها و آزمون
   let D = null;
   vm.runInNewContext(read(`games/oloom5/d${nn}/data.js`), { OLOOM: { data: (d) => { D = d; } } });
   assert.equal(D.n, n);
   assert.equal(D.title.replace(/\s/g, ''), TITLES[n - 1].replace(/\s/g, ''), 'lesson title');
-  assert.equal(D.scenes.length, D.timeline.scenes.length);
-  D.scenes.forEach((s, i) => {
-    const t = D.timeline.scenes[i];
-    assert.equal(t.id, s.id);
-    assert.equal(t.cues.length, s.text.length, `${s.id}: one cue per sentence`);
-    assert.ok(exists(`games/oloom5/d${nn}/a/${s.id}.mp3`), `${s.id}.mp3 (صدای حکیم)`);
-    assert.ok(t.dur > t.adur && t.adur > 5);
-  });
+  assert.ok(D.timeline, 'every lesson plays start to end like a film (▶)');
+  {
+    // فیلم درس: اول بسم‌الله با تلاوت عفاسی و شناسهٔ درس (مثل برنامهٔ صفحهٔ ۳۹ و ۴۰)، بعد صحنه‌ها با متن کامل و صدای حکیم
+    assert.equal(D.scenes.length, D.timeline.scenes.length);
+    const s0 = D.timeline.scenes[0];
+    assert.equal(D.scenes[0].id, 's0', 'Bismillah + ID card first');
+    assert.equal(s0.src, 'quran5-bagh/audio/afasy/L01-0.mp3', 'Bismillah recited by Mishary Alafasy');
+    assert.ok(exists('games/' + s0.src) && s0.bism > s0.adur && s0.dur >= s0.bism + 8, 'Bismillah, then the ID card');
+    assert.ok(D.intro && D.intro.icon, 'lesson ID card data');
+    D.scenes.forEach((s, i) => {
+      const t = D.timeline.scenes[i];
+      assert.equal(t.id, s.id);
+      if (i === 0) return;
+      assert.doesNotMatch(s.text.join(' '), /تجربی/, 'Hakim TTS mispronounces «تجربی» — keep it out of the narration');
+      assert.equal(t.cues.length, s.text.length, `${s.id}: one cue per sentence`);
+      assert.ok(exists(`games/oloom5/d${nn}/a/${s.id}.mp3`), `${s.id}.mp3 (صدای حکیم)`);
+      assert.ok(t.dur > t.adur && t.adur > 5);
+      if (s.vis) {
+        assert.equal(s.vis.length, s.text.length, `${s.id}: one picture/card per sentence`);
+        for (const v of s.vis) for (const f of [].concat((v && (v.img || v.imgs)) || [])) assert.ok(exists(`games/oloom5/d${nn}/img/${f}`), 'image ' + f);
+      }
+    });
+  }
+  if (D.book) {
+    // صفحه‌های کتاب (زبانهٔ جدا): هر صفحهٔ کتاب یک بخش، همهٔ تصویرها موجود، هر پرسش با پاسخ
+    const want = D.pages.replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).match(/\d+/g).map(Number);
+    assert.equal(D.book.length, want[1] - want[0] + 1, 'one section per book page');
+    const walk = (b, f) => { f(b); for (const k of ['x', 'after']) for (const c of b[k] || []) if (typeof c === 'object') walk(c, f); };
+    let qs = 0;
+    D.book.forEach((s, i) => {
+      assert.equal(s.page.replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)), String(want[0] + i), 'pages in order');
+      assert.ok(s.blocks.length >= 1);
+      s.blocks.forEach((b) => walk(b, (x) => {
+        for (const f of [].concat(x.f || [], x.mat || [])) assert.ok(exists(`games/oloom5/d${nn}/img/${f}`), 'image ' + f);
+        if (x.t === 'q') { qs++; assert.ok(x.a && x.a.length > 10, 'answer for: ' + x.x); }
+      }));
+    });
+    assert.ok(qs >= D.answers.length, 'every book question has a «پاسخ حکیم» in its page');
+  }
   assert.ok(D.answers.length >= 5, 'book questions answered');
   assert.ok(D.quiz.length >= 10, 'final quiz');
   for (const q of D.quiz) assert.ok(q[1].length >= 2 && new Set(q[1]).size === q[1].length, 'distinct options: ' + q[0]);
   // lesson.js: هر صحنه یک رسم‌کننده دارد، تصاویر وجود دارند
   const L = read(`games/oloom5/d${nn}/lesson.js`);
-  for (const s of D.scenes) assert.ok(L.includes(`SC.${s.id} = function`), `lesson.js draws ${s.id}`);
+  for (const s of D.scenes) if (s.id !== 's0' && !s.vis) assert.ok(L.includes(`SC.${s.id} = function`), `lesson.js draws ${s.id}`);
+  for (const m of L.matchAll(/G\.img\('([^']+)'\)/g)) assert.ok(exists(`games/oloom5/d${nn}/img/${m[1]}`), 'image ' + m[1]);
   for (const m of L.matchAll(/K\.A\('([^']+)'\)/g)) assert.ok(exists(`games/oloom5/d${nn}/img/${m[1]}`), 'image ' + m[1]);
 }
 assert.ok(exists('games/oloom5/audio/ok.mp3') && exists('games/oloom5/audio/no.mp3'));

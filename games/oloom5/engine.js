@@ -95,7 +95,10 @@
 
   /* ───────────── صدا ───────────── */
   var BASE = 'oloom5/', cache = {}, clip = null, sfxOn = true;
-  function audioUrl(id) { return BASE + 'd' + D.nn + '/a/' + id + '.mp3'; }
+  function audioUrl(id) {
+    var tl = (D.timeline && D.timeline.scenes || []).filter(function (x) { return x.id === id; })[0];
+    return tl && tl.src ? tl.src : BASE + 'd' + D.nn + '/a/' + id + '.mp3';   /* src: صدای مشترک (مثل بسم‌الله با تلاوت عفاسی) */
+  }
   function getA(url) { if (!cache[url]) { cache[url] = new Audio(url); cache[url].preload = 'auto'; } return cache[url]; }
   function stopClip() { if (clip) { try { clip.pause(); } catch (e) {} clip = null; } }
   function fb(ok) {
@@ -112,21 +115,22 @@
     store = loadAll(); store.lessons = store.lessons || {};
     rec = store.lessons[D.n] || {}; rec.seen = rec.seen || {}; rec.games = rec.games || {};
     try { sfxOn = localStorage.getItem('hakim.oloom5.sfx') !== '0'; } catch (e) {}
+    BOOK = !D.timeline;
     buildShell();
-    initPlayer();
+    if (BOOK) initBook(); else { initPlayer(); if (D.book) initBook(); }
     initGames();
     initAnswers();
     initQuiz();
     initTop();
-    try { HC() && HC().mount({ gameId: GAME_ID, name: kidName(), intro: 'سلام! من حکیمم. اول فیلم درس را ببین؛ سر هر پرسش صبر می‌کنم تا فکر کنی. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' }); } catch (e) {}
+    try { HC() && HC().mount({ gameId: GAME_ID, name: kidName(), intro: BOOK ? 'سلام! من حکیمم. درس را صفحه به صفحه، مثل کتاب، بخوان و سر هر پرسش اول خودت فکر کن. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' : 'سلام! من حکیمم. اول فیلم درس را ببین؛ سر هر پرسش صبر می‌کنم تا فکر کنی. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' }); } catch (e) {}
     persist();
   }
 
-  var TABS = [];
+  var TABS = [], BOOK = false;
   function buildShell() {
     var main = $('#main');
     var games = LS.games || [];
-    TABS = [{ id: 'lesson', label: '🎬 فیلم درس' }].concat(games.map(function (g) { return { id: 'g-' + g.id, label: g.tab, game: g }; }),
+    TABS = [{ id: 'lesson', label: BOOK ? '📖 درس صفحه به صفحه' : '🎬 فیلم درس' }].concat(!BOOK && D.book ? [{ id: 'book', label: '📖 صفحه‌های کتاب' }] : []).concat(games.map(function (g) { return { id: 'g-' + g.id, label: g.tab, game: g }; }),
       [{ id: 'ans', label: '✍ پاسخ‌ها' }, { id: 'quiz', label: '🏆 آزمون پایانی', cls: 'qt' }, { id: 'cert', label: '📜 گواهی‌نامه', hidden: true }]);
     var tabs = '<nav class="ol-tabs" role="tablist" aria-label="بخش‌های درس">' + TABS.filter(function (t) { return !t.hidden; }).map(function (t, i) {
       return '<button type="button" role="tab" id="tab-' + t.id + '" aria-controls="p-' + t.id + '" aria-selected="' + (i === 0) + '" data-p="' + t.id + '"' + (t.cls ? ' class="' + t.cls + '"' : '') + '>' + FA(i + 1) + '. ' + t.label + (t.game ? ' <span class="st" aria-hidden="true"></span>' : '') + '</button>';
@@ -140,7 +144,7 @@
     $$('.ol-tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x.dataset.p === id)); });
     $$('.ol-pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + id); });
     stopClip();
-    if (id !== 'lesson') lessonPause(); else fit();
+    if (id !== 'lesson') lessonPause(); else if (!BOOK) fit();
     if (id === 'cert') renderCert($('#p-cert'));
     var tb = $('#tab-' + id); if (tb && tb.scrollIntoView) try { tb.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
     G.scrollTo(0, 0);
@@ -166,7 +170,7 @@
       '<div class="ol-prog" id="olBar" role="slider" tabindex="0" aria-label="جای پخش فیلم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>' +
       '<span class="ol-time" id="olTime"></span></div>' +
       '<div class="ol-wait" id="olWait" role="status"><span>⏸ وقت فکر کردن! <b id="olWaitQ"></b> جوابت را بگو، بعد ادامه بده.</span><button type="button" class="ol-btn green" id="olGo">ادامه ←</button></div>' +
-      '<div class="ol-sw" style="margin-top:8px"><button type="button" id="olStop" aria-pressed="true">⏸ سر هر پرسش صبر کن</button><button type="button" id="olSubBtn" aria-pressed="true">💬 زیرنویس</button></div>' +
+      '<div class="ol-sw" style="margin-top:8px"><button type="button" id="olStop" aria-pressed="true">⏸ سر هر پرسش صبر کن</button><button type="button" id="olSubBtn" aria-pressed="true">💬 زیرنویس</button><button type="button" id="olFull" aria-pressed="false">⛶ تمام‌صفحه (برای ضبط فیلم)</button></div>' +
       '<div class="ol-scenes" id="olScenes"></div>';
     TL = D.timeline; NSC = D.scenes.length;
     var t0 = 0; TL.scenes.forEach(function (s) { s.start = t0; t0 += s.dur; });
@@ -187,6 +191,12 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); seekFrac((g + 5) / tot); } else if (e.key === 'ArrowRight') { e.preventDefault(); seekFrac((g - 5) / tot); }
     };
     $('#olStop').onclick = function () { stopAtQ = !stopAtQ; this.setAttribute('aria-pressed', String(stopAtQ)); };
+    $('#olFull').onclick = function () {
+      var h = $('#olHolder'); if (!h) return;
+      if (document.fullscreenElement) { document.exitFullscreen && document.exitFullscreen(); return; }
+      try { var pr = h.requestFullscreen ? h.requestFullscreen() : (h.webkitRequestFullscreen && h.webkitRequestFullscreen()); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    };
+    document.addEventListener('fullscreenchange', function () { var on = document.fullscreenElement === $('#olHolder'); $('#olHolder').classList.toggle('fs', on); $('#olFull').setAttribute('aria-pressed', String(on)); fit(); });
     $('#olSubBtn').onclick = function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', String(on)); $('#olSub').hidden = !on; };
     $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.go); }); });
     G.addEventListener('resize', fit); fit();
@@ -207,6 +217,7 @@
     var holder = $('#olHolder'); if (!holder || !holder.parentNode.clientWidth) return;
     var w = holder.parentNode.clientWidth, k = Math.min(w, 1176, (G.innerHeight - 200) * 16 / 9) / W;
     k = Math.max(k, Math.min(w, 1176) / W * .62);
+    if (holder.classList.contains('fs')) k = Math.min(G.innerWidth / W, G.innerHeight / H);
     $('#olStage').style.transform = 'scale(' + k + ')'; holder.style.width = W * k + 'px'; holder.style.height = H * k + 'px';
   }
   function sc() { return TL.scenes[cur]; }
@@ -229,8 +240,8 @@
     rec.seen[id] = 1; persist();
     var n = D.scenes.filter(function (s) { return rec.seen[s.id]; }).length;
     if (n === NSC) {
-      reportStage({ stage: 'فیلم درس: ' + D.title, stageId: 'film', solved: n, total: NSC, stars: 3, durationSec: total() });
-      try { HC() && HC().stageDone('فیلم درس', true); } catch (e) {}
+      reportStage({ stage: (BOOK ? 'خواندن درس: ' : 'فیلم درس: ') + D.title, stageId: BOOK ? 'book' : 'film', solved: n, total: NSC, stars: 3, durationSec: BOOK ? (Date.now() - bookT0) / 1000 : total() });
+      try { HC() && HC().stageDone(BOOK ? 'خواندن همهٔ صفحه‌های درس' : 'فیلم درس', true); } catch (e) {}
     }
   }
   function curSentence() {
@@ -277,16 +288,156 @@
     stage.header = box(root, 'hdr', 0, 0, W, 64, '<span class="hn"></span><span class="hp"></span><span class="hb">علوم پنجم · درس ' + FA(D.n) + ' · ' + esc(D.title) + '</span>');
     D.scenes.forEach(function (s) {
       var st = box(root, 'scene', 0, 0, W, H, ''); st.style.display = 'none';
-      var mk = LS.scenes[s.id];
+      var mk = LS.scenes[s.id] || (s.id === 's0' ? introScene(s) : s.vis ? autoScene(s) : null);
       stage.scenes.push({ el: st, draw: mk ? mk(st, KIT) : function () {} });
     });
     stage.overlay = box(root, 'pause', 300, 632, 680, 76, '<svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" class="pr0"/><circle cx="27" cy="27" r="23" class="pr1"/><text x="27" y="36">؟</text></svg><div><b>فکر کن…</b><span class="pq"></span></div>');
+  }
+
+  /* ───── آغاز هر فیلم (صحنهٔ s0): «بسم الله الرحمن الرحیم» با خط و قاب ویژهٔ هر درس، سپس شناسهٔ درس ───── */
+  var BSM = [
+    { f: 'olAmiri', c1: '#0f4c81', c2: '#d4a017', bg: ['#fffaf0', '#f3e7c9'], frame: 'arch', anim: 'write' },
+    { f: 'olNastaliq', c1: '#1d5e3a', c2: '#c8962e', bg: ['#f4fbf6', '#dcefe2'], frame: 'shamse', anim: 'words' },
+    { f: 'olRuqaa', c1: '#5b2a86', c2: '#e0a526', bg: ['#fbf7ff', '#eadcf7'], frame: 'corners', anim: 'glow' },
+    { f: 'olScheherazade', c1: '#7a2e1d', c2: '#d9a441', bg: ['#fff8f1', '#f6e0c8'], frame: 'tile', anim: 'blur' },
+    { f: 'olMirza', c1: '#0e6b78', c2: '#e2b13c', bg: ['#f1fbfc', '#d3eef1'], frame: 'arch', anim: 'words' },
+    { f: 'olNotoNastaliq', c1: '#8a1c3b', c2: '#cf9b2e', bg: ['#fff5f8', '#f7dbe3'], frame: 'shamse', anim: 'write' },
+    { f: 'olAmiri', c1: '#284b9c', c2: '#e2a93b', bg: ['#f5f8ff', '#dde6fb'], frame: 'tile', anim: 'glow' },
+    { f: 'olRuqaa', c1: '#2f6b2a', c2: '#d8a12c', bg: ['#f7fcf3', '#e0f0d4'], frame: 'corners', anim: 'blur' },
+    { f: 'olNastaliq', c1: '#6b3a12', c2: '#c9962f', bg: ['#fffaf3', '#f2e2c9'], frame: 'arch', anim: 'glow' },
+    { f: 'olScheherazade', c1: '#174f5f', c2: '#d6a33a', bg: ['#f2fafc', '#d6ebf1'], frame: 'shamse', anim: 'words' },
+    { f: 'olMirza', c1: '#4a2a7a', c2: '#e3b03e', bg: ['#f8f5ff', '#e3dbf6'], frame: 'tile', anim: 'write' },
+    { f: 'olNotoNastaliq', c1: '#0f5a46', c2: '#d4a53b', bg: ['#f2fbf7', '#d5eee4'], frame: 'corners', anim: 'blur' }
+  ];
+  function frameSvg(kind, c1, c2) {
+    var g = '';
+    if (kind === 'arch') g = '<path d="M140 640 V300 Q140 110 640 70 Q1140 110 1140 300 V640 Z" fill="none" stroke="' + c2 + '" stroke-width="10"/><path d="M170 640 V310 Q170 140 640 102 Q1110 140 1110 310 V640" fill="none" stroke="' + c1 + '" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>';
+    else if (kind === 'shamse') { g = '<g transform="translate(640 360)">'; for (var i = 0; i < 24; i++) g += '<path d="M0 -330 L18 -300 L0 -270 L-18 -300 Z" fill="' + (i % 2 ? c1 : c2) + '" opacity=".75" transform="rotate(' + (i * 15) + ')"/>'; g += '<circle r="262" fill="none" stroke="' + c2 + '" stroke-width="6"/><circle r="250" fill="none" stroke="' + c1 + '" stroke-width="2"/></g>'; }
+    else if (kind === 'corners') { [[90, 90, 0], [1190, 90, 90], [1190, 630, 180], [90, 630, 270]].forEach(function (p) { g += '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')"><path d="M0 120 Q0 0 120 0" fill="none" stroke="' + c2 + '" stroke-width="10"/><path d="M26 120 Q26 26 120 26" fill="none" stroke="' + c1 + '" stroke-width="3"/><circle cx="34" cy="34" r="12" fill="' + c2 + '"/></g>'; }); g += '<rect x="70" y="70" width="1140" height="580" rx="40" fill="none" stroke="' + c1 + '" stroke-width="2" opacity=".5"/>'; }
+    else { g = '<rect x="60" y="60" width="1160" height="600" rx="30" fill="none" stroke="' + c2 + '" stroke-width="12"/><rect x="84" y="84" width="1112" height="552" rx="20" fill="none" stroke="' + c1 + '" stroke-width="3"/>'; for (var j = 0; j < 22; j++) g += '<path d="M' + (120 + j * 50) + ' 60 l12 -14 l12 14 l-12 14 Z" fill="' + c1 + '"/><path d="M' + (120 + j * 50) + ' 660 l12 -14 l12 14 l-12 14 Z" fill="' + c1 + '"/>'; }
+    return '<svg width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">' + g + '</svg>';
+  }
+  /* شناسهٔ درس — همان شناسهٔ برنامهٔ صفحهٔ ۳۹ و ۴۰ */
+  var IDINFO = { teacher: 'مهدی شریفیان', grade: 'پنجم دبستان', school: 'دبستان حکمت', place: 'استان گلستان، شهرستان گنبدکاووس', placeShort: 'گلستان — گنبدکاووس', year: '۱۴۰۵–۱۴۰۶' };
+  var IDIC = {
+    teacher: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
+    grade: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+    school: '<path d="M3 21V10l9-6 9 6v11z"/><path d="M9 21v-6h6v6"/>',
+    place: '<path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+    year: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    pages: '<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/>'
+  };
+  /* صحنهٔ s0: تلاوت «بسم الله الرحمن الرحیم» (استاد مشاری العفاسی) با خط و قاب ویژهٔ هر درس، سپس شناسهٔ درس (بی‌صدا)
+     tm.bism = پایان بخش بسم‌الله (ثانیه)؛ از آن‌جا تا پایان صحنه، شناسه */
+  function introScene(meta) {
+    return function (st, K) {
+      var I = D.intro || {}, sty = BSM[((I.style == null ? D.n - 1 : I.style) % BSM.length + BSM.length) % BSM.length];
+      var bg = K.box(st, 'ol-bsmbg', 0, 0, W, H); bg.style.background = 'radial-gradient(900px 520px at 50% 45%, ' + sty.bg[0] + ', ' + sty.bg[1] + ')';
+      var fr = K.box(st, '', 0, 0, W, H, frameSvg(sty.frame, sty.c1, sty.c2));
+      var words = ['بِسْمِ', 'اللّٰهِ', 'الرَّحْمٰنِ', 'الرَّحِیمِ'];
+      var bs = K.box(st, 'ol-bsm', 140, 215, 1000, 220, '<div class="in">' + words.map(function (w) { return '<span>' + w + '</span>'; }).join(' ') + '</div>');
+      var inn = bs.firstChild, maxW = sty.frame === 'shamse' ? 470 : sty.frame === 'arch' ? 860 : 920, fitted = 0;
+      bs.style.fontFamily = sty.f + ', olAmiri, serif'; bs.style.color = sty.c1; bs.style.textShadow = '0 3px 0 ' + sty.c2 + '55';
+      var ws = Array.prototype.slice.call(bs.querySelectorAll('span'));
+      var sh = K.box(st, 'ol-bsmsh', 140, 215, 1000, 220);
+      var tr = K.box(st, 'ol-bsmf', 140, 450, 1000, null, 'به نام خداوند بخشندهٔ مهربان'); tr.style.color = sty.c1;
+      /* شناسه */
+      var card = K.box(st, 'ol-id', 110, 64, 1060, 592);
+      var top = K.el('div', 'idtop', card, '<span class="ids">' + IDINFO.school + '</span><span class="idp">' + IDINFO.place + '</span>');
+      top.style.background = 'linear-gradient(90deg,' + sty.c1 + ',' + sty.c1 + 'bb)';
+      var ttl = K.el('div', 'idttl', card, '<div class="s" style="color:' + sty.c1 + '">علوم تجربی پنجم</div><div class="l" style="border-color:' + sty.c2 + '">' + esc(I.icon ? I.icon + ' ' : '') + 'درس ' + FA(D.n) + ': ' + esc(D.title) + '</div>');
+      var grid = K.el('div', 'idgrid', card, '');
+      var pg = String(D.pages || ''), pages = (/تا/.test(pg) ? 'صفحه‌های ' : 'صفحهٔ ') + pg + ' کتاب';
+      var rows = [['teacher', 'آموزگار', IDINFO.teacher], ['grade', 'پایه', IDINFO.grade], ['pages', 'محتوا', pages],
+        ['school', 'آموزشگاه', IDINFO.school], ['place', 'استان / شهرستان', IDINFO.placeShort], ['year', 'سال تحصیلی', IDINFO.year]];
+      var items = rows.map(function (r) {
+        var e = K.el('div', 'iditem', grid, '<svg viewBox="0 0 24 24">' + IDIC[r[0]] + '</svg><div><small>' + r[1] + '</small><b>' + esc(r[2]) + '</b></div>');
+        e.querySelector('svg').style.background = sty.c1; return e;
+      });
+      return function (t, C, tm) {
+        tm = tm || {};
+        if (!fitted && inn.offsetWidth) { fitted = 1; var k = Math.min(1, maxW / inn.offsetWidth); inn.style.transform = 'scale(' + k.toFixed(3) + ')'; }   /* خط‌های پهن (نستعلیق) داخل قاب بمانند */
+        var a0 = tm.adur || 6, B = tm.bism || (TL.lead + a0 + 1.6), end = tm.dur || B + 9;
+        var out = 1 - ap(t, B - .9, .8);
+        show(bg, 1); show(fr, ap(t, .1, 1.2) * out, 0, .94);
+        var p = clamp((t - TL.lead) / (a0 * .85));
+        ws.forEach(function (w) { w.style.opacity = 1; w.style.transform = ''; });
+        bs.style.clipPath = ''; bs.style.filter = ''; bs.style.transform = '';
+        if (sty.anim === 'write') { bs.style.clipPath = 'inset(0 0 0 ' + ((1 - eio(p)) * 100).toFixed(1) + '%)'; bs.style.opacity = ((p > 0 ? 1 : 0) * out).toFixed(3); }
+        else if (sty.anim === 'words') { bs.style.opacity = out.toFixed(3); ws.forEach(function (w, i) { var q = ap(t, TL.lead + i * a0 * .85 / 4, .55); w.style.opacity = q.toFixed(3); w.style.transform = 'translateY(' + ((1 - q) * 30).toFixed(1) + 'px)'; }); }
+        else if (sty.anim === 'glow') { var g = ap(t, TL.lead - .3, 1.6); bs.style.opacity = (g * out).toFixed(3); bs.style.transform = 'scale(' + lerp(.86, 1, g).toFixed(3) + ')'; bs.style.textShadow = '0 0 ' + (30 * (1 - g) + 8).toFixed(0) + 'px ' + sty.c2 + ', 0 3px 0 ' + sty.c2 + '55'; }
+        else { var b = ap(t, TL.lead - .3, 1.5); bs.style.opacity = (b * out).toFixed(3); bs.style.filter = 'blur(' + (12 * (1 - b)).toFixed(1) + 'px)'; }
+        show(tr, ap(t, TL.lead + a0 * .6, .8) * out, 14);
+        var sx = clamp((t - TL.lead - a0 * .85) / 1.2); sh.style.opacity = (sx > 0 && sx < 1 ? .9 : 0) * out; sh.style.background = 'linear-gradient(100deg, transparent ' + (sx * 120 - 30).toFixed(0) + '%, rgba(255,255,255,.7) ' + (sx * 120 - 15).toFixed(0) + '%, transparent ' + (sx * 120).toFixed(0) + '%)';
+        /* شناسه — مثل صفحهٔ ۳۹ و ۴۰ */
+        var u = t - B, cout = 1 - ap(t, end - .7, .6);
+        show(card, ap(u, .05, .6) * cout, 30, .97);
+        show(top, ap(u, .3, .5)); show(ttl, ap(u, .55, .6), 16);
+        items.forEach(function (e, k) { show(e, ap(u, 1.1 + k * .28, .5), 18); });
+      };
+    };
+  }
+
+  /* ───── صحنهٔ خودکار: برای هر جمله یک تصویر/کارت (vis) که با صدای حکیم می‌آید؛ نکته‌های کلیدی در ستون کنار ─────
+     vis[k] (برای جملهٔ k؛ اگر نباشد تصویر قبلی می‌ماند): {img} | {imgs:[…]} | {big:'متن', em:'🧪', sub} | {cmp:[[عنوان, [موارد]], [عنوان, [موارد]]]}
+     و اختیاری: pt:'نکتهٔ کلیدی' (به ستون نکته‌ها اضافه می‌شود)، cap:'زیرنویس تصویر'، tone:'ok|warn|blue' */
+  function autoScene(meta) {
+    return function (st, K) {
+      var vis = meta.vis || [], layers = [], pts = [];
+      var panel = K.box(st, 'ol-mp', 36, 86, 760, 528);
+      var side = K.box(st, 'ol-side', 820, 86, 424, 528, '<div class="sh">' + esc(meta.name) + '</div><ul></ul>');
+      var ul = side.querySelector('ul');
+      vis.forEach(function (v, k) {
+        if (!v) return;
+        if (v.img || v.imgs || v.big || v.cmp) {
+          var L = K.el('div', 'ol-ly', panel);
+          if (v.img) L.innerHTML = '<img src="' + K.A(v.img) + '" alt="">' + (v.cap ? '<div class="ly-cap">' + esc(v.cap) + '</div>' : '');
+          else if (v.imgs) { L.classList.add('g' + Math.min(4, v.imgs.length)); L.innerHTML = v.imgs.map(function (f, i) { return '<figure><img src="' + K.A(f) + '" alt="">' + ((v.caps || [])[i] ? '<figcaption>' + esc(v.caps[i]) + '</figcaption>' : '') + '</figure>'; }).join(''); }
+          else if (v.big) { L.classList.add('big', 'tone-' + (v.tone || 'blue')); L.innerHTML = (v.em ? '<div class="em">' + esc(v.em) + '</div>' : '') + '<div class="bt">' + esc(v.big) + '</div>' + (v.sub ? '<div class="bs">' + esc(v.sub) + '</div>' : ''); }
+          else { L.classList.add('cmp'); L.innerHTML = v.cmp.map(function (c, j) { return '<div class="col c' + j + '"><h4>' + esc(c[0]) + '</h4>' + c[1].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>'; }).join(''); }
+          layers.push({ k: k, el: L, items: Array.prototype.slice.call(L.querySelectorAll('.col span')), figs: Array.prototype.slice.call(L.querySelectorAll('figure')) });
+        }
+        if (v.pt) { var li = K.el('li', v.tone ? 'tone-' + v.tone : '', ul, esc(v.pt)); pts.push({ k: k, el: li }); }
+      });
+      return function (t, C) {
+        var curL = -1;
+        layers.forEach(function (L, i) { if (t >= C(L.k) - .25) curL = i; });
+        if (curL < 0 && layers.length) curL = 0;
+        layers.forEach(function (L, i) {
+          var tin = i === 0 ? 0 : C(L.k) - .25, a = i === curL ? ap(t, tin, .6) : (i === curL - 1 ? 1 - ap(t, C(layers[curL].k) - .25, .6) : 0);
+          L.el.style.opacity = a.toFixed(3); L.el.style.visibility = a > .001 ? 'visible' : 'hidden';
+          var next = i + 1 < layers.length ? C(layers[i + 1].k) : (C.end(99) < 1e8 ? C.end(99) : tin + 12);
+          if (next > 1e8) next = tin + 12;
+          var kb = clamp((t - tin) / Math.max(3, next - tin + 1));
+          if (L.el.classList.contains('cmp')) {
+            var n = L.items.length, span = Math.max(1.5, (next - tin) - 1);
+            L.items.forEach(function (x, j) { var q = ap(t, tin + .5 + j * span / Math.max(1, n), .4); x.style.opacity = q.toFixed(3); x.style.transform = 'scale(' + lerp(.8, 1, q).toFixed(3) + ')'; });
+            L.el.style.transform = '';
+          } else if (L.figs.length) {
+            L.figs.forEach(function (f, j) { var q = ap(t, tin + j * .35, .5); f.style.opacity = q.toFixed(3); f.style.transform = 'translateY(' + ((1 - q) * 18).toFixed(1) + 'px) scale(' + lerp(1, 1.04, kb).toFixed(3) + ')'; });
+          } else if (L.el.classList.contains('big')) {
+            L.el.style.transform = 'scale(' + lerp(.94, 1, ap(t, tin, .7)).toFixed(3) + ')';
+          } else {
+            var dir = (L.k % 2 ? 1 : -1);
+            L.el.style.transform = 'scale(' + lerp(1, 1.07, eio(kb)).toFixed(3) + ') translateX(' + (dir * 14 * eio(kb)).toFixed(1) + 'px)';
+          }
+        });
+        var shown = pts.filter(function (p) { return t >= C(p.k) - .1; }), keep = shown.slice(-6);
+        pts.forEach(function (p) {
+          var on = keep.indexOf(p) >= 0, a = on ? ap(t, C(p.k) - .1, .45) : 0;
+          p.el.style.display = on ? '' : 'none'; p.el.style.opacity = a.toFixed(3); p.el.style.transform = 'translateX(' + ((1 - a) * -24).toFixed(1) + 'px)';
+          p.el.classList.toggle('now', p === shown[shown.length - 1]);
+        });
+        show(panel, ap(t, 0, .5), 16); show(side, ap(t, .15, .5), 0, .97);
+      };
+    };
   }
   function stageDraw(i, tt, tm) {
     if (i !== stage.cur) { stage.scenes.forEach(function (s, k) { s.el.style.display = k === i ? 'block' : 'none'; }); stage.cur = i; }
     var meta = D.scenes[i];
     stage.header.querySelector('.hn').textContent = meta.name;
     stage.header.querySelector('.hp').textContent = 'صفحهٔ ' + meta.page + ' کتاب';
+    stage.header.style.visibility = meta.id === 's0' ? 'hidden' : 'visible';
     var cues = tm.cues || [], ends = tm.ends || [];
     var C = function (k, f) {
       if (k >= cues.length) return 1e9;
@@ -303,6 +454,76 @@
       ov.querySelector('.pr1').style.strokeDashoffset = (144.5 * (1 - f)).toFixed(1);
       show(ov, Math.min(ap(tt, pz.s, .3), 1 - ap(tt, pz.e - .15, .25)), 20);
     } else show(ov, 0);
+  }
+
+
+  /* ═════════════════════ درس صفحه به صفحه (درس‌های بدون فیلم) ═════════════════════
+     هر بخش = یک صفحهٔ کتاب: { id:'p7', name, page:'۷', blocks:[…] }
+     blocks: {t:'p',x} متن کتاب · {t:'h',x} تیتر · {t:'img',f,cap} · {t:'imgs',f:[…],cap:[…]}
+             {t:'box',k:'kav|fekr|faal|hoshdar|goft|jam',title,x:[…],steps:[…],mat:'img.jpg'}
+             {t:'q',x,a} پرسش با «پاسخ حکیم» · {t:'table',head:[…],rows:[[…]]} · {t:'game',id,x} */
+  var bookCur = 0, bookT0 = Date.now(), bookTimer = null, PG = [], BHOST = '#p-lesson';
+  var BOXK = { kav: ['🔎', 'کاوشگری'], fekr: ['💡', 'فکر کنید'], faal: ['✅', 'فعّالیت'], hoshdar: ['⚠️', 'هشدار'], goft: ['💬', 'گفت‌وگو'], jam: ['📚', 'جمع‌آوری اطّلاعات'] };
+  function A(f) { return BASE + 'd' + D.nn + '/img/' + f; }
+  function blockHtml(b, sid, k) {
+    var id = sid + '-' + k;
+    if (b.t === 'p') return '<p class="bk-p">' + esc(b.x) + '</p>';
+    if (b.t === 'h') return '<h3 class="bk-h">' + esc(b.x) + '</h3>';
+    if (b.t === 'img') return '<figure class="bk-fig' + (b.small ? ' sm' : '') + '"><img src="' + A(b.f) + '" alt="' + esc(b.cap || b.alt || '') + '" loading="lazy">' + (b.cap ? '<figcaption>' + esc(b.cap) + '</figcaption>' : '') + '</figure>';
+    if (b.t === 'imgs') return '<div class="bk-grid">' + b.f.map(function (f, i) { var c = (b.cap || [])[i] || ''; return '<figure class="bk-fig"><img src="' + A(f) + '" alt="' + esc(c || (b.alt || [])[i] || '') + '" loading="lazy">' + (c ? '<figcaption>' + esc(c) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div>';
+    if (b.t === 'q') return '<div class="bk-q"><div class="bk-qq">🤔 ' + esc(b.x) + '</div><button type="button" class="bk-reveal" aria-expanded="false" aria-controls="' + id + '">اول خودت فکر کن… بعد «پاسخ حکیم» را ببین</button><div class="bk-a" id="' + id + '" hidden>' + esc(b.a) + '</div></div>';
+    if (b.t === 'table') return '<div class="bk-tw"><table class="bk-table"><thead><tr>' + b.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      b.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (b.cap ? '<p class="bk-cap">' + esc(b.cap) + '</p>' : '');
+    if (b.t === 'game') return '<button type="button" class="bk-game" data-go="g-' + b.id + '">🎮 ' + esc(b.x) + ' ←</button>';
+    if (b.t === 'box') {
+      var kk = BOXK[b.k] || ['📌', ''];
+      var inner = (b.title ? '<div class="bk-bt">' + esc(b.title) + '</div>' : '') +
+        (b.mat ? '<figure class="bk-mat"><img src="' + A(b.mat) + '" alt="وسایل و موادّ لازم" loading="lazy"></figure>' : '') +
+        (b.x || []).map(function (x) { return typeof x === 'string' ? '<p class="bk-p">' + esc(x) + '</p>' : blockHtml(x, id, 'x' + (b.x.indexOf(x))); }).join('') +
+        (b.steps ? '<ol class="bk-steps">' + b.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +
+        (b.after || []).map(function (x, j) { return typeof x === 'string' ? '<p class="bk-p">' + esc(x) + '</p>' : blockHtml(x, id, 'a' + j); }).join('');
+      return '<section class="bk-box k-' + b.k + '"><div class="bk-tag"><span aria-hidden="true">' + kk[0] + '</span> ' + esc(kk[1]) + '</div><div class="bk-in">' + inner + '</div></section>';
+    }
+    return '';
+  }
+  function initBook() {
+    PG = BOOK ? D.scenes : D.book; BHOST = BOOK ? '#p-lesson' : '#p-book';
+    if (BOOK) NSC = PG.length;
+    var p = $(BHOST);
+    p.innerHTML = '<div class="ol-banner"><span>📖 ' + (BOOK ? 'درس را مثل کتاب، صفحه به صفحه بخوان. درس را قبلاً خوانده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b>.' : 'متن و تصویرهای کتاب، صفحه به صفحه؛ سر هر پرسش اول خودت فکر کن، بعد «پاسخ حکیم» را ببین.') + '</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>' +
+      '<nav class="bk-nav" id="bkNav" aria-label="صفحه‌های درس"></nav><article class="ol-card bk-page" id="bkPage" tabindex="-1" aria-live="polite"></article>' +
+      '<div class="ol-ctl bk-ctl"><button type="button" class="ol-btn ghost" id="bkPrev">→ صفحهٔ قبل</button><span class="ol-time" id="bkCount"></span><button type="button" class="ol-btn" id="bkNext">صفحهٔ بعد ←</button></div>';
+    var nav = $('#bkNav');
+    PG.forEach(function (s, i) {
+      var b = el('button', 'bk-pg', nav); b.type = 'button'; b.innerHTML = '<b>' + esc(s.page) + '</b><span>' + esc(s.name) + '</span>';
+      b.title = 'صفحهٔ ' + s.page + ': ' + s.name; b.onclick = function () { bookGo(i, true); };
+    });
+    $('#bkPrev').onclick = function () { bookGo(bookCur - 1, true); };
+    $('#bkNext').onclick = function () {
+      if (BOOK) markSeen(bookCur);
+      if (bookCur < PG.length - 1) bookGo(bookCur + 1, true);
+      else openTab((LS.games && LS.games.length) ? 'g-' + LS.games[0].id : 'ans');
+    };
+    $$('[data-go]', p).forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.go); }); });
+    var first = 0; if (BOOK) for (var i = 0; i < PG.length; i++) if (!rec.seen[PG[i].id]) { first = i; break; }
+    bookGo(first, false);
+  }
+  function bookGo(i, focus) {
+    bookCur = Math.max(0, Math.min(PG.length - 1, i));
+    var s = PG[bookCur], pg = $('#bkPage');
+    pg.innerHTML = '<header class="bk-head"><span class="bk-no">صفحهٔ ' + esc(s.page) + ' کتاب</span><h2>' + esc(s.name) + '</h2></header>' + s.blocks.map(function (b, k) { return blockHtml(b, s.id, k); }).join('');
+    $$('.bk-reveal', pg).forEach(function (b) {
+      b.onclick = function () { var a = document.getElementById(b.getAttribute('aria-controls')); a.hidden = false; b.setAttribute('aria-expanded', 'true'); b.remove(); fb(true); };
+    });
+    $$('[data-go]', pg).forEach(function (b) { b.onclick = function () { openTab(b.dataset.go); }; });
+    $$('.bk-pg', $('#bkNav')).forEach(function (b, k) { b.classList.toggle('on', k === bookCur); b.classList.toggle('seen', BOOK && !!rec.seen[PG[k].id]); if (k === bookCur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    $('#bkPrev').disabled = bookCur === 0;
+    $('#bkNext').textContent = bookCur < PG.length - 1 ? 'صفحهٔ بعد ←' : ((LS.games && LS.games.length) ? 'تمام شد؛ برو سراغ بازی‌ها ←' : 'تمام شد؛ برو سراغ پاسخ‌ها ←');
+    $('#bkCount').textContent = FA(bookCur + 1) + ' از ' + FA(PG.length);
+    var cb = $('#tab-lesson'); if (cb && focus) try { var nb = $('.bk-pg.on'); nb && nb.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    if (focus) { try { pg.focus({ preventScroll: true }); } catch (e) {} G.scrollTo({ top: Math.max(0, $('#bkNav').getBoundingClientRect().top + G.scrollY - 70), behavior: reduced() ? 'auto' : 'smooth' }); }
+    clearTimeout(bookTimer); var at = bookCur; if (!BOOK) return;
+    bookTimer = setTimeout(function () { if (at === bookCur && $('#p-lesson').classList.contains('on')) { markSeen(at); var b = $$('.bk-pg', $('#bkNav'))[at]; if (b) b.classList.add('seen'); } }, 8000);
   }
 
   /* ═════════════════════════ بازی‌ها ═════════════════════════ */
@@ -536,7 +757,7 @@
     persist();
     lastResult = { n: n, tot: tot };
     reportStage({ stage: 'آزمون پایانی: ' + D.title, stageId: 'quiz', solved: n, total: tot, stars: stars, durationSec: (Date.now() - qStarted) / 1000, startedAt: qStarted });
-    var msg = n === tot ? 'عالی! همه را با تلاش اول درست جواب دادی.' : n >= tot * .7 ? 'خیلی خوب بود! یک بار دیگر بخش‌هایی را که اشتباه کردی در فیلم ببین.' : 'خوب تلاش کردی! فیلم درس را دوباره ببین و باز امتحان کن.';
+    var msg = n === tot ? 'عالی! همه را با تلاش اول درست جواب دادی.' : n >= tot * .7 ? 'خیلی خوب بود! یک بار دیگر بخش‌هایی را که اشتباه کردی در ' + (BOOK ? 'درس بخوان.' : 'فیلم ببین.') : 'خوب تلاش کردی! ' + (BOOK ? 'صفحه‌های درس' : 'فیلم درس') + ' را دوباره ببین و باز امتحان کن.';
     qbox.innerHTML = '<div class="ol-end"><div class="big">' + FA(n) + ' از ' + FA(tot) + '</div><div style="font-size:34px;color:#e3a008" aria-label="' + FA(stars) + ' ستاره">' + '★★★'.slice(0, stars) + '<span style="color:#d6dbe6">' + '★★★'.slice(0, 3 - stars) + '</span></div>' +
       '<p class="ol-p" style="font-size:18px;font-weight:800;color:var(--ink)">' + msg + '</p><p class="ol-count">نتیجه برای آموزگار فرستاده شد. گواهی‌نامه‌ات این پایین است؛ می‌توانی آن را چاپ کنی یا PDF بگیری.</p>' +
       '<div class="ol-row no-print" style="justify-content:center"><button type="button" class="ol-btn green" id="olPrint">🖨️ چاپ / ذخیرهٔ PDF گواهی‌نامه</button><button type="button" class="ol-btn ghost" id="olQAgain">دوباره امتحان کن</button></div></div>' +
@@ -575,12 +796,12 @@
       achievement: (full ? 'به همهٔ ' + FA(q.tot) + ' سؤال آزمون پایانی با تلاش اول پاسخ درست داده' : 'در آزمون پایانی به ' + FA(q.best) + ' سؤال از ' + FA(q.tot) + ' سؤال با تلاش اول پاسخ درست داده') + ' و ' + D.summary + ' را آموخته',
       stats: [
         { icon: '🏆', value: FA(q.best) + ' / ' + FA(q.tot), label: 'آزمون پایانی' },
-        { icon: '🎬', value: FA(seen) + ' / ' + FA(D.scenes.length), label: 'بخش فیلم درس' },
+        { icon: BOOK ? '📖' : '🎬', value: FA(seen) + ' / ' + FA(D.scenes.length), label: BOOK ? 'صفحهٔ درس' : 'بخش فیلم درس' },
         { icon: '🎮', value: FA(gDone) + ' / ' + FA(gs.length), label: 'بازی و آزمایش' },
         { icon: '⭐', value: FA(gStars) + ' / ' + FA(gs.length * 3), label: 'ستارهٔ بازی‌ها' }
       ],
       skillsTitle: 'کارنامهٔ بخش‌های درس',
-      skills: D.scenes.map(function (s) { return { title: s.name, sub: 'صفحهٔ ' + s.page + ' کتاب', done: !!rec.seen[s.id] }; })
+      skills: D.scenes.filter(function (s) { return s.id !== 's0'; }).map(function (s) { return { title: s.name, sub: 'صفحهٔ ' + s.page + ' کتاب', done: !!rec.seen[s.id] }; })
         .concat(gs.map(function (g) { return { title: g.title, sub: rec.games[g.id] ? FA(rec.games[g.id]) + ' ستاره' : 'هنوز بازی نشده', done: !!rec.games[g.id] }; })),
       quote: full ? 'مثل یک دانشمند فکر کن: بپرس، پیش‌بینی کن، آزمایش کن و نتیجه بگیر. آفرین!' : 'هر بار که دوباره امتحان کنی، دانشمندتر می‌شوی!',
       seal: { label: 'مدرسهٔ علوم', sub: full ? 'مهر دانشمند کوچک' : 'مهر پیشرفت' },
@@ -599,5 +820,5 @@
   }
 
   G.OLOOM = { data: function (d) { D = d; }, lesson: function (l) { LS = l; }, start: start, kit: KIT, KEY: KEY,
-    _state: function () { return { D: D, rec: rec, cur: cur, t: t, playing: playing }; }, _go: function (i, tt) { go(i, tt); }, _open: openTab };
+    _state: function () { return { D: D, rec: rec, cur: cur, t: t, playing: playing }; }, _go: function (i, tt) { if (BOOK) bookGo(i, false); else go(i, tt); }, _open: openTab };
 })(window);
