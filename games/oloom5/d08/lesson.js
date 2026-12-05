@@ -136,7 +136,7 @@
   function dotMark(parent, x, y, col, r) { return S(parent, 'circle', { cx: x, cy: y, r: r || 11, fill: col, stroke: '#fff', 'stroke-width': 3.5 }); }
   function legend(sv, y) {   /* رمز رنگ‌های کتاب: قرمز تکیه‌گاه، زرد جسم، آبی نیرو */
     var g = S(sv, 'g', {});
-    [[RED, 'تکیه‌گاه', 560], [YEL, 'جسم', 380], [BLU, 'نیرو', 200]].forEach(function (p) { dotMark(g, p[2] + 58, y, p[0], 12); F.text(g, p[2] + 38, y + 8, p[1], { size: 22, anchor: 'end', fill: '#263238' }); });
+    [[RED, 'تکیه‌گاه', 560], [YEL, 'جسم', 380], [BLU, 'نیرو', 200]].forEach(function (p) { dotMark(g, p[2] + 58, y, p[0], 12); F.text(g, p[2] + 40, y + 8, p[1], { size: 22, anchor: 'start', fill: '#263238' }); });
     return g;
   }
 
@@ -499,7 +499,7 @@
         var m = 0; for (var i = 0; i < 4; i++) m += seg(u, .6 + i * .6, .35);
         lab.cups[1].clips(Math.ceil(m - .02));
         lab.set({ d: 15, m: 4 }, { d: 15, m: m }, { dims: true, sens: .8 });
-        t1.g.querySelector('text').textContent = 'گیره‌ها: ' + FA(4) + ' و ' + FA(Math.ceil(m - .02)) + (m > 3.98 ? ' — افقی شد!' : '');
+        t1.setText('گیره‌ها: ' + FA(4) + ' و ' + FA(Math.ceil(m - .02)) + (m > 3.98 ? ' — افقی شد!' : ''));
         t1.show(seg(u, .4, .4));
       };
     },
@@ -548,7 +548,7 @@
         var n = 0; for (var i = 0; i < 6; i++) n += seg(u, .6 + i * .45, .3);
         var k = Math.ceil(n - .02); lab.cups[1].clips(k);
         lab.set({ d: 15, m: 12 }, { d: 15, m: n * 2 }, { dims: true, sens: 1.5 });
-        t1.g.querySelector('text').textContent = 'مدادتراش در برابر ' + FA(k) + ' گیره'; t1.show(seg(u, .3, .4)); t2.show(seg(u, 3.6, .5));
+        t1.setText('مدادتراش در برابر ' + FA(k) + ' گیره'); t1.show(seg(u, .3, .4)); t2.show(seg(u, 3.6, .5));
       };
     },
     /* ۱۶. اهرم‌های اطراف ما */
@@ -618,7 +618,7 @@
           else if (k === 'l') S(g, 'rect', { x: x - 20, y: -38, width: 40, height: 36, rx: 6, fill: YEL, stroke: '#f9a825', 'stroke-width': 3 });
           else S(g, 'path', { d: 'M' + x + ' -46 V-8 M' + (x - 10) + ' -20 L' + x + ' -6 L' + (x + 10) + ' -20', stroke: BLU, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' });
         });
-        F.text(g, 330, -6, FA(i + 1) + '. ' + r[0], { size: 24, anchor: 'end', fill: '#4a148c' }); F.text(g, 330, 30, r[1], { size: 19, anchor: 'end', fill: '#37474f' });
+        F.text(g, 330, -6, FA(i + 1) + '. ' + r[0], { size: 24, anchor: 'start', fill: '#4a148c' }); F.text(g, 330, 30, r[1], { size: 19, anchor: 'start', fill: '#37474f' });
         return { g: g, y: y };
       });
       return function (u) { R.forEach(function (r, i) { F.pop(r.g, 380, r.y, seg(u, .3 + i * .7, .45)); }); };
@@ -800,7 +800,7 @@
         lab.cups[1].clips(n);
         var tq = n * d - C.L[0] * C.L[1]; ang += (tilt(tq, 7.5, 6) - ang) * .15;
         lab.set({ d: C.L[1], m: C.L[0] }, { d: d, m: n }, { dims: true, a: ang });
-        info.g.querySelector('text').textContent = 'چپ: ' + FA(C.L[0]) + ' گیره × ' + cm(C.L[1]) + '   راست: ' + FA(n) + ' گیره × ' + cm(d);
+        info.setText('چپ: ' + FA(C.L[0]) + ' گیره × ' + cm(C.L[1]) + '   راست: ' + FA(n) + ' گیره × ' + cm(d));
         stable = tq === 0 && n > 0 ? stable + 1 : 0;
         if (!solved && stable > 30) {
           solved = true;
@@ -836,7 +836,7 @@
         lab.cups[1].clips(n);
         var tq = n * 2 - O.c * 2; ang += (tilt(tq, 7.5, 1.2) - ang) * .15;
         lab.set({ d: 15, m: O.c * 2 }, { d: 15, m: n * 2 }, { dims: true, a: ang });
-        info.g.querySelector('text').textContent = O.n + ' در برابر ' + FA(n) + ' گیره';
+        info.setText(O.n + ' در برابر ' + FA(n) + ' گیره');
         stable = tq === 0 ? stable + 1 : 0;
         if (!solved && stable > 30) {
           solved = true; say(msg, true, 'افقی شد! ' + FA(n) + ' گیره لازم بود.');
