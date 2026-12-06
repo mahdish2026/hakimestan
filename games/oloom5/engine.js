@@ -247,6 +247,7 @@
     buildShell();
     if (BOOK) initBook(); else { initPlayer(); if (D.book) initBook(); }
     initGames();
+    initSong();
     initAnswers();
     initQuiz();
     initTop();
@@ -259,7 +260,7 @@
     var main = $('#main');
     var games = LS.games || [];
     TABS = [{ id: 'lesson', label: BOOK ? '📖 درس صفحه به صفحه' : '🎬 فیلم درس' }].concat(!BOOK && D.book ? [{ id: 'book', label: '📖 صفحه‌های کتاب' }] : []).concat(games.map(function (g) { return { id: 'g-' + g.id, label: g.tab, game: g }; }),
-      [{ id: 'ans', label: '✍ پاسخ‌ها' }, { id: 'quiz', label: '🏆 آزمون پایانی', cls: 'qt' }, { id: 'cert', label: '📜 گواهی‌نامه', hidden: true }]);
+      LS.song ? [{ id: 'song', label: '🎵 آهنگ درس' }] : [], [{ id: 'ans', label: '✍ پاسخ‌ها' }, { id: 'quiz', label: '🏆 آزمون پایانی', cls: 'qt' }, { id: 'cert', label: '📜 گواهی‌نامه', hidden: true }]);
     var tabs = '<nav class="ol-tabs" role="tablist" aria-label="بخش‌های درس">' + TABS.filter(function (t) { return !t.hidden; }).map(function (t, i) {
       return '<button type="button" role="tab" id="tab-' + t.id + '" aria-controls="p-' + t.id + '" aria-selected="' + (i === 0) + '" data-p="' + t.id + '"' + (t.cls ? ' class="' + t.cls + '"' : '') + '>' + FA(i + 1) + '. ' + t.label + (t.game ? ' <span class="st" aria-hidden="true"></span>' : '') + '</button>';
     }).join('') + '</nav>';
@@ -427,7 +428,7 @@
     var a2 = aud(); try { a2.pause(); a2.currentTime = 0; } catch (e) {}
     paint();
   }
-  function lessonPlay() { stopClip(); playing = true; voTap = false; waitFor = null; $('#olWait').classList.remove('on'); var cv = $('#olCover'); if (cv) cv.hidden = true; primeA(aud()); syncA(true); $('#olPlay').textContent = '❚❚ توقف'; }
+  function lessonPlay() { stopClip(); stopSong(); playing = true; voTap = false; waitFor = null; $('#olWait').classList.remove('on'); var cv = $('#olCover'); if (cv) cv.hidden = true; primeA(aud()); syncA(true); $('#olPlay').textContent = '❚❚ توقف'; }
   function lessonPause() { if (!TL) return; var was = playing; playing = false; try { aud().pause(); } catch (e) {} var b = $('#olPlay'); if (b) b.textContent = '▶ پخش'; if (was) savePos(); }
   function syncA(force) {
     var a = aud(), s = sc(), at = t - TL.lead;
@@ -782,6 +783,23 @@
   }
 
   /* ═════════════════════════ بازی‌ها ═════════════════════════ */
+  /* ───── آهنگ درس (اختیاری: LS.song = { src, title, lyrics: [[عنوان بند, [سطرها], ۱=ترجیع‌بند]] }) ───── */
+  var songEl = null;
+  function stopSong() { if (songEl && !songEl.paused) try { songEl.pause(); } catch (e) {} }
+  function initSong() {
+    var S = LS.song, p = $('#p-song'); if (!S || !p) return;
+    var ly = (S.lyrics || []).map(function (b) {
+      return '<div class="sg-b' + (b[2] ? ' ch' : '') + '"><b>' + esc(b[0]) + '</b>' + b[1].map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>';
+    }).join('');
+    p.innerHTML = '<div class="ol-card ol-song"><div class="sg-top"><div class="sg-disc" aria-hidden="true"></div><div><div class="ol-h">«' + esc(S.title) + '»</div>' +
+      '<p class="ol-p">آهنگ درس ' + FA(D.n) + ' علوم پنجم — با آهنگ بخوان و درس را به خاطر بسپار!</p></div></div>' +
+      '<audio class="sg-audio" controls preload="none" src="' + esc(S.src) + '"></audio>' +
+      '<small class="sg-ai">اجرای ساخته‌شده با هوش مصنوعی (Suno) · متن: حکیمستان</small>' +
+      (ly ? '<h3 class="sg-lh">متن آهنگ</h3><div class="sg-ly">' + ly + '</div>' : '') + '</div>';
+    songEl = p.querySelector('audio');
+    songEl.addEventListener('play', function () { try { lessonPause(); } catch (e) {} stopClip(); HakimEndSongStop(); p.querySelector('.ol-song').classList.add('on'); });
+    songEl.addEventListener('pause', function () { p.querySelector('.ol-song').classList.remove('on'); });
+  }
   function initGames() {
     (LS.games || []).forEach(function (g) {
       var p = $('#p-g-' + g.id);

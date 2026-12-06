@@ -160,4 +160,16 @@ for (const n of built) {
   }
   assert.ok(/href="lab2d\.html\?exp=/.test(eng), 'lab deep link');
 }
+// آهنگ درس ۴ (Suno): فایل، سربرگ آهنگ، متن و کش آفلاین
+{
+  const l4 = read('games/oloom5/d04/lesson.js');
+  assert.ok(/song: \{ src: 'audio\/suno\/oloom5-d04-song\.mp3', title: 'برگی از تاریخ زمین'/.test(l4), 'lesson 4 song config');
+  assert.ok(fs.statSync(path.join(root, 'games/audio/suno/oloom5-d04-song.mp3')).size > 1000000, 'oloom5-d04-song.mp3 present');
+  assert.ok((l4.match(/'ترجیع‌بند'/g) || []).length >= 3 || (l4.match(/"ترجیع‌بند"/g) || []).length >= 3, 'song lyrics with chorus');
+  const eng = read('games/oloom5/engine.js');
+  assert.ok(eng.includes("LS.song ? [{ id: 'song', label: '🎵 آهنگ درس' }]") && eng.includes('function initSong()'), 'engine song tab');
+  assert.ok(/stopSong\(\)/.test(eng.match(/function lessonPlay\(\) \{[^\n]*/)[0]), 'film stops the song');
+  assert.ok(read('sw.js').includes('oloom5-d(?:0[1-9]|1[0-2])-song'), 'sw caches lesson songs');
+  assert.ok(!fs.readdirSync(path.join(root, 'games/audio/suno')).some(f => /[^\x00-\x7f]|\s/.test(f)), 'suno file names are ASCII without spaces');
+}
 console.log(`oloom-school: 12 lessons in textbook order (${built.length} built), progress and site wiring OK`);
