@@ -249,6 +249,7 @@
     initGames();
     initSong();
     initAnswers();
+    loadTeacherQs();
     initQuiz();
     initTop();
     try { HC() && HC().mount({ gameId: GAME_ID, name: kidName(), intro: BOOK ? 'سلام! من حکیمم. درس را صفحه به صفحه، مثل کتاب، بخوان و سر هر پرسش اول خودت فکر کن. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' : 'سلام! من حکیمم. اول فیلم درس را ببین؛ سر هر پرسش صبر می‌کنم تا فکر کنی. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' }); } catch (e) {}
@@ -740,7 +741,7 @@
   function labBanner() {
     var L = LABS[+D.n]; if (!L) return '';
     return '<div class="ol-banner ol-labnote"><span>🔬 این درس در <b>آزمایشگاه حکیم</b> هم آزمایش دارد: ' + L.map(function (x) { return '«' + esc(x[1]) + '»'; }).join(' و ') + '. خودت دست‌به‌کار شو!</span><span class="ol-lab-go">' +
-      L.map(function (x) { return '<a class="ol-btn green" href="lab2d.html?exp=' + x[0] + '"' + (L.length > 1 ? ' aria-label="برو به آزمایش ' + esc(x[1]) + '"' : '') + '>' + (L.length > 1 ? esc(x[1]) : 'برو به آزمایشگاه') + ' ←</a>'; }).join('') + '</span></div>';
+      L.map(function (x) { return '<a class="ol-btn green" href="lab2d.html?exp=' + x[0] + '&amp;from=d' + D.nn + '"' + (L.length > 1 ? ' aria-label="برو به آزمایش ' + esc(x[1]) + '"' : '') + '>' + (L.length > 1 ? esc(x[1]) : 'برو به آزمایشگاه') + ' ←</a>'; }).join('') + '</span></div>';
   }
   function initBook() {
     PG = BOOK ? D.scenes : D.book; BHOST = BOOK ? '#p-lesson' : '#p-book';
@@ -973,7 +974,58 @@
   }
 
   /* ═════════════════════════ آزمون پایانی ═════════════════════════ */
-  var qbox, order = [], qi = 0, qres = [], qStarted = 0, lastResult = null;
+  var qbox, order = [], qi = 0, qres = [], qStarted = 0, lastResult = null, QL = [];
+
+  /* ── سؤال‌های آموزگار از پنل معلم (tpGetQuestions، game_id = oloom5-dNN) ──
+     آموزگار در پنل معلم ← «سؤال‌ها» برای هر درس سؤال چندگزینه‌ای یا درست/نادرست می‌گذارد؛
+     همین‌جا گرفته می‌شود و با برچسب «سؤال آموزگار» به آزمون پایانی اضافه می‌شود (حداکثر ۱۰ سؤال).
+     نسخهٔ آخر روی دستگاه می‌ماند تا بدون اینترنت هم همان سؤال‌ها بیاید. */
+  var TQ = [], TQ_MAX = 10;
+  var TQ_API = 'https://script.google.com/macros/s/AKfycbztmPYCnyvlIpAlwC68yp6mLbUHbGKy6TA0875h_RK3CIN9h1lG5Uk_vrG28P1LbYgE/exec';
+  function tqKey() { return 'hakim.oloom5.tq.' + GAME_ID; }
+  function tqList(v) { if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { v = v.split(/\n|\|/); } } return Array.isArray(v) ? v : []; }
+  function tqText(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 300); }
+  function tqNorm(raw, k) {
+    if (!raw || typeof raw !== 'object') return null;
+    var type = String(raw.type || 'mcq').toLowerCase(), text = tqText(raw.text || raw.question || raw.prompt);
+    if (!text) return null;
+    var ans = raw.answer !== undefined ? raw.answer : raw.correct !== undefined ? raw.correct : raw.correctIndex;
+    var id = 'teacher:' + tqText(raw.id || (k + 1)).slice(0, 40), opts, ci;
+    if (type === 'tf') {
+      var yes = typeof ans === 'boolean' ? ans : ['true', '1', 'درست', 'صحیح', 'بله', 'yes'].indexOf(String(ans).trim().toLowerCase()) >= 0;
+      return [text, yes ? ['درست', 'نادرست'] : ['نادرست', 'درست'], tqText(raw.explanation), id, 1];
+    }
+    if (type !== 'mcq') return null;
+    opts = tqList(raw.options || raw.choices).map(tqText);
+    if (typeof ans === 'number' || /^\d+$/.test(String(ans).trim())) ci = Number(ans);
+    else ci = opts.indexOf(tqText(ans));
+    if (ci < 0 || ci >= opts.length || !opts[ci]) return null;
+    var right = opts[ci], wrong = opts.filter(function (o, j) { return o && j !== ci && o !== right; });
+    wrong = wrong.filter(function (o, j) { return wrong.indexOf(o) === j; });
+    if (!wrong.length) return null;
+    return [text, [right].concat(wrong), tqText(raw.explanation), id, 1];
+  }
+  function tqApply(list) {
+    var seen = {}, own = {};
+    D.quiz.forEach(function (q) { own[q[0]] = 1; });
+    TQ = (Array.isArray(list) ? list : []).map(tqNorm).filter(function (q) { if (!q || own[q[0]] || seen[q[0]]) return false; seen[q[0]] = 1; return true; }).slice(0, TQ_MAX);
+  }
+  function loadTeacherQs() {
+    try { tqApply(JSON.parse(localStorage.getItem(tqKey()) || '[]')); } catch (e) { TQ = []; }
+    if (!G.fetch || navigator.onLine === false) return;
+    var ctl = G.AbortController ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, 9000) : 0;
+    G.fetch(TQ_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'tpGetQuestions', gameId: GAME_ID }), cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || res.ok !== true || !Array.isArray(res.questions)) return;
+        var raw = res.questions.filter(function (q) { return q && typeof q === 'object'; }).slice(0, 40);
+        try { localStorage.setItem(tqKey(), JSON.stringify(raw)); } catch (e) {}
+        var before = TQ.length; tqApply(raw);
+        if ((TQ.length || before) && qbox && !order.length && !lastResult) qIntro();
+      })
+      .catch(function () {})
+      .then(function () { clearTimeout(tm); });
+  }
   function initQuiz() {
     $('#p-quiz').innerHTML = '<div class="ol-card" id="olQuiz"></div>';
     qbox = $('#olQuiz'); qIntro();
@@ -982,7 +1034,7 @@
   function qIntro() {
     var n = kidName(), best = rec.quiz;
     qbox.innerHTML = '<div class="ol-qin"><div class="ic" aria-hidden="true">🏆</div><div class="ol-h">آزمون پایانی درس ' + FA(D.n) + ': ' + esc(D.title) + '</div>' +
-      '<p class="ol-p">' + FA(D.quiz.length) + ' سؤال از همهٔ صفحه‌های درس. اگر جوابی اشتباه بود، دوباره امتحان کن؛ امّا فقط جواب‌های بار اول امتیاز دارند. در پایان، گواهی‌نامه‌ات ساخته می‌شود و نتیجه برای آموزگار فرستاده می‌شود.</p>' +
+      '<p class="ol-p">' + FA(D.quiz.length + TQ.length) + ' سؤال از همهٔ صفحه‌های درس' + (TQ.length ? ' (همراه ' + FA(TQ.length) + ' سؤال از آموزگارت)' : '') + '. اگر جوابی اشتباه بود، دوباره امتحان کن؛ امّا فقط جواب‌های بار اول امتیاز دارند. در پایان، گواهی‌نامه‌ات ساخته می‌شود و نتیجه برای آموزگار فرستاده می‌شود.</p>' +
       (n ? '<div class="ol-name">👤 ' + esc(n) + ' <button type="button" class="ol-btn ghost" id="olEditName" style="min-height:34px;padding:4px 10px;font-size:13px">تغییر نام</button></div>' : '<p class="ol-msg no" style="font-size:15px">پیش از شروع، نام و نام خانوادگی‌ات را ثبت کن.</p>') +
       (best ? '<p class="ol-count">بهترین نتیجهٔ تو تا حالا: ' + FA(best.best) + ' از ' + FA(best.tot) + '</p>' : '') +
       '<div class="ol-row" style="justify-content:center"><button type="button" class="ol-btn yel big" id="olQStart">شروع آزمون ←</button>' + (best ? '<button type="button" class="ol-btn ghost" id="olQCert">📜 گواهی‌نامه‌ام</button>' : '') + '</div></div>';
@@ -994,16 +1046,16 @@
     };
   }
   function qStart() {
-    order = shuffle(D.quiz.map(function (_, i) { return i; })); qi = 0; qres = []; qStarted = Date.now(); lastResult = null;
+    QL = D.quiz.concat(TQ); order = shuffle(QL.map(function (_, i) { return i; })); qi = 0; qres = []; qStarted = Date.now(); lastResult = null;
     try { HC() && HC().setName(kidName()); HC() && HC().taskStart(); } catch (e) {}
     qShow();
   }
   function qShow() {
     stopClip();
     if (qi >= order.length) return qEnd();
-    var q = D.quiz[order[qi]], tries = 0, picked = [];
+    var q = QL[order[qi]], tries = 0, picked = [];
     var bar = '<div class="ol-qbar" aria-hidden="true">' + order.map(function (_, k) { return '<i class="' + (k < qi ? (qres[k] ? 'ok' : 'no') : k === qi ? 'cur' : '') + '"></i>'; }).join('') + '</div>';
-    qbox.innerHTML = bar + '<div class="ol-count">سؤال ' + FA(qi + 1) + ' از ' + FA(order.length) + '</div><div class="ol-q" id="olQText" tabindex="-1">' + esc(q[0]) + '</div><div class="ol-opts" role="group" aria-labelledby="olQText"></div><div class="ol-msg" id="olQMsg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn" id="olQNext" hidden>سؤال بعد ←</button></div>';
+    qbox.innerHTML = bar + '<div class="ol-count">سؤال ' + FA(qi + 1) + ' از ' + FA(order.length) + (q[4] ? ' <span class="ol-tq">👩‍🏫 سؤال آموزگار</span>' : '') + '</div><div class="ol-q" id="olQText" tabindex="-1">' + esc(q[0]) + '</div><div class="ol-opts" role="group" aria-labelledby="olQText"></div><div class="ol-msg" id="olQMsg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn" id="olQNext" hidden>سؤال بعد ←</button></div>';
     var bx = $('.ol-opts', qbox), done = false;
     shuffle(q[1].map(function (o, k) { return [o, k === 0]; })).forEach(function (o) {
       var b = el('button', 'ol-opt', bx); b.type = 'button'; b.textContent = o[0];
@@ -1012,8 +1064,8 @@
         picked.push(o[0]);
         if (o[1]) {
           done = true; b.classList.add('ok'); qres[qi] = tries === 0;
-          $('#olQMsg').textContent = 'آفرین! درست گفتی.'; $('#olQMsg').className = 'ol-msg ok'; fb(true);
-          report({ stage: 'آزمون پایانی', questionId: 'quiz:' + (order[qi] + 1), questionNum: qi + 1, questionText: q[0], studentAnswer: picked.join(' ← '), correctAnswer: q[1][0], isCorrect: tries === 0, attempts: tries + 1 });
+          $('#olQMsg').textContent = 'آفرین! درست گفتی.' + (q[4] && q[2] ? ' ' + q[2] : ''); $('#olQMsg').className = 'ol-msg ok'; fb(true);
+          report({ stage: 'آزمون پایانی', questionId: q[4] ? q[3] : 'quiz:' + (order[qi] + 1), questionNum: qi + 1, questionText: q[0], studentAnswer: picked.join(' ← '), correctAnswer: q[1][0], isCorrect: tries === 0, attempts: tries + 1 });
           try { HC() && HC().answer(tries === 0); } catch (e) {}
           var nx = $('#olQNext'); nx.hidden = false; nx.focus();
         } else { tries++; b.classList.add('no'); $('#olQMsg').textContent = 'نه، دوباره فکر کن.'; $('#olQMsg').className = 'ol-msg no'; fb(false); }

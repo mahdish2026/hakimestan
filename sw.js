@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.249';
+const VERSION = 'hakim-v1.5.250';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -150,6 +150,7 @@ const PREFETCH_PAGES = [
   './games/mancheh-online.html',
   './games/end-song.js',
   './games/lab2d.html',
+  './games/lab2d-from-lesson.js',
   './games/farsi5-vocab.html',
   './games/farsi5-vocab/fx.css',
   './games/farsi5-vocab/trip.js',
@@ -215,6 +216,20 @@ const PREFETCH_PAGES = [
   './games/oloom5-d12.html',
   './games/oloom5/d05/data.js',
   './games/oloom5/d05/lesson.js',
+  './games/oloom5/d06/data.js',
+  './games/oloom5/d06/lesson.js',
+  './games/oloom5/d07/data.js',
+  './games/oloom5/d07/lesson.js',
+  './games/oloom5/d08/data.js',
+  './games/oloom5/d08/lesson.js',
+  './games/oloom5/d09/data.js',
+  './games/oloom5/d09/lesson.js',
+  './games/oloom5/d10/data.js',
+  './games/oloom5/d10/lesson.js',
+  './games/oloom5/d11/data.js',
+  './games/oloom5/d11/lesson.js',
+  './games/oloom5/d12/data.js',
+  './games/oloom5/d12/lesson.js',
   './games/quran5-bagh.html',
   './games/quran5-bagh/style.css',
   './games/quran5-bagh/data.js',

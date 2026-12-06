@@ -139,6 +139,9 @@ const settle = () => new Promise(resolve => setTimeout(resolve, 40));
     click('.nav-btn[data-screen="games"]'); await settle();
     assert.ok($('#gameList').textContent.includes('فتح کهن دیار ایران'));
     assert.ok($('#gameList').textContent.includes('بازی نامشخص'));
+    // درس‌های مدرسهٔ علوم همیشه در فهرست سؤال‌ها هستند تا آموزگار بتواند برای آزمون پایانی‌شان سؤال بگذارد
+    for (let i = 1; i <= 12; i++) assert.ok($('#gameList [data-id="oloom5-d' + String(i).padStart(2, '0') + '"]'), 'oloom lesson ' + i + ' in question list');
+    assert.equal($('#gameList').querySelectorAll('[data-id="kohan-diyar"]').length, 1);
     click('#gameList [data-id="kohan-diyar"]'); await settle();
     assert.ok($('#qTitle').textContent.includes('فتح کهن دیار ایران'), 'question title retains the full Persian name');
 
