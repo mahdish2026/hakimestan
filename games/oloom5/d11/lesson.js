@@ -1029,7 +1029,7 @@
       var wet = X.map(function (x) { return S(sv, 'rect', { x: x - w / 2 + 2, y: top + 2, width: w - 4, height: 0, fill: 'rgba(41,182,246,.35)' }); });
       var out = [0, 1, 2, 3, 4].map(function () { return S(sv, 'path', { d: 'M0 -5 Q4 1 0 4 Q-4 1 0 -5 Z', fill: '#29b6f6' }); });
       var rain = rainG(sv, 40, [60, 130, 640, 100]), pl = X.map(function () { return lentils(sv, 3); });
-      var nm = [tag(sv, X[0], 500, 'ماسه', { size: 20, fill: '#8d6e3a', stroke: '#ffe082' }), tag(sv, X[1], 500, 'خاک باغچه با رس و گیاخاک', { size: 18, fill: '#3e2723', stroke: '#bcaaa4' })];
+      var nm = [tag(sv, X[0], 446, 'ماسه', { size: 20, fill: '#8d6e3a', stroke: '#ffe082' }), tag(sv, X[1], 446, 'خاک باغچه با رس و گیاخاک', { size: 18, fill: '#3e2723', stroke: '#bcaaa4' })];
       var vd = [verdict(sv, X[0], 150, false, 'آب زود رفت'), verdict(sv, X[1], 150, true, 'آب ماند')];
       return function (u, dur) {
         var T = Math.max(7, dur); sun.set(u);
@@ -1209,7 +1209,7 @@
       X.forEach(function (x) { S(sv, 'rect', { x: x - W / 2, y: 70, width: W, height: 430, rx: 16, fill: 'none', stroke: '#8d6e63', 'stroke-width': 5 }); });
       var pls = X.map(function () { return lentilG(sv); });
       var nm = ['خاکِ پُررُس', 'خاکِ شور', 'جای کم‌باران'].map(function (s, i) { return tag(sv, X[i], 104, s, { size: 20, fill: '#4e342e', stroke: '#d7ccc8' }); });
-      var fx = ['+ ماسه و کود', 'شستن + شورپسند', 'قطره‌ای + کم‌آب‌پسند'].map(function (s, i) { return tag(sv, X[i], 466, s, { size: 16, fill: '#1b5e20', stroke: '#a5d6a7' }); });
+      var fx = ['+ ماسه و کود', 'شستن + شورپسند', 'قطره‌ای + کم‌آب‌پسند'].map(function (s, i) { return tag(sv, X[i], 430, s, { size: 16, fill: '#1b5e20', stroke: '#a5d6a7' }); });
       return function (u, dur) {
         var T = Math.max(8, dur), t0 = T * .38, per = (T - t0) / 3.4; hs.set(u);
         var a = seg(u, t0, per * .9), b = seg(u, t0 + per, per * .9), c = seg(u, t0 + 2 * per, per * .9);

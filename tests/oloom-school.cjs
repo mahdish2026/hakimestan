@@ -32,7 +32,7 @@ assert.equal(doc.querySelector('h1').textContent.trim(), 'مدرسه علوم');
 assert.equal(doc.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://hakimistan.ir/oloom.html');
 assert.match(doc.querySelector('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'), /object-src 'none'/);
 assert.doesNotMatch(src, /مطالعات|motaleat|atlasMap/, 'no leftovers from the studies template');
-const TITLES = ['زنگ علوم', 'مادّه تغییر می‌کند', 'رنگین کمان', 'برگی از تاریخ زمین', 'حرکت بدن', 'چه خبر؟ (۱)', 'چه خبر؟ (۲)', 'کارها آسان می‌شود (۱)', 'کارها آسان می‌شود (۲)', 'خاک با ارزش', 'بخورید و بکارید', 'از برگ تا ریشه'];
+const TITLES = ['زنگ علوم', 'مادّه تغییر می‌کند', 'رنگین کمان', 'برگی از تاریخ زمین', 'حرکت بدن', 'چه خبر؟ (۱)', 'چه خبر؟ (۲)', 'کارها آسان می‌شود (۱)', 'کارها آسان می‌شود (۲)', 'خاک با ارزش', 'بکارید و بخورید', 'از برگ تا ریشه'];
 const cards = [...doc.querySelectorAll('main.games-grid > .game-card[data-lesson]')];
 assert.equal(cards.length, 12, 'one card per lesson');
 assert.deepEqual(cards.map((c) => c.querySelector('.card-name').textContent), TITLES, 'textbook order');
