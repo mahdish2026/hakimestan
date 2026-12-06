@@ -163,6 +163,9 @@ dialog::backdrop { background: rgba(15, 25, 50, .45); }
 .bk-table { border-collapse: collapse; width: 100%; min-width: 420px; background: var(--surface); font-size: 15px; }
 .bk-table th { background: var(--kc, #109447); color: #fff; font-weight: 900; padding: 7px 8px; border: 1px solid rgba(0, 0, 0, .12); }
 .bk-table td { border: 1px solid #cfd8e6; padding: 7px 8px; text-align: center; font-weight: 700; line-height: 1.7; }
+/* جدول‌های کم‌ستون بازی‌ها: در گوشی بدون اسکرول افقی جا شوند */
+.bk-table.bk-fit { min-width: 0; }
+@media (max-width: 480px) { .bk-table.bk-fit { font-size: 13px; } .bk-table.bk-fit th, .bk-table.bk-fit td { padding: 6px 4px; } }
 .bk-game { display: inline-flex; align-items: center; gap: 6px; border: 0; background: linear-gradient(135deg, #2b59c3, #12a37a); color: #fff; font-weight: 900; font-size: 15px; border-radius: 14px; padding: 9px 16px; margin: 4px 0 10px; cursor: pointer; min-height: 44px; box-shadow: var(--shadow); }
 .bk-ctl { justify-content: space-between; }
 .bk-ctl .ol-btn[disabled] { opacity: .45; cursor: default; }
@@ -431,6 +434,7 @@ html[data-theme="night"] {
 html[data-theme="night"] .ol-tabs button[aria-selected=true], html[data-theme="night"] .skip-link { background: var(--b2); border-color: var(--b2); }
 html[data-theme="night"] .ol-tabs button.qt[aria-selected=true] { background: var(--surface); color: #ffd34d; }
 html[data-theme="night"] .ol-banner, html[data-theme="night"] .ol-wait { border-color: #8a6a1c; }
+html[data-theme="night"] .ol-banner.ol-labnote { background: #12372a; border-color: #2f7d58; }
 html[data-theme="night"] .ol-chip.ok, html[data-theme="night"] .ol-opt.ok { color: #9ff0c4; }
 html[data-theme="night"] .ol-opt.no { background: #3a1c1f; color: #ffb4ab; }
 html[data-theme="night"] .ol-cell.bad { background: #3a1c1f; }
@@ -461,6 +465,10 @@ html[data-theme="paper"] .bk-fig { border-color: #e4d4b4; }
 .ol-cover { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, 1.6vw, 14px); text-align: center; padding: 12px;
   background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .92), rgba(234, 242, 255, .96) 60%, rgba(214, 228, 255, .98)); color: #1f2a44; }
 .ol-cover[hidden] { display: none; }
+/* پیوند آزمایشگاه درس */
+.ol-banner.ol-labnote { margin: 12px 0 0; background: #e8f8ee; border-color: #7fd19b; }
+.ol-lab-go { display: flex; flex-wrap: wrap; gap: 8px; }
+.ol-lab-go a.ol-btn { text-decoration: none; }
 /* وضعیت صدای گوینده (در حال آماده شدن / بار نشد / نیاز به لمس) */
 .ol-note { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 5; display: none; max-width: calc(100% - 24px); background: rgba(16, 28, 58, .86); color: #fff; border-radius: 999px; padding: 4px 14px; font-weight: 800; font-size: clamp(11px, 2.8vw, 15px); line-height: 1.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; pointer-events: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
 .ol-note.on { display: block; }

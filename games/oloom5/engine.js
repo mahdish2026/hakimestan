@@ -311,7 +311,7 @@
       '<div class="ol-wait" id="olWait" role="status"><span>⏸ وقت فکر کردن! <b id="olWaitQ"></b> جوابت را بگو، بعد ادامه بده.</span><button type="button" class="ol-btn green" id="olGo">ادامه ←</button></div>' +
       '<div class="ol-sw" style="margin-top:8px"><button type="button" id="olStop" aria-pressed="true">⏸ سر هر پرسش صبر کن</button><button type="button" id="olSubBtn" aria-pressed="true">💬 زیرنویس</button><button type="button" id="olRate" aria-pressed="false"></button><button type="button" id="olFull" aria-pressed="false">⛶ تمام‌صفحه (برای ضبط فیلم)</button></div>' +
       '<div class="ol-banner" style="margin:12px 0 0"><span>📽 فیلم درس را قبلاً دیده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b> و گواهی‌نامه‌ات را بگیر.</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>' +
-      '<div class="ol-scenes" id="olScenes"></div>';
+      labBanner() + '<div class="ol-scenes" id="olScenes"></div>';
     TL = D.timeline; NSC = D.scenes.length;
     var t0 = 0; TL.scenes.forEach(function (s) { s.start = t0; t0 += s.dur; });
     stageInit($('#olStage'));
@@ -729,13 +729,25 @@
     }
     return '';
   }
+  /* آزمایشگاه هر درس در «آزمایشگاه حکیم» (lab2d.html?exp=…) — همان فهرست EXPS در lab2d.html */
+  var LABS = {
+    1: [['helicopter', 'فرفرهٔ چرخان']], 2: [['change', 'تغییر مواد']], 3: [['rainbow', 'رنگین‌کمان و ذره‌بین']],
+    4: [['fossil', 'فسیل و لایه‌های رسوبی']], 5: [['arm', 'مدل بازو و مفصل']], 6: [['hakim-gosh', 'چشم و دیدن'], ['hakim-goosh', 'گوش و شنیدن']],
+    7: [['senses', 'چشایی، بویایی و لامسه']], 8: [['lever', 'اهرم و تعادل']], 9: [['pulley', 'قرقره و چرخ و محور'], ['incline', 'سطح شیب‌دار، گوه و پیچ']],
+    10: [['erosion', 'فرسایش خاک']], 11: [['plant', 'گیاه چه می‌خواهد؟']], 12: [['water-transfer', 'از ریشه تا برگ']]
+  };
+  function labBanner() {
+    var L = LABS[+D.n]; if (!L) return '';
+    return '<div class="ol-banner ol-labnote"><span>🔬 این درس در <b>آزمایشگاه حکیم</b> هم آزمایش دارد: ' + L.map(function (x) { return '«' + esc(x[1]) + '»'; }).join(' و ') + '. خودت دست‌به‌کار شو!</span><span class="ol-lab-go">' +
+      L.map(function (x) { return '<a class="ol-btn green" href="lab2d.html?exp=' + x[0] + '"' + (L.length > 1 ? ' aria-label="برو به آزمایش ' + esc(x[1]) + '"' : '') + '>' + (L.length > 1 ? esc(x[1]) : 'برو به آزمایشگاه') + ' ←</a>'; }).join('') + '</span></div>';
+  }
   function initBook() {
     PG = BOOK ? D.scenes : D.book; BHOST = BOOK ? '#p-lesson' : '#p-book';
     if (BOOK) NSC = PG.length;
     var p = $(BHOST);
     p.innerHTML = '<div class="ol-banner"><span>📖 ' + (BOOK ? 'درس را مثل کتاب، صفحه به صفحه بخوان. درس را قبلاً خوانده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b>.' : 'متن و تصویرهای کتاب، صفحه به صفحه؛ سر هر پرسش اول خودت فکر کن، بعد «پاسخ حکیم» را ببین.') + '</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>' +
       '<nav class="bk-nav" id="bkNav" aria-label="صفحه‌های درس"></nav><article class="ol-card bk-page" id="bkPage" tabindex="-1" aria-live="polite"></article>' +
-      '<div class="ol-ctl bk-ctl"><button type="button" class="ol-btn ghost" id="bkPrev">→ صفحهٔ قبل</button><span class="ol-time" id="bkCount"></span><button type="button" class="ol-btn" id="bkNext">صفحهٔ بعد ←</button></div>';
+      '<div class="ol-ctl bk-ctl"><button type="button" class="ol-btn ghost" id="bkPrev">→ صفحهٔ قبل</button><span class="ol-time" id="bkCount"></span><button type="button" class="ol-btn" id="bkNext">صفحهٔ بعد ←</button></div>' + (BOOK ? labBanner() : '');
     var nav = $('#bkNav');
     PG.forEach(function (s, i) {
       var b = el('button', 'bk-pg', nav); b.type = 'button'; b.innerHTML = '<b>' + esc(s.page) + '</b><span>' + esc(s.name) + '</span>';

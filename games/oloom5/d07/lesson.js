@@ -810,7 +810,7 @@
       M = 0; root.innerHTML = '';
       G.el('p', 'ol-p', root, 'چشم‌های دوستت بسته است. اوّل حالت بینی را انتخاب کن، بعد روی یک ظرف بزن تا با قاشق کمی از آن را بچشد. به جوابش گوش کن و بگو <b>درست</b> گفت یا <b>اشتباه</b>. جدول را برای هر دو حالت کامل کن.');
       var tb = G.el('div', 'bk-tw', root);
-      tb.innerHTML = '<table class="bk-table"><thead><tr><th>خوردنی</th><th>با بینی بسته</th><th>با بینی باز</th></tr></thead><tbody>' + FOOD.map(function (f, i) { return '<tr data-i="' + i + '"><td>' + FA(i + 1) + '. ' + esc(f[0]) + '</td><td></td><td></td></tr>'; }).join('') + '</tbody></table>';
+      tb.innerHTML = '<table class="bk-table bk-fit"><thead><tr><th>خوردنی</th><th>با بینی بسته</th><th>با بینی باز</th></tr></thead><tbody>' + FOOD.map(function (f, i) { return '<tr data-i="' + i + '"><td>' + FA(i + 1) + '. ' + esc(f[0]) + '</td><td></td><td></td></tr>'; }).join('') + '</tbody></table>';
       var mode = 'c';
       var pick = btns(root, G, [{ t: '🤏 بینی بسته', on: function () { mode = 'c'; } }, { t: '👃 بینی باز', on: function () { mode = 'o'; } }]); pick.set(0);
       var sv = sim(root, G, 640, 300, 'دانش‌آموز چشم‌بسته و چهار ظرف', 600);
@@ -985,7 +985,7 @@
       M = 0; root.innerHTML = '';
       G.el('p', 'ol-p', root, 'چشم‌های دوستت بسته است. بخش دست را انتخاب کن، بعد مقوّای یکی از فاصله‌ها را بزن تا نوک گیره‌ها را <b>آرام</b> روی دستش بگذاری. ببین در چند نقطه حس می‌کند و جدول را کامل کن. <b>⚠️ هشدار: نوک گیره را در پوست فرو نکن.</b>');
       var tb = G.el('div', 'bk-tw', root);
-      tb.innerHTML = '<table class="bk-table"><thead><tr><th>بخش دست</th>' + GAPS.map(function (g) { return '<th>' + FA(g) + ' میلی‌متر</th>'; }).join('') + '</tr></thead><tbody>' + AREAS.map(function (a) { return '<tr data-k="' + a.k + '"><td>' + esc(a.t) + '</td>' + GAPS.map(function () { return '<td></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+      tb.innerHTML = '<table class="bk-table bk-fit"><thead><tr><th>بخش دست</th>' + GAPS.map(function (g) { return '<th>' + FA(g) + ' میلی‌متر</th>'; }).join('') + '</tr></thead><tbody>' + AREAS.map(function (a) { return '<tr data-k="' + a.k + '"><td>' + esc(a.t) + '</td>' + GAPS.map(function () { return '<td></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
       var cur = AREAS[0], pick = btns(root, G, AREAS.map(function (a) { return { t: a.t, on: function () { cur = a; drawHand(); } }; })); pick.set(0);
       var sv = sim(root, G, 640, 300, 'دست دوست و مقوّای گیره', 560);
       S(sv, 'rect', { width: 640, height: 300, fill: '#eceff1' }); S(sv, 'rect', { y: 230, width: 640, height: 70, fill: '#a1887f' });

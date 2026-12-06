@@ -149,4 +149,15 @@ for (const n of built) {
   assert.ok(teacher.includes(`'${id}':'`) && teacher.includes(`<option value="${id}">`), 'teacher panel knows ' + id);
   assert.ok(read('sw.js').includes(`'./games/${id}.html'`), 'sw precache ' + id);
 }
+// هر درس پیوند آزمایشگاه دارد و شناسه‌ها در فهرست آزمایشگاه (lab2d.html) وجود دارند
+{
+  const eng = read('games/oloom5/engine.js'), lab = read('games/lab2d.html');
+  const m = eng.match(/var LABS = (\{[\s\S]*?\n  \});/); assert.ok(m, 'engine LABS map');
+  const LABS = vm.runInNewContext('(' + m[1] + ')');
+  for (let n = 1; n <= 12; n++) {
+    assert.ok(LABS[n] && LABS[n].length, 'lab link for lesson ' + n);
+    for (const [id] of LABS[n]) assert.ok(new RegExp("\\{id:'" + id + "', title:'[^']*', lesson:'درس " + String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) + "'").test(lab), 'lab2d experiment ' + id + ' belongs to lesson ' + n);
+  }
+  assert.ok(/href="lab2d\.html\?exp=/.test(eng), 'lab deep link');
+}
 console.log(`oloom-school: 12 lessons in textbook order (${built.length} built), progress and site wiring OK`);

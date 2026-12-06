@@ -800,7 +800,7 @@
       function draw() { var l = L / 100; op(dark, (1 - l) * .85); e.set({ pupil: lerp(44, 11, l), iris: IRIS[0] }); sunI.textContent = l > .66 ? '☀️' : l > .33 ? '⛅' : '🌙'; }
       slider(root, G, { label: '💡 نور اتاق', min: 0, max: 100, value: 50, fmt: function (v) { return v > 66 ? 'نور زیاد' : v > 33 ? 'نور معمولی' : 'تاریک'; }, on: function (v) { L = v; draw(); } });
       var tb = G.el('div', 'bk-tw', root);
-      tb.innerHTML = '<table class="bk-table"><thead><tr><th>حالت</th><th>اندازهٔ مردمک</th></tr></thead><tbody><tr><td>کنار پنجرهٔ پرنور</td><td data-k="hi">…</td></tr><tr><td>نور معمولی کلاس</td><td data-k="mid">…</td></tr><tr><td>جای تاریک</td><td data-k="lo">…</td></tr></tbody></table>';
+      tb.innerHTML = '<table class="bk-table bk-fit"><thead><tr><th>حالت</th><th>اندازهٔ مردمک</th></tr></thead><tbody><tr><td>کنار پنجرهٔ پرنور</td><td data-k="hi">…</td></tr><tr><td>نور معمولی کلاس</td><td data-k="mid">…</td></tr><tr><td>جای تاریک</td><td data-k="lo">…</td></tr></tbody></table>';
       var bh = G.el('div', '', root), msg = msgBox(root, G), w = G.el('div', '', root);
       btn(bh, G, '📝 ثبت اندازهٔ مردمک در این نور', function rec1() {
         var k = L > 66 ? 'hi' : L > 33 ? 'mid' : 'lo', sz = L > 66 ? 'تنگ (کوچک)' : L > 33 ? 'متوسّط' : 'گشاد (بزرگ)';
@@ -833,7 +833,7 @@
       G.el('p', 'ol-p', root, 'چهار دانش‌آموز با چشم‌های گوناگون جلوی روزنامه می‌ایستند. یکی را انتخاب کن، با لغزنده او را از روزنامه دور کن و <b>دورترین فاصله‌ای</b> را که هنوز می‌تواند بخواند، ثبت کن.');
       var cur = TYPES[0], D = 20, done = {};
       var tb = G.el('div', 'bk-tw', root);
-      tb.innerHTML = '<table class="bk-table"><thead><tr><th>دانش‌آموز</th><th>کمتر از ۳۰</th><th>حدود ۳۰</th><th>بیش از ۳۰</th></tr></thead><tbody>' + TYPES.map(function (x) { return '<tr data-k="' + x.k + '"><td>' + esc(x.t) + '</td><td></td><td></td><td></td></tr>'; }).join('') + '</tbody></table>';
+      tb.innerHTML = '<table class="bk-table bk-fit"><thead><tr><th>دانش‌آموز</th><th>کمتر از ۳۰</th><th>حدود ۳۰</th><th>بیش از ۳۰</th></tr></thead><tbody>' + TYPES.map(function (x) { return '<tr data-k="' + x.k + '"><td>' + esc(x.t) + '</td><td></td><td></td><td></td></tr>'; }).join('') + '</tbody></table>';
       var pick = btns(root, G, TYPES.map(function (x) { return { t: x.t, on: function () { cur = x; draw(); } }; })); pick.set(0);
       var sv = sim(root, G, 600, 260, 'روزنامه روی دیوار و فاصلهٔ دانش‌آموز', 600);
       S(sv, 'rect', { width: 600, height: 260, fill: '#f1f8e9' }); S(sv, 'rect', { width: 90, height: 260, fill: '#e0e0e0' });
@@ -973,7 +973,7 @@
       var bars = []; for (var b = 0; b < 5; b++) bars.push(S(sv, 'rect', { x: 590, y: 280 - b * 22, width: 30, height: 16, rx: 4, fill: ['#66bb6a', '#9ccc65', '#ffee58', '#ffa726', '#ef5350'][b] }));
       var LV = { none: 2, cup: 5, hand: 4 };
       var tb = G.el('div', 'bk-tw', root);
-      tb.innerHTML = '<table class="bk-table"><thead><tr><th>حالت</th><th>صدا را چگونه شنیدی؟</th></tr></thead><tbody><tr><td>بدون لیوان</td><td data-k="none">…</td></tr><tr><td>با لیوان روی گوش</td><td data-k="cup">…</td></tr><tr><td>دست پشت لالهٔ گوش</td><td data-k="hand">…</td></tr></tbody></table>';
+      tb.innerHTML = '<table class="bk-table bk-fit"><thead><tr><th>حالت</th><th>صدا را چگونه شنیدی؟</th></tr></thead><tbody><tr><td>بدون لیوان</td><td data-k="none">…</td></tr><tr><td>با لیوان روی گوش</td><td data-k="cup">…</td></tr><tr><td>دست پشت لالهٔ گوش</td><td data-k="hand">…</td></tr></tbody></table>';
       var w = G.el('div', '', root), msg;
       var pk = btns(root, G, [{ t: '👂 بدون لیوان', on: function () { set('none'); } }, { t: '🥤 با لیوان', on: function () { set('cup'); } }, { t: '✋ دست پشت گوش', on: function () { set('hand'); } }]);
       msg = msgBox(root, G);
