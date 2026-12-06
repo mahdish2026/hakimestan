@@ -14,6 +14,78 @@
 
 Always use an **Iranian Persian (`fa-IR`) voice that speaks colloquial Persian naturally** — use case `conversational`, masculine voice for «حکیم». Do **not** ask the owner to choose again; register that voice directly. Keep one voice for all parts of a lesson. If the TTS service declines a batch, split it at sentence boundaries and join the halves with 0.9 s of silence.
 
+## چک‌لیست ثابت هر صفحه، بازی یا برنامهٔ تازهٔ سایت
+
+هر صفحه، بازی، درس یا ابزاری که **برای سایت** ساخته می‌شود، بدون پرسیدن همهٔ این موارد را دارد (برنامه‌های درایوی پایین‌تر استثنا هستند). پیش از PR اجرا کن: `node tools/check-page.cjs <مسیر صفحه>`. آزمون `tests/page-checklist.cjs` همین را روی همهٔ صفحه‌های سایت در CI می‌سنجد و صفحهٔ ناقص CI را قرمز می‌کند.
+
+1. **پایهٔ صفحه:** `<html lang="fa" dir="rtl">`، `viewport`، `<title>` و `description` فارسی، `icon.svg`، فونت محلی `css/fonts.css` (بی CDN)، پیوند پرش `skip-link` به `#main`؛ درست در عرض ۳۲۰، ۳۹۰ و ۱۲۸۰ پیکسل.
+2. **لایه‌های مشترک** (بعد از ساخت صفحه اجرا کن؛ تکراری نمی‌سازند):
+   - `node tools/inject-csp.mjs`: CSP؛ منبع بیرونی تازه اضافه نکن.
+   - `node tools/inject-core.mjs`: `css/a11y.css`، `js/hakim-security.js`، `js/hakim-a11y.js`، `js/hakim-sw-register.js`.
+   - `node tools/inject-meta.mjs`: canonical، Open Graph و Twitter Card.
+3. **حکیم کور:** `hakim-core.js` با مسیر نسبی. شخصیت حکیم، `Hakim.saveAnswer`/`saveSession` و دروازهٔ نام از همین فایل می‌آیند.
+   - صفحه‌های `games/` خودکار نام می‌خواهند؛ برای تغییر: `<meta name="hakim-name-gate" content="on|off">`.
+   - نام دانش‌آموز را فقط از `HakimStudent.name()` بخوان و پیش از آزمون `HakimStudent.require(cb)` را صدا بزن.
+4. **حکیم همراه** (هر بازی یا برنامهٔ آموزشی): `js/hakim-companion.js` بعد از `hakim-core.js`.
+   - `HakimCompanion.mount({ gameId, name, intro })` را صدا بزن.
+   - واکنش‌ها: `answer(ok)`، `stageDone(title, perfect)` و `finish(text)`.
+   - صدای حکیم همان گویندهٔ `fa-IR` بالاست.
+5. **پنل معلم: ارسال نتیجه.** شناسهٔ `gameId` ثابت و ASCII و هم‌نام فایل است (مثل `oloom5-d05`).
+   - برای هر پاسخ: `HakimCompanion.reportAnswer({ gameId, name, stage, questionId, questionText, studentAnswer, correctAnswer, isCorrect, attempts })`.
+   - پایان هر مرحله، بازی یا آزمون: `HakimCompanion.reportStage({ gameId, name, stage, stageId, solved, total, stars, durationSec, startedAt })`.
+6. **پنل معلم: نام‌ها** در `panels/teacher.html`:
+   - `GAME_NAMES['<gameId>']` با عنوان فارسی؛
+   - `<option value="<gameId>">` در فیلتر نتایج (`#fGame`)؛
+   - `PAGE_NAMES['games/<file>.html']` برای آمار بازدید.
+7. **پنل معلم: دریافت** (اگر بازی سؤال یا آزمون دارد):
+   - سؤال‌های آموزگار را با `tpGetQuestions { gameId }` بگیر.
+   - با برچسب «سؤال آموزگار» اضافه کن و در `localStorage` نگه دار تا آفلاین هم بیاید.
+   - نمونهٔ آماده: `loadTeacherQs` در `games/oloom5/engine.js`.
+8. **ردیاب بازدید:** پیش از `</body>`: `<script src="{../}js/hakim-visit.js" defer></script>`. انصراف `hk_no_stats` (صفحهٔ حریم خصوصی) را خودش رعایت می‌کند. اسکریپت درون‌خطی تازه ننویس. **هر صفحه فقط یک ردیاب:** اگر اسکریپت خود صفحه `logVisit` می‌فرستد، `hakim-visit.js` را اضافه نکن، وگرنه آمار دوبار شمرده می‌شود.
+9. **راه ورود و بازگشت:**
+   - پیوند بازگشت به لابی یا مدرسهٔ مادر (یا `back-to-lobby.js`)؛
+   - کارت در لابی (`index.html`) یا صفحهٔ مدرسه؛
+   - پیوند در `masir-yadgiri.html` اگر جزو مسیر یادگیری است؛
+   - یک خط در `README.md`.
+10. **آفلاین:**
+    - صفحه و همهٔ JS، CSS و دادهٔ آن را به فهرست پیش‌کش `sw.js` اضافه کن.
+    - صدا و فیلم با الگوهای Range همان فایل کش شوند.
+    - در هر انتشار `VERSION` را در `sw.js` یکی بالا ببر.
+11. **نقشهٔ سایت:** `<loc>https://hakimistan.ir/<مسیر></loc>` در `sitemap.xml`.
+12. **گواهی‌نامه** (اگر برنامه پایان یا آزمون دارد): `js/hakim-cert.js` و `css/hakim-cert.css` با `HakimCert.mount(...)`؛ چاپ تک‌صفحهٔ A4.
+13. **دسترس‌پذیری:**
+    - `<button>` برای دکمه‌ها و `aria-label` برای دکمه‌های نمادی؛
+    - فوکوس نمایان و هدف لمسی دست‌کم ۴۴ پیکسل؛
+    - `prefers-reduced-motion` و کنتراست کافی.
+14. **بودجه و نام فایل:**
+    - هر HTML کمتر از ۷۰۰ کیلوبایت؛ دارایی‌ها در فایل جدا (بی data URI بزرگ‌تر از ۱۰ کیلوبایت).
+    - نام فایل‌ها ASCII و بدون فاصله؛ صداها با بلندی حدود ‎−16 LUFS و بدون متادیتا.
+15. **آزمون و انتشار:**
+    - آزمون اختصاصی در `tests/` بنویس و در `.github/workflows/site-quality.yml` ثبت کن.
+    - شمار صفحه‌ها را در `tests/phase1-quality-gates.cjs` به‌روز کن.
+    - پیش از ادغام، CI باید سبز باشد.
+
+استثناهای عمدی موجود (صفحه‌های سیستمی، حریم خصوصی، زیرصفحه‌های درون‌قابی آزمایشگاه و ابزارهای آموزگار بی شخصیت حکیم) در بالای `tools/check-page.cjs` فهرست شده‌اند. استثنای تازه فقط با خواست صاحب پروژه اضافه می‌شود.
+
+## Site page checklist (English summary)
+
+Every new page, game or program **for the site** must ship with all of the following:
+- `lang="fa" dir="rtl"` and local fonts;
+- the shared layers from `tools/inject-csp.mjs`, `tools/inject-core.mjs` and `tools/inject-meta.mjs`;
+- `hakim-core.js` (Hakim character, name gate via `HakimStudent`, telemetry);
+- for games, `js/hakim-companion.js` with `HakimCompanion.mount({gameId})` plus `reportAnswer` and `reportStage` for the teacher panel;
+- `GAME_NAMES`, the `#fGame` option and `PAGE_NAMES` entries in `panels/teacher.html`;
+- `tpGetQuestions` for teacher questions when the game has a quiz;
+- `js/hakim-visit.js` (visit tracker; exactly one tracker per page);
+- a back link and a lobby or school card;
+- service-worker precache plus a `VERSION` bump;
+- a `sitemap.xml` entry;
+- a `HakimCert` certificate when the program has an ending;
+- a11y basics, the size budget and ASCII file names;
+- its own test registered in CI.
+
+Run `node tools/check-page.cjs <page>` before opening a PR. CI (`tests/page-checklist.cjs`) enforces the checklist on every page.
+
 ## روال ساخت درس‌های علوم پنجم
 
 روال کامل در `tools/oloom5/build.py` (prep → TTS → split → build) و `README.md` آمده است. فایل‌های کاری صدا در `.drive-export/` می‌مانند و در گیت ثبت نمی‌شوند.
