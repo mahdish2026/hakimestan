@@ -492,3 +492,18 @@ html[data-theme="paper"] .bk-fig { border-color: #e4d4b4; }
   .top-nav button .tx, .top-nav .top-lobby .tx { display: none; }
   .top-nav button, .top-nav .top-lobby { min-width: 40px; justify-content: center; padding: 4px 8px; font-size: 1rem; }
 }
+
+/* آهنگ درس */
+.ol-song .sg-top { display: flex; align-items: center; gap: 14px; }
+.ol-song .sg-disc { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; background: radial-gradient(circle, #fff 0 9px, #ffcf4a 10px 18px, #5b3ea8 19px 100%); color: #fff; box-shadow: 0 6px 16px rgba(91, 62, 168, .3); }
+.ol-song.on .sg-disc { animation: sgSpin 3.2s linear infinite; }
+@keyframes sgSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ol-song.on .sg-disc { animation: none; } }
+.ol-song .sg-audio { width: 100%; margin: 6px 0 4px; }
+.ol-song .sg-ai { display: block; color: var(--mut); font-weight: 700; font-size: 13px; }
+.ol-song .sg-lh { margin: 16px 0 8px; font-size: 18px; font-weight: 900; color: var(--b); }
+.ol-song .sg-ly { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.ol-song .sg-b { border: 2px solid var(--line); border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: column; line-height: 2; font-size: 16px; font-weight: 700; }
+.ol-song .sg-b b { color: var(--mut); font-size: 13px; }
+.ol-song .sg-b.ch { background: var(--yl); border-color: #f4c84a; }
+html[data-theme="night"] .ol-song .sg-b.ch { border-color: #8a6a1c; }
