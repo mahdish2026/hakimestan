@@ -8,7 +8,8 @@
 
 Source of every lesson: tools/oloom5/dNN.json (scenes with spoken sentences, {"pause": q} markers,
 answers, quiz). Scene drawings and lesson games live in games/oloom5/dNN/lesson.js.
-Narration voice: synthetic «حکیم» (fa-IR). Each sentence is a separate item, so the timeline is exact:
+Narration voice: synthetic «حکیم» — always an Iranian Persian (fa-IR) voice that speaks colloquial
+Persian well (conversational); never ask the owner again — see AGENTS.md. Each sentence is a separate item, so the timeline is exact:
   scene audio = s0 + GAP + s1 + … ; after a sentence followed by {"pause"} → PAUSE seconds of silence.
 WORK defaults to .drive-export/oloom5s (git-ignored); override with env OLOOM_WORK.
 """
