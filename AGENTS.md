@@ -17,3 +17,13 @@ Always use an **Iranian Persian (`fa-IR`) voice that speaks colloquial Persian n
 ## روال ساخت درس‌های علوم پنجم
 
 روال کامل در `tools/oloom5/build.py` (prep → TTS → split → build) و `README.md` آمده است. فایل‌های کاری صدا در `.drive-export/` می‌مانند و در گیت ثبت نمی‌شوند.
+
+## برنامه‌های درایو، جدا از سایت
+
+- هر چیزی که صاحب پروژه برای **گوگل‌درایو** خواسته است (فیلم و برنامهٔ تک‌درسیِ ریاضی، مطالعات و درس‌های دیگرِ خارج از مدرسه‌های سایت) **فقط در درایو** می‌ماند: **هیچ صفحه، فایل، کارت، پیوند، ثبت در پنل معلم، sitemap یا sw.js در سایت برایش ساخته نشود.**
+- برنامه‌های درایوی که تا ۱۴۰۵/۰۹ ساخته شدند (ریاضی ص ۸۶–۸۷ و مطالعات درس ۱۰) از سایت حذف شدند؛ اگر روزی لازم شد، کدشان در تاریخچهٔ گیت پیش از کامیت `90a3913` هست (`games/riazi5*`، `games/motaleat5*`، `tools/riazi5`، `tools/motaleat5`، `tools/solo`).
+- آزمون `tests/phase1-quality-gates.cjs` برگشتن این صفحه‌ها به سایت را رد می‌کند.
+
+## Drive-only programs (English summary)
+
+Anything the owner requests for Google Drive (standalone math / social-studies lesson films and programs) lives **only on Drive** — never add pages, assets, cards, links, teacher-panel entries, sitemap or service-worker entries for it on the site. The earlier ones were removed; their source is recoverable from git history before commit `90a3913`.

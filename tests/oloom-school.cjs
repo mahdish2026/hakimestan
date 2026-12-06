@@ -68,6 +68,20 @@ w = load({ 'hakim.oloom5.v1': { lessons: { 1: { pct: 100, quiz: { best: 12, tot:
 c1 = w.document.querySelector('.game-card');
 assert.equal(c1.querySelector('.tp-txt').textContent, 'درس کامل شد! آزمون ۱۲ از ۱۲');
 assert.ok(c1.querySelector('.trip-progress').classList.contains('is-done'));
+// کارنامهٔ مدرسه: درصد کل، درس‌های کامل، گواهی‌ها، ستاره‌ها و «ادامه بده» به آخرین درس نیمه‌کاره
+w = load({});
+assert.equal(w.document.getElementById('odPct').textContent, '۰٪');
+assert.equal(w.document.getElementById('odGo').getAttribute('href'), 'games/oloom5-d01.html');
+assert.equal(w.document.querySelector('#olDash a[href="games/lab2d.html"]') !== null, true, 'lab link in dashboard');
+w = load({ 'hakim.oloom5.v1': { lessons: { 1: { pct: 100, quiz: { best: 12, tot: 12 }, games: { a: 3, b: 2 }, t: 1 }, 2: { pct: 100, quiz: { best: 9, tot: 16 }, games: { a: 3 }, t: 2 }, 4: { pct: 40, games: { a: 1 }, t: 9 }, 3: { pct: 20, t: 3 } } } });
+assert.equal(w.document.getElementById('odDone').textContent, '۲');
+assert.equal(w.document.getElementById('odCert').textContent, '۲');
+assert.equal(w.document.getElementById('odStars').textContent, '۹');
+assert.equal(w.document.getElementById('odPct').textContent, '۲۲٪');
+assert.equal(w.document.getElementById('odGo').getAttribute('href'), 'games/oloom5-d04.html', 'continue the most recent unfinished lesson');
+assert.equal(w.document.getElementById('odGoTxt').textContent, 'ادامهٔ درس ۴');
+w = load({ 'hakim.oloom5.v1': { lessons: { 1: { pct: 100, t: 1 }, 2: { pct: 100, t: 2 } } } });
+assert.equal(w.document.getElementById('odGo').getAttribute('href'), 'games/oloom5-d03.html', 'next new lesson');
 
 // ---- 3) برنامهٔ هر درس --------------------------------------------------------
 const built = cards.map((c, i) => i + 1).filter((n) => exists(`games/oloom5-d${String(n).padStart(2, '0')}.html`));
@@ -172,4 +186,27 @@ for (const n of built) {
   assert.ok(read('sw.js').includes('oloom5-d(?:0[1-9]|1[0-2])-song'), 'sw caches lesson songs');
   assert.ok(!fs.readdirSync(path.join(root, 'games/audio/suno')).some(f => /[^\x00-\x7f]|\s/.test(f)), 'suno file names are ASCII without spaces');
 }
+// کش آفلاین: صفحه، data.js و lesson.js همهٔ ۱۲ درس در پیش‌کش سرویس‌ورکر
+{
+  const sw = read('sw.js');
+  for (let n = 1; n <= 12; n++) {
+    const nn = String(n).padStart(2, '0');
+    for (const f of [`./games/oloom5-d${nn}.html`, `./games/oloom5/d${nn}/data.js`, `./games/oloom5/d${nn}/lesson.js`]) assert.ok(sw.includes(`'${f}'`), 'sw precache ' + f);
+  }
+}
+// سؤال‌های آموزگار از پنل معلم ← آزمون پایانی؛ و پنل همهٔ درس‌ها را در فهرست سؤال‌ها نشان می‌دهد
+{
+  const eng = read('games/oloom5/engine.js');
+  assert.ok(eng.includes("action: 'tpGetQuestions', gameId: GAME_ID"), 'lesson receives teacher questions');
+  assert.ok(/loadTeacherQs\(\);\n    initQuiz\(\);/.test(eng), 'teacher questions (cache) ready before the quiz intro');
+  assert.ok(eng.includes("QL = D.quiz.concat(TQ)") && eng.includes("questionId: q[4] ? q[3] : 'quiz:'"), 'teacher questions join the quiz and report with their own id');
+  assert.ok(read('panels/teacher.html').includes("Object.keys(GAME_NAMES).filter(id=>/^oloom5-d\\d\\d$/.test(id)&&!have.has(id))"), 'panel lists every oloom lesson for questions');
+  // آزمایشگاه ← بازگشت به همان درس
+  assert.ok(eng.includes("'&amp;from=d' + D.nn"), 'lab links carry the lesson');
+  assert.ok(read('games/lab2d.html').includes('<script src="lab2d-from-lesson.js"></script>\n</head>') && read('sw.js').includes("'./games/lab2d-from-lesson.js'"), 'lab loads back-to-lesson script');
+  const lab = read('games/lab2d-from-lesson.js');
+  assert.ok(lab.includes("RX = /^d(0[1-9]|1[0-2])$/") && lab.includes("a.href = 'oloom5-d' + m[1] + '.html'"), 'lab back-to-lesson link');
+}
+// برنامه‌های درایوی (ریاضی/مطالعات تک‌درس) در سایت نیستند
+assert.ok(!exists('games/riazi5-p86.html') && !exists('games/motaleat5-d10.html') && !exists('games/riazi5') && !exists('games/motaleat5'), 'Drive-only programs are not on the site');
 console.log(`oloom-school: 12 lessons in textbook order (${built.length} built), progress and site wiring OK`);
