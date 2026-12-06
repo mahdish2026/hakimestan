@@ -1435,8 +1435,8 @@
       F.text(mg, 55, 92, 'نیروی لازم', { size: 13, fill: '#37474f' }); S(mg, 'rect', { x: 42, y: 110, width: 26, height: 220, rx: 6, fill: '#eceff1', stroke: '#b0bec5' });
       var need = cl((Math.sin(ANG[n] * Math.PI / 180) + .05 * Math.cos(ANG[n] * Math.PI / 180))), hh = 220 * need;
       meterNeed = S(mg, 'rect', { x: 42, y: 330 - hh, width: 26, height: hh, rx: 6, fill: need > POW ? '#e53935' : '#43a047' });
-      var py = 330 - 220 * POW; S(mg, 'path', { d: 'M34 ' + py + ' H76', stroke: '#ff6f00', 'stroke-width': 3, 'stroke-dasharray': '5 3' }); F.text(mg, 55, py - 8, 'زور کامیون', { size: 12, fill: '#e65100' });
-      F.text(sv, 110 + 10, 60, 'پیچ‌ها: ' + FA(n), { size: 20, fill: '#1b5e20', anchor: 'start' });
+      var py = 330 - 220 * POW; S(mg, 'path', { d: 'M34 ' + py + ' H76', stroke: '#ff6f00', 'stroke-width': 3, 'stroke-dasharray': '5 3' }); S(mg, 'rect', { x: 80, y: py - 13, width: 82, height: 26, rx: 13, fill: '#fff3e0', stroke: '#ff6f00', 'stroke-width': 2 }); F.text(mg, 121, py + 5, 'زور کامیون', { size: 14, fill: '#e65100' });
+      F.text(sv, 150, 50, 'پیچ‌ها: ' + FA(n), { size: 20, fill: '#1b5e20', anchor: 'start' });
       sv.appendChild(smoke.g); place(0);
     }
     function at(d) { d = Math.max(0, Math.min(tot, d)); for (var i = 0; i < lens.length; i++) { if (d <= lens[i] || i === lens.length - 1) { var a = pts[i], b = pts[i + 1], k = Math.min(1, d / lens[i]); return { x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k, dir: b[0] >= a[0] ? 1 : -1, ang: Math.atan2(b[1] - a[1], b[0] - a[0]) }; } d -= lens[i]; } }
@@ -1489,11 +1489,11 @@
     var pr = tag(sv, 160, 80, '', { size: 18, fill: '#37474f', stroke: '#cfd8dc' }), chips = liveBurst(sv);
     var c1 = row(root, G), choose = btns(c1, G, [{ t: '🔪 چاقو (لبهٔ نازک)', on: function () { pick(0); } }, { t: '🥄 قاشق (لبهٔ پهن)', on: function () { pick(1); } }]);
     var c2 = row(root, G), hb = holdBtn(c2, G, '⬇️ فشار بده', 'big'), msg = msgBox(root, G), qa = G.el('div', '', root), bArea = G.el('div', '', root), w = G.el('div', '', root);
-    function pick(i) { tool = i; force = 0; if (cut < 1) cut = 0; say(msg, true, i ? 'قاشق آماده است. فشار بده!' : 'چاقو آماده است. فشار بده!'); }
+    function pick(i) { tool = i; force = 0; cut = i ? 0 : (tried[0] ? 1 : 0); say(msg, true, i ? 'قاشق آماده است. فشار بده!' : 'چاقو آماده است. فشار بده!'); }
     choose.set(0); pick(0);
     tick(sv, function (t, dt) {
       chips.step(dt);
-      if (hb.down && cut < 1) { force = Math.min(100, force + 45 * dt); var pres = force / (tool ? 8 : 1); if (pres >= 30 && !tool) { cut = Math.min(1, cut + dt * .6); if (Math.random() < .3) chips.emit(380, 330 + cut * 50, 1, { col: '#fff8e1', v: 90, r: 3, life: .5 }); if (cut >= 1) { snd('chop'); tried[0] = 1; check2(); } } if (tool && force >= 100 && !tried[1]) { tried[1] = 1; snd('thud'); say(msg, false, 'با همهٔ زورت فشار دادی؛ امّا قاشق در سیب فرو نمی‌رود! لبه‌اش پهن است.'); check2(); } }
+      if (hb.down && (tool ? !tried[1] : cut < 1)) { force = Math.min(100, force + 45 * dt); var pres = force / (tool ? 8 : 1); if (pres >= 30 && !tool) { cut = Math.min(1, cut + dt * .6); if (Math.random() < .3) chips.emit(380, 330 + cut * 50, 1, { col: '#fff8e1', v: 90, r: 3, life: .5 }); if (cut >= 1) { snd('chop'); tried[0] = 1; check2(); } } if (tool && force >= 100 && !tried[1]) { tried[1] = 1; snd('thud'); say(msg, false, 'با همهٔ زورت فشار دادی؛ امّا قاشق در سیب فرو نمی‌رود! لبه‌اش پهن است.'); check2(); } }
       else if (!hb.down) force = Math.max(0, force - 80 * dt);
       var hh = 252 * force / 100; gf.setAttribute('y', (336 - hh).toFixed(1)); gf.setAttribute('height', hh.toFixed(1)); gf.setAttribute('fill', force > 80 ? '#e53935' : force > 40 ? '#fb8c00' : '#66bb6a');
       var sq = tool && force > 20 ? (force - 20) / 80 * .06 : 0;
@@ -1723,19 +1723,19 @@
     var pl = S(sv, 'g', {}); plankG(pl, sv, 180, 10); pl.setAttribute('transform', 'translate(28 ' + (GY + 2) + ') rotate(' + (Math.atan2(-96, 168) * 57.3).toFixed(1) + ')');
     var bw = barrowG(sv, sv); bw.g.setAttribute('transform', 'translate(130 376) rotate(-29.7) scale(.6)');
     /* قرقره روی سه‌پایه */
-    S(sv, 'path', { d: 'M300 320 L360 70 L420 320', stroke: '#6d4c41', 'stroke-width': 8, fill: 'none', 'stroke-linejoin': 'round' }); var pw = wheelG(sv, sv, 16, { spokes: 4 }); pw.set(360, 86, 0);
-    var rp = S(sv, 'path', { d: 'M344 86 V250 M376 86 V190', stroke: '#8d6e63', 'stroke-width': 3 }); void rp; var ld = S(sv, 'rect', { x: 330, y: 190, width: 30, height: 26, rx: 3, fill: '#ffb74d', stroke: '#e65100', 'stroke-width': 2, transform: 'translate(46 0)' }); void ld;
+    S(sv, 'path', { d: 'M318 ' + GY + ' L360 70 L404 ' + GY, stroke: '#6d4c41', 'stroke-width': 8, fill: 'none', 'stroke-linejoin': 'round' }); S(sv, 'path', { d: 'M334 300 H390', stroke: '#6d4c41', 'stroke-width': 5 }); var pw = wheelG(sv, sv, 16, { spokes: 4 }); pw.set(360, 86, 0);
+    var rp = S(sv, 'path', { d: 'M344 86 V250 M376 86 V190', stroke: '#8d6e63', 'stroke-width': 3 }); void rp; var ld = S(sv, 'rect', { x: 330, y: 190, width: 30, height: 26, rx: 3, fill: '#ffb74d', stroke: '#e65100', 'stroke-width': 2, transform: 'translate(31 0)' }); void ld;
     /* گوه: تبر در کنده */
     S(sv, 'path', { d: 'M470 420 V372 Q520 360 570 372 V420 Z', fill: F.grad(sv, [['#a1887f', 0], ['#6d4c41', 1]]) }); S(sv, 'ellipse', { cx: 520, cy: 372, rx: 50, ry: 12, fill: '#d7a86e', stroke: '#8d6e63', 'stroke-width': 2 });
     var ax = S(sv, 'g', {}); axeG(ax, sv); ax.setAttribute('transform', 'translate(590 330) rotate(-62) scale(.55)');
     /* پیچ در تخته */
-    S(sv, 'rect', { x: 600, y: 300, width: 140, height: 30, rx: 4, fill: F.grad(sv, [['#d7a86e', 0], ['#a0703c', 1]]), stroke: '#6d4c2a', 'stroke-width': 2 }); var sc = screwG(sv, sv, 70, 8, { pitch: 10 }); sc.set(670, 254, 0);
+    S(sv, 'path', { d: 'M592 230 V262 L566 230 Z', fill: '#8d6e63' }); S(sv, 'rect', { x: 446, y: 206, width: 150, height: 26, rx: 4, fill: F.grad(sv, [['#d7a86e', 0], ['#a0703c', 1]]), stroke: '#6d4c2a', 'stroke-width': 2 }); var sc = screwG(sv, sv, 70, 8, { pitch: 10 }); sc.set(516, 166, 0);
     /* چرخ و محور: چاه کوچک */
-    S(sv, 'path', { d: 'M560 160 V250 M680 160 V250', stroke: '#6d4c41', 'stroke-width': 7 }); S(sv, 'rect', { x: 560, y: 150, width: 120, height: 18, rx: 8, fill: '#a0703c' }); S(sv, 'ellipse', { cx: 690, cy: 159, rx: 9, ry: 30, fill: 'none', stroke: '#8d5a2b', 'stroke-width': 5 }); S(sv, 'path', { d: 'M690 129 h18', stroke: '#5d4037', 'stroke-width': 5 });
-    S(sv, 'path', { d: 'M550 250 Q620 270 690 250 V290 H550 Z', fill: '#90a4ae', stroke: '#546e7a', 'stroke-width': 2 }); S(sv, 'path', { d: 'M620 168 V230', stroke: '#8d6e63', 'stroke-width': 3 }); S(sv, 'rect', { x: 608, y: 226, width: 24, height: 20, fill: '#78909c' });
+    S(sv, 'path', { d: 'M604 150 V260 M724 150 V260', stroke: '#6d4c41', 'stroke-width': 7 }); S(sv, 'rect', { x: 604, y: 150, width: 120, height: 18, rx: 8, fill: '#a0703c' }); S(sv, 'ellipse', { cx: 734, cy: 159, rx: 9, ry: 30, fill: 'none', stroke: '#8d5a2b', 'stroke-width': 5 }); S(sv, 'path', { d: 'M734 129 h16', stroke: '#5d4037', 'stroke-width': 5 });
+    S(sv, 'path', { d: 'M664 168 V236', stroke: '#8d6e63', 'stroke-width': 3 }); S(sv, 'rect', { x: 652, y: 232, width: 24, height: 20, fill: '#78909c' }); S(sv, 'ellipse', { cx: 664, cy: 262, rx: 72, ry: 12, fill: '#455a64' }); S(sv, 'path', { d: 'M592 262 Q664 284 736 262 V' + GY + ' H592 Z', fill: F.grad(sv, [['#bcaaa4', 0], ['#8d6e63', 1]]), stroke: '#5d4037', 'stroke-width': 2 }); for (var br = 0; br < 5; br++) S(sv, 'path', { d: 'M' + (600 + (br % 2) * 16) + ' ' + (300 + br * 24) + ' h128', stroke: 'rgba(80,50,30,.35)', 'stroke-width': 2, 'stroke-dasharray': '28 6' });
     /* اهرم: دیلم زیر سنگ */
     S(sv, 'path', { d: 'M40 210 Q60 170 110 178 Q140 190 132 220 Z', fill: '#9e9e9e', stroke: '#616161', 'stroke-width': 2 }); S(sv, 'path', { d: 'M150 236 L160 220 L170 236 Z', fill: '#e53935' }); S(sv, 'path', { d: 'M110 212 L240 186', stroke: '#455a64', 'stroke-width': 7, 'stroke-linecap': 'round' }); S(sv, 'path', { d: 'M20 236 H260', stroke: '#8d6e63', 'stroke-width': 3 });
-    var parts = { ramp: [100, 380, 40], pulley: [360, 110, 36], wedge: [540, 330, 38], screw: [670, 268, 30], wheel: [620, 180, 46], lever: [150, 208, 42, 0, -6] };
+    var parts = { ramp: [100, 380, 40], pulley: [360, 110, 36], wedge: [540, 330, 38], screw: [516, 196, 32], wheel: [664, 190, 50], lever: [150, 208, 42, 0, -6] };
     var Q = [
       { k: 'ramp', q: 'سطح شیب‌دار را پیدا کن.', name: 'سطح شیب‌دار', ok: 'تختهٔ کج، بالا بردن فرغون را آسان می‌کند.' },
       { k: 'wedge', q: 'گوه را پیدا کن.', name: 'گوه', ok: 'تیغهٔ تبر گوه است و چوب را می‌شکافد.' },
@@ -1745,8 +1745,8 @@
       { k: 'lever', q: 'اهرم را پیدا کن (از درس قبل!).', name: 'اهرم', ok: 'دیلم روی تکیه‌گاه، سنگ سنگین را بلند می‌کند.' }
     ];
     tick(sv, function (t) { sky(t); });
-    var b2 = G.el('div', '', root), w = G.el('div', '', root);
     hunt(root, G, sv, parts, Q, M, function () {
+      var b2 = G.el('div', '', root), w = G.el('div', '', root);
       snd('ding'); para(b2, G, '<b>بخش دوم:</b> جاهای خالی خلاصهٔ درس را پر کن.');
       G.blanks(G.el('div', '', b2), {
         text: 'سطح شیب‌دار نیروی لازم را [[کم]] می‌کند، امّا راه [[بلندتر]] می‌شود. وسیله‌ای که یک لبه‌اش از لبهٔ دیگر نازک‌تر است [[گوه]] نام دارد. پیچ، سطح شیب‌داری است که دور یک [[میله]] پیچیده شده است. قرقره [[جهت]] نیرو را عوض می‌کند. چرخ و محور از یک میله و یک [[چرخ]] درست شده است. این‌ها همراه با [[اهرم]] شش ماشین ساده‌اند.',
