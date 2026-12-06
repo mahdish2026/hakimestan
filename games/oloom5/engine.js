@@ -301,7 +301,7 @@
     var p = $('#p-lesson');
     p.innerHTML = '<div id="olHolder"><div id="olStage" aria-hidden="true"></div>' +
       '<div class="ol-cover" id="olCover"><span class="cv-n">درس ' + FA(D.n) + ' علوم پنجم</span><span class="cv-t">' + esc(D.title) + '</span>' +
-      '<button type="button" class="cv-play" id="olCvPlay" aria-label="پخش فیلم درس">▶</button><span class="cv-p" id="olCvSub"></span><div class="cv-res" id="olCvRes" hidden></div></div></div>' +
+      '<button type="button" class="cv-play" id="olCvPlay" aria-label="پخش فیلم درس">▶</button><span class="cv-p" id="olCvSub"></span><div class="cv-res" id="olCvRes" hidden></div></div><div class="ol-note" id="olNote" role="status"></div></div>' +
       '<div class="ol-sub" id="olSub" aria-live="off"></div>' +
       '<div class="ol-ctl"><button type="button" class="ol-btn" id="olPlay">▶ پخش</button>' +
       '<button type="button" class="ol-btn ghost" id="olPrev" aria-label="بخش قبل">→</button>' +
@@ -342,7 +342,7 @@
     try { RATE = parseFloat(localStorage.getItem('hakim.oloom5.rate')) || 1; } catch (e) {}
     if (RATES.indexOf(RATE) < 0) RATE = 1;
     var paintRate = function () { var b = $('#olRate'); b.textContent = (RATE < 1 ? '🐢' : RATE > 1 ? '🐇' : '⏱') + ' سرعت: ' + FA(String(RATE).replace('.', '٫')) + '×'; b.setAttribute('aria-pressed', String(RATE !== 1)); b.setAttribute('aria-label', 'سرعت پخش فیلم: ' + FA(String(RATE).replace('.', '٫')) + ' برابر — برای تغییر بزن'); };
-    $('#olRate').onclick = function () { RATE = RATES[(RATES.indexOf(RATE) + 1) % RATES.length]; try { localStorage.setItem('hakim.oloom5.rate', String(RATE)); } catch (e) {} paintRate(); try { aud().playbackRate = RATE; } catch (e) {} };
+    $('#olRate').onclick = function () { RATE = RATES[(RATES.indexOf(RATE) + 1) % RATES.length]; try { localStorage.setItem('hakim.oloom5.rate', String(RATE)); } catch (e) {} paintRate(); try { var a = aud(); a.playbackRate = RATE; a.defaultPlaybackRate = RATE; } catch (e) {} };
     paintRate();
     /* پردهٔ شروع: پخش از اول یا ادامه از جای قبلی */
     var pos = rec.pos, cvSub = $('#olCvSub'), cvRes = $('#olCvRes');
@@ -357,6 +357,7 @@
     }
     $('#olCvPlay').onclick = function () { lessonPlay(); };
     $('#olStage').addEventListener('click', function () { $('#olPlay').click(); });
+    $('#olNote').addEventListener('click', function () { if (voTap) $('#olPlay').click(); });
     $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { openTab(b.dataset.go); }); });
     G.addEventListener('resize', fit); fit();
     G.addEventListener('keydown', function (e) {
@@ -385,7 +386,40 @@
     $('#olStage').style.transform = 'scale(' + k + ')'; holder.style.width = W * k + 'px'; holder.style.height = H * k + 'px';
   }
   function sc() { return TL.scenes[cur]; }
-  function aud() { return getA(audioUrl(sc().id)); }
+  /* ── گوینده: یک پخش‌کنندهٔ ثابت برای همهٔ بخش‌ها ──
+     • آیفون/سافاری فقط پخش‌کننده‌ای را آزاد می‌کند که یک بار با لمس کاربر شروع شده؛ پس یکی می‌سازیم و همان را نگه می‌داریم.
+     • اگر صدا هنوز نرسیده (اینترنت کند)، فیلم حداکثر VO_PATIENCE ثانیه منتظر می‌ماند و بعد با زیرنویس جلو می‌رود؛
+       به‌محض رسیدن صدا، صدا با فیلم هم‌گام می‌شود. خطای بارگیری هر چند ثانیه دوباره امتحان می‌شود.
+     • صدای بخش بعد از پیش بارگیری می‌شود تا وسط فیلم وقفه نیفتد. */
+  var VO = null, VO_PATIENCE = 3, voPrimed = false, voWait = 0, voFree = false, voErrAt = 0, voTap = false, voFetched = {}, voNote = '';
+  function voice() {
+    if (!VO) { VO = new Audio(); VO.preload = 'auto'; VO.addEventListener('error', function () { voErrAt = Date.now(); }); }
+    return VO;
+  }
+  function aud() {
+    var a = voice(), u = audioUrl(sc().id);
+    if (a.__u !== u) { a.__u = u; voWait = 0; voFree = false; voErrAt = 0; a.src = u; try { a.defaultPlaybackRate = RATE; } catch (e) {} prefetch(cur + 1); }
+    return a;
+  }
+  function prefetch(i) {
+    if (i < 0 || i >= NSC || typeof G.fetch !== 'function') return;
+    var u = audioUrl(TL.scenes[i].id); if (voFetched[u]) return; voFetched[u] = 1;
+    try { G.fetch(u).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { voFetched[u] = 0; }); } catch (e) { voFetched[u] = 0; }
+  }
+  function primeA(a) {   /* در همان لمس کاربر: آزادکردن پخش‌کننده برای پخش‌های بعدی (بی‌صدا، چون فوراً متوقف می‌شود) */
+    if (voPrimed) return; voPrimed = true; if (!a.paused) return;
+    try { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); a.pause(); } catch (e) {}
+  }
+  function playA(a) {
+    var pr; try { pr = a.play(); } catch (e) {}
+    if (pr && pr.catch) pr.catch(function (e) {
+      if (e && e.name === 'NotAllowedError' && playing) { lessonPause(); voTap = true; }
+    });
+  }
+  function setNote(m) {
+    if (m === voNote) return; voNote = m; var n = $('#olNote'); if (!n) return;
+    n.textContent = m; n.classList.toggle('on', !!m); n.classList.toggle('tap', m !== '' && voTap);
+  }
   function go(i, tt) {
     try { aud().pause(); } catch (e) {}
     cur = Math.max(0, Math.min(NSC - 1, i)); t = tt || 0; doneP = {}; waitFor = null; $('#olWait').classList.remove('on');
@@ -393,12 +427,15 @@
     var a2 = aud(); try { a2.pause(); a2.currentTime = 0; } catch (e) {}
     paint();
   }
-  function lessonPlay() { stopClip(); playing = true; waitFor = null; $('#olWait').classList.remove('on'); var cv = $('#olCover'); if (cv) cv.hidden = true; syncA(true); $('#olPlay').textContent = '❚❚ توقف'; }
+  function lessonPlay() { stopClip(); playing = true; voTap = false; waitFor = null; $('#olWait').classList.remove('on'); var cv = $('#olCover'); if (cv) cv.hidden = true; primeA(aud()); syncA(true); $('#olPlay').textContent = '❚❚ توقف'; }
   function lessonPause() { if (!TL) return; var was = playing; playing = false; try { aud().pause(); } catch (e) {} var b = $('#olPlay'); if (b) b.textContent = '▶ پخش'; if (was) savePos(); }
   function syncA(force) {
     var a = aud(), s = sc(), at = t - TL.lead;
-    if (playing && at >= 0 && at < s.adur) { if (a.paused || force) { try { a.currentTime = at; a.playbackRate = RATE; } catch (e) {} var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } }
-    else a.pause();
+    if (playing && at >= 0 && at < s.adur) {
+      if (a.error) { if (!force && Date.now() - voErrAt < 6000) return; voErrAt = Date.now(); try { a.load(); } catch (e) {} }
+      if (a.paused || force) { try { a.currentTime = at; a.playbackRate = RATE; } catch (e) {} playA(a); }
+    }
+    else if (!a.paused) a.pause();
   }
   function markSeen(i) {
     var id = D.scenes[i].id; if (rec.seen[id]) return;
@@ -429,10 +466,17 @@
   function tick(now) {
     var dt = Math.min(.1, (now - last) / 1000); last = now;
     if (playing) {
-      var s = sc(), a = aud(), at = t - TL.lead;
-      if (!a.paused && at >= 0 && at < s.adur) t = TL.lead + a.currentTime; else t += dt * RATE;
+      var s = sc(), a = aud(), at = t - TL.lead, inA = at >= 0 && at < s.adur;
+      if (inA && !a.paused && !a.error) {
+        if (a.readyState >= 3 && !a.seeking) {
+          if (voFree) { voFree = false; if (Math.abs(a.currentTime - at) > .4) try { a.currentTime = at; } catch (e) {} }
+          else t = TL.lead + a.currentTime;
+          voWait = 0;
+        } else if ((voWait += dt) > VO_PATIENCE) { voFree = true; t += dt * RATE; }   /* صدا نرسیده: فیلم نایستد */
+      } else t += dt * RATE;
       if ((posT += dt) > 5) { posT = 0; savePos(); }
-      if (a.paused && t - TL.lead >= 0 && t - TL.lead < s.adur - .05) syncA();
+      if ((a.paused || a.error) && t - TL.lead >= 0 && t - TL.lead < s.adur - .05) syncA();
+      setNote(!playing ? '' : inA && a.error ? '🔇 صدا هنوز نرسیده؛ با زیرنویس ادامه می‌دهیم…' : inA && !a.paused && voWait > .6 ? '⏳ صدا در راه است…' : '');
       if (stopAtQ) s.pauses.forEach(function (p, k) {
         if (!doneP[k] && t >= p.s + .6) { doneP[k] = 1; t = p.s + .6; lessonPause(); waitFor = p; $('#olWaitQ').textContent = p.q; $('#olWait').classList.add('on'); }
       });
@@ -442,6 +486,7 @@
         else { t = s.dur; lessonPause(); savePos(true); }
       }
     }
+    else setNote(voTap ? '🔈 برای شنیدن صدا اینجا را بزن' : '');
     if ($('#p-lesson').classList.contains('on')) paint();
     G.requestAnimationFrame(tick);
   }

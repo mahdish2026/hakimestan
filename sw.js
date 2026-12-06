@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.246';
+const VERSION = 'hakim-v1.5.247';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -698,19 +698,38 @@ function isPhase5Audio(url) {
   const rel = url.pathname.slice(scope.pathname.length);
   return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/v-(?:ch[1-6]-p\d|f[1-6]-[1-9])\.mp3$/.test(rel) || /^games\/audio\/read\/[0-9a-f]{8}\.mp3$/.test(rel) || /^games\/audio\/read\/num\/(?:v?n\d{1,2}|v?h[1-9]|hz)\.mp3$/.test(rel) || /^games\/math-measurement\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-stats\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-adad\/audio\/(?:L\d\d-[sw]|t-[a-z]+-[a-z]+-\d|num-\d{6,12})\.mp3$/.test(rel) || /^games\/hediyeh5-mehr\/audio\/s(?:0\d|1[0-6])-\d\.mp3$/.test(rel) || /^games\/mahalle-hamdeli\/audio\/s(?:0\d|1[01])-(?:\d-\d|l-\d)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/s(?:0\d|1[0-7])-(?:learn|\d{1,2}-\d{1,2}|g\d-(?:b\d{1,2}(?:-2)?|about)|(?:t\d|g\dq\d)(?:-w)?)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/real\/(?:anthem|ey-iran)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/suno\/[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel) || /^games\/oloom5\/(?:audio\/(?:ok|no)|d(?:0[1-9]|1[0-2])\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/audio\/suno\/(?:board-win|board-next|quest-win|game-end|bed-journey|bed-play|bed-kohan|hakimestan-anthem|lobby-bed|daily-stamp|year-end|hamdeli-song|mehr-song|treasure-win)\.mp3$/.test(rel);
 }
-async function handleGeometryAudio(request) {
-  let full = await matchSafe(request.url);
-  if (!full || full.status !== 200) {
-    const plainReq = new Request(request.url);
-    const net = await fetch(plainReq);
-    if (net && net.status === 200) {
-      await putSafe(ASSETS_CACHE, plainReq, net);
-      full = net;
-    } else {
-      return fetch(request);
-    }
-  }
+// پرکردن کش صدا در پس‌زمینه (هر فایل فقط یک بار هم‌زمان دانلود می‌شود)
+const audioFills = new Map();
+function fillAudioCache(url, net) {
+  if (audioFills.has(url)) return audioFills.get(url);
+  const req = new Request(url);
+  const job = (net ? Promise.resolve(net) : fetch(req)).then(r => putSafe(ASSETS_CACHE, req, r)).catch(() => false).finally(() => audioFills.delete(url));
+  audioFills.set(url, job);
+  return job;
+}
+async function handleGeometryAudio(request, event) {
+  const full = await matchSafe(request.url);
   const range = request.headers.get('range');
+  if (!full || full.status !== 200) {
+    // در کش نیست: پاسخ شبکه بی‌درنگ به پخش‌کننده می‌رسد (پخش منتظر دانلود کامل نمی‌ماند)
+    // و نسخهٔ کامل برای بار بعد و حالت آفلاین در پس‌زمینه ذخیره می‌شود.
+    if (!range) {
+      if (audioFills.has(request.url)) {   // همین فایل در حال ذخیره است: دوباره دانلود نکن
+        await audioFills.get(request.url);
+        const cached = await matchSafe(request.url);
+        if (cached && cached.status === 200) return cached;
+      }
+      const net = await fetch(new Request(request.url));
+      if (net && net.status === 200 && !audioFills.has(request.url)) {
+        const job = fillAudioCache(request.url, net.clone());
+        if (event && event.waitUntil) event.waitUntil(job);
+      }
+      return net;
+    }
+    const job = fillAudioCache(request.url);
+    if (event && event.waitUntil) event.waitUntil(job);
+    return fetch(request);
+  }
   if (!range) return full;
   const bytes = await full.arrayBuffer(), size = bytes.byteLength;
   const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
@@ -739,7 +758,7 @@ self.addEventListener('fetch', (event) => {
   // External APIs and explicitly private requests must never use app storage.
   if (url.origin !== new URL(self.registration.scope).origin || request.cache === 'no-store' || request.headers.has('authorization')) return;
 
-  if (isGeometryAudio(url) || isDecimalAudio(url) || isTimeMissionAudio(url) || isExtractedAudio(url) || isPhase5Audio(url)) { event.respondWith(handleGeometryAudio(request).catch(() => new Response('', {status:503}))); return; }
+  if (isGeometryAudio(url) || isDecimalAudio(url) || isTimeMissionAudio(url) || isExtractedAudio(url) || isPhase5Audio(url)) { event.respondWith(handleGeometryAudio(request, event).catch(() => new Response('', {status:503}))); return; }
   // سایر Rangeها بدون تغییر به شبکه می‌روند.
   if (request.headers.get('range')) return;
 
