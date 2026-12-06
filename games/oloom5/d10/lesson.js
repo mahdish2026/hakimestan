@@ -844,8 +844,8 @@
         M.set(u);
         var P0 = 4, cyc = u / P0, ph = cyc % 1, nightK = cl(Math.sin(ph * Math.PI * 2 - Math.PI / 2) * 1.6 + .2), n = Math.floor(cyc + .25);
         op(night, nightK * .7); twinkleAll(stars, u, nightK); if (nightK < .05) stars.forEach(function (s) { s.el.setAttribute('opacity', 0); });
-        var an = ph * Math.PI * 2; tr(sun.g, 0, 0); sun.g.setAttribute('transform', 'translate(' + P(380 + Math.cos(an - Math.PI / 2) * 0, 0) + ')'); op(sun.g, 1 - nightK);
-        sun.g.setAttribute('transform', 'translate(' + P(Math.sin(an) * 280 + 0, (1 - Math.cos(an)) * 60) + ')');
+        var an = ph * Math.PI * 2; op(sun.g, 1 - nightK);   /* خورشید روی کمانی بالای آسمان: ظهر وسط، غروب کنار */
+        sun.g.setAttribute('transform', 'translate(' + P(380 + Math.sin(an) * 280, 70 + (1 - Math.cos(an)) * 60) + ')');
         tr(moon, 380 - Math.sin(an) * 280, 70 + (1 + Math.cos(an)) * 40); op(moon, nightK);
         var deg = Math.min(6, .6 + n * 1.1 + nightK * .6);
         rk.set(deg, 0, mix('#29b6f6', '#e1f5fe', nightK), 1);

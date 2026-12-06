@@ -713,7 +713,7 @@
       root.innerHTML = ''; M = 0;
       head(root, G, 'عروسک سبک در ۱۵ سانتی‌متری تکیه‌گاه ثابت است. لیوان عروسک سنگین را با لغزنده جابه‌جا کن و هر بار «ثبت در جدول» را بزن. باید دست‌کم یک بار لیوان سنگین را <b>بالاتر از لیوان سبک</b> ببری.');
       var tb = G.el('div', 'bk-tw', root);
-      tb.innerHTML = '<table class="bk-table"><thead><tr><th>مرحله</th><th>فاصلهٔ لیوان سبک</th><th>فاصلهٔ لیوان سنگین</th><th>شکل خط‌کش</th></tr></thead><tbody></tbody></table>';
+      tb.innerHTML = '<table class="bk-table bk-fit"><thead><tr><th>مرحله</th><th>فاصلهٔ لیوان سبک</th><th>فاصلهٔ لیوان سنگین</th><th>شکل خط‌کش</th></tr></thead><tbody></tbody></table>';
       var body = tb.querySelector('tbody');
       var sv = sim(root, G, 760, 440, 'خط‌کش روی پاک‌کن با دو لیوان عروسک', 680), lab = rulerLab(sv); lab.cups[0].doll(false); lab.cups[1].doll(true);
       var d = 15, ang = 0, rows = 0, up = false;
