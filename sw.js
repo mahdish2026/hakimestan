@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.254';
+const VERSION = 'hakim-v1.5.255';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -354,6 +354,7 @@ const PREFETCH_PAGES = [
   './assets/messenger/conversation-orbit.svg',
   './assets/messenger/stardust.svg',
   './panels/teacher.html',
+  './panels/codes.html',
   './css/teacher-workspace.css',
   './assets/teacher/learning-garden.svg',
   './404.html',

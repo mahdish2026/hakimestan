@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<!-- hakim-csp:start -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss: blob:; manifest-src 'self'; worker-src 'self' blob:">
+<!-- hakim-csp:end -->
+
+<!-- hakim-core:start -->
+<link rel="stylesheet" href="../css/a11y.css">
+<!-- hakim-core:end -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5b3df5">
+<title>کدهای دانش‌آموزان — حکیمستان</title>
+<meta name="description" content="مدیریت کدهای پاسخ‌های امن مدرسهٔ علوم حکیمستان — ساخت، تعویض، قطع و چاپ کارت کد دانش‌آموزان، ویژهٔ آموزگار.">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+:root{
+  --bg:#f5f3ff;--card:#fff;--ink:#1f1747;--muted:#6b6590;--line:#e7e3fb;--soft:#f3f0ff;
+  --vio:#5b3df5;--vio2:#7c5cff;--teal:#0b7a6e;--teal-bg:#e3f8f5;--amber:#9a5b00;--amber-bg:#fff4dc;
+  --rose:#be123c;--rose-bg:#ffe8ee;--green:#166534;--green-bg:#e4f7ea;--sky:#0369a1;--sky-bg:#e3f2fd;
+  --r:20px;--sh:0 10px 30px rgba(52,30,160,.08),0 2px 6px rgba(52,30,160,.05);
+  --font:'Vazirmatn',Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);line-height:1.8;min-height:100vh;
+  background:radial-gradient(900px 500px at 100% -10%,rgba(124,92,255,.18),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(15,159,143,.12),transparent 60%),var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--vio)}
+:focus-visible{outline:3px solid rgba(91,61,245,.45);outline-offset:2px;border-radius:10px}
+
+/* ── سربرگ ── */
+.top{background:linear-gradient(120deg,#4527e8 0%,#6d4aff 55%,#8f6bff 100%);color:#fff;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.18) 0 2px,transparent 3px) 0 0/34px 34px;opacity:.55}
+.top::after{content:"🔑";position:absolute;left:4%;bottom:-28px;font-size:150px;opacity:.13;transform:rotate(-18deg)}
+.top-in{position:relative;max-width:1180px;margin:auto;padding:18px 20px 74px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.crumbs{display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a,.top .btn-lite{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.crumbs a:hover,.top .btn-lite:hover{background:rgba(255,255,255,.26)}
+.hero{position:relative;max-width:1180px;margin:-62px auto 0;padding:0 20px}
+.hero-card{background:var(--card);border-radius:26px;box-shadow:var(--sh);padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.hero h1{margin:0;font-size:clamp(22px,3.4vw,30px);line-height:1.4}
+.hero p{margin:2px 0 0;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.chip.ok{background:var(--green-bg);color:var(--green)}.chip.bad{background:var(--rose-bg);color:var(--rose)}.chip.wait{background:var(--soft);color:var(--muted)}
+.chip.warn{background:var(--amber-bg);color:var(--amber)}
+
+main{max-width:1180px;margin:auto;padding:22px 20px 60px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:22px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* ── دکمه‌ها ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:14px;font-weight:700;background:var(--vio);color:#fff;box-shadow:0 6px 16px rgba(91,61,245,.25);transition:transform .12s,box-shadow .12s,background .12s;text-decoration:none}
+.btn:hover{background:#4a2ee0;transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn.ghost{background:var(--soft);color:var(--vio);box-shadow:none}.btn.ghost:hover{background:#e8e2ff}
+.btn.teal{background:var(--teal);box-shadow:0 6px 16px rgba(15,159,143,.25)}.btn.teal:hover{background:#086358}
+.btn.danger{background:var(--rose);box-shadow:0 6px 16px rgba(225,29,72,.22)}.btn.danger:hover{background:#be123c}
+.btn.sm{padding:6px 12px;border-radius:11px;font-size:14px}
+.btn.big{padding:13px 24px;font-size:17px;border-radius:16px}
+.icon-btn{width:36px;height:36px;border-radius:11px;display:inline-grid;place-items:center;background:var(--soft);font-size:16px;transition:background .12s}
+.icon-btn:hover{background:#e8e2ff}
+.icon-btn.danger:hover{background:var(--rose-bg)}
+
+/* ── ورود ── */
+.login{max-width:470px;margin:10px auto 0;text-align:center}
+.login .big-emoji{font-size:58px;line-height:1;margin:4px 0 6px;filter:drop-shadow(0 8px 14px rgba(91,61,245,.25))}
+.login h2{margin:0 0 4px}
+.field{display:block;text-align:right;margin:16px 0 0;font-weight:700;font-size:14px}
+.input{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff;transition:border-color .12s;margin-top:6px}
+.input:focus{border-color:var(--vio2);outline:none}
+.code-in{direction:ltr;text-align:center;letter-spacing:3px;font-size:20px;font-weight:800;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
+.check{display:flex;gap:8px;align-items:center;justify-content:flex-start;margin:12px 0 0;font-size:14px;color:var(--muted);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--vio)}
+.alert{border-radius:14px;padding:10px 14px;margin:14px 0 0;font-size:14px;text-align:right}
+.alert.bad{background:var(--rose-bg);color:#9f1239}.alert.ok{background:var(--green-bg);color:#14532d}.alert.info{background:var(--sky-bg);color:#075985}.alert.warn{background:var(--amber-bg);color:#7c4a03}
+.hint{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:16px;font-size:13.5px;color:var(--muted);text-align:right}
+
+/* ── آمار ── */
+.hello{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.hello h2{margin:0;font-size:22px}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px;display:flex;gap:14px;align-items:center}
+.stat .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex:none}
+.stat b{display:block;font-size:24px;line-height:1.3}
+.stat span{color:var(--muted);font-size:13px}
+.s1 .ic{background:#ece7ff}.s2 .ic{background:var(--teal-bg)}.s3 .ic{background:var(--amber-bg)}.s4 .ic{background:var(--rose-bg)}
+
+/* ── زبانه‌ها ── */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;background:var(--card);border-radius:18px;box-shadow:var(--sh);margin-bottom:16px;scrollbar-width:thin}
+.tab{flex:none;padding:9px 16px;border-radius:13px;font-weight:700;color:var(--muted);white-space:nowrap;transition:background .12s,color .12s}
+.tab:hover{background:var(--soft);color:var(--ink)}
+.tab[aria-selected="true"]{background:linear-gradient(120deg,#5b3df5,#7c5cff);color:#fff;box-shadow:0 6px 14px rgba(91,61,245,.25)}
+.tab .n{display:inline-block;min-width:22px;padding:0 6px;margin-inline-start:4px;border-radius:999px;background:rgba(0,0,0,.08);font-size:12px}
+.tab[aria-selected="true"] .n{background:rgba(255,255,255,.25)}
+
+/* ── فهرست ── */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 230px;position:relative}
+.search input{padding-inline-start:40px;margin:0}
+.search::before{content:"🔍";position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.6}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{padding:6px 13px;border-radius:999px;background:var(--soft);font-size:13.5px;font-weight:700;color:var(--muted)}
+.fchip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(120deg,#efeaff,#e8fbf8);border:1px dashed #c9bdff;border-radius:16px;padding:10px 14px;margin-bottom:14px}
+.bulk b{margin-inline-end:auto}
+.people{display:grid;gap:12px}
+.person{border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:auto auto 1fr auto;gap:6px 14px;align-items:center;transition:border-color .12s,box-shadow .12s;background:#fff}
+.person:hover{border-color:#d6ccff;box-shadow:0 6px 18px rgba(52,30,160,.06)}
+.person.sel{border-color:var(--vio2);background:#faf8ff}
+.person.off{background:#fbfbfd}.person.off .who b{color:var(--muted)}
+.person .pick{width:20px;height:20px;accent-color:var(--vio)}
+.avatar{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;flex:none}
+.who b{font-size:17px}
+.who .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.badge{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.r-student{background:var(--teal-bg);color:var(--teal)}.r-judge{background:var(--amber-bg);color:var(--amber)}.r-teacher{background:#ece7ff;color:var(--vio)}
+.st-on{background:var(--green-bg);color:var(--green)}.st-off{background:#eef0f4;color:#64748b}.st-exp{background:var(--rose-bg);color:var(--rose)}.st-soon{background:var(--amber-bg);color:var(--amber)}
+.me{background:var(--ink);color:#fff}
+.meta{grid-column:3/5;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted)}
+.meta .codebox{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:10px;padding:2px 4px 2px 10px;color:var(--ink)}
+.meta code{direction:ltr;font-family:ui-monospace,Consolas,monospace;font-weight:800;letter-spacing:1.5px;font-size:14px}
+.meta .mini{width:28px;height:28px;border-radius:8px;display:inline-grid;place-items:center;font-size:13px}
+.meta .mini:hover{background:#e3dcff}
+.acts{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.switch{width:52px;height:30px;border-radius:999px;background:#d7d9e0;position:relative;transition:background .15s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:right .15s}
+.switch[aria-checked="true"]{background:var(--green)}
+.switch[aria-checked="true"]::after{right:25px}
+.empty{text-align:center;padding:34px 10px;color:var(--muted)}
+.empty .e{font-size:46px;display:block}
+
+/* ── افزودن ── */
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+textarea.input{min-height:230px;resize:vertical;line-height:2}
+.seg{display:inline-flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap;margin-top:6px}
+.seg button{padding:7px 14px;border-radius:11px;font-weight:700;color:var(--muted);font-size:14px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--vio);box-shadow:0 2px 8px rgba(52,30,160,.12)}
+.datep{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.datep select{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.presets button{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--vio);font-weight:700}
+.presets button:hover{background:#e8e2ff}
+.datep-out{font-size:13px;color:var(--muted);margin-top:6px}
+.made{margin-top:16px}
+.made-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}
+.made-item{background:var(--soft);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.made-item code{direction:ltr;font-weight:800;letter-spacing:1px;font-family:ui-monospace,Consolas,monospace}
+
+/* ── کارت‌ها ── */
+.cards-prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.pcard{border:2.5px dashed #b9a8ff;border-radius:20px;padding:16px 18px;background:linear-gradient(160deg,#fff 0%,#f6f3ff 100%);position:relative;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+.pcard::after{content:"🔑";position:absolute;left:10px;top:6px;font-size:40px;opacity:.12;transform:rotate(-20deg)}
+.pc-top{font-size:12.5px;font-weight:800;color:var(--vio);letter-spacing:.2px}
+.pc-name{font-size:21px;font-weight:800;margin:4px 0 2px}
+.pc-code{direction:ltr;text-align:center;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:900;letter-spacing:4px;background:#fff;border:2px solid #e2dbff;border-radius:14px;padding:6px 0;margin:8px 0}
+.pcard ol,details.faq ol{list-style-type:persian}
+.pcard ol{margin:6px 0 4px;padding-inline-start:20px;font-size:13px;line-height:1.85}
+.pc-foot{font-size:12px;color:var(--muted);border-top:1px solid #e7e3fb;padding-top:6px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.radio-row{display:flex;gap:8px;flex-wrap:wrap}
+.radio-row label{display:flex;gap:6px;align-items:center;background:var(--soft);padding:8px 14px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px}
+.radio-row input{accent-color:var(--vio)}
+#printArea{display:none}
+
+/* ── گزارش ── */
+.log-list{display:grid;gap:8px}
+.log-item{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.log-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:var(--soft)}
+.log-item b{font-size:15px}
+.log-item .txt{background:#fbfaff;border-radius:10px;padding:4px 10px;margin-top:4px;font-size:13.5px;color:#3b3466;white-space:pre-wrap;word-break:break-word}
+.log-item time{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.res-ok{color:var(--green);font-weight:700}.res-bad{color:var(--rose);font-weight:700}.res-lim{color:var(--amber);font-weight:700}
+
+/* ── تنظیمات ── */
+.set-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:0}
+.set-row .lbl b{display:block}
+.set-row .lbl span{font-size:13px;color:var(--muted)}
+.stepper{display:inline-flex;align-items:center;background:var(--soft);border-radius:14px;padding:4px}
+.stepper button{width:36px;height:36px;border-radius:11px;font-size:20px;font-weight:800;color:var(--vio)}
+.stepper button:hover{background:#fff}
+.stepper input{width:70px;text-align:center;border:0;background:transparent;font-weight:800;font-size:17px}
+.bank{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.bank th,.bank td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.bank th{color:var(--muted);font-weight:700;font-size:13px}
+
+/* ── راهنما ── */
+details.faq{border:1px solid var(--line);border-radius:16px;padding:0 16px;margin-bottom:10px;background:#fff}
+details.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;gap:10px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";margin-inline-start:auto;color:var(--vio);font-weight:800}
+details.faq[open] summary::after{content:"－"}
+details.faq p,details.faq ol{margin:0 0 14px;color:#433c6e}
+
+/* ── پنجره و پیام ── */
+.ov{position:fixed;inset:0;background:rgba(24,16,64,.45);backdrop-filter:blur(3px);display:grid;place-items:center;padding:18px;z-index:50;animation:fade .15s}
+.dlg{background:#fff;border-radius:24px;box-shadow:0 30px 80px rgba(24,16,64,.35);width:min(520px,100%);max-height:92vh;overflow:auto;padding:22px;animation:pop .18s}
+.dlg h3{margin:0 0 4px;font-size:20px}
+.dlg .row{display:flex;gap:10px;justify-content:flex-start;margin-top:20px;flex-wrap:wrap}
+.newcode{direction:ltr;text-align:center;font-family:ui-monospace,Consolas,monospace;font-size:30px;font-weight:900;letter-spacing:4px;background:var(--soft);border-radius:16px;padding:12px;margin:14px 0}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{transform:scale(.94);opacity:0}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:14px;box-shadow:0 14px 34px rgba(24,16,64,.3);z-index:60;font-weight:700;max-width:92vw;animation:pop .18s}
+.toast.bad{background:var(--rose)}
+.busy{position:fixed;top:0;left:0;right:0;height:4px;z-index:70;background:linear-gradient(90deg,transparent,#7c5cff,#0f9f8f,transparent);background-size:50% 100%;animation:bar 1s linear infinite}
+@keyframes bar{from{background-position:-50% 0}to{background-position:150% 0}}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .7s linear infinite;display:inline-block}
+.btn.ghost .spin{border-color:rgba(91,61,245,.25);border-top-color:var(--vio)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--soft);border-radius:14px;padding:12px 14px 12px 14px;padding-inline-start:52px;position:relative}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--vio);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+kbd{direction:ltr;display:inline-block;background:#fff;border:1px solid #d9d3f5;border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:12.5px;font-family:inherit}
+
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .top-in{padding-bottom:70px}.hero-card{padding:18px}
+  .person{grid-template-columns:auto 1fr auto;padding:12px}
+  .person .avatar{display:none}
+  .meta{grid-column:1/4}
+  .acts{grid-column:1/4;justify-content:flex-start}
+  .stat{padding:12px}.stat .ic{width:42px;height:42px;font-size:21px}.stat b{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:grid!important;grid-template-columns:1fr 1fr;gap:6mm}
+  .pcard{border-color:#8b7bd8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<!-- hakim-meta:start -->
+<link rel="canonical" href="https://hakimistan.ir/panels/codes.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حکیمستان">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="کدهای دانش‌آموزان — حکیمستان">
+<meta property="og:description" content="مدیریت کدهای پاسخ‌های امن مدرسهٔ علوم حکیمستان — ساخت، تعویض، قطع و چاپ کارت کد دانش‌آموزان، ویژهٔ آموزگار.">
+<meta property="og:url" content="https://hakimistan.ir/panels/codes.html">
+<meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="کدهای دانش‌آموزان — حکیمستان">
+<meta name="twitter:description" content="مدیریت کدهای پاسخ‌های امن مدرسهٔ علوم حکیمستان — ساخت، تعویض، قطع و چاپ کارت کد دانش‌آموزان، ویژهٔ آموزگار.">
+<meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
+<!-- hakim-meta:end -->
+</head>
+<body>
+<div id="busy" class="busy" hidden></div>
+
+<header class="top">
+  <div class="top-in">
+    <nav class="crumbs" aria-label="مسیر">
+      <a href="teacher.html">→ پنل معلم</a>
+      <a href="../oloom.html">🔬 مدرسهٔ علوم</a>
+    </nav>
+    <button type="button" id="btnLogout" class="btn-lite" hidden>🚪 خروج</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-card">
+    <div>
+      <h1>🔑 کدهای دانش‌آموزان</h1>
+      <p>ساختن، عوض کردن و قطع کدهای «پاسخ‌های امن» مدرسهٔ علوم؛ همه با چند کلیک، بدون رفتن به شیت.</p>
+    </div>
+    <span id="serverChip" class="chip wait"><span class="dot"></span> در حال بررسی سرور…</span>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ورود -->
+  <section id="viewLogin" class="card login" hidden aria-labelledby="loginTitle">
+    <div class="big-emoji" aria-hidden="true">🔐</div>
+    <h2 id="loginTitle">ورود آموزگار</h2>
+    <p class="muted">برای مدیریت کدها، کد آموزگار (۱۲ حرفی) را وارد کنید.</p>
+    <form id="loginForm" autocomplete="off">
+      <label class="field" for="codeIn">کد آموزگار</label>
+      <input id="codeIn" class="input code-in" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX" required>
+      <label class="check"><input type="checkbox" id="remember"> روی این دستگاه به خاطر بسپار <span class="small">(فقط روی رایانهٔ شخصی خودتان)</span></label>
+      <div id="loginAlert" class="alert bad" role="alert" hidden></div>
+      <button type="submit" id="btnLogin" class="btn big" style="width:100%;margin-top:16px">ورود ←</button>
+    </form>
+    <div class="hint">💡 کد آموزگار را یک بار از شیت خصوصی «حکیمستان — پاسخ‌های امن»، برگهٔ <b>«کدها»</b>، ردیف ۲ (ستون «کد») بردارید. بعد از آن همهٔ کارها از همین صفحه انجام می‌شود.</div>
+  </section>
+
+  <!-- به‌روزرسانی سرور -->
+  <section id="viewUpdate" class="card" hidden aria-labelledby="updTitle">
+    <h2 id="updTitle" style="margin-top:0">🛠️ سرور یک به‌روزرسانی کوچک لازم دارد (۲ دقیقه)</h2>
+    <p class="muted" id="updWhy">سرور شما کار می‌کند، ولی نسخهٔ قدیمی است و هنوز دکمه‌های مدیریت را نمی‌شناسد. نشانی سرور عوض نمی‌شود و کدها و پاسخ‌ها دست نمی‌خورند.</p>
+    <ol class="steps">
+      <li>دکمهٔ زیر را بزنید تا کد تازهٔ سرور کپی شود.<br><button type="button" id="btnCopyServer" class="btn teal" style="margin-top:8px">📋 کپی کد تازهٔ سرور</button> <span id="copyServerMsg" class="small muted"></span></li>
+      <li>شیت <b>«حکیمستان — پاسخ‌های امن (خصوصی)»</b> را باز کنید ← منوی <b>Extensions</b> ← <b>Apps Script</b>.</li>
+      <li>داخل کادر کد کلیک کنید، <kbd>Ctrl</kbd>+<kbd>A</kbd> و بعد <kbd>Delete</kbd> بزنید تا خالی شود؛ سپس <kbd>Ctrl</kbd>+<kbd>V</kbd> و ذخیره 💾 (<kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
+      <li>دکمهٔ آبی <b>Deploy</b> ← <b>Manage deployments</b> ← مداد ✏️ ← در <b>Version</b> گزینهٔ <b>New version</b> ← <b>Deploy</b> ← <b>Done</b>.</li>
+      <li>به همین صفحه برگردید و دکمهٔ زیر را بزنید.</li>
+    </ol>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="btnRetry" class="btn">🔄 دوباره امتحان کن</button><a class="btn ghost" id="rawLink" href="https://github.com/mahdish2026/hakimestan/blob/main/server/secure-answers/Code.gs" target="_blank" rel="noopener">کد سرور در گیت‌هاب ↗</a></div>
+  </section>
+
+  <!-- برنامهٔ اصلی -->
+  <section id="viewApp" hidden>
+    <div class="hello">
+      <h2 id="hello">سلام 👋</h2>
+      <div class="quick">
+        <button type="button" class="btn" data-go="add">➕ افزودن دانش‌آموز</button>
+        <button type="button" class="btn ghost" data-go="cards">🖨️ کارت کدها</button>
+        <button type="button" class="btn ghost" id="btnRefresh">🔄 تازه‌سازی</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs" role="tablist" aria-label="بخش‌ها">
+      <button class="tab" role="tab" id="t-people" aria-controls="p-people" aria-selected="true">👥 دانش‌آموزان <span class="n" id="nPeople">۰</span></button>
+      <button class="tab" role="tab" id="t-add" aria-controls="p-add" aria-selected="false">➕ افزودن</button>
+      <button class="tab" role="tab" id="t-cards" aria-controls="p-cards" aria-selected="false">🖨️ کارت‌ها</button>
+      <button class="tab" role="tab" id="t-log" aria-controls="p-log" aria-selected="false">📜 گزارش کار بچه‌ها</button>
+      <button class="tab" role="tab" id="t-settings" aria-controls="p-settings" aria-selected="false">⚙️ تنظیمات</button>
+      <button class="tab" role="tab" id="t-help" aria-controls="p-help" aria-selected="false">❓ راهنما</button>
+    </div>
+
+    <!-- دانش‌آموزان -->
+    <div class="card" role="tabpanel" id="p-people" aria-labelledby="t-people">
+      <div class="toolbar">
+        <div class="search"><input id="q" class="input" type="search" placeholder="جست‌وجوی نام یا یادداشت…" aria-label="جست‌وجو"></div>
+        <div class="filters" id="filters" role="group" aria-label="صافی">
+          <button class="fchip" data-f="all" aria-pressed="true">همه</button>
+          <button class="fchip" data-f="on" aria-pressed="false">فعال</button>
+          <button class="fchip" data-f="off" aria-pressed="false">غیرفعال / منقضی</button>
+          <button class="fchip" data-f="student" aria-pressed="false">دانش‌آموزان</button>
+          <button class="fchip" data-f="judge" aria-pressed="false">داوران</button>
+          <button class="fchip" data-f="teacher" aria-pressed="false">آموزگاران</button>
+        </div>
+      </div>
+      <div class="toolbar" style="margin-top:-4px">
+        <label class="check" style="margin:0"><input type="checkbox" id="pickAll"> انتخاب همه</label>
+        <label class="check" style="margin:0"><input type="checkbox" id="showCodes"> نمایش همهٔ کدها</label>
+      </div>
+      <div class="bulk" id="bulk" hidden>
+        <b id="bulkN"></b>
+        <button type="button" class="btn sm teal" data-bulk="on">✅ فعال کن</button>
+        <button type="button" class="btn sm ghost" data-bulk="off">⏸️ غیرفعال کن</button>
+        <button type="button" class="btn sm ghost" data-bulk="expires">📅 تاریخ انقضا</button>
+        <button type="button" class="btn sm ghost" data-bulk="cards">🖨️ چاپ کارت</button>
+        <button type="button" class="btn sm danger" data-bulk="delete">🗑️ حذف</button>
+      </div>
+      <div class="people" id="people"></div>
+    </div>
+
+    <!-- افزودن -->
+    <div class="card" role="tabpanel" id="p-add" aria-labelledby="t-add" hidden>
+      <div class="grid2">
+        <div>
+          <h3 style="margin:0">➕ افزودن یک یا چند نفر</h3>
+          <p class="muted small" style="margin:2px 0 0">هر نام را در <b>یک خط</b> بنویسید. می‌توانید فهرست کلاس را از اکسل یا پیام‌رسان کپی کنید و این‌جا بچسبانید.</p>
+          <label class="field" for="names">نام‌ها <span class="muted small" id="namesN"></span></label>
+          <textarea id="names" class="input" placeholder="سارا احمدی&#10;علی رضایی&#10;…"></textarea>
+        </div>
+        <div>
+          <span class="field">نقش</span>
+          <div class="seg" id="addRole" role="group" aria-label="نقش">
+            <button type="button" data-v="student" aria-pressed="true">🎒 دانش‌آموز</button>
+            <button type="button" data-v="judge" aria-pressed="false">🏅 داور</button>
+            <button type="button" data-v="teacher" aria-pressed="false">👩‍🏫 آموزگار</button>
+          </div>
+          <span class="field">تاریخ انقضا</span>
+          <div id="addExp"></div>
+          <label class="field" for="addNote">یادداشت (اختیاری)</label>
+          <input id="addNote" class="input" maxlength="100" placeholder="مثلاً: پنجم الف">
+          <div id="addAlert" class="alert" hidden></div>
+          <button type="button" id="btnAdd" class="btn big teal" style="width:100%;margin-top:18px">✨ ساخت کد</button>
+        </div>
+      </div>
+      <div class="made" id="made" hidden>
+        <div class="alert ok" id="madeMsg"></div>
+        <div class="made-list" id="madeList"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" id="btnMadeCards">🖨️ چاپ کارت همین‌ها</button>
+          <button type="button" class="btn ghost" id="btnMadeCopy">📋 کپی فهرست نام و کد</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- کارت‌ها -->
+    <div class="card" role="tabpanel" id="p-cards" aria-labelledby="t-cards" hidden>
+      <h3 style="margin:0">🖨️ کارت کد برای هر دانش‌آموز</h3>
+      <p class="muted small" style="margin:2px 0 12px">کارت‌ها را چاپ کنید، با قیچی جدا کنید و به هر بچه کارت خودش را بدهید. هر برگ A4 هشت کارت دارد.</p>
+      <div class="radio-row" id="cardWho" role="radiogroup" aria-label="کارت چه کسانی">
+        <label><input type="radio" name="cw" value="students" checked> همهٔ دانش‌آموزان فعال</label>
+        <label><input type="radio" name="cw" value="selected"> انتخاب‌شده‌ها <span id="cwSel"></span></label>
+        <label><input type="radio" name="cw" value="made"> تازه‌ساخته‌ها <span id="cwMade"></span></label>
+        <label><input type="radio" name="cw" value="all"> همهٔ کدهای فعال</label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button type="button" class="btn" id="btnPrint">🖨️ چاپ کارت‌ها</button>
+        <button type="button" class="btn ghost" id="btnCopyList">📋 کپی فهرست نام و کد</button>
+      </div>
+      <div class="cards-prev" id="cardsPrev"></div>
+    </div>
+
+    <!-- گزارش -->
+    <div class="card" role="tabpanel" id="p-log" aria-labelledby="t-log" hidden>
+      <div class="toolbar">
+        <select id="logWho" class="input" style="width:auto;margin:0" aria-label="نام"><option value="">همهٔ افراد</option></select>
+        <select id="logWhat" class="input" style="width:auto;margin:0" aria-label="نوع کار">
+          <option value="">همهٔ کارها</option><option value="پاسخ">👁️ پاسخ‌های دیده‌شده</option><option value="آزمون">📝 آزمون</option>
+          <option value="ورود">🚪 ورود</option><option value="limit">⏳ رسیدن به سقف</option><option value="admin">🔧 کارهای مدیریت</option>
+        </select>
+        <div class="search"><input id="logQ" class="input" type="search" placeholder="جست‌وجو در جواب‌ها…" aria-label="جست‌وجو در گزارش"></div>
+        <button type="button" class="btn ghost sm" id="btnCsv">⬇️ خروجی اکسل (CSV)</button>
+      </div>
+      <p class="muted small" id="logInfo" style="margin:0 0 10px"></p>
+      <div class="log-list" id="logList"></div>
+      <div style="text-align:center;margin-top:14px"><button type="button" class="btn ghost" id="btnMoreLog">بارگذاری گزارش‌های قدیمی‌تر</button></div>
+    </div>
+
+    <!-- تنظیمات -->
+    <div class="card" role="tabpanel" id="p-settings" aria-labelledby="t-settings" hidden>
+      <div class="grid2">
+        <div>
+          <h3 style="margin:0">⚙️ قانون‌های پاسخ‌گویی</h3>
+          <div id="setRows"></div>
+          <button type="button" class="btn" id="btnSaveSet" style="margin-top:14px" disabled>💾 ذخیرهٔ تنظیمات</button>
+        </div>
+        <div>
+          <h3 style="margin:0">📚 بانک پاسخ‌ها</h3>
+          <p class="muted small" style="margin:2px 0 0">تعداد پاسخ‌ها و سؤال‌های آزمون هر درس در شیت خصوصی. درس ۱ نمونهٔ باز است و کد نمی‌خواهد.</p>
+          <table class="bank" id="bank"></table>
+          <div class="hint">✏️ اگر متن پاسخی را مستقیم در شیت عوض کردید، این دکمه را بزنید تا همان لحظه روی سایت بیاید:<br>
+            <button type="button" class="btn ghost sm" id="btnFlush" style="margin-top:8px">⚡ اعمال فوری تغییرهای شیت</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- راهنما -->
+    <div class="card" role="tabpanel" id="p-help" aria-labelledby="t-help" hidden>
+      <h3 style="margin-top:0">❓ کارهای رایج</h3>
+      <details class="faq" open><summary>🎒 دانش‌آموز کد را کجا وارد کند؟</summary><ol><li>یکی از درس‌های ۲ تا ۱۲ مدرسهٔ علوم را باز کند.</li><li>در زبانهٔ «✍ پاسخ‌ها» یا هنگام آزمون، دکمهٔ «ورود با کد» را بزند و کد کارتش را بنویسد.</li><li>کد روی همان دستگاه به خاطر سپرده می‌شود؛ دفعهٔ بعد لازم نیست دوباره بنویسد.</li></ol></details>
+      <details class="faq"><summary>🔄 کد یک بچه لو رفت یا گمش کرد</summary><p>در فهرست، روی دکمهٔ «🔄» کنار نامش بزنید. کد تازه ساخته می‌شود و کد قبلی <b>همان لحظه</b> باطل است. بعد کارت تازه‌اش را چاپ کنید.</p></details>
+      <details class="faq"><summary>⏸️ قطع موقت دسترسی (مثلاً شب امتحان یا تابستان)</summary><p>کلید سبز کنار نام را خاموش کنید. برای همه با هم: «انتخاب همه» ← «⏸️ غیرفعال کن». هر وقت خواستید دوباره روشنش کنید؛ کدها عوض نمی‌شوند.</p></details>
+      <details class="faq"><summary>🏅 داوران جشنواره</summary><p>کد داوران تا تاریخ انقضایش کار می‌کند و بعد خودکار باطل می‌شود. برای تمدید، «✏️ ویرایش» ← تاریخ تازه. بعد از جشنواره می‌توانید خاموش یا حذفش کنید.</p></details>
+      <details class="faq"><summary>👀 بچه‌ها چه چیزهایی دیده‌اند؟</summary><p>زبانهٔ «📜 گزارش کار بچه‌ها»: هر پاسخی که دیده شده، همراه با <b>جوابی که خود دانش‌آموز پیش از دیدن پاسخ نوشته</b>، و هر جواب آزمون با درست/نادرست. با «خروجی اکسل» می‌توانید آن را نگه دارید.</p></details>
+      <details class="faq"><summary>🔐 امنیت کد آموزگار</summary><p>کد آموزگار همهٔ پاسخ‌ها و همهٔ کدها را باز می‌کند؛ آن را به هیچ‌کس ندهید. روی رایانهٔ مدرسه یا دستگاه مشترک «به خاطر بسپار» را نزنید و آخر کار «🚪 خروج» را بزنید. اگر فکر می‌کنید لو رفته، در فهرست روی «🔄» کنار نام خودتان بزنید.</p></details>
+      <details class="faq"><summary>🧾 شیت هنوز لازم است؟</summary><p>شیت خصوصی جای نگه‌داری کدها و پاسخ‌هاست و این صفحه مستقیم در آن می‌نویسد. برای کارهای روزمره دیگر لازم نیست بازش کنید. فقط آن را با کسی هم‌رسانی (Share) نکنید.</p></details>
+    </div>
+  </section>
+</main>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+'use strict';
+(function () {
+  /* نشانی سرور «پاسخ‌های امن» — همان نشانی games/oloom5/engine.js (SECURE_API). */
+  var API = String(window.HAKIM_SECURE_API || 'https://script.google.com/macros/s/AKfycby_5uC6YTWSZPMWeNrxc8tveSAVgpzPtuno3L6KN55V01gol1M6x8xB1ZYkZVyZUfx0Zw/exec');
+  var NEED = '1.1', KEY = 'hakim.codes.admin', ENGINE_KEY = 'hakim.secure.v1';
+  var ROLE_FA = { student: 'دانش‌آموز', teacher: 'آموزگار', judge: 'داور' };
+  var ROLE_IC = { student: '🎒', teacher: '👩‍🏫', judge: '🏅' };
+  var LESSONS = ['زنگ علوم', 'مادّه تغییر می‌کند', 'رنگین کمان', 'برگی از تاریخ زمین', 'حرکت بدن', 'چه خبر؟ (۱)', 'چه خبر؟ (۲)', 'کارها آسان می‌شود (۱)', 'کارها آسان می‌شود (۲)', 'خاک با ارزش', 'بکارید و بخورید', 'از ریشه تا برگ'];
+  var MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+  var SETTINGS = [
+    ['answers_per_hour', 'سقف پاسخ در ساعت (هر دانش‌آموز)', 'چند پاسخ پرسش کتاب در هر ساعت؛ جلوی برداشتن همهٔ پاسخ‌ها را می‌گیرد.', 1, 500, 5],
+    ['quiz_per_hour', 'سقف جواب آزمون در ساعت', 'هر بار انتخاب گزینه در آزمون یکی حساب می‌شود.', 1, 1000, 10],
+    ['judge_per_hour', 'سقف داوران در ساعت', 'برای کد داوران (پاسخ و آزمون).', 1, 1000, 10],
+    ['min_attempt', 'کمترین طول جواب خود دانش‌آموز', 'چند حرف باید بنویسد تا پاسخ را ببیند (۰ = بدون شرط).', 0, 20, 1],
+    ['failed_logins_per_minute', 'سقف کد نادرست در دقیقه', 'جلوی حدس زدن کدها را می‌گیرد.', 5, 200, 5]
+  ];
+  var ERR = {
+    code: 'این کد درست نیست. کد آموزگار را دوباره از شیت بردارید.', inactive: 'این کد غیرفعال است.', expired: 'زمان این کد تمام شده است.',
+    'teacher-only': 'این کد، کد آموزگار نیست. فقط با کد آموزگار (نقش «آموزگار») می‌شود کدها را مدیریت کرد.',
+    busy: 'سرور شلوغ است؛ چند ثانیهٔ دیگر دوباره امتحان کنید.', offline: 'به اینترنت وصل نیستید.', server: 'ارتباط با سرور برقرار نشد؛ دوباره امتحان کنید.',
+    'last-teacher': 'این کار انجام نشد: دست‌کم یک کد آموزگار باید فعال بماند، وگرنه دیگر کسی نمی‌تواند وارد این صفحه شود.',
+    'not-found': 'این ردیف دیگر در شیت نیست؛ صفحه را تازه کنید.', 'bad-request': 'اطلاعات واردشده درست نیست.', setup: 'نشانی سرور تنظیم نشده است.'
+  };
+
+  var S = { code: '', me: null, rows: [], activity: {}, totals: {}, settings: {}, bank: {}, log: [], logFull: false, sel: {}, filter: 'all', q: '', made: [], show: {}, v: '' };
+  var $ = function (id) { return document.getElementById(id); };
+  var fa = function (n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var key = function (c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+  var vnum = function (v) { var p = String(v || '0').split('.'); return (+p[0] || 0) * 1000 + (+p[1] || 0); };
+
+  /* ── تاریخ شمسی ── */
+  function j2g(jy, jm, jd) { jy += 1595; var days = -355668 + 365 * jy + ~~(jy / 33) * 8 + ~~((jy % 33 + 3) / 4) + jd + (jm < 7 ? (jm - 1) * 31 : (jm - 7) * 30 + 186); var gy = 400 * ~~(days / 146097); days %= 146097; if (days > 36524) { gy += 100 * ~~(--days / 36524); days %= 36524; if (days >= 365) days++; } gy += 4 * ~~(days / 1461); days %= 1461; if (days > 365) { gy += ~~((days - 1) / 365); days = (days - 1) % 365; } var gd = days + 1, sa = [0, 31, (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], gm; for (gm = 0; gm < 13 && gd > sa[gm]; gm++) gd -= sa[gm]; return [gy, gm, gd]; }
+  function g2j(gy, gm, gd) { var gdm = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334], gy2 = gm > 2 ? gy + 1 : gy, days = 355666 + 365 * gy + ~~((gy2 + 3) / 4) - ~~((gy2 + 99) / 100) + ~~((gy2 + 399) / 400) + gd + gdm[gm - 1], jy = -1595 + 33 * ~~(days / 12053); days %= 12053; jy += 4 * ~~(days / 1461); days %= 1461; if (days > 365) { jy += ~~((days - 1) / 365); days = (days - 1) % 365; } var jm, jd; if (days < 186) { jm = 1 + ~~(days / 31); jd = 1 + days % 31; } else { jm = 7 + ~~((days - 186) / 30); jd = 1 + (days - 186) % 30; } return [jy, jm, jd]; }
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function isoToJ(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? g2j(+m[1], +m[2], +m[3]) : null; }
+  function jToIso(jy, jm, jd) { var g = j2g(jy, jm, jd); return g[0] + '-' + pad(g[1]) + '-' + pad(g[2]); }
+  function jText(s) { var j = isoToJ(s); return j ? fa(j[2]) + ' ' + MONTHS[j[1] - 1] + ' ' + fa(j[0]) : ''; }
+  function daysLeft(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return null; var end = new Date(+m[1], +m[2] - 1, +m[3]), t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((end - t) / 864e5); }
+  function todayJ() { var d = new Date(); return g2j(d.getFullYear(), d.getMonth() + 1, d.getDate()); }
+  function addDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return iso(d); }
+  function schoolYearEnd() { var t = todayJ(), y = t[1] > 3 ? t[0] + 1 : t[0]; return jToIso(y, 3, 31); }
+  function ago(t) {
+    if (!t) return '—';
+    var s = (Date.now() - t) / 1000;
+    if (s < 90) return 'همین حالا'; if (s < 3600) return fa(Math.round(s / 60)) + ' دقیقه پیش'; if (s < 86400) return fa(Math.round(s / 3600)) + ' ساعت پیش';
+    if (s < 172800) return 'دیروز'; if (s < 604800) return fa(Math.round(s / 86400)) + ' روز پیش';
+    var d = new Date(t); return jText(iso(d));
+  }
+  function stamp(t) { if (!t) return ''; var d = new Date(t); return jText(iso(d)) + '، ساعت ' + fa(pad(d.getHours()) + ':' + pad(d.getMinutes())); }
+
+  /* ── گزینش‌گر تاریخ شمسی (روز / ماه / سال + میان‌برها) ── */
+  function datePicker(host, value) {
+    var t = todayJ(), years = [t[0], t[0] + 1, t[0] + 2, t[0] + 3];
+    host.innerHTML = '<div class="datep"><select aria-label="روز" data-p="d"></select><select aria-label="ماه" data-p="m"></select><select aria-label="سال" data-p="y"></select></div>' +
+      '<div class="presets"><button type="button" data-x="">♾️ بدون انقضا</button><button type="button" data-x="30">یک ماه</button><button type="button" data-x="90">سه ماه</button><button type="button" data-x="sy">پایان سال تحصیلی</button></div><div class="datep-out"></div>';
+    var sd = host.querySelector('[data-p=d]'), sm = host.querySelector('[data-p=m]'), sy = host.querySelector('[data-p=y]'), out = host.querySelector('.datep-out');
+    sd.innerHTML = '<option value="">روز</option>' + Array.from({ length: 31 }, function (_, i) { return '<option value="' + (i + 1) + '">' + fa(i + 1) + '</option>'; }).join('');
+    sm.innerHTML = '<option value="">ماه</option>' + MONTHS.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + '</option>'; }).join('');
+    sy.innerHTML = '<option value="">سال</option>' + years.map(function (y) { return '<option value="' + y + '">' + fa(y) + '</option>'; }).join('');
+    function get() { if (!sd.value || !sm.value || !sy.value) return ''; var m = +sm.value, d = Math.min(+sd.value, m <= 6 ? 31 : 30); return jToIso(+sy.value, m, d); }
+    function show() {
+      var v = get(), n = daysLeft(v);
+      out.textContent = !v ? (sd.value || sm.value || sy.value ? 'روز، ماه و سال را کامل انتخاب کنید.' : '♾️ بدون انقضا — تا وقتی خودتان غیرفعالش نکنید کار می‌کند.') : '✅ تا پایان ' + jText(v) + (n != null ? (n >= 0 ? ' (' + fa(n) + ' روز دیگر)' : ' (گذشته است!)') : '');
+    }
+    function set(v) {
+      var j = isoToJ(v);
+      if (j && years.indexOf(j[0]) < 0) { sy.insertAdjacentHTML('beforeend', '<option value="' + j[0] + '">' + fa(j[0]) + '</option>'); }
+      sd.value = j ? j[2] : ''; sm.value = j ? j[1] : ''; sy.value = j ? j[0] : ''; show();
+    }
+    [sd, sm, sy].forEach(function (s) { s.addEventListener('change', show); });
+    host.querySelectorAll('.presets button').forEach(function (b) {
+      b.addEventListener('click', function () { var x = b.getAttribute('data-x'); set(x === '' ? '' : x === 'sy' ? schoolYearEnd() : addDays(+x)); });
+    });
+    set(value || '');
+    return { get: get, set: set, incomplete: function () { return !get() && !!(sd.value || sm.value || sy.value); } };
+  }
+
+  /* ── ارتباط با سرور ── */
+  var pending = 0;
+  function busy(on) { pending += on ? 1 : -1; $('busy').hidden = pending <= 0; }
+  function call(action, body, quiet) {
+    return new Promise(function (done) {
+      if (!API) return done({ ok: false, error: 'setup' });
+      if (navigator.onLine === false) return done({ ok: false, error: 'offline' });
+      if (!quiet) busy(true);
+      var ctl = window.AbortController ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : 0;
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: action, code: S.code }, body || {})), cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { done(j && typeof j === 'object' ? j : { ok: false, error: 'server' }); })
+        .catch(function () { done({ ok: false, error: navigator.onLine === false ? 'offline' : 'server' }); })
+        .then(function () { clearTimeout(tm); if (!quiet) busy(false); });
+    });
+  }
+  function errText(e) { return ERR[e] || ERR.server; }
+  function chip(cls, text) { var c = $('serverChip'); c.className = 'chip ' + cls; c.innerHTML = '<span class="dot"></span> ' + esc(text); }
+
+  /* ── پیام و پنجره ── */
+  var toastT;
+  function toast(msg, bad) {
+    var old = document.querySelector('.toast'); if (old) old.remove();
+    var t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t); clearTimeout(toastT); toastT = setTimeout(function () { t.remove(); }, bad ? 6000 : 3200);
+  }
+  function dialog(html, onReady) {
+    return new Promise(function (done) {
+      var last = document.activeElement, ov = document.createElement('div');
+      ov.className = 'ov'; ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true">' + html + '</div>';
+      document.body.appendChild(ov);
+      function close(v) { ov.remove(); document.removeEventListener('keydown', onKey); if (last && last.focus) last.focus(); done(v); }
+      function onKey(e) { if (e.key === 'Escape') close(null); }
+      document.addEventListener('keydown', onKey);
+      ov.addEventListener('click', function (e) { if (e.target === ov) close(null); var b = e.target.closest('[data-close]'); if (b) close(b.getAttribute('data-close') === 'ok' ? (onReady && onReady.value ? onReady.value() : true) : null); });
+      if (onReady && onReady.init) onReady.init(ov);
+      var f = ov.querySelector('[autofocus]') || ov.querySelector('input,select,button'); if (f) f.focus();
+    });
+  }
+  function confirmBox(title, text, okLabel, danger) {
+    return dialog('<h3>' + esc(title) + '</h3><p class="muted">' + text + '</p><div class="row"><button type="button" class="btn ' + (danger ? 'danger' : '') + '" data-close="ok" autofocus>' + esc(okLabel) + '</button><button type="button" class="btn ghost" data-close="no">انصراف</button></div>');
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallback(); });
+    return Promise.resolve(fallback());
+    function fallback() { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok; }
+  }
+
+  /* ── نگه‌داری کد آموزگار ── */
+  function saved() { try { return sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function save(code, remember) {
+    try { sessionStorage.setItem(KEY, code); if (remember) localStorage.setItem(KEY, code); else if (remember === false) localStorage.removeItem(KEY); else if (localStorage.getItem(KEY)) localStorage.setItem(KEY, code); } catch (e) {}
+  }
+  function forget() { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch (e) {} }
+
+  function view(name) { ['Login', 'Update', 'App'].forEach(function (v) { $('view' + v).hidden = v !== name; }); $('btnLogout').hidden = name !== 'App'; }
+
+  /* ── شروع ── */
+  function start() {
+    call('ping', {}, true).then(function (r) {
+      if (!r.ok) { chip('bad', r.error === 'offline' ? 'بدون اینترنت' : 'سرور در دسترس نیست'); }
+      else { S.v = r.v || '1.0'; chip(vnum(S.v) >= vnum(NEED) ? 'ok' : 'warn', 'سرور وصل است · نسخهٔ ' + fa(S.v)); }
+      if (r.ok && vnum(S.v) < vnum(NEED)) {
+        $('updWhy').textContent = 'سرور شما کار می‌کند (نسخهٔ ' + fa(S.v) + ')، ولی برای دکمه‌های مدیریت نسخهٔ ' + fa(NEED) + ' لازم است. نشانی سرور عوض نمی‌شود و کدها و پاسخ‌ها دست نمی‌خورند.';
+        return view('Update');
+      }
+      var c = saved();
+      if (!c) { try { var u = JSON.parse(localStorage.getItem(ENGINE_KEY) || 'null'); if (u && u.role === 'teacher' && u.code) c = u.code; } catch (e) {} }
+      if (c) { S.code = c; load(true); } else { view('Login'); $('codeIn').focus(); }
+      if (!r.ok && !c) showLoginErr(errText(r.error));
+    });
+  }
+  function showLoginErr(msg) { var a = $('loginAlert'); a.textContent = msg; a.hidden = !msg; }
+
+  function load(first, remember) {
+    return call('adminList', {}).then(function (r) {
+      if (!r.ok) {
+        if (first) { if (/^(code|inactive|expired|teacher-only)$/.test(r.error)) forget(); else $('codeIn').value = S.code; S.code = ''; view('Login'); }
+        if (r.error === 'bad-request' && vnum(S.v) < vnum(NEED)) return view('Update');
+        if (first) showLoginErr(errText(r.error)); else toast(errText(r.error), true);
+        return false;
+      }
+      if (first) save(S.code, remember);
+      S.me = r.me; S.rows = r.rows || []; S.activity = r.activity || {}; S.totals = r.totals || {}; S.settings = r.settings || {}; S.bank = r.bank || {}; S.log = r.log || []; S.logFull = false;
+      if (r.v) { S.v = r.v; chip('ok', 'سرور وصل است · نسخهٔ ' + fa(S.v)); }
+      var known = {}; S.rows.forEach(function (x) { known[key(x.code)] = 1; });
+      Object.keys(S.sel).forEach(function (k) { if (!known[k]) delete S.sel[k]; });
+      view('App'); renderAll();
+      return true;
+    });
+  }
+
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = key($('codeIn').value);
+    if (c.length < 8) return showLoginErr('کد را کامل بنویسید (۱۲ حرف و عدد).');
+    showLoginErr(''); S.code = c;
+    var b = $('btnLogin'); b.disabled = true; b.innerHTML = '<span class="spin"></span> در حال ورود…';
+    load(true, $('remember').checked).then(function () { b.disabled = false; b.textContent = 'ورود ←'; });
+  });
+  $('btnLogout').addEventListener('click', function () { forget(); S.code = ''; S.rows = []; S.sel = {}; $('codeIn').value = ''; view('Login'); toast('از صفحهٔ کدها خارج شدید.'); });
+  $('btnRetry').addEventListener('click', function () { chip('wait', 'در حال بررسی سرور…'); start(); });
+  $('btnRefresh').addEventListener('click', function () { load(false).then(function (ok) { if (ok) toast('✅ تازه شد'); }); });
+  $('btnCopyServer').addEventListener('click', function () {
+    var m = $('copyServerMsg'); m.textContent = '…';
+    fetch('../server/secure-answers/Code.gs', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (t) { if (t.indexOf('function doPost') < 0) throw 0; return copy(t); })
+      .then(function (ok) { m.textContent = ok ? '✅ کپی شد! حالا مرحلهٔ ۲.' : 'کپی نشد؛ از دکمهٔ «کد سرور در گیت‌هاب» استفاده کنید.'; })
+      .catch(function () { m.textContent = 'کپی نشد؛ از دکمهٔ «کد سرور در گیت‌هاب» استفاده کنید.'; });
+  });
+
+  /* ── زبانه‌ها ── */
+  var TABS = ['people', 'add', 'cards', 'log', 'settings', 'help'];
+  function tab(name) {
+    TABS.forEach(function (t) { $('t-' + t).setAttribute('aria-selected', String(t === name)); $('p-' + t).hidden = t !== name; });
+    if (name === 'cards') renderCards();
+    if (name === 'log') renderLog();
+    if (name === 'add') setTimeout(function () { $('names').focus(); }, 30);
+  }
+  TABS.forEach(function (t) { $('t-' + t).addEventListener('click', function () { tab(t); }); });
+  $('viewApp').querySelector('.tabs').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var i = TABS.findIndex(function (t) { return $('t-' + t).getAttribute('aria-selected') === 'true'; });
+    i = (i + (e.key === 'ArrowLeft' ? 1 : -1) + TABS.length) % TABS.length; tab(TABS[i]); $('t-' + TABS[i]).focus();
+  });
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { tab(b.getAttribute('data-go')); }); });
+
+  /* ── وضعیت هر ردیف ── */
+  function status(r) {
+    if (!r.active) return 'off';
+    var n = daysLeft(r.expires);
+    if (n != null && n < 0) return 'exp';
+    if (n != null && n <= 14) return 'soon';
+    return 'on';
+  }
+  var COLORS = ['#7c5cff', '#0f9f8f', '#e8590c', '#d6336c', '#1c7ed6', '#2f9e44', '#ae3ec9', '#f08c00'];
+  function color(name) { var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0; return COLORS[h % COLORS.length]; }
+
+  function renderAll() {
+    $('hello').textContent = 'سلام ' + (S.me && S.me.name ? S.me.name : 'آموزگار') + ' 👋';
+    renderStats(); renderPeople(); renderSettings(); renderBank(); renderMadeCount();
+    if (!$('p-cards').hidden) renderCards();
+    if (!$('p-log').hidden) renderLog();
+  }
+  function renderStats() {
+    var st = S.rows.filter(function (r) { return r.role === 'student'; }), on = st.filter(function (r) { return status(r) === 'on' || status(r) === 'soon'; }).length;
+    var soon = S.rows.filter(function (r) { return status(r) === 'soon'; }).length, exp = S.rows.filter(function (r) { return status(r) === 'exp'; }).length;
+    var t = S.totals || {}, pct = t.quizWeek ? Math.round(100 * t.quizRightWeek / t.quizWeek) : 0;
+    $('stats').innerHTML =
+      '<div class="stat s1"><div class="ic">👥</div><div><b>' + fa(on) + ' <small class="muted" style="font-size:14px">از ' + fa(st.length) + '</small></b><span>دانش‌آموز با کد فعال</span></div></div>' +
+      '<div class="stat s2"><div class="ic">👁️</div><div><b>' + fa(t.answersToday || 0) + '</b><span>پاسخ دیده‌شده امروز، ' + fa(t.answersWeek || 0) + ' در هفته</span></div></div>' +
+      '<div class="stat s3"><div class="ic">📝</div><div><b>' + fa(t.quizWeek || 0) + '</b><span>جواب آزمون این هفته' + (t.quizWeek ? '، ' + fa(pct) + '٪ درست' : '') + '</span></div></div>' +
+      '<div class="stat s4"><div class="ic">⏳</div><div><b>' + fa(soon + exp) + '</b><span>' + (exp ? fa(exp) + ' منقضی، ' : '') + fa(soon) + ' نزدیک انقضا</span></div></div>';
+    $('nPeople').textContent = fa(S.rows.length);
+  }
+
+  function visibleRows() {
+    var q = S.q.trim().replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+    return S.rows.filter(function (r) {
+      var s = status(r), f = S.filter;
+      if (f === 'on' && !(s === 'on' || s === 'soon')) return false;
+      if (f === 'off' && !(s === 'off' || s === 'exp')) return false;
+      if ((f === 'student' || f === 'judge' || f === 'teacher') && r.role !== f) return false;
+      return !q || (r.name + ' ' + r.note).indexOf(q) >= 0;
+    });
+  }
+  function renderPeople() {
+    var list = visibleRows(), all = $('showCodes').checked, me = S.me ? key(S.me.code) : '';
+    if (!S.rows.length) {
+      $('people').innerHTML = '<div class="empty"><span class="e">🌱</span>هنوز کسی اضافه نشده.<br><button type="button" class="btn" style="margin-top:12px" data-go2="add">➕ افزودن دانش‌آموزان</button></div>';
+    } else if (!list.length) {
+      $('people').innerHTML = '<div class="empty"><span class="e">🔎</span>کسی با این جست‌وجو یا صافی پیدا نشد.</div>';
+    } else {
+      $('people').innerHTML = list.map(function (r) {
+        var k = key(r.code), s = status(r), a = S.activity[r.name] || {}, n = daysLeft(r.expires), shown = all || S.show[k];
+        var stBadge = s === 'off' ? '<span class="badge st-off">⏸️ غیرفعال</span>' : s === 'exp' ? '<span class="badge st-exp">⌛ منقضی</span>' : s === 'soon' ? '<span class="badge st-soon">⏳ ' + fa(n) + ' روز مانده</span>' : '<span class="badge st-on">● فعال</span>';
+        var act = a.answers || a.quiz ? '👁️ ' + fa(a.answers || 0) + ' پاسخ، 📝 ' + fa(a.quiz || 0) + ' آزمون' + (a.quiz ? ' (' + fa(Math.round(100 * (a.right || 0) / a.quiz)) + '٪ درست)' : '') + '، ' + ago(a.last) : 'هنوز فعالیتی ثبت نشده';
+        return '<div class="person' + (S.sel[k] ? ' sel' : '') + (s === 'off' || s === 'exp' ? ' off' : '') + '" data-k="' + esc(k) + '">' +
+          '<input type="checkbox" class="pick" aria-label="انتخاب ' + esc(r.name) + '"' + (S.sel[k] ? ' checked' : '') + '>' +
+          '<div class="avatar" style="background:' + color(r.name) + '" aria-hidden="true">' + esc(r.name.trim().charAt(0) || '؟') + '</div>' +
+          '<div class="who"><b>' + esc(r.name) + '</b><div class="badges"><span class="badge r-' + r.role + '">' + ROLE_IC[r.role] + ' ' + ROLE_FA[r.role] + '</span>' + stBadge + (k === me ? '<span class="badge me">شما</span>' : '') + (r.note ? '<span class="badge" style="background:#f1f3f7;color:#475569">🏷️ ' + esc(r.note) + '</span>' : '') + '</div></div>' +
+          '<div class="acts">' +
+            '<button type="button" class="switch" role="switch" aria-checked="' + r.active + '" data-a="toggle" title="فعال / غیرفعال" aria-label="فعال بودن کد ' + esc(r.name) + '"></button>' +
+            '<button type="button" class="icon-btn" data-a="edit" title="ویرایش" aria-label="ویرایش ' + esc(r.name) + '">✏️</button>' +
+            '<button type="button" class="icon-btn" data-a="regen" title="کد تازه" aria-label="کد تازه برای ' + esc(r.name) + '">🔄</button>' +
+            '<button type="button" class="icon-btn" data-a="card" title="چاپ کارت" aria-label="چاپ کارت ' + esc(r.name) + '">🖨️</button>' +
+            '<button type="button" class="icon-btn danger" data-a="del" title="حذف" aria-label="حذف ' + esc(r.name) + '">🗑️</button>' +
+          '</div>' +
+          '<div class="meta"><span class="codebox">کد: <code>' + (shown ? esc(r.code) : r.code.replace(/[A-Z0-9]/gi, '•')) + '</code>' +
+            '<button type="button" class="mini" data-a="eye" title="' + (shown ? 'پنهان کردن' : 'نمایش') + '" aria-label="نمایش کد">' + (shown ? '🙈' : '👁️') + '</button>' +
+            '<button type="button" class="mini" data-a="copy" title="کپی کد" aria-label="کپی کد">📋</button></span>' +
+            '<span>📅 ' + (r.expires ? 'تا ' + jText(r.expires) : 'بدون انقضا') + '</span><span>' + act + '</span></div>' +
+        '</div>';
+      }).join('');
+    }
+    var nSel = Object.keys(S.sel).length;
+    $('bulk').hidden = !nSel; $('bulkN').textContent = fa(nSel) + ' نفر انتخاب شده';
+    $('pickAll').checked = list.length > 0 && list.every(function (r) { return S.sel[key(r.code)]; });
+    $('cwSel').textContent = nSel ? '(' + fa(nSel) + ')' : '';
+  }
+  function rowByKey(k) { return S.rows.filter(function (r) { return key(r.code) === k; })[0]; }
+
+  $('q').addEventListener('input', function () { S.q = this.value; renderPeople(); });
+  $('filters').addEventListener('click', function (e) {
+    var b = e.target.closest('.fchip'); if (!b) return;
+    S.filter = b.getAttribute('data-f');
+    this.querySelectorAll('.fchip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    renderPeople();
+  });
+  $('showCodes').addEventListener('change', renderPeople);
+  $('pickAll').addEventListener('change', function () {
+    var on = this.checked; visibleRows().forEach(function (r) { var k = key(r.code); if (on) S.sel[k] = 1; else delete S.sel[k]; }); renderPeople();
+  });
+  $('people').addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go2]'); if (g) return tab(g.getAttribute('data-go2'));
+    var card = e.target.closest('.person'); if (!card) return;
+    var k = card.getAttribute('data-k'), r = rowByKey(k); if (!r) return;
+    if (e.target.classList.contains('pick')) { if (e.target.checked) S.sel[k] = 1; else delete S.sel[k]; return renderPeople(); }
+    var b = e.target.closest('[data-a]'); if (!b) return;
+    var a = b.getAttribute('data-a');
+    if (a === 'eye') { S.show[k] = !S.show[k]; renderPeople(); }
+    else if (a === 'copy') copy(r.code).then(function (ok) { toast(ok ? '📋 کد ' + r.name + ' کپی شد' : 'کپی نشد', !ok); });
+    else if (a === 'toggle') update([k], { active: !r.active }, r.active ? '⏸️ کد ' + r.name + ' غیرفعال شد' : '✅ کد ' + r.name + ' فعال شد');
+    else if (a === 'edit') editDialog(r);
+    else if (a === 'regen') regen(r);
+    else if (a === 'card') printCards([r]);
+    else if (a === 'del') del([k]);
+  });
+
+  /* ── تغییرها ── */
+  function applyRows(r) { if (r.rows) { S.rows = r.rows; renderAll(); } }
+  function update(keys, patch, okMsg) {
+    return call('adminUpdate', { targets: keys, patch: patch }).then(function (r) {
+      if (!r.ok) { toast(errText(r.error), true); renderPeople(); return false; }
+      applyRows(r); toast(okMsg || '✅ ذخیره شد'); return true;
+    });
+  }
+  function regen(r) {
+    var mine = S.me && key(S.me.code) === key(r.code);
+    confirmBox('🔄 کد تازه برای ' + r.name + '؟', (mine ? '<b>این کد خودتان است.</b> بعد از ساختن، کد تازه را جایی امن یادداشت کنید. ' : '') + 'کد فعلی <b>همان لحظه باطل</b> می‌شود و باید کارت تازه‌اش را چاپ کنید.', 'بله، کد تازه بساز').then(function (ok) {
+      if (!ok) return;
+      call('adminRegen', { target: r.code }).then(function (x) {
+        if (!x.ok) return toast(errText(x.error), true);
+        if (x.self) { S.code = key(x.code); save(S.code); S.me.code = x.code; }
+        applyRows(x);
+        var nr = S.rows.filter(function (y) { return key(y.code) === key(x.code); })[0] || { name: r.name, code: x.code, role: r.role };
+        dialog('<h3>✅ کد تازهٔ ' + esc(r.name) + '</h3><div class="newcode">' + esc(x.code) + '</div><p class="muted small">' + (x.self ? 'این کد تازهٔ خودتان است؛ همین حالا یادداشتش کنید. ' : '') + 'کد قبلی دیگر کار نمی‌کند.</p><div class="row"><button type="button" class="btn" data-close="ok" autofocus>🖨️ چاپ کارت</button><button type="button" class="btn ghost" id="dlgCopy">📋 کپی</button><button type="button" class="btn ghost" data-close="no">بستن</button></div>',
+          { init: function (ov) { ov.querySelector('#dlgCopy').addEventListener('click', function () { copy(x.code).then(function (ok) { toast(ok ? '📋 کپی شد' : 'کپی نشد', !ok); }); }); } })
+          .then(function (p) { if (p) printCards([nr]); });
+      });
+    });
+  }
+  function del(keys) {
+    var names = keys.map(function (k) { var r = rowByKey(k); return r ? r.name : ''; }).filter(Boolean);
+    var txt = names.length === 1 ? 'کد «' + esc(names[0]) + '» برای همیشه حذف می‌شود.' : 'کد ' + fa(names.length) + ' نفر برای همیشه حذف می‌شود.';
+    confirmBox('🗑️ حذف؟', txt + ' گزارش کارهای قبلی‌شان می‌ماند. اگر فقط می‌خواهید موقتاً قطع شود، به‌جای حذف «غیرفعال» کنید.', 'بله، حذف کن', true).then(function (ok) {
+      if (!ok) return;
+      call('adminDelete', { targets: keys }).then(function (r) {
+        if (!r.ok) return toast(errText(r.error), true);
+        keys.forEach(function (k) { delete S.sel[k]; }); applyRows(r); toast('🗑️ حذف شد');
+      });
+    });
+  }
+  function editDialog(r) {
+    var dp;
+    dialog('<h3>✏️ ویرایش ' + esc(r.name) + '</h3>' +
+      '<label class="field" for="eName">نام</label><input id="eName" class="input" maxlength="60" value="' + esc(r.name) + '">' +
+      '<span class="field">نقش</span><div class="seg" id="eRole">' + ['student', 'judge', 'teacher'].map(function (x) { return '<button type="button" data-v="' + x + '" aria-pressed="' + (x === r.role) + '">' + ROLE_IC[x] + ' ' + ROLE_FA[x] + '</button>'; }).join('') + '</div>' +
+      '<span class="field">تاریخ انقضا</span><div id="eExp"></div>' +
+      '<label class="field" for="eNote">یادداشت</label><input id="eNote" class="input" maxlength="100" value="' + esc(r.note) + '">' +
+      '<div class="alert warn" id="eWarn" hidden></div>' +
+      '<div class="row"><button type="button" class="btn" data-close="ok">💾 ذخیره</button><button type="button" class="btn ghost" data-close="no">انصراف</button></div>', {
+      init: function (ov) { dp = datePicker(ov.querySelector('#eExp'), r.expires); segInit(ov.querySelector('#eRole')); },
+      value: function () { var ov = document.querySelector('.ov'); return { name: ov.querySelector('#eName').value.trim(), role: segVal(ov.querySelector('#eRole')), expires: dp.get(), note: ov.querySelector('#eNote').value.trim(), bad: dp.incomplete() }; }
+    }).then(function (v) {
+      if (!v) return;
+      if (!v.name) return toast('نام نمی‌تواند خالی باشد.', true);
+      if (v.bad) return toast('تاریخ انقضا را کامل انتخاب کنید (یا «بدون انقضا»).', true);
+      var p = {}; ['name', 'role', 'expires', 'note'].forEach(function (f) { if (String(v[f]) !== String(r[f] || '')) p[f] = v[f]; });
+      if (!Object.keys(p).length) return toast('تغییری داده نشد.');
+      update([key(r.code)], p, '✅ ' + v.name + ' ذخیره شد');
+    });
+  }
+  function segInit(host) { host.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; host.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }); }
+  function segVal(host) { var b = host.querySelector('[aria-pressed="true"]'); return b ? b.getAttribute('data-v') : 'student'; }
+
+  /* ── کارهای گروهی ── */
+  $('bulk').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-bulk]'); if (!b) return;
+    var keys = Object.keys(S.sel), w = b.getAttribute('data-bulk');
+    if (!keys.length) return;
+    if (w === 'on') update(keys, { active: true }, '✅ ' + fa(keys.length) + ' کد فعال شد');
+    else if (w === 'off') update(keys, { active: false }, '⏸️ ' + fa(keys.length) + ' کد غیرفعال شد');
+    else if (w === 'delete') del(keys);
+    else if (w === 'cards') printCards(keys.map(rowByKey).filter(Boolean));
+    else if (w === 'expires') {
+      var dp;
+      dialog('<h3>📅 تاریخ انقضا برای ' + fa(keys.length) + ' نفر</h3><div id="bExp"></div><div class="row"><button type="button" class="btn" data-close="ok">💾 ذخیره</button><button type="button" class="btn ghost" data-close="no">انصراف</button></div>',
+        { init: function (ov) { dp = datePicker(ov.querySelector('#bExp'), ''); }, value: function () { return { v: dp.get(), bad: dp.incomplete() }; } })
+        .then(function (x) { if (!x) return; if (x.bad) return toast('تاریخ را کامل انتخاب کنید.', true); update(keys, { expires: x.v }, '📅 تاریخ انقضا ذخیره شد'); });
+    }
+  });
+
+  /* ── افزودن ── */
+  var addExp = datePicker($('addExp'), '');
+  segInit($('addRole'));
+  $('addRole').addEventListener('click', function () {
+    var role = segVal($('addRole'));
+    if (role === 'judge' && !addExp.get()) addExp.set(schoolYearEnd());
+  });
+  function parseNames() {
+    var seen = {};
+    return $('names').value.split(/[\n\r،,;\t]+/).map(function (s) { return s.replace(/^[\s\d۰-۹.\-)–]+/, '').replace(/\s+/g, ' ').trim(); })
+      .filter(function (s) { if (!s || seen[s]) return false; seen[s] = 1; return s.length <= 60; });
+  }
+  $('names').addEventListener('input', function () { var n = parseNames().length; $('namesN').textContent = n ? '(' + fa(n) + ' نفر)' : ''; });
+  $('btnAdd').addEventListener('click', function () {
+    var names = parseNames(), al = $('addAlert'), role = segVal($('addRole'));
+    al.hidden = true;
+    if (!names.length) { al.className = 'alert bad'; al.textContent = 'دست‌کم یک نام بنویسید (هر نام در یک خط).'; al.hidden = false; return; }
+    if (names.length > 100) { al.className = 'alert bad'; al.textContent = 'هر بار حداکثر ۱۰۰ نفر.'; al.hidden = false; return; }
+    if (addExp.incomplete()) { al.className = 'alert bad'; al.textContent = 'تاریخ انقضا را کامل انتخاب کنید (یا «بدون انقضا»).'; al.hidden = false; return; }
+    var dup = names.filter(function (n) { return S.rows.some(function (r) { return r.name === n; }); });
+    var go = dup.length ? confirmBox('نام تکراری', 'این نام‌ها از قبل در فهرست هستند: <b>' + esc(dup.join('، ')) + '</b>. باز هم برایشان کد تازهٔ جدا ساخته شود؟', 'بله، بساز') : Promise.resolve(true);
+    go.then(function (ok) {
+      if (!ok) return;
+      var b = $('btnAdd'); b.disabled = true; b.innerHTML = '<span class="spin"></span> در حال ساخت…';
+      var note = $('addNote').value.trim(), ex = addExp.get();
+      call('adminAdd', { people: names.map(function (n) { return { name: n, role: role, expires: ex, note: note }; }) }).then(function (r) {
+        b.disabled = false; b.textContent = '✨ ساخت کد';
+        if (!r.ok) { al.className = 'alert bad'; al.textContent = errText(r.error); al.hidden = false; return; }
+        S.made = r.made || []; $('names').value = ''; $('namesN').textContent = '';
+        $('madeMsg').textContent = '🎉 ' + fa(S.made.length) + ' کد تازه ساخته شد و همین حالا کار می‌کند.';
+        $('madeList').innerHTML = S.made.map(function (m) { return '<div class="made-item"><span>' + esc(m.name) + '</span><code>' + esc(m.code) + '</code></div>'; }).join('');
+        $('made').hidden = false;
+        load(false);
+      });
+    });
+  });
+  function renderMadeCount() { $('cwMade').textContent = S.made.length ? '(' + fa(S.made.length) + ')' : ''; }
+  function listText(rows) { return rows.map(function (r) { return r.name + '\t' + r.code; }).join('\n'); }
+  $('btnMadeCards').addEventListener('click', function () { printCards(S.made); });
+  $('btnMadeCopy').addEventListener('click', function () { copy(listText(S.made)).then(function (ok) { toast(ok ? '📋 فهرست کپی شد' : 'کپی نشد', !ok); }); });
+
+  /* ── کارت‌ها ── */
+  function cardRows() {
+    var w = (document.querySelector('input[name=cw]:checked') || {}).value;
+    var live = function (r) { var s = status(r); return s === 'on' || s === 'soon'; };
+    if (w === 'selected') return Object.keys(S.sel).map(rowByKey).filter(Boolean);
+    if (w === 'made') return S.made;
+    if (w === 'all') return S.rows.filter(live);
+    return S.rows.filter(function (r) { return r.role === 'student' && live(r); });
+  }
+  function cardHtml(r) {
+    var how = r.role === 'judge' ? ['حکیمستان ← مدرسهٔ علوم را باز کنید.', 'در زبانهٔ «✍ پاسخ‌ها» بزنید «ورود با کد».', 'کد بالا را بنویسید؛ پاسخ‌ها و آزمون باز می‌شوند.']
+      : ['درس علوم را در حکیمستان باز کن.', 'در «✍ پاسخ‌ها» بزن «ورود با کد» و این کد را بنویس.', 'اول جواب خودت را بنویس، بعد پاسخ حکیم را ببین 🌱'];
+    return '<div class="pcard"><div class="pc-top">🔑 کد ورود · پاسخ‌های امن مدرسهٔ علوم</div><div class="pc-name">' + esc(r.name) + '</div><div class="pc-code">' + esc(r.code) + '</div><ol>' + how.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol>' +
+      '<div class="pc-foot"><span>🤫 این کد فقط مال ' + (r.role === 'judge' ? 'شماست' : 'توست؛ به کسی نده') + '.</span><span>' + (r.expires ? 'تا ' + jText(r.expires) : 'دبستان حکمت') + '</span></div></div>';
+  }
+  function renderCards() {
+    var rows = cardRows();
+    $('cardsPrev').innerHTML = rows.length ? rows.map(cardHtml).join('') : '<div class="empty" style="grid-column:1/-1"><span class="e">🗂️</span>کسی در این گروه نیست.</div>';
+  }
+  $('cardWho').addEventListener('change', renderCards);
+  function printCards(rows) {
+    rows = (rows || []).filter(function (r) { return r && r.code; });
+    if (!rows.length) return toast('کارتی برای چاپ نیست.', true);
+    $('printArea').innerHTML = rows.map(cardHtml).join('');
+    setTimeout(function () { window.print(); }, 60);
+  }
+  $('btnPrint').addEventListener('click', function () { printCards(cardRows()); });
+  $('btnCopyList').addEventListener('click', function () { var rows = cardRows(); if (!rows.length) return toast('فهرست خالی است.', true); copy(listText(rows)).then(function (ok) { toast(ok ? '📋 فهرست ' + fa(rows.length) + ' نفر کپی شد' : 'کپی نشد', !ok); }); });
+
+  /* ── گزارش ── */
+  var ADMIN_ACTS = { 'ساخت کد': 1, 'ویرایش کد': 1, 'کد تازه': 1, 'حذف کد': 1, 'تنظیمات': 1, 'کلید کامل درس': 1, 'تلاش برای کلید': 1, 'تلاش برای مدیریت': 1 };
+  var LOG_IC = { 'پاسخ': '👁️', 'آزمون': '📝', 'ورود': '🚪', 'سقف پاسخ': '⏳', 'سقف آزمون': '⏳', 'ساخت کد': '✨', 'ویرایش کد': '✏️', 'کد تازه': '🔄', 'حذف کد': '🗑️', 'تنظیمات': '⚙️', 'کلید کامل درس': '🗝️', 'تلاش برای کلید': '🚫', 'تلاش برای مدیریت': '🚫' };
+  function logFiltered() {
+    var who = $('logWho').value, what = $('logWhat').value, q = $('logQ').value.trim();
+    return S.log.filter(function (l) {
+      if (who && l.name !== who) return false;
+      if (what === 'admin' && !ADMIN_ACTS[l.action]) return false;
+      if (what === 'limit' && l.result !== 'limit') return false;
+      if (what && what !== 'admin' && what !== 'limit' && l.action !== what) return false;
+      return !q || (l.text + ' ' + l.name).indexOf(q) >= 0;
+    });
+  }
+  function renderLog() {
+    var names = {}; S.log.forEach(function (l) { if (l.name) names[l.name] = 1; });
+    var sel = $('logWho'), cur = sel.value;
+    sel.innerHTML = '<option value="">همهٔ افراد</option>' + Object.keys(names).sort(function (a, b) { return a.localeCompare(b, 'fa'); }).map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('');
+    sel.value = names[cur] ? cur : '';
+    var list = logFiltered(), shown = list.slice(0, 200);
+    $('logInfo').textContent = S.log.length ? fa(list.length) + ' مورد' + (list.length > shown.length ? ' (۲۰۰ مورد تازه نمایش داده می‌شود)' : '') + ' از ' + fa(S.log.length) + ' گزارش آخر' : '';
+    $('btnMoreLog').hidden = S.logFull || S.log.length < 300;
+    $('logList').innerHTML = shown.length ? shown.map(function (l) {
+      var res = l.result === 'درست' ? '<span class="res-ok">✓ درست</span>' : l.result === 'نادرست' ? '<span class="res-bad">✗ نادرست</span>' : l.result === 'limit' ? '<span class="res-lim">سقف ساعتی</span>' : l.result === 'denied' ? '<span class="res-bad">رد شد</span>' : '';
+      var what = l.action === 'پاسخ' ? 'پاسخ یک پرسش را دید' : l.action === 'آزمون' ? 'به یک سؤال آزمون جواب داد' : l.action === 'ورود' ? 'وارد شد' : l.action;
+      var label = l.action === 'پاسخ' ? 'جواب خودش پیش از دیدن پاسخ:' : l.action === 'آزمون' ? 'گزینهٔ انتخابی:' : '';
+      return '<div class="log-item"><div class="log-ic" aria-hidden="true">' + (LOG_IC[l.action] || '•') + '</div><div><b>' + esc(l.name || '—') + '</b> <span class="muted small">' + esc(what) + (l.lesson ? '، ' + esc(fa(l.lesson)) : '') + '</span> ' + res +
+        (l.text ? '<div class="txt">' + (label ? '<span class="muted small">' + label + '</span> ' : '') + esc(ADMIN_ACTS[l.action] ? fa(l.text) : l.text) + '</div>' : '') + '</div><time title="' + esc(stamp(l.t)) + '">' + esc(ago(l.t)) + '</time></div>';
+    }).join('') : '<div class="empty"><span class="e">📭</span>' + (S.log.length ? 'موردی با این صافی نیست.' : 'هنوز گزارشی ثبت نشده. وقتی بچه‌ها پاسخی ببینند یا آزمون بدهند، این‌جا می‌آید.') + '</div>';
+  }
+  ['logWho', 'logWhat'].forEach(function (id) { $(id).addEventListener('change', renderLog); });
+  $('logQ').addEventListener('input', renderLog);
+  $('btnMoreLog').addEventListener('click', function () {
+    var b = this; b.disabled = true;
+    call('adminLog', { limit: 2000 }).then(function (r) { b.disabled = false; if (!r.ok) return toast(errText(r.error), true); S.log = r.log || []; S.logFull = true; renderLog(); });
+  });
+  $('btnCsv').addEventListener('click', function () {
+    var rows = logFiltered(); if (!rows.length) return toast('گزارشی برای خروجی نیست.', true);
+    var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
+    var csv = '\ufeff' + ['زمان', 'نام', 'نقش', 'کار', 'درس', 'متن', 'نتیجه'].map(q).join(',') + '\n' + rows.map(function (l) { return [stamp(l.t), l.name, l.role, l.action, l.lesson, l.text, l.result].map(q).join(','); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'gozaresh-pasokh-amn.csv';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+
+  /* ── تنظیمات ── */
+  var setDraft = {};
+  function renderSettings() {
+    setDraft = Object.assign({}, S.settings);
+    $('setRows').innerHTML = SETTINGS.map(function (s) {
+      return '<div class="set-row"><div class="lbl"><b>' + s[1] + '</b><span>' + s[2] + '</span></div><div class="stepper"><button type="button" data-s="' + s[0] + '" data-d="-1" aria-label="کم کردن">−</button><input inputmode="numeric" data-s="' + s[0] + '" value="' + fa(setDraft[s[0]]) + '" aria-label="' + s[1] + '"><button type="button" data-s="' + s[0] + '" data-d="1" aria-label="زیاد کردن">+</button></div></div>';
+    }).join('') + '<div class="set-row"><div class="lbl"><b>ثبت گزارش</b><span>هر پاسخ دیده‌شده و هر جواب آزمون در «گزارش» ثبت شود.</span></div><button type="button" class="switch" role="switch" id="setLog" aria-label="ثبت گزارش" aria-checked="' + (+setDraft.log ? 'true' : 'false') + '"></button></div>';
+    $('btnSaveSet').disabled = true;
+  }
+  function setDirty() { $('btnSaveSet').disabled = !Object.keys(setDraft).some(function (k) { return +setDraft[k] !== +S.settings[k]; }); }
+  function clampSet(k, v) { var s = SETTINGS.filter(function (x) { return x[0] === k; })[0]; return s ? Math.min(Math.max(Math.round(v), s[3]), s[4]) : v; }
+  $('setRows').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-d]');
+    if (b) { var k = b.getAttribute('data-s'), s = SETTINGS.filter(function (x) { return x[0] === k; })[0]; setDraft[k] = clampSet(k, (+setDraft[k] || 0) + (+b.getAttribute('data-d')) * s[5]); this.querySelector('input[data-s="' + k + '"]').value = fa(setDraft[k]); setDirty(); }
+    if (e.target.id === 'setLog') { setDraft.log = +setDraft.log ? 0 : 1; e.target.setAttribute('aria-checked', String(!!setDraft.log)); setDirty(); }
+  });
+  $('setRows').addEventListener('change', function (e) {
+    var i = e.target.closest('input[data-s]'); if (!i) return;
+    var k = i.getAttribute('data-s'), v = +String(i.value).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[^\d]/g, '');
+    setDraft[k] = clampSet(k, isFinite(v) ? v : S.settings[k]); i.value = fa(setDraft[k]); setDirty();
+  });
+  $('btnSaveSet').addEventListener('click', function () {
+    var ch = {}; Object.keys(setDraft).forEach(function (k) { if (+setDraft[k] !== +S.settings[k]) ch[k] = +setDraft[k]; });
+    call('adminSettings', { settings: ch }).then(function (r) { if (!r.ok) return toast(errText(r.error), true); S.settings = r.settings; renderSettings(); toast('💾 تنظیمات ذخیره شد و همین حالا اعمال شد'); });
+  });
+  function renderBank() {
+    var rows = '', ta = 0, tq = 0;
+    for (var i = 1; i <= 12; i++) {
+      var k = (i < 10 ? '0' : '') + i, b = S.bank[k];
+      if (b) { ta += b.answers; tq += b.quiz; }
+      rows += '<tr><td>درس ' + fa(i) + ' — ' + esc(LESSONS[i - 1]) + '</td><td>' + (i === 1 && !b ? '<span class="badge st-on">نمونهٔ باز</span>' : fa(b ? b.answers : 0)) + '</td><td>' + (i === 1 && !b ? '—' : fa(b ? b.quiz : 0)) + '</td></tr>';
+    }
+    $('bank').innerHTML = '<thead><tr><th>درس</th><th>پاسخ</th><th>آزمون</th></tr></thead><tbody>' + rows + '</tbody><tfoot><tr><th>جمع</th><th>' + fa(ta) + '</th><th>' + fa(tq) + '</th></tr></tfoot>';
+  }
+  $('btnFlush').addEventListener('click', function () { call('adminClearCache', {}).then(function (r) { toast(r.ok ? '⚡ تغییرهای شیت همین حالا روی سایت اعمال شد' : errText(r.error), !r.ok); if (r.ok) load(false); }); });
+
+  window.addEventListener('afterprint', function () { $('printArea').innerHTML = ''; });
+  start();
+})();
+</script>
+<!-- hakim-core:start -->
+<script src="../js/hakim-security.js" defer></script>
+<script src="../js/hakim-a11y.js" defer></script>
+<script src="../js/hakim-sw-register.js" defer></script>
+<!-- hakim-core:end -->
+</body>
+</html>

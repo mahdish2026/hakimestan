@@ -45,6 +45,7 @@ jobs:
           run_test tests/mobile-touch-audit.cjs
           run_test tests/motaleat-school.cjs
           run_test tests/oloom-school.cjs
+          run_test tests/secure-server.cjs
           run_test tests/page-checklist.cjs
           run_test tests/oloom-audio-resilience.cjs
           run_test tests/mahalle-hamdeli.cjs
@@ -89,6 +90,7 @@ jobs:
           node tests/darsgah-tools-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/studio-dossier-layout-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/oloom-secure-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
+          node tests/codes-panel-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/teacher-dashboard-security.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
   workspace-regression:
     runs-on: ubuntu-latest
