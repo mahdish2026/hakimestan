@@ -124,7 +124,7 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   assert.ok(oloomLessons >= 1 && oloomLessons <= 12, 'science-school lesson pages');
   // برنامه‌های تک‌درسی درایو (ریاضی، مطالعات و…) فقط در درایو هستند، نه در سایت
   assert.ok(!htmlFiles.some((f) => /^games\/(riazi5-p\d+|motaleat5-d\d\d)\.html$/.test(f)), 'Drive-only solo lessons must not be on the site');
-  assert.equal(htmlFiles.length, 60 + oloomLessons, 'expected 59 tracked HTML files + oloom.html + science lessons (incl. privacy.html, motaleat.html, farsi.html, mahalle-hamdeli.html, shahr-ghesseha.html and the four tiny lab2d-apps redirect pages)');
+  assert.equal(htmlFiles.length, 61 + oloomLessons, 'expected 60 tracked HTML files + oloom.html + science lessons (incl. panels/codes.html, privacy.html, motaleat.html, farsi.html, mahalle-hamdeli.html, shahr-ghesseha.html and the four tiny lab2d-apps redirect pages)');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;

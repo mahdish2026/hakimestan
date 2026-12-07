@@ -1103,7 +1103,7 @@
     if (D.secure) {
       p.innerHTML = '<div class="ol-card"><div class="ol-h">✍ پاسخ پرسش‌های کتاب (صفحه‌های ' + esc(D.pages) + ')</div>' + secBar() +
         '<p class="ol-p">اول جواب خودت را بنویس، بعد روی «دیدن پاسخ حکیم» بزن و با جواب خودت مقایسه کن. پاسخ‌ها روی سرور امن‌اند و فقط با کد شخصی و اینترنت باز می‌شوند.</p><div id="olAns"></div>' +
-        '<div class="ol-center" id="secKeyRow" hidden style="margin-top:10px"><button type="button" class="ol-btn ghost" id="secKeyBtn">🗝️ کلید کامل درس (ویژهٔ آموزگار)</button></div><div id="secKey"></div></div>';
+        '<div class="ol-center" id="secKeyRow" hidden style="margin-top:10px"><button type="button" class="ol-btn ghost" id="secKeyBtn">🗝️ کلید کامل درس (ویژهٔ آموزگار)</button> <a class="ol-btn ghost" href="../panels/codes.html">🔑 مدیریت کدهای دانش‌آموزان</a></div><div id="secKey"></div></div>';
       var sl = $('#olAns');
       D.answers.forEach(function (qa, i) {
         var d = el('div', 'ol-ans sec-q', sl); d.setAttribute('data-sid', qa[1]);

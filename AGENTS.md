@@ -104,6 +104,7 @@ Run `node tools/check-page.cjs <page>` before opening a PR. CI (`tests/page-chec
 - منبع کامل درس‌ها (`dNN.py` و `dNN.json`) فقط در درایو آموزگار و `.drive-export/oloom5-src/` است. هرگز آن را در گیت ثبت نکنید.
 - `secure.py check` و `tests/oloom-school.cjs` نشت را می‌گیرند.
 - فقط درس ۱ نمونهٔ باز است.
+- آموزگار کدها، گزارش و تنظیمات را از صفحهٔ `panels/codes.html` («🔑 کدهای دانش‌آموزان») مدیریت می‌کند؛ این صفحه فقط با کد نقش «آموزگار» کار می‌کند و با کارهای `admin…` در `Code.gs` در شیت می‌نویسد. هر تغییر در `Code.gs` نسخه (`VERSION`) را بالا ببرد و `NEED` صفحهٔ کدها را اگر لازم است؛ آموزگار باید «New version» منتشر کند (صفحه راهنمای به‌روزرسانی را خودش نشان می‌دهد). `tests/secure-server.cjs` (شبیه‌ساز Apps Script در `tests/helpers/gas-mock.cjs`) و `tests/codes-panel-browser.cjs` باید سبز بمانند.
 
 ## برنامه‌های درایو، جدا از سایت
 
