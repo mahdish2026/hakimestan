@@ -3,7 +3,7 @@
 
 منبع خصوصی (هرگز در گیت نیست):  .drive-export/steps/dNN.json
   { lesson, title, items:[{p, k, sec, n, q, ref:[b-…], h1, h2, s, f}] }
-    p   صفحهٔ کتاب (مثل «۳۶» یا «۳۶ و ۳۷»)      k   نوع بخش: hakim|matn|kav|goft|fekr|faal|jam|azm|kar
+    p   صفحهٔ کتاب (مثل «۳۶» یا «۳۶ و ۳۷»)      k   نوع بخش: hakim|matn|kav|goft|fekr|faal|jam|azm|kar|moq|shegeft
     sec نام بخش (مثل «گفت‌وگو»)                    n   شمارهٔ پرسش در همان بخش
     q   متن پرسش کتاب                               ref شناسه‌های پرسش کتاب (b-…) در data.js که همین پرسش را دارند
     h1  راهنمایی ۱ · h2 راهنمایی ۲ · s پاسخ کوتاه · f پاسخ کامل   ← فقط در شیت خصوصی
@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PRIV = ROOT / '.drive-export' / 'steps'
-KINDS = {'hakim', 'matn', 'kav', 'goft', 'fekr', 'faal', 'jam', 'azm', 'kar'}
+KINDS = {'hakim', 'matn', 'kav', 'goft', 'fekr', 'faal', 'jam', 'azm', 'kar', 'moq', 'shegeft'}
 SECRET = ('h1', 'h2', 's', 'f')
 HEAD = ['درس', 'شناسه', 'صفحه', 'بخش', 'شماره', 'پرسش', 'راهنمایی ۱', 'راهنمایی ۲', 'پاسخ کوتاه', 'پاسخ کامل']
 
