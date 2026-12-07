@@ -485,6 +485,12 @@ body[data-theme] .page-hero .cinema-copy h1 { background:none; color:#fff7e6; -w
 .card-thumb::after { content:counter(frame,decimal-leading-zero); position:absolute; left:10px; top:10px; direction:ltr; font:700 .75rem/1 monospace; letter-spacing:.08em; padding:5px 7px; border:1px solid #ffffff65; border-radius:4px; color:#fff; background:#122b34e6; pointer-events:none; }
 .card-title { margin:0; }
 /* Unpublished science films read as a compact programme, not empty players. */
+/* فیلم‌های درون درس (مدرسهٔ علوم) */
+.sec-note { margin: -.4rem 0 1rem; color: var(--muted); font-size: .88rem; line-height: 1.9; }
+.in-lesson .card-thumb { display: block; }
+.in-lesson .card-thumb img { opacity: 1; }
+.in-lesson .lesson-dur { position: absolute; bottom: 8px; left: 8px; background: rgba(3,8,18,.72); color: #fff; font-size: .72rem; font-weight: 700; padding: .15rem .55rem; border-radius: 999px; }
+.in-lesson a.btn-play { text-decoration: none; display: inline-block; }
 .video-card.upcoming { flex-direction:row; align-items:stretch; }
 .upcoming .card-thumb { width:65px; aspect-ratio:auto; cursor:default; background:#24585b; }
 .upcoming .card-thumb::after { left:50%; transform:translateX(-50%); }
@@ -656,7 +662,7 @@ html.hk-reduce-motion .cinema-toggle, html.hk-reduce-motion .cinema-grain { disp
       <button type="button" class="cinema-toggle" id="cinemaToggle" aria-pressed="false" aria-label="توقف انیمیشن سرتیتر" title="توقف انیمیشن"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-pause" d="M8 6v12M16 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
       <div class="cinema-copy"><p class="hk-folio">فیلم‌خانه · راهنمای دیداری</p>
         <h1 id="hero-title" class="cinema-title">فیلم‌های حکیمستان</h1>
-        <p>پیش از ورود به بازی یا ابزار، چند دقیقه آن را در عمل ببین.</p>
+        <p>پیش از ورود به بازی یا ابزار، چند دقیقه آن را در عمل ببین؛ فیلم دوازده درس مدرسهٔ علوم هم این‌جاست.</p>
       </div>
       <svg class="projector" viewBox="0 0 330 210" fill="none" aria-hidden="true" focusable="false">
         <defs>
@@ -770,7 +776,7 @@ html.hk-reduce-motion .cinema-toggle, html.hk-reduce-motion .cinema-grain { disp
             <small>دیار حکیم · سرزمین یادگیری</small>
           </span>
         </div>
-        <p class="footer-note">معرفی بازی‌ها و ابزارها با ویدیو — پخش روان روی موبایل، بدون نیاز به نصب.</p>
+        <p class="footer-note">معرفی بازی‌ها و ابزارها با ویدیو و فیلم دوازده درس مدرسهٔ علوم — پخش روان روی موبایل، بدون نیاز به نصب.</p>
       </div>
 
       <nav class="footer-links" aria-label="پیوندهای پانوشت">
@@ -833,21 +839,24 @@ const SECTIONS = [
   },
   {
     id: 'sec-concepts',
-    upcoming: true, // Override with upcoming:false on each video when its media is published.
-    title: 'فیلم‌های علوم پنجم دبستان',
+    inLesson: true, // فیلم هر درس درون برنامهٔ همان درس در مدرسهٔ علوم پخش می‌شود (همراه بازی‌ها، پاسخ‌ها و آزمون)
+    title: 'فیلم‌های درس‌های مدرسهٔ علوم',
     icon: '🔬',
+    note: 'هر فیلم با صدای حکیم صحنه به صحنه پخش می‌شود و سر پرسش‌ها مکث می‌کند تا فکر کنی؛ بعد از فیلم، آزمایشگاه‌های تعاملی، پاسخ پرسش‌های کتاب و آزمون پایانی منتظرت است.',
+    more: { href: 'oloom.html', label: 'ورود به مدرسهٔ علوم' },
     videos: [
-      { id:'rainbow',                   title:'رنگین‌کمان',               desc:'چطور رنگین‌کمان تشکیل می‌شود؟ سفر نور در قطره‌های باران',   link:null, linkLabel:'' },
-      { id:'physical-chemical-change',  title:'تغییر فیزیکی و شیمیایی',   desc:'چرا یخ آب می‌شود ولی کبریت می‌سوزد؟ تفاوت این دو تغییر',    link:null, linkLabel:'' },
-      { id:'fossil',                    title:'فسیل',                     desc:'سفری به میلیون‌ها سال پیش — از ماهی تا سنگ',                link:null, linkLabel:'' },
-      { id:'body-movement',             title:'حرکت بدن',                 desc:'چطور بازو و پاهایمان را حرکت می‌دهیم؟ مغز، عصب و ماهیچه',   link:null, linkLabel:'' },
-      { id:'eye-vision',                title:'چشم و دیدن',               desc:'چگونه اجسام را می‌بینیم؟ سفر نور در چشم',                   link:null, linkLabel:'' },
-      { id:'ear-hearing',               title:'گوش و شنیدن',              desc:'چطور صداها را می‌شنویم؟ موج، پرده گوش و عصب شنوایی',        link:null, linkLabel:'' },
-      { id:'taste-smell-touch',         title:'چشایی، بویایی و لمس',      desc:'مزه، بو و لمس را چگونه حس می‌کنیم؟',                        link:null, linkLabel:'' },
-      { id:'levers-simple-machines',    title:'اهرم و ماشین‌های ساده',    desc:'چطور با وسایل ساده کارها را آسان می‌کنیم؟',                 link:null, linkLabel:'' },
-      { id:'soil',                      title:'خاک با ارزش',              desc:'خاک چطور تشکیل می‌شود و چرا این‌قدر باارزش است؟',           link:null, linkLabel:'' },
-      { id:'plant-growth',              title:'رشد گیاه',                 desc:'گیاهان برای رشد به چه چیزهایی نیاز دارند؟',                 link:null, linkLabel:'' },
-      { id:'root-to-leaf',              title:'از ریشه تا برگ',           desc:'آب چطور از ریشه به برگ می‌رسد؟',                            link:null, linkLabel:'' }
+      { id:'oloom5-d01', title:'درس ۱: زنگ علوم', desc:'فرفره‌های کاغذی، پیش‌بینی و طراحی یک آزمایش منصفانه', link:'games/oloom5-d01.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d01/img/cover.jpg', mins:8 },
+      { id:'oloom5-d02', title:'درس ۲: مادّه تغییر می‌کند', desc:'تغییر فیزیکی و شیمیایی، تغییرهای سریع و کند و دخالت انسان', link:'games/oloom5-d02.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d02/img/cover.jpg', mins:11 },
+      { id:'oloom5-d03', title:'درس ۳: رنگین کمان', desc:'تجزیهٔ نور با آب و منشور، ذرّه‌بین، کانون و کاربرد عدسی‌ها', link:'games/oloom5-d03.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d03/img/cover.jpg', mins:11 },
+      { id:'oloom5-d04', title:'درس ۴: برگی از تاریخ زمین', desc:'ردّ پای جانوران، لایه‌های رسوبی و چگونگی ساخته شدن فسیل', link:'games/oloom5-d04.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d04/img/cover.jpg', mins:14 },
+      { id:'oloom5-d05', title:'درس ۵: حرکت بدن', desc:'ماهیچه‌ها، اسکلت، مفصل، ستون مهره‌ها و فرمان مغز', link:'games/oloom5-d05.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d05/img/cover.jpg', mins:16 },
+      { id:'oloom5-d06', title:'درس ۶: چه خبر؟ (۱)', desc:'چشم و دیدن، نزدیک‌بینی و دوربینی، گوش و سفر صدا تا مغز', link:'games/oloom5-d06.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d06/img/cover.jpg', mins:14 },
+      { id:'oloom5-d07', title:'درس ۷: چه خبر؟ (۲)', desc:'چشایی، بویایی، پوست و گیرنده‌های لمسی و خطّ بریل', link:'games/oloom5-d07.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d07/img/cover.jpg', mins:13 },
+      { id:'oloom5-d08', title:'درس ۸: کارها آسان می‌شود (۱)', desc:'الاکلنگ، اهرم و تکیه‌گاه، تعادل و سه گروه اهرم', link:'games/oloom5-d08.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d08/img/cover.jpg', mins:12 },
+      { id:'oloom5-d09', title:'درس ۹: کارها آسان می‌شود (۲)', desc:'سطح شیب‌دار، گوه، پیچ، قرقره و چرخ و محور', link:'games/oloom5-d09.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d09/img/cover.jpg', mins:11 },
+      { id:'oloom5-d10', title:'درس ۱۰: خاک با ارزش', desc:'تشکیل خاک، گیاخاک، نفوذ آب و راه‌های جلوگیری از فرسایش', link:'games/oloom5-d10.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d10/img/cover.jpg', mins:12 },
+      { id:'oloom5-d11', title:'درس ۱۱: بکارید و بخورید', desc:'نیازهای گیاه به آب، خاک، هوا و نور با آزمایش منصفانه', link:'games/oloom5-d11.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d11/img/cover.jpg', mins:10 },
+      { id:'oloom5-d12', title:'درس ۱۲: از ریشه تا برگ', desc:'تار کشنده، آوند و رگبرگ، روزنه و سفر قطره در گیاه', link:'games/oloom5-d12.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d12/img/cover.jpg', mins:8 }
     ]
   }
 ];
@@ -917,6 +926,56 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 
 /* ── BUILD CARD ───────────────────────────────────────────── */
 const videoStatus = {};   // id → 'ready' | 'soon'
+
+/* کارت فیلمِ درون درس: فایل mp4 جدا ندارد؛ با جلد کتاب و پیوند به برنامهٔ درس */
+function buildLessonCard(video) {
+  const card = document.createElement('article');
+  card.className = 'video-card in-lesson reveal';
+  const thumb = document.createElement('a');
+  thumb.className = 'card-thumb has-image';
+  thumb.href = video.link;
+  thumb.tabIndex = -1;
+  thumb.setAttribute('aria-hidden', 'true');
+  const img = document.createElement('img');
+  img.alt = '';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.onload = () => img.classList.add('loaded');
+  img.src = video.thumb;
+  thumb.appendChild(img);
+  const play = document.createElement('div');
+  play.className = 'play-overlay visible';
+  play.innerHTML = '<div class="play-circle">▶</div>';
+  thumb.appendChild(play);
+  if (video.mins) {
+    const dur = document.createElement('span');
+    dur.className = 'lesson-dur';
+    dur.textContent = '⏱ حدود ' + video.mins.toLocaleString('fa-IR') + ' دقیقه';
+    thumb.appendChild(dur);
+  }
+  card.appendChild(thumb);
+  const body = document.createElement('div');
+  body.className = 'card-body';
+  const title = document.createElement('h3');
+  title.className = 'card-title';
+  title.textContent = video.title;
+  const desc = document.createElement('div');
+  desc.className = 'card-desc';
+  desc.textContent = video.desc;
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+  const go = document.createElement('a');
+  go.className = 'btn-play';
+  go.href = video.link;
+  go.textContent = '▶ ' + video.linkLabel;
+  go.setAttribute('aria-label', video.linkLabel + ': ' + video.title);
+  actions.appendChild(go);
+  body.appendChild(title);
+  body.appendChild(desc);
+  body.appendChild(actions);
+  card.appendChild(body);
+  return card;
+}
 
 function buildCard(video, upcoming) {
   const card = document.createElement('article');
@@ -1104,9 +1163,23 @@ function renderSections() {
     titleEl.appendChild(secLine);
     section.appendChild(titleEl);
 
+    if (sec.note) {
+      const note = document.createElement('p');
+      note.className = 'sec-note';
+      note.textContent = sec.note + ' ';
+      if (sec.more) {
+        const more = document.createElement('a');
+        more.href = sec.more.href;
+        more.className = 'link-goto';
+        more.textContent = sec.more.label + ' ←';
+        note.appendChild(more);
+      }
+      section.appendChild(note);
+    }
+
     const grid = document.createElement('div');
     grid.className = 'video-grid';
-    sec.videos.forEach(v => grid.appendChild(buildCard(v, v.upcoming ?? sec.upcoming)));
+    sec.videos.forEach(v => grid.appendChild(sec.inLesson ? buildLessonCard(v) : buildCard(v, v.upcoming ?? sec.upcoming)));
     section.appendChild(grid);
 
     main.appendChild(section);
