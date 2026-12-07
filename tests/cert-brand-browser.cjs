@@ -16,6 +16,8 @@ const base = 'http://localhost:8000/';
       await page.setBypassServiceWorker(true);
       await page.goto(base + 'masir-yadgiri.html', {waitUntil:'load'});
       await page.click('[data-view="certificate"]');
+      // The logo is fetched when the certificate view opens; on narrow screens it can finish a moment later.
+      await page.waitForFunction(() => { const i = document.querySelector('.cert-sheet .hk-cert-brand'); return !i || (i.complete && i.naturalWidth > 0); }, {timeout: 10000}).catch(() => {});
       const grand = await page.$eval('.cert-sheet', el => ({logo:el.querySelector('.hk-cert-brand')?.naturalWidth, old:!!el.querySelector('.hw-sign, .hw-seal'), text:el.textContent}));
       assert.ok(grand.logo > 0, 'grand certificate logo loads');
       assert.equal(grand.old, false, 'no stamp or handwritten signature on grand certificate');
