@@ -276,12 +276,17 @@ function testTimeMission() {
     identity.dispatchEvent(new window.Event('input'));
     document.getElementById('startForm').dispatchEvent(new window.Event('submit', { cancelable: true }));
 
-    document.querySelectorAll('#levelsGrid .level-card')[0].click();
-    if (document.getElementById('lessonSkip')) document.getElementById('lessonSkip').click();
-    if (document.getElementById('startQuestions')) document.getElementById('startQuestions').click();
+    const enterStage1 = () => {
+      document.querySelectorAll('#levelsGrid .level-card')[0].click();
+      if (document.getElementById('lessonSkip')) document.getElementById('lessonSkip').click();
+      if (document.getElementById('startQuestions')) document.getElementById('startQuestions').click();
+    };
+    enterStage1();
 
     let verifiedTwoAttempts = false;
-    for (let i = 0; i < 15 && !verifiedTwoAttempts; i++) {
+    for (let i = 0; i < 40 && !verifiedTwoAttempts; i++) {
+      // A stage has only 5 questions; if the first option happened to be right every time, the stage ends — start it again.
+      if (!document.querySelector('#answerArea')) enterStage1();
       const choices = [...document.querySelectorAll('#answerArea .choice')];
       assert.ok(choices.length >= 2, 'Stage 1 question should render choice buttons');
       choices[0].click();
