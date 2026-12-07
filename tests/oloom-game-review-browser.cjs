@@ -66,7 +66,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     assert.equal(rv.groups.length, 1, 'shared sort question shown once as a heading');
     assert.ok(rv.retry >= 1 && rv.wrongShown === rv.retry, 'mistakes are listed with the wrong answer');
     assert.ok(rv.correct, 'each item shows the correct answer');
-    assert.ok(rv.whys.length >= 3, 'real explanations are shown');
+    assert.equal(rv.whys.length, rv.items, 'every question has a real explanation');
     assert.ok(rv.whys.every((t) => !/توضیح:\s*(درست|آفرین)/.test(t) && t.replace(/💡\s*توضیح:/, '').trim().length > 6), 'praise is not presented as an explanation: ' + rv.whys);
     assert.ok(rv.focus, 'focus moves to the review heading');
 
