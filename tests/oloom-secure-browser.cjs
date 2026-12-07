@@ -26,7 +26,9 @@ async function chromePath() {
     const page = await browser.newPage();
     await page.evaluateOnNewDocument((api) => { window.HAKIM_SECURE_API = api; try { localStorage.setItem('hakimestan_student_name', 'سارا احمدی'); } catch (e) {} }, API);
     await page.setRequestInterception(true);
+    let okSounds = 0;
     page.on('request', (req) => {
+      if (/\/audio\/ok\.mp3/.test(req.url())) okSounds++;
       if (!req.url().startsWith(API)) return req.continue();
       if (req.method() === 'OPTIONS') return req.respond({ status: 204, headers: { 'access-control-allow-origin': '*' } });
       const b = JSON.parse(req.postData() || '{}'); calls.push(b);
@@ -96,7 +98,10 @@ async function chromePath() {
       await nOpen(n);
     }
     assert.ok(await page.$eval(F + ' .st-ask', (e) => e.hidden), 'after the full answer no more steps');
-    assert.match(await page.$eval(F + ' .st-done', (e) => e.textContent), /آفرین/);
+    const done = await page.$eval(F + ' .st-done', (e) => e.textContent);
+    assert.match(done, /مقایسه کن/);
+    assert.doesNotMatch(done, /آفرین|درست گفتی/, 'opening steps is not praise: the attempt is never graded');
+    assert.equal(okSounds, 0, 'the «آفرین، درست گفتی» voice never plays when a step opens');
     st = calls.filter((c) => c.action === 'step');
     assert.deepEqual(st.map((c) => c.step), [1, 2, 3, 4], 'steps are asked in order, one at a time');
     assert.deepEqual(st.map((c) => c.attempt), ['با ماهیچه و استخوان', 'فکر شمارهٔ 2', 'فکر شمارهٔ 3', 'فکر شمارهٔ 4']);
