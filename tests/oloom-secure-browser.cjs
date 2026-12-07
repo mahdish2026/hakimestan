@@ -148,6 +148,7 @@ async function chromePath() {
     const ans = calls.filter((c) => c.action === 'answer');
     assert.equal(ans.length, 1, 'exactly one answer request');
     assert.equal(ans[0].lesson, '06'); assert.equal(ans[0].code, 'STUDENT1'); assert.match(ans[0].id, /^a-[0-9a-f]{8}$/);
+    assert.equal(okSounds, 0, 'answers tab (no steps yet): seeing an answer never says «آفرین، درست گفتی»');
     await page.goto(BASE + 'games/oloom5-d05.html', { waitUntil: 'networkidle2', timeout: 60000 });
 
     // آزمون امن
@@ -184,9 +185,12 @@ async function chromePath() {
     await page.goto(BASE + 'games/oloom5-d01.html', { waitUntil: 'networkidle2', timeout: 60000 });
     await tap('.ol-tabs button[data-p="ans"]');
     await page.waitForSelector('#olAns .ol-ans button');
+    const okBeforeDemo = okSounds;
     await tap('#olAns .ol-ans button');
     assert.ok(await page.$eval('#olAns .ol-ans .a', (e) => !e.hidden && e.textContent.length > 5), 'demo lesson answers open without a code');
     assert.equal(calls.length, before, 'demo lesson never calls the server');
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal(okSounds, okBeforeDemo, 'open demo lesson: revealing an answer never says «آفرین، درست گفتی»');
     assert.deepEqual(errors, [], 'no page errors');
     console.log('PASS: secure answers — step-by-step (attempt before every step, in order, address/filter/search/book/permalink), attempt first, personal code, one answer per request, server-checked quiz, teacher-only key, open demo lesson.');
   } finally { await browser.close(); }
