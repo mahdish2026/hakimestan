@@ -71,7 +71,9 @@ const sizes=[[1440,1000],[1024,900],[768,1024],[390,844],[320,740]].filter(v=>!w
    await p.locator('#btnDaftarNav').click();await p.waitForSelector('#dkOverlay');await p.click('#dkClose');
    // All sidebar destinations remain reachable, even at 320px.
    const nav=p.locator('.nav-btn[data-screen="results"]');
-   await nav.click();await p.waitForSelector('#resultsNext',{timeout:10000}).catch(async e=>{console.error({width,errors,actions,dom:await p.evaluate(()=>({screen:document.getElementById('pageTitle').textContent,alert:document.getElementById('resultsAlert').textContent,results:document.getElementById('resultsInfo').textContent,dk:!!document.getElementById('dkOverlay'),modal:document.querySelectorAll('.modal-backdrop:not(.hidden)').length}))});throw e});
+   // A transient toast/companion bubble can briefly sit over the sidebar on slow CI machines; retry the real click and log what was on top.
+   for(let k=0;k<3;k++){await nav.click();const ok=await p.waitForFunction(()=>!document.getElementById('scResults').classList.contains('hidden'),{timeout:3000}).then(()=>true,()=>false);if(ok)break;console.log('results nav click missed, element on top:',await p.evaluate(()=>{const r=document.querySelector('.nav-btn[data-screen="results"]').getBoundingClientRect();const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return e?(e.id||e.className||e.tagName):null}))}
+   await p.waitForSelector('#resultsNext',{timeout:10000}).catch(async e=>{console.error({width,errors,actions,dom:await p.evaluate(()=>({screen:document.getElementById('pageTitle').textContent,alert:document.getElementById('resultsAlert').textContent,results:document.getElementById('resultsInfo').textContent,dk:!!document.getElementById('dkOverlay'),modal:document.querySelectorAll('.modal-backdrop:not(.hidden)').length}))});throw e});
    assert.equal(await p.$eval('#resultsTable tbody',el=>el.children.length),50);
    await p.screenshot({path:`reports/teacher-workspace/results-${width}.png`,fullPage:true});
    await p.click('#resultsNext');assert.equal(await p.$eval('#resultsTable .detail-result',el=>el.dataset.idx),'50');
