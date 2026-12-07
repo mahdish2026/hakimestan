@@ -137,8 +137,20 @@ async function chromePath() {
     await page.waitForSelector('#q-s-09803a9f.hl');
     assert.ok(await page.$eval('#q-s-09803a9f', (e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'permalink scrolls to the question');
 
+    // ── درس‌های ۶ تا ۸ هم «پله‌پله تا پاسخ» دارند: همهٔ پرسش‌ها، بی‌دکمهٔ «همهٔ پاسخ‌ها»، بی‌هیچ پلهٔ باز ──
+    for (const [d, n, addr] of [['06', 33, /درس ۶.*صفحهٔ ۴۵/], ['07', 30, /درس ۷.*صفحهٔ ۵۳/], ['08', 27, /درس ۸.*صفحهٔ ۶۳/]]) {
+      await page.goto(BASE + 'games/oloom5-d' + d + '.html', { waitUntil: 'networkidle2', timeout: 60000 });
+      assert.ok(!(await page.evaluate(() => /"h1":|"f":"/.test(document.documentElement.outerHTML))), 'd' + d + ': no hints or answers in the page');
+      await tap('.ol-tabs button[data-p="ans"]');
+      await page.waitForSelector('#stList .st-q');
+      assert.equal(await page.$$eval('#stList .st-q', (x) => x.length), n, 'd' + d + ': every book question is listed');
+      assert.equal(await page.$('#olAnsAll'), null, 'd' + d + ': no «show all answers» button');
+      assert.equal(await page.$$eval('#stList .st-step', (x) => x.length), 0, 'd' + d + ': no step open before asking');
+      assert.match(await page.$eval('#stList .st-q .st-addr', (e) => e.textContent), addr, 'd' + d + ': precise address of the first question');
+    }
+
     // ── درس‌های دیگر (هنوز بدون پله): یک پاسخ پس از جواب خود ──
-    await page.goto(BASE + 'games/oloom5-d06.html', { waitUntil: 'networkidle2', timeout: 60000 });
+    await page.goto(BASE + 'games/oloom5-d04.html', { waitUntil: 'networkidle2', timeout: 60000 });
     await tap('.ol-tabs button[data-p="ans"]');
     await page.waitForSelector('#olAns .sec-q');
     const first = '#olAns .sec-q:first-child';
@@ -147,7 +159,7 @@ async function chromePath() {
     await page.waitForFunction((s) => { const a = document.querySelector(s + ' .sec-a'); return a && !a.hidden && a.textContent.startsWith('پاسخ سرور برای a-'); }, { timeout: 10000 }, first);
     const ans = calls.filter((c) => c.action === 'answer');
     assert.equal(ans.length, 1, 'exactly one answer request');
-    assert.equal(ans[0].lesson, '06'); assert.equal(ans[0].code, 'STUDENT1'); assert.match(ans[0].id, /^a-[0-9a-f]{8}$/);
+    assert.equal(ans[0].lesson, '04'); assert.equal(ans[0].code, 'STUDENT1'); assert.match(ans[0].id, /^a-[0-9a-f]{8}$/);
     assert.equal(okSounds, 0, 'answers tab (no steps yet): seeing an answer never says «آفرین، درست گفتی»');
     await page.goto(BASE + 'games/oloom5-d05.html', { waitUntil: 'networkidle2', timeout: 60000 });
 
