@@ -235,6 +235,23 @@
     try { a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
   }
 
+  /* صدای بی‌کلامِ «پله باز شد»: چون دیدن راهنمایی یا پاسخ به معنای درست بودن جواب نیست، «آفرین، درست گفتی» پخش نمی‌شود */
+  var chimeCtx = null;
+  function chime() {
+    if (!sfxOn) return;
+    try {
+      var AC = G.AudioContext || G.webkitAudioContext; if (!AC) return;
+      chimeCtx = chimeCtx || new AC(); if (chimeCtx.state === 'suspended' && chimeCtx.resume) chimeCtx.resume();
+      var t0 = chimeCtx.currentTime;
+      [523.25, 659.25].forEach(function (f, i) {
+        var o = chimeCtx.createOscillator(), g = chimeCtx.createGain(), t = t0 + i * 0.11;
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+        o.connect(g); g.connect(chimeCtx.destination); o.start(t); o.stop(t + 0.4);
+      });
+    } catch (e) {}
+  }
+
   /* ═════════════════════════ اجرا ═════════════════════════ */
   function start(cfg) {
     cfg = cfg || {};
@@ -774,7 +791,7 @@
     var s = PG[bookCur], pg = $('#bkPage');
     pg.innerHTML = '<header class="bk-head"><span class="bk-no">صفحهٔ ' + esc(s.page) + ' کتاب</span><h2>' + esc(s.name) + '</h2></header>' + s.blocks.map(function (b, k) { return blockHtml(b, s.id, k); }).join('');
     $$('.bk-reveal', pg).forEach(function (b) {
-      b.onclick = function () { var a = document.getElementById(b.getAttribute('aria-controls')); a.hidden = false; b.setAttribute('aria-expanded', 'true'); b.remove(); fb(true); };
+      b.onclick = function () { var a = document.getElementById(b.getAttribute('aria-controls')); a.hidden = false; b.setAttribute('aria-expanded', 'true'); b.remove(); chime(); };
     });
     var extra = STEPS ? STEPS.filter(function (it) { return !(it.ref && it.ref.length) && stPages(it).indexOf(s.page) >= 0; }) : [];
     if (extra.length) pg.insertAdjacentHTML('beforeend', extra.map(function (it) {
@@ -1077,7 +1094,7 @@
         secAsk('answer', { id: id, attempt: t }).then(function (r) {
           go.disabled = false;
           if (!r.ok) { msg.textContent = secErr(r.error); return; }
-          secSeen[id] = { a: String(r.answer || ''), t: t }; show(secSeen[id].a); fb(true);
+          secSeen[id] = { a: String(r.answer || ''), t: t }; show(secSeen[id].a); chime();
         });
       };
     });
@@ -1145,7 +1162,7 @@
       $$('.st-stairs li', box).forEach(function (li, k) { li.classList.toggle('on', k < n); li.classList.toggle('next', k === n); });
       $('.st-open', box).innerHTML = st.open.map(function (x, k) {
         return '<div class="st-step st-k' + (k + 1) + '">' + (x.t ? '<div class="st-mine"><b>✏️ فکر تو:</b> ' + esc(x.t) + '</div>' : '') + '<div class="st-tx"><b>' + STEP_META[k][0] + ' ' + STEP_META[k][1] + ':</b> ' + esc(x.x) + '</div></div>';
-      }).join('') + (n >= 4 ? '<div class="st-done">🎉 آفرین! همهٔ پله‌ها را با فکر خودت بالا رفتی. حالا پاسخ کامل را با جواب خودت مقایسه کن و در کتابت بنویس.</div>' : '');
+      }).join('') + (n >= 4 ? '<div class="st-done">🏁 همهٔ پله‌ها باز شد. حالا پاسخ کامل را با جواب‌های خودت مقایسه کن: کجا درست فکر کرده بودی و کجا را باید درست کنی؟ بعد آن را در کتابت بنویس.</div>' : '');
       $('.st-ask', box).hidden = n >= 4;
       var go = $('.st-go', box), lt = $('.st-lt', box), ta = $('.st-try', box);
       if (n < 4) {
@@ -1171,7 +1188,7 @@
           st.open.push({ t: t, x: String(r.text || '') }); stSeen[id] = st;
           $$('.st-q[data-st="' + id + '"] .st-try').forEach(function (x) { x.value = ''; });
           $$('.st-q[data-st="' + id + '"] .st-msg').forEach(function (x) { x.textContent = ''; });
-          stPaint(id); fb(true);
+          stPaint(id); chime();
           var last = $$('.st-step', box).pop(); if (last && last.scrollIntoView) try { last.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) {}
         });
       };
