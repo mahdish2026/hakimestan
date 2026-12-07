@@ -616,3 +616,23 @@ html[data-theme="night"] .st-addr span.pg { border-color: #3a5288; }
 @media (max-width: 520px) { .st-stairs li { font-size: 10.5px; } }
 @media (prefers-reduced-motion: reduce) { .st-step { animation: none; } .st-q, .st-stairs li, .st-stairs li span { transition: none; } }
 @media print { .st-tools, .st-ask, .st-bar { display: none !important; } }
+
+/* ═══ مرور جواب‌های بازی (دکمهٔ «📋 مرور جواب‌ها و توضیح‌ها» در پنجرهٔ پایان بازی) ═══ */
+.ol-review { margin-top: 18px; border: 2px dashed var(--line2); border-radius: 18px; padding: 14px 16px; background: var(--surface-soft); }
+.ol-review .rv-h { font-weight: 900; font-size: 19px; color: var(--b); outline: none; }
+.ol-review .rv-sum { margin: 4px 0 10px; font-size: 14.5px; opacity: .85; }
+.ol-review .rv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: rv; }
+.ol-review .rv-list li { counter-increment: rv; position: relative; background: var(--surface, #fff); border-radius: 14px; padding: 10px 14px 10px 14px; padding-inline-start: 44px; border-inline-start: 5px solid var(--g); line-height: 1.9; }
+.ol-review .rv-list li.retry { border-inline-start-color: #d97706; }
+.ol-review .rv-list li::before { content: counter(rv, persian); position: absolute; inset-inline-start: 10px; top: 10px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 13px; background: var(--bl); color: var(--b); }
+.ol-review .rv-q { font-weight: 800; }
+.ol-review .rv-row { font-size: 15px; }
+.ol-review .rv-tag { display: inline-block; font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 0 10px; background: color-mix(in srgb, var(--g) 15%, transparent); color: var(--g); }
+.ol-review li.retry .rv-tag { background: rgba(217, 119, 6, .14); color: #b45309; }
+.ol-review .rv-wrong { color: var(--r); }
+.ol-review .rv-why { background: var(--bl); border-radius: 10px; padding: 4px 10px; margin-top: 4px; }
+.ol-review .rv-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; justify-content: center; }
+html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
+@media print { .ol-review .rv-act { display: none; } }
+.ol-review .rv-list li.rv-g { counter-increment: none; background: none; border: 0; padding: 6px 4px 0; font-weight: 900; color: var(--b); }
+.ol-review .rv-list li.rv-g::before { content: none; }
