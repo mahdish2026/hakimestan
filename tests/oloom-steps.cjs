@@ -17,7 +17,7 @@ const objOf = (src) => { const a = src.indexOf('{'), b = src.lastIndexOf('}'); r
 const sw = read('sw.js');
 const lessons = fs.readdirSync(path.join(ROOT, 'games/oloom5')).filter((d) => /^d\d\d$/.test(d) && fs.existsSync(path.join(ROOT, 'games/oloom5', d, 'steps.js')));
 assert.ok(lessons.length >= 4, 'at least lessons 5–8 have «پله‌پله تا پاسخ»');
-for (const want of ['d05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11']) assert.ok(lessons.includes(want), want + ' must keep its steps.js');
+for (const want of ['d02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12']) assert.ok(lessons.includes(want), want + ' must keep its steps.js');
 
 const allIds = new Set();
 let total = 0;

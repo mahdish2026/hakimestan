@@ -2,7 +2,7 @@
 /* مدرسهٔ علوم — پاسخ‌های امن در مرورگر واقعی (با سرور ساختگی)
    - «پله‌پله تا پاسخ» (درس ۵): ۳۸ پرسش با نشانی دقیق؛ پیش از هر پله فکر تازهٔ خود دانش‌آموز، بعد کد، بعد فقط همان یک پله از سرور؛
      صافی صفحه و جست‌وجو، دکمهٔ «📖 صفحهٔ کتاب» و پیوند مستقیم #q=s-…
-   - درس‌های امنِ بدون پله (۶): اول جواب خود دانش‌آموز، بعد فقط همان یک پاسخ از سرور
+   - درس‌های ۲ تا ۴ و ۶ تا ۱۲ هم پله دارند؛ راه جایگزین (اگر steps.js نرسد): اول جواب خود دانش‌آموز، بعد فقط همان یک پاسخ از سرور
    - آزمون امن: درستیِ گزینه از سرور می‌آید، نه از ترتیب گزینه‌ها
    - کد آموزگار: کلید کامل درس؛ کد دانش‌آموز: نه
    - درس ۱ نمونهٔ باز است و بدون کد کار می‌کند
@@ -26,9 +26,11 @@ async function chromePath() {
     const page = await browser.newPage();
     await page.evaluateOnNewDocument((api) => { window.HAKIM_SECURE_API = api; try { localStorage.setItem('hakimestan_student_name', 'سارا احمدی'); } catch (e) {} }, API);
     await page.setRequestInterception(true);
-    let okSounds = 0;
+    let okSounds = 0, blockSteps = '';
     page.on('request', (req) => {
       if (/\/audio\/ok\.mp3/.test(req.url())) okSounds++;
+      // همهٔ درس‌های امن پله دارند؛ برای آزمودن راه جایگزین (اگر steps.js نرسد) آن را این‌جا نمی‌دهیم
+      if (blockSteps && req.url().endsWith(blockSteps)) return req.respond({ status: 200, contentType: 'text/javascript', body: '/* blocked by test */' });
       if (!req.url().startsWith(API)) return req.continue();
       if (req.method() === 'OPTIONS') return req.respond({ status: 204, headers: { 'access-control-allow-origin': '*' } });
       const b = JSON.parse(req.postData() || '{}'); calls.push(b);
@@ -137,8 +139,8 @@ async function chromePath() {
     await page.waitForSelector('#q-s-09803a9f.hl');
     assert.ok(await page.$eval('#q-s-09803a9f', (e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'permalink scrolls to the question');
 
-    // ── درس‌های ۶ تا ۱۱ هم «پله‌پله تا پاسخ» دارند: همهٔ پرسش‌ها، بی‌دکمهٔ «همهٔ پاسخ‌ها»، بی‌هیچ پلهٔ باز ──
-    for (const [d, n, addr] of [['06', 33, /درس ۶.*صفحهٔ ۴۵/], ['07', 30, /درس ۷.*صفحهٔ ۵۳/], ['08', 27, /درس ۸.*صفحهٔ ۶۳/], ['09', 35, /درس ۹.*صفحهٔ ۶۹/], ['10', 36, /درس ۱۰.*صفحهٔ ۷۹/], ['11', 29, /درس ۱۱.*صفحهٔ ۸۹/]]) {
+    // ── درس‌های ۲ تا ۴ و ۶ تا ۱۲ هم «پله‌پله تا پاسخ» دارند: همهٔ پرسش‌ها، بی‌دکمهٔ «همهٔ پاسخ‌ها»، بی‌هیچ پلهٔ باز ──
+    for (const [d, n, addr] of [['06', 33, /درس ۶.*صفحهٔ ۴۵/], ['07', 30, /درس ۷.*صفحهٔ ۵۳/], ['08', 27, /درس ۸.*صفحهٔ ۶۳/], ['09', 35, /درس ۹.*صفحهٔ ۶۹/], ['10', 36, /درس ۱۰.*صفحهٔ ۷۹/], ['11', 29, /درس ۱۱.*صفحهٔ ۸۹/], ['12', 25, /درس ۱۲.*صفحهٔ ۹۹/], ['02', 29, /درس ۲.*صفحهٔ ۷/], ['03', 33, /درس ۳.*صفحهٔ ۱۷/], ['04', 32, /درس ۴.*صفحهٔ ۲۵/]]) {
       await page.goto(BASE + 'games/oloom5-d' + d + '.html', { waitUntil: 'networkidle2', timeout: 60000 });
       assert.ok(!(await page.evaluate(() => /"h1":|"f":"/.test(document.documentElement.outerHTML))), 'd' + d + ': no hints or answers in the page');
       await tap('.ol-tabs button[data-p="ans"]');
@@ -149,8 +151,11 @@ async function chromePath() {
       assert.match(await page.$eval('#stList .st-q .st-addr', (e) => e.textContent), addr, 'd' + d + ': precise address of the first question');
     }
 
-    // ── درس‌های دیگر (هنوز بدون پله): یک پاسخ پس از جواب خود ──
+    // ── راه جایگزین: اگر steps.js درسی نرسد، همان یک پاسخ پس از جواب خود ──
+    blockSteps = 'oloom5/d04/steps.js';
+    await page.setBypassServiceWorker(true); // نسخهٔ پیش‌بارگذاری‌شدهٔ کارگر خدمت هم نرسد
     await page.goto(BASE + 'games/oloom5-d04.html', { waitUntil: 'networkidle2', timeout: 60000 });
+    assert.equal(await page.$('#stList'), null, 'without steps.js the lesson falls back to one-shot answers');
     await tap('.ol-tabs button[data-p="ans"]');
     await page.waitForSelector('#olAns .sec-q');
     const first = '#olAns .sec-q:first-child';
@@ -160,7 +165,8 @@ async function chromePath() {
     const ans = calls.filter((c) => c.action === 'answer');
     assert.equal(ans.length, 1, 'exactly one answer request');
     assert.equal(ans[0].lesson, '04'); assert.equal(ans[0].code, 'STUDENT1'); assert.match(ans[0].id, /^a-[0-9a-f]{8}$/);
-    assert.equal(okSounds, 0, 'answers tab (no steps yet): seeing an answer never says «آفرین، درست گفتی»');
+    assert.equal(okSounds, 0, 'answers tab (fallback, no steps.js): seeing an answer never says «آفرین، درست گفتی»');
+    blockSteps = ''; await page.setBypassServiceWorker(false);
     await page.goto(BASE + 'games/oloom5-d05.html', { waitUntil: 'networkidle2', timeout: 60000 });
 
     // آزمون امن
