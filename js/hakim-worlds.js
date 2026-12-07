@@ -384,7 +384,7 @@
       '<div class="hw-cel-actions">' +
       (o.isFinal ? '<button type="button" class="hw-btn-gold" data-act="cert">🏆 دیدن گواهی‌نامه</button>' :
         (o.onNext ? '<button type="button" class="hw-btn-gold" data-act="next">' + esc(o.nextLabel || ((o.word || 'ایستگاه') + ' بعدی ←')) + '</button>' : '')) +
-      '<button type="button" class="hw-btn-ghost" data-act="review">' + esc(o.reviewLabel || 'دیدن توضیح پاسخ') + '</button>' +
+      '<button type="button" class="hw-btn-ghost" data-act="review">' + esc(o.reviewLabel || (o.onReview ? 'دیدن توضیح پاسخ‌ها' : 'ماندن در همین صفحه')) + '</button>' +
       (o.onMap ? '<button type="button" class="hw-btn-ghost" data-act="map">نقشهٔ سفر</button>' : '') +
       '</div></div>';
     var prevFocus = document.activeElement;
@@ -413,6 +413,7 @@
       if (act === 'next') close(o.onNext);
       else if (act === 'map') close(o.onMap);
       else if (act === 'cert') close(o.onCert);
+      else if (act === 'review' && typeof o.onReview === 'function') close(o.onReview);
       else close();
     });
     document.addEventListener('keydown', onKey, true);

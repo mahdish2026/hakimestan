@@ -828,16 +828,69 @@
     songEl.addEventListener('play', function () { try { lessonPause(); } catch (e) {} stopClip(); HakimEndSongStop(); p.querySelector('.ol-song').classList.add('on'); });
     songEl.addEventListener('pause', function () { p.querySelector('.ol-song').classList.remove('on'); });
   }
-  function initGames() {
-    (LS.games || []).forEach(function (g) {
-      var p = $('#p-g-' + g.id);
-      p.innerHTML = '<div class="ol-card"><div class="ol-h">' + esc(g.title) + '</div>' + (g.intro ? '<p class="ol-p">' + g.intro + '</p>' : '') + '<div class="ol-game"></div></div>';
-      var api = gameApi(g);
-      try { g.mount(p.querySelector('.ol-game'), api); } catch (e) { console.error(e); }
-    });
+  function initGames() { (LS.games || []).forEach(mountGame); }
+  function mountGame(g) {
+    var p = $('#p-g-' + g.id);
+    p.innerHTML = '<div class="ol-card"><div class="ol-h">' + esc(g.title) + '</div>' + (g.intro ? '<p class="ol-p">' + g.intro + '</p>' : '') + '<div class="ol-game"></div><div class="ol-review" hidden></div></div>';
+    var api = gameApi(g);
+    try { g.mount(p.querySelector('.ol-game'), api); } catch (e) { console.error(e); }
+  }
+  /* ───── مرور جواب‌های یک بازی (دکمهٔ «📋 مرور جواب‌ها و توضیح‌ها» در پنجرهٔ پایان بازی) ───── */
+  function nextTabAfter(id) {
+    var vis = TABS.filter(function (t) { return !t.hidden; }), i = vis.map(function (t) { return t.id; }).indexOf(id);
+    return i > -1 && i < vis.length - 1 ? vis[i + 1] : null;
+  }
+  function tabName(t) { return String(t.label || '').replace(/^[^\u0600-\u06FF«]+/, '').trim(); }
+  /* «آفرین! درست است.» توضیح نیست: واژه‌های تشویق از آغاز جمله برداشته می‌شوند و اگر چیزی نماند، توضیحی نشان داده نمی‌شود */
+  function whyText(t) {
+    t = String(t || '').trim();
+    var P = '(آفرین|عالی|عالیه|درسته|درست است|درست بود|درست|بله|بارک‌الله|احسنت)';
+    if (new RegExp('^(' + P + '[\\s!.،:؛]*)+$').test(t)) return '';
+    for (var i = 0; i < 3; i++) t = t.replace(new RegExp('^' + P + '\\s*[!.،:؛]+\\s*'), '').trim();
+    return t.length > 6 ? t : '';
+  }
+  function gameReview(g, list) {
+    var p = $('#p-g-' + g.id), box = p && $('.ol-review', p); if (!box) return;
+    var ok1 = list.filter(function (r) { return r.first; }).length;
+    box.innerHTML = '<div class="rv-h">📋 مرور جواب‌های این بازی</div>' +
+      '<p class="rv-sum">' + FA(list.length) + ' پرسش · ' + FA(ok1) + ' تا را بار اول درست زدی' + (ok1 < list.length ? ' · بقیه را با دوباره فکر کردن درست کردی 💪' : ' 🌟') + '</p>' +
+      '<ol class="rv-list">' + (function () {
+        var prev = null, cnt = {};
+        list.forEach(function (r) { var q = String(r.q || ''), c = q.indexOf(': '); if (c > 8) cnt[q.slice(0, c)] = (cnt[q.slice(0, c)] || 0) + 1; });
+        return list.map(function (r) {
+        /* پرسش مشترک بازی‌های دسته‌بندی («…؟: مورد»)، اگر دست‌کم دو بار آمده باشد، یک بار به‌صورت سرگروه */
+        var q = String(r.q || 'پرسش'), cut = q.indexOf(': '), head = '';
+        if (cut > 8 && cut < q.length - 2 && cnt[q.slice(0, cut)] > 1) { var pre = q.slice(0, cut); if (pre !== prev) head = '<li class="rv-g">' + esc(pre) + '</li>'; prev = pre; q = q.slice(cut + 2); } else prev = null;
+        return head + '<li class="' + (r.first ? 'ok' : 'retry') + '"><div class="rv-q">' + esc(q) + '</div>' +
+          '<div class="rv-row"><span class="rv-tag">' + (r.first ? '✅ بار اول درست' : '🔁 بعد از ' + FA(r.tries) + ' بار تلاش') + '</span></div>' +
+          (r.correct ? '<div class="rv-row"><b>جواب درست:</b> ' + esc(r.correct) + '</div>' : '') +
+          (!r.first && r.wrong.length ? '<div class="rv-row rv-wrong"><b>جواب‌های نادرست تو:</b> ' + r.wrong.map(esc).join('، ') + '</div>' : '') +
+          (r.why ? '<div class="rv-row rv-why"><b>💡 توضیح:</b> ' + esc(r.why) + '</div>' : '') + '</li>';
+      }).join(''); })() + '</ol>' +
+      '<div class="rv-act"><button type="button" class="ol-btn ghost" data-rv-again>🔁 دوباره بازی کن</button>' +
+      (function () { var n = nextTabAfter('g-' + g.id); return n ? '<button type="button" class="ol-btn" data-rv-next="' + esc(n.id) + '">' + esc(n.game ? 'بازی بعد: ' + tabName(n) : 'برو به ' + tabName(n)) + ' ←</button>' : ''; })() + '</div>';
+    box.hidden = false;
+    $('[data-rv-again]', box).onclick = function () { mountGame(g); G.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); };
+    var nx = $('[data-rv-next]', box); if (nx) nx.onclick = function () { openTab(nx.getAttribute('data-rv-next')); };
+    try { box.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) {}
+    try { $('.rv-h', box).setAttribute('tabindex', '-1'); $('.rv-h', box).focus({ preventScroll: true }); } catch (e) {}
   }
   function gameApi(g) {
-    var startedAt = Date.now();
+    var startedAt = Date.now(), log = [], logBy = {};
+    function remember(o) {
+      var k = String(o.id != null && o.id !== '' ? o.id : o.q || log.length), r = logBy[k];
+      if (!r) { r = logBy[k] = { q: o.q, correct: o.correct, tries: 0, first: null, wrong: [], why: '' }; log.push(r); }
+      r.tries++;
+      if (r.first === null) r.first = !!o.ok;
+      if (!o.ok && o.ans != null && String(o.ans) && r.wrong.indexOf(String(o.ans)) < 0 && r.wrong.length < 4) r.wrong.push(String(o.ans));
+      if (o.ok) {
+        if (o.why) r.why = whyText(o.why);
+        else setTimeout(function () { /* توضیحی که خود بازی پس از جواب درست نشان داد */
+          var m = $('#p-g-' + g.id + ' .ol-game .ol-msg.ok');
+          if (m && !r.why) r.why = whyText(m.textContent);
+        }, 0);
+      }
+    }
     var api = {
       el: el, FA: FA, esc: esc, shuffle: shuffle, kit: KIT, fb: fb, reduced: reduced,
       img: function (f) { return BASE + 'd' + D.nn + '/img/' + f; },
@@ -845,6 +898,7 @@
       answer: function (o) {
         report({ stage: 'بازی: ' + g.title, questionId: g.id + ':' + (o.id || ''), questionText: o.q || '', studentAnswer: o.ans, correctAnswer: o.correct, isCorrect: !!o.ok, attempts: o.attempts || 1 });
         fb(!!o.ok);
+        try { remember(o); } catch (e) {}
       },
       /* پایان بازی: stars ۱ تا ۳ */
       done: function (stars, solved, totalN) {
@@ -852,7 +906,19 @@
         var best = Math.max(rec.games[g.id] || 0, stars); rec.games[g.id] = best; persist(); paintTabStars();
         reportStage({ stage: 'بازی: ' + g.title, stageId: g.id, solved: solved == null ? 1 : solved, total: totalN || 1, stars: stars, durationSec: (Date.now() - startedAt) / 1000, startedAt: startedAt });
         startedAt = Date.now();
-        try { G.HakimWorlds && G.HakimWorlds.celebrate({ title: g.title, stars: stars, text: stars === 3 ? 'بی‌اشتباه! آفرین دانشمند کوچک.' : 'آفرین! می‌توانی دوباره بازی کنی تا ستاره‌هایت بیشتر شود.', key: g.id + ':' + Date.now() }); } catch (e) {}
+        var list = log.slice(), nx = nextTabAfter('g-' + g.id); log = []; logBy = {};
+        setTimeout(function () { /* توضیح‌هایی که با setTimeout ثبت می‌شوند */
+          try {
+            G.HakimWorlds && G.HakimWorlds.celebrate({
+              title: g.title, stars: stars, word: 'بازی', key: g.id + ':' + Date.now(),
+              text: stars === 3 ? 'بی‌اشتباه! آفرین دانشمند کوچک.' : 'آفرین! می‌توانی دوباره بازی کنی تا ستاره‌هایت بیشتر شود.',
+              reviewLabel: list.length ? '📋 مرور جواب‌ها و توضیح‌ها' : 'ماندن در همین بازی',
+              onReview: list.length ? function () { gameReview(g, list); } : null,
+              onNext: nx ? function () { openTab(nx.id); } : null,
+              nextLabel: nx ? (nx.game ? 'بازی بعد ←' : 'برو به ' + tabName(nx) + ' ←') : ''
+            });
+          } catch (e) {}
+        }, 30);
         try { HC() && HC().stageDone(g.title, stars === 3); } catch (e) {}
       }
     };
@@ -912,7 +978,7 @@
       });
       function drop(c, b) {
         var it = c._it, ok = b.dataset.k === it.k;
-        api.answer({ id: it.t, q: (o.q || 'دسته‌بندی') + ': ' + it.t, ans: b.querySelector('h3').textContent, correct: o.bins.filter(function (x) { return x.k === it.k; })[0].title, ok: ok, attempts: (c._tries || 0) + 1 });
+        api.answer({ id: it.t, q: (o.q || 'دسته‌بندی') + ': ' + it.t, ans: b.querySelector('h3').textContent, correct: o.bins.filter(function (x) { return x.k === it.k; })[0].title, ok: ok, attempts: (c._tries || 0) + 1, why: ok ? it.why : '' });
         if (ok) {
           c.classList.add('ok'); c.disabled = true; b.querySelector('.ol-pool').appendChild(c); left--;
           msg.className = 'ol-msg ok'; msg.textContent = it.why || 'آفرین! درست است.';
