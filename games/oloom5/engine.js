@@ -244,6 +244,7 @@
     rec = store.lessons[D.n] || {}; rec.seen = rec.seen || {}; rec.games = rec.games || {};
     try { sfxOn = localStorage.getItem('hakim.oloom5.sfx') !== '0'; } catch (e) {}
     BOOK = !D.timeline;
+    stIndex();
     buildShell();
     if (BOOK) initBook(); else { initPlayer(); if (D.book) initBook(); }
     initGames();
@@ -252,6 +253,7 @@
     loadTeacherQs();
     initQuiz();
     initTop();
+    if (STEPS) { stHash(); G.addEventListener('hashchange', stHash); }
     try { HC() && HC().mount({ gameId: GAME_ID, name: kidName(), intro: BOOK ? 'سلام! من حکیمم. درس را صفحه به صفحه، مثل کتاب، بخوان و سر هر پرسش اول خودت فکر کن. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' : 'سلام! من حکیمم. اول فیلم درس را ببین؛ سر هر پرسش صبر می‌کنم تا فکر کنی. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' }); } catch (e) {}
     persist();
   }
@@ -716,6 +718,7 @@
     if (b.t === 'h') return '<h3 class="bk-h">' + esc(b.x) + '</h3>';
     if (b.t === 'img') return '<figure class="bk-fig' + (b.small ? ' sm' : '') + '"><img src="' + A(b.f) + '" alt="' + esc(b.cap || b.alt || '') + '" loading="lazy">' + (b.cap ? '<figcaption>' + esc(b.cap) + '</figcaption>' : '') + '</figure>';
     if (b.t === 'imgs') return '<div class="bk-grid">' + b.f.map(function (f, i) { var c = (b.cap || [])[i] || ''; return '<figure class="bk-fig"><img src="' + A(f) + '" alt="' + esc(c || (b.alt || [])[i] || '') + '" loading="lazy">' + (c ? '<figcaption>' + esc(c) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div>';
+    if (b.t === 'q' && b.id && !('a' in b) && STEPMAP[b.id]) { var its = STEPMAP[b.id]; return '<div class="bk-q st-host"><div class="bk-qq">🤔 ' + esc(b.x) + '</div>' + its.map(function (it) { return stBox(it, { showQ: its.length > 1 }); }).join('') + '</div>'; }
     if (b.t === 'q' && b.id && !('a' in b)) return '<div class="bk-q sec-q" data-sid="' + esc(b.id) + '"><div class="bk-qq">🤔 ' + esc(b.x) + '</div>' + secBox() + '</div>';
     if (b.t === 'q') return '<div class="bk-q"><div class="bk-qq">🤔 ' + esc(b.x) + '</div><button type="button" class="bk-reveal" aria-expanded="false" aria-controls="' + id + '">اول خودت فکر کن… بعد «پاسخ حکیم» را ببین</button><div class="bk-a" id="' + id + '" hidden>' + esc(b.a) + '</div></div>';
     if (b.t === 'table') return '<div class="bk-tw"><table class="bk-table"><thead><tr>' + b.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -773,7 +776,12 @@
     $$('.bk-reveal', pg).forEach(function (b) {
       b.onclick = function () { var a = document.getElementById(b.getAttribute('aria-controls')); a.hidden = false; b.setAttribute('aria-expanded', 'true'); b.remove(); fb(true); };
     });
-    secWire(pg);
+    var extra = STEPS ? STEPS.filter(function (it) { return !(it.ref && it.ref.length) && stPages(it).indexOf(s.page) >= 0; }) : [];
+    if (extra.length) pg.insertAdjacentHTML('beforeend', extra.map(function (it) {
+      var kk = BOXK[it.k] || ['🪜', 'پرسش کتاب'];
+      return '<section class="bk-box k-' + esc(it.k) + ' st-extra"><div class="bk-tag"><span aria-hidden="true">' + kk[0] + '</span> ' + esc(kk[1]) + '</div><div class="bk-in"><div class="bk-bt">' + esc(it.sec) + (it.n ? ' — ' + esc(it.n) : '') + '</div>' + stBox(it, { showQ: true }) + '</div></section>';
+    }).join(''));
+    secWire(pg); stWire(pg);
     $$('[data-go]', pg).forEach(function (b) { b.onclick = function () { openTab(b.dataset.go); }; });
     $$('.bk-pg', $('#bkNav')).forEach(function (b, k) { b.classList.toggle('on', k === bookCur); b.classList.toggle('seen', BOOK && !!rec.seen[PG[k].id]); if (k === bookCur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $('#bkPrev').disabled = bookCur === 0;
@@ -974,7 +982,8 @@
     attempt: 'اول جواب خودت را بنویس، بعد پاسخ حکیم را ببین.', busy: 'سرور شلوغ است؛ یک دقیقهٔ دیگر امتحان کن.',
     'teacher-only': 'این بخش فقط برای آموزگار است.', offline: 'برای دیدن پاسخ‌ها و دادن آزمون به اینترنت وصل شو.',
     setup: 'سامانهٔ پاسخ‌های امن هنوز راه‌اندازی نشده است؛ به‌زودی فعال می‌شود.', server: 'ارتباط با سرور برقرار نشد؛ دوباره امتحان کن.',
-    'not-found': 'پاسخ این پرسش هنوز در بانک پاسخ‌ها نیست.', 'bad-request': 'درخواست نادرست بود.', cancel: ''
+    'not-found': 'پاسخ این پرسش هنوز در بانک پاسخ‌ها نیست.', 'bad-request': 'درخواست نادرست بود.', cancel: '',
+    order: 'پله‌ها را به‌ترتیب باز کن؛ اول پلهٔ قبلی را ببین.', same: 'فکر تازه‌ات را بنویس؛ با کمک پلهٔ قبل جوابت را کامل‌تر کن ✏️'
   };
   var ROLE_FA = { student: 'دانش‌آموز', teacher: 'آموزگار', judge: 'داور' };
   var secSeen = {};
@@ -1047,7 +1056,7 @@
       b.innerHTML = u ? '<span>👤 ' + esc(u.name) + ' <small>(' + esc(ROLE_FA[u.role] || '') + ')</small></span><button type="button" class="ol-btn ghost" data-secout>خروج</button>'
         : '<span>🔐 پاسخ‌ها امن‌اند؛ با کد شخصی‌ات وارد شو.</span><button type="button" class="ol-btn" data-secin>ورود با کد</button>';
       var o = $('[data-secout]', b), i = $('[data-secin]', b);
-      if (o) o.onclick = function () { secSave(null); secSeen = {}; secToast('از حساب خارج شدی.'); };
+      if (o) o.onclick = function () { secSave(null); secSeen = {}; stSeen = {}; $$('.st-q').forEach(function (q) { stPaint(q.getAttribute('data-st')); }); secToast('از حساب خارج شدی.'); };
       if (i) i.onclick = function () { secDialog(); };
     });
     var k = $('#secKeyRow'); if (k) k.hidden = !(u && u.role === 'teacher');
@@ -1079,11 +1088,15 @@
     host.innerHTML = '<p class="ol-count">در حال گرفتن کلید درس…</p>';
     secAsk('lessonAll', {}).then(function (r) {
       if (!r.ok) { host.innerHTML = '<p class="ol-msg no">' + esc(secErr(r.error)) + '</p>'; return; }
-      var hd = 'کلید پاسخ آموزگار — درس ' + FA(D.n) + ': ' + D.title + ' (صفحه‌های ' + D.pages + ')';
+      var hd = 'کلید پاسخ آموزگار — درس ' + FA(D.n) + ': ' + D.title + ' (صفحه‌های ' + D.pages + ')', stl = r.steps || [];
       var html = '<div class="sec-keyhead"><b>' + esc(hd) + '</b><span>ویژهٔ ' + esc((u && u.name) || 'آموزگار') + ' — محرمانه؛ در اختیار دانش‌آموزان قرار نگیرد</span></div>' +
-        '<h3 class="bk-h">پرسش‌های کتاب</h3><ol class="sec-keylist">' + (r.answers || []).map(function (x) {
+        (stl.length ? '<h3 class="bk-h">🪜 پله‌پله تا پاسخ — همهٔ پرسش‌های کتاب</h3><ol class="sec-keylist st-keylist">' + stl.map(function (x) {
+          return '<li><div class="q"><span class="sec-pg">صفحهٔ ' + esc(x.page) + '</span> <small>' + esc(x.sec) + (x.n ? ' › ' + esc(x.n) : '') + '</small><br>' + esc(x.q) + '</div>' +
+            (x.steps || []).map(function (t, k) { return '<div class="st-k st-k' + (k + 1) + '"><b>' + STEP_META[k][0] + ' ' + STEP_META[k][1] + ':</b> ' + esc(t) + '</div>'; }).join('') + '</li>';
+        }).join('') + '</ol>' : '') +
+        (stl.length ? '' : '<h3 class="bk-h">پرسش‌های کتاب</h3><ol class="sec-keylist">' + (r.answers || []).map(function (x) {
           return '<li><div class="q">' + (x.page ? '<span class="sec-pg">صفحهٔ ' + esc(x.page) + '</span> ' : '') + esc(x.q.replace(/^\s*صفحهٔ\s*[۰-۹]+\s*:\s*/, '')) + '</div><div class="a">' + esc(x.a) + '</div></li>';
-        }).join('') + '</ol><h3 class="bk-h">آزمون پایانی</h3><ol class="sec-keylist">' + (r.quiz || []).map(function (x) {
+        }).join('') + '</ol>') + '<h3 class="bk-h">آزمون پایانی</h3><ol class="sec-keylist">' + (r.quiz || []).map(function (x) {
           return '<li><div class="q">' + esc(x.q) + '</div><div class="a">✔ ' + esc(x.correct) + (x.explain ? ' — ' + esc(x.explain) : '') + '</div></li>';
         }).join('') + '</ol>';
       host.innerHTML = '<div class="ol-row no-print" style="justify-content:center;margin:8px 0"><button type="button" class="ol-btn green" id="secPrintBtn">🖨️ چاپ کلید</button><button type="button" class="ol-btn ghost" id="secHide">بستن</button></div><div class="sec-key">' + html + '</div>';
@@ -1097,9 +1110,142 @@
     });
   }
 
+  /* ═════════════════════════ پله‌پله تا پاسخ ═════════════════════════
+     dNN/steps.js فقط نشانی و متن پرسش‌ها را دارد: OLOOM.steps([{ id:'s-…', p:'۳۶', k, sec, n, q, ref:['b-…'] }]).
+     هر پرسش ۴ پله دارد (راهنمایی ۱ ← راهنمایی ۲ ← پاسخ کوتاه ← پاسخ کامل) که هر کدام جدا از سرور می‌آید (کار «step»)؛
+     پیش از هر پله دانش‌آموز باید فکر تازهٔ خودش را بنویسد و سرور هم ترتیب پله‌ها را نگه می‌دارد.
+     هر پرسش نشانی دقیق (کتاب › درس › صفحه › بخش › شماره)، دکمهٔ «📖 صفحهٔ کتاب» و پیوند مستقیم (#q=s-…) دارد. */
+  var STEPS = null, STEPMAP = {}, stSeen = {}, stFilter = { pg: '', q: '' };
+  var STEP_META = [['💡', 'راهنمایی ۱'], ['🔦', 'راهنمایی ۲'], ['✅', 'پاسخ کوتاه'], ['🏁', 'پاسخ کامل']];
+  function stepsReg(list) { STEPS = Array.isArray(list) ? list.filter(function (x) { return x && /^s-[0-9a-f]{8}$/.test(x.id); }) : null; }
+  function stIndex() {
+    STEPMAP = {};
+    if (!STEPS || !STEPS.length || !D.secure) { STEPS = null; return; }
+    STEPS.forEach(function (it) { (it.ref || []).forEach(function (r) { (STEPMAP[r] = STEPMAP[r] || []).push(it); }); });
+  }
+  function stItem(id) { return STEPS ? STEPS.filter(function (x) { return x.id === id; })[0] : null; }
+  function stPages(it) { return String(it.p || '').match(/[۰-۹0-9]+/g) || []; }
+  function stAddr(it) {
+    return '<nav class="st-addr" aria-label="نشانی پرسش"><span>علوم پنجم</span><i aria-hidden="true">›</i><span>درس ' + FA(D.n) + '</span><i aria-hidden="true">›</i><span class="pg">صفحهٔ ' + esc(it.p) + '</span><i aria-hidden="true">›</i><span>' + esc(it.sec) + '</span>' + (it.n ? '<i aria-hidden="true">›</i><span>' + (/^[۰-۹0-9]+$/.test(it.n) ? 'پرسش ' : '') + esc(it.n) + '</span>' : '') + '</nav>';
+  }
+  function stBox(it, o) {
+    o = o || {};
+    return '<div class="st-q" data-st="' + esc(it.id) + '"' + (o.list ? ' id="q-' + esc(it.id) + '" tabindex="-1"' : '') + '>' +
+      (o.list ? stAddr(it) : '') + (o.showQ ? '<div class="st-qq">' + (o.list ? '🤔 ' : '') + esc(it.q) + '</div>' : '') +
+      '<ol class="st-stairs" aria-label="پله‌ها">' + STEP_META.map(function (m, k) { return '<li class="s' + (k + 1) + '"><span aria-hidden="true">' + m[0] + '</span>' + m[1] + '</li>'; }).join('') + '</ol>' +
+      '<div class="st-open"></div>' +
+      '<div class="st-ask"><label class="st-l"><span class="st-lt">✏️ اول فکر خودت را بنویس:</span><textarea class="st-try" rows="2" maxlength="300"></textarea></label>' +
+      '<button type="button" class="st-go"></button></div><div class="st-msg" aria-live="polite"></div>' +
+      (o.list ? '<div class="st-tools">' + (D.book || BOOK ? '<button type="button" class="ol-btn ghost st-book">📖 صفحهٔ کتاب</button>' : '') + '<button type="button" class="ol-btn ghost st-link">🔗 پیوند این پرسش</button></div>' : '') + '</div>';
+  }
+  /* همهٔ نمونه‌های یک پرسش (در صفحهٔ کتاب و در زبانهٔ پاسخ‌ها) با هم به‌روز می‌شوند */
+  function stPaint(id) {
+    var st = stSeen[id] || { open: [] }, n = st.open.length;
+    $$('.st-q[data-st="' + id + '"]').forEach(function (box) {
+      $$('.st-stairs li', box).forEach(function (li, k) { li.classList.toggle('on', k < n); li.classList.toggle('next', k === n); });
+      $('.st-open', box).innerHTML = st.open.map(function (x, k) {
+        return '<div class="st-step st-k' + (k + 1) + '">' + (x.t ? '<div class="st-mine"><b>✏️ فکر تو:</b> ' + esc(x.t) + '</div>' : '') + '<div class="st-tx"><b>' + STEP_META[k][0] + ' ' + STEP_META[k][1] + ':</b> ' + esc(x.x) + '</div></div>';
+      }).join('') + (n >= 4 ? '<div class="st-done">🎉 آفرین! همهٔ پله‌ها را با فکر خودت بالا رفتی. حالا پاسخ کامل را با جواب خودت مقایسه کن و در کتابت بنویس.</div>' : '');
+      $('.st-ask', box).hidden = n >= 4;
+      var go = $('.st-go', box), lt = $('.st-lt', box), ta = $('.st-try', box);
+      if (n < 4) {
+        go.textContent = '🪜 پلهٔ ' + FA(n + 1) + ': دیدن ' + STEP_META[n][1];
+        lt.textContent = n ? '✏️ با کمک ' + STEP_META[n - 1][1] + '، فکر تازه‌ات را بنویس:' : '✏️ اول فکر خودت را بنویس:';
+        ta.placeholder = n ? 'جوابت را کامل‌تر یا درست‌تر بنویس…' : 'هر چه به ذهنت می‌رسد، با جملهٔ خودت بنویس…';
+      }
+    });
+  }
+  function stWire(root) {
+    $$('.st-q', root).forEach(function (box) {
+      if (box._st) return; box._st = 1;
+      var id = box.getAttribute('data-st'), go = $('.st-go', box), ta = $('.st-try', box), msg = $('.st-msg', box);
+      go.onclick = function () {
+        var u = secUser(), t = ta.value.trim(), st = stSeen[id] || { open: [] }, n = st.open.length, kid = !u || u.role === 'student';
+        if (n >= 4) return;
+        if (kid && t.replace(/\s/g, '').length < 2) { msg.textContent = n ? SEC_ERR.same : SEC_ERR.attempt.replace('پاسخ حکیم', 'راهنمایی'); ta.focus(); return; }
+        if (kid && n && st.open[n - 1].t && t.replace(/\s+/g, ' ') === st.open[n - 1].t.replace(/\s+/g, ' ')) { msg.textContent = SEC_ERR.same; ta.focus(); return; }
+        go.disabled = true; msg.textContent = 'در حال گرفتن پله…';
+        secAsk('step', { id: id, step: n + 1, attempt: t }).then(function (r) {
+          go.disabled = false;
+          if (!r.ok) { msg.textContent = r.error === 'limit' ? 'در این ساعت به سقف پله‌ها رسیدی. کمی بعد دوباره امتحان کن 🌱' : r.error === 'bad-request' ? 'سرور پاسخ‌ها هنوز نسخهٔ تازه (۱.۲) را ندارد؛ به آموزگارت بگو 🛠️' : r.error === 'not-found' ? 'پله‌های این پرسش هنوز در بانک نیست.' : secErr(r.error); return; }
+          st.open.push({ t: t, x: String(r.text || '') }); stSeen[id] = st;
+          $$('.st-q[data-st="' + id + '"] .st-try').forEach(function (x) { x.value = ''; });
+          $$('.st-q[data-st="' + id + '"] .st-msg').forEach(function (x) { x.textContent = ''; });
+          stPaint(id); fb(true);
+          var last = $$('.st-step', box).pop(); if (last && last.scrollIntoView) try { last.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) {}
+        });
+      };
+      var bk = $('.st-book', box); if (bk) bk.onclick = function () { stBook(id); };
+      var ln = $('.st-link', box); if (ln) ln.onclick = function () { stCopy(id); };
+      stPaint(id);
+    });
+  }
+  function stFlash(n) { if (!n) return; n.classList.remove('hl'); void n.offsetWidth; n.classList.add('hl'); setTimeout(function () { n.classList.remove('hl'); }, 2600); }
+  /* 📖 رفتن به همان صفحهٔ کتاب و همان پرسش */
+  function stBook(id) {
+    var it = stItem(id); if (!it || !PG.length) return;
+    var pgs = stPages(it), idx = -1;
+    PG.forEach(function (s, i) { if (idx < 0 && pgs.indexOf(String(s.page)) >= 0) idx = i; });
+    if (idx < 0) return;
+    openTab(BOOK ? 'lesson' : 'book'); bookGo(idx, true);
+    setTimeout(function () {
+      var q = $('#bkPage .st-q[data-st="' + id + '"]'), host = q && (q.closest ? q.closest('.bk-q, .bk-box') : q) || q;
+      if (host) { try { host.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) {} stFlash(host); }
+    }, 350);
+  }
+  function stUrl(id) { return String(location.href).split('#')[0] + '#q=' + id; }
+  function stCopy(id) {
+    var url = stUrl(id), ok = function () { secToast('🔗 پیوند این پرسش کپی شد؛ هر جا بفرستی، همین پرسش باز می‌شود.'); };
+    try { history.replaceState(null, '', '#q=' + id); } catch (e) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { secToast('پیوند در نوار نشانی مرورگر است؛ از همان‌جا کپی‌اش کن.'); });
+    else secToast('پیوند در نوار نشانی مرورگر است؛ از همان‌جا کپی‌اش کن.');
+  }
+  /* #q=s-xxxxxxxx ← زبانهٔ پاسخ‌ها، همان پرسش */
+  function stHash() {
+    var m = /^#q=(s-[0-9a-f]{8})$/.exec(String(location.hash || ''));
+    if (!m || !stItem(m[1])) return false;
+    stFilter = { pg: '', q: '' }; stApply();
+    openTab('ans');
+    var n = document.getElementById('q-' + m[1]);
+    if (n) setTimeout(function () { try { n.scrollIntoView({ block: 'center' }); n.focus({ preventScroll: true }); } catch (e) {} stFlash(n); }, 60);
+    return true;
+  }
+  function stNorm(x) { return String(x || '').replace(/[\u200c\u064b-\u0652]/g, '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/\s+/g, ' ').trim(); }
+  function stApply() {
+    var host = $('#stList'); if (!host) return;
+    var q = stNorm(stFilter.q), shown = 0;
+    $$('.st-q', host).forEach(function (box) {
+      var it = stItem(box.getAttribute('data-st')), ok = (!stFilter.pg || stPages(it).indexOf(stFilter.pg) >= 0) && (!q || stNorm(it.q + ' ' + it.sec + ' ' + it.p).indexOf(q) >= 0);
+      box.hidden = !ok; if (ok) shown++;
+    });
+    $$('.st-page', host).forEach(function (sec) { sec.hidden = !$$('.st-q', sec).some(function (b) { return !b.hidden; }); });
+    $$('.st-chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-pg') === stFilter.pg)); });
+    var inp = $('#stSearch'); if (inp && inp.value !== stFilter.q) inp.value = stFilter.q;
+    var c = $('#stCount'); if (c) c.textContent = shown ? FA(shown) + ' پرسش' + (shown < STEPS.length ? ' از ' + FA(STEPS.length) : '') : 'پرسشی پیدا نشد؛ کلمهٔ دیگری بنویس یا «همه» را بزن.';
+  }
+  function stAnswers(p) {
+    var pages = [], byPg = {};
+    STEPS.forEach(function (it) { var k = stPages(it)[0] || '؟'; if (!byPg[k]) { byPg[k] = []; pages.push(k); } byPg[k].push(it); });
+    var allPg = []; STEPS.forEach(function (it) { stPages(it).forEach(function (x) { if (allPg.indexOf(x) < 0) allPg.push(x); }); });
+    p.innerHTML = '<div class="ol-card st-card"><div class="ol-h">🪜 پله‌پله تا پاسخ — پرسش‌های کتاب (صفحه‌های ' + esc(D.pages) + ')</div>' + secBar() +
+      '<div class="st-how"><p class="ol-p">برای هر پرسش، پله‌پله بالا برو: پیش از هر پله فکر خودت را بنویس، بعد پلهٔ بعد را باز کن. هر پله جدا و فقط با کد شخصی‌ات از سرور امن می‌آید.</p>' +
+      '<ol class="st-stairs st-legend" aria-label="چهار پله">' + STEP_META.map(function (m, k) { return '<li class="s' + (k + 1) + ' on"><span aria-hidden="true">' + m[0] + '</span>' + m[1] + '</li>'; }).join('') + '</ol></div>' +
+      '<div class="st-bar"><div class="st-chips" role="group" aria-label="صفحهٔ کتاب"><button type="button" class="st-chip" data-pg="" aria-pressed="true">همه</button>' +
+      allPg.map(function (x) { return '<button type="button" class="st-chip" data-pg="' + esc(x) + '" aria-pressed="false" aria-label="صفحهٔ ' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
+      '<input type="search" id="stSearch" class="st-search" placeholder="🔍 جست‌وجو در پرسش‌ها…" aria-label="جست‌وجو در پرسش‌های کتاب"></div>' +
+      '<p class="st-count" id="stCount" aria-live="polite"></p><div id="stList">' +
+      pages.map(function (k) { return '<section class="st-page" data-pg="' + esc(k) + '"><h3 class="st-ph">📄 صفحهٔ ' + esc(k) + '</h3>' + byPg[k].map(function (it) { return stBox(it, { list: true, showQ: true }); }).join('') + '</section>'; }).join('') + '</div>' +
+      '<div class="ol-center" id="secKeyRow" hidden style="margin-top:10px"><button type="button" class="ol-btn ghost" id="secKeyBtn">🗝️ کلید کامل درس (ویژهٔ آموزگار)</button> <a class="ol-btn ghost" href="../panels/codes.html">🔑 مدیریت کدهای دانش‌آموزان</a></div><div id="secKey"></div></div>';
+    stWire($('#stList'));
+    $$('.st-chip', p).forEach(function (c) { c.onclick = function () { stFilter.pg = c.getAttribute('data-pg'); stApply(); }; });
+    $('#stSearch').addEventListener('input', function () { stFilter.q = this.value; stApply(); });
+    $('#secKeyBtn').onclick = secKey; secRefresh(); stApply();
+  }
+
   /* ═════════════════════════ پاسخ‌ها ═════════════════════════ */
   function initAnswers() {
     var p = $('#p-ans');
+    if (D.secure && STEPS) { stAnswers(p); return; }
     if (D.secure) {
       p.innerHTML = '<div class="ol-card"><div class="ol-h">✍ پاسخ پرسش‌های کتاب (صفحه‌های ' + esc(D.pages) + ')</div>' + secBar() +
         '<p class="ol-p">اول جواب خودت را بنویس، بعد روی «دیدن پاسخ حکیم» بزن و با جواب خودت مقایسه کن. پاسخ‌ها روی سرور امن‌اند و فقط با کد شخصی و اینترنت باز می‌شوند.</p><div id="olAns"></div>' +
@@ -1357,6 +1503,6 @@
     if (hb && hd) { hb.onclick = function () { if (hd.showModal) hd.showModal(); }; $('#closeHelpBtn').onclick = function () { hd.close(); }; }
   }
 
-  G.OLOOM = { data: function (d) { D = d; }, lesson: function (l) { LS = l; }, start: start, kit: KIT, KEY: KEY,
+  G.OLOOM = { data: function (d) { D = d; }, lesson: function (l) { LS = l; }, steps: stepsReg, start: start, kit: KIT, KEY: KEY,
     _state: function () { return { D: D, rec: rec, cur: cur, t: t, playing: playing }; }, _go: function (i, tt) { if (BOOK) bookGo(i, false); else go(i, tt); }, _open: openTab };
 })(window);
