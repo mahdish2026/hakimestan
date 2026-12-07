@@ -229,6 +229,16 @@ for (const n of built) {
   const lab = read('games/lab2d-from-lesson.js');
   assert.ok(lab.includes("RX = /^d(0[1-9]|1[0-2])$/") && lab.includes("a.href = 'oloom5-d' + m[1] + '.html'"), 'lab back-to-lesson link');
 }
+// بازی‌های هر درس: هر پرسش چندگزینه‌ای و هر مورد دسته‌بندی «توضیح» (why) دارد تا «📋 مرور جواب‌ها و توضیح‌ها» خالی نماند
+for (let n = 1; n <= 12; n++) {
+  const f = 'games/oloom5/d' + String(n).padStart(2, '0') + '/lesson.js';
+  if (!exists(f)) continue;
+  const L = read(f), miss = [];
+  for (const m of L.matchAll(/\{ *id: *'([^']+)', *q: *'([^']*)', *opts: *\[[^\]]*\]([^}]*)\}/g)) if (!/why:/.test(m[3])) miss.push(m[2]);
+  for (const m of L.matchAll(/\{ *t: *'([^']*)', *k: *'?[A-Za-z0-9_]+'?([^}]*)\}/g)) if (!/why:/.test(m[2])) miss.push(m[1]);
+  assert.deepEqual(miss, [], f + ': every game question has an explanation (why)');
+  if (/function ask\(root, G, o, cb\)/.test(L)) assert.ok(L.includes("why: p[1] ? o.why : ''"), f + ': ask() passes the explanation to the answer review');
+}
 // برنامه‌های درایوی (ریاضی/مطالعات تک‌درس) در سایت نیستند
 assert.ok(!exists('games/riazi5-p86.html') && !exists('games/motaleat5-d10.html') && !exists('games/riazi5') && !exists('games/motaleat5'), 'Drive-only programs are not on the site');
 console.log(`oloom-school: 12 lessons in textbook order (${built.length} built), progress and site wiring OK`);
