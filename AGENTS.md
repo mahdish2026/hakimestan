@@ -45,8 +45,14 @@ Always use an **Iranian Persian (`fa-IR`) voice that speaks colloquial Persian n
 9. **راه ورود و بازگشت:**
    - پیوند بازگشت به لابی یا مدرسهٔ مادر (یا `back-to-lobby.js`)؛
    - کارت در لابی (`index.html`) یا صفحهٔ مدرسه؛
-   - پیوند در `masir-yadgiri.html` اگر جزو مسیر یادگیری است؛
    - یک خط در `README.md`.
+   - **صفحه‌های مرکزی سایت را هم به‌روز کن** (صاحب پروژه صریحاً خواسته؛ هر بازی، درس یا مدرسهٔ تازه):
+     - `js/hakim-family.js` ← فهرست `GAMES` (گذرنامه، «مرور هوشمند»، «بازی روز»، «گزارش خانواده») و همان سطر در `GAMES` صفحهٔ `masir-yadgiri.html`؛
+     - تقویم یادگیری: پیوند در ماه درست `MONTHS` در `masir-yadgiri.html` (و موضوع درس آن ماه)؛
+     - `judges.html` (معرفی تفصیلی): جدول بازی‌ها، بخش مدرسه، آمارها و شمارها؛
+     - لابی (`index.html`): کارت، شمار «… بازی»، پاسخ‌های آفلاین حکیم؛ و اگر فیلم دارد، `videos.html`؛
+     - پیشنهادهای `js/gozaresh.js` و نکته‌های `js/morur.js` اگر درس تازه‌ای آمده است.
+     آزمون «hub coverage» در `tests/phase7-family-review.cjs` جاافتادن این‌ها را می‌گیرد.
 10. **آفلاین:**
     - صفحه و همهٔ JS، CSS و دادهٔ آن را به فهرست پیش‌کش `sw.js` اضافه کن.
     - صدا و فیلم با الگوهای Range همان فایل کش شوند.
@@ -78,6 +84,7 @@ Every new page, game or program **for the site** must ship with all of the follo
 - `tpGetQuestions` for teacher questions when the game has a quiz;
 - `js/hakim-visit.js` (visit tracker; exactly one tracker per page);
 - a back link and a lobby or school card;
+- the hub pages updated too: `GAMES` in `js/hakim-family.js` and `masir-yadgiri.html`, the right month in the learning calendar, `judges.html`, lobby counts/replies and `videos.html` when there is a film (checked by the hub-coverage test in `tests/phase7-family-review.cjs`);
 - service-worker precache plus a `VERSION` bump;
 - a `sitemap.xml` entry;
 - a `HakimCert` certificate when the program has an ending;

@@ -7,7 +7,7 @@
 <!-- hakim-csp:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e3a8a">
-<meta name="description" content="گذرنامهٔ قهرمان حکیمستان و تقویم یادگیری سال تحصیلی پایهٔ پنجم (مهر تا اردیبهشت) — مشاهدهٔ یکپارچهٔ پیشرفت در ۲۸ بازی آموزشی، نشان‌های افتخار، لوح جامع قابل چاپ و نقشهٔ راه ماه‌به‌ماه.">
+<meta name="description" content="گذرنامهٔ قهرمان حکیمستان و تقویم یادگیری سال تحصیلی پایهٔ پنجم (مهر تا اردیبهشت) — مشاهدهٔ یکپارچهٔ پیشرفت در ۳۰ بازی آموزشی و ۱۲ درس مدرسهٔ علوم، نشان‌های افتخار، لوح جامع قابل چاپ و نقشهٔ راه ماه‌به‌ماه.">
 <title>مسیر یادگیری و گذرنامهٔ قهرمان | تقویم مهر تا اردیبهشت پنجم — حکیمستان</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <!-- hakim-core:start -->
@@ -178,7 +178,7 @@ main#main {
 }
 .kpi-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   margin-top: 16px;
 }
@@ -319,6 +319,7 @@ html[data-theme="night"] .month-tag { color: var(--primary-2); }
 
 @media (max-width: 780px) {
   .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-row > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* سربرگ چسبان در موبایل: یک ردیف افقیِ قابل کشیدن به‌جای چند ردیف دکمه */
   .top-nav { flex-wrap: nowrap; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 2px;
     -webkit-mask-image: linear-gradient(to left, #000 88%, transparent); mask-image: linear-gradient(to left, #000 88%, transparent); }
@@ -386,6 +387,7 @@ html[data-theme="night"] .my-timeline .month-tag { color: var(--ink); }
 .my-check input { width: 20px; height: 20px; accent-color: var(--ok); }
 .my-season { color: var(--muted); font-weight: 700; }
 .my-topic { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 12px; background: var(--surface-soft); font-size: .9rem; }
+.my-topic-sci { background: rgba(126, 34, 206, .08); border: 1px solid rgba(126, 34, 206, .22); }
 .my-topic-soft { background: transparent; border: 1px dashed var(--line); color: var(--muted); font-size: .86rem; }
 .res-chip.is-stamped { border-color: var(--ok); background: var(--ok-soft); }
 .my-tick { color: var(--ok); font-weight: 900; margin-inline-start: 4px; }
@@ -610,7 +612,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
 <meta property="og:site_name" content="حکیمستان">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="مسیر یادگیری و گذرنامهٔ قهرمان | تقویم مهر تا اردیبهشت پنجم — حکیمستان">
-<meta property="og:description" content="گذرنامهٔ قهرمان حکیمستان و تقویم یادگیری سال تحصیلی پایهٔ پنجم (مهر تا اردیبهشت) — مشاهدهٔ یکپارچهٔ پیشرفت در ۲۸ بازی آموزشی، نشان‌های افتخار، لوح جامع قابل چاپ و نقشهٔ راه ماه‌به‌ماه.">
+<meta property="og:description" content="گذرنامهٔ قهرمان حکیمستان و تقویم یادگیری سال تحصیلی پایهٔ پنجم (مهر تا اردیبهشت) — مشاهدهٔ یکپارچهٔ پیشرفت در ۳۰ بازی آموزشی و ۱۲ درس مدرسهٔ علوم، نشان‌های افتخار، لوح جامع قابل چاپ و نقشهٔ راه ماه‌به‌ماه.">
 <meta property="og:url" content="https://hakimistan.ir/masir-yadgiri.html">
 <meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -618,7 +620,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
 <meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="مسیر یادگیری و گذرنامهٔ قهرمان | تقویم مهر تا اردیبهشت پنجم — حکیمستان">
-<meta name="twitter:description" content="گذرنامهٔ قهرمان حکیمستان و تقویم یادگیری سال تحصیلی پایهٔ پنجم (مهر تا اردیبهشت) — مشاهدهٔ یکپارچهٔ پیشرفت در ۲۸ بازی آموزشی، نشان‌های افتخار، لوح جامع قابل چاپ و نقشهٔ راه ماه‌به‌ماه.">
+<meta name="twitter:description" content="گذرنامهٔ قهرمان حکیمستان و تقویم یادگیری سال تحصیلی پایهٔ پنجم (مهر تا اردیبهشت) — مشاهدهٔ یکپارچهٔ پیشرفت در ۳۰ بازی آموزشی و ۱۲ درس مدرسهٔ علوم، نشان‌های افتخار، لوح جامع قابل چاپ و نقشهٔ راه ماه‌به‌ماه.">
 <meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <!-- hakim-meta:end -->
 <style>.my-cert-brand{text-align:center;color:#243c64;font-size:.78rem}.my-cert-brand small{display:block;color:#4b3a8f;font-weight:800}.my-cert-brand .hk-cert-brand{margin:0 auto 4px}.my-cert-top{grid-template-columns:minmax(0,1fr) 110px;justify-content:center}@media(max-width:600px){.my-cert-top{grid-template-columns:1fr}}</style>
@@ -633,7 +635,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
       <span class="brand-badge" aria-hidden="true">🛂</span>
       <span>
         <h1 style="margin:0;font-size:1.06rem;line-height:1.3;font-weight:900">گذرنامهٔ قهرمان و تقویم یادگیری پنجم</h1>
-        <small style="color:var(--muted);font-size:0.76rem">نقشهٔ راه مهر تا اردیبهشت + کارنامهٔ یکپارچهٔ ۳۰ بازی حکیمستان</small>
+        <small style="color:var(--muted);font-size:0.76rem">نقشهٔ راه مهر تا اردیبهشت + کارنامهٔ یکپارچهٔ ۳۰ بازی و ۱۲ درس علوم حکیمستان</small>
       </span>
     </a>
     <nav class="top-nav" aria-label="پیوندهای اصلی حکیمستان">
@@ -668,7 +670,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
         <span class="my-hakim-face" data-hk-face="wise" aria-hidden="true"></span>
         <div class="my-hakim-bubble">
           <b>حکیم می‌گوید:</b>
-          <p id="heroHakimSay">سلام! من حکیمم. این گذرنامهٔ یادگیری توست؛ هر بازی که تجربه کنی، یک مهر اینجا می‌خورد.</p>
+          <p id="heroHakimSay">سلام! من حکیمم. این گذرنامهٔ یادگیری توست؛ هر بازی یا درس مدرسه‌ای که تجربه کنی، یک مهر اینجا می‌خورد.</p>
           <a class="my-next-link" id="heroNextLink" href="games/farsi5-hamava.html" hidden>پیشنهاد امروز ←</a>
         </div>
       </aside>
@@ -678,7 +680,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
 
   <div class="section-tabs" role="tablist" aria-label="بخش‌های مسیر یادگیری">
     <button type="button" role="tab" class="section-tab" data-view="roadmap" aria-selected="true">🗓️ تقویم یادگیری سال تحصیلی (مهر تا اردیبهشت)</button>
-    <button type="button" role="tab" class="section-tab" data-view="passport" aria-selected="false">🛂 گذرنامهٔ ۳۰ بازی و نشان‌های افتخار</button>
+    <button type="button" role="tab" class="section-tab" data-view="passport" aria-selected="false">🛂 گذرنامهٔ ۴۲ بازی و درس و نشان‌های افتخار</button>
     <button type="button" role="tab" class="section-tab" data-view="certificate" aria-selected="false">🏆 لوح جامع حکیمِ جوان (چاپ A4)</button>
   </div>
 
@@ -729,6 +731,18 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
     { id: 'quran5-bagh', title: 'باغ آیه‌ها (آموزش قرآن)', cat: 'قرآن و هدیه‌های آسمان', icon: '🌷', href: 'games/quran5-bagh.html', keys: ['hakim.bagh.v1'] },
     { id: 'hediyeh5-mehr', title: 'سفر مهربانی (هدیه‌های آسمان)', cat: 'قرآن و هدیه‌های آسمان', icon: '🚐', href: 'games/hediyeh5-mehr.html', keys: ['hakim.mehr.v1'] },
     { id: 'lab2d', title: 'آزمایشگاه علوم پنجم', cat: 'علوم تجربی', icon: '🔬', href: 'games/lab2d.html', keys: ['hakim_lab2d_progress_v1'] },
+    { id: 'oloom5-d01', title: 'درس ۱ علوم: زنگ علوم (مشاهده، پیش‌بینی و آزمایش فرفره)', cat: 'علوم تجربی', icon: '🔔', href: 'games/oloom5-d01.html', keys: ['hakim.oloom5.v1'], lesson: 1, short: 'درس ۱ علوم: زنگ علوم' },
+    { id: 'oloom5-d02', title: 'درس ۲ علوم: مادّه تغییر می‌کند (تغییر فیزیکی و شیمیایی)', cat: 'علوم تجربی', icon: '🧪', href: 'games/oloom5-d02.html', keys: ['hakim.oloom5.v1'], lesson: 2, short: 'درس ۲ علوم: مادّه تغییر می‌کند' },
+    { id: 'oloom5-d03', title: 'درس ۳ علوم: رنگین کمان (نور، منشور و عدسی)', cat: 'علوم تجربی', icon: '🌈', href: 'games/oloom5-d03.html', keys: ['hakim.oloom5.v1'], lesson: 3, short: 'درس ۳ علوم: رنگین کمان' },
+    { id: 'oloom5-d04', title: 'درس ۴ علوم: برگی از تاریخ زمین (رسوب و فسیل)', cat: 'علوم تجربی', icon: '🦕', href: 'games/oloom5-d04.html', keys: ['hakim.oloom5.v1'], lesson: 4, short: 'درس ۴ علوم: برگی از تاریخ زمین' },
+    { id: 'oloom5-d05', title: 'درس ۵ علوم: حرکت بدن (ماهیچه، استخوان و مفصل)', cat: 'علوم تجربی', icon: '🦴', href: 'games/oloom5-d05.html', keys: ['hakim.oloom5.v1'], lesson: 5, short: 'درس ۵ علوم: حرکت بدن' },
+    { id: 'oloom5-d06', title: 'درس ۶ علوم: چه خبر؟ (۱) (چشم و گوش)', cat: 'علوم تجربی', icon: '👁️', href: 'games/oloom5-d06.html', keys: ['hakim.oloom5.v1'], lesson: 6, short: 'درس ۶ علوم: چه خبر؟ (۱)' },
+    { id: 'oloom5-d07', title: 'درس ۷ علوم: چه خبر؟ (۲) (زبان، بینی و پوست)', cat: 'علوم تجربی', icon: '👃', href: 'games/oloom5-d07.html', keys: ['hakim.oloom5.v1'], lesson: 7, short: 'درس ۷ علوم: چه خبر؟ (۲)' },
+    { id: 'oloom5-d08', title: 'درس ۸ علوم: کارها آسان می‌شود (۱) (اهرم‌ها)', cat: 'علوم تجربی', icon: '🪛', href: 'games/oloom5-d08.html', keys: ['hakim.oloom5.v1'], lesson: 8, short: 'درس ۸ علوم: کارها آسان می‌شود (۱)' },
+    { id: 'oloom5-d09', title: 'درس ۹ علوم: کارها آسان می‌شود (۲) (سطح شیب‌دار، گوه، پیچ، قرقره و چرخ و محور)', cat: 'علوم تجربی', icon: '⚙️', href: 'games/oloom5-d09.html', keys: ['hakim.oloom5.v1'], lesson: 9, short: 'درس ۹ علوم: کارها آسان می‌شود (۲)' },
+    { id: 'oloom5-d10', title: 'درس ۱۰ علوم: خاک با ارزش (تشکیل خاک و فرسایش)', cat: 'علوم تجربی', icon: '🪨', href: 'games/oloom5-d10.html', keys: ['hakim.oloom5.v1'], lesson: 10, short: 'درس ۱۰ علوم: خاک با ارزش' },
+    { id: 'oloom5-d11', title: 'درس ۱۱ علوم: بکارید و بخورید (نیازهای گیاه)', cat: 'علوم تجربی', icon: '🌱', href: 'games/oloom5-d11.html', keys: ['hakim.oloom5.v1'], lesson: 11, short: 'درس ۱۱ علوم: بکارید و بخورید' },
+    { id: 'oloom5-d12', title: 'درس ۱۲ علوم: از ریشه تا برگ (ریشه، آوند و روزنه)', cat: 'علوم تجربی', icon: '🍃', href: 'games/oloom5-d12.html', keys: ['hakim.oloom5.v1'], lesson: 12, short: 'درس ۱۲ علوم: از ریشه تا برگ' },
     { id: 'mahalle-hamdeli', title: 'محلهٔ همدلی (زندگی با دیگران)', cat: 'مطالعات اجتماعی', icon: '🚲', href: 'games/mahalle-hamdeli.html', keys: ['hakim.hamdeli.v1'] },
     { id: 'shahr-ghesseha', title: 'شهر قصه‌ها (فارسی پنجم)', cat: 'فارسی و نگارش', icon: '🪄', href: 'games/shahr-ghesseha.html', keys: ['hakim.ghesseha.v1'] },
     { id: 'iran-geography', title: 'ایران‌گرد کوچک (جغرافیای ایران)', cat: 'مطالعات اجتماعی', icon: '🧭', href: 'games/iran-geography.html', keys: ['hakim.irangeo.v1'] },
@@ -750,7 +764,8 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
       month: 'مهرماه',
       season: 'آغاز پاییز · فصل ۱ ریاضی',
       mathTopic: 'عددنویسی تا میلیارد، الگوهای عددی/هندسی و جمع و تفریق عددهای مرکب (ساعت، دقیقه و ثانیه)',
-      otherTopics: 'فارسی: تماشاخانه و فضل خدا (واژه‌های هم‌آوا با واو معدوله) · علوم: زنگ علوم و تغییرهای مواد',
+      otherTopics: 'فارسی: تماشاخانه و فضل خدا (واژه‌های هم‌آوا با واو معدوله) · مطالعات: ارتباط با دیگران و احساسات (درس ۱ و ۲)',
+      scienceTopic: 'درس ۱ «زنگ علوم» (مشاهده، پیش‌بینی و آزمایش فرفره) و درس ۲ «مادّه تغییر می‌کند» (تغییر فیزیکی و شیمیایی)',
       links: [
         { label: '🔢 عددستان', href: 'games/math-adad.html' },
         { label: '⏱️ مأموریت زمان', href: 'games/math-time-mission.html' },
@@ -760,7 +775,9 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
         { label: '🪄 شهر قصه‌ها', href: 'games/shahr-ghesseha.html' },
         { label: '✍️ داستان‌سرا', href: 'games/negaresh5-dastan.html' },
         { label: '🌷 باغ آیه‌ها', href: 'games/quran5-bagh.html' },
-        { label: '🚐 سفر مهربانی', href: 'games/hediyeh5-mehr.html' }
+        { label: '🚐 سفر مهربانی', href: 'games/hediyeh5-mehr.html' },
+        { label: '🔔 علوم ۱: زنگ علوم', href: 'games/oloom5-d01.html' },
+        { label: '🧪 علوم ۲: مادّه تغییر می‌کند', href: 'games/oloom5-d02.html' }
       ]
     },
     {
@@ -768,12 +785,15 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
       month: 'آبان‌ماه',
       season: 'میانهٔ پاییز · فصل ۲ ریاضی',
       mathTopic: 'کسر متعارفی، عدد مخلوط، جمع و تفریق و ضرب و تقسیم کسرها روی محور و شکل',
-      otherTopics: 'فارسی: رازی و بازرگان و پسران · علوم: رنگین‌کمان و عدسی‌ها · مطالعات: همدلی و ارتباط با دیگران',
+      otherTopics: 'فارسی: رازی و بازرگان و پسران · مطالعات: همدلی، عضو مؤثر گروه و شورا (درس ۳ و ۴)',
+      scienceTopic: 'درس ۳ «رنگین کمان» (تجزیهٔ نور، منشور، ذرّه‌بین و عدسی‌ها)',
       links: [
         { label: '🍕 کسرستان', href: 'games/math-fasl2.html' },
+        { label: '🚲 محلهٔ همدلی', href: 'games/mahalle-hamdeli.html' },
         { label: '✒️ قلمستان', href: 'games/khat5-qalam.html' },
         { label: '📖 واژه‌ستان فارسی', href: 'games/farsi5-vocab.html' },
         { label: '🔬 آزمایشگاه علوم', href: 'games/lab2d.html' },
+        { label: '🌈 علوم ۳: رنگین کمان', href: 'games/oloom5-d03.html' },
         { label: '🎬 فیلم‌های آموزشی', href: 'videos.html' }
       ]
     },
@@ -782,10 +802,13 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
       month: 'آذرماه',
       season: 'پایان پاییز · فصل ۳ ریاضی',
       mathTopic: 'مفهوم نسبت، جدول تناسب و محاسبهٔ درصد و تخفیف در مسائل واقعی',
-      otherTopics: 'مطالعات اجتماعی: جمعیت ایران و پراکندگی آن، منابع آب، رودها و قنات (درس ۵ و ۶) · علوم: فسیل‌ها و سنگ‌ها',
+      otherTopics: 'مطالعات اجتماعی: جمعیت ایران و پراکندگی آن، منابع آب، رودها و قنات (درس ۵ و ۶)',
+      scienceTopic: 'درس ۴ «برگی از تاریخ زمین» (لایه‌های رسوبی و فسیل) و درس ۵ «حرکت بدن» (ماهیچه، اسکلت، مفصل و مغز و عصب)',
       links: [
         { label: '⚖️ نسبتستان', href: 'games/math-nesbat.html' },
         { label: '🧭 ایران‌گرد کوچک', href: 'games/iran-geography.html' },
+        { label: '🦕 علوم ۴: برگی از تاریخ زمین', href: 'games/oloom5-d04.html' },
+        { label: '🦴 علوم ۵: حرکت بدن', href: 'games/oloom5-d05.html' },
         { label: '📚 کتاب‌های درسگاه', href: 'darsgah.html' }
       ]
     },
@@ -795,10 +818,12 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
       season: 'آغاز زمستان · فصل ۴ ریاضی و مرور نوبت اول',
       mathTopic: 'تقارن محوری و مرکزی، نیم‌ساز، مجموع زوایای مثلث و چهارضلعی‌ها (متوازی‌الاضلاع، لوزی و ذوزنقه)',
       otherTopics: 'مطالعات اجتماعی: صنایع، راه‌ها و حمل‌ونقل ایران (درس ۷ تا ۹) · جمع‌بندی آزمون‌های نوبت اول',
+      scienceTopic: 'مرور درس‌های ۱ تا ۵ برای آزمون نوبت اول؛ آزمون پایانی هر درس را دوباره بده و گواهی‌نامه‌ها را کامل کن',
       links: [
         { label: '📐 نقشستان هندسه', href: 'games/math-geometry.html' },
         { label: '🧭 ایران‌گرد کوچک', href: 'games/iran-geography.html' },
-        { label: '📝 آزمون‌ساز', href: 'azmoon-saz.html' }
+        { label: '📝 آزمون‌ساز', href: 'azmoon-saz.html' },
+        { label: '🔬 مدرسهٔ علوم (مرور درس ۱ تا ۵)', href: 'oloom.html' }
       ]
     },
     {
@@ -807,10 +832,13 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
       season: 'میانهٔ زمستان · فصل ۵ ریاضی',
       mathTopic: 'عددهای اعشاری (دهم، صدم، هزارم)، مقایسه روی محور و جمع، تفریق و ضرب اعشاری',
       otherTopics: 'فارسی: دفاع از میهن و نام‌آوران (گذاردن و گزاردن) · مطالعات: ادارهٔ کشور و همسایگان ایران (درس ۱۰ و ۱۱)',
+      scienceTopic: 'درس ۶ و ۷ «چه خبر؟» (چشم و گوش؛ زبان، بینی و پوست)',
       links: [
         { label: '🔢 ممیزستان', href: 'games/math-decimals.html' },
         { label: '🖋️ هم‌آواستان', href: 'games/farsi5-hamava.html' },
-        { label: '🧭 ایران‌گرد کوچک', href: 'games/iran-geography.html' }
+        { label: '🧭 ایران‌گرد کوچک', href: 'games/iran-geography.html' },
+        { label: '👁️ علوم ۶: چه خبر؟ (۱)', href: 'games/oloom5-d06.html' },
+        { label: '👃 علوم ۷: چه خبر؟ (۲)', href: 'games/oloom5-d07.html' }
       ]
     },
     {
@@ -818,12 +846,15 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
       month: 'اسفندماه',
       season: 'پایان زمستان · فصل ۶ ریاضی',
       mathTopic: 'اندازه‌گیری: مساحت لوزی و ذوزنقه، محیط دایره (عدد پی)، حجم مکعب‌مستطیل و گنجایش (لیتر و سی‌سی)',
-      otherTopics: 'علوم: ماشین‌های ساده، اهرم‌ها و خاک باارزش · مطالعات: حرکت‌های زمین و زندگی در نواحی جهان (درس ۱۲ و ۱۳) و تاریخ ایران باستان',
+      otherTopics: 'مطالعات: حرکت‌های زمین و زندگی در نواحی جهان (درس ۱۲ و ۱۳) و تاریخ ایران باستان',
+      scienceTopic: 'درس ۸ و ۹ «کارها آسان می‌شود» (اهرم‌ها؛ سطح شیب‌دار، گوه، پیچ، قرقره و چرخ و محور)',
       links: [
         { label: '📏 پیمانه‌ستان', href: 'games/math-measurement.html' },
         { label: '🔬 آزمایشگاه علوم', href: 'games/lab2d.html' },
         { label: '🌍 جهان‌گرد کوچک', href: 'games/jahan-gard.html' },
-        { label: '🏛️ فتح کهن دیار', href: 'games/kohan-diyar.html' }
+        { label: '🏛️ فتح کهن دیار', href: 'games/kohan-diyar.html' },
+        { label: '🪛 علوم ۸: کارها آسان می‌شود (۱)', href: 'games/oloom5-d08.html' },
+        { label: '⚙️ علوم ۹: کارها آسان می‌شود (۲)', href: 'games/oloom5-d09.html' }
       ]
     },
     {
@@ -831,12 +862,14 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
       month: 'فروردین‌ماه',
       season: 'آغاز بهار · بخش اول فصل ۷ ریاضی',
       mathTopic: 'آمار: جدول داده‌ها، نمودار ستونی مقایسه‌ای، نمودار دایره‌ای و نمودار خط شکسته + مفهوم میانگین',
-      otherTopics: 'فارسی: بهار و سرود ملی · علوم: حرکت بدن و دستگاه عصبی · مطالعات: سفر حج، مدینه و کربلا (درس ۱۴ تا ۱۷) و شکوفایی تمدن ایرانی-اسلامی',
+      otherTopics: 'فارسی: بهار و سرود ملی · مطالعات: سفر حج، مدینه و کربلا (درس ۱۴ تا ۱۷) و شکوفایی تمدن ایرانی-اسلامی',
+      scienceTopic: 'درس ۱۰ «خاک با ارزش» (تشکیل خاک و فرسایش) و درس ۱۱ «بکارید و بخورید» (نیازهای گیاه و آزمایش منصفانه)',
       links: [
         { label: '📊 آمارستان', href: 'games/math-stats.html' },
         { label: '🕋 سفر زیارتی', href: 'games/safar-ziarati.html' },
-        { label: '🚲 محلهٔ همدلی', href: 'games/mahalle-hamdeli.html' },
         { label: '🏛️ فتح کهن دیار', href: 'games/kohan-diyar.html' },
+        { label: '🪨 علوم ۱۰: خاک با ارزش', href: 'games/oloom5-d10.html' },
+        { label: '🌱 علوم ۱۱: بکارید و بخورید', href: 'games/oloom5-d11.html' },
         { label: '🎬 خانهٔ فیلم', href: 'videos.html' }
       ]
     },
@@ -845,12 +878,17 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
       month: 'اردیبهشت‌ماه',
       season: 'جمع‌بندی طلایی سال پنجم · بخش دوم فصل ۷ ریاضی',
       mathTopic: 'احتمال، چرخنده‌های شانس، طراحی بازی عادلانه، آزمایش مجموع دو تاس و مرور جامع همهٔ ۷ فصل ریاضی پنجم!',
-      otherTopics: 'مرور جامع واژگان، املا، علوم و مطالعات اجتماعی با بازی‌های ماجراجویی و رقابتی حکیمستان',
+      otherTopics: 'مرور جامع واژگان، املا و مطالعات اجتماعی با بازی‌های مدرسهٔ فارسی، مدرسهٔ مطالعات و بازی‌های ماجراجویی و رقابتی حکیمستان',
+      scienceTopic: 'درس ۱۲ «از ریشه تا برگ» (ریشه، آوند و روزنه) و مرور جامع هر ۱۲ درس مدرسهٔ علوم',
       links: [
         { label: '📊 آمارستان', href: 'games/math-stats.html' },
         { label: '📏 پیمانه‌ستان', href: 'games/math-measurement.html' },
         { label: '🧙 ماجرای حکیم', href: 'games/hakim-quest.html' },
-        { label: '🧩 جدول حکمت', href: 'games/jadval-hekmat.html' }
+        { label: '🧩 جدول حکمت', href: 'games/jadval-hekmat.html' },
+        { label: '🍃 علوم ۱۲: از ریشه تا برگ', href: 'games/oloom5-d12.html' },
+        { label: '🔬 مدرسهٔ علوم', href: 'oloom.html' },
+        { label: '📖 مدرسهٔ فارسی', href: 'farsi.html' },
+        { label: '🧭 مدرسهٔ مطالعات', href: 'motaleat.html' }
       ]
     }
   ];
@@ -881,6 +919,10 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
 
   function isGameVisited(g) {
     try {
+      if (g.lesson) { /* درس مدرسهٔ علوم: hakim.oloom5.v1 ← lessons[n] */
+        const o = JSON.parse(localStorage.getItem(g.keys[0]) || 'null'), r = o && o.lessons && o.lessons[g.lesson];
+        return !!(r && (r.pct > 0 || (r.seen && Object.keys(r.seen).length) || r.quiz));
+      }
       if (Array.isArray(g.keys)) {
         for (const k of g.keys) {
           const val = localStorage.getItem(k);
@@ -906,12 +948,12 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
 
     const badges = [
       { title: 'آغازگر راه دانایی 🌱', desc: 'ورود و فعالیت در حداقل ۱ بازی حکیمستان', ok: activeCount >= 1 },
-      { title: 'کاوشگر مدرسهٔ ریاضی 🧮', desc: 'تجربهٔ حداقل ۳ بازی از ۹ بازی ریاضی پنجم', ok: mathCount >= 3 },
-      { title: 'استاد جامع ریاضی پنجم 👑', desc: 'فعالیت در هر ۹ بازی فصل‌های ۱ تا ۷ ریاضی پنجم', ok: mathCount >= 9 },
-      { title: 'ادیب و سخن‌سرای پارسی 🖋️', desc: 'تجربهٔ واژه‌ستان، هم‌آواستان، داستان‌سرا یا قلمستان', ok: stamped.some((g) => g.cat === 'فارسی و نگارش' && g.active) },
-      { title: 'ایران‌شناس و مورخ جوان 🧭', desc: 'تجربهٔ ایران‌گرد کوچک یا فتح کهن دیار', ok: stamped.some((g) => g.cat === 'مطالعات اجتماعی' && g.active) },
+      { title: 'کاوشگر مدرسهٔ ریاضی 🧮', desc: 'تجربهٔ حداقل ۳ بازی از ۱۰ بازی مدرسهٔ ریاضی', ok: mathCount >= 3 },
+      { title: 'استاد جامع ریاضی پنجم 👑', desc: 'فعالیت در هر ۱۰ بازی فصل‌های ۱ تا ۷ ریاضی پنجم', ok: mathCount >= 10 },
+      { title: 'ادیب و سخن‌سرای پارسی 🖋️', desc: 'تجربهٔ یکی از بازی‌های مدرسهٔ فارسی (شهر قصه‌ها، واژه‌ستان، هم‌آواستان، داستان‌سرا) یا قلمستان', ok: stamped.some((g) => g.cat === 'فارسی و نگارش' && g.active) },
+      { title: 'ایران‌شناس و مورخ جوان 🧭', desc: 'تجربهٔ یکی از سفرهای مدرسهٔ مطالعات (محلهٔ همدلی، ایران‌گرد، جهان‌گرد، سفر زیارتی یا فتح کهن دیار)', ok: stamped.some((g) => g.cat === 'مطالعات اجتماعی' && g.active) },
       { title: 'همنشین قرآن 🌷', desc: 'گشت در باغ آیه‌ها یا سفر مهربانی', ok: stamped.some((g) => g.cat === 'قرآن و هدیه‌های آسمان' && g.active) },
-      { title: 'پژوهشگر آزمایشگاه علوم 🔬', desc: 'انجام آزمایش در آزمایشگاه دوبعدی علوم پنجم', ok: stamped.some((g) => g.id === 'lab2d' && g.active) },
+      { title: 'دانشمند کوچک مدرسهٔ علوم 🔬', desc: 'شروع حداقل ۳ درس مدرسهٔ علوم (یا آزمایشگاه دوبعدی به‌جای یکی از آن‌ها)', ok: stamped.filter((g) => g.cat === 'علوم تجربی' && g.active).length >= 3 },
       { title: 'برنامه‌ریز منظم سال تحصیلی 🗓️', desc: 'تکمیل حداقل ۴ ماه از تقویم یادگیری مهر تا اردیبهشت', ok: monthsDone >= 4 },
       { title: 'قهرمان بزرگ حکیمستان 🏆', desc: 'جمع‌آوری حداقل ۱۰ مهر بازی در گذرنامهٔ حکیمستان', ok: activeCount >= 10 }
     ];
@@ -1081,7 +1123,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
   const CAT_INK = { 'ریاضی پنجم': '#b91c1c', 'فارسی و نگارش': '#1d4ed8', 'قرآن و هدیه‌های آسمان': '#047857', 'علوم تجربی': '#7e22ce', 'مطالعات اجتماعی': '#c2410c', 'هوش و رقابت': '#0e7490' };
   const CAT_SHAPE = { 'ریاضی پنجم': 0, 'فارسی و نگارش': 1, 'قرآن و هدیه‌های آسمان': 2, 'علوم تجربی': 0, 'مطالعات اجتماعی': 1, 'هوش و رقابت': 2 };
   function hashOf(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-  const shortT = (g) => g.title.replace(/\s*\(.*\)$/, '');
+  const shortT = (g) => g.short || g.title.replace(/\s*\([^()]*\)$/, '');
   const BOY_SVG = `<svg viewBox="0 0 100 120" aria-hidden="true" focusable="false">
     <rect width="100" height="120" fill="#dbeafe"/><path d="M0 120V108c0-14 14-22 30-24h40c16 2 30 10 30 24v12z" fill="#1e40af"/>
     <path d="M38 84l12 14 12-14z" fill="#fff"/><path d="M47 86h6l-1 10h-4z" fill="#1e3a8a"/>
@@ -1105,7 +1147,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
     const realName = state.name && state.name !== DEFAULT_NAME;
     const pno = 'HK5-' + String(hashOf((realName ? state.name : 'hakim') + '|' + issue) % 1000000).padStart(6, '0');
     const mrz1 = ('P<HKM<HAKIMESTAN<<GRADE<FIVE<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
-    const mrz2 = (pno.replace('-', '') + '<<STAMPS<' + String(prog.activeCount).padStart(2, '0') + '<OF<25<<MEDALS<' + unlockedBadges + '<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
+    const mrz2 = (pno.replace('-', '') + '<<STAMPS<' + String(prog.activeCount).padStart(2, '0') + '<OF<' + String(GAMES.length).padStart(2, '0') + '<<MEDALS<' + unlockedBadges + '<<<<<<<<<<<<<<<<<<<<<<').slice(0, 44);
     let k = 0;
     return `
       <div class="pp-tools no-print"><button type="button" class="btn-primary" id="btnPrintPassport">🖨️ چاپ گذرنامه</button></div>
@@ -1200,7 +1242,8 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
 
     $('kpiRow').innerHTML = [
       kpi('🛂', prog.activeCount, GAMES.length, 'مهر بازی‌های ثبت‌شده در گذرنامه', '#1e3a8a'),
-      kpi('🧮', prog.mathCount, 9, 'بازی‌های فتح‌شدهٔ مدرسهٔ ریاضی', '#0f766e'),
+      kpi('🧮', prog.mathCount, GAMES.filter((g) => g.cat === 'ریاضی پنجم').length, 'بازی‌های فتح‌شدهٔ مدرسهٔ ریاضی', '#0f766e'),
+      kpi('🔬', prog.stamped.filter((g) => g.lesson && g.active).length, GAMES.filter((g) => g.lesson).length, 'درس‌های شروع‌شدهٔ مدرسهٔ علوم', '#7e22ce'),
       kpi('🗓️', prog.monthsDone, 8, 'ماه‌های تکمیل‌شدهٔ تقویم تحصیلی', '#b45309'),
       kpi('🏅', unlockedBadges, prog.badges.length, 'نشان افتخار کلان حکیمستان', '#be185d')
     ].join('');
@@ -1229,6 +1272,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
               </div>
               <small class="my-season">${esc(m.season)}</small>
               <div class="my-topic"><span aria-hidden="true">🧮</span><div><b>ریاضی پنجم:</b> ${esc(m.mathTopic)}</div></div>
+              ${m.scienceTopic ? `<div class="my-topic my-topic-sci"><span aria-hidden="true">🔬</span><div><b>مدرسهٔ علوم:</b> ${esc(m.scienceTopic)}</div></div>` : ''}
               <div class="my-topic my-topic-soft"><span aria-hidden="true">📚</span><div><b>سایر دروس:</b> ${esc(m.otherTopics)}</div></div>
               ${gl.length ? `<div class="my-mprog"><span class="my-mbar" role="img" aria-label="${fa(gOn)} از ${fa(gl.length)} بازی این ماه مهر خورده"><i style="width:${mp}%"></i></span><small>${fa(gOn)} از ${fa(gl.length)} بازی این ماه</small></div>` : ''}
               <div class="resource-links">

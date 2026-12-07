@@ -3,7 +3,8 @@
    • hakim_local_progress_v1  جلسه‌های پایان‌یافته (Hakim Core)
    • hakim_review_v1          بانک پاسخ‌های نادرست برای مرور (Hakim Core.saveAnswer)
    • hakim_daily_v1           چالش روزانه، مهرهای پاسپورت و رکورد روزهای پیاپی
-   فهرست بازی‌ها همان فهرست گذرنامهٔ قهرمان (masir-yadgiri.html) است. */
+   فهرست بازی‌ها همان فهرست گذرنامهٔ قهرمان (masir-yadgiri.html) است؛ دوازده درس مدرسهٔ علوم (oloom5-dNN)
+   هم با lesson: n در آن هستند و پیشرفتشان از hakim.oloom5.v1 ← lessons[n] خوانده می‌شود. */
 (function (global) {
   'use strict';
   var GAMES = [
@@ -24,6 +25,18 @@
     { id: 'quran5-bagh', title: 'باغ آیه‌ها (آموزش قرآن)', cat: 'قرآن و هدیه‌های آسمان', icon: '🌷', href: 'games/quran5-bagh.html', keys: ['hakim.bagh.v1'] },
     { id: 'hediyeh5-mehr', title: 'سفر مهربانی (هدیه‌های آسمان)', cat: 'قرآن و هدیه‌های آسمان', icon: '🚐', href: 'games/hediyeh5-mehr.html', keys: ['hakim.mehr.v1'] },
     { id: 'lab2d', title: 'آزمایشگاه علوم پنجم', cat: 'علوم تجربی', icon: '🔬', href: 'games/lab2d.html', keys: ['hakim_lab2d_progress_v1'] },
+    { id: 'oloom5-d01', title: 'درس ۱ علوم: زنگ علوم (مشاهده، پیش‌بینی و آزمایش فرفره)', cat: 'علوم تجربی', icon: '🔔', href: 'games/oloom5-d01.html', keys: ['hakim.oloom5.v1'], lesson: 1, short: 'درس ۱ علوم: زنگ علوم' },
+    { id: 'oloom5-d02', title: 'درس ۲ علوم: مادّه تغییر می‌کند (تغییر فیزیکی و شیمیایی)', cat: 'علوم تجربی', icon: '🧪', href: 'games/oloom5-d02.html', keys: ['hakim.oloom5.v1'], lesson: 2, short: 'درس ۲ علوم: مادّه تغییر می‌کند' },
+    { id: 'oloom5-d03', title: 'درس ۳ علوم: رنگین کمان (نور، منشور و عدسی)', cat: 'علوم تجربی', icon: '🌈', href: 'games/oloom5-d03.html', keys: ['hakim.oloom5.v1'], lesson: 3, short: 'درس ۳ علوم: رنگین کمان' },
+    { id: 'oloom5-d04', title: 'درس ۴ علوم: برگی از تاریخ زمین (رسوب و فسیل)', cat: 'علوم تجربی', icon: '🦕', href: 'games/oloom5-d04.html', keys: ['hakim.oloom5.v1'], lesson: 4, short: 'درس ۴ علوم: برگی از تاریخ زمین' },
+    { id: 'oloom5-d05', title: 'درس ۵ علوم: حرکت بدن (ماهیچه، استخوان و مفصل)', cat: 'علوم تجربی', icon: '🦴', href: 'games/oloom5-d05.html', keys: ['hakim.oloom5.v1'], lesson: 5, short: 'درس ۵ علوم: حرکت بدن' },
+    { id: 'oloom5-d06', title: 'درس ۶ علوم: چه خبر؟ (۱) (چشم و گوش)', cat: 'علوم تجربی', icon: '👁️', href: 'games/oloom5-d06.html', keys: ['hakim.oloom5.v1'], lesson: 6, short: 'درس ۶ علوم: چه خبر؟ (۱)' },
+    { id: 'oloom5-d07', title: 'درس ۷ علوم: چه خبر؟ (۲) (زبان، بینی و پوست)', cat: 'علوم تجربی', icon: '👃', href: 'games/oloom5-d07.html', keys: ['hakim.oloom5.v1'], lesson: 7, short: 'درس ۷ علوم: چه خبر؟ (۲)' },
+    { id: 'oloom5-d08', title: 'درس ۸ علوم: کارها آسان می‌شود (۱) (اهرم‌ها)', cat: 'علوم تجربی', icon: '🪛', href: 'games/oloom5-d08.html', keys: ['hakim.oloom5.v1'], lesson: 8, short: 'درس ۸ علوم: کارها آسان می‌شود (۱)' },
+    { id: 'oloom5-d09', title: 'درس ۹ علوم: کارها آسان می‌شود (۲) (سطح شیب‌دار، گوه، پیچ، قرقره و چرخ و محور)', cat: 'علوم تجربی', icon: '⚙️', href: 'games/oloom5-d09.html', keys: ['hakim.oloom5.v1'], lesson: 9, short: 'درس ۹ علوم: کارها آسان می‌شود (۲)' },
+    { id: 'oloom5-d10', title: 'درس ۱۰ علوم: خاک با ارزش (تشکیل خاک و فرسایش)', cat: 'علوم تجربی', icon: '🪨', href: 'games/oloom5-d10.html', keys: ['hakim.oloom5.v1'], lesson: 10, short: 'درس ۱۰ علوم: خاک با ارزش' },
+    { id: 'oloom5-d11', title: 'درس ۱۱ علوم: بکارید و بخورید (نیازهای گیاه)', cat: 'علوم تجربی', icon: '🌱', href: 'games/oloom5-d11.html', keys: ['hakim.oloom5.v1'], lesson: 11, short: 'درس ۱۱ علوم: بکارید و بخورید' },
+    { id: 'oloom5-d12', title: 'درس ۱۲ علوم: از ریشه تا برگ (ریشه، آوند و روزنه)', cat: 'علوم تجربی', icon: '🍃', href: 'games/oloom5-d12.html', keys: ['hakim.oloom5.v1'], lesson: 12, short: 'درس ۱۲ علوم: از ریشه تا برگ' },
     { id: 'mahalle-hamdeli', title: 'محلهٔ همدلی (زندگی با دیگران)', cat: 'مطالعات اجتماعی', icon: '🚲', href: 'games/mahalle-hamdeli.html', keys: ['hakim.hamdeli.v1'] },
     { id: 'shahr-ghesseha', title: 'شهر قصه‌ها (فارسی پنجم)', cat: 'فارسی و نگارش', icon: '🪄', href: 'games/shahr-ghesseha.html', keys: ['hakim.ghesseha.v1'] },
     { id: 'iran-geography', title: 'ایران‌گرد کوچک (جغرافیای ایران)', cat: 'مطالعات اجتماعی', icon: '🧭', href: 'games/iran-geography.html', keys: ['hakim.irangeo.v1'] },
@@ -52,7 +65,7 @@
   function dayNum(day) { return Math.floor(new Date(day + 'T12:00:00').getTime() / 86400000); }
   function fa(v) { return String(v == null ? '' : v).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
   function game(id) { id = ALIAS[id] || id; for (var i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i]; return null; }
-  function shortTitle(g) { return g ? g.title.replace(/\s*\(.*\)$/, '') : ''; }
+  function shortTitle(g) { return g ? (g.short || g.title.replace(/\s*\([^()]*\)$/, '')) : ''; }
 
   /* ── جلسه‌ها ── */
   function sessions() {
@@ -65,6 +78,10 @@
   function touched(g) {
     var s = store(); if (!s) return false;
     try {
+      if (g.lesson) { /* درس‌های مدرسهٔ علوم همه در یک کلید؛ هر درس جداگانه در lessons[n] */
+        var o = JSON.parse(s.getItem(g.keys[0]) || 'null'), r = o && o.lessons && o.lessons[g.lesson];
+        return !!(r && (r.pct > 0 || (r.seen && Object.keys(r.seen).length) || r.quiz));
+      }
       if (g.keys) for (var i = 0; i < g.keys.length; i++) if (s.getItem(g.keys[i]) != null) return true;
       if (g.prefix) for (var j = 0; j < s.length; j++) { var k = s.key(j); if (k && k.indexOf(g.prefix) === 0) return true; }
     } catch (e) { /* */ }

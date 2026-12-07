@@ -153,7 +153,7 @@ assert.match(indexHtml, /<li><b>۳۰<\/b>\s*<span>بازی تعاملی<\/span><
 assert.match(indexHtml, /<span>۸ کتاب درسی<\/span>/, 'index.html darsgah card must state ۸ bundled textbooks');
 assert.doesNotMatch(indexHtml, /<span>۹ کتاب<\/span>/, 'index.html must not claim ۹ bundled textbooks');
 
-assert.match(judgesHtml, /۳۰۰\+|بیش از <strong>۳۰۰/, 'judges.html must reflect 300+ ready questions/activities');
+assert.match(judgesHtml, /بیش از <strong>۶۰۰ سؤال و فعالیت تعاملی/, 'judges.html must reflect 600+ ready questions/activities (300+ in games + 262 Science quiz questions + 94 labs)');
 assert.doesNotMatch(judgesHtml, /۸۰\+/, 'judges.html must not contain stale 80+ count');
 assert.match(judgesHtml, /۱۱ ایستگاه و ۷۶ تمرین/, 'judges.html must state 11 stations & 76 exercises for Memizestan');
 assert.doesNotMatch(judgesHtml, /۱۰ ایستگاه و ۶۰ تمرین/, 'judges.html must not contain stale 10 stations & 60 exercises');
@@ -180,7 +180,7 @@ for (const bookRel of stripBooks) {
   assert.equal(buf.toString('ascii'), '%PDF-', `${bookRel}: invalid PDF header`);
 }
 
-// Mount videos.html in JSDOM and verify all 16 published MP4s + posters + links + 11 upcoming cards
+// Mount videos.html in JSDOM and verify all 16 published MP4s + posters + links + 12 Science School lesson films
 {
   const dom = new JSDOM(videosHtml.replace(/<script\s+src="[^"]+"[^>]*><\/script>/gi, ''), {
     url: 'https://hakimistan.ir/videos.html',
@@ -195,10 +195,21 @@ for (const bookRel of stripBooks) {
     }
   });
   const doc = dom.window.document;
-  const publishedCards = [...doc.querySelectorAll('.video-card:not(.upcoming)')];
+  const publishedCards = [...doc.querySelectorAll('.video-card:not(.upcoming):not(.in-lesson)')];
   const upcomingCards = [...doc.querySelectorAll('.video-card.upcoming')];
+  const lessonCards = [...doc.querySelectorAll('#sec-concepts .video-card.in-lesson')];
   assert.equal(publishedCards.length, 16, 'videos.html must render 16 published video cards (9 games + 7 tools)');
-  assert.equal(upcomingCards.length, 11, 'videos.html must render 11 upcoming Grade 5 science concept cards');
+  assert.equal(upcomingCards.length, 0, 'no stale «coming soon» science cards: every science lesson film is published in its lesson');
+  assert.equal(lessonCards.length, 12, 'videos.html must list the 12 Science School lesson films');
+  lessonCards.forEach((card, i) => {
+    const nn = String(i + 1).padStart(2, '0');
+    const go = card.querySelector('a.btn-play');
+    assert.equal(go && go.getAttribute('href'), `games/oloom5-d${nn}.html`, `lesson film ${nn} opens its lesson`);
+    assert.ok(exists(go.getAttribute('href')), `lesson page ${nn} exists`);
+    const cover = card.querySelector('img').getAttribute('src');
+    assert.ok(exists(cover), `lesson film ${nn} cover exists: ${cover}`);
+  });
+  assert.ok(doc.querySelector('#sec-concepts .sec-note a[href="oloom.html"]'), 'science film section links to the Science School');
 
   for (const card of publishedCards) {
     const img = card.querySelector('img');
