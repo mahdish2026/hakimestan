@@ -7,6 +7,7 @@
 const assert = require('assert');
 const puppeteer = require('puppeteer-core');
 const { createServer, sampleSeed } = require('./helpers/gas-mock.cjs');
+let axe = null; try { axe = require('axe-core'); } catch (e) { /* اختیاری */ }
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000/';
 const API = 'https://secure.example.test/exec';
 
@@ -193,13 +194,25 @@ const codeOf = (srv, name) => (srv.sheets['کدها'].data.find((r) => r[0] === 
       await m.page.waitForFunction(() => !document.getElementById('viewApp').hidden, { timeout: 8000 });
       for (const t of ['people', 'add', 'cards', 'log', 'settings', 'help']) {
         await tap(m.page, '#t-' + t);
+        if (t !== 'help') {
+          // «روش کار» همان زبانه: بسته به‌طور پیش‌فرض، با کلیک باز می‌شود، قدم‌های شماره‌دار دارد و دسترس‌پذیر است.
+          const sel = '#p-' + t + ' > details.howto';
+          assert.strictEqual(await m.page.$eval(sel, (d) => d.open), false, `howto closed by default (${t})`);
+          await m.page.$eval(sel + ' > summary', (e) => e.click());
+          assert.ok(await m.page.$eval(sel, (d) => d.open && d.querySelectorAll('ol > li').length >= 3), `howto opens with steps (${t})`);
+          if (axe) {
+            await m.page.evaluate(axe.source);
+            const v = await m.page.evaluate(async (s) => (await window.axe.run(document.querySelector(s), { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })).violations.map((x) => x.id), sel);
+            assert.deepStrictEqual(v, [], `howto a11y (${t})`);
+          }
+        }
         const over = await m.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         assert.ok(over <= 1, `no horizontal scroll on mobile (${t}): ${over}px`);
       }
       assert.deepStrictEqual(m.errors, []);
       await m.page.close();
     }
-    console.log('PASS: codes panel — teacher-only login, add/toggle/regen/edit/bulk delete, settings, escaped log, cards, last-teacher guard, old-server guide, mobile');
+    console.log('PASS: codes panel — teacher-only login, add/toggle/regen/edit/bulk delete, settings, escaped log, cards, last-teacher guard, old-server guide, per-tab how-to, mobile');
   } finally {
     await browser.close();
   }

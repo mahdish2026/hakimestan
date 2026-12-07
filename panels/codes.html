@@ -231,6 +231,21 @@ kbd{direction:ltr;display:inline-block;background:#fff;border:1px solid #d9d3f5;
   .acts{grid-column:1/4;justify-content:flex-start}
   .stat{padding:12px}.stat .ic{width:42px;height:42px;font-size:21px}.stat b{font-size:20px}
 }
+/* «روش کار» هر زبانه: کادر جمع‌شونده بالای همان زبانه */
+details.howto{border:1px dashed #c9bdfb;border-radius:16px;background:var(--soft);margin:0 0 16px}
+details.howto[open]{border-style:solid;background:#faf8ff}
+details.howto>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:10px 14px;min-height:46px;border-radius:16px;font-weight:800}
+details.howto>summary::-webkit-details-marker{display:none}
+details.howto>summary:focus-visible{outline:3px solid var(--vio2);outline-offset:2px}
+details.howto>summary .hic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#e9e3ff;flex:0 0 auto}
+details.howto>summary small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+details.howto>summary::after{content:"";margin-inline-start:auto;flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:linear-gradient(var(--vio),var(--vio)) center/10px 2px no-repeat,linear-gradient(var(--vio),var(--vio)) center/2px 10px no-repeat,#fff;border:1px solid var(--line)}
+details.howto[open]>summary::after{background:linear-gradient(var(--vio),var(--vio)) center/10px 2px no-repeat,#fff}
+details.howto .hb{padding:0 16px 14px;color:#433c6e;line-height:2}
+details.howto ol{margin:0;padding-inline-start:22px;list-style-type:persian}
+details.howto .hn{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+details.howto .hn.warn{border-color:#f5b8c6;background:#fff5f7}
+details.howto .k{display:inline-block;padding:0 7px;border-radius:7px;border:1px solid var(--line);background:#fff;font-weight:800;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
   @page{size:A4;margin:10mm}
@@ -335,6 +350,7 @@ kbd{direction:ltr;display:inline-block;background:#fff;border:1px solid #d9d3f5;
 
     <!-- دانش‌آموزان -->
     <div class="card" role="tabpanel" id="p-people" aria-labelledby="t-people">
+      <details class="howto"><summary><span class="hic" aria-hidden="true">❓</span><span>روش کار «دانش‌آموزان»<small>طرز کارش یادتان رفت؟ این‌جا را باز کنید.</small></span></summary><div class="hb"><ol><li>بالای فهرست، نام یا یادداشت را جست‌وجو کنید؛ با دکمه‌های <span class="k">همه</span>، <span class="k">فعال</span>، <span class="k">غیرفعال / منقضی</span>، <span class="k">دانش‌آموزان</span>، <span class="k">داوران</span> و <span class="k">آموزگاران</span> فهرست را کوتاه کنید.</li><li>کلید سبز کنار هر نام: روشن یعنی کد کار می‌کند؛ خاموش یعنی دسترسی موقتاً قطع است (کد عوض نمی‌شود).</li><li>دکمه‌های کنار نام: <span class="k">👁️</span> نمایش کد و <span class="k">📋</span> کپی آن، <span class="k">✏️</span> ویرایش نام، نقش، انقضا و یادداشت، <span class="k">🔄</span> کد تازه (کد قبلی همان لحظه باطل می‌شود)، <span class="k">🖨️</span> چاپ کارت و <span class="k">🗑️</span> حذف.</li><li>کار گروهی: کنار چند نام تیک بزنید یا <span class="k">انتخاب همه</span> را بزنید؛ نواری باز می‌شود با <span class="k">✅ فعال کن</span>، <span class="k">⏸️ غیرفعال کن</span>، <span class="k">📅 تاریخ انقضا</span>، <span class="k">🖨️ چاپ کارت</span> و <span class="k">🗑️ حذف</span>.</li></ol><p class="hn">🔒 <span class="k">نمایش همهٔ کدها</span> را فقط وقتی روشن کنید که کسی کنارتان نیست.</p><p class="hn warn">⚠️ حذف برگشت ندارد. برای قطع موقت، کلید را خاموش کنید. دست‌کم یک کد آموزگار همیشه باید فعال بماند.</p></div></details>
       <div class="toolbar">
         <div class="search"><input id="q" class="input" type="search" placeholder="جست‌وجوی نام یا یادداشت…" aria-label="جست‌وجو"></div>
         <div class="filters" id="filters" role="group" aria-label="صافی">
@@ -363,6 +379,7 @@ kbd{direction:ltr;display:inline-block;background:#fff;border:1px solid #d9d3f5;
 
     <!-- افزودن -->
     <div class="card" role="tabpanel" id="p-add" aria-labelledby="t-add" hidden>
+      <details class="howto"><summary><span class="hic" aria-hidden="true">❓</span><span>روش کار «افزودن»<small>طرز کارش یادتان رفت؟ این‌جا را باز کنید.</small></span></summary><div class="hb"><ol><li>نام‌ها را بنویسید، <b>هر نام در یک خط</b>. می‌توانید فهرست کلاس را از اکسل یا پیام‌رسان کپی کنید و بچسبانید (تا ۱۰۰ نفر در هر بار).</li><li>نقش را انتخاب کنید: <span class="k">🎒 دانش‌آموز</span>، <span class="k">🏅 داور</span> یا <span class="k">👩‍🏫 آموزگار</span>.</li><li>تاریخ انقضا: برای دانش‌آموز معمولاً «بدون انقضا»؛ برای داور، پایان سال تحصیلی خودکار پر می‌شود و می‌توانید عوضش کنید.</li><li>یادداشت (مثلاً «پنجم الف») اختیاری است. بعد <span class="k">✨ ساخت کد</span> را بزنید.</li><li>کدهای تازه زیر فرم نشان داده می‌شوند: <span class="k">🖨️ چاپ کارت همین‌ها</span> یا <span class="k">📋 کپی فهرست نام و کد</span>.</li></ol><p class="hn warn">⚠️ نقش «آموزگار» همهٔ پاسخ‌ها و مدیریت کدها را باز می‌کند؛ آن را فقط برای خودتان بسازید.</p></div></details>
       <div class="grid2">
         <div>
           <h3 style="margin:0">➕ افزودن یک یا چند نفر</h3>
@@ -397,6 +414,7 @@ kbd{direction:ltr;display:inline-block;background:#fff;border:1px solid #d9d3f5;
 
     <!-- کارت‌ها -->
     <div class="card" role="tabpanel" id="p-cards" aria-labelledby="t-cards" hidden>
+      <details class="howto"><summary><span class="hic" aria-hidden="true">❓</span><span>روش کار «کارت‌ها»<small>طرز کارش یادتان رفت؟ این‌جا را باز کنید.</small></span></summary><div class="hb"><ol><li>انتخاب کنید کارت چه کسانی چاپ شود: <span class="k">همهٔ دانش‌آموزان فعال</span>، <span class="k">انتخاب‌شده‌ها</span> (در زبانهٔ دانش‌آموزان تیک زده‌اید)، <span class="k">تازه‌ساخته‌ها</span> یا <span class="k">همهٔ کدهای فعال</span>.</li><li>پیش‌نمایش پایین صفحه را نگاه کنید و <span class="k">🖨️ چاپ کارت‌ها</span> را بزنید. هر برگ A4 هشت کارت دارد.</li><li>کارت‌ها را با قیچی جدا کنید و به هر بچه کارت خودش را بدهید.</li></ol><p class="hn">💡 در پنجرهٔ چاپ، «Save as PDF» را انتخاب کنید تا یک نسخه روی رایانه بماند.</p><p class="hn">🔒 کارت‌ها یا فهرست کدها را در گروه کلاس نفرستید؛ هر کد فقط مال یک نفر است.</p></div></details>
       <h3 style="margin:0">🖨️ کارت کد برای هر دانش‌آموز</h3>
       <p class="muted small" style="margin:2px 0 12px">کارت‌ها را چاپ کنید، با قیچی جدا کنید و به هر بچه کارت خودش را بدهید. هر برگ A4 هشت کارت دارد.</p>
       <div class="radio-row" id="cardWho" role="radiogroup" aria-label="کارت چه کسانی">
@@ -414,6 +432,7 @@ kbd{direction:ltr;display:inline-block;background:#fff;border:1px solid #d9d3f5;
 
     <!-- گزارش -->
     <div class="card" role="tabpanel" id="p-log" aria-labelledby="t-log" hidden>
+      <details class="howto"><summary><span class="hic" aria-hidden="true">❓</span><span>روش کار «گزارش کار بچه‌ها»<small>طرز کارش یادتان رفت؟ این‌جا را باز کنید.</small></span></summary><div class="hb"><ol><li>با <span class="k">همهٔ افراد</span> یک دانش‌آموز را انتخاب کنید و با <span class="k">همهٔ کارها</span> نوع کار را: پاسخ‌های دیده‌شده، آزمون، ورود، رسیدن به سقف یا کارهای مدیریت.</li><li>در کادر جست‌وجو، کلمه‌ای از جواب‌ها را بنویسید.</li><li>هر ردیف می‌گوید چه کسی، کِی، در کدام درس چه کرد؛ و جوابی که خود بچه <b>پیش از</b> دیدن پاسخ نوشته است.</li><li><span class="k">بارگذاری گزارش‌های قدیمی‌تر</span> ردیف‌های قبلی را می‌آورد و <span class="k">⬇️ خروجی اکسل (CSV)</span> یک نسخه دانلود می‌کند.</li></ol><p class="hn">💡 «رسیدن به سقف» یعنی کسی تندتر از قانون زبانهٔ تنظیمات پاسخ خواسته است؛ معمولاً نشانهٔ عجله برای برداشتن پاسخ‌هاست.</p></div></details>
       <div class="toolbar">
         <select id="logWho" class="input" style="width:auto;margin:0" aria-label="نام"><option value="">همهٔ افراد</option></select>
         <select id="logWhat" class="input" style="width:auto;margin:0" aria-label="نوع کار">
@@ -430,6 +449,7 @@ kbd{direction:ltr;display:inline-block;background:#fff;border:1px solid #d9d3f5;
 
     <!-- تنظیمات -->
     <div class="card" role="tabpanel" id="p-settings" aria-labelledby="t-settings" hidden>
+      <details class="howto"><summary><span class="hic" aria-hidden="true">❓</span><span>روش کار «تنظیمات»<small>طرز کارش یادتان رفت؟ این‌جا را باز کنید.</small></span></summary><div class="hb"><ol><li>کنار هر قانون، با <span class="k">−</span> و <span class="k">+</span> یا نوشتن عدد، مقدار را عوض کنید. توضیح هر قانون زیر نامش آمده است.</li><li>کلید <span class="k">ثبت گزارش</span> تعیین می‌کند کارهای بچه‌ها در زبانهٔ گزارش ثبت شود یا نه.</li><li><span class="k">💾 ذخیرهٔ تنظیمات</span> را بزنید (فقط وقتی چیزی عوض شده باشد روشن است).</li><li>جدول «بانک پاسخ‌ها» تعداد پاسخ‌ها و سؤال‌های آزمون هر درس را نشان می‌دهد.</li><li>اگر متن پاسخی را مستقیم در شیت عوض کردید، <span class="k">⚡ اعمال فوری تغییرهای شیت</span> را بزنید تا همان لحظه روی سایت بیاید.</li></ol><p class="hn">💡 عددهای پیش‌فرض برای یک کلاس معمولی مناسب‌اند؛ اگر مطمئن نیستید، دست نزنید.</p></div></details>
       <div class="grid2">
         <div>
           <h3 style="margin:0">⚙️ قانون‌های پاسخ‌گویی</h3>
