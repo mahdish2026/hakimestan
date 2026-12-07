@@ -966,7 +966,7 @@
      پاسخ هر پرسش و درستیِ هر گزینه فقط از سرور «پاسخ‌های امن» (server/secure-answers/Code.gs، شیت خصوصی آموزگار)
      و فقط با کد شخصی می‌آید: دانش‌آموز اول جواب خودش را می‌نویسد، بعد یک پاسخ می‌گیرد (سقف ساعتی، با گزارش).
      آموزگار (نقش «آموزگار») کلید کامل درس را یک‌جا می‌بیند و چاپ می‌کند. درس ۱ نمونهٔ باز است (بدون کد). */
-  var SECURE_API = '';
+  var SECURE_API = 'https://script.google.com/macros/s/AKfycby_5uC6YTWSZPMWeNrxc8tveSAVgpzPtuno3L6KN55V01gol1M6x8xB1ZYkZVyZUfx0Zw/exec';
   var SKEY = 'hakim.secure.v1';
   var SEC_ERR = {
     code: 'این کد درست نیست. کد را دوباره از آموزگارت بپرس.', inactive: 'این کد فعلاً غیرفعال است؛ به آموزگارت بگو.',
