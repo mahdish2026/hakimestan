@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.263';
+const VERSION = 'hakim-v1.5.264';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -196,6 +196,7 @@ const PREFETCH_PAGES = [
   './games/oloom5/tazhib.js',
   './games/oloom5-d01.html',
   './games/oloom5/d01/data.js',
+  './games/oloom5/d01/steps.js',
   './games/oloom5/d01/lesson.js',
   './games/oloom5-d02.html',
   './games/oloom5/d02/data.js',

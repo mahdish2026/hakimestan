@@ -14,6 +14,10 @@
 
   python3 tools/oloom5/steps.py build 05      ساخت و بررسی
   python3 tools/oloom5/steps.py check 05      فقط بررسی نشت (برای آزمون‌ها)
+
+نمونهٔ باز (فقط درس ۱): منبع عمومی tools/oloom5/open/d01-steps.json با همان قالب.
+  build 01 پله‌ها را همراه پرسش در steps.js می‌گذارد (x:[h1, h2, s, f]) تا بی‌کد و بی‌سرور باز شوند؛ ردیف شیت ندارد.
+  هیچ درس دیگری نباید x داشته باشد؛ check این را برای درس‌های امن می‌پاید.
 """
 import hashlib
 import json
@@ -23,6 +27,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PRIV = ROOT / '.drive-export' / 'steps'
+OPEN_SRC = ROOT / 'tools' / 'oloom5' / 'open'
+OPEN = {'01'}   # فقط نمونهٔ باز؛ همهٔ درس‌های دیگر امن‌اند
 KINDS = {'hakim', 'matn', 'kav', 'goft', 'fekr', 'faal', 'jam', 'azm', 'kar', 'moq', 'shegeft'}
 SECRET = ('h1', 'h2', 's', 'f')
 HEAD = ['درس', 'شناسه', 'صفحه', 'بخش', 'شماره', 'پرسش', 'راهنمایی ۱', 'راهنمایی ۲', 'پاسخ کوتاه', 'پاسخ کامل']
@@ -53,8 +59,12 @@ def book_ids(D):
     return out
 
 
+def src_path(nn):
+    return OPEN_SRC / ('d' + nn + '-steps.json') if nn in OPEN else PRIV / ('d' + nn + '.json')
+
+
 def build(nn, write=True):
-    src = json.loads((PRIV / ('d' + nn + '.json')).read_text(encoding='utf-8'))
+    src = json.loads(src_path(nn).read_text(encoding='utf-8'))
     D = load_data(nn)
     known = book_ids(D)
     pub, rows, seen, errs = [], [HEAD], set(), []
@@ -72,12 +82,24 @@ def build(nn, write=True):
             errs.append('پرسش %d تکراری است' % i)
         seen.add(x)
         pub.append({'id': x, 'p': it['p'], 'k': it['k'], 'sec': it['sec'], 'n': it['n'], 'q': it['q'], 'ref': it.get('ref', [])})
+        if nn in OPEN:
+            pub[-1]['x'] = [it[k].strip() for k in SECRET]
         rows.append([nn, x, it['p'], it['sec'], it['n'], it['q'], it['h1'], it['h2'], it['s'], it['f']])
     missing = sorted(known - {r for it in src['items'] for r in it.get('ref', [])})
     if missing:
         errs.append('این پرسش‌های کتاب در data.js پلهٔ پاسخ ندارند: ' + ', '.join(missing))
     if errs:
         sys.exit('✗ ' + '\n✗ '.join(errs))
+    if nn in OPEN:
+        js = ('/* «پله‌پله تا پاسخ» — درس %s علوم پنجم «%s» (نمونهٔ باز): همهٔ پرسش‌های کتاب همراه چهار پله.\n'
+              '   ساخته‌شده با tools/oloom5/steps.py از tools/oloom5/open/d%s-steps.json — دستی ویرایش نکنید.\n'
+              '   فقط درس ۱ نمونهٔ باز است؛ پله‌ها بی‌کد و بی‌سرور، باز هم یکی‌یکی و پس از نوشتن فکر خود دانش‌آموز باز می‌شوند. */\n'
+              'OLOOM.steps(%s);\n') % (str(int(nn)).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')), src['title'], nn, json.dumps(pub, ensure_ascii=False, separators=(',', ':')))
+        out = ROOT / 'games' / 'oloom5' / ('d' + nn) / 'steps.js'
+        if write:
+            out.write_text(js, encoding='utf-8')
+        print('✓ درس %s (نمونهٔ باز): %d پرسش → %s' % (nn, len(pub), out.relative_to(ROOT)))
+        return pub, []
     js = ('/* «پله‌پله تا پاسخ» — درس %s علوم پنجم «%s»: نشانی و متن همهٔ پرسش‌های کتاب.\n'
           '   ساخته‌شده با tools/oloom5/steps.py — دستی ویرایش نکنید.\n'
           '   هیچ راهنمایی و پاسخی این‌جا نیست؛ هر پله فقط از سرور «پاسخ‌های امن» (شیت خصوصی آموزگار)،\n'
@@ -94,6 +116,17 @@ def build(nn, write=True):
 
 def leak(nn, src=None):
     """هیچ راهنمایی یا پاسخی نباید در فایل‌های عمومی درس پیدا شود."""
+    if nn in OPEN:
+        return
+    sj = ROOT / 'games' / 'oloom5' / ('d' + nn) / 'steps.js'
+    if sj.exists():
+        t = sj.read_text(encoding='utf-8')
+        items = json.loads(t[t.index('OLOOM.steps(') + 12:t.rindex(')')])
+        if any(set(it) - {'id', 'p', 'k', 'sec', 'n', 'q', 'ref'} for it in items):
+            sys.exit('✗ steps.js درس امن %s کلید اضافه (مثل x) دارد؛ پله‌ها فقط در شیت خصوصی‌اند.' % nn)
+    if not src_path(nn).exists():
+        print('… منبع خصوصی درس %s این‌جا نیست؛ فقط کلیدهای steps.js بررسی شد.' % nn)
+        return
     src = src or json.loads((PRIV / ('d' + nn + '.json')).read_text(encoding='utf-8'))
     norm = lambda s: re.sub(r'[\s\u200c]+', ' ', s).strip()
     pubtxt = ''

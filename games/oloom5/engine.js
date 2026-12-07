@@ -1197,13 +1197,17 @@
      dNN/steps.js فقط نشانی و متن پرسش‌ها را دارد: OLOOM.steps([{ id:'s-…', p:'۳۶', k, sec, n, q, ref:['b-…'] }]).
      هر پرسش ۴ پله دارد (راهنمایی ۱ ← راهنمایی ۲ ← پاسخ کوتاه ← پاسخ کامل) که هر کدام جدا از سرور می‌آید (کار «step»)؛
      پیش از هر پله دانش‌آموز باید فکر تازهٔ خودش را بنویسد و سرور هم ترتیب پله‌ها را نگه می‌دارد.
-     هر پرسش نشانی دقیق (کتاب › درس › صفحه › بخش › شماره)، دکمهٔ «📖 صفحهٔ کتاب» و پیوند مستقیم (#q=s-…) دارد. */
-  var STEPS = null, STEPMAP = {}, stSeen = {}, stFilter = { pg: '', q: '' };
+     هر پرسش نشانی دقیق (کتاب › درس › صفحه › بخش › شماره)، دکمهٔ «📖 صفحهٔ کتاب» و پیوند مستقیم (#q=s-…) دارد.
+     نمونهٔ باز (فقط درس ۱، بدون D.secure): هر پرسش x:[راهنمایی ۱، راهنمایی ۲، پاسخ کوتاه، پاسخ کامل] را خودش دارد؛
+     همان پله‌ها و همان «اول فکر خودت را بنویس»، امّا بی‌کد و بی‌سرور (ST_OPEN). درس‌های امن هرگز x ندارند و اگر داشته باشند، نادیده گرفته می‌شود. */
+  var STEPS = null, STEPMAP = {}, stSeen = {}, stFilter = { pg: '', q: '' }, ST_OPEN = false;
   var STEP_META = [['💡', 'راهنمایی ۱'], ['🔦', 'راهنمایی ۲'], ['✅', 'پاسخ کوتاه'], ['🏁', 'پاسخ کامل']];
   function stepsReg(list) { STEPS = Array.isArray(list) ? list.filter(function (x) { return x && /^s-[0-9a-f]{8}$/.test(x.id); }) : null; }
   function stIndex() {
     STEPMAP = {};
-    if (!STEPS || !STEPS.length || !D.secure) { STEPS = null; return; }
+    ST_OPEN = !!(STEPS && STEPS.length && !D.secure && STEPS.every(function (it) { return Array.isArray(it.x) && it.x.length === 4 && it.x.every(function (t) { return typeof t === 'string' && t.trim(); }); }));
+    if (!STEPS || !STEPS.length || !(D.secure || ST_OPEN)) { STEPS = null; ST_OPEN = false; return; }
+    if (D.secure) STEPS.forEach(function (it) { delete it.x; });
     STEPS.forEach(function (it) { (it.ref || []).forEach(function (r) { (STEPMAP[r] = STEPMAP[r] || []).push(it); }); });
   }
   function stItem(id) { return STEPS ? STEPS.filter(function (x) { return x.id === id; })[0] : null; }
@@ -1247,8 +1251,9 @@
         if (n >= 4) return;
         if (kid && t.replace(/\s/g, '').length < 2) { msg.textContent = n ? SEC_ERR.same : SEC_ERR.attempt.replace('پاسخ حکیم', 'راهنمایی'); ta.focus(); return; }
         if (kid && n && st.open[n - 1].t && t.replace(/\s+/g, ' ') === st.open[n - 1].t.replace(/\s+/g, ' ')) { msg.textContent = SEC_ERR.same; ta.focus(); return; }
-        go.disabled = true; msg.textContent = 'در حال گرفتن پله…';
-        secAsk('step', { id: id, step: n + 1, attempt: t }).then(function (r) {
+        go.disabled = true; msg.textContent = ST_OPEN ? '' : 'در حال گرفتن پله…';
+        var it = stItem(id);
+        (ST_OPEN ? Promise.resolve({ ok: true, text: it.x[n] }) : secAsk('step', { id: id, step: n + 1, attempt: t })).then(function (r) {
           go.disabled = false;
           if (!r.ok) { msg.textContent = r.error === 'limit' ? 'در این ساعت به سقف پله‌ها رسیدی. کمی بعد دوباره امتحان کن 🌱' : r.error === 'bad-request' ? 'سرور پاسخ‌ها هنوز نسخهٔ تازه (۱.۲) را ندارد؛ به آموزگارت بگو 🛠️' : r.error === 'not-found' ? 'پله‌های این پرسش هنوز در بانک نیست.' : secErr(r.error); return; }
           st.open.push({ t: t, x: String(r.text || '') }); stSeen[id] = st;
@@ -1310,25 +1315,26 @@
     var pages = [], byPg = {};
     STEPS.forEach(function (it) { var k = stPages(it)[0] || '؟'; if (!byPg[k]) { byPg[k] = []; pages.push(k); } byPg[k].push(it); });
     var allPg = []; STEPS.forEach(function (it) { stPages(it).forEach(function (x) { if (allPg.indexOf(x) < 0) allPg.push(x); }); });
-    p.innerHTML = '<div class="ol-card st-card"><div class="ol-h">🪜 پله‌پله تا پاسخ — پرسش‌های کتاب (صفحه‌های ' + esc(D.pages) + ')</div>' + secBar() +
-      '<div class="st-how"><p class="ol-p">برای هر پرسش، پله‌پله بالا برو: پیش از هر پله فکر خودت را بنویس، بعد پلهٔ بعد را باز کن. هر پله جدا و فقط با کد شخصی‌ات از سرور امن می‌آید.</p>' +
+    p.innerHTML = '<div class="ol-card st-card"><div class="ol-h">🪜 پله‌پله تا پاسخ — پرسش‌های کتاب (صفحه‌های ' + esc(D.pages) + ')</div>' + (ST_OPEN ? '' : secBar()) +
+      '<div class="st-how"><p class="ol-p">برای هر پرسش، پله‌پله بالا برو: پیش از هر پله فکر خودت را بنویس، بعد پلهٔ بعد را باز کن. ' + (ST_OPEN ? 'این درس نمونهٔ باز است؛ پله‌ها بدون کد و بدون اینترنت باز می‌شوند.' : 'هر پله جدا و فقط با کد شخصی‌ات از سرور امن می‌آید.') + '</p>' +
       '<ol class="st-stairs st-legend" aria-label="چهار پله">' + STEP_META.map(function (m, k) { return '<li class="s' + (k + 1) + ' on"><span aria-hidden="true">' + m[0] + '</span>' + m[1] + '</li>'; }).join('') + '</ol></div>' +
       '<div class="st-bar"><div class="st-chips" role="group" aria-label="صفحهٔ کتاب"><button type="button" class="st-chip" data-pg="" aria-pressed="true">همه</button>' +
       allPg.map(function (x) { return '<button type="button" class="st-chip" data-pg="' + esc(x) + '" aria-pressed="false" aria-label="صفحهٔ ' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
       '<input type="search" id="stSearch" class="st-search" placeholder="🔍 جست‌وجو در پرسش‌ها…" aria-label="جست‌وجو در پرسش‌های کتاب"></div>' +
       '<p class="st-count" id="stCount" aria-live="polite"></p><div id="stList">' +
       pages.map(function (k) { return '<section class="st-page" data-pg="' + esc(k) + '"><h3 class="st-ph">📄 صفحهٔ ' + esc(k) + '</h3>' + byPg[k].map(function (it) { return stBox(it, { list: true, showQ: true }); }).join('') + '</section>'; }).join('') + '</div>' +
-      '<div class="ol-center" id="secKeyRow" hidden style="margin-top:10px"><button type="button" class="ol-btn ghost" id="secKeyBtn">🗝️ کلید کامل درس (ویژهٔ آموزگار)</button> <a class="ol-btn ghost" href="../panels/codes.html">🔑 مدیریت کدهای دانش‌آموزان</a></div><div id="secKey"></div></div>';
+      (ST_OPEN ? '</div>' : '<div class="ol-center" id="secKeyRow" hidden style="margin-top:10px"><button type="button" class="ol-btn ghost" id="secKeyBtn">🗝️ کلید کامل درس (ویژهٔ آموزگار)</button> <a class="ol-btn ghost" href="../panels/codes.html">🔑 مدیریت کدهای دانش‌آموزان</a></div><div id="secKey"></div></div>');
     stWire($('#stList'));
     $$('.st-chip', p).forEach(function (c) { c.onclick = function () { stFilter.pg = c.getAttribute('data-pg'); stApply(); }; });
     $('#stSearch').addEventListener('input', function () { stFilter.q = this.value; stApply(); });
-    $('#secKeyBtn').onclick = secKey; secRefresh(); stApply();
+    if (!ST_OPEN) { $('#secKeyBtn').onclick = secKey; secRefresh(); }
+    stApply();
   }
 
   /* ═════════════════════════ پاسخ‌ها ═════════════════════════ */
   function initAnswers() {
     var p = $('#p-ans');
-    if (D.secure && STEPS) { stAnswers(p); return; }
+    if (STEPS) { stAnswers(p); return; }
     if (D.secure) {
       p.innerHTML = '<div class="ol-card"><div class="ol-h">✍ پاسخ پرسش‌های کتاب (صفحه‌های ' + esc(D.pages) + ')</div>' + secBar() +
         '<p class="ol-p">اول جواب خودت را بنویس، بعد روی «دیدن پاسخ حکیم» بزن و با جواب خودت مقایسه کن. پاسخ‌ها روی سرور امن‌اند و فقط با کد شخصی و اینترنت باز می‌شوند.</p><div id="olAns"></div>' +

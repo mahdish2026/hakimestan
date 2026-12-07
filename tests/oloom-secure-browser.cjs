@@ -198,14 +198,32 @@ async function chromePath() {
     assert.match(await page.$eval('#secKey', (e) => e.textContent), /محرمانه/);
     assert.deepEqual(errors, [], 'no page errors on the secure lesson');
 
-    // درس ۱: نمونهٔ باز، بدون کد
+    // درس ۱: نمونهٔ باز — همان «پله‌پله تا پاسخ»، بدون کد و بدون سرور
+    await page.evaluate(() => localStorage.removeItem('hakim.secure.v1'));
     const before = calls.length;
     await page.goto(BASE + 'games/oloom5-d01.html', { waitUntil: 'networkidle2', timeout: 60000 });
     await tap('.ol-tabs button[data-p="ans"]');
-    await page.waitForSelector('#olAns .ol-ans button');
+    await page.waitForSelector('#stList .st-q');
+    assert.equal(await page.$$eval('#stList .st-q', (x) => x.length), 17, 'demo lesson: every book question of pp. 1–6 is listed');
+    assert.equal(await page.$$eval('#olAns [data-secbar], #olAns #secKeyRow', (x) => x.length), 0, 'demo lesson: no code bar, no teacher key');
+    assert.match(await page.$eval('#stList .st-q .st-addr', (e) => e.textContent), /علوم پنجم.*درس ۱.*صفحهٔ ۱/, 'demo lesson: precise address');
+    assert.equal(await page.$$eval('#stList .st-page', (x) => x.length), 6, 'demo lesson: pages 1 to 6');
     const okBeforeDemo = okSounds;
-    await tap('#olAns .ol-ans button');
-    assert.ok(await page.$eval('#olAns .ol-ans .a', (e) => !e.hidden && e.textContent.length > 5), 'demo lesson answers open without a code');
+    const D1 = `#stList .st-q[data-st="${await page.$eval('#stList .st-q', (e) => e.getAttribute('data-st'))}"]`;
+    const P3 = await page.$$eval('#stList .st-q', (x) => x.find((e) => /۱۶ در ۶|۱۶ و عرض ۶|راهنمای کتاب، دو فرفره/.test(e.textContent)).getAttribute('data-st'));
+    const Q3 = `#stList .st-q[data-st="${P3}"]`;
+    assert.match(await page.$eval(Q3 + ' .st-addr', (e) => e.textContent), /صفحهٔ ۳.*فرفره بسازید/, 'demo lesson: pinwheel-making steps on p. 3');
+    await tap(Q3 + ' .st-go');
+    assert.match(await page.$eval(Q3 + ' .st-msg', (e) => e.textContent), /جواب خودت/, 'demo lesson: attempt first');
+    for (let n = 1; n <= 4; n++) {
+      await page.$eval(Q3 + ' .st-try', (e) => { e.value = ''; });
+      await page.type(Q3 + ' .st-try', 'فکر من ' + n);
+      await tap(Q3 + ' .st-go');
+      await page.waitForFunction((s, n) => document.querySelectorAll(s + ' .st-step').length === n, { timeout: 5000 }, Q3, n);
+    }
+    assert.match(await page.$eval(Q3, (e) => e.textContent), /پاسخ کامل:.*۱۶.*۶.*گیره/, 'demo lesson: full pinwheel instructions');
+    assert.ok(await page.$eval(Q3 + ' .st-ask', (e) => e.hidden), 'demo lesson: done after four steps');
+    assert.equal(await page.$$eval(D1 + ' .st-step', (x) => x.length), 0, 'other questions stay closed');
     assert.equal(calls.length, before, 'demo lesson never calls the server');
     await new Promise((r) => setTimeout(r, 300));
     assert.equal(okSounds, okBeforeDemo, 'open demo lesson: revealing an answer never says «آفرین، درست گفتی»');
