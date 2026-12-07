@@ -100,7 +100,7 @@ async function chromePath() {
     assert.ok(await page.$eval(F + ' .st-ask', (e) => e.hidden), 'after the full answer no more steps');
     const done = await page.$eval(F + ' .st-done', (e) => e.textContent);
     assert.match(done, /مقایسه کن/);
-    assert.doesNotMatch(done, /آفرین|درست گفتی/, 'opening steps is not praise: the attempt is never graded');
+    assert.doesNotMatch(done, /آفرین(?!ش)|درست گفتی/, 'opening steps is not praise: the attempt is never graded');
     assert.equal(okSounds, 0, 'the «آفرین، درست گفتی» voice never plays when a step opens');
     st = calls.filter((c) => c.action === 'step');
     assert.deepEqual(st.map((c) => c.step), [1, 2, 3, 4], 'steps are asked in order, one at a time');
@@ -137,8 +137,8 @@ async function chromePath() {
     await page.waitForSelector('#q-s-09803a9f.hl');
     assert.ok(await page.$eval('#q-s-09803a9f', (e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'permalink scrolls to the question');
 
-    // ── درس‌های ۶ تا ۸ هم «پله‌پله تا پاسخ» دارند: همهٔ پرسش‌ها، بی‌دکمهٔ «همهٔ پاسخ‌ها»، بی‌هیچ پلهٔ باز ──
-    for (const [d, n, addr] of [['06', 33, /درس ۶.*صفحهٔ ۴۵/], ['07', 30, /درس ۷.*صفحهٔ ۵۳/], ['08', 27, /درس ۸.*صفحهٔ ۶۳/]]) {
+    // ── درس‌های ۶ تا ۱۱ هم «پله‌پله تا پاسخ» دارند: همهٔ پرسش‌ها، بی‌دکمهٔ «همهٔ پاسخ‌ها»، بی‌هیچ پلهٔ باز ──
+    for (const [d, n, addr] of [['06', 33, /درس ۶.*صفحهٔ ۴۵/], ['07', 30, /درس ۷.*صفحهٔ ۵۳/], ['08', 27, /درس ۸.*صفحهٔ ۶۳/], ['09', 35, /درس ۹.*صفحهٔ ۶۹/], ['10', 36, /درس ۱۰.*صفحهٔ ۷۹/], ['11', 29, /درس ۱۱.*صفحهٔ ۸۹/]]) {
       await page.goto(BASE + 'games/oloom5-d' + d + '.html', { waitUntil: 'networkidle2', timeout: 60000 });
       assert.ok(!(await page.evaluate(() => /"h1":|"f":"/.test(document.documentElement.outerHTML))), 'd' + d + ': no hints or answers in the page');
       await tap('.ol-tabs button[data-p="ans"]');

@@ -9,7 +9,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const PAGES = { '01': [1, 6], '02': [7, 16], '03': [17, 24], '04': [25, 34], '05': [35, 44], '06': [45, 52], '07': [53, 62], '08': [63, 68], '09': [69, 78], '10': [79, 88], '11': [89, 98], '12': [99, 104] };
-const KINDS = new Set(['hakim', 'matn', 'kav', 'goft', 'fekr', 'faal', 'jam', 'azm']);
+const KINDS = new Set(['hakim', 'matn', 'kav', 'goft', 'fekr', 'faal', 'jam', 'azm', 'kar', 'moq', 'shegeft']);
 const KEYS = ['id', 'p', 'k', 'sec', 'n', 'q', 'ref'];
 const faNum = (s) => String(s).replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const objOf = (src) => { const a = src.indexOf('{'), b = src.lastIndexOf('}'); return Function('return (' + src.slice(a, b + 1) + ')')(); };
@@ -17,7 +17,7 @@ const objOf = (src) => { const a = src.indexOf('{'), b = src.lastIndexOf('}'); r
 const sw = read('sw.js');
 const lessons = fs.readdirSync(path.join(ROOT, 'games/oloom5')).filter((d) => /^d\d\d$/.test(d) && fs.existsSync(path.join(ROOT, 'games/oloom5', d, 'steps.js')));
 assert.ok(lessons.length >= 4, 'at least lessons 5–8 have «پله‌پله تا پاسخ»');
-for (const want of ['d05', 'd06', 'd07', 'd08']) assert.ok(lessons.includes(want), want + ' must keep its steps.js');
+for (const want of ['d05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11']) assert.ok(lessons.includes(want), want + ' must keep its steps.js');
 
 const allIds = new Set();
 let total = 0;
@@ -29,7 +29,7 @@ for (const d of lessons) {
   assert.ok(Array.isArray(items) && items.length >= 10, `${d}: steps.js must call OLOOM.steps with the list of questions`);
 
   // No answers or praise in the public file, and the right name.
-  assert.ok(!/گام‌به‌گام|گام به گام|حل‌المسائل|آفرین|درست گفتی/.test(src), `${d}: forbidden wording in steps.js`);
+  assert.ok(!/گام‌به‌گام|گام به گام|حل‌المسائل|آفرین(?!ش)|درست گفتی/.test(src), `${d}: forbidden wording in steps.js`);
   assert.ok(src.includes('پله‌پله تا پاسخ'), `${d}: header must name «پله‌پله تا پاسخ»`);
 
   const data = objOf(read(`games/oloom5/${d}/data.js`));
