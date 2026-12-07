@@ -432,11 +432,11 @@ details.howto .k{display:inline-block;padding:0 7px;border-radius:7px;border:1px
 
     <!-- گزارش -->
     <div class="card" role="tabpanel" id="p-log" aria-labelledby="t-log" hidden>
-      <details class="howto"><summary><span class="hic" aria-hidden="true">❓</span><span>روش کار «گزارش کار بچه‌ها»<small>طرز کارش یادتان رفت؟ این‌جا را باز کنید.</small></span></summary><div class="hb"><ol><li>با <span class="k">همهٔ افراد</span> یک دانش‌آموز را انتخاب کنید و با <span class="k">همهٔ کارها</span> نوع کار را: پاسخ‌های دیده‌شده، آزمون، ورود، رسیدن به سقف یا کارهای مدیریت.</li><li>در کادر جست‌وجو، کلمه‌ای از جواب‌ها را بنویسید.</li><li>هر ردیف می‌گوید چه کسی، کِی، در کدام درس چه کرد؛ و جوابی که خود بچه <b>پیش از</b> دیدن پاسخ نوشته است.</li><li><span class="k">بارگذاری گزارش‌های قدیمی‌تر</span> ردیف‌های قبلی را می‌آورد و <span class="k">⬇️ خروجی اکسل (CSV)</span> یک نسخه دانلود می‌کند.</li></ol><p class="hn">💡 «رسیدن به سقف» یعنی کسی تندتر از قانون زبانهٔ تنظیمات پاسخ خواسته است؛ معمولاً نشانهٔ عجله برای برداشتن پاسخ‌هاست.</p></div></details>
+      <details class="howto"><summary><span class="hic" aria-hidden="true">❓</span><span>روش کار «گزارش کار بچه‌ها»<small>طرز کارش یادتان رفت؟ این‌جا را باز کنید.</small></span></summary><div class="hb"><ol><li>با <span class="k">همهٔ افراد</span> یک دانش‌آموز را انتخاب کنید و با <span class="k">همهٔ کارها</span> نوع کار را: پاسخ‌های دیده‌شده، 🪜 پله‌پله تا پاسخ، آزمون، ورود، رسیدن به سقف یا کارهای مدیریت.</li><li>در کادر جست‌وجو، کلمه‌ای از جواب‌ها را بنویسید.</li><li>هر ردیف می‌گوید چه کسی، کِی، در کدام درس چه کرد؛ و جوابی که خود بچه <b>پیش از</b> دیدن پاسخ نوشته است. در «پله‌پله تا پاسخ» برای هر پله (راهنمایی ۱، راهنمایی ۲، پاسخ کوتاه، پاسخ کامل) فکر تازهٔ بچه جدا ثبت می‌شود؛ پس می‌بینید با کدام پله به جواب رسید.</li><li><span class="k">بارگذاری گزارش‌های قدیمی‌تر</span> ردیف‌های قبلی را می‌آورد و <span class="k">⬇️ خروجی اکسل (CSV)</span> یک نسخه دانلود می‌کند.</li></ol><p class="hn">💡 «رسیدن به سقف» یعنی کسی تندتر از قانون زبانهٔ تنظیمات پاسخ خواسته است؛ معمولاً نشانهٔ عجله برای برداشتن پاسخ‌هاست.</p></div></details>
       <div class="toolbar">
         <select id="logWho" class="input" style="width:auto;margin:0" aria-label="نام"><option value="">همهٔ افراد</option></select>
         <select id="logWhat" class="input" style="width:auto;margin:0" aria-label="نوع کار">
-          <option value="">همهٔ کارها</option><option value="پاسخ">👁️ پاسخ‌های دیده‌شده</option><option value="آزمون">📝 آزمون</option>
+          <option value="">همهٔ کارها</option><option value="پاسخ">👁️ پاسخ‌های دیده‌شده</option><option value="step">🪜 پله‌پله تا پاسخ</option><option value="آزمون">📝 آزمون</option>
           <option value="ورود">🚪 ورود</option><option value="limit">⏳ رسیدن به سقف</option><option value="admin">🔧 کارهای مدیریت</option>
         </select>
         <div class="search"><input id="logQ" class="input" type="search" placeholder="جست‌وجو در جواب‌ها…" aria-label="جست‌وجو در گزارش"></div>
@@ -487,16 +487,17 @@ details.howto .k{display:inline-block;padding:0 7px;border-radius:7px;border:1px
 (function () {
   /* نشانی سرور «پاسخ‌های امن» — همان نشانی games/oloom5/engine.js (SECURE_API). */
   var API = String(window.HAKIM_SECURE_API || 'https://script.google.com/macros/s/AKfycby_5uC6YTWSZPMWeNrxc8tveSAVgpzPtuno3L6KN55V01gol1M6x8xB1ZYkZVyZUfx0Zw/exec');
-  var NEED = '1.1', KEY = 'hakim.codes.admin', ENGINE_KEY = 'hakim.secure.v1';
+  var NEED = '1.2', KEY = 'hakim.codes.admin', ENGINE_KEY = 'hakim.secure.v1';
   var ROLE_FA = { student: 'دانش‌آموز', teacher: 'آموزگار', judge: 'داور' };
   var ROLE_IC = { student: '🎒', teacher: '👩‍🏫', judge: '🏅' };
   var LESSONS = ['زنگ علوم', 'مادّه تغییر می‌کند', 'رنگین کمان', 'برگی از تاریخ زمین', 'حرکت بدن', 'چه خبر؟ (۱)', 'چه خبر؟ (۲)', 'کارها آسان می‌شود (۱)', 'کارها آسان می‌شود (۲)', 'خاک با ارزش', 'بکارید و بخورید', 'از ریشه تا برگ'];
   var MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
   var SETTINGS = [
     ['answers_per_hour', 'سقف پاسخ در ساعت (هر دانش‌آموز)', 'چند پاسخ پرسش کتاب در هر ساعت؛ جلوی برداشتن همهٔ پاسخ‌ها را می‌گیرد.', 1, 500, 5],
+    ['steps_per_hour', 'سقف پله در ساعت («پله‌پله تا پاسخ»)', 'هر پلهٔ تازه (راهنمایی ۱، راهنمایی ۲، پاسخ کوتاه، پاسخ کامل) یکی حساب می‌شود؛ دوباره دیدن پله‌ای که باز شده حساب نمی‌شود.', 1, 1000, 10],
     ['quiz_per_hour', 'سقف جواب آزمون در ساعت', 'هر بار انتخاب گزینه در آزمون یکی حساب می‌شود.', 1, 1000, 10],
     ['judge_per_hour', 'سقف داوران در ساعت', 'برای کد داوران (پاسخ و آزمون).', 1, 1000, 10],
-    ['min_attempt', 'کمترین طول جواب خود دانش‌آموز', 'چند حرف باید بنویسد تا پاسخ را ببیند (۰ = بدون شرط).', 0, 20, 1],
+    ['min_attempt', 'کمترین طول جواب خود دانش‌آموز', 'چند حرف باید بنویسد تا پاسخ یا هر پله را ببیند (۰ = بدون شرط).', 0, 20, 1],
     ['failed_logins_per_minute', 'سقف کد نادرست در دقیقه', 'جلوی حدس زدن کدها را می‌گیرد.', 5, 200, 5]
   ];
   var ERR = {
@@ -625,7 +626,7 @@ details.howto .k{display:inline-block;padding:0 7px;border-radius:7px;border:1px
       if (!r.ok) { chip('bad', r.error === 'offline' ? 'بدون اینترنت' : 'سرور در دسترس نیست'); }
       else { S.v = r.v || '1.0'; chip(vnum(S.v) >= vnum(NEED) ? 'ok' : 'warn', 'سرور وصل است · نسخهٔ ' + fa(S.v)); }
       if (r.ok && vnum(S.v) < vnum(NEED)) {
-        $('updWhy').textContent = 'سرور شما کار می‌کند (نسخهٔ ' + fa(S.v) + ')، ولی برای دکمه‌های مدیریت نسخهٔ ' + fa(NEED) + ' لازم است. نشانی سرور عوض نمی‌شود و کدها و پاسخ‌ها دست نمی‌خورند.';
+        $('updWhy').textContent = 'سرور شما کار می‌کند (نسخهٔ ' + fa(S.v) + ')، ولی برای دکمه‌های مدیریت و «🪜 پله‌پله تا پاسخ» نسخهٔ ' + fa(NEED) + ' لازم است. نشانی سرور عوض نمی‌شود و کدها و پاسخ‌ها دست نمی‌خورند.';
         return view('Update');
       }
       var c = saved();
@@ -712,7 +713,7 @@ details.howto .k{display:inline-block;padding:0 7px;border-radius:7px;border:1px
     var t = S.totals || {}, pct = t.quizWeek ? Math.round(100 * t.quizRightWeek / t.quizWeek) : 0;
     $('stats').innerHTML =
       '<div class="stat s1"><div class="ic">👥</div><div><b>' + fa(on) + ' <small class="muted" style="font-size:14px">از ' + fa(st.length) + '</small></b><span>دانش‌آموز با کد فعال</span></div></div>' +
-      '<div class="stat s2"><div class="ic">👁️</div><div><b>' + fa(t.answersToday || 0) + '</b><span>پاسخ دیده‌شده امروز، ' + fa(t.answersWeek || 0) + ' در هفته</span></div></div>' +
+      '<div class="stat s2"><div class="ic">👁️</div><div><b>' + fa(t.answersToday || 0) + '</b><span>پاسخ دیده‌شده امروز، ' + fa(t.answersWeek || 0) + ' در هفته' + (t.stepsWeek ? '، 🪜 ' + fa(t.stepsWeek) + ' پله' : '') + '</span></div></div>' +
       '<div class="stat s3"><div class="ic">📝</div><div><b>' + fa(t.quizWeek || 0) + '</b><span>جواب آزمون این هفته' + (t.quizWeek ? '، ' + fa(pct) + '٪ درست' : '') + '</span></div></div>' +
       '<div class="stat s4"><div class="ic">⏳</div><div><b>' + fa(soon + exp) + '</b><span>' + (exp ? fa(exp) + ' منقضی، ' : '') + fa(soon) + ' نزدیک انقضا</span></div></div>';
     $('nPeople').textContent = fa(S.rows.length);
@@ -738,7 +739,7 @@ details.howto .k{display:inline-block;padding:0 7px;border-radius:7px;border:1px
       $('people').innerHTML = list.map(function (r) {
         var k = key(r.code), s = status(r), a = S.activity[r.name] || {}, n = daysLeft(r.expires), shown = all || S.show[k];
         var stBadge = s === 'off' ? '<span class="badge st-off">⏸️ غیرفعال</span>' : s === 'exp' ? '<span class="badge st-exp">⌛ منقضی</span>' : s === 'soon' ? '<span class="badge st-soon">⏳ ' + fa(n) + ' روز مانده</span>' : '<span class="badge st-on">● فعال</span>';
-        var act = a.answers || a.quiz ? '👁️ ' + fa(a.answers || 0) + ' پاسخ، 📝 ' + fa(a.quiz || 0) + ' آزمون' + (a.quiz ? ' (' + fa(Math.round(100 * (a.right || 0) / a.quiz)) + '٪ درست)' : '') + '، ' + ago(a.last) : 'هنوز فعالیتی ثبت نشده';
+        var act = a.answers || a.quiz || a.steps ? (a.steps ? '🪜 ' + fa(a.steps) + ' پله، ' : '') + '👁️ ' + fa(a.answers || 0) + ' پاسخ، 📝 ' + fa(a.quiz || 0) + ' آزمون' + (a.quiz ? ' (' + fa(Math.round(100 * (a.right || 0) / a.quiz)) + '٪ درست)' : '') + '، ' + ago(a.last) : 'هنوز فعالیتی ثبت نشده';
         return '<div class="person' + (S.sel[k] ? ' sel' : '') + (s === 'off' || s === 'exp' ? ' off' : '') + '" data-k="' + esc(k) + '">' +
           '<input type="checkbox" class="pick" aria-label="انتخاب ' + esc(r.name) + '"' + (S.sel[k] ? ' checked' : '') + '>' +
           '<div class="avatar" style="background:' + color(r.name) + '" aria-hidden="true">' + esc(r.name.trim().charAt(0) || '؟') + '</div>' +
@@ -937,14 +938,16 @@ details.howto .k{display:inline-block;padding:0 7px;border-radius:7px;border:1px
 
   /* ── گزارش ── */
   var ADMIN_ACTS = { 'ساخت کد': 1, 'ویرایش کد': 1, 'کد تازه': 1, 'حذف کد': 1, 'تنظیمات': 1, 'کلید کامل درس': 1, 'تلاش برای کلید': 1, 'تلاش برای مدیریت': 1 };
-  var LOG_IC = { 'پاسخ': '👁️', 'آزمون': '📝', 'ورود': '🚪', 'سقف پاسخ': '⏳', 'سقف آزمون': '⏳', 'ساخت کد': '✨', 'ویرایش کد': '✏️', 'کد تازه': '🔄', 'حذف کد': '🗑️', 'تنظیمات': '⚙️', 'کلید کامل درس': '🗝️', 'تلاش برای کلید': '🚫', 'تلاش برای مدیریت': '🚫' };
+  var STEP_RE = /^پله [1-4]$/, STEP_NAME = ['', 'راهنمایی ۱', 'راهنمایی ۲', 'پاسخ کوتاه', 'پاسخ کامل'];
+  var LOG_IC = { 'پله 1': '🪜', 'پله 2': '🪜', 'پله 3': '🪜', 'پله 4': '🏁', 'سقف پله': '⏳', 'پاسخ': '👁️', 'آزمون': '📝', 'ورود': '🚪', 'سقف پاسخ': '⏳', 'سقف آزمون': '⏳', 'ساخت کد': '✨', 'ویرایش کد': '✏️', 'کد تازه': '🔄', 'حذف کد': '🗑️', 'تنظیمات': '⚙️', 'کلید کامل درس': '🗝️', 'تلاش برای کلید': '🚫', 'تلاش برای مدیریت': '🚫' };
   function logFiltered() {
     var who = $('logWho').value, what = $('logWhat').value, q = $('logQ').value.trim();
     return S.log.filter(function (l) {
       if (who && l.name !== who) return false;
       if (what === 'admin' && !ADMIN_ACTS[l.action]) return false;
       if (what === 'limit' && l.result !== 'limit') return false;
-      if (what && what !== 'admin' && what !== 'limit' && l.action !== what) return false;
+      if (what === 'step' && !STEP_RE.test(l.action)) return false;
+      if (what && what !== 'admin' && what !== 'limit' && what !== 'step' && l.action !== what) return false;
       return !q || (l.text + ' ' + l.name).indexOf(q) >= 0;
     });
   }
@@ -958,8 +961,9 @@ details.howto .k{display:inline-block;padding:0 7px;border-radius:7px;border:1px
     $('btnMoreLog').hidden = S.logFull || S.log.length < 300;
     $('logList').innerHTML = shown.length ? shown.map(function (l) {
       var res = l.result === 'درست' ? '<span class="res-ok">✓ درست</span>' : l.result === 'نادرست' ? '<span class="res-bad">✗ نادرست</span>' : l.result === 'limit' ? '<span class="res-lim">سقف ساعتی</span>' : l.result === 'denied' ? '<span class="res-bad">رد شد</span>' : '';
-      var what = l.action === 'پاسخ' ? 'پاسخ یک پرسش را دید' : l.action === 'آزمون' ? 'به یک سؤال آزمون جواب داد' : l.action === 'ورود' ? 'وارد شد' : l.action;
-      var label = l.action === 'پاسخ' ? 'جواب خودش پیش از دیدن پاسخ:' : l.action === 'آزمون' ? 'گزینهٔ انتخابی:' : '';
+      var sn = STEP_RE.test(l.action) ? +l.action.slice(-1) : 0;
+      var what = sn ? 'پلهٔ ' + fa(sn) + ' را باز کرد (' + STEP_NAME[sn] + ')' : l.action === 'پاسخ' ? 'پاسخ یک پرسش را دید' : l.action === 'آزمون' ? 'به یک سؤال آزمون جواب داد' : l.action === 'ورود' ? 'وارد شد' : l.action;
+      var label = sn ? 'فکر خودش پیش از این پله:' : l.action === 'پاسخ' ? 'جواب خودش پیش از دیدن پاسخ:' : l.action === 'آزمون' ? 'گزینهٔ انتخابی:' : '';
       return '<div class="log-item"><div class="log-ic" aria-hidden="true">' + (LOG_IC[l.action] || '•') + '</div><div><b>' + esc(l.name || '—') + '</b> <span class="muted small">' + esc(what) + (l.lesson ? '، ' + esc(fa(l.lesson)) : '') + '</span> ' + res +
         (l.text ? '<div class="txt">' + (label ? '<span class="muted small">' + label + '</span> ' : '') + esc(ADMIN_ACTS[l.action] ? fa(l.text) : l.text) + '</div>' : '') + '</div><time title="' + esc(stamp(l.t)) + '">' + esc(ago(l.t)) + '</time></div>';
     }).join('') : '<div class="empty"><span class="e">📭</span>' + (S.log.length ? 'موردی با این صافی نیست.' : 'هنوز گزارشی ثبت نشده. وقتی بچه‌ها پاسخی ببینند یا آزمون بدهند، این‌جا می‌آید.') + '</div>';
@@ -1004,13 +1008,13 @@ details.howto .k{display:inline-block;padding:0 7px;border-radius:7px;border:1px
     call('adminSettings', { settings: ch }).then(function (r) { if (!r.ok) return toast(errText(r.error), true); S.settings = r.settings; renderSettings(); toast('💾 تنظیمات ذخیره شد و همین حالا اعمال شد'); });
   });
   function renderBank() {
-    var rows = '', ta = 0, tq = 0;
+    var rows = '', ta = 0, tq = 0, ts = 0;
     for (var i = 1; i <= 12; i++) {
       var k = (i < 10 ? '0' : '') + i, b = S.bank[k];
-      if (b) { ta += b.answers; tq += b.quiz; }
-      rows += '<tr><td>درس ' + fa(i) + ' — ' + esc(LESSONS[i - 1]) + '</td><td>' + (i === 1 && !b ? '<span class="badge st-on">نمونهٔ باز</span>' : fa(b ? b.answers : 0)) + '</td><td>' + (i === 1 && !b ? '—' : fa(b ? b.quiz : 0)) + '</td></tr>';
+      if (b) { ta += b.answers; tq += b.quiz; ts += b.steps || 0; }
+      rows += '<tr><td>درس ' + fa(i) + ' — ' + esc(LESSONS[i - 1]) + '</td><td>' + (i === 1 && !b ? '<span class="badge st-on">نمونهٔ باز</span>' : fa(b ? b.answers : 0)) + '</td><td>' + (b && b.steps ? fa(b.steps) : '—') + '</td><td>' + (i === 1 && !b ? '—' : fa(b ? b.quiz : 0)) + '</td></tr>';
     }
-    $('bank').innerHTML = '<thead><tr><th>درس</th><th>پاسخ</th><th>آزمون</th></tr></thead><tbody>' + rows + '</tbody><tfoot><tr><th>جمع</th><th>' + fa(ta) + '</th><th>' + fa(tq) + '</th></tr></tfoot>';
+    $('bank').innerHTML = '<thead><tr><th>درس</th><th>پاسخ</th><th>🪜 پله‌پله</th><th>آزمون</th></tr></thead><tbody>' + rows + '</tbody><tfoot><tr><th>جمع</th><th>' + fa(ta) + '</th><th>' + fa(ts) + '</th><th>' + fa(tq) + '</th></tr></tfoot>';
   }
   $('btnFlush').addEventListener('click', function () { call('adminClearCache', {}).then(function (r) { toast(r.ok ? '⚡ تغییرهای شیت همین حالا روی سایت اعمال شد' : errText(r.error), !r.ok); if (r.ok) load(false); }); });
 

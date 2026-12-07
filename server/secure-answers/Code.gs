@@ -7,6 +7,9 @@
      • زیر سقف ساعتی (برگهٔ «تنظیمات»)   • با ثبت در برگهٔ «گزارش»
    آموزگار (نقش «آموزگار») همهٔ پاسخ‌های یک درس را یک‌جا و بدون سقف می‌گیرد.
 
+   از نسخهٔ ۱.۲: «پله‌پله تا پاسخ» — برگهٔ «پله‌ها» برای هر پرسش کتاب ۴ پله دارد (راهنمایی ۱، راهنمایی ۲، پاسخ کوتاه،
+   پاسخ کامل). سایت هر بار فقط «یک پله» را می‌گیرد؛ دانش‌آموز پیش از هر پله باید فکر خودش را بنویسد و پله‌ها را به‌ترتیب باز کند.
+
    از نسخهٔ ۱.۱: صفحهٔ «🔑 کدهای دانش‌آموزان» در سایت (panels/codes.html) با کد آموزگار همهٔ کارهای برگهٔ
    «کدها»، «گزارش» و «تنظیمات» را با دکمه انجام می‌دهد (کارهای admin… پایین همین فایل)؛ دیگر لازم نیست به شیت بروید.
 
@@ -14,10 +17,10 @@
    راه‌اندازی: server/secure-answers/README.md
    ═══════════════════════════════════════════════════════════════════════ */
 
-var VERSION = '1.1';
-var SH = { answers: 'پاسخ‌ها', quiz: 'آزمون', codes: 'کدها', log: 'گزارش', settings: 'تنظیمات' };
+var VERSION = '1.2';
+var SH = { answers: 'پاسخ‌ها', steps: 'پله‌ها', quiz: 'آزمون', codes: 'کدها', log: 'گزارش', settings: 'تنظیمات' };
 var ROLE = { 'دانش‌آموز': 'student', 'آموزگار': 'teacher', 'داور': 'judge' };
-var DEFAULTS = { answers_per_hour: 40, quiz_per_hour: 150, judge_per_hour: 120, min_attempt: 2, failed_logins_per_minute: 30, log: 1 };
+var DEFAULTS = { answers_per_hour: 40, steps_per_hour: 160, quiz_per_hour: 150, judge_per_hour: 120, min_attempt: 2, failed_logins_per_minute: 30, log: 1 };
 var CODE_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // بدون 0/O/1/I/L که با هم اشتباه نشوند
 
 /* ───────────── ورودی وب ───────────── */
@@ -49,6 +52,20 @@ function handle(req) {
     log(u, 'پاسخ', lesson, id, attempt, 'ok');
     return { ok: true, id: id, answer: a.a };
   }
+  if (action === 'step') {
+    var n = Math.floor(+req.step);
+    if (!lesson || !/^s-[0-9a-f]{8}$/.test(id) || !(n >= 1 && n <= 4)) return { ok: false, error: 'bad-request' };
+    var tried = clean(req.attempt, 300);
+    if (u.role === 'student' && tried.replace(/\s/g, '').length < setting('min_attempt')) return { ok: false, error: 'attempt' };
+    var st = steps(lesson)[id];
+    if (!st) return { ok: false, error: 'not-found' };
+    var sk = 'sp|' + u.code + '|' + lesson + '|' + id, sc = CacheService.getScriptCache(), had = +(sc.get(sk) || 0);
+    if (u.role === 'student' && n > had + 1) return { ok: false, error: 'order', next: had + 1 };
+    if (n > had && !allow(u, 's')) { log(u, 'سقف پله', lesson, id, tried, 'limit'); return { ok: false, error: 'limit' }; }
+    if (n > had) sc.put(sk, String(n), 21600);
+    log(u, 'پله ' + n, lesson, id, tried, 'ok');
+    return { ok: true, id: id, step: n, text: st.steps[n - 1], last: n === 4 };
+  }
   if (action === 'quiz') {
     if (!lesson || !/^q-[0-9a-f]{8}$/.test(id)) return { ok: false, error: 'bad-request' };
     var choice = clean(req.choice, 300);
@@ -65,11 +82,12 @@ function handle(req) {
   if (action === 'lessonAll') {
     if (u.role !== 'teacher') { log(u, 'تلاش برای کلید', lesson, '', '', 'denied'); return { ok: false, error: 'teacher-only' }; }
     if (!lesson) return { ok: false, error: 'bad-request' };
-    var b = bank(lesson), A = [], Q = [];
+    var b = bank(lesson), A = [], Q = [], S = [], sm = steps(lesson);
     Object.keys(b.answers).forEach(function (k) { var r = b.answers[k]; A.push({ id: k, kind: r.kind, page: r.page, q: r.q, a: r.a }); });
     Object.keys(b.quiz).forEach(function (k) { var r = b.quiz[k]; Q.push({ id: k, q: r.q, correct: r.correct, explain: r.explain }); });
+    Object.keys(sm).forEach(function (k) { var r = sm[k]; S.push({ id: k, page: r.page, sec: r.sec, n: r.n, q: r.q, steps: r.steps }); });
     log(u, 'کلید کامل درس', lesson, '', '', 'ok');
-    return { ok: true, answers: A, quiz: Q };
+    return { ok: true, answers: A, quiz: Q, steps: S };
   }
   if (/^admin[A-Z]/.test(action)) {
     if (u.role !== 'teacher') { log(u, 'تلاش برای مدیریت', '', '', action, 'denied'); return { ok: false, error: 'teacher-only' }; }
@@ -108,7 +126,7 @@ function users() {
 
 function allow(u, kind) {
   if (u.role === 'teacher') return true;
-  var lim = u.role === 'judge' ? setting('judge_per_hour') : setting(kind === 'a' ? 'answers_per_hour' : 'quiz_per_hour');
+  var lim = u.role === 'judge' ? setting('judge_per_hour') : setting(kind === 'a' ? 'answers_per_hour' : kind === 's' ? 'steps_per_hour' : 'quiz_per_hour');
   var cache = CacheService.getScriptCache(), k = 'rl|' + kind + '|' + u.code + '|' + Math.floor(Date.now() / 3600000);
   var lock = LockService.getScriptLock();
   try { lock.waitLock(5000); } catch (e) { return false; }
@@ -123,13 +141,24 @@ function allow(u, kind) {
 /* ───────────── بانک پاسخ‌ها (با حافظهٔ موقت) ───────────── */
 function lessonKey(v) { var m = /^(?:d)?(\d{1,2})$/.exec(String(v || '')); if (!m) return ''; var n = +m[1]; return n >= 1 && n <= 99 ? (n < 10 ? '0' : '') + n : ''; }
 
+/* حافظهٔ موقت تکه‌تکه (هر کلید CacheService حداکثر ۱۰۰ کیلوبایت است). */
+function cacheRead(key) {
+  var cache = CacheService.getScriptCache(), parts = cache.get(key + '|n');
+  if (!parts) return null;
+  var got = cache.getAll(range(+parts).map(function (i) { return key + '|' + i; })), s = '';
+  for (var i = 0; i < +parts; i++) { var p = got[key + '|' + i]; if (p == null) return null; s += p; }
+  try { return JSON.parse(s); } catch (e) { return null; }
+}
+function cacheWrite(key, obj) {
+  var js = JSON.stringify(obj), chunk = 90000, put = {}, n = Math.ceil(js.length / chunk) || 1;
+  for (var j = 0; j < n; j++) put[key + '|' + j] = js.slice(j * chunk, (j + 1) * chunk);
+  put[key + '|n'] = String(n);
+  try { CacheService.getScriptCache().putAll(put, 21600); } catch (e) {}
+}
+
 function bank(lesson) {
-  var cache = CacheService.getScriptCache(), key = 'bank|' + lesson, parts = cache.get(key + '|n');
-  if (parts) {
-    var got = cache.getAll(range(+parts).map(function (i) { return key + '|' + i; })), s = '';
-    for (var i = 0; i < +parts; i++) { var p = got[key + '|' + i]; if (p == null) { s = null; break; } s += p; }
-    if (s) return JSON.parse(s);
-  }
+  var key = 'bank|' + lesson, hit = cacheRead(key);
+  if (hit) return hit;
   var b = { answers: {}, quiz: {} };
   sheet(SH.answers).getDataRange().getValues().slice(1).forEach(function (r) {
     if (lessonKey(r[0]) === lesson && r[1]) b.answers[String(r[1])] = { kind: String(r[2]), page: String(r[3]), q: String(r[4]), a: String(r[5]) };
@@ -137,11 +166,24 @@ function bank(lesson) {
   sheet(SH.quiz).getDataRange().getValues().slice(1).forEach(function (r) {
     if (lessonKey(r[0]) === lesson && r[1]) b.quiz[String(r[1])] = { q: String(r[2]), correct: String(r[3]), explain: String(r[5] || '') };
   });
-  var js = JSON.stringify(b), chunk = 90000, put = {}, n = Math.ceil(js.length / chunk);
-  for (var j = 0; j < n; j++) put[key + '|' + j] = js.slice(j * chunk, (j + 1) * chunk);
-  put[key + '|n'] = String(n);
-  try { cache.putAll(put, 21600); } catch (e) {}
+  cacheWrite(key, b);
   return b;
+}
+
+/* برگهٔ «پله‌ها»: A درس | B شناسه (s-…) | C صفحه | D بخش | E شماره | F پرسش | G راهنمایی ۱ | H راهنمایی ۲ | I پاسخ کوتاه | J پاسخ کامل
+   اگر برگه هنوز ساخته نشده باشد، فقط پله‌ای پیدا نمی‌شود (بقیهٔ سرور کار می‌کند). */
+function steps(lesson) {
+  var key = 'steps|' + lesson, hit = cacheRead(key);
+  if (hit) return hit;
+  var m = {}, rows = [];
+  try { rows = sheet(SH.steps).getDataRange().getValues().slice(1); } catch (e) { return m; }
+  rows.forEach(function (r) {
+    var id = String(r[1] || '').trim();
+    if (lessonKey(r[0]) !== lesson || !/^s-[0-9a-f]{8}$/.test(id)) return;
+    m[id] = { page: String(r[2]), sec: String(r[3]), n: String(r[4]), q: String(r[5]), steps: [String(r[6]), String(r[7]), String(r[8]), String(r[9])] };
+  });
+  cacheWrite(key, m);
+  return m;
 }
 
 function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
@@ -210,7 +252,7 @@ function randomCode(len) {
 
 function clearCache() {
   var cache = CacheService.getScriptCache(), keys = ['users', 'settings'];
-  for (var n = 1; n <= 30; n++) { var k = 'bank|' + (n < 10 ? '0' : '') + n; keys.push(k + '|n'); }
+  for (var n = 1; n <= 30; n++) { var d = (n < 10 ? '0' : '') + n; keys.push('bank|' + d + '|n', 'steps|' + d + '|n'); }
   cache.removeAll(keys);
 }
 
@@ -218,6 +260,7 @@ function selfTest() {
   var msg = [];
   [SH.answers, SH.quiz, SH.codes, SH.log, SH.settings].forEach(function (n) { try { sheet(n); msg.push('✓ ' + n); } catch (e) { msg.push('✗ برگهٔ «' + n + '» پیدا نشد'); } });
   try { var b = bank('05'); msg.push('درس ۵: ' + Object.keys(b.answers).length + ' پاسخ، ' + Object.keys(b.quiz).length + ' سؤال آزمون'); } catch (e) { msg.push('✗ ' + e.message); }
+  try { sheet(SH.steps); msg.push('✓ ' + SH.steps + ' — درس ۵: ' + Object.keys(steps('05')).length + ' پرسش پله‌پله'); } catch (e) { msg.push('… برگهٔ «' + SH.steps + '» هنوز نیست (برای «پله‌پله تا پاسخ» لازم است)'); }
   msg.push('کدهای فعال: ' + Object.keys(users()).length);
   try { SpreadsheetApp.getUi().alert(msg.join('\n')); } catch (e) { console.log(msg.join('\n')); }
   return msg;
@@ -227,7 +270,7 @@ function selfTest() {
    هر ردیف برگهٔ «کدها» با خودِ کدش شناخته می‌شود (یکتاست). نوشتن‌ها زیر قفل انجام می‌شود و بعد از هر تغییر
    حافظهٔ موقت پاک می‌شود تا همان لحظه اثر کند. هیچ‌وقت آخرین کد فعال آموزگار حذف یا باطل نمی‌شود. */
 var ROLE_LABEL = { student: 'دانش‌آموز', teacher: 'آموزگار', judge: 'داور' };
-var SETTING_RANGE = { answers_per_hour: [1, 500], quiz_per_hour: [1, 1000], judge_per_hour: [1, 1000], min_attempt: [0, 20], failed_logins_per_minute: [5, 200], log: [0, 1] };
+var SETTING_RANGE = { answers_per_hour: [1, 500], steps_per_hour: [1, 1000], quiz_per_hour: [1, 1000], judge_per_hour: [1, 1000], min_attempt: [0, 20], failed_logins_per_minute: [5, 200], log: [0, 1] };
 
 function admin(u, action, req) {
   if (action === 'adminList') return adminList(u, req);
@@ -286,15 +329,18 @@ function pub(r) { return { name: r.name, code: r.code, role: r.role, active: r.a
 
 function adminList(u, req) {
   var rows = codeRows(), logs = logRows(5000), act = {}, now = Date.now(), day = 86400000;
-  var tot = { answersToday: 0, answersWeek: 0, quizWeek: 0, quizRightWeek: 0, loginsWeek: 0, limitsWeek: 0 };
+  var tot = { answersToday: 0, answersWeek: 0, stepsWeek: 0, quizWeek: 0, quizRightWeek: 0, loginsWeek: 0, limitsWeek: 0 };
   logs.forEach(function (l) {
-    var a = act[l.name] || (act[l.name] = { answers: 0, quiz: 0, right: 0, last: 0, lessons: {} });
+    var a = act[l.name] || (act[l.name] = { answers: 0, steps: 0, quiz: 0, right: 0, last: 0, lessons: {} });
+    var isStep = /^پله \d$/.test(l.action);
     if (l.action === 'پاسخ') { a.answers++; if (l.lesson) a.lessons[l.lesson] = 1; }
+    if (isStep) { a.steps++; if (l.lesson) a.lessons[l.lesson] = 1; }
     if (l.action === 'آزمون') { a.quiz++; if (l.result === 'درست') a.right++; if (l.lesson) a.lessons[l.lesson] = 1; }
     if (l.t > a.last) a.last = l.t;
     var age = now - l.t;
     if (age < 7 * day) {
       if (l.action === 'پاسخ') { tot.answersWeek++; if (age < day) tot.answersToday++; }
+      if (isStep) tot.stepsWeek++;
       if (l.action === 'آزمون') { tot.quizWeek++; if (l.result === 'درست') tot.quizRightWeek++; }
       if (l.action === 'ورود') tot.loginsWeek++;
       if (l.result === 'limit') tot.limitsWeek++;
@@ -307,8 +353,8 @@ function adminList(u, req) {
 
 function bankCounts() {
   var c = {};
-  [[SH.answers, 'answers'], [SH.quiz, 'quiz']].forEach(function (p) {
-    try { sheet(p[0]).getRange('A2:A').getValues().forEach(function (r) { var k = lessonKey(r[0]); if (!k) return; (c[k] = c[k] || { answers: 0, quiz: 0 })[p[1]]++; }); } catch (e) {}
+  [[SH.answers, 'answers'], [SH.quiz, 'quiz'], [SH.steps, 'steps']].forEach(function (p) {
+    try { sheet(p[0]).getRange('A2:A').getValues().forEach(function (r) { var k = lessonKey(r[0]); if (!k) return; (c[k] = c[k] || { answers: 0, quiz: 0, steps: 0 })[p[1]]++; }); } catch (e) {}
   });
   return c;
 }

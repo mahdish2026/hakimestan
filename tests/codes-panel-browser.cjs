@@ -54,9 +54,9 @@ const codeOf = (srv, name) => (srv.sheets['کدها'].data.find((r) => r[0] === 
     {
       const { page, errors } = await open(browser, null, { oldServer: true });
       await page.waitForFunction(() => !document.getElementById('viewUpdate').hidden, { timeout: 8000 });
-      assert.ok(await page.$eval('#updWhy', (e) => e.textContent.includes('۱.۱')), 'update view names the needed version');
+      assert.ok(await page.$eval('#updWhy', (e) => e.textContent.includes('۱.۲')), 'update view names the needed version');
       const t = await page.evaluate(() => fetch('../server/secure-answers/Code.gs').then((r) => r.text()));
-      assert.ok(t.includes("VERSION = '1.1'"), 'the copy button serves the new server code');
+      assert.ok(t.includes("VERSION = '1.2'"), 'the copy button serves the new server code');
       assert.deepStrictEqual(errors, []);
       await page.close();
     }
@@ -64,7 +64,7 @@ const codeOf = (srv, name) => (srv.sheets['کدها'].data.find((r) => r[0] === 
     const srv = createServer(sampleSeed());
     const { page, errors } = await open(browser, srv);
     await page.waitForFunction(() => !document.getElementById('viewLogin').hidden, { timeout: 8000 });
-    await waitText(page, '#serverChip', '۱.۱');
+    await waitText(page, '#serverChip', '۱.۲');
     assert.strictEqual(await page.$$eval('h1', (h) => h.length), 1);
 
     // کد نادرست و کد دانش‌آموز

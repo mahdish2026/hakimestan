@@ -12,8 +12,8 @@ const T = 'TCHRAAAABBBB', J = 'JDGECCCC', S = 'STDNDDDD';
 const codes = () => srv.sheets['کدها'].data.slice(1);
 
 // ── عمومی ──
-assert.deepStrictEqual(srv.get(), { ok: true, service: 'hakim-secure-answers', v: '1.1' });
-assert.strictEqual(srv.post({ action: 'ping' }).v, '1.1');
+assert.deepStrictEqual(srv.get(), { ok: true, service: 'hakim-secure-answers', v: '1.2' });
+assert.strictEqual(srv.post({ action: 'ping' }).v, '1.2');
 assert.strictEqual(srv.post('{bad').error, 'bad-request');
 assert.strictEqual(srv.post({ action: 'login', code: 'NOPE-NOPE' }).error, 'code');
 
@@ -28,6 +28,28 @@ q = srv.post({ action: 'quiz', code: S, lesson: '05', id: 'q-44444444', choice: 
 assert.strictEqual(q.correct, true);
 assert.strictEqual(srv.post({ action: 'lessonAll', code: S, lesson: '05' }).error, 'teacher-only');
 
+// ── پله‌پله تا پاسخ: یک پله در هر بار، به‌ترتیب، هر بار با فکر خود دانش‌آموز ──
+const step = (n, attempt, extra) => srv.post(Object.assign({ action: 'step', code: S, lesson: '05', id: 's-55555555', step: n, attempt }, extra || {}));
+assert.strictEqual(step(1, '').error, 'attempt', 'no step without an attempt');
+assert.strictEqual(step(3, 'حدس من').error, 'order', 'cannot skip to the short answer');
+assert.strictEqual(step(3, 'حدس من').next, 1);
+let s1 = step(1, 'حدس من');
+assert.deepStrictEqual([s1.ok, s1.step, s1.text, s1.last], [true, 1, 'راهنما یک', false]);
+assert.strictEqual(step(4, 'باز هم').error, 'order');
+assert.strictEqual(step(2, 'فکر دوم').text, 'راهنما دو');
+assert.strictEqual(step(3, 'فکر سوم').text, 'کوتاه');
+s1 = step(4, 'فکر چهارم');
+assert.deepStrictEqual([s1.text, s1.last], ['کامل', true]);
+assert.strictEqual(step(1, 'دوباره').text, 'راهنما یک', 'an opened step can be seen again');
+assert.strictEqual(step(5, 'x y').error, 'bad-request');
+assert.strictEqual(step(1, 'سلام', { id: 'a-11111111' }).error, 'bad-request', 'step ids only');
+assert.strictEqual(step(1, 'سلام', { id: 's-66666666' }).error, 'not-found', 'step of another lesson');
+assert.strictEqual(step(1, 'سلام', { id: 's-77777777' }).error, 'not-found');
+const tStep = srv.post({ action: 'step', code: T, lesson: '05', id: 's-55555555', step: 4, attempt: '' });
+assert.strictEqual(tStep.text, 'کامل', 'teacher may open any step directly');
+const all5 = srv.post({ action: 'lessonAll', code: T, lesson: '05' });
+assert.deepStrictEqual(all5.steps, [{ id: 's-55555555', page: '۳۶', sec: 'متن درس', n: '۱', q: 'پرسش پله', steps: ['راهنما یک', 'راهنما دو', 'کوتاه', 'کامل'] }]);
+
 // ── مدیریت فقط با کد آموزگار ──
 for (const c of [S, J]) for (const a of ['adminList', 'adminAdd', 'adminUpdate', 'adminRegen', 'adminDelete', 'adminSettings', 'adminLog', 'adminClearCache']) {
   assert.strictEqual(srv.post({ action: a, code: c, people: [{ name: 'x' }], target: S, targets: [S], patch: { active: false }, settings: { log: 0 } }).error, 'teacher-only', `${a} must be teacher-only`);
@@ -35,12 +57,16 @@ for (const c of [S, J]) for (const a of ['adminList', 'adminAdd', 'adminUpdate',
 assert.strictEqual(codes()[2][3], true, 'student row untouched by denied admin calls');
 
 let L = srv.post({ action: 'adminList', code: T });
-assert.ok(L.ok && L.v === '1.1');
+assert.ok(L.ok && L.v === '1.2');
 assert.deepStrictEqual(L.rows.map((r) => [r.name, r.role, r.active, r.expires]), [['مهدی شریفیان', 'teacher', true, ''], ['داوران جشنواره', 'judge', true, '2027-06-30'], ['سارا احمدی', 'student', true, '']]);
 assert.strictEqual(L.activity['سارا احمدی'].answers, 1);
 assert.strictEqual(L.activity['سارا احمدی'].quiz, 2);
 assert.strictEqual(L.activity['سارا احمدی'].right, 1);
-assert.deepStrictEqual(L.bank['05'], { answers: 2, quiz: 1 });
+assert.deepStrictEqual(L.bank['05'], { answers: 2, quiz: 1, steps: 1 });
+assert.strictEqual(L.activity['سارا احمدی'].steps, 5, 'every opened step is counted');
+assert.strictEqual(L.totals.stepsWeek, 6);
+assert.ok(L.log.some((l) => l.action === 'پله 2' && l.text === 'فکر دوم'), 'each step attempt is in the log');
+assert.strictEqual(L.settings.steps_per_hour, 160);
 assert.strictEqual(L.settings.answers_per_hour, 40);
 assert.ok(L.log.length >= 5 && L.log[0].t >= L.log[L.log.length - 1].t, 'log is newest first');
 assert.ok(L.log.some((l) => l.action === 'پاسخ' && l.text === 'فکر می‌کنم'), 'student attempt is in the log');
@@ -121,4 +147,4 @@ assert.ok(srv.post({ action: 'adminClearCache', code: T2 }).ok);
 // شیت هنوز سالم است: سرستون‌ها و ستون‌ها
 assert.deepStrictEqual(srv.sheets['کدها'].data[0], ['نام', 'کد', 'نقش', 'فعال', 'انقضا', 'یادداشت']);
 assert.ok(codes().every((row) => row[0] && row[1] && ['آموزگار', 'داور', 'دانش‌آموز'].includes(row[2])));
-console.log('secure-server: student flow, teacher-only admin (add/update/regen/delete/settings/log), last-teacher guard OK');
+console.log('secure-server: student flow, step-by-step (order + attempt per step), teacher-only admin (add/update/regen/delete/settings/log), last-teacher guard OK');
