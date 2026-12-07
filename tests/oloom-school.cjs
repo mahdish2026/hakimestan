@@ -133,7 +133,11 @@ for (const n of built) {
       assert.ok(s.blocks.length >= 1);
       s.blocks.forEach((b) => walk(b, (x) => {
         for (const f of [].concat(x.f || [], x.mat || [])) assert.ok(exists(`games/oloom5/d${nn}/img/${f}`), 'image ' + f);
-        if (x.t === 'q') { qs++; assert.ok(x.a && x.a.length > 10, 'answer for: ' + x.x); }
+        if (x.t === 'q') {
+          qs++;
+          if (D.secure) assert.ok(!('a' in x) && /^b-[0-9a-f]{8}$/.test(x.id), 'secure lesson: book question has an id and NO answer: ' + x.x);
+          else assert.ok(x.a && x.a.length > 10, 'answer for: ' + x.x);
+        }
       }));
     });
     assert.ok(qs >= D.answers.length, 'every book question has a «پاسخ حکیم» in its page');
@@ -141,6 +145,17 @@ for (const n of built) {
   assert.ok(D.answers.length >= 5, 'book questions answered');
   assert.ok(D.quiz.length >= 10, 'final quiz');
   for (const q of D.quiz) assert.ok(q[1].length >= 2 && new Set(q[1]).size === q[1].length, 'distinct options: ' + q[0]);
+  // پاسخ‌های امن: درس ۱ نمونهٔ باز است؛ درس ۲ تا ۱۲ هیچ پاسخ و هیچ «جواب درست» آزمونی در فایل عمومی ندارند
+  assert.equal(!!D.secure, n !== 1, 'lessons 2–12 are secure, lesson 1 is the open demo');
+  if (D.secure) {
+    const ids = new Set();
+    for (const qa of D.answers) { assert.ok(qa.length === 2 && /^a-[0-9a-f]{8}$/.test(qa[1]), 'secure answers carry only an id: ' + qa[0]); ids.add(qa[1]); }
+    for (const q of D.quiz) { assert.ok(q.length === 3 && /^q-[0-9a-f]{8}$/.test(q[2]), 'secure quiz carries only an id: ' + q[0]); ids.add(q[2]); }
+    assert.equal(ids.size, D.answers.length + D.quiz.length, 'secure ids are unique');
+    assert.ok(D.quiz.filter((q) => q[1][0] === q[1].slice().sort()[0]).length < D.quiz.length, 'options are not stored in a revealing order');
+    assert.doesNotMatch(read(`games/oloom5/d${nn}/data.js`), /"a":"/, 'no answer field anywhere in data.js');
+    assert.ok(!exists(`tools/oloom5/d${nn}.json`) && !exists(`tools/oloom5/d${nn}.py`), 'private lesson source is not in the public repo');
+  }
   // lesson.js: هر صحنه یک رسم‌کننده دارد، تصاویر وجود دارند
   const L = read(`games/oloom5/d${nn}/lesson.js`);
   for (const s of D.scenes) if (s.id !== 's0' && !s.vis) assert.ok(L.includes(`SC.${s.id} = function`), `lesson.js draws ${s.id}`);
@@ -199,7 +214,14 @@ for (const n of built) {
   const eng = read('games/oloom5/engine.js');
   assert.ok(eng.includes("action: 'tpGetQuestions', gameId: GAME_ID"), 'lesson receives teacher questions');
   assert.ok(/loadTeacherQs\(\);\n    initQuiz\(\);/.test(eng), 'teacher questions (cache) ready before the quiz intro');
-  assert.ok(eng.includes("QL = D.quiz.concat(TQ)") && eng.includes("questionId: q[4] ? q[3] : 'quiz:'"), 'teacher questions join the quiz and report with their own id');
+  assert.ok(eng.includes("QL = D.quiz.concat(TQ)") && eng.includes("questionId: q[4] ? q[3] : secure ? q[2] : 'quiz:'"), 'teacher questions join the quiz and report with their own id');
+  // پاسخ‌های امن: کد شخصی، یک پاسخ در هر درخواست، بررسی آزمون روی سرور، کلید کامل فقط برای آموزگار
+  assert.ok(eng.includes("secAsk('answer', { id: id, attempt: t })") && eng.includes("secAsk('quiz', { id: q[2], choice: o[0] })") && eng.includes("secAsk('lessonAll', {})"), 'secure answers come from the server one at a time');
+  assert.ok(eng.includes("var secure = D.secure && !q[4]") && eng.includes("[o, !secure && k === 0]"), 'secure quiz never trusts the option order');
+  assert.ok(!/olAnsAll/.test(eng.slice(eng.indexOf('if (D.secure) {\n      p.innerHTML'), eng.indexOf("p.innerHTML = '<div class=\"ol-card\"><div class=\"ol-h\">✍ پاسخ پرسش‌های کتاب (صفحه‌های ' + esc(D.pages) + ')</div><p class=\"ol-p\">اول خودت"))), 'no «show all answers» for secure lessons');
+  const gs = read('server/secure-answers/Code.gs');
+  assert.ok(gs.includes("if (u.role !== 'teacher')") && gs.includes("error: 'attempt'") && gs.includes('LockService') && gs.includes("function makeCodes()"), 'secure server: teacher-only key, attempt first, rate limit, code maker');
+  assert.ok(!/\b(correct|answer)\s*:\s*'[^']{12,}'/.test(gs), 'server code holds no answers (they live only in the private sheet)');
   assert.ok(read('panels/teacher.html').includes("Object.keys(GAME_NAMES).filter(id=>/^oloom5-d\\d\\d$/.test(id)&&!have.has(id))"), 'panel lists every oloom lesson for questions');
   // آزمایشگاه ← بازگشت به همان درس
   assert.ok(eng.includes("'&amp;from=d' + D.nn"), 'lab links carry the lesson');
