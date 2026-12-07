@@ -716,6 +716,7 @@
     if (b.t === 'h') return '<h3 class="bk-h">' + esc(b.x) + '</h3>';
     if (b.t === 'img') return '<figure class="bk-fig' + (b.small ? ' sm' : '') + '"><img src="' + A(b.f) + '" alt="' + esc(b.cap || b.alt || '') + '" loading="lazy">' + (b.cap ? '<figcaption>' + esc(b.cap) + '</figcaption>' : '') + '</figure>';
     if (b.t === 'imgs') return '<div class="bk-grid">' + b.f.map(function (f, i) { var c = (b.cap || [])[i] || ''; return '<figure class="bk-fig"><img src="' + A(f) + '" alt="' + esc(c || (b.alt || [])[i] || '') + '" loading="lazy">' + (c ? '<figcaption>' + esc(c) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div>';
+    if (b.t === 'q' && b.id && !('a' in b)) return '<div class="bk-q sec-q" data-sid="' + esc(b.id) + '"><div class="bk-qq">🤔 ' + esc(b.x) + '</div>' + secBox() + '</div>';
     if (b.t === 'q') return '<div class="bk-q"><div class="bk-qq">🤔 ' + esc(b.x) + '</div><button type="button" class="bk-reveal" aria-expanded="false" aria-controls="' + id + '">اول خودت فکر کن… بعد «پاسخ حکیم» را ببین</button><div class="bk-a" id="' + id + '" hidden>' + esc(b.a) + '</div></div>';
     if (b.t === 'table') return '<div class="bk-tw"><table class="bk-table"><thead><tr>' + b.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       b.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (b.cap ? '<p class="bk-cap">' + esc(b.cap) + '</p>' : '');
@@ -772,6 +773,7 @@
     $$('.bk-reveal', pg).forEach(function (b) {
       b.onclick = function () { var a = document.getElementById(b.getAttribute('aria-controls')); a.hidden = false; b.setAttribute('aria-expanded', 'true'); b.remove(); fb(true); };
     });
+    secWire(pg);
     $$('[data-go]', pg).forEach(function (b) { b.onclick = function () { openTab(b.dataset.go); }; });
     $$('.bk-pg', $('#bkNav')).forEach(function (b, k) { b.classList.toggle('on', k === bookCur); b.classList.toggle('seen', BOOK && !!rec.seen[PG[k].id]); if (k === bookCur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $('#bkPrev').disabled = bookCur === 0;
@@ -959,9 +961,158 @@
     build();
   }
 
+  /* ═════════════════════════ پاسخ‌های امن ═════════════════════════
+     مخزن سایت عمومی است؛ پس در درس‌های امن (D.secure) هیچ پاسخی و هیچ «جواب درست» آزمونی در data.js نیست.
+     پاسخ هر پرسش و درستیِ هر گزینه فقط از سرور «پاسخ‌های امن» (server/secure-answers/Code.gs، شیت خصوصی آموزگار)
+     و فقط با کد شخصی می‌آید: دانش‌آموز اول جواب خودش را می‌نویسد، بعد یک پاسخ می‌گیرد (سقف ساعتی، با گزارش).
+     آموزگار (نقش «آموزگار») کلید کامل درس را یک‌جا می‌بیند و چاپ می‌کند. درس ۱ نمونهٔ باز است (بدون کد). */
+  var SECURE_API = '';
+  var SKEY = 'hakim.secure.v1';
+  var SEC_ERR = {
+    code: 'این کد درست نیست. کد را دوباره از آموزگارت بپرس.', inactive: 'این کد فعلاً غیرفعال است؛ به آموزگارت بگو.',
+    expired: 'زمان این کد تمام شده است.', limit: 'در این ساعت به سقف پاسخ‌ها رسیدی. کمی بعد دوباره امتحان کن 🌱',
+    attempt: 'اول جواب خودت را بنویس، بعد پاسخ حکیم را ببین.', busy: 'سرور شلوغ است؛ یک دقیقهٔ دیگر امتحان کن.',
+    'teacher-only': 'این بخش فقط برای آموزگار است.', offline: 'برای دیدن پاسخ‌ها و دادن آزمون به اینترنت وصل شو.',
+    setup: 'سامانهٔ پاسخ‌های امن هنوز راه‌اندازی نشده است؛ به‌زودی فعال می‌شود.', server: 'ارتباط با سرور برقرار نشد؛ دوباره امتحان کن.',
+    'not-found': 'پاسخ این پرسش هنوز در بانک پاسخ‌ها نیست.', 'bad-request': 'درخواست نادرست بود.', cancel: ''
+  };
+  var ROLE_FA = { student: 'دانش‌آموز', teacher: 'آموزگار', judge: 'داور' };
+  var secSeen = {};
+  function secApi() { return String(G.HAKIM_SECURE_API || SECURE_API || ''); }
+  function secUser() { try { var u = JSON.parse(localStorage.getItem(SKEY) || 'null'); return u && u.code ? u : null; } catch (e) { return null; } }
+  function secSave(u) { try { if (u) localStorage.setItem(SKEY, JSON.stringify(u)); else localStorage.removeItem(SKEY); } catch (e) {} secRefresh(); }
+  function secErr(e) { return e in SEC_ERR ? SEC_ERR[e] : SEC_ERR.server; }
+  function secCall(action, body) {
+    return new Promise(function (done) {
+      var url = secApi();
+      if (!url) return done({ ok: false, error: 'setup' });
+      if (navigator.onLine === false || !G.fetch) return done({ ok: false, error: 'offline' });
+      var ctl = G.AbortController ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : 0;
+      G.fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: action, lesson: D.nn }, body || {})), cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { done(j && typeof j === 'object' ? j : { ok: false, error: 'server' }); })
+        .catch(function () { done({ ok: false, error: navigator.onLine === false ? 'offline' : 'server' }); })
+        .then(function () { clearTimeout(tm); });
+    });
+  }
+  /* درخواست با کد ذخیره‌شده؛ اگر کدی نیست یا باطل شده، پنجرهٔ ورود باز می‌شود. */
+  function secAsk(action, body) {
+    return secLogin().then(function (u) {
+      if (!u) return { ok: false, error: 'cancel' };
+      return secCall(action, Object.assign({ code: u.code }, body)).then(function (r) {
+        if (!r.ok && /^(code|inactive|expired)$/.test(r.error)) secSave(null);
+        return r;
+      });
+    });
+  }
+  function secLogin() { var u = secUser(); return u ? Promise.resolve(u) : secDialog(); }
+  function secDialog() {
+    return new Promise(function (done) {
+      if (!secApi()) { secToast(SEC_ERR.setup); return done(null); }
+      var back = document.activeElement, ov = el('div', 'sec-ov', document.body);
+      ov.innerHTML = '<div class="sec-dlg" role="dialog" aria-modal="true" aria-labelledby="secT"><div class="sec-ic" aria-hidden="true">🔐</div><h2 id="secT">کد شخصی‌ات را بنویس</h2>' +
+        '<p>پاسخ‌های حکیم و آزمون امن‌اند و فقط با کدی که آموزگارت به تو داده باز می‌شوند. این کد را به کسی نده.</p>' +
+        '<form class="sec-form"><label for="secCode">کد شخصی</label><input id="secCode" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="ABCD-EFGH" required>' +
+        '<div class="sec-msg" role="alert"></div><div class="ol-row" style="justify-content:center"><button type="submit" class="ol-btn yel">ورود ←</button><button type="button" class="ol-btn ghost" data-x>انصراف</button></div></form></div>';
+      var inp = $('#secCode', ov), msg = $('.sec-msg', ov), btn = $('button[type=submit]', ov), fin = false;
+      function close(u) { if (fin) return; fin = true; ov.remove(); document.removeEventListener('keydown', key, true); try { back && back.focus && back.focus(); } catch (e) {} done(u); }
+      function key(e) { if (e.key === 'Escape') { e.preventDefault(); close(null); } }
+      document.addEventListener('keydown', key, true);
+      $('[data-x]', ov).onclick = function () { close(null); };
+      ov.addEventListener('click', function (e) { if (e.target === ov) close(null); });
+      $('form', ov).onsubmit = function (e) {
+        e.preventDefault();
+        var code = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (code.length < 8) { msg.textContent = 'کد دست‌کم ۸ حرف و عدد دارد.'; inp.focus(); return; }
+        btn.disabled = true; msg.textContent = 'در حال بررسی…';
+        secCall('login', { code: code }).then(function (r) {
+          btn.disabled = false;
+          if (!r.ok) { msg.textContent = secErr(r.error); inp.select(); return; }
+          var u = { code: code, name: String(r.name || ''), role: r.role in ROLE_FA ? r.role : 'student' };
+          secSave(u); secToast('سلام ' + u.name + '! خوش آمدی 🌟'); close(u);
+        });
+      };
+      setTimeout(function () { inp.focus(); }, 30);
+    });
+  }
+  function secToast(t) {
+    if (!t) return;
+    var x = el('div', 'sec-toast', document.body); x.setAttribute('role', 'status'); x.textContent = t;
+    setTimeout(function () { x.classList.add('on'); }, 20); setTimeout(function () { x.remove(); }, 4200);
+  }
+  function secBar() { return '<div class="sec-bar" data-secbar></div>'; }
+  function secRefresh() {
+    var u = secUser();
+    $$('[data-secbar]').forEach(function (b) {
+      b.innerHTML = u ? '<span>👤 ' + esc(u.name) + ' <small>(' + esc(ROLE_FA[u.role] || '') + ')</small></span><button type="button" class="ol-btn ghost" data-secout>خروج</button>'
+        : '<span>🔐 پاسخ‌ها امن‌اند؛ با کد شخصی‌ات وارد شو.</span><button type="button" class="ol-btn" data-secin>ورود با کد</button>';
+      var o = $('[data-secout]', b), i = $('[data-secin]', b);
+      if (o) o.onclick = function () { secSave(null); secSeen = {}; secToast('از حساب خارج شدی.'); };
+      if (i) i.onclick = function () { secDialog(); };
+    });
+    var k = $('#secKeyRow'); if (k) k.hidden = !(u && u.role === 'teacher');
+  }
+  function secBox() {
+    return '<label class="sec-l">✏️ جواب خودت:<textarea class="sec-try" rows="2" maxlength="300" placeholder="اول جوابت را این‌جا بنویس…"></textarea></label>' +
+      '<button type="button" class="bk-reveal sec-go">🔐 دیدن پاسخ حکیم</button><div class="bk-a sec-a" hidden></div><div class="sec-msg" aria-live="polite"></div>';
+  }
+  function secWire(root) {
+    $$('.sec-q', root).forEach(function (box) {
+      var id = box.getAttribute('data-sid'), go = $('.sec-go', box), a = $('.sec-a', box), msg = $('.sec-msg', box), ta = $('.sec-try', box);
+      function show(t) { a.textContent = t; a.hidden = false; if (go) go.remove(); msg.textContent = ''; }
+      if (secSeen[id]) { show(secSeen[id].a); ta.value = secSeen[id].t || ''; return; }
+      go.onclick = function () {
+        var u = secUser(), t = ta.value.trim();
+        if ((!u || u.role === 'student') && t.replace(/\s/g, '').length < 2) { msg.textContent = SEC_ERR.attempt; ta.focus(); return; }
+        go.disabled = true; msg.textContent = 'در حال گرفتن پاسخ…';
+        secAsk('answer', { id: id, attempt: t }).then(function (r) {
+          go.disabled = false;
+          if (!r.ok) { msg.textContent = secErr(r.error); return; }
+          secSeen[id] = { a: String(r.answer || ''), t: t }; show(secSeen[id].a); fb(true);
+        });
+      };
+    });
+  }
+  /* کلید کامل درس برای آموزگار — نمایش و چاپ (فقط نقش «آموزگار»، از سرور) */
+  function secKey() {
+    var host = $('#secKey'), u = secUser();
+    host.innerHTML = '<p class="ol-count">در حال گرفتن کلید درس…</p>';
+    secAsk('lessonAll', {}).then(function (r) {
+      if (!r.ok) { host.innerHTML = '<p class="ol-msg no">' + esc(secErr(r.error)) + '</p>'; return; }
+      var hd = 'کلید پاسخ آموزگار — درس ' + FA(D.n) + ': ' + D.title + ' (صفحه‌های ' + D.pages + ')';
+      var html = '<div class="sec-keyhead"><b>' + esc(hd) + '</b><span>ویژهٔ ' + esc((u && u.name) || 'آموزگار') + ' — محرمانه؛ در اختیار دانش‌آموزان قرار نگیرد</span></div>' +
+        '<h3 class="bk-h">پرسش‌های کتاب</h3><ol class="sec-keylist">' + (r.answers || []).map(function (x) {
+          return '<li><div class="q">' + (x.page ? '<span class="sec-pg">صفحهٔ ' + esc(x.page) + '</span> ' : '') + esc(x.q.replace(/^\s*صفحهٔ\s*[۰-۹]+\s*:\s*/, '')) + '</div><div class="a">' + esc(x.a) + '</div></li>';
+        }).join('') + '</ol><h3 class="bk-h">آزمون پایانی</h3><ol class="sec-keylist">' + (r.quiz || []).map(function (x) {
+          return '<li><div class="q">' + esc(x.q) + '</div><div class="a">✔ ' + esc(x.correct) + (x.explain ? ' — ' + esc(x.explain) : '') + '</div></li>';
+        }).join('') + '</ol>';
+      host.innerHTML = '<div class="ol-row no-print" style="justify-content:center;margin:8px 0"><button type="button" class="ol-btn green" id="secPrintBtn">🖨️ چاپ کلید</button><button type="button" class="ol-btn ghost" id="secHide">بستن</button></div><div class="sec-key">' + html + '</div>';
+      $('#secHide').onclick = function () { host.innerHTML = ''; };
+      $('#secPrintBtn').onclick = function () {
+        var pr = el('div', 'sec-print', document.body); pr.id = 'secPrint'; pr.innerHTML = html;
+        document.body.classList.add('sec-printing');
+        var end = function () { document.body.classList.remove('sec-printing'); pr.remove(); G.removeEventListener('afterprint', end); };
+        G.addEventListener('afterprint', end); G.print(); setTimeout(end, 60000);
+      };
+    });
+  }
+
   /* ═════════════════════════ پاسخ‌ها ═════════════════════════ */
   function initAnswers() {
     var p = $('#p-ans');
+    if (D.secure) {
+      p.innerHTML = '<div class="ol-card"><div class="ol-h">✍ پاسخ پرسش‌های کتاب (صفحه‌های ' + esc(D.pages) + ')</div>' + secBar() +
+        '<p class="ol-p">اول جواب خودت را بنویس، بعد روی «دیدن پاسخ حکیم» بزن و با جواب خودت مقایسه کن. پاسخ‌ها روی سرور امن‌اند و فقط با کد شخصی و اینترنت باز می‌شوند.</p><div id="olAns"></div>' +
+        '<div class="ol-center" id="secKeyRow" hidden style="margin-top:10px"><button type="button" class="ol-btn ghost" id="secKeyBtn">🗝️ کلید کامل درس (ویژهٔ آموزگار)</button></div><div id="secKey"></div></div>';
+      var sl = $('#olAns');
+      D.answers.forEach(function (qa, i) {
+        var d = el('div', 'ol-ans sec-q', sl); d.setAttribute('data-sid', qa[1]);
+        d.innerHTML = '<div class="q"><b>' + FA(i + 1) + '</b><span></span></div>' + secBox().replace('bk-a sec-a', 'a sec-a');
+        d.querySelector('.q span').textContent = qa[0];
+      });
+      secWire(sl); $('#secKeyBtn').onclick = secKey; secRefresh();
+      return;
+    }
     p.innerHTML = '<div class="ol-card"><div class="ol-h">✍ پاسخ پرسش‌های کتاب (صفحه‌های ' + esc(D.pages) + ')</div><p class="ol-p">اول خودت فکر کن و جواب بده، بعد روی «پاسخ را ببین» بزن و در کتابت بنویس.</p><div id="olAns"></div><div class="ol-center" style="margin-top:10px"><button type="button" class="ol-btn ghost" id="olAnsAll">همهٔ پاسخ‌ها را نشان بده</button></div></div>';
     var al = $('#olAns');
     D.answers.forEach(function (qa, i) {
@@ -1036,13 +1187,16 @@
     qbox.innerHTML = '<div class="ol-qin"><div class="ic" aria-hidden="true">🏆</div><div class="ol-h">آزمون پایانی درس ' + FA(D.n) + ': ' + esc(D.title) + '</div>' +
       '<p class="ol-p">' + FA(D.quiz.length + TQ.length) + ' سؤال از همهٔ صفحه‌های درس' + (TQ.length ? ' (همراه ' + FA(TQ.length) + ' سؤال از آموزگارت)' : '') + '. اگر جوابی اشتباه بود، دوباره امتحان کن؛ امّا فقط جواب‌های بار اول امتیاز دارند. در پایان، گواهی‌نامه‌ات ساخته می‌شود و نتیجه برای آموزگار فرستاده می‌شود.</p>' +
       (n ? '<div class="ol-name">👤 ' + esc(n) + ' <button type="button" class="ol-btn ghost" id="olEditName" style="min-height:34px;padding:4px 10px;font-size:13px">تغییر نام</button></div>' : '<p class="ol-msg no" style="font-size:15px">پیش از شروع، نام و نام خانوادگی‌ات را ثبت کن.</p>') +
+      (D.secure ? secBar() + '<p class="ol-count">🔐 جواب‌ها روی سرور امن بررسی می‌شود؛ برای آزمون، کد شخصی و اینترنت لازم است.</p>' : '') +
       (best ? '<p class="ol-count">بهترین نتیجهٔ تو تا حالا: ' + FA(best.best) + ' از ' + FA(best.tot) + '</p>' : '') +
       '<div class="ol-row" style="justify-content:center"><button type="button" class="ol-btn yel big" id="olQStart">شروع آزمون ←</button>' + (best ? '<button type="button" class="ol-btn ghost" id="olQCert">📜 گواهی‌نامه‌ام</button>' : '') + '</div></div>';
     var en = $('#olEditName'); if (en) en.onclick = function () { G.HakimStudent && G.HakimStudent.edit({ returnFocus: en }); };
     var qc = $('#olQCert'); if (qc) qc.onclick = function () { openTab('cert'); };
+    if (D.secure) secRefresh();
+    var go = function () { if (!D.secure) return qStart(); secLogin().then(function (u) { if (u) qStart(); }); };
     $('#olQStart').onclick = function () {
-      if (G.HakimStudent && !G.HakimStudent.has()) { G.HakimStudent.require(function () { qStart(); }); return; }
-      qStart();
+      if (G.HakimStudent && !G.HakimStudent.has()) { G.HakimStudent.require(function () { go(); }); return; }
+      go();
     };
   }
   function qStart() {
@@ -1057,19 +1211,33 @@
     var bar = '<div class="ol-qbar" aria-hidden="true">' + order.map(function (_, k) { return '<i class="' + (k < qi ? (qres[k] ? 'ok' : 'no') : k === qi ? 'cur' : '') + '"></i>'; }).join('') + '</div>';
     qbox.innerHTML = bar + '<div class="ol-count">سؤال ' + FA(qi + 1) + ' از ' + FA(order.length) + (q[4] ? ' <span class="ol-tq">👩‍🏫 سؤال آموزگار</span>' : '') + '</div><div class="ol-q" id="olQText" tabindex="-1">' + esc(q[0]) + '</div><div class="ol-opts" role="group" aria-labelledby="olQText"></div><div class="ol-msg" id="olQMsg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn" id="olQNext" hidden>سؤال بعد ←</button></div>';
     var bx = $('.ol-opts', qbox), done = false;
-    shuffle(q[1].map(function (o, k) { return [o, k === 0]; })).forEach(function (o) {
+    var secure = D.secure && !q[4], busy = false;
+    shuffle(q[1].map(function (o, k) { return [o, !secure && k === 0]; })).forEach(function (o) {
       var b = el('button', 'ol-opt', bx); b.type = 'button'; b.textContent = o[0];
       b.onclick = function () {
-        if (done || b.classList.contains('no')) return;
+        if (done || busy || b.classList.contains('no')) return;
+        if (secure) {
+          /* درستیِ گزینه فقط روی سرور معلوم است (data.js جواب درست را ندارد) */
+          busy = true; b.classList.add('wait'); $('#olQMsg').textContent = 'در حال بررسی…'; $('#olQMsg').className = 'ol-msg';
+          secAsk('quiz', { id: q[2], choice: o[0] }).then(function (r) {
+            busy = false; b.classList.remove('wait');
+            if (!r.ok) { $('#olQMsg').textContent = secErr(r.error); $('#olQMsg').className = 'ol-msg no'; return; }
+            judge(r.correct === true, r.answer);
+          });
+          return;
+        }
+        judge(o[1], q[1][0]);
+      };
+      function judge(right, correctText) {
         picked.push(o[0]);
-        if (o[1]) {
+        if (right) {
           done = true; b.classList.add('ok'); qres[qi] = tries === 0;
           $('#olQMsg').textContent = 'آفرین! درست گفتی.' + (q[4] && q[2] ? ' ' + q[2] : ''); $('#olQMsg').className = 'ol-msg ok'; fb(true);
-          report({ stage: 'آزمون پایانی', questionId: q[4] ? q[3] : 'quiz:' + (order[qi] + 1), questionNum: qi + 1, questionText: q[0], studentAnswer: picked.join(' ← '), correctAnswer: q[1][0], isCorrect: tries === 0, attempts: tries + 1 });
+          report({ stage: 'آزمون پایانی', questionId: q[4] ? q[3] : secure ? q[2] : 'quiz:' + (order[qi] + 1), questionNum: qi + 1, questionText: q[0], studentAnswer: picked.join(' ← '), correctAnswer: correctText || o[0], isCorrect: tries === 0, attempts: tries + 1 });
           try { HC() && HC().answer(tries === 0); } catch (e) {}
           var nx = $('#olQNext'); nx.hidden = false; nx.focus();
         } else { tries++; b.classList.add('no'); $('#olQMsg').textContent = 'نه، دوباره فکر کن.'; $('#olQMsg').className = 'ol-msg no'; fb(false); }
-      };
+      }
     });
     $('#olQNext').onclick = function () { qi++; qShow(); var qt = $('#olQText'); if (qt) qt.focus({ preventScroll: true }); };
   }
