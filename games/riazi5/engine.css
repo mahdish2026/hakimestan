@@ -691,3 +691,49 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 .rz-read b { color: #6a1b9a; }
 .rz-modes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .rz-modes .ol-btn[aria-pressed="true"] { outline: 3px solid #ffb300; }
+/* ── پوستهٔ ریاضی: «تخته‌سبز و قاب چوبی» (مثل سرصفحهٔ مدرسهٔ ریاضی) تا برنامه‌ها و فیلم‌های ریاضی با مدرسهٔ علوم (آبی) فرق داشته باشند.
+   برای برنامه‌های riazi5-p*.html و فیلم‌های math-film-*.html (هر دو body[data-world="riazi5"]) ── */
+body[data-world="riazi5"] {
+  --b: #17614f; --b2: #1f7a63; --bl: #e4f2ec; --bg: #fbf8f1; --line: #e6dbc4; --line2: #d6c7a6; --surface-soft: #f6f2e7;
+  --mut: #5d6b63; --ink: #1f2d28; --shadow: 0 6px 22px rgba(80, 55, 20, .10); --primary: var(--b); --primary-soft: #e4f2ec;
+  --hw-d1: #0f3a30; --hw-d2: #17614f; --rz-wood: #9b6a3c; --rz-wood2: #6f4523; --rz-gold: #e0b04a;
+}
+html:has(> body[data-world="riazi5"]), html body[data-world="riazi5"] { background: var(--bg, #fbf8f1); }
+html[data-theme="night"]:has(> body[data-world="riazi5"]) { background: #0e1613; }
+body[data-world="riazi5"] .brand-badge, body[data-world="riazi5"] .bk-game { background: linear-gradient(135deg, #17614f, #c08a2c); }
+/* قاب چوبی دور فیلم (سایه است، نه حاشیه؛ پس اندازهٔ صحنه دست نمی‌خورد) */
+body[data-world="riazi5"] #olHolder { margin: 12px auto 16px; box-shadow: 0 0 0 3px #f1d9a6, 0 0 0 9px var(--rz-wood), 0 0 0 11px var(--rz-wood2), 0 14px 32px rgba(70, 45, 20, .32); }
+body[data-world="riazi5"] #olHolder.fs { box-shadow: none; margin: 0 auto; }
+body[data-world="riazi5"] .stage .hdr { background: linear-gradient(90deg, #17614f, #237f66); box-shadow: 0 2px 0 var(--rz-gold), 0 4px 14px rgba(15, 58, 48, .3); }
+body[data-world="riazi5"] .stage .hdr .ht { color: #134e40; }
+body[data-world="riazi5"] .stage .hdr .ht svg { stroke: #17614f; }
+body[data-world="riazi5"] .stage .ol-hk .hw .tn { color: #134e40; }
+body[data-world="riazi5"] .stage .title .t1 { color: #17614f; text-shadow: 0 4px 0 #d7ebe2; }
+body[data-world="riazi5"] .stage .chip { border-color: #e2d5b8; box-shadow: 0 4px 14px rgba(80, 55, 20, .08); }
+body[data-world="riazi5"] .stage .chip.blue, body[data-world="riazi5"] .stage .banner.blue { border-color: #8cc7ad; background: #eaf6f0; color: #145343; }
+body[data-world="riazi5"] .stage .banner .tag, body[data-world="riazi5"] .stage .step b, body[data-world="riazi5"] .stage .sum b, body[data-world="riazi5"] .stage .ol-id .iditem svg { background: #1f7a63; }
+body[data-world="riazi5"] .stage .banner b, body[data-world="riazi5"] .stage .panel .ph, body[data-world="riazi5"] .stage .ol-side .sh, body[data-world="riazi5"] .stage .ol-ly.big.tone-blue .bt { color: #17614f; }
+body[data-world="riazi5"] .stage .step { border-right-color: #d6c7a6; box-shadow: 0 4px 14px rgba(80, 55, 20, .1); }
+body[data-world="riazi5"] .stage .bubble { border-color: #1f7a63; }
+body[data-world="riazi5"] .stage svg .ink { stroke: #1f7a63; }
+body[data-world="riazi5"] .stage .ol-side .sh { border-bottom-color: #ebe2cf; }
+body[data-world="riazi5"] .stage .ol-side li { background: #faf6ec; border-right-color: #d6bf92; color: #3b3a2e; }
+body[data-world="riazi5"] .stage .ol-ly.big.tone-blue { background: linear-gradient(160deg, #eaf6f0, #fff); }
+body[data-world="riazi5"] .stage .ol-hk.think { border-color: #8cc7ad; background: linear-gradient(90deg, #eaf6f0, #fff); }
+body[data-world="riazi5"] .ol-cover { background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .94), rgba(246, 241, 227, .97) 60%, rgba(226, 239, 230, .98)); color: #1f2d28; }
+body[data-world="riazi5"] .ol-cover .cv-t { color: #17614f; }
+body[data-world="riazi5"] .ol-cover .cv-p { color: #5d6b63; }
+body[data-world="riazi5"] .ol-cover .cv-play { background: linear-gradient(135deg, #17614f, #c08a2c); box-shadow: 0 10px 26px rgba(23, 97, 79, .35), 0 0 0 6px rgba(224, 176, 74, .28); }
+body[data-world="riazi5"] .ol-cover .cv-res button { border-color: #d6c7a6; color: #17614f; }
+body[data-world="riazi5"] .hk-companion .hakim-panel { border-color: #d6c7a6; box-shadow: 0 10px 28px rgba(70, 45, 20, .2); }
+body[data-world="riazi5"] .hk-companion .hakim-bubble { background: #f6f2e7; border-color: #e2d5b8; }
+body[data-world="riazi5"] .hk-companion .hakim-name { color: #134e40; background: #e4f2ec; border-color: #b9dccb; }
+html[data-theme="night"] body[data-world="riazi5"] {
+  --b: #86d9b8; --b2: #1f7a63; --bl: #15302a; --bg: #0e1613; --surface: #15211d; --surface-soft: #1a2a25; --line: #2a3f38; --line2: #34514a;
+  --ink: #e7f1ec; --mut: #a9c2b8; --top-bg: rgba(14, 22, 19, .96); --primary: #86d9b8; --primary-soft: #15302a; --hw-d1: #08201a; --hw-d2: #12392f;
+}
+html[data-theme="night"] body[data-world="riazi5"] #olHolder { box-shadow: 0 0 0 3px #5a4120, 0 0 0 9px #6f4523, 0 0 0 11px #3d2611, 0 14px 32px rgba(0, 0, 0, .55); }
+html[data-theme="night"] body[data-world="riazi5"] #olHolder.fs { box-shadow: none; }
+html[data-theme="night"] body[data-world="riazi5"] .hk-companion .hakim-panel { background: #15211d; border-color: #34514a; }
+html[data-theme="night"] body[data-world="riazi5"] .hk-companion .hakim-bubble { background: #1a2a25; border-color: #34514a; }
+html[data-theme="night"] body[data-world="riazi5"] .hk-companion .hakim-name { color: #cdeee0; background: #1d3a32; border-color: #34514a; }
