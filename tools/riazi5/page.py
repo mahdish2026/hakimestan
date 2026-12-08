@@ -25,7 +25,7 @@ T = '''<!doctype html>
 <!-- hakim-core:end -->
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2b59c3">
+<meta name="theme-color" content="#17614f">
 <meta name="description" content="{desc}">
 <title>{title}</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
