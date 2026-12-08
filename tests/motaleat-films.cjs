@@ -1,0 +1,32 @@
+// Lesson films for social studies use the shared math-film player and must be fully wired.
+'use strict';
+const assert = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const exists = f => fs.existsSync(path.join(root, f));
+const sw = read('sw.js'), teacher = read('panels/teacher.html');
+const ctx = {self:{registration:{scope:'https://example.org/'},addEventListener(){}}, URL, Request, Response, console, setTimeout, clearTimeout, Map, caches:{}, fetch:async()=>new Response('')};
+vm.createContext(ctx);vm.runInContext(sw,ctx);
+for (const file of fs.readdirSync(path.join(root,'tools/motaleat-film')).filter(f=>f.endsWith('.json'))) {
+  const L = JSON.parse(read('tools/motaleat-film/'+file)), id=L.id, gid=L.gameId, page='games/'+gid+'.html';
+  assert.equal(gid,'motaleat-film-'+id); const html=read(page);
+  for(const x of ['riazi5/engine.css','math-film/engine.css','math-film/engine.js','hakim-companion.js','hakim-visit.js','../motaleat.html',`math-film/${id}/data.js`]) assert.ok(html.includes(x),x);
+  assert.ok(html.includes(`hakimistan.ir/${page}`));assert.ok(html.includes('آموزگار: مهدی شریفیان | دبستان حکمت، گنبدکاووس • سال تحصیلی ۱۴۰۵–۱۴۰۶'));
+  const data=read(`games/math-film/${id}/data.js`);const D=JSON.parse(data.slice(data.indexOf('MATHFILM.data(')+14,data.lastIndexOf(');')));
+  assert.deepEqual(D.scenes,L.scenes);assert.equal(D.subject,L.subject);assert.deepEqual(D.timeline.map(s=>s.id),L.scenes.map(s=>s.id));
+  assert.equal(L.scenes.filter(s=>!s.card).length,20);assert.ok(L.scenes[0].card && L.scenes.at(-1).card);assert.match(L.scenes.at(-1).beats.at(-1).s,/خسته نباشی! آموزگارت، مهدی شریفیان/);
+  assert.doesNotMatch(JSON.stringify(L),/آفرین|درست گفتی|پله‌پله|بازی بعد|آزمون بعد/);
+  for(const s of L.scenes){
+    assert.ok(exists(`games/math-film/${id}/a/${s.id}.mp3`));assert.ok(ctx.isPhase5Audio(new URL(`https://example.org/games/math-film/${id}/a/${s.id}.mp3`)));
+    assert.ok(s.beats.some(b=>b.s)); if(!s.card){assert.ok(s.img&&exists(`games/math-film/${id}/img/${s.img}.jpg`));const pi=s.beats.findIndex(b=>b.pause);assert.ok(pi>0&&s.beats.slice(pi+1).some(b=>b.s&&(b.b||b.a)));}
+  }
+  for(const f of [page,`games/math-film/${id}/data.js`,'js/motaleat-film-shelf.js']) assert.ok(sw.includes(`'./${f}'`));
+  for(const f of fs.readdirSync(path.join(root,`games/math-film/${id}/img`)))assert.ok(sw.includes(`'./games/math-film/${id}/img/${f}'`));
+  assert.ok(read('sitemap.xml').includes(`https://hakimistan.ir/${page}`));
+  for(const x of [`'${gid}':'`,`<option value="${gid}">`,`'${page}':'`])assert.ok(teacher.includes(x),x);
+  for(const f of ['js/hakim-family.js','masir-yadgiri.html'])for(const x of [gid,`film: '${id}'`,"'hakim.mathfilm.v1'"])assert.ok(read(f).includes(x),f+' '+x);
+  assert.ok(read('masir-yadgiri.html').includes(`href: '${page}' }`));
+  for(const f of ['motaleat.html','videos.html','judges.html','README.md'])assert.ok(read(f).includes(page),f);
+  assert.ok(read('motaleat.html').includes(`data-film="${id}" data-total="20"`));assert.ok(read('AGENTS.md').includes(`\`${id}\``));
+}
+console.log('PASS: social lesson film source, player, questions, narration, crops and all site wiring');
