@@ -111,7 +111,7 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   assert(gameFilterValues.includes('math-decimals'), '#fGame must include math-decimals');
   assert(gameFilterValues.includes('math-geometry'), '#fGame must include math-geometry');
   assert(teacher.includes('formatSurveyGame'), 'panels/teacher.html must format survey game names via formatSurveyGame');
-  for (const key of ['math-decimals', 'math-geometry', 'math-time-mission', 'hakim-cards', 'hakim-treasure', 'jadval-hekmat', 'lab2d', 'farsi5-vocab']) {
+  for (const key of ['riazi5-p86', 'riazi5-p88', 'riazi5-p90', 'math-decimals', 'math-geometry', 'math-time-mission', 'hakim-cards', 'hakim-treasure', 'jadval-hekmat', 'lab2d', 'farsi5-vocab']) {
     assert(teacher.includes(`'${key}':`), `GAME_NAMES in panels/teacher.html must map ${key}`);
   }
 }
@@ -123,10 +123,13 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   const oloomLessons = htmlFiles.filter((f) => /^games\/oloom5-d\d\d\.html$/.test(f)).length;
   assert.ok(oloomLessons >= 1 && oloomLessons <= 12, 'science-school lesson pages');
   // برنامه‌های تک‌درسی درایو (ریاضی، مطالعات و…) فقط در درایو هستند، نه در سایت
-  assert.ok(!htmlFiles.some((f) => /^games\/(riazi5-p\d+|motaleat5-d\d\d)\.html$/.test(f)), 'Drive-only solo lessons must not be on the site');
+  assert.ok(!htmlFiles.some((f) => /^games\/motaleat5-d\d\d\.html$/.test(f)), 'Drive-only solo lessons must not be on the site');
+  // برنامه‌های تمرین ریاضی ص ۸۶ تا ۹۲ (games/riazi5-pNN.html) — به خواست صاحب پروژه در سایت و کاملاً وصل
+  const mathPrograms = htmlFiles.filter((f) => /^games\/riazi5-p\d+\.html$/.test(f));
+  assert.equal(mathPrograms.join(), 'games/riazi5-p86.html,games/riazi5-p88.html,games/riazi5-p90.html', 'math practice programs on the site');
   // فیلم‌های حل تمرین ریاضی در سایت (games/math-film-*.html) — به خواست صاحب پروژه، جدا از برنامه‌های درایوی
   const mathFilms = htmlFiles.filter((f) => /^games\/math-film-[a-z0-9-]+\.html$/.test(f)).length;
-  assert.equal(htmlFiles.length, 61 + oloomLessons + mathFilms, 'expected 60 tracked HTML files + oloom.html + science lessons (incl. panels/codes.html, privacy.html, motaleat.html, farsi.html, mahalle-hamdeli.html, shahr-ghesseha.html and the four tiny lab2d-apps redirect pages)');
+  assert.equal(htmlFiles.length, 61 + oloomLessons + mathFilms + mathPrograms.length, 'expected 60 tracked HTML files + oloom.html + science lessons (incl. panels/codes.html, privacy.html, motaleat.html, farsi.html, mahalle-hamdeli.html, shahr-ghesseha.html and the four tiny lab2d-apps redirect pages)');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;

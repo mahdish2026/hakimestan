@@ -721,6 +721,9 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
     { id: 'math-fasl2', title: 'کسرستان (فصل دوم ریاضی)', cat: 'ریاضی پنجم', icon: '🍕', href: 'games/math-fasl2.html', prefix: 'hakim_fasl2_' },
     { id: 'math-nesbat', title: 'نسبتستان (نسبت، تناسب و درصد)', cat: 'ریاضی پنجم', icon: '⚖️', href: 'games/math-nesbat.html', keys: ['hakimestan_nesbat_v2', 'hakimestan_nesbat_v1'] },
     { id: 'math-film-darsad', title: 'فیلم حل تمرین ریاضی: درصد (صفحه‌های ۹۳ تا ۹۷)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-darsad.html', keys: ['hakim.mathfilm.v1'], film: 'darsad' },
+    { id: 'riazi5-p86', title: 'برنامهٔ ریاضی: نسبت‌های مساوی (صفحه‌های ۸۶ و ۸۷)', cat: 'ریاضی پنجم', icon: '➗', href: 'games/riazi5-p86.html', keys: ['hakim.riazi5.v1'], program: 86 },
+    { id: 'riazi5-p88', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۸۸ تا ۹۰)', cat: 'ریاضی پنجم', icon: '🥛', href: 'games/riazi5-p88.html', keys: ['hakim.riazi5.v1'], program: 88 },
+    { id: 'riazi5-p90', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۹۰ تا ۹۲)', cat: 'ریاضی پنجم', icon: '🧩', href: 'games/riazi5-p90.html', keys: ['hakim.riazi5.v1'], program: 90 },
     { id: 'math-geometry', title: 'نقشستان (تقارن و چندضلعی‌ها)', cat: 'ریاضی پنجم', icon: '📐', href: 'games/math-geometry.html', prefix: 'hakim.geometry.v1.' },
     { id: 'math-decimals', title: 'ممیزستان (عددهای اعشاری)', cat: 'ریاضی پنجم', icon: '🔢', href: 'games/math-decimals.html', prefix: 'hakim.decimals.v1.' },
     { id: 'math-measurement', title: 'پیمانه‌ستان (مساحت، حجم و گنجایش)', cat: 'ریاضی پنجم', icon: '📏', href: 'games/math-measurement.html', keys: ['hakim.measurement.v1'] },
@@ -807,6 +810,9 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
       scienceTopic: 'درس ۴ «برگی از تاریخ زمین» (لایه‌های رسوبی و فسیل) و درس ۵ «حرکت بدن» (ماهیچه، اسکلت، مفصل و مغز و عصب)',
       links: [
         { label: '⚖️ نسبتستان', href: 'games/math-nesbat.html' },
+        { label: '➗ برنامهٔ ریاضی: نسبت‌های مساوی (ص ۸۶–۸۷)', href: 'games/riazi5-p86.html' },
+        { label: '🥛 برنامهٔ ریاضی: تناسب (ص ۸۸–۹۰)', href: 'games/riazi5-p88.html' },
+        { label: '🧩 برنامهٔ ریاضی: تناسب (ص ۹۰–۹۲)', href: 'games/riazi5-p90.html' },
         { label: '🎬 فیلم حل تمرین: درصد', href: 'games/math-film-darsad.html' },
         { label: '🧭 ایران‌گرد کوچک', href: 'games/iran-geography.html' },
         { label: '🦕 علوم ۴: برگی از تاریخ زمین', href: 'games/oloom5-d04.html' },
@@ -925,6 +931,10 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
         const o = JSON.parse(localStorage.getItem(g.keys[0]) || 'null'), r = o && o.lessons && o.lessons[g.lesson];
         return !!(r && (r.pct > 0 || (r.seen && Object.keys(r.seen).length) || r.quiz));
       }
+      if (g.program) { /* برنامهٔ تمرین ریاضی: hakim.riazi5.v1 ← lessons[صفحهٔ آغاز] */
+        const po = JSON.parse(localStorage.getItem(g.keys[0]) || 'null'), pr = po && po.lessons && po.lessons[g.program];
+        return !!(pr && (pr.pct > 0 || (pr.seen && Object.keys(pr.seen).length) || pr.quiz));
+      }
       if (g.film) { /* فیلم حل تمرین ریاضی: hakim.mathfilm.v1 ← [نام فیلم] */
         const f = JSON.parse(localStorage.getItem(g.keys[0]) || 'null'), fr = f && f[g.film];
         return !!(fr && fr.seen && Object.keys(fr.seen).length);
@@ -949,7 +959,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
     const stats = gameStats();
     const stamped = GAMES.map((g) => ({ ...g, st: stats[g.id] || null, active: isGameVisited(g) || !!stats[g.id] }));
     const activeCount = stamped.filter((g) => g.active).length;
-    const mathCount = stamped.filter((g) => g.cat === 'ریاضی پنجم' && !g.film && g.active).length;
+    const mathCount = stamped.filter((g) => g.cat === 'ریاضی پنجم' && !g.film && !g.program && g.active).length;
     const monthsDone = Object.values(state.checkedMonths).filter(Boolean).length;
 
     const badges = [
@@ -1248,7 +1258,7 @@ html[data-theme="night"] .pp-rings, html[data-theme="night"] .md { color: var(--
 
     $('kpiRow').innerHTML = [
       kpi('🛂', prog.activeCount, GAMES.length, 'مهر بازی‌های ثبت‌شده در گذرنامه', '#1e3a8a'),
-      kpi('🧮', prog.mathCount, GAMES.filter((g) => g.cat === 'ریاضی پنجم' && !g.film).length, 'بازی‌های فتح‌شدهٔ مدرسهٔ ریاضی', '#0f766e'),
+      kpi('🧮', prog.mathCount, GAMES.filter((g) => g.cat === 'ریاضی پنجم' && !g.film && !g.program).length, 'بازی‌های فتح‌شدهٔ مدرسهٔ ریاضی', '#0f766e'),
       kpi('🔬', prog.stamped.filter((g) => g.lesson && g.active).length, GAMES.filter((g) => g.lesson).length, 'درس‌های شروع‌شدهٔ مدرسهٔ علوم', '#7e22ce'),
       kpi('🗓️', prog.monthsDone, 8, 'ماه‌های تکمیل‌شدهٔ تقویم تحصیلی', '#b45309'),
       kpi('🏅', unlockedBadges, prog.badges.length, 'نشان افتخار کلان حکیمستان', '#be185d')
