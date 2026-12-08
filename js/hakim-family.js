@@ -14,6 +14,7 @@
     { id: 'math-olgoha', title: 'الگوستان (الگوهای عددی و هندسی)', cat: 'ریاضی پنجم', icon: '🔷', href: 'games/math-olgoha.html', keys: ['hakimestan_olgo_v1'] },
     { id: 'math-fasl2', title: 'کسرستان (فصل دوم ریاضی)', cat: 'ریاضی پنجم', icon: '🍕', href: 'games/math-fasl2.html', prefix: 'hakim_fasl2_' },
     { id: 'math-nesbat', title: 'نسبتستان (نسبت، تناسب و درصد)', cat: 'ریاضی پنجم', icon: '⚖️', href: 'games/math-nesbat.html', keys: ['hakimestan_nesbat_v2', 'hakimestan_nesbat_v1'] },
+    { id: 'math-film-darsad', title: 'فیلم حل تمرین ریاضی: درصد (صفحه‌های ۹۳ تا ۹۷)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-darsad.html', keys: ['hakim.mathfilm.v1'], film: 'darsad' },
     { id: 'math-geometry', title: 'نقشستان (تقارن و چندضلعی‌ها)', cat: 'ریاضی پنجم', icon: '📐', href: 'games/math-geometry.html', prefix: 'hakim.geometry.v1.' },
     { id: 'math-decimals', title: 'ممیزستان (عددهای اعشاری)', cat: 'ریاضی پنجم', icon: '🔢', href: 'games/math-decimals.html', prefix: 'hakim.decimals.v1.' },
     { id: 'math-measurement', title: 'پیمانه‌ستان (مساحت، حجم و گنجایش)', cat: 'ریاضی پنجم', icon: '📏', href: 'games/math-measurement.html', keys: ['hakim.measurement.v1'] },
@@ -81,6 +82,10 @@
       if (g.lesson) { /* درس‌های مدرسهٔ علوم همه در یک کلید؛ هر درس جداگانه در lessons[n] */
         var o = JSON.parse(s.getItem(g.keys[0]) || 'null'), r = o && o.lessons && o.lessons[g.lesson];
         return !!(r && (r.pct > 0 || (r.seen && Object.keys(r.seen).length) || r.quiz));
+      }
+      if (g.film) { /* فیلم‌های حل تمرین ریاضی همه در hakim.mathfilm.v1؛ هر فیلم جداگانه زیر نام خودش */
+        var f = JSON.parse(s.getItem(g.keys[0]) || 'null'), fr = f && f[g.film];
+        return !!(fr && fr.seen && Object.keys(fr.seen).length);
       }
       if (g.keys) for (var i = 0; i < g.keys.length; i++) if (s.getItem(g.keys[i]) != null) return true;
       if (g.prefix) for (var j = 0; j < s.length; j++) { var k = s.key(j); if (k && k.indexOf(g.prefix) === 0) return true; }
