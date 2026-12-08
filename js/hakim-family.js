@@ -21,6 +21,7 @@
     { id: 'math-film-markazi', title: 'فیلم حل تمرین ریاضی: تقارن مرکزی (صفحه‌های ۱۱۰ تا ۱۱۲)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-markazi.html', keys: ['hakim.mathfilm.v1'], film: 'markazi' },
     { id: 'math-film-zavieh', title: 'فیلم حل تمرین ریاضی: زاویه و نیمساز (صفحه‌های ۱۱۳ تا ۱۱۷)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-zavieh.html', keys: ['hakim.mathfilm.v1'], film: 'zavieh' },
     { id: 'math-film-chandzeli', title: 'فیلم حل تمرین ریاضی: چندضلعی‌ها و مجموع زاویه‌های آنها (صفحه‌های ۱۱۸ تا ۱۲۳)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-chandzeli.html', keys: ['hakim.mathfilm.v1'], film: 'chandzeli' },
+    { id: 'math-film-morur4', title: 'فیلم حل تمرین ریاضی: مرور فصل ۴ (صفحه‌های ۱۲۴ تا ۱۲۸)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-morur4.html', keys: ['hakim.mathfilm.v1'], film: 'morur4' },
     { id: 'riazi5-p86', title: 'برنامهٔ ریاضی: نسبت‌های مساوی (صفحه‌های ۸۶ و ۸۷)', cat: 'ریاضی پنجم', icon: '➗', href: 'games/riazi5-p86.html', keys: ['hakim.riazi5.v1'], program: 86 },
     { id: 'riazi5-p88', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۸۸ تا ۹۰)', cat: 'ریاضی پنجم', icon: '🥛', href: 'games/riazi5-p88.html', keys: ['hakim.riazi5.v1'], program: 88 },
     { id: 'riazi5-p90', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۹۰ تا ۹۲)', cat: 'ریاضی پنجم', icon: '🧩', href: 'games/riazi5-p90.html', keys: ['hakim.riazi5.v1'], program: 90 },
