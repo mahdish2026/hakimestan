@@ -24,6 +24,7 @@
     { id: 'math-film-morur4', title: 'فیلم حل تمرین ریاضی: مرور فصل ۴ (صفحه‌های ۱۲۴ تا ۱۲۸)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-morur4.html', keys: ['hakim.mathfilm.v1'], film: 'morur4' },
     { id: 'math-film-ashari', title: 'فیلم حل تمرین ریاضی: عددهای اعشاری (صفحه‌های ۱۳۰ تا ۱۳۸)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-ashari.html', keys: ['hakim.mathfilm.v1'], film: 'ashari' },
     { id: 'math-film-jamashari', title: 'فیلم حل تمرین ریاضی: جمع عددهای اعشاری (صفحه‌های ۱۳۹ تا ۱۴۲)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-jamashari.html', keys: ['hakim.mathfilm.v1'], film: 'jamashari' },
+    { id: 'math-film-tafriq', title: 'فیلم حل تمرین ریاضی: تفریق عددهای اعشاری (صفحه‌های ۱۴۳ تا ۱۴۶)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-tafriq.html', keys: ['hakim.mathfilm.v1'], film: 'tafriq' },
     { id: 'riazi5-p86', title: 'برنامهٔ ریاضی: نسبت‌های مساوی (صفحه‌های ۸۶ و ۸۷)', cat: 'ریاضی پنجم', icon: '➗', href: 'games/riazi5-p86.html', keys: ['hakim.riazi5.v1'], program: 86 },
     { id: 'riazi5-p88', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۸۸ تا ۹۰)', cat: 'ریاضی پنجم', icon: '🥛', href: 'games/riazi5-p88.html', keys: ['hakim.riazi5.v1'], program: 88 },
     { id: 'riazi5-p90', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۹۰ تا ۹۲)', cat: 'ریاضی پنجم', icon: '🧩', href: 'games/riazi5-p90.html', keys: ['hakim.riazi5.v1'], program: 90 },
