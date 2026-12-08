@@ -10,10 +10,12 @@
 <!-- hakim-core:end -->
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#2b59c3">
 <meta name="description" content="{{DESC}}">
 <title>{{TITLE}}</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="riazi5/engine.css">
+<link rel="stylesheet" href="../css/hakim-worlds.css">
 <link rel="stylesheet" href="math-film/engine.css">
 <!-- hakim-meta:start -->
 <link rel="canonical" href="https://hakimistan.ir/games/math-film-{{ID}}.html">
@@ -33,47 +35,49 @@
 <meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <!-- hakim-meta:end -->
 </head>
-<body data-film="{{ID}}">
+<body data-world="riazi5" data-film="{{ID}}">
 <a class="skip-link" href="#main">پرش به فیلم</a>
 
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../math-learning.html">
-      <span class="brand-badge" aria-hidden="true">🎬</span>
+      <span class="brand-badge" aria-hidden="true">➗</span>
       <span class="brand-text">
-        <h1>فیلم حل تمرین: {{LESSON}}</h1>
-        <small>ریاضی پنجم، {{PAGES}} — {{CHAPTER}} — آموزگار: مهدی شریفیان</small>
+        <h1>فیلم حل تمرین: {{LESSON}} — {{PAGES}}</h1>
+        <small>ریاضی پنجم، {{CHAPTER}} — آموزگار: مهدی شریفیان</small>
       </span>
     </a>
-    <nav class="top-nav" aria-label="ناوبری">
+    <nav class="top-nav" aria-label="ناوبری فیلم">
       <a class="top-link" href="../math-learning.html">← مدرسهٔ ریاضی</a>
-      <a class="top-link" href="../index.html" title="بازگشت به لابی حکیمستان">🏠 لابی</a>
+      <a class="top-link top-lobby" href="../index.html" title="بازگشت به لابی حکیمستان">🏠 لابی</a>
       <button type="button" id="helpBtn" aria-label="راهنمای فیلم">؟ راهنما</button>
     </nav>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
-  <noscript><p style="padding:20px">برای دیدن فیلم، جاوااسکریپت مرورگر را روشن کنید.</p></noscript>
+  <noscript><p class="ol-card">برای دیدن فیلم، جاوااسکریپت مرورگر را روشن کنید.</p></noscript>
 </main>
 
 <footer class="site-footer">دبستان حکمت، گنبدکاووس — آموزگار: مهدی شریفیان — سال تحصیلی ۱۴۰۵–۱۴۰۶</footer>
 
-<dialog id="helpDialog" aria-labelledby="helpDialogTitle" style="max-width:520px;border:0;border-radius:18px;padding:18px 20px;line-height:1.9">
-  <h2 id="helpDialogTitle" style="margin:0 0 8px;font-size:1.15rem">راهنمای فیلم</h2>
-  <p><b>🎬 فیلم:</b> همهٔ پرسش‌های {{PAGES}} کتاب، به ترتیب کتاب، قدم‌به‌قدم روی تخته حل می‌شوند.</p>
-  <p><b>🤔 فکر کن:</b> بعد از خواندن هر پرسش، فیلم می‌ایستد. اول خودت فکر کن و جوابت را در دفترت بنویس، بعد «ادامه» را بزن و راه‌حل را با جواب خودت مقایسه کن.</p>
-  <p><b>⏮ ⏭:</b> پرسش بعدی و قبلی. از «فهرست پرسش‌ها» هم می‌توانی هر پرسشی را دوباره ببینی. روی تصویر پرسش بزنی، بزرگ می‌شود.</p>
-  <p><b>سرعت و زیرنویس:</b> دکمهٔ «۱×» سرعت گفتار را کم و زیاد می‌کند؛ «زیرنویس» متن گفته‌ها را نشان می‌دهد یا پنهان می‌کند.</p>
-  <form method="dialog" style="text-align:center"><button style="font:inherit;font-weight:800;padding:8px 22px;border-radius:12px;border:0;background:#0f766e;color:#fff;cursor:pointer">فهمیدم</button></form>
+<dialog id="helpDialog" aria-labelledby="helpDialogTitle">
+  <div class="dlg-head">
+    <h2 id="helpDialogTitle">راهنمای فیلم</h2>
+    <button type="button" id="closeHelpBtn" aria-label="بستن راهنما">✕</button>
+  </div>
+  <p><b>🎬 فیلم حل تمرین:</b> همهٔ پرسش‌های {{PAGES}} کتاب، به ترتیب کتاب، قدم‌به‌قدم روی تابلو حل می‌شوند.</p>
+  <p><b>🤔 فکر کن:</b> بعد از خواندن هر پرسش، فیلم صبر می‌کند. اول خودت فکر کن و جوابت را در دفترت بنویس، بعد «ادامه» را بزن و راه‌حل را با جواب خودت مقایسه کن. اگر دکمهٔ «سر هر پرسش صبر کن» را خاموش کنی، فیلم پنج ثانیه صبر می‌کند و خودش ادامه می‌دهد.</p>
+  <p><b>→ ←:</b> بخش قبل و بعد. از فهرست بخش‌ها (زیر فیلم) هر پرسشی را دوباره ببین. روی تصویر کوچک پرسش کتاب بزنی، بزرگ می‌شود.</p>
+  <p><b>⌨ میان‌بُرها:</b> «فاصله» پخش و توقف · «←» و «→» پنج ثانیه جلو و عقب · «F» تمام‌صفحه. دکمهٔ <b>⏱ سرعت</b> فیلم را آهسته‌تر یا تندتر می‌کند و فیلم از همان جایی که ماندی ادامه پیدا می‌کند.</p>
+  <p><b>🎨 پوسته:</b> با دکمهٔ ☀️/📜/🌙 بالای صفحه، پوستهٔ روشن، کاغذی یا شب را انتخاب کن.</p>
 </dialog>
 
 <script src="../hakim-core.js"></script>
 <script src="../js/hakim-companion.js"></script>
 <script src="math-film/engine.js"></script>
 <script src="math-film/{{ID}}/data.js"></script>
-<script>/* دیدن فیلم با HakimCompanion.reportStage به پنل معلم می‌رود */ MATHFILM.start({ gameId: '{{GAMEID}}' });
-(function () { var d = document.getElementById('helpDialog'), b = document.getElementById('helpBtn'); if (d && b) b.addEventListener('click', function () { if (d.showModal) d.showModal(); }); })();</script>
+<script>/* دیدن فیلم با HakimCompanion.reportStage به پنل معلم می‌رود */ MATHFILM.start({ gameId: '{{GAMEID}}' });</script>
 <script src="../js/hakim-visit.js" defer></script>
 <!-- hakim-core:start -->
 <script src="../js/hakim-security.js" defer></script>

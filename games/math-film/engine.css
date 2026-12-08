@@ -1,138 +1,53 @@
-/* math-film/engine.css — فیلم‌های حل تمرین ریاضی پنجم (حکیمستان) */
-@font-face { font-family: Vazirmatn; src: url(../../assets/fonts/vazirmatn-100-900.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
-:root { --bg: #f1f5f9; --ink: #1e293b; --mut: #5b6b82; --line: #dbe3ee; --surface: #fff; --b: #0f766e; --bl: #e6f6f4; --y: #f59f00;
-  --board: #1d3b2f; --chalk: #f8fafc; --ans: #ffe066; --shadow: 0 6px 22px rgba(15, 23, 42, .12); }
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
-body { min-height: 100vh; display: flex; flex-direction: column; }
-main { flex: 1; outline: none; }
-.skip-link { position: absolute; right: 8px; top: -60px; background: var(--b); color: #fff; padding: 8px 14px; border-radius: 10px; z-index: 100; }
-.skip-link:focus { top: 8px; }
+/* math-film/engine.css — فیلم‌های حل تمرین ریاضی پنجم (حکیمستان)
+   پوسته، نوار بالا، پردهٔ شروع، صحنهٔ ۱۲۸۰×۷۲۰، دکمه‌ها و فهرست بخش‌ها از riazi5/engine.css می‌آیند
+   (همان ظاهر برنامه‌های ریاضی صفحه‌های ۸۶ تا ۹۲)؛ این‌جا فقط درونِ صحنهٔ حل تمرین: تابلو، شکل‌ها، کارت پایان و بزرگ‌نمایی پرسش. */
 
-.topbar { background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
-.topbar-inner { max-width: 1280px; margin: 0 auto; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
-.brand-badge { flex: none; width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, #0f766e, #2b59c3); color: #fff; display: grid; place-items: center; font-size: 1.3rem; box-shadow: var(--shadow); }
-.brand-text h1 { margin: 0; font-size: 1.05rem; line-height: 1.35; font-weight: 900; }
-.brand-text small { display: block; color: var(--mut); font-size: .78rem; line-height: 1.4; }
-.top-nav { display: flex; gap: 6px; flex-wrap: wrap; }
-.top-nav button, .top-link { min-height: 40px; padding: 6px 11px; font: inherit; font-size: .85rem; font-weight: 800; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--b); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
-.top-nav button:hover, .top-link:hover { background: var(--bl); }
-.site-footer { text-align: center; color: var(--mut); font-size: .82rem; padding: 16px 16px 90px; }
+/* تابلوی حل (سفید، مثل تابلوی برنامه‌ها) */
+.stage .mf-mp { position: absolute; }
+.stage .mf-bd { position: absolute; inset: 0; margin: 0; list-style: none; padding: 22px 30px; overflow: hidden; font-size: 27px; scroll-behavior: auto; }
+.stage .mf-bd.under { top: 222px; padding-top: 8px; }
+.stage .mf-bd li { line-height: 1.75; font-weight: 700; color: #1f2a44; padding: 3px 14px; border-radius: 14px; margin-bottom: 5px; background: #f5f8ff; border-right: 6px solid #9db7ea; }
+.stage .mf-bd li.ans { background: #e8f7ee; color: #17804a; font-weight: 900; border-right-color: #34a36a; }
+.stage .mf-bd li.fresh { animation: mfWrite .7s ease both; }
+.stage .mf-chk { display: inline-block; margin-left: 8px; color: #1f9d55; }
+.stage .mf-band { position: absolute; top: 16px; left: 20px; right: 20px; height: 198px; display: grid; place-items: center; background: #f6f9ff; border: 2px solid #dbe7f8; border-radius: 18px; padding: 6px 10px; overflow: hidden; }
+.stage .mf-band svg, .stage .mf-sfig svg { width: 100%; height: 100%; display: block; font-family: Vazirmatn, Tahoma, sans-serif; }
 
-/* چیدمان */
-.mf-wrap { max-width: 1280px; margin: 14px auto; padding: 0 12px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
-@media (max-width: 980px) { .mf-wrap { grid-template-columns: 1fr; } }
-.mf-player { background: #0b1324; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
-.mf-player:fullscreen { border-radius: 0; display: flex; flex-direction: column; }
-.mf-player:fullscreen .mf-stage { flex: 1; aspect-ratio: auto; }
+/* ستون کنار: شکل چهارگوش یا تصویر کوچک پرسش کتاب، و پرسش‌های «فکر کن» */
+.stage .mf-side { display: flex; flex-direction: column; padding-bottom: 142px; }
+.stage .mf-side .sh { flex: none; }
+.stage .mf-side ul { flex: 1; min-height: 0; }
+.stage .mf-side.nopts ul { display: none; }
+.stage .mf-side li { font-size: 20px; }
+.stage .mf-sv { flex: none; }
+.stage .mf-sv:empty { display: none; }
+.stage .mf-thumb { display: block; max-width: 100%; max-height: 170px; margin: 0 auto 10px; object-fit: contain; border: 5px solid #fff; border-radius: 14px; box-shadow: 0 8px 20px rgba(20, 50, 110, .22); cursor: zoom-in; background: #fff; }
+.stage .mf-sfig { height: 318px; background: #f6f9ff; border: 2px solid #dbe7f8; border-radius: 18px; padding: 8px; display: grid; place-items: center; overflow: hidden; }
+.stage .mf-fig .mf-hl, .stage .mf-hl { animation: mfPulse .8s ease-in-out infinite alternate; }
 
-/* صحنه */
-.mf-stage { position: relative; aspect-ratio: 16 / 9; min-height: 340px; background: linear-gradient(160deg, #fdf8ee, #eef6ff); overflow: hidden; }
-@media (max-width: 640px) { .mf-stage { aspect-ratio: auto; min-height: 560px; } }
-.mf-teacher { position: absolute; top: 10px; left: 12px; z-index: 6; background: rgba(15, 118, 110, .92); color: #fff; font-weight: 800; font-size: clamp(.72rem, 1.4vw, .92rem); padding: 5px 12px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
-.mf-cap { position: absolute; bottom: 10px; right: 50%; transform: translateX(50%); width: min(92%, 980px); z-index: 5; background: rgba(15, 23, 42, .82); color: #fff; font-size: clamp(.85rem, 1.8vw, 1.12rem); line-height: 1.8; padding: 6px 14px; border-radius: 12px; text-align: center; }
-.mf-cap[hidden] { display: none; }
+/* کارت پایان: آنچه با هم یاد گرفتیم */
+.stage .mf-end { position: absolute; inset: 0; padding: 22px 30px; display: flex; flex-direction: column; background: linear-gradient(160deg, #e9f8ef, #fff); }
+.stage .mf-end h3 { margin: 0 0 12px; font-size: 32px; font-weight: 900; color: #17804a; }
+.stage .mf-end ol { margin: 0; padding: 0 34px 0 0; font-size: 25px; line-height: 1.85; font-weight: 700; color: #1f2a44; overflow: hidden; flex: 1; min-height: 0; }
+.stage .mf-in { animation: mfIn .55s ease both; }
 
-/* کارت شروع و پایان */
-.mf-card { position: absolute; inset: 0; display: grid; place-items: center; padding: 30px; background: radial-gradient(circle at 70% 20%, #d3f9d8, transparent 50%), radial-gradient(circle at 20% 80%, #d0ebff, transparent 50%), #fffdf6; }
-.mf-card[hidden], .mf-q[hidden], .mf-solve[hidden] { display: none; }
-.mf-card-in { text-align: center; max-width: 760px; animation: mfIn .6s ease both; }
-.mf-card-k { display: inline-block; background: #0f766e; color: #fff; font-weight: 800; padding: 6px 16px; border-radius: 999px; font-size: clamp(.8rem, 1.6vw, 1rem); }
-.mf-card h2 { font-size: clamp(1.8rem, 5vw, 3.4rem); margin: 14px 0 6px; color: #c2255c; font-weight: 900; }
-.mf-card p { margin: 6px 0; font-size: clamp(.95rem, 2vw, 1.3rem); font-weight: 700; }
-.mf-card-ch { color: var(--mut); }
-.mf-card-t { color: #0f766e; font-weight: 900 !important; margin-top: 18px !important; }
-.mf-card-s { color: var(--mut); font-size: clamp(.8rem, 1.5vw, 1rem) !important; }
-.mf-card-end ol { text-align: right; font-size: clamp(.95rem, 2vw, 1.25rem); line-height: 2.2; background: #fff; border-radius: 16px; padding: 14px 40px 14px 20px; box-shadow: var(--shadow); }
-.mf-card-end h2 { color: #0f766e; }
-
-/* کارت پرسش (برش کتاب) */
-.mf-q { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 46px 24px 70px; }
-.mf-tag { background: #fff; border: 2px solid #f59f00; color: #9c3d00; font-weight: 900; padding: 6px 16px; border-radius: 999px; font-size: clamp(.9rem, 2vw, 1.2rem); box-shadow: var(--shadow); }
-.mf-qimg { max-width: 100%; max-height: 100%; min-height: 0; flex: 0 1 auto; object-fit: contain; background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 8px; cursor: zoom-in; animation: mfIn .5s ease both; }
-
-/* تخته و شکل */
-.mf-solve { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; padding: 46px 12px 64px; }
-.mf-solve.nofig { grid-template-columns: 1fr; }
-@media (max-width: 640px) { .mf-solve { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr); } }
-.mf-board { background: var(--board); border: 8px solid #8d6e4a; border-radius: 14px; color: var(--chalk); display: flex; flex-direction: column; min-height: 0; box-shadow: inset 0 0 40px rgba(0, 0, 0, .35); }
-.mf-bhead { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px dashed rgba(255, 255, 255, .25); }
-.mf-thumb { height: 44px; max-width: 40%; object-fit: cover; object-position: right top; border-radius: 6px; background: #fff; cursor: zoom-in; flex: none; }
-.mf-thumb[hidden] { display: none; }
-.mf-btitle { font-weight: 800; color: #b2f2bb; font-size: clamp(.8rem, 1.6vw, 1rem); }
-.mf-lines { list-style: none; margin: 0; padding: 8px 14px 12px; overflow-y: auto; flex: 1; min-height: 0; scroll-behavior: smooth; }
-.mf-lines li { font-size: clamp(.95rem, 2.1vw, 1.4rem); line-height: 1.9; padding: 3px 0; font-weight: 600; }
-.mf-lines li.ans { color: var(--ans); font-weight: 900; }
-.mf-lines li.fresh { animation: mfWrite .7s ease both; }
-.mf-chk { display: inline-block; margin-left: 6px; color: #69db7c; }
-.mf-fig { background: #fff; border-radius: 14px; display: grid; place-items: center; padding: 10px; min-height: 0; box-shadow: var(--shadow); overflow: hidden; }
-.mf-fig[hidden] { display: none; }
-.mf-fig svg { width: 100%; height: 100%; max-height: 100%; font-family: Vazirmatn, Tahoma, sans-serif; }
-.mf-fig .mf-hl { animation: mfPulse .8s ease-in-out infinite alternate; }
-
-/* ریاضی */
+/* ریاضی روی تابلو: عبارت چپ‌به‌راست، کسر روی هم */
 .mf-m { display: inline-flex; align-items: center; gap: .28em; unicode-bidi: isolate; direction: ltr; white-space: nowrap; flex-wrap: wrap; vertical-align: middle; }
 .mf-fr { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; vertical-align: middle; font-size: .9em; margin: 0 .08em; }
 .mf-fr > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .18em; }
 .mf-fr > span:last-child { padding: 0 .18em; }
-.mf-op { font-weight: 900; color: #a5d8ff; }
-.ans .mf-op { color: #ffd8a8; }
+.mf-op { font-weight: 900; color: #2b59c3; }
+.ans .mf-op { color: #c2410c; }
 .mf-pc { white-space: nowrap; }
+.mf-un { font-style: normal; font-weight: 800; color: #e03131; }
 
-/* مکث «فکر کن» */
-.mf-think { position: absolute; inset: 0; z-index: 8; background: rgba(15, 23, 42, .55); display: grid; place-items: center; padding: 16px; }
-.mf-think[hidden] { display: none; }
-.mf-think-box { background: #fff; border-radius: 20px; padding: 18px 22px; max-width: 560px; width: 100%; text-align: center; box-shadow: 0 12px 40px rgba(0, 0, 0, .3); animation: mfIn .35s ease both; }
-.mf-think-ico { font-size: 2.6rem; line-height: 1; }
-.mf-think-box b { display: block; font-size: 1.4rem; color: #c2255c; margin: 4px 0; }
-.mf-think-q { font-size: clamp(1rem, 2.2vw, 1.25rem); font-weight: 800; line-height: 1.9; margin: 6px 0; }
-.mf-think-box small { display: block; color: var(--mut); margin-bottom: 12px; }
-.mf-go { font: inherit; font-weight: 900; font-size: 1.15rem; background: #0f766e; color: #fff; border: 0; border-radius: 14px; padding: 10px 28px; cursor: pointer; min-height: 48px; }
-.mf-go:hover { background: #0b5f59; }
-
-.mf-big { position: absolute; z-index: 7; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; border: 0; background: rgba(15, 118, 110, .78); color: #fff; font-size: 2.4rem; cursor: pointer; box-shadow: 0 8px 30px rgba(0, 0, 0, .3); }
-.mf-big[hidden] { display: none; }
-.mf-zoom { position: absolute; inset: 0; z-index: 9; background: rgba(15, 23, 42, .85); display: grid; place-items: center; padding: 20px; cursor: zoom-out; }
+/* بزرگ‌نمایی پرسش کتاب (روی فیلم) */
+.mf-zoom { position: absolute; inset: 0; z-index: 9; background: rgba(15, 23, 42, .85); display: grid; place-items: center; padding: 16px; cursor: zoom-out; }
 .mf-zoom[hidden] { display: none; }
 .mf-zoom img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 10px; padding: 6px; }
-.mf-zoom button { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; font-size: 1.1rem; cursor: pointer; }
-
-/* کنترل‌ها */
-.mf-ctrl { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #0b1324; color: #fff; flex-wrap: wrap; }
-.mf-ctrl button { font: inherit; min-width: 44px; min-height: 44px; border-radius: 12px; border: 1px solid #334155; background: #1e293b; color: #fff; font-weight: 800; cursor: pointer; padding: 0 10px; font-size: .95rem; }
-.mf-ctrl button:hover { background: #334155; }
-.mf-ctrl .mf-play { background: #0f766e; border-color: #0f766e; font-size: 1.1rem; }
-.mf-cc[aria-pressed="false"] { opacity: .55; text-decoration: line-through; }
-.mf-prog { flex: 1; min-width: 120px; height: 12px; background: #334155; border-radius: 999px; cursor: pointer; overflow: hidden; display: flex; justify-content: flex-start; }
-.mf-pbar { height: 100%; width: 0; background: linear-gradient(270deg, #20c997, #fcc419); border-radius: 999px; }
-.mf-time { font-variant-numeric: tabular-nums; font-size: .85rem; color: #cbd5e1; min-width: 86px; text-align: center; }
-
-/* فهرست */
-.mf-side { background: #fff; border-radius: 18px; padding: 14px; box-shadow: var(--shadow); max-height: calc(100vh - 110px); overflow: auto; position: sticky; top: 76px; }
-@media (max-width: 980px) { .mf-side { position: static; max-height: none; } }
-.mf-side h2 { font-size: 1.02rem; margin: 0 0 10px; }
-.mf-side h2 small { color: var(--mut); font-weight: 600; }
-.mf-meter { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-.mf-meter > div { height: 100%; width: 0; background: linear-gradient(270deg, #12b886, #0f766e); transition: width .4s; }
-.mf-meter-t { font-size: .8rem; color: var(--mut); margin: 6px 0 10px; }
-.mf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.mf-li { width: 100%; display: flex; align-items: center; gap: 8px; font: inherit; text-align: right; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; cursor: pointer; min-height: 44px; color: var(--ink); }
-.mf-li:hover { background: var(--bl); }
-.mf-li.on { background: #fff4e6; border-color: #f59f00; box-shadow: 0 0 0 2px #ffd8a8 inset; }
-.mf-li-p { flex: none; font-size: .72rem; font-weight: 800; color: #fff; background: #5c7cfa; border-radius: 8px; padding: 2px 6px; }
-.mf-li-n { flex: 1; font-size: .88rem; font-weight: 700; }
-.mf-li-ok { flex: none; color: #2f9e44; font-weight: 900; }
-.mf-li:focus-visible, .mf-ctrl button:focus-visible, .mf-go:focus-visible, .mf-prog:focus-visible, .top-link:focus-visible, .top-nav button:focus-visible { outline: 3px solid var(--y); outline-offset: 2px; }
+.mf-zoom button { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; font-size: 1.1rem; cursor: pointer; background: #fff; color: #1f2a44; }
 
 @keyframes mfIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes mfWrite { from { opacity: 0; clip-path: inset(0 0 0 100%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes mfPulse { from { stroke-opacity: .45; } to { stroke-opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .mf-lines li.fresh, .mf-card-in, .mf-qimg, .mf-think-box, .mf-fig .mf-hl { animation: none; } }
-.mf-ctrl button svg { width: 20px; height: 20px; vertical-align: middle; }
-.mf-big svg { width: 46px; height: 46px; vertical-align: middle; margin-left: 4px; }
-.mf-solve { padding-bottom: 92px; }
-.mf-q { padding-bottom: 92px; }
-.mf-big:hover, .mf-big:focus-visible { background: rgba(15, 118, 110, .95); }
-.mf-big svg { width: 38px; height: 38px; }
-.mf-un { font-style: normal; font-weight: 800; color: #e03131; }
+@media (prefers-reduced-motion: reduce) { .stage .mf-bd li.fresh, .stage .mf-in, .stage .mf-hl { animation: none; } }
