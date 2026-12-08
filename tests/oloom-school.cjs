@@ -222,7 +222,7 @@ for (const n of built) {
   const gs = read('server/secure-answers/Code.gs');
   assert.ok(gs.includes("if (u.role !== 'teacher')") && gs.includes("error: 'attempt'") && gs.includes('LockService') && gs.includes("function makeCodes()"), 'secure server: teacher-only key, attempt first, rate limit, code maker');
   assert.ok(!/\b(correct|answer)\s*:\s*'[^']{12,}'/.test(gs), 'server code holds no answers (they live only in the private sheet)');
-  assert.ok(read('panels/teacher.html').includes("Object.keys(GAME_NAMES).filter(id=>/^oloom5-d\\d\\d$/.test(id)&&!have.has(id))"), 'panel lists every oloom lesson for questions');
+  assert.ok(read('panels/teacher.html').includes("Object.keys(GAME_NAMES).filter(id=>/^(oloom5-d|riazi5-p)\\d\\d$/.test(id)&&!have.has(id))"), 'panel lists every oloom lesson for questions');
   // آزمایشگاه ← بازگشت به همان درس
   assert.ok(eng.includes("'&amp;from=d' + D.nn"), 'lab links carry the lesson');
   assert.ok(read('games/lab2d.html').includes('<script src="lab2d-from-lesson.js"></script>\n</head>') && read('sw.js').includes("'./games/lab2d-from-lesson.js'"), 'lab loads back-to-lesson script');
@@ -239,6 +239,6 @@ for (let n = 1; n <= 12; n++) {
   assert.deepEqual(miss, [], f + ': every game question has an explanation (why)');
   if (/function ask\(root, G, o, cb\)/.test(L)) assert.ok(L.includes("why: p[1] ? o.why : ''"), f + ': ask() passes the explanation to the answer review');
 }
-// برنامه‌های درایوی (ریاضی/مطالعات تک‌درس) در سایت نیستند
-assert.ok(!exists('games/riazi5-p86.html') && !exists('games/motaleat5-d10.html') && !exists('games/riazi5') && !exists('games/motaleat5'), 'Drive-only programs are not on the site');
+// برنامهٔ درایوی مطالعات (تک‌درس) در سایت نیست؛ برنامه‌های تمرین ریاضی ص ۸۶–۹۲ به خواست صاحب پروژه در سایت‌اند (tests/riazi5-programs.cjs)
+assert.ok(!exists('games/motaleat5-d10.html') && !exists('games/motaleat5'), 'Drive-only programs are not on the site');
 console.log(`oloom-school: 12 lessons in textbook order (${built.length} built), progress and site wiring OK`);

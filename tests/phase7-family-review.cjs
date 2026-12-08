@@ -53,7 +53,12 @@ function boot(page, seed) {
   const F = w.HakimFamily;
   const masirIds = [...read('masir-yadgiri.html').matchAll(/\{ id: '([^']+)', title:/g)].map((m) => m[1]);
   assert.equal(JSON.stringify(F.GAMES.map((g) => g.id)), JSON.stringify(masirIds), 'catalogue mirrors the passport (masir-yadgiri) game list');
-  assert.equal(F.GAMES.length, 43, '30 games + 12 Science School lessons + math solution films');
+  assert.equal(F.GAMES.length, 46, '30 games + 12 Science School lessons + math solution films + math practice programs');
+  assert.equal(F.GAMES.filter((g) => g.program).map((g) => g.id).join(), 'riazi5-p86,riazi5-p88,riazi5-p90', 'math practice programs (pp. 86–92) are in the catalogue');
+  w.localStorage.setItem('hakim.riazi5.v1', JSON.stringify({ lessons: { 88: { pct: 12, seen: { s1: 1 }, games: {} } } }));
+  assert.ok(F.touched(F.game('riazi5-p88')), 'a started math program counts as touched');
+  assert.ok(!F.touched(F.game('riazi5-p90')), 'other math programs stay untouched (per-program detection)');
+  w.localStorage.removeItem('hakim.riazi5.v1');
   assert.equal(F.GAMES.filter((g) => g.film).map((g) => g.id).join(), 'math-film-darsad', 'math solution films are in the catalogue');
   w.localStorage.setItem('hakim.mathfilm.v1', JSON.stringify({ darsad: { seen: {} } }));
   assert.ok(!F.touched(F.game('math-film-darsad')), 'an unopened math film is not touched');
@@ -214,7 +219,7 @@ function boot(page, seed) {
   assert.ok(d.querySelectorAll('.hm-grid .hm-d').length > 200, 'year heatmap covers Mehr to Ordibehesht');
   assert.ok(d.querySelector('.hm-d.today.l2'), 'today shows two sessions on the heatmap');
   d.querySelector('[data-view="passport"]').click();
-  assert.equal(d.querySelectorAll('.pps').length, 43, 'one stamp slot per game, Science School lesson and math film');
+  assert.equal(d.querySelectorAll('.pps').length, 46, 'one stamp slot per game, Science School lesson, math film and math program');
   assert.equal(d.querySelectorAll('.pps.on').length, 3, 'played games are stamped (sessions or saved progress)');
   const kasr = [...d.querySelectorAll('.pps.on')].find((a) => /کسرستان/.test(a.textContent));
   assert.match(kasr.textContent, /۲ جلسه/); assert.ok(kasr.querySelector('.pps-stars'), 'best stars on the stamp');
@@ -326,7 +331,7 @@ function boot(page, seed) {
   assert.match(rep, /پیامتان دیده شد/, 'opening morur shows the family note, so the report card reports it as seen');
   assert.equal(cards[0].querySelectorAll('.fc-bars i').length, 7, '7-day mini chart');
   assert.match(pri, /آمار بازدید: خاموش/); assert.match(pri, /روی همین دستگاه/); assert.match(pri, /(بایت|کیلوبایت)/);
-  assert.match(pas, /۲ از ۴۳ مهر/);
+  assert.match(pas, /۲ از ۴۶ مهر/);
   for (const a of cards) {
     // named by its own visible text (title first), so the accessible name matches what is on screen (WCAG 2.5.3)
     assert.ok(!a.hasAttribute('aria-labelledby') && !a.hasAttribute('aria-label'), 'card name comes from its visible text');
@@ -388,5 +393,10 @@ function boot(page, seed) {
     assert.ok(judges.includes(`href="games/oloom5-d${nn}.html"`), `judges.html introduces Science lesson ${nn}`);
     assert.ok(read('videos.html').includes(`'games/oloom5-d${nn}.html'`), `videos.html lists the film of Science lesson ${nn}`);
   }
+  for (const n of [86, 88, 90]) {
+    assert.ok(judges.includes(`href="games/riazi5-p${n}.html"`), `judges.html introduces math program p${n}`);
+    assert.ok(read('videos.html').includes(`'games/riazi5-p${n}.html'`), `videos.html lists the film of math program p${n}`);
+  }
+  assert.match(masir, /g\.cat === 'ریاضی پنجم' && !g\.film && !g\.program && g\.active/, 'math programs are not counted among the ten math-school games');
   console.log('PASS hub coverage: every school game/lesson is in the passport, calendar, review/report catalogue, videos and judges page');
 }

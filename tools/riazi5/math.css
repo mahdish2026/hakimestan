@@ -1,0 +1,55 @@
+
+/* ═════ ریاضی پنجم (tools/riazi5/fork_engine.py این بخش را به پوستهٔ مدرسهٔ علوم می‌افزاید) ═════ */
+/* نام آموزگار روی فیلم */
+.stage .hdr .ht { display: inline-flex; align-items: center; gap: 7px; font-size: 18px; font-weight: 700; color: #1d3f8f; background: #fff; border-radius: 22px; padding: 4px 14px 4px 16px; box-shadow: 0 2px 8px rgba(10, 30, 90, .25); white-space: nowrap; }
+.stage .hdr .ht b { font-weight: 900; }
+.stage .hdr .ht svg { width: 20px; height: 20px; fill: none; stroke: #2b59c3; stroke-width: 2.4; stroke-linecap: round; }
+.stage .ol-hk .hw .tn { font-size: 16px; font-weight: 800; color: #1d3f8f; margin-top: -4px; white-space: nowrap; }
+/* کسر روی هم و عبارت چپ‌به‌راست */
+.mx { direction: ltr; unicode-bidi: isolate; display: inline-flex; align-items: center; gap: .18em; vertical-align: middle; white-space: nowrap; }
+.mf { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 .12em; font-weight: 900; direction: ltr; unicode-bidi: isolate; }
+.mf > b, .mf > i { font-style: normal; font-weight: 900; padding: 0 .2em; display: block; }
+.mf > b { border-bottom: .09em solid currentColor; padding-bottom: .06em; }
+.mf > i { padding-top: .06em; }
+.mf.big { font-size: 2.1em; } .mf.ok { color: #1d7a45; }
+.stage .ol-side li .mf { font-size: .95em; }
+.stage .ol-side li .mx { margin: 0 .15em; }
+.stage .ol-ly .ly-cap .mf { font-size: .8em; }
+.bk-a .mf, .ol-ans .mf { font-size: 1em; }
+.bk-table td .mf { font-size: .95em; }
+.ol-opt .mf { font-size: 1em; }
+/* جعبه‌های کتاب ریاضی */
+.k-kdk { --kc: #7b3fb8; --kb: #f8f2fd; } .k-tamrin { --kc: #0f8fd6; --kb: #f2f9fe; }
+/* بازی‌های ریاضی */
+.mg-top { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; margin-bottom: 8px; }
+.mg-q { font-size: 19px; line-height: 1.8; color: var(--ink); }
+.mg-prog { width: min(420px, 90%); height: 10px; border-radius: 6px; background: #e6ecf8; overflow: hidden; }
+.mg-prog span { display: block; height: 100%; background: linear-gradient(90deg, #ffb300, #43a047); transition: width .5s; }
+.mg-svg { display: block; width: 100%; max-width: 640px; margin: 0 auto; background: #fbfdff; border-radius: 18px; }
+.mg-opts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
+.mg-opts .mopt { font-size: 22px; min-width: 88px; min-height: 64px; cursor: pointer; touch-action: manipulation; }
+.ol-chip.ok, .mopt.ok { background: #e7f6ec; border-color: #43a047; color: #1d6b3d; }
+.mg-pair { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 26px; background: #f5f8ff; border-radius: 18px; padding: 12px; }
+.mg-tag { font-size: 16px; font-weight: 900; color: #c2185b; background: #fde3ee; border-radius: 12px; padding: 2px 12px; }
+.mg-rw { display: flex; direction: ltr; align-items: center; gap: 14px; font-size: 30px; }
+.mg-rw em, .mg-eq em, .tf-r em { font-style: normal; font-weight: 900; }
+.mg-s { display: inline-flex; min-width: 60px; min-height: 70px; align-items: center; justify-content: center; border: 3px dashed #90a4c4; border-radius: 12px; color: #c62828; font-weight: 900; }
+.mg-s.ok { border: 0; }
+.mg-eq { display: flex; direction: ltr; align-items: center; justify-content: center; gap: 18px; font-size: 22px; flex-wrap: wrap; }
+.mg-eq small { flex-basis: 100%; text-align: center; color: #5c6b8a; font-size: 15px; font-weight: 800; direction: rtl; }
+.mg-box { display: inline-block; min-width: 1.6em; border: 3px dashed #e3a008; border-radius: 10px; color: #c62828; padding: 0 .15em; }
+.mg-box.ok { border-color: #43a047; color: #1d7a45; background: #e7f6ec; }
+.mg-hint { text-align: center; color: #8d5a00; font-weight: 800; min-height: 26px; margin-top: 6px; }
+.mg-pad { display: grid; grid-template-columns: repeat(3, 64px); gap: 8px; justify-content: center; margin-top: 10px; direction: ltr; }
+.mg-pad .ol-btn { font-size: 22px; min-height: 52px; padding: 6px; }
+.mg-tf { display: flex; justify-content: center; }
+.tf-c { width: 230px; height: 230px; border-radius: 50%; background: #e6def0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 6px 18px rgba(60, 40, 120, .15); }
+.tf-r { display: flex; direction: ltr; align-items: center; gap: 12px; font-size: 16px; }
+.tf-op { font-weight: 900; color: #2e7d32; font-size: 20px; direction: ltr; }
+.rz-lab { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.rz-lab svg { width: 100%; max-width: 640px; height: auto; background: linear-gradient(#fbf8ff, #f1ecff); border-radius: 18px; box-shadow: var(--shadow); }
+.rz-read { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; font-weight: 800; font-size: 18px; }
+.rz-read > span { background: var(--surface-soft); border: 2px solid var(--line2); border-radius: 14px; padding: 4px 12px; }
+.rz-read b { color: #6a1b9a; }
+.rz-modes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.rz-modes .ol-btn[aria-pressed="true"] { outline: 3px solid #ffb300; }

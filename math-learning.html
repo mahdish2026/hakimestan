@@ -941,6 +941,42 @@ body[data-theme="kashi"] .tag.educational{
       </a>
     </main>
 
+    <!-- برنامه‌های تمرین کتاب (games/riazi5-pNN.html): فیلم، بازی، پاسخ‌ها و آزمون پایانی؛ پیشرفت در hakim.riazi5.v1 -->
+    <section class="film-shelf" aria-labelledby="progShelfTitle">
+      <h2 id="progShelfTitle">📘 برنامه‌های تمرین کتاب (فصل ۳)</h2>
+      <p>هر برنامه یک فیلم حل تمرین با صدای حکیم دارد، به‌همراه بازی‌های همان صفحه‌ها، پاسخ همهٔ پرسش‌های کتاب و آزمون پایانی با گواهی‌نامه. نتیجهٔ آزمون برای آموزگار فرستاده می‌شود.</p>
+      <div class="film-list">
+        <a href="games/riazi5-p86.html" class="film-card" data-prog-lesson="86" aria-label="برنامهٔ تمرین نسبت‌های مساوی، صفحه‌های ۸۶ و ۸۷">
+          <span class="film-ic" aria-hidden="true">➗</span>
+          <span><b>نسبت‌های مساوی</b><small>صفحه‌های ۸۶ و ۸۷ · فیلم، ۵ بازی، پاسخ‌ها و آزمون</small></span>
+          <span class="film-prog" aria-hidden="true"></span>
+        </a>
+        <a href="games/riazi5-p88.html" class="film-card" data-prog-lesson="88" aria-label="برنامهٔ تمرین تناسب، صفحه‌های ۸۸ تا ۹۰">
+          <span class="film-ic" aria-hidden="true">🥛</span>
+          <span><b>تناسب (۱)</b><small>صفحه‌های ۸۸ تا ۹۰ · فیلم، صفحه‌های کتاب، ۴ بازی، پاسخ‌ها و آزمون</small></span>
+          <span class="film-prog" aria-hidden="true"></span>
+        </a>
+        <a href="games/riazi5-p90.html" class="film-card" data-prog-lesson="90" aria-label="برنامهٔ تمرین تناسب، صفحه‌های ۹۰ تا ۹۲">
+          <span class="film-ic" aria-hidden="true">🧩</span>
+          <span><b>تناسب (۲)</b><small>صفحه‌های ۹۰ تا ۹۲ · فیلم، ۴ بازی، پاسخ‌ها و آزمون</small></span>
+          <span class="film-prog" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+    <script>
+    /* پیشرفت برنامه‌ها از کلید موتور (hakim.riazi5.v1 ← lessons[صفحهٔ آغاز]) */
+    (function () {
+      var st = {}; try { st = (JSON.parse(localStorage.getItem('hakim.riazi5.v1') || '{}') || {}).lessons || {}; } catch (e) {}
+      var fa = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+      Array.prototype.forEach.call(document.querySelectorAll('.film-card[data-prog-lesson]'), function (a) {
+        var r = st[a.getAttribute('data-prog-lesson')], box = a.querySelector('.film-prog');
+        if (!r || !box) return;
+        if (r.cert || r.quiz) box.textContent = '🏆 آزمون داده شد';
+        else if (r.pct > 0) box.textContent = fa(Math.round(r.pct)) + '٪';
+      });
+    })();
+    </script>
+
     <!-- فیلم‌های حل تمرین کتاب: همهٔ پرسش‌های کتاب به ترتیب، با صدا و تخته (tools/math-film) -->
     <section class="film-shelf" aria-labelledby="filmShelfTitle">
       <h2 id="filmShelfTitle">🎬 فیلم‌های حل تمرین کتاب</h2>
@@ -948,7 +984,7 @@ body[data-theme="kashi"] .tag.educational{
       <div class="film-list">
         <a href="games/math-film-darsad.html" class="film-card" data-film="darsad" data-total="20" aria-label="فیلم حل تمرین درس درصد، صفحه‌های ۹۳ تا ۹۷">
           <span class="film-ic" aria-hidden="true">٪</span>
-          <span><b>درس «درصد»</b><small>فصل ۴ · صفحه‌های ۹۳ تا ۹۷ · ۲۰ پرسش</small></span>
+          <span><b>درس «درصد»</b><small>فصل ۳ · صفحه‌های ۹۳ تا ۹۷ · ۲۰ پرسش</small></span>
           <span class="film-prog" aria-hidden="true"></span>
         </a>
       </div>
