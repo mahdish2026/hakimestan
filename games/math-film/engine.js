@@ -419,7 +419,9 @@
     rec.seen = rec.seen || {};
     var p0 = D.pages[0], p1 = D.pages[1], PG = fa(p0) + ' تا ' + fa(p1);
     var NAME = D.cardTitle || D.title, LESSON = D.cardTitle ? '«' + D.cardTitle + '»' : 'درس «' + D.title + '»';
-    var COURSE = 'ریاضی پنجم' + (D.chapter ? ' · ' + D.chapter : '');
+    var SUBJECT = D.subject || 'ریاضی پنجم';
+    var COURSE = SUBJECT + (D.chapter ? ' · ' + D.chapter : '');
+    var FILM_LABEL = D.subject ? 'فیلم آموزش و حل فعالیت‌ها' : 'فیلم حل تمرین';
     var TITLE = NAME + ' — حل تمرین صفحه‌های ' + PG;
     var BISM = { id: 's0', name: 'بسم الله و شناسهٔ درس', page: p0, card: true, bism: true, beats: [] };
     var SC = [BISM].concat(D.scenes), N = SC.length;
@@ -452,14 +454,14 @@
     var stage = $('#olStage'); stage.classList.add('stage');
     var bgs = doc.createElementNS(NS, 'svg'); bgs.setAttribute('class', 'bx ol-fx'); bgs.setAttribute('width', W); bgs.setAttribute('height', H); bgs.setAttribute('viewBox', '0 0 ' + W + ' ' + H); bgs.style.left = '0px'; bgs.style.top = '0px'; stage.appendChild(bgs);
     var bgUpd = mathBg(bgs);
-    var hdr = box(stage, 'hdr', 0, 0, W, 64, '<span class="hn"></span><span class="hp"></span><span class="hb">' + esc('ریاضی پنجم · فیلم حل تمرین · ' + NAME) + '</span><span class="ht"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>آموزگار: <b>' + esc(IDINFO.teacher) + '</b></span>');
+    var hdr = box(stage, 'hdr', 0, 0, W, 64, '<span class="hn"></span><span class="hp"></span><span class="hb">' + esc(SUBJECT + ' · ' + FILM_LABEL + ' · ' + NAME) + '</span><span class="ht"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>آموزگار: <b>' + esc(IDINFO.teacher) + '</b></span>');
     var panel = box(stage, 'ol-mp mf-mp', 36, 86, 760, 528);
     var side = box(stage, 'ol-side mf-side', 820, 86, 424, 528, '<div class="sh"></div><div class="mf-sv"></div><ul></ul>');
     var hk = box(stage, 'ol-hk', 836, 486, 392, 118, '<div class="hf"></div><div class="hw"><b>حکیم</b><small class="tn">آموزگار: ' + esc(IDINFO.teacher) + '</small><span class="wv"><i></i><i></i><i></i><i></i><i></i></span></div>');
     var hf = $('.hf', hk), wv = $$('.wv i', hk), mood = '';
     var introEl = el('div', 'scene'); stage.appendChild(introEl);
     var sty = BSM[(((D.style != null ? D.style : p0 - 1) % BSM.length) + BSM.length) % BSM.length];
-    var introDraw = introScene(introEl, sty, COURSE, 'فیلم حل تمرین ' + LESSON, 'صفحه‌های ' + PG + ' کتاب');
+    var introDraw = introScene(introEl, sty, COURSE, FILM_LABEL + ' ' + LESSON, 'صفحه‌های ' + PG + ' کتاب');
     var ov = box(stage, 'pause', 300, 632, 680, 76, '<svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" class="pr0"/><circle cx="27" cy="27" r="23" class="pr1"/><text x="27" y="36">؟</text></svg><div><b>فکر کن…</b><span class="pq"></span></div>');
     show(ov, 0);
     var zoom = $('#mfZoom');
@@ -512,7 +514,7 @@
       side.classList.remove('nopts');
       var asked = tl.pauses.filter(function (p) { return t >= p.t - .05; }).map(function (p) { return ['🤔 ' + esc(fa(p.q))]; });
       if (st.view === 'card' && sc.id === D.scenes[0].id) {
-        panel.innerHTML = '<div class="ol-ly big tone-blue mf-in"><div class="em">🎬</div><div class="bt">' + esc('فیلم حل تمرین ' + LESSON) + '</div><div class="bs">صفحه‌های ' + PG + ' کتاب ریاضی پنجم<br>' + esc(D.chapter || '') + '</div></div>';
+        panel.innerHTML = '<div class="ol-ly big tone-blue mf-in"><div class="em">🎬</div><div class="bt">' + esc(FILM_LABEL + ' ' + LESSON) + '</div><div class="bs">صفحه‌های ' + PG + ' کتاب ' + esc(SUBJECT) + '<br>' + esc(D.chapter || '') + '</div></div>';
         sv.innerHTML = '';
         var L0 = [['📖 صفحه‌های ' + PG + ' کتاب'], ['✏️ همهٔ پرسش‌ها، به ترتیب کتاب'], ['🤔 هر جا فیلم ایستاد، اول خودت فکر کن'], ['📒 جوابت را در دفترت بنویس، بعد «ادامه»', 'ok']];
         ul.innerHTML = pts(L0.slice(0, Math.max(1, Math.min(L0.length, k + 1))), Math.min(L0.length - 1, k));

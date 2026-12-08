@@ -47,6 +47,7 @@
     { id: 'oloom5-d10', title: 'درس ۱۰ علوم: خاک با ارزش (تشکیل خاک و فرسایش)', cat: 'علوم تجربی', icon: '🪨', href: 'games/oloom5-d10.html', keys: ['hakim.oloom5.v1'], lesson: 10, short: 'درس ۱۰ علوم: خاک با ارزش' },
     { id: 'oloom5-d11', title: 'درس ۱۱ علوم: بکارید و بخورید (نیازهای گیاه)', cat: 'علوم تجربی', icon: '🌱', href: 'games/oloom5-d11.html', keys: ['hakim.oloom5.v1'], lesson: 11, short: 'درس ۱۱ علوم: بکارید و بخورید' },
     { id: 'oloom5-d12', title: 'درس ۱۲ علوم: از ریشه تا برگ (ریشه، آوند و روزنه)', cat: 'علوم تجربی', icon: '🍃', href: 'games/oloom5-d12.html', keys: ['hakim.oloom5.v1'], lesson: 12, short: 'درس ۱۲ علوم: از ریشه تا برگ' },
+    { id: 'motaleat-film-ertebat', title: 'فیلم مطالعات: من با دیگران ارتباط برقرار می‌کنم', cat: 'مطالعات اجتماعی', icon: '🎬', href: 'games/motaleat-film-ertebat.html', keys: ['hakim.mathfilm.v1'], film: 'ertebat' },
     { id: 'mahalle-hamdeli', title: 'محلهٔ همدلی (زندگی با دیگران)', cat: 'مطالعات اجتماعی', icon: '🚲', href: 'games/mahalle-hamdeli.html', keys: ['hakim.hamdeli.v1'] },
     { id: 'shahr-ghesseha', title: 'شهر قصه‌ها (فارسی پنجم)', cat: 'فارسی و نگارش', icon: '🪄', href: 'games/shahr-ghesseha.html', keys: ['hakim.ghesseha.v1'] },
     { id: 'iran-geography', title: 'ایران‌گرد کوچک (جغرافیای ایران)', cat: 'مطالعات اجتماعی', icon: '🧭', href: 'games/iran-geography.html', keys: ['hakim.irangeo.v1'] },
