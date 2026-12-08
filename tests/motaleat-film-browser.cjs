@@ -2,15 +2,17 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),puppeteer=require('puppeteer-core');
 const base=process.env.BASE_URL||'http://localhost:8000/';
-let data;vm.runInNewContext(fs.readFileSync('games/math-film/ertebat/data.js','utf8'),{MATHFILM:{data:d=>{data=d}}});
+
 (async()=>{
  const chrome=process.env.CHROME_PATH||await require('@sparticuz/chromium').executablePath();
  const b=await puppeteer.launch({executablePath:chrome,args:['--no-sandbox','--disable-gpu','--autoplay-policy=no-user-gesture-required']});
  try{
   const p=await b.newPage();let errs=[];p.on('pageerror',e=>errs.push(String(e)));
   await p.evaluateOnNewDocument(()=>{localStorage.setItem('hakimestan_student_name','سارا احمدی');localStorage.setItem('hk_no_stats','1')});
-  await p.goto(base+'games/motaleat-film-ertebat.html',{waitUntil:'networkidle2'});await p.waitForFunction(()=>window.MATHFILM&&MATHFILM._debug);
-  assert.equal(await p.$$eval('#olScenes .ol-sc',e=>e.length),23);
+  for (const [id,total] of [['ertebat',20],['ehsasat',25]]) {
+  let data;vm.runInNewContext(fs.readFileSync(`games/math-film/${id}/data.js`,'utf8'),{MATHFILM:{data:d=>{data=d}}});
+  await p.goto(base+`games/motaleat-film-${id}.html`,{waitUntil:'networkidle2'});await p.waitForFunction(()=>window.MATHFILM&&MATHFILM._debug);
+  assert.equal(await p.$$eval('#olScenes .ol-sc',e=>e.length),total+3);
   await p.$eval('#olCvPlay',e=>e.click());
   const pause=data.timeline[1].pauses[0].t;
   await p.evaluate(t=>{MATHFILM._debug.at(2,t-.4);MATHFILM._debug.play()},pause);
@@ -24,9 +26,10 @@ let data;vm.runInNewContext(fs.readFileSync('games/math-film/ertebat/data.js','u
    assert.ok(!state.missing,'answer line hidden in scene '+i);assert.match(state.subject,/مطالعات اجتماعی/);
    if(i>1&&i<data.scenes.length)assert.ok(state.image>0,'book image scene '+i);
   }
-  const r=await p.evaluate(async()=>{let r=await fetch('math-film/ertebat/a/s01.mp3',{headers:{Range:'bytes=0-15'}});return {status:r.status,len:(await r.arrayBuffer()).byteLength}});assert.deepEqual(r,{status:206,len:16});
-  await p.evaluate(()=>localStorage.setItem('hakim.mathfilm.v1',JSON.stringify({ertebat:{seen:{s01:1},n:1,total:20}})));
-  await p.goto(base+'motaleat.html',{waitUntil:'networkidle2'});assert.match(await p.$eval('#social-film-progress',e=>e.textContent),/۱ از ۲۰/);
+  const r=await p.evaluate(async id=>{let r=await fetch(`math-film/${id}/a/s01.mp3`,{headers:{Range:'bytes=0-15'}});return {status:r.status,len:(await r.arrayBuffer()).byteLength}},id);assert.deepEqual(r,{status:206,len:16});
+  await p.evaluate((id,total)=>localStorage.setItem('hakim.mathfilm.v1',JSON.stringify({[id]:{seen:{s01:1},n:1,total}})),id,total);
+  await p.goto(base+'motaleat.html',{waitUntil:'networkidle2'});assert.match(await p.$eval(`[data-film="${id}"] .social-film-progress`,e=>e.textContent),id==='ertebat'?/۱ از ۲۰/:/۱ از ۲۵/);
+  }
   assert.deepEqual(errs,[]);
   console.log('PASS: social film playback, pause, answer layout, book images, range and school progress');
  }finally{await b.close()}
