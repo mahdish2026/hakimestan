@@ -4,7 +4,8 @@
    • hakim_review_v1          بانک پاسخ‌های نادرست برای مرور (Hakim Core.saveAnswer)
    • hakim_daily_v1           چالش روزانه، مهرهای پاسپورت و رکورد روزهای پیاپی
    فهرست بازی‌ها همان فهرست گذرنامهٔ قهرمان (masir-yadgiri.html) است؛ دوازده درس مدرسهٔ علوم (oloom5-dNN)
-   هم با lesson: n در آن هستند و پیشرفتشان از hakim.oloom5.v1 ← lessons[n] خوانده می‌شود. */
+   هم با lesson: n در آن هستند و پیشرفتشان از hakim.oloom5.v1 ← lessons[n] خوانده می‌شود؛ فیلم‌های حل تمرین ریاضی
+   با film: '<id>' (hakim.mathfilm.v1 ← [id]) و برنامه‌های تمرین ریاضی با program: NN (hakim.riazi5.v1). */
 (function (global) {
   'use strict';
   var GAMES = [
@@ -15,6 +16,7 @@
     { id: 'math-fasl2', title: 'کسرستان (فصل دوم ریاضی)', cat: 'ریاضی پنجم', icon: '🍕', href: 'games/math-fasl2.html', prefix: 'hakim_fasl2_' },
     { id: 'math-nesbat', title: 'نسبتستان (نسبت، تناسب و درصد)', cat: 'ریاضی پنجم', icon: '⚖️', href: 'games/math-nesbat.html', keys: ['hakimestan_nesbat_v2', 'hakimestan_nesbat_v1'] },
     { id: 'math-film-darsad', title: 'فیلم حل تمرین ریاضی: درصد (صفحه‌های ۹۳ تا ۹۷)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-darsad.html', keys: ['hakim.mathfilm.v1'], film: 'darsad' },
+    { id: 'math-film-morur3', title: 'فیلم حل تمرین ریاضی: مرور فصل ۳ (صفحه‌های ۹۸ تا ۱۰۱)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-morur3.html', keys: ['hakim.mathfilm.v1'], film: 'morur3' },
     { id: 'riazi5-p86', title: 'برنامهٔ ریاضی: نسبت‌های مساوی (صفحه‌های ۸۶ و ۸۷)', cat: 'ریاضی پنجم', icon: '➗', href: 'games/riazi5-p86.html', keys: ['hakim.riazi5.v1'], program: 86 },
     { id: 'riazi5-p88', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۸۸ تا ۹۰)', cat: 'ریاضی پنجم', icon: '🥛', href: 'games/riazi5-p88.html', keys: ['hakim.riazi5.v1'], program: 88 },
     { id: 'riazi5-p90', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۹۰ تا ۹۲)', cat: 'ریاضی پنجم', icon: '🧩', href: 'games/riazi5-p90.html', keys: ['hakim.riazi5.v1'], program: 90 },

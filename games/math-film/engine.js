@@ -28,10 +28,11 @@
   }
   function mathHtml(m) {
     var out = esc(m)
-      .replace(/(\d+)\/(\d+)/g, function (_, a, b) { return '<span class="mf-fr"><span>' + num(a) + '</span><span>' + num(b) + '</span></span>'; })
+      .replace(/(\d+|\?)\/(\d+|\?)/g, function (_, a, b) { return '<span class="mf-fr"><span>' + num(a) + '</span><span>' + num(b) + '</span></span>'; })
       .replace(/(\d+)%/g, function (_, a) { return '<span class="mf-pc">٪' + num(a) + '</span>'; })
       .replace(/\d+/g, function (d) { return num(d); })
       .replace(/ ([=+−×÷]) /g, ' <b class="mf-op">$1</b> ');
+    out = out.replace(/\?/g, '<i class="mf-un">؟</i>');   // خانهٔ خالی (عدد نامعلوم)
     return '<span class="mf-m" dir="ltr">' + out + '</span>';
   }
   function fmt(s) {
@@ -101,7 +102,7 @@
     var n = f.n || 10, W = 560, pw = 520 / n, x0 = 20, y0 = 60, h = 64, b = '';
     var colors = [], labels = [];
     var k = 0;
-    (f.segs || []).forEach(function (s, si) { for (var j = 0; j < s[0]; j++) colors[k + j] = SEG[si % SEG.length]; labels.push([k, s[0], s[1], SEG[si % SEG.length]]); k += s[0]; });
+    (f.segs || []).forEach(function (s, si) { var c = s[2] || SEG[si % SEG.length]; for (var j = 0; j < s[0]; j++) colors[k + j] = c; labels.push([k, s[0], s[1], c]); k += s[0]; });
     for (var i = 0; i < n; i++) {
       var x = x0 + 520 - (i + 1) * pw;   // راست‌به‌چپ: قسمت اول سمت راست
       b += '<rect x="' + x + '" y="' + y0 + '" width="' + pw + '" height="' + h + '" fill="' + (colors[i] || '#fff') + '" stroke="#1e293b" stroke-width="2"/>';
@@ -153,6 +154,41 @@
     return svg(W, oy + 2 * h + 60, b);
   }
 
+  /* جدول تناسب: head = عنوان ستون‌ها، rows = سطرها (خانهٔ اول عنوان سطر)؛ «?» خانهٔ نامعلوم است؛
+     hl = [سطر، ستون] خانهٔ پررنگ؛ cap = نوشتهٔ زیر جدول. ستون اول سمت راست است (مثل کتاب). */
+  function figTbl(f) {
+    var rows = f.rows || [], head = f.head || null, nc = 0;
+    rows.concat(head ? [head] : []).forEach(function (r) { nc = Math.max(nc, r.length); });
+    var cw = nc > 4 ? 96 : 120, c0 = 150, ch = 54, W = c0 + (nc - 1) * cw + 20, y = 14, b = '';
+    function cell(ci, ri, v, isHead) {
+      var w = ci === 0 ? c0 : cw, x = W - 10 - c0 - ci * cw;
+      var unk = v === '?', hl = !!(f.hl && f.hl[0] === ri && f.hl[1] === ci);
+      var fill = isHead ? '#e7f5ff' : (ci === 0 ? '#fff4e6' : (hl ? '#fff3bf' : '#fff'));
+      b += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + ch + '" fill="' + fill + '" stroke="' + (hl ? '#f08c00' : '#94a3b8') + '" stroke-width="' + (hl ? 4 : 1.5) + '"' + (hl ? ' class="mf-hl"' : '') + '/>';
+      if (v !== '' && v != null) b += txt(x + w / 2, y + ch / 2, unk ? '؟' : v, { fs: ci === 0 || isHead ? 16 : 22, w: ci === 0 || isHead ? 700 : 800, fill: unk ? '#e03131' : (hl ? '#c2255c' : '#1e293b') });
+    }
+    if (head) { head.forEach(function (v, ci) { cell(ci, -1, v, true); }); y += ch; }
+    rows.forEach(function (r, ri) { r.forEach(function (v, ci) { cell(ci, ri, v, false); }); y += ch; });
+    if (f.cap) { b += txt(W / 2, y + 26, f.cap, { fs: 18, w: 800, fill: '#c2255c' }); y += 44; }
+    return svg(W, y + 14, b);
+  }
+
+  /* شمردنی‌ها: rows = [[تعداد، رنگ، نام]، …] — هر سطر یک ردیف گل رنگی؛ cap = نوشتهٔ زیر */
+  function figDots(f) {
+    var rows = f.rows || [], W = 520, b = '', y = 20;
+    rows.forEach(function (r) {
+      b += txt(W - 20, y + 22, r[2] + ': ' + r[0], { a: 'start', fs: 20, w: 800, fill: r[1] });   // متن راست‌به‌چپ: start = لبهٔ راست
+      for (var i = 0; i < r[0]; i++) {
+        var cx = W - 170 - i * 58, cy = y + 22;
+        for (var p = 0; p < 6; p++) { var an = p * Math.PI / 3; b += '<circle cx="' + (cx + 12 * Math.cos(an)).toFixed(1) + '" cy="' + (cy + 12 * Math.sin(an)).toFixed(1) + '" r="11" fill="' + r[1] + '" stroke="#1e293b" stroke-width="1"/>'; }
+        b += '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="#ffd43b" stroke="#1e293b" stroke-width="1"/>';
+      }
+      y += 66;
+    });
+    if (f.cap) { b += txt(W / 2, y + 18, f.cap, { fs: 20, w: 800, fill: '#c2255c' }); y += 42; }
+    return svg(W, y + 10, b);
+  }
+
   function figHtml(f, prog) {
     if (!f) return '';
     switch (f.t) {
@@ -161,6 +197,8 @@
       case 'bar': return figBar(f);
       case 'shapes': return figShapes(f);
       case 'rects': return figRects(f);
+      case 'tbl': return figTbl(f);
+      case 'dots': return figDots(f);
     }
     return '';
   }
@@ -287,7 +325,7 @@
       });
       if (n === QS.length && !rec.done) {
         rec.done = 1; saveStore(store);
-        try { HC() && HC().finish('همهٔ پرسش‌های درس «' + D.title + '» را با هم حل کردیم. خسته نباشی!'); } catch (e) {}
+        try { HC() && HC().finish('همهٔ پرسش‌های ' + (D.cardTitle ? '«' + D.cardTitle + '»' : 'درس «' + D.title + '»') + ' را با هم حل کردیم. خسته نباشی!'); } catch (e) {}
       }
     }
 
@@ -306,7 +344,7 @@
         card.hidden = st.view !== 'card'; qv.hidden = st.view !== 'q'; sv.hidden = st.view !== 'solve';
         if (st.view === 'card') {
           card.innerHTML = sc.id === scenes[0].id
-            ? '<div class="mf-card-in"><div class="mf-card-k">فیلم حل تمرین — ریاضی پنجم</div><h2>درس «' + esc(D.title) + '»</h2><p>صفحه‌های ' + fa(p0) + ' تا ' + fa(p1) + ' کتاب</p><p class="mf-card-ch">' + esc(D.chapter) + '</p><p class="mf-card-t">آموزگار: مهدی شریفیان</p><p class="mf-card-s">دبستان حکمت، گنبدکاووس — سال تحصیلی ۱۴۰۵–۱۴۰۶</p></div>'
+            ? '<div class="mf-card-in"><div class="mf-card-k">فیلم حل تمرین — ریاضی پنجم</div><h2>' + esc(D.cardTitle || ('درس «' + D.title + '»')) + '</h2><p>صفحه‌های ' + fa(p0) + ' تا ' + fa(p1) + ' کتاب</p><p class="mf-card-ch">' + esc(D.chapter) + '</p><p class="mf-card-t">آموزگار: مهدی شریفیان</p><p class="mf-card-s">دبستان حکمت، گنبدکاووس — سال تحصیلی ۱۴۰۵–۱۴۰۶</p></div>'
             : '<div class="mf-card-in mf-card-end"><h2>' + esc(fa(sc.name)) + '</h2><ol>' + st.lines.map(function (l) { return '<li>' + fmt(l.t.replace(/^[۱-۳]\)\s*/, '')) + '</li>'; }).join('') + '</ol><p class="mf-card-t">آموزگار: مهدی شریفیان</p></div>';
         }
         if (st.view === 'q' || st.view === 'solve') {
