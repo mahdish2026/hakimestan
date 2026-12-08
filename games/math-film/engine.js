@@ -183,6 +183,54 @@
     return svg(W, y + 10, b);
   }
 
+
+  /* ── شکل‌های هندسی روی شطرنجی (تقارن و…) ──
+     {t:'geo', c, r (اندازه به خانه), grid (پیش‌فرض true), cs (پیکسل هر خانه), show (چند عضو اول دیده شوند), wide, tall, items:[…]}
+     اعضا: {p:[[x,y]…], c, fill, open, dash, w} چندضلعی/خط شکسته · {l:[[x,y],[x,y]], c, w, dash, ax} پاره‌خط (ax = خط تقارن)
+           {pt:[x,y], c, lb, at} نقطه با نام · {tx:[x,y], s, c, fs} نوشته · {cell:[[x,y]…], fill} خانه‌های رنگی
+           {sec:[cx,cy,r,a0,a1], c, fill, pie} کمان/قطاع (درجه، پادساعتگرد) · {ci:[cx,cy,r], c, fill} دایره
+           {img:'q01', box:[x,y,w,h]} تصویر برش کتاب · hl:true ← چشمک (مهم)، تازه‌ها آرام پیدا می‌شوند */
+  var GEO_AX = '#e64980', FIGBASE = '';
+  function figGeo(f) {
+    var c = f.c || 10, r = f.r || 6, grid = f.grid !== false, cs = f.cs || (grid ? 30 : 4), pad = f.pad != null ? f.pad : (grid ? 14 : 18);
+    var W = c * cs + 2 * pad, H = r * cs + 2 * pad, X = function (x) { return (pad + x * cs).toFixed(1); }, Y = function (y) { return (pad + y * cs).toFixed(1); };
+    var b = '';
+    if (grid) {
+      b += '<rect x="' + pad + '" y="' + pad + '" width="' + c * cs + '" height="' + r * cs + '" fill="#fff"/>';
+      for (var i = 0; i <= c; i++) b += '<line x1="' + X(i) + '" y1="' + Y(0) + '" x2="' + X(i) + '" y2="' + Y(r) + '" stroke="#b8c2cc" stroke-width="1"/>';
+      for (var j = 0; j <= r; j++) b += '<line x1="' + X(0) + '" y1="' + Y(j) + '" x2="' + X(c) + '" y2="' + Y(j) + '" stroke="#b8c2cc" stroke-width="1"/>';
+    }
+    var items = f.items || [], n = f.show != null ? Math.min(f.show, items.length) : items.length, nw = f._nw != null ? f._nw : n;
+    var top = '';
+    for (var k = 0; k < n; k++) {
+      var it = items[k], col = it.c || '#1c7ed6', w = it.w || (it.ax ? 3.5 : 3), cls = (k >= nw ? 'mf-gn' : '') + (it.hl ? ' mf-hl' : '');
+      var st = ' stroke="' + (it.ax ? (it.c || GEO_AX) : col) + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"' + (it.dash || it.ax === 'd' ? ' stroke-dasharray="' + (it.ax ? '10 7' : '7 6') + '"' : '');
+      var g = '';
+      if (it.cell) it.cell.forEach(function (q) { g += '<rect x="' + X(q[0]) + '" y="' + Y(q[1]) + '" width="' + cs + '" height="' + cs + '" fill="' + (it.fill || '#74c0fc') + '" stroke="#8aa0b4" stroke-width="1"/>'; });
+      if (it.img) { var bx = it.box || [0, 0, c, r]; g += '<image href="' + FIGBASE + 'img/' + it.img + '.jpg" x="' + X(bx[0]) + '" y="' + Y(bx[1]) + '" width="' + (bx[2] * cs).toFixed(1) + '" height="' + (bx[3] * cs).toFixed(1) + '" preserveAspectRatio="xMidYMid meet"/>'; }
+      if (it.p) g += '<' + (it.open ? 'polyline' : 'polygon') + ' points="' + it.p.map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' ') + '" fill="' + (it.open ? 'none' : (it.fill || 'none')) + '"' + st + '/>';
+      if (it.l) g += '<line x1="' + X(it.l[0][0]) + '" y1="' + Y(it.l[0][1]) + '" x2="' + X(it.l[1][0]) + '" y2="' + Y(it.l[1][1]) + '"' + st + '/>';
+      if (it.ci) g += '<circle cx="' + X(it.ci[0]) + '" cy="' + Y(it.ci[1]) + '" r="' + (it.ci[2] * cs).toFixed(1) + '" fill="' + (it.fill || 'none') + '"' + st + '/>';
+      if (it.sec) {
+        var q = it.sec, rad = function (a) { return a * Math.PI / 180; }, px = function (a) { return X(q[0] + q[2] * Math.cos(rad(a))); }, py = function (a) { return Y(q[1] - q[2] * Math.sin(rad(a))); };
+        var large = Math.abs(q[4] - q[3]) > 180 ? 1 : 0;
+        g += '<path d="M' + (it.pie ? X(q[0]) + ' ' + Y(q[1]) + ' L' : '') + px(q[3]) + ' ' + py(q[3]) + ' A' + (q[2] * cs).toFixed(1) + ' ' + (q[2] * cs).toFixed(1) + ' 0 ' + large + ' 0 ' + px(q[4]) + ' ' + py(q[4]) + (it.open ? '' : ' Z') + '" fill="' + (it.fill || 'none') + '"' + st + '/>';
+      }
+      if (it.ru) {   /* خط‌کش: {ru:[x0, y, طول]} — هر واحد یک سانتی‌متر */
+        var r0 = it.ru, rh = (it.h || .9);
+        g += '<rect x="' + X(r0[0] - .35) + '" y="' + Y(r0[1]) + '" width="' + ((r0[2] + .7) * cs).toFixed(1) + '" height="' + (rh * cs).toFixed(1) + '" rx="5" fill="#ffd8a8" stroke="#d9a35b" stroke-width="2"/>';
+        for (var m = 0; m <= r0[2] * 2; m++) { var mx = r0[0] + m / 2, big = m % 2 === 0; g += '<line x1="' + X(mx) + '" y1="' + Y(r0[1]) + '" x2="' + X(mx) + '" y2="' + Y(r0[1] + (big ? .38 : .22) * rh) + '" stroke="#7a4b12" stroke-width="1.5"/>'; if (big) top += '<g class="' + cls + '">' + txt(X(mx), (+Y(r0[1] + .66 * rh)).toFixed(1), String(m / 2), { fs: 13, w: 700, fill: '#7a4b12' }) + '</g>'; }
+      }
+      if (it.pt) {
+        var ox = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0], ne: [.8, -.8], nw: [-.8, -.8], se: [.8, .8], sw: [-.8, .8] }[it.at || 'n'] || [0, -1], d = 17 + (it.lb ? it.lb.length * 3 : 0);
+        g += '<circle cx="' + X(it.pt[0]) + '" cy="' + Y(it.pt[1]) + '" r="' + (it.r || 6.5) + '" fill="' + col + '" stroke="#fff" stroke-width="2"/>';
+        if (it.lb) top += '<g class="' + cls + '">' + txt((+X(it.pt[0]) + ox[0] * d).toFixed(1), (+Y(it.pt[1]) + ox[1] * d).toFixed(1), it.lb, { fs: it.fs || 19, w: 800, fill: it.lc || '#1e293b' }) + '</g>';
+      }
+      if (it.tx) top += '<g class="' + cls + '">' + (it.bg ? '<circle cx="' + X(it.tx[0]) + '" cy="' + Y(it.tx[1]) + '" r="' + ((it.fs || 18) * .72).toFixed(1) + '" fill="#fff" stroke="' + (it.c || '#1e293b') + '" stroke-width="2.5"/>' : '') + txt(X(it.tx[0]), Y(it.tx[1]), it.s, { fs: it.fs || 18, w: 800, fill: it.c || '#1e293b', a: it.a }) + '</g>';
+      if (g) b += '<g class="' + cls + '">' + g + '</g>';
+    }
+    return svg(W, H, b + top);
+  }
   function figHtml(f, prog) {
     if (!f) return '';
     switch (f.t) {
@@ -193,6 +241,7 @@
       case 'rects': return figRects(f);
       case 'tbl': return figTbl(f);
       case 'dots': return figDots(f);
+      case 'geo': return figGeo(f);
     }
     return '';
   }
@@ -208,7 +257,8 @@
       n++;
       if (b.v === 's') st.view = 'solve';
       if (b.clr) st.lines = [];
-      if (b.f && st.fig) Object.keys(b.f).forEach(function (key) { st.fig[key] = b.f[key]; });
+      if (st.fig) delete st.fig._nw;
+      if (b.f && st.fig) { var sh0 = st.fig.show != null ? st.fig.show : (st.fig.items ? st.fig.items.length : 0); Object.keys(b.f).forEach(function (key) { st.fig[key] = b.f[key]; }); if (b.f.show != null || b.f.items) st.fig._nw = b.f.items ? 0 : sh0; }
       [['b', 0], ['a', 1]].forEach(function (p) {
         var v = b[p[0]]; if (!v) return;
         (Array.isArray(v) ? v : [v]).forEach(function (t) { st.lines.push({ t: t, ans: p[1], at: n }); });
@@ -359,12 +409,12 @@
     };
   }
   /* شکل‌های پهن (نوار، جدول، شمردنی‌ها، شکل‌ها، جدول ۲۰×۱۰) بالای تابلو؛ شکل‌های چهارگوش در ستون کنار */
-  function wideFig(f) { return !!f && (f.t === 'bar' || f.t === 'tbl' || f.t === 'dots' || f.t === 'shapes' || (f.t === 'grid' && (f.c || 10) / (f.r || 10) >= 1.6)); }
+  function wideFig(f) { if (f && f.t === 'geo') return f.wide != null ? !!f.wide : (f.c || 10) / (f.r || 6) >= 1.6; return !!f && (f.t === 'bar' || f.t === 'tbl' || f.t === 'dots' || f.t === 'shapes' || (f.t === 'grid' && (f.c || 10) / (f.r || 10) >= 1.6)); }
 
   function start(opts) {
     if (!D) return;
     GAME_ID = (opts && opts.gameId) || D.gameId;
-    var BASE = 'math-film/' + D.id + '/';
+    var BASE = 'math-film/' + D.id + '/'; FIGBASE = BASE;
     var store = loadStore(), rec = store[D.id] = store[D.id] || { seen: {}, last: 0 };
     rec.seen = rec.seen || {};
     var p0 = D.pages[0], p1 = D.pages[1], PG = fa(p0) + ' تا ' + fa(p1);
@@ -477,8 +527,10 @@
         sv.innerHTML = '';
         ul.innerHTML = pts([['📖 پرسش صفحهٔ ' + fa(sc.page) + ' کتاب را با دقّت بخوان']].concat(asked), asked.length);
       } else {
+        if (st.fig && !(same && k > prevK)) delete st.fig._nw;   /* تازه‌ها فقط وقتی جملهٔ نو شروع شود آرام پیدا می‌شوند */
         var wide = wideFig(st.fig), fh = st.fig ? figHtml(st.fig, prg) : '';
-        panel.innerHTML = (fh && wide ? '<div class="mf-band">' + fh + '</div>' : '') + '<ol class="mf-bd' + (fh && wide ? ' under' : '') + '">' + st.lines.map(function (l) {
+        var tall = fh && wide && st.fig.tall ? ' tall' : '';
+        panel.innerHTML = (fh && wide ? '<div class="mf-band' + tall + '">' + fh + '</div>' : '') + '<ol class="mf-bd' + (fh && wide ? ' under' + tall : '') + '">' + st.lines.map(function (l) {
           var fresh = same && l.at > prevK && l.at === k;
           return '<li class="' + (l.ans ? 'ans' : '') + (fresh ? ' fresh' : '') + '">' + (l.ans ? '<span class="mf-chk" aria-hidden="true">✔</span>' : '') + fmt(l.t) + '</li>';
         }).join('') + '</ol>';
