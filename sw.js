@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.264';
+const VERSION = 'hakim-v1.5.265';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -191,6 +191,10 @@ const PREFETCH_PAGES = [
   './games/khat5-qalam/trip.js',
   './games/khat5-qalam/qalam-nastaliq.woff2',
   './games/khat5-qalam/OFL.txt',
+  './games/math-film-darsad.html',
+  './games/math-film/engine.css',
+  './games/math-film/engine.js',
+  './games/math-film/darsad/data.js',
   './games/oloom5/engine.css',
   './games/oloom5/engine.js',
   './games/oloom5/tazhib.js',

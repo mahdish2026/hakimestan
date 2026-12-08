@@ -325,6 +325,19 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .game-c
   transform: translateX(-4px);
 }
 
+/* فیلم‌های حل تمرین کتاب (games/math-film-*.html) — جدا از ده بازی مدرسه */
+.film-shelf { margin: clamp(22px, 4vw, 34px) 0 0; background: var(--surface); border: 1px solid var(--surface-line); border-radius: 22px; padding: clamp(16px, 3vw, 24px); }
+.film-shelf h2 { margin: 0 0 6px; font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--ink); }
+.film-shelf > p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; line-height: 1.9; }
+.film-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.film-card { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); background: var(--surface-soft, #f7f8fd); border: 1px solid var(--surface-line); border-radius: 16px; padding: 12px 14px; min-height: 64px; transition: transform .16s ease, border-color .16s ease; }
+.film-card:hover { border-color: #0f766e; transform: translateY(-2px); }
+.film-card:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+.film-ic { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #0f766e, #2b59c3); color: #fff; font-size: 1.4rem; font-weight: 900; }
+.film-card b { display: block; font-size: 1rem; }
+.film-card small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.7; }
+.film-prog { margin-inline-start: auto; flex: none; font-size: .75rem; font-weight: 800; color: #0f766e; }
+
 /* Footer */
 .page-footer {
   text-align: center;
@@ -927,6 +940,33 @@ body[data-theme="kashi"] .tag.educational{
         <span class="card-cta"><span class="cta-text">ورود به آمارستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
     </main>
+
+    <!-- فیلم‌های حل تمرین کتاب: همهٔ پرسش‌های کتاب به ترتیب، با صدا و تخته (tools/math-film) -->
+    <section class="film-shelf" aria-labelledby="filmShelfTitle">
+      <h2 id="filmShelfTitle">🎬 فیلم‌های حل تمرین کتاب</h2>
+      <p>همهٔ پرسش‌های کتاب، به ترتیب کتاب و قدم‌به‌قدم روی تخته حل می‌شوند. سر هر پرسش فیلم می‌ایستد تا اول خودت فکر کنی.</p>
+      <div class="film-list">
+        <a href="games/math-film-darsad.html" class="film-card" data-film="darsad" data-total="20" aria-label="فیلم حل تمرین درس درصد، صفحه‌های ۹۳ تا ۹۷">
+          <span class="film-ic" aria-hidden="true">٪</span>
+          <span><b>درس «درصد»</b><small>فصل ۴ · صفحه‌های ۹۳ تا ۹۷ · ۲۰ پرسش</small></span>
+          <span class="film-prog" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+    <script>
+    /* پیشرفت فیلم‌ها از همان کلید موتور فیلم (hakim.mathfilm.v1) */
+    (function () {
+      var st = {}; try { st = JSON.parse(localStorage.getItem('hakim.mathfilm.v1') || '{}') || {}; } catch (e) {}
+      var fa = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+      Array.prototype.forEach.call(document.querySelectorAll('.film-card[data-film]'), function (a) {
+        var r = st[a.getAttribute('data-film')], tot = +a.getAttribute('data-total') || 0, box = a.querySelector('.film-prog');
+        if (!r || !r.seen || !box) return;
+        var n = +r.n || 0;
+        if (!n && !r.done) return;
+        box.textContent = r.done ? '✓ دیده شد' : fa(Math.min(n, tot)) + ' از ' + fa(tot);
+      });
+    })();
+    </script>
 
     <!-- Footer -->
     <footer class="page-footer">
