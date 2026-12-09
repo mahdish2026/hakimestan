@@ -364,6 +364,11 @@ def page(fid):
         html = html.replace('مدرسهٔ ریاضی', 'مدرسهٔ مطالعات').replace('➗', '🌍')
         html = html.replace('قدم‌به‌قدم ', '').replace('فیلم حل تمرین', 'فیلم آموزش و حل فعالیت‌ها')
         html = html.replace('دبستان حکمت، گنبدکاووس — آموزگار: مهدی شریفیان — سال تحصیلی ۱۴۰۵–۱۴۰۶', 'آموزگار: مهدی شریفیان | دبستان حکمت، گنبدکاووس • سال تحصیلی ۱۴۰۵–۱۴۰۶')
+    if L.get('anim'):   # فیلم پویانمایی‌دار: جعبه‌ابزار مشترک و پویانمایی صحنه‌های همین فیلم
+        tag = '<script src="math-film/%s/data.js"></script>' % fid
+        html = html.replace(tag, tag + '\n<script src="math-film/anim-kit.js"></script>\n<script src="math-film/%s/anim.js"></script>' % fid, 1)
+        html = html.replace('قدم‌به‌قدم روی تابلو حل می‌شوند.', 'با تصویرهای رنگی و پویانمایی، قدم‌به‌قدم روی تابلو حل می‌شوند؛ تصویر کوچک صفحهٔ کتاب کنار تابلو است.')
+        html = html.replace('نوشتن راه‌حل روی تخته و مکث برای فکر کردن', 'تصویرهای رنگی و پویانمایی هر پرسش، و مکث برای فکر کردن')
     f = os.path.join(ROOT, 'games', L['gameId'] + '.html')
     if os.path.exists(f):   # لایه‌های تزریقی (CSP، core، meta) را از نسخهٔ موجود نگه می‌داریم
         old = open(f, encoding='utf-8').read()
