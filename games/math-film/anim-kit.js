@@ -106,7 +106,7 @@
     var len = Math.abs(x2 - x1) * 1.35 + 40; path.setAttribute('stroke-dasharray', len); path.setAttribute('stroke-dashoffset', len);
     var hd = S(c, 'path', { d: 'M-9 -7 L3 0 L-9 7 Z', fill: col || C.orange });
     var lb = label ? chip(sv, c, label, { size: 20, bg: col || C.orange, fill: '#fff', ltr: true, shadow: false }) : null;
-    return { g: c, set: function (a) {
+    return { g: c, lb: lb, set: function (a) {
       path.setAttribute('stroke-dashoffset', (len * (1 - a)).toFixed(1));
       var ang = Math.atan2(y - (y + h * 1.6), x2 - mx) * 180 / Math.PI;
       at(hd, x2, y, 1, ang); op(hd, a > .92 ? 1 : 0);
