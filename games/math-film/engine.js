@@ -394,9 +394,9 @@
     };
   }
   /* پس‌زمینهٔ صحنه: حباب‌های رنگی و نمادهای ریاضی شناور (مثل برنامه‌های ریاضی) */
-  function mathBg(sv) {
+  function mathBg(sv, social) {
     var cols = ['#bbdefb', '#c8e6c9', '#fff9c4', '#f8bbd0', '#d1c4e9', '#b2ebf2'], bub = [], sy = [], b = '';
-    var SYM = ['+', '−', '×', '÷', '=', '½', '⅓', '¾', '٪', '۲', '۳', '۵', '۷'];
+    var SYM = social ? ['✦', '♡', '✿', '◌', '☆', '✧', '❋', '☼', '✦', '♡', '✿', '◌', '☆'] : ['+', '−', '×', '÷', '=', '½', '⅓', '¾', '٪', '۲', '۳', '۵', '۷'];
     for (var i = 0; i < 10; i++) b += '<circle r="' + (40 + (i * 37) % 80) + '" fill="' + cols[i % cols.length] + '" opacity=".33"/>';
     for (var j = 0; j < 16; j++) b += '<text text-anchor="middle" dominant-baseline="central" direction="ltr" font-size="' + (34 + (j * 13) % 30) + '" font-weight="900" font-family="Vazirmatn, Tahoma, sans-serif" fill="' + ['#5c6bc0', '#26a69a', '#ef6c00', '#ec407a', '#7e57c2'][j % 5] + '">' + SYM[j % SYM.length] + '</text>';
     sv.innerHTML = b; bub = $$('circle', sv); sy = $$('text', sv);
@@ -450,13 +450,13 @@
       '<div class="ol-prog" id="olBar" role="slider" tabindex="0" aria-label="جای پخش فیلم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>' +
       '<span class="ol-time" id="olTime"></span></div>' +
       '<div class="ol-wait" id="olWait" role="status"><span>⏸ وقت فکر کردن! <b id="olWaitQ"></b> جوابت را در دفترت بنویس، بعد ادامه بده.</span><button type="button" class="ol-btn green" id="olGo">ادامه ←</button></div>' +
-      '<div class="ol-sw" style="margin-top:8px"><button type="button" id="olStop" aria-pressed="true">⏸ سر هر پرسش صبر کن</button><button type="button" id="olSubBtn" aria-pressed="true">💬 زیرنویس</button><button type="button" id="olRate" aria-pressed="false"></button><button type="button" id="olFull" aria-pressed="false">⛶ تمام‌صفحه (برای ضبط فیلم)</button></div>' +
+      '<div class="ol-sw" style="margin-top:8px">' + ((D.id === 'ertebat' || D.id === 'ehsasat') ? '<button type="button" id="mfBookZoom" hidden>🔍 بزرگ کردن پرسش کتاب</button>' : '') + '<button type="button" id="olStop" aria-pressed="true">⏸ سر هر پرسش صبر کن</button><button type="button" id="olSubBtn" aria-pressed="true">💬 زیرنویس</button><button type="button" id="olRate" aria-pressed="false"></button><button type="button" id="olFull" aria-pressed="false">⛶ تمام‌صفحه (برای ضبط فیلم)</button></div>' +
       '<div class="ol-scenes" id="olScenes"></div></section>';
 
     /* صحنه */
     var stage = $('#olStage'); stage.classList.add('stage');
     var bgs = doc.createElementNS(NS, 'svg'); bgs.setAttribute('class', 'bx ol-fx'); bgs.setAttribute('width', W); bgs.setAttribute('height', H); bgs.setAttribute('viewBox', '0 0 ' + W + ' ' + H); bgs.style.left = '0px'; bgs.style.top = '0px'; stage.appendChild(bgs);
-    var bgUpd = mathBg(bgs);
+    var bgUpd = mathBg(bgs, D.id === 'ertebat' || D.id === 'ehsasat');
     var hdr = box(stage, 'hdr', 0, 0, W, 64, '<span class="hn"></span><span class="hp"></span><span class="hb">' + esc(SUBJECT + ' · ' + FILM_LABEL + ' · ' + NAME) + '</span><span class="ht"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>آموزگار: <b>' + esc(IDINFO.teacher) + '</b></span>');
     var panel = box(stage, 'ol-mp mf-mp', 36, 86, 760, 528);
     var side = box(stage, 'ol-side mf-side', 820, 86, 424, 528, '<div class="sh"></div><div class="mf-sv"></div><ul></ul>');
@@ -506,6 +506,77 @@
     function curK(tt, tl) { var k = 0; while (k < tl.cues.length && tl.cues[k] <= tt + 0.02) k++; return k; }
     function sentence(sc, k) { var n = -1; for (var i = 0; i < sc.beats.length; i++) if ('s' in sc.beats[i] && ++n === k) return sc.beats[i].s; return ''; }
     function imgSrc(s) { return s.img ? BASE + 'img/' + s.img + '.jpg' : ''; }
+    // Art is optional and only comes from the lesson's own local asset directory.
+    function storySymbol(mode) {
+      // Motion conveys the lesson concept (not just decorative camera movement).
+      var shapes = {
+        joy: '<circle class="mf-sym-a" cx="52" cy="39" r="19"/><path class="mf-sym-link" d="M52 7v7 M52 64v7 M20 39h7 M77 39h7 M29 16l5 5 M70 57l5 5 M75 16l-5 5 M34 57l-5 5"/>',
+        feel: '<circle class="mf-sym-a" cx="52" cy="40" r="28"/><circle class="mf-detail" cx="42" cy="34" r="3"/><circle class="mf-detail" cx="62" cy="34" r="3"/><path class="mf-sym-lock" d="M40 46q12 13 24 0"/>',
+        see: '<path class="mf-sym-a" d="M11 40Q52 -3 94 40Q52 83 11 40z"/><circle class="mf-sym-b" cx="52" cy="40" r="13"/><circle class="mf-detail" cx="52" cy="40" r="5"/>',
+        hear: '<path class="mf-sym-a" d="M38 56c0 13 20 15 22 2 1-8 12-11 12-25C72 8 34 7 30 30"/><path class="mf-sym-link" d="M39 30c0-13 23-13 23 0 0 9-13 11-13 21 M83 24q12 15 0 30 M90 16q18 23 0 46"/>',
+        act: '<path class="mf-sym-a" d="M20 57 58 19l13 13-38 38H20z"/><path class="mf-sym-b" d="M58 19l9-9 13 13-9 9z"/><path class="mf-sym-link" d="M17 69h65"/>',
+        think: '<path class="mf-sym-a" d="M22 49C12 45 15 30 26 29 26 17 40 12 48 21 55 10 73 16 74 27 89 28 92 47 79 52H22z"/><circle class="mf-sym-b" cx="28" cy="61" r="6"/><circle class="mf-sym-b" cx="17" cy="70" r="4"/>',
+        warning: '<path class="mf-sym-a" d="M52 9 95 70H9z"/><path class="mf-sym-lock" d="M52 29v20 M52 58v1"/>',
+        support: '<path class="mf-sym-a" d="M52 63C41 55 25 45 25 31c0-12 16-14 27-2 11-12 27-10 27 2 0 14-16 24-27 32z"/><path class="mf-sym-link" d="M13 61q13-12 24-4 M91 61Q78 49 67 57"/>',
+        dialogue: '<path class="mf-sym-a" d="M12 16h31a9 9 0 0 1 9 9v11a9 9 0 0 1-9 9H29l-9 7v-7h-8a9 9 0 0 1-9-9V25a9 9 0 0 1 9-9z"/><path class="mf-sym-b" d="M64 30h29a9 9 0 0 1 9 9v10a9 9 0 0 1-9 9h-6v7l-9-7H64a9 9 0 0 1-9-9V39a9 9 0 0 1 9-9z"/><path class="mf-sym-link" d="M44 56 Q53 64 64 25"/>',
+        privacy: '<path class="mf-sym-a" d="M52 7 82 19v21c0 19-13 28-30 34C35 68 22 59 22 40V19z"/><rect x="40" y="33" width="24" height="22" rx="5" class="mf-sym-b"/><path class="mf-sym-lock" d="M45 33v-5a7 7 0 0 1 14 0v5"/>',
+        connect: '<circle class="mf-sym-a" cx="52" cy="39" r="12"/><circle class="mf-sym-b" cx="18" cy="18" r="8"/><circle class="mf-sym-b" cx="87" cy="19" r="8"/><circle class="mf-sym-b" cx="20" cy="63" r="8"/><circle class="mf-sym-b" cx="84" cy="62" r="8"/><path class="mf-sym-link" d="M27 23 41 32 M64 32 78 23 M28 58 41 46 M63 46 76 58"/>',
+        empathy: '<path class="mf-sym-a" d="M52 67 C38 57 20 45 20 29 C20 13 40 10 52 26 C64 10 84 13 84 29 C84 45 66 57 52 67z"/><path class="mf-sym-link" d="M29 39h14l5-8 7 15 6-7h14"/>',
+        gesture: '<path class="mf-sym-a" d="M31 64 23 46c-2-5 4-9 8-5l6 7V20c0-6 8-6 8 0v19-25c0-6 8-6 8 0v25-20c0-6 8-6 8 0v20-13c0-6 8-6 8 0v22c0 13-7 20-19 20H44c-6 0-10-2-13-4z"/><path class="mf-sym-link" d="M17 16l-7-6 M16 28H7 M88 16l7-6 M88 28h9"/>'
+      };
+      return '<svg class="mf-concept" viewBox="0 0 105 80" aria-hidden="true">' + (shapes[mode] || shapes.connect) + '</svg>';
+    }
+    function storyArt(sc, small) {
+      var art = sc.art;
+      if (!art || !/^[a-z0-9-]+$/.test(art.file || '')) return '';
+      var focus = /^(see|hear|act|think)$/.test(art.focus || '') ? ' mf-focus-' + art.focus : '';
+      return '<div class="mf-story' + (small ? ' mf-story-small' : '') + focus + '">' +
+        '<img class="mf-story-backdrop" src="' + BASE + 'art/' + esc(art.file) + '.jpg" alt="">' +
+        '<img class="mf-story-img" src="' + BASE + 'art/' + esc(art.file) + '.jpg" alt="">' +
+        '<div class="mf-story-glow"></div>' + storySymbol(art.mode) + '<svg class="mf-story-path" viewBox="0 0 300 100" aria-hidden="true">' +
+        '<path d="M20 75 C80 8 205 100 280 25"/><circle cx="20" cy="75" r="6"/><circle cx="280" cy="25" r="6"/></svg>' +
+        '<span class="mf-story-badge"><i>' + esc(art.icon || '✦') + '</i>' + esc(art.label || 'داستان درس') + '</span>' +
+        '<span class="mf-story-spark mf-story-spark-a">✦</span><span class="mf-story-spark mf-story-spark-b">✧</span></div>';
+    }
+    // Simple safe-action diagrams for cases where a photograph-like story would be misleading.
+    function storyVector(sc, small) {
+      var v = sc.visual || {}, inner;
+      if (v.kind === 'crossing') {
+        inner = '<rect x="0" y="0" width="760" height="230" fill="#d8f2e6"/><rect x="0" y="230" width="760" height="260" fill="#667d87"/>' +
+          '<path d="M0 270H760M0 450H760" stroke="#e9f5ec" stroke-width="8" stroke-dasharray="24 18"/>' +
+          '<path d="M280 250h200 M280 295h200 M280 340h200 M280 385h200 M280 430h200 M280 475h200" stroke="#fff" stroke-width="26" opacity=".85"/>' +
+          '<rect x="30" y="120" width="175" height="110" rx="8" fill="#f7dfaf"/><path d="M18 120l99-72 100 72z" fill="#e7a880"/>' +
+          '<rect x="632" y="123" width="30" height="107" rx="6" fill="#507264"/><rect x="612" y="48" width="70" height="105" rx="18" fill="#31584e"/>' +
+          '<circle cx="647" cy="78" r="14" fill="#758f82"/><circle class="mf-vector-light" cx="647" cy="122" r="14" fill="#8ee0a8"/>' +
+          '<g class="mf-vector-walker"><circle cx="380" cy="145" r="19" fill="#f7c296"/><path d="M380 166v45m0-32-20 15m20-15 20 15m-20 17-16 30m16-30 16 30" fill="none" stroke="#166c60" stroke-width="10" stroke-linecap="round"/></g>' +
+          '<g transform="translate(50 348)"><rect width="150" height="46" rx="19" fill="#f2ba79"/><path d="M36 0l17-27h58l23 27" fill="#f2ba79"/><circle cx="32" cy="47" r="15" fill="#324b4c"/><circle cx="120" cy="47" r="15" fill="#324b4c"/></g>';
+      } else if (v.kind === 'trusted') {
+        inner = '<rect width="760" height="490" fill="#dcefe6"/><circle cx="380" cy="230" r="162" fill="#eef8e8"/>' +
+          '<path d="M515 245l93-82 94 82v132H515z" fill="#ffdda6"/><path d="M503 245l105-94 105 94" fill="none" stroke="#a75d48" stroke-width="16" stroke-linecap="round"/>' +
+          '<rect x="587" y="290" width="42" height="87" rx="5" fill="#7ebca1"/>' +
+          '<g transform="translate(143 176)"><circle cx="55" cy="38" r="32" fill="#f6be8a"/><path d="M55 72v90m0-65-49 30m49-30 42-42m-42 107-36 62m36-62 36 62" stroke="#176f61" stroke-width="18" stroke-linecap="round" fill="none"/></g>' +
+          '<path class="mf-vector-route" d="M293 302Q382 235 497 289" fill="none" stroke="#248e70" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 13"/>' +
+          '<path d="M476 271l29 19-31 13" fill="none" stroke="#248e70" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<g transform="translate(350 77)"><circle cx="38" cy="38" r="37" fill="#fff5df" stroke="#e8af55" stroke-width="5"/><path d="M38 18v26m0 12v1" stroke="#c9784a" stroke-width="7" stroke-linecap="round"/></g>';
+      } else return '';
+      return '<div class="mf-vector' + (small ? ' mf-vector-small' : '') + '"><svg viewBox="0 0 760 490" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + inner + '</svg><span class="mf-story-badge">' + esc(v.label || '') + '</span></div>';
+    }
+    function emotionStrip(k) {
+      // Right-to-left order exactly follows the seven faces in the book.
+      var faces = [
+        ['ترس','۱','M35 44 a5 6 0 1 0 0.01 0','M24 28 L30 24 M40 24 L46 28'],
+        ['اخم','۶','M27 49 L43 49','M24 26 L31 30 M39 30 L46 26'],
+        ['عصبانیت','۷','M27 50 Q35 43 43 50','M24 25 L31 30 M39 30 L46 25'],
+        ['اندوه','۵','M27 51 Q35 43 43 51','M24 29 L31 26 M39 26 L46 29'],
+        ['خجالت','۲','M29 48 Q35 52 41 48','M25 27 L31 27 M39 27 L45 27'],
+        ['شادی','۳','M26 45 Q35 57 44 45','M25 27 L31 27 M39 27 L45 27'],
+        ['تعجب','۴','M35 44 a5 6 0 1 0 0.01 0','M25 25 L31 25 M39 25 L45 25']
+      ];
+      return '<div class="mf-emotions">' + faces.map(function(f,i) {
+        var revealed = i < 4 || k >= 4;
+        return '<div class="mf-emotion' + (revealed ? ' on' : '') + '"><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="31" fill="#ffe6a2" stroke="#d99f2b" stroke-width="2"/><path d="' + f[3] + '" stroke="#614127" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="28" cy="35" r="3" fill="#423124"/><circle cx="42" cy="35" r="3" fill="#423124"/><path d="' + f[2] + '" stroke="#9c5137" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span>' + (revealed ? esc(f[0] + ' ' + f[1]) : '؟') + '</span></div>';
+      }).join('') + '</div>';
+    }
     function pts(list, k) { return list.map(function (p, i) { return '<li class="' + (i === k ? 'now' : '') + (p[1] ? ' tone-' + p[1] : '') + '">' + p[0] + '</li>'; }).join(''); }
 
     /* محتوای صحنه — فقط وقتی جملهٔ تازه‌ای شروع شود دوباره ساخته می‌شود */
@@ -542,7 +613,8 @@
       }
       animFor = -1; animDraw = null;
       if (st.view === 'card' && sc.id === D.scenes[0].id) {
-        panel.innerHTML = '<div class="ol-ly big tone-blue mf-in"><div class="em">🎬</div><div class="bt">' + esc(FILM_LABEL + ' ' + LESSON) + '</div><div class="bs">صفحه‌های ' + PG + ' کتاب ' + esc(SUBJECT) + '<br>' + esc(D.chapter || '') + '</div></div>';
+        if (sc.art) panel.innerHTML = '<div class="mf-opening">' + storyArt(sc, false) + '<div class="mf-opening-copy"><div class="mf-opening-kicker">' + (D.id === 'ehsasat' ? 'سفری برای شناخت احساس‌ها' : 'یک سفر برای با هم بودن') + '</div><div class="bt">' + esc(FILM_LABEL + ' ' + LESSON) + '</div><div class="bs">صفحه‌های ' + PG + ' کتاب ' + esc(SUBJECT) + '</div></div></div>';
+        else panel.innerHTML = '<div class="ol-ly big tone-blue mf-in"><div class="em">🎬</div><div class="bt">' + esc(FILM_LABEL + ' ' + LESSON) + '</div><div class="bs">صفحه‌های ' + PG + ' کتاب ' + esc(SUBJECT) + '<br>' + esc(D.chapter || '') + '</div></div>';
         sv.innerHTML = '';
         var L0 = [['📖 صفحه‌های ' + PG + ' کتاب'], ['✏️ همهٔ پرسش‌ها، به ترتیب کتاب'], ['🤔 هر جا فیلم ایستاد، اول خودت فکر کن'], ['📒 جوابت را در دفترت بنویس، بعد «ادامه»', 'ok']];
         ul.innerHTML = pts(L0.slice(0, Math.max(1, Math.min(L0.length, k + 1))), Math.min(L0.length - 1, k));
@@ -553,14 +625,16 @@
         fitLines($('.mf-end ol', panel), 25, 18);
       } else if (st.view === 'q') {
         var src = imgSrc(sc);
-        panel.innerHTML = src ? '<div class="ol-ly mf-in"><div class="ph"><img src="' + src + '" alt=""><i class="shine"></i></div><div class="ly-cap">صفحهٔ ' + fa(sc.page) + ' کتاب</div></div>' : '';
-        sv.innerHTML = '';
+        var picture = sc.visual ? storyVector(sc, false) : (sc.art && !sc.artAfterOnly ? storyArt(sc, false) : '');
+        panel.innerHTML = picture || (src ? '<div class="ol-ly mf-in"><div class="ph"><img src="' + src + '" alt=""><i class="shine"></i></div><div class="ly-cap">صفحهٔ ' + fa(sc.page) + ' کتاب</div></div>' : '');
+        sv.innerHTML = picture && src ? '<img class="mf-thumb" src="' + src + '" alt="پرسش کتاب" title="بزرگ کردن پرسش کتاب">' : '';
         ul.innerHTML = pts([['📖 پرسش صفحهٔ ' + fa(sc.page) + ' کتاب را با دقّت بخوان']].concat(asked), asked.length);
       } else {
         if (st.fig && !(same && k > prevK)) delete st.fig._nw;   /* تازه‌ها فقط وقتی جملهٔ نو شروع شود آرام پیدا می‌شوند */
         var wide = wideFig(st.fig), fh = st.fig ? figHtml(st.fig, prg) : '';
         var tall = fh && wide && st.fig.tall ? ' tall' : '';
-        panel.innerHTML = (fh && wide ? '<div class="mf-band' + tall + '">' + fh + '</div>' : '') + '<ol class="mf-bd' + (fh && wide ? ' under' + tall : '') + '">' + st.lines.map(function (l) {
+        var story = !fh && sc.emotionStrip ? emotionStrip(k) : (!fh && sc.visual ? storyVector(sc, true) : (!fh && sc.art ? storyArt(sc, true) : ''));
+        panel.innerHTML = (fh && wide ? '<div class="mf-band' + tall + '">' + fh + '</div>' : story) + '<ol class="mf-bd' + (fh && wide ? ' under' + tall : story ? ' under-story' : '') + '">' + st.lines.map(function (l) {
           var fresh = same && l.at > prevK && l.at === k;
           return '<li class="' + (l.ans ? 'ans' : '') + (fresh ? ' fresh' : '') + '">' + (l.ans ? '<span class="mf-chk" aria-hidden="true">✔</span>' : '') + fmt(l.t) + '</li>';
         }).join('') + '</ol>';
@@ -580,11 +654,13 @@
       var li = $$('li', box2), h = 0;
       while (box2.scrollHeight > box2.clientHeight + 2 && h < li.length - 1) li[h++].style.display = 'none';
     }
-    function openZoom() { var s = SC[cur]; if (!s.img) return; $('img', zoom).src = imgSrc(s); zoom.hidden = false; }
-    zoom.addEventListener('click', function () { zoom.hidden = true; });
+    function openZoom() { var s = SC[cur]; if (!s.img) return; $('img', zoom).src = imgSrc(s); zoom.hidden = false; if (doc.activeElement === $('#mfBookZoom')) $('button', zoom).focus(); }
+    zoom.addEventListener('click', function () { zoom.hidden = true; if (doc.activeElement === $('button', zoom) && $('#mfBookZoom')) $('#mfBookZoom').focus(); });
+    if ($('#mfBookZoom')) $('#mfBookZoom').onclick = openZoom;
 
     function paint() {
       var sc = SC[cur], tl = TL[cur];
+      if ($('#mfBookZoom')) $('#mfBookZoom').hidden = !sc.img;
       if (sc.bism) {
         introEl.style.display = 'block'; [hdr, panel, side, hk].forEach(function (e) { e.style.visibility = 'hidden'; });
         introDraw(t, tl); lastKey = 'bism';
@@ -613,6 +689,7 @@
           try { animDraw(t, P, { k: k, talk: talk, wait: think, clk: reduced() ? 0 : clock, e0: tl.ends[0] || 0, cues: tl.cues, ends: tl.ends, pauses: tl.pauses }); } catch (er2) { animDraw = null; if (G.console) G.console.error(er2); }
         }
       }
+      stage.classList.toggle('mf-motion-paused', !playing || !!waitFor || !!hold);
       bgUpd(reduced() ? 0 : clock);
       var pz = waitFor || (hold && hold.p);
       if (pz) {
@@ -750,7 +827,7 @@
     G.addEventListener('resize', fit); fit();
     G.addEventListener('keydown', function (e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.key === 'Escape' && !zoom.hidden) { zoom.hidden = true; return; }
+      if (e.key === 'Escape' && !zoom.hidden) { zoom.hidden = true; if (doc.activeElement === $('button', zoom) && $('#mfBookZoom')) $('#mfBookZoom').focus(); return; }
       var free = e.target === doc.body || e.target === $('#main') || e.target === stage;
       if (!free) return;
       if (e.code === 'Space') { e.preventDefault(); $('#olPlay').click(); }

@@ -60,3 +60,69 @@
 .stage .mf-an { position: absolute; inset: 0; width: 100%; height: 100%; display: block; font-family: Vazirmatn, Tahoma, sans-serif; }
 .stage .mf-side.an .mf-thumb { max-height: 116px; }
 .stage .mf-side.an li { font-size: 19px; line-height: 1.6; padding: 5px 11px; }
+
+/* قاب داستانی اختیاری مطالعات: همان تابلو و ستون کتاب، با حرکت آرامِ هدفمند */
+.stage .mf-story { position:absolute; inset:16px; border-radius:22px; overflow:hidden; background:#174c45; box-shadow:0 12px 30px rgba(23,75,63,.17); }
+.stage .mf-story-img { display:block; width:100%; height:100%; object-fit:cover; transform:scale(1.04); animation:mfStoryCamera 18s ease-in-out infinite alternate; }
+.stage .mf-story-glow { position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,44,39,.05) 30%,rgba(8,44,39,.58) 100%); pointer-events:none; }
+.stage .mf-story-badge { position:absolute; right:20px; bottom:18px; display:flex; align-items:center; gap:10px; color:#fff; background:rgba(9,69,58,.85); border:1px solid rgba(255,232,163,.65); border-radius:999px; padding:9px 17px; font-size:19px; font-weight:900; box-shadow:0 5px 18px rgba(0,0,0,.18); }
+.stage .mf-story-badge i { font-style:normal; color:#ffdb79; font-size:23px; animation:mfStoryTwinkle 3s ease-in-out infinite; }
+.stage .mf-story-path { position:absolute; left:16px; bottom:12px; width:160px; height:55px; fill:#ffe49d; stroke:#fff1bc; stroke-width:3; opacity:.8; filter:drop-shadow(0 2px 5px rgba(0,0,0,.25)); }
+.stage .mf-story-path path { fill:none; stroke-dasharray:7 10; animation:mfStoryPath 5s linear infinite; }
+.stage .mf-story-spark { position:absolute; color:#fff2b9; text-shadow:0 2px 10px #b37c24; font-size:25px; animation:mfStoryFloat 3.5s ease-in-out infinite alternate; }
+.stage .mf-story-spark-a { top:18px; right:24px; }.stage .mf-story-spark-b { top:58px; left:35px; animation-delay:-1.5s; }
+.stage .mf-story-small { inset:auto 20px auto 20px; top:16px; height:202px; }
+.stage .mf-story-small .mf-story-badge { bottom:10px; right:12px; padding:5px 12px; font-size:16px; }
+.stage .mf-story-small .mf-story-path { width:120px; height:43px; }
+.stage .mf-bd.under-story { top:226px; padding-top:6px; }
+.stage .mf-opening { position:absolute; inset:0; overflow:hidden; border-radius:22px; background:#174c45; }
+.stage .mf-opening .mf-story { inset:0; border-radius:0; }
+.stage .mf-opening .mf-story-glow { background:linear-gradient(90deg,rgba(7,52,44,.22),rgba(7,52,44,.90)); }
+.stage .mf-opening .mf-story-badge { display:none; }
+.stage .mf-opening-copy { position:absolute; right:42px; top:104px; max-width:590px; color:#fff; text-shadow:0 3px 16px rgba(0,0,0,.35); }
+.stage .mf-opening-kicker { color:#ffe5a0; font-size:23px; font-weight:800; margin-bottom:16px; }
+.stage .mf-opening .bt { font-size:38px; line-height:1.65; font-weight:900; }
+.stage .mf-opening .bs { margin-top:14px; color:#e7fff3; font-size:22px; font-weight:700; }
+@keyframes mfStoryCamera { from { transform:scale(1.04) translateX(-1%); } to { transform:scale(1.13) translateX(1%); } }
+@keyframes mfStoryPath { to { stroke-dashoffset:-68; } }
+@keyframes mfStoryFloat { from { transform:translateY(0) scale(.85); opacity:.5; } to { transform:translateY(-9px) scale(1.12); opacity:1; } }
+@keyframes mfStoryTwinkle { 50% { transform:scale(1.3) rotate(15deg); } }
+.stage.mf-motion-paused .mf-story-img,.stage.mf-motion-paused .mf-story-badge i,.stage.mf-motion-paused .mf-story-path path,.stage.mf-motion-paused .mf-story-spark { animation-play-state:paused; }
+@media (prefers-reduced-motion:reduce) { .stage .mf-story-img,.stage .mf-story-badge i,.stage .mf-story-path path,.stage .mf-story-spark { animation:none; } }
+.stage .mf-story-backdrop { display:none; }
+.stage .mf-story-small .mf-story-backdrop { display:block; position:absolute; width:100%; height:100%; object-fit:cover; filter:blur(20px) brightness(.64); transform:scale(1.15); }
+.stage .mf-story-small .mf-story-img { position:relative; object-fit:contain; animation:none; transform:none; filter:drop-shadow(0 3px 9px rgba(0,0,0,.25)); }
+.stage .mf-emotions { position:absolute; top:16px; left:20px; right:20px; height:202px; border-radius:20px; padding:12px; display:flex; justify-content:space-around; align-items:center; gap:6px; direction:rtl; background:linear-gradient(135deg,#e6f7ed,#fff8de); border:2px solid #cfe8d6; }
+.stage .mf-emotion { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:7px; font-size:16px; font-weight:900; color:#175f50; }
+.stage .mf-emotion svg { width:100%; max-width:70px; filter:drop-shadow(0 3px 3px rgba(98,66,20,.16)); }
+.stage .mf-emotion:not(.on) span { color:#8a9b93; }
+.stage .mf-concept { position:absolute; top:14px; left:16px; width:96px; height:73px; padding:6px; border-radius:18px; background:rgba(10,68,57,.76); border:1px solid rgba(255,235,181,.6); box-shadow:0 4px 16px rgba(0,0,0,.2); }
+.stage .mf-concept .mf-sym-a,.stage .mf-concept .mf-sym-b { fill:#f8d984; stroke:#fff4d0; stroke-width:2; transform-origin:center; animation:mfConceptPulse 3s ease-in-out infinite; }
+.stage .mf-concept .mf-sym-b { fill:#bdebd5; animation-delay:-1.5s; }
+.stage .mf-concept .mf-sym-link,.stage .mf-concept .mf-sym-lock { fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-dasharray:5 5; animation:mfStoryPath 3s linear infinite; }
+.stage .mf-story-small .mf-concept { width:67px; height:50px; top:8px; left:10px; padding:3px; }
+@keyframes mfConceptPulse { 50% { opacity:.7; transform:scale(.9); } }
+.stage.mf-motion-paused .mf-concept * { animation-play-state:paused; }
+@media (prefers-reduced-motion:reduce) { .stage .mf-concept * { animation:none; } }
+.stage .mf-concept .mf-detail { fill:#315b4e; }
+/* Two safe-action diagrams and camera focus for the four senses/activities. */
+.stage .mf-vector { position:absolute; inset:16px; border-radius:22px; overflow:hidden; background:#dcefe6; }
+.stage .mf-vector svg { width:100%; height:100%; display:block; }
+.stage .mf-vector-small { inset:auto 20px auto 20px; top:16px; height:202px; }
+.stage .mf-vector-small .mf-story-badge { bottom:8px; right:10px; padding:5px 12px; font-size:16px; }
+.stage .mf-vector-walker { animation:mfCrossSafely 9s ease-in-out infinite alternate; }
+.stage .mf-vector-route { animation:mfStoryPath 3s linear infinite; }
+.stage .mf-vector-light { animation:mfConceptPulse 3s ease-in-out infinite; transform-origin:647px 122px; }
+@keyframes mfCrossSafely { 0%,20% { transform:translate(0,0); } 80%,100% { transform:translate(0,190px); } }
+.stage .mf-story:not(.mf-story-small).mf-focus-see .mf-story-img { animation-name:mfFocusSee; }
+.stage .mf-story:not(.mf-story-small).mf-focus-hear .mf-story-img { animation-name:mfFocusHear; }
+.stage .mf-story:not(.mf-story-small).mf-focus-act .mf-story-img { animation-name:mfFocusAct; }
+.stage .mf-story:not(.mf-story-small).mf-focus-think .mf-story-img { animation-name:mfFocusThink; }
+@keyframes mfFocusSee { from { transform:scale(1.08); } to { transform:scale(1.22); } }
+@keyframes mfFocusHear { from { transform:scale(1.28) translateY(5%); } to { transform:scale(1.40) translateY(7%); } }
+@keyframes mfFocusAct { from { transform:scale(1.27) translateX(8%); } to { transform:scale(1.37) translateX(8%); } }
+@keyframes mfFocusThink { from { transform:scale(1.28) translateX(-8%); } to { transform:scale(1.38) translateX(-8%); } }
+.stage.mf-motion-paused .mf-vector-walker,.stage.mf-motion-paused .mf-vector-route,.stage.mf-motion-paused .mf-vector-light { animation-play-state:paused; }
+@media (prefers-reduced-motion:reduce) { .stage .mf-vector-walker,.stage .mf-vector-route,.stage .mf-vector-light { animation:none; } }
+
+@media (prefers-reduced-motion:reduce) { .stage .mf-story:not(.mf-story-small)[class*="mf-focus-"] .mf-story-img { animation:none; } }

@@ -8,7 +8,7 @@ const sw = read('sw.js'), teacher = read('panels/teacher.html');
 const ctx = {self:{registration:{scope:'https://example.org/'},addEventListener(){}}, URL, Request, Response, console, setTimeout, clearTimeout, Map, caches:{}, fetch:async()=>new Response('')};
 vm.createContext(ctx);vm.runInContext(sw,ctx);
 for (const file of fs.readdirSync(path.join(root,'tools/motaleat-film')).filter(f=>f.endsWith('.json'))) {
-  const L = JSON.parse(read('tools/motaleat-film/'+file)), id=L.id, gid=L.gameId, page='games/'+gid+'.html', total={ertebat:20,ehsasat:25,hamdeli:9}[id];
+  const L = JSON.parse(read('tools/motaleat-film/'+file)), id=L.id, gid=L.gameId, page='games/'+gid+'.html', total={ertebat:20,ehsasat:25,hamdeli:9,goruh:21}[id];
   assert.ok(total, 'add an explicit expected question count for '+id);
   assert.equal(gid,'motaleat-film-'+id); const html=read(page);
   for(const x of ['riazi5/engine.css','math-film/engine.css','math-film/engine.js','hakim-companion.js','hakim-visit.js','../motaleat.html',`math-film/${id}/data.js`]) assert.ok(html.includes(x),x);
@@ -18,6 +18,7 @@ for (const file of fs.readdirSync(path.join(root,'tools/motaleat-film')).filter(
   assert.equal(L.scenes.filter(s=>!s.card).length,total);assert.ok(L.scenes[0].card && L.scenes.at(-1).card);assert.match(L.scenes.at(-1).beats.at(-1).s,/خسته نباشی! آموزگارت، مهدی شریفیان/);
   assert.doesNotMatch(JSON.stringify(L),/آفرین|درست گفتی|پله‌پله|بازی بعد|آزمون بعد/);
   for(const s of L.scenes){
+    if(s.art){assert.match(s.art.file,/^[a-z0-9-]+$/);const art=`games/math-film/${id}/art/${s.art.file}.jpg`;assert.ok(exists(art),art);assert.ok(sw.includes(`'./${art}'`),art+' must be available offline');}
     assert.ok(exists(`games/math-film/${id}/a/${s.id}.mp3`));assert.ok(ctx.isPhase5Audio(new URL(`https://example.org/games/math-film/${id}/a/${s.id}.mp3`)));
     assert.ok(s.beats.some(b=>b.s)); if(!s.card){assert.ok(s.img&&exists(`games/math-film/${id}/img/${s.img}.jpg`));const pi=s.beats.findIndex(b=>b.pause);assert.ok(pi>0&&s.beats.slice(pi+1).some(b=>b.s&&(b.b||b.a)));}
   }
