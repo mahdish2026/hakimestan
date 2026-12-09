@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.284';
+const VERSION = 'hakim-v1.5.285';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -260,6 +260,16 @@ const PREFETCH_PAGES = [
   './games/math-film/ehsasat/img/q21.jpg',
   './games/motaleat-film-ertebat.html',
   './games/math-film/ertebat/data.js',
+  './games/math-film/ertebat/art/bus.jpg',
+  './games/math-film/ertebat/art/classroom.jpg',
+  './games/math-film/ertebat/art/courtyard.jpg',
+  './games/math-film/ertebat/art/family.jpg',
+  './games/math-film/ertebat/art/father.jpg',
+  './games/math-film/ertebat/art/feelings.jpg',
+  './games/math-film/ertebat/art/gesture.jpg',
+  './games/math-film/ertebat/art/library.jpg',
+  './games/math-film/ertebat/art/phone.jpg',
+  './games/math-film/ertebat/art/privacy.jpg',
   './games/math-film/ertebat/img/q01.jpg',
   './games/math-film/ertebat/img/q03.jpg',
   './games/math-film/ertebat/img/q04.jpg',
