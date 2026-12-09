@@ -710,6 +710,7 @@ html.hk-reduce-motion .cinema-toggle, html.hk-reduce-motion .cinema-grain { disp
       <a href="#sec-games">بازی‌ها</a>
       <a href="#sec-tools">ابزارها</a>
       <a href="#sec-concepts">علوم پنجم</a>
+      <a href="#sec-motaleat">مطالعات پنجم</a>
     </nav>
 
     <!-- ================= محتوا (ساخت با جاوااسکریپت) ================= -->
@@ -860,6 +861,13 @@ const SECTIONS = [
     ]
   },
   {
+    id: 'sec-motaleat', inLesson: true,
+    title: 'فیلم‌های درس مطالعات پنجم', icon: '🧭',
+    note: 'آموزش و حل فعالیت‌های کتاب، به ترتیب و با مکث برای فکر کردن.',
+    more: { href: 'motaleat.html#films', label: 'مدرسهٔ مطالعات' },
+    videos: [ { id:'motaleat-film-ertebat', title:'درس ۱: من با دیگران ارتباط برقرار می‌کنم', desc:'پرسش‌ها و فعالیت‌های صفحه‌های ۲ تا ۶، کاربرگه و فعالیت پایانی', link:'games/motaleat-film-ertebat.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/ertebat/img/q03.jpg', mins:10 }, { id:'motaleat-film-ehsasat', title:'درس ۲: احساسات ما', desc:'پرسش‌ها و فعالیت‌های صفحه‌های ۷ تا ۱۱، کاربرگه و فعالیت پایانی', link:'games/motaleat-film-ehsasat.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/ehsasat/img/q01.jpg', mins:12 }, { id:'motaleat-film-hamdeli', title:'درس ۳: همدلی با دیگران', desc:'فعالیت‌های صفحه‌های ۱۲ تا ۱۵ با تصویر کتاب و روایت', link:'games/motaleat-film-hamdeli.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/hamdeli/img/q01.jpg', mins:5 } ]
+  },
+  {
     id: 'sec-math-films',
     inLesson: true, // فیلم حل تمرین در صفحهٔ خودش پخش می‌شود (تخته، شکل‌ها و مکث «فکر کن» هم‌زمان با صدا)
     title: 'فیلم‌های حل تمرین ریاضی پنجم',
@@ -875,7 +883,12 @@ const SECTIONS = [
       { id:'math-film-taqaron', title:'تقارن محوری (صفحه‌های ۱۰۳ تا ۱۰۹)', desc:'۲۴ پرسش کتاب: خط تقارن، قرینهٔ نقطه و شکل روی شطرنجی و با گونیا و خط‌کش، شمردن خط‌های تقارن و مساحت با تقارن', link:'games/math-film-taqaron.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/taqaron/img/q08.jpg', mins:22 },
       { id:'math-film-markazi', title:'تقارن مرکزی (صفحه‌های ۱۱۰ تا ۱۱۲)', desc:'۱۲ پرسش کتاب: نیم دور چرخاندن شکل حول نقطه، قرینه نسبت به نقطه روی شطرنجی، رنگ‌آمیزی با مرکز تقارن و مقایسهٔ تقارن محوری و مرکزی', link:'games/math-film-markazi.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/markazi/img/q04.jpg', mins:15 },
       { id:'math-film-zavieh', title:'زاویه و نیمساز (صفحه‌های ۱۱۳ تا ۱۱۷)', desc:'۱۵ پرسش کتاب: مجموع زاویه‌های مثلث، پیدا کردن زاویهٔ مجهول، رسم نیمساز با نقاله و نیمساز و خط تقارن مثلث', link:'games/math-film-zavieh.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/zavieh/img/q04.jpg', mins:16 },
-      { id:'math-film-chandzeli', title:'چندضلعی‌ها و مجموع زاویه‌های آنها (صفحه‌های ۱۱۸ تا ۱۲۳)', desc:'۱۷ پرسش کتاب: ویژگی‌های چهارضلعی‌ها، مجموع زاویه‌های چهارضلعی، قطرهای متوازی‌الاضلاع، مستطیل، لوزی و مربع و رسم چهارضلعی با قطرها', link:'games/math-film-chandzeli.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/chandzeli/img/q04.jpg', mins:18 }
+      { id:'math-film-chandzeli', title:'چندضلعی‌ها و مجموع زاویه‌های آنها (صفحه‌های ۱۱۸ تا ۱۲۳)', desc:'۱۷ پرسش کتاب: ویژگی‌های چهارضلعی‌ها، مجموع زاویه‌های چهارضلعی، قطرهای متوازی‌الاضلاع، مستطیل، لوزی و مربع و رسم چهارضلعی با قطرها', link:'games/math-film-chandzeli.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/chandzeli/img/q04.jpg', mins:18 },
+      { id:'math-film-morur4', title:'مرور فصل ۴ (صفحه‌های ۱۲۴ تا ۱۲۸)', desc:'۱۶ پرسش مرور فصل: خط تقارن، نیمساز، مجموع زاویه‌های مثلث و چهارضلعی، معمای چوب‌کبریت‌ها و مرکز تقارن', link:'games/math-film-morur4.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/morur4/img/q07.jpg', mins:14 },
+      { id:'math-film-ashari', title:'عددهای اعشاری (صفحه‌های ۱۳۰ تا ۱۳۸)', desc:'۲۰ پرسش آغاز فصل ۵: دهم، صدم و هزارم روی نوار، خط‌کش، مربع و محور، جدول ارزش مکانی، گسترده، الگوها و مقایسهٔ عددهای اعشاری', link:'games/math-film-ashari.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/ashari/img/q18.jpg', mins:21 },
+      { id:'math-film-jamashari', title:'جمع عددهای اعشاری (صفحه‌های ۱۳۹ تا ۱۴۲)', desc:'۱۴ پرسش کتاب: جمع روی محور، جمع مرحله‌به‌مرحله در جدول ارزش مکانی، جمع ستونی، حاصل تقریبی و دقیق، هرم‌ها، کارت‌ها، محیط و ترازو', link:'games/math-film-jamashari.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/jamashari/img/q03.jpg', mins:17 },
+      { id:'math-film-tafriq', title:'تفریق عددهای اعشاری (صفحه‌های ۱۴۳ تا ۱۴۶)', desc:'۱۳ پرسش کتاب: تفریق روی محور، تفریق مرحله‌به‌مرحله در جدول ارزش مکانی، تفریق با هزارم‌ها و قرض گرفتن، تفریق‌های اشتباه، ماشین‌ها، هرم‌ها و مسابقهٔ شنا', link:'games/math-film-tafriq.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/tafriq/img/q03.jpg', mins:17 },
+      { id:'math-film-zarbashari', title:'ضرب عددهای اعشاری (صفحه‌های ۱۴۷ تا ۱۵۲)', desc:'۱۶ پرسش کتاب: ضرب روی محور و جدول صدتایی، ضرب با کسر و شمردن رقم‌های اعشاری، جای ممیز، ضرب در ۱۰ و ۱۰۰ و ۱۰۰۰، حاصل تقریبی، مساحت، خرید میوه، ماشین‌های ضرب و بطری آب', link:'games/math-film-zarbashari.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/zarbashari/img/q02.jpg', mins:21 }
     ]
   },
   {
