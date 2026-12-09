@@ -1,0 +1,67 @@
+/* farsi-film/engine.css — فیلم‌های حل تمرین فارسی پنجم (حکیمستان)
+   پوسته، نوار بالا، پردهٔ شروع، صحنهٔ ۱۲۸۰×۷۲۰، دکمه‌ها و فهرست بخش‌ها از riazi5/engine.css می‌آیند
+   (همان ظاهر برنامه‌های ریاضی صفحه‌های ۸۶ تا ۹۲)؛ این‌جا فقط درونِ صحنهٔ حل تمرین: تابلو، شکل‌ها، کارت پایان و بزرگ‌نمایی کتاب.
+   رنگ پوستهٔ فارسی: فیروزه‌ای و طلایی (کاشی ایرانی) تا از فیلم‌های ریاضی (سبز) جدا باشد. */
+
+/* ── پوستهٔ فارسی: «کاشی فیروزه‌ای و طلایی» (body[data-world="farsi5"]) ── */
+body[data-world="farsi5"] {
+  --b: #0f6f7d; --b2: #15889a; --bl: #e2f2f5; --bg: #fbf9f4; --line: #e6ddc9; --line2: #d5c7a8; --surface-soft: #f5f1e6;
+  --mut: #5b6a6d; --ink: #1f2b2d; --shadow: 0 6px 22px rgba(60, 60, 30, .10); --primary: var(--b); --primary-soft: #e2f2f5;
+  --hw-d1: #0b3d45; --hw-d2: #0f6f7d; --rz-wood: #9b6a3c; --rz-wood2: #6f4523; --rz-gold: #d4a017;
+}
+body[data-world="farsi5"] .film-ic { background: linear-gradient(135deg, #0f6f7d, #d4a017); }
+
+/* تابلوی حل (سفید، مثل تابلوی برنامه‌ها) */
+.stage .mf-mp { position: absolute; }
+.stage .mf-bd { position: absolute; inset: 0; margin: 0; list-style: none; padding: 22px 30px; overflow: hidden; font-size: 27px; scroll-behavior: auto; }
+.stage .mf-bd.under { top: 222px; padding-top: 8px; }
+.stage .mf-bd li { line-height: 1.75; font-weight: 700; color: #23343a; padding: 3px 14px; border-radius: 14px; margin-bottom: 5px; background: #fbf7ec; border-right: 6px solid #d8c48f; }
+.stage .mf-bd li.ans { background: #e6f4f4; color: #0c5c68; font-weight: 900; border-right-color: #2e8f9d; }
+.stage .mf-bd li.fresh { animation: mfWrite .7s ease both; }
+/* نشانهٔ ✔ در قلم تخته دیده نمی‌شود؛ به‌جایش واژهٔ «پاسخ» */
+.stage .mf-chk { display: inline-block; margin-left: 8px; padding: 0 10px; border-radius: 999px; background: #0f6f7d; color: #fff; font-size: .62em; font-weight: 800; vertical-align: middle; }
+.stage .mf-band { position: absolute; top: 16px; left: 20px; right: 20px; height: 198px; display: grid; place-items: center; background: #fdfbf5; border: 2px solid #ebe1cc; border-radius: 18px; padding: 6px 10px; overflow: hidden; }
+.stage .mf-band.tall { height: 292px; }
+.stage .mf-bd.under.tall { top: 316px; }
+.stage .mf-gn { animation: mfGeo .9s ease both; }
+.stage .mf-band svg, .stage .mf-sfig svg { width: 100%; height: 100%; display: block; font-family: Vazirmatn, Tahoma, sans-serif; }
+
+/* ستون کنار: شکل چهارگوش یا تصویر کوچک کتاب، و پرسش‌های «فکر کن» */
+.stage .mf-side { display: flex; flex-direction: column; padding-bottom: 142px; }
+.stage .mf-side .sh { flex: none; }
+.stage .mf-side ul { flex: 1; min-height: 0; }
+.stage .mf-side.nopts ul { display: none; }
+.stage .mf-side li { font-size: 20px; }
+.stage .mf-sv { flex: none; }
+.stage .mf-sv:empty { display: none; }
+.stage .mf-thumb { display: block; max-width: 100%; max-height: 170px; margin: 0 auto 10px; object-fit: contain; border: 5px solid #fff; border-radius: 14px; box-shadow: 0 8px 20px rgba(70, 45, 20, .22); cursor: zoom-in; background: #fff; }
+.stage .mf-sfig { height: 318px; background: #fdfbf5; border: 2px solid #ebe1cc; border-radius: 18px; padding: 8px; display: grid; place-items: center; overflow: hidden; }
+.stage .mf-fig .mf-hl, .stage .mf-hl { animation: mfPulse .8s ease-in-out infinite alternate; }
+
+/* کارت پایان: آنچه با هم یاد گرفتیم */
+.stage .mf-end { position: absolute; inset: 0; padding: 22px 30px; display: flex; flex-direction: column; background: linear-gradient(160deg, #e6f4f4, #fff); }
+.stage .mf-end h3 { margin: 0 0 12px; font-size: 32px; font-weight: 900; color: #0c5c68; }
+.stage .mf-end ol { margin: 0; padding: 0 34px 0 0; font-size: 25px; line-height: 1.85; font-weight: 700; color: #23343a; overflow: hidden; flex: 1; min-height: 0; }
+.stage .mf-in { animation: mfIn .55s ease both; }
+
+/* عبارت چپ‌به‌راست فقط داخل {…} (در فارسی به کار نمی‌بریم) */
+.mf-m { display: inline-flex; align-items: center; gap: .28em; unicode-bidi: isolate; direction: ltr; white-space: nowrap; flex-wrap: wrap; vertical-align: middle; }
+.mf-fr { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; vertical-align: middle; font-size: .9em; margin: 0 .08em; }
+.mf-fr > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .18em; }
+.mf-fr > span:last-child { padding: 0 .18em; }
+.mf-op { font-weight: 900; color: #0f6f7d; }
+.ans .mf-op { color: #a03c2e; }
+.mf-pc { white-space: nowrap; }
+.mf-un { font-style: normal; font-weight: 800; color: #c2255c; }
+
+/* بزرگ‌نمایی تصویر کتاب (روی فیلم) */
+.mf-zoom { position: absolute; inset: 0; z-index: 9; background: rgba(15, 23, 42, .85); display: grid; place-items: center; padding: 16px; cursor: zoom-out; }
+.mf-zoom[hidden] { display: none; }
+.mf-zoom img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 10px; padding: 6px; }
+.mf-zoom button { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; font-size: 1.1rem; cursor: pointer; background: #fff; color: #23343a; }
+
+@keyframes mfIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes mfWrite { from { opacity: 0; clip-path: inset(0 0 0 100%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes mfGeo { from { opacity: 0; } 35% { opacity: .35; } to { opacity: 1; } }
+@keyframes mfPulse { from { stroke-opacity: .45; } to { stroke-opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .stage .mf-bd li.fresh, .stage .mf-in, .stage .mf-hl, .stage .mf-gn { animation: none; } }

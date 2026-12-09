@@ -32,13 +32,14 @@ assert.match(doc.querySelector('meta[http-equiv="Content-Security-Policy"]').get
 assert.doesNotMatch(src, /مطالعات|motaleat|atlasMap/, 'no leftovers from the studies template');
 const cards = [...doc.querySelectorAll('main.games-grid > a.game-card')];
 assert.deepEqual(cards.map((c) => c.getAttribute('href')), [
-  'games/shahr-ghesseha.html', 'games/farsi5-vocab.html', 'games/farsi5-hamava.html', 'games/negaresh5-dastan.html'
+  'games/shahr-ghesseha.html', 'games/farsi5-vocab.html', 'games/farsi5-hamava.html', 'games/negaresh5-dastan.html',
+  'games/farsi-film-d01.html'
 ]);
 // the book has 17 lessons (درس ۷ is the free «فرهنگ بومی» lesson) — never «۱۸ درس»
 assert.doesNotMatch(src, /۱۸ درس/);
 assert.equal(doc.querySelector('.vocab-card .lesson-stamp').textContent, '۱۷ درس فارسی');
-assert.match(doc.querySelector('.page-subtitle').textContent, /چهار بازی/);
-assert.match(doc.querySelector('meta[name="description"]').getAttribute('content'), /^مدرسهٔ فارسی حکیمستان — چهار بازی/);
+assert.match(doc.querySelector('.page-subtitle').textContent, /پنج بازی/);
+assert.match(doc.querySelector('meta[name="description"]').getAttribute('content'), /^مدرسهٔ فارسی حکیمستان — پنج بازی/);
 assert.ok(!src.includes('khat5-qalam'), 'قلمستان stays a separate art game');
 for (const card of cards) {
   assert.ok(fs.existsSync(path.join(root, card.getAttribute('href'))));
@@ -66,7 +67,7 @@ let w = load({});
 let c = [...w.document.querySelectorAll('.game-card')];
 assert.ok(w.document.getElementById('atlasTotal').hidden);
 c.forEach((card) => assert.match(card.querySelector('.tp-txt').textContent, /هنوز/));
-assert.equal(c.length, 4);
+assert.equal(c.length, 5);
 
 const hamavaAll = {};
 for (let ch = 1; ch <= 6; ch++) for (let t = 1; t <= 6; t++) hamavaAll[`f${ch}-${t}`] = { ok: true };
@@ -85,8 +86,10 @@ assert.equal(c[0].querySelector('.cta-text').textContent, 'ادامه در لغ�
 assert.equal(c[1].querySelector('.tp-txt').textContent, '۱ از ۶ فصل کامل، ۷ از ۳۶ تمرین');
 assert.equal(c[2].querySelector('.tp-txt').textContent, '۳ از ۱۷ درس منتشر شد، ۶ ستاره');
 assert.match(c[2].getAttribute('aria-label'), /۳ از ۱۷ درس منتشر شد/);
-// (3/18 + 280/1500 + 7/36 + 3/17) / 4 ≈ 18.1%
-assert.match(w.document.getElementById('atlasTotal').textContent, /۱۸٪/);
+// فیلم حل تمرین هنوز دیده نشده: «هنوز فیلم را ندیدی…»
+assert.equal(c[3].querySelector('.tp-txt').textContent, 'هنوز فیلم را ندیدی؛ تخته منتظر توست!');
+// (3/18 + 280/1500 + 7/36 + 3/17 + 0) / 5 ≈ 14.5%
+assert.match(w.document.getElementById('atlasTotal').textContent, /۱۴٪/);
 
 const ghAll = {};
 for (let i = 0; i < 18; i++) ghAll['s' + String(i).padStart(2, '0')] = { stars: 3 };
@@ -99,6 +102,16 @@ assert.equal(c[0].querySelector('.tp-txt').textContent, 'سطح ۶: حکیم ک�
 assert.ok(c[0].querySelector('.trip-progress').classList.contains('is-done'));
 assert.equal(c[1].querySelector('.tp-txt').textContent, 'همهٔ ۶ فصل کامل شد، ۳۶ تمرین');
 assert.equal(c[1].querySelector('.cta-text').textContent, 'ورود به هم‌آواستان');
+
+// فیلم حل تمرین: پرسش‌های دیده‌شده از کلید خود فیلم (hakim.farsifilm.v1)
+w = load({ 'hakim.farsifilm.v1': { d01: { seen: { s02: 1, s03: 1, s04: 1, s05: 1 }, n: 4, total: 31 } } });
+c = [...w.document.querySelectorAll('.game-card')];
+assert.equal(c[4].querySelector('.tp-txt').textContent, '۴ از ۳۱ پرسش فیلم دیده شد');
+assert.ok(!c[4].querySelector('.trip-progress').classList.contains('is-done'));
+w = load({ 'hakim.farsifilm.v1': { d01: { seen: {}, n: 31, total: 31, done: 1 } } });
+c = [...w.document.querySelectorAll('.game-card')];
+assert.equal(c[4].querySelector('.tp-txt').textContent, 'همهٔ ۳۱ پرسش فیلم دیده شد');
+assert.ok(c[4].querySelector('.trip-progress').classList.contains('is-done'));
 
 // broken saves never throw
 w = load({ hk_farsi5_student_state_v1: 'oops{', 'hakim.hamava.v1': '5', 'hakim.dastan.v1': '{"done":null}', 'hakim.ghesseha.v1': '[' });
@@ -115,4 +128,4 @@ for (const g of ['farsi5-hamava', 'negaresh5-dastan', 'shahr-ghesseha']) {
   assert.ok(read(`games/${g}.html`).includes('<a class="top-link" href="../farsi.html">← مدرسهٔ فارسی</a>'), g + ' links back to the school');
   assert.ok(read(`games/${g}.html`).includes('<a class="brand" href="../index.html" title="بازگشت به لابی حکیمستان">'), g + ' brand still returns to the lobby');
 }
-console.log('farsi-school: 4 Persian games, progress from each save and site wiring OK');
+console.log('farsi-school: 5 Persian games (4 + the Lesson 1 solution film), progress from each save and site wiring OK');
