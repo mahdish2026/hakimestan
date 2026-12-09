@@ -429,7 +429,7 @@
       var e = x.ends[u] != null ? x.ends[u] : x.e0, sh = eio(cl((t - (e - .9)) / 1.1));
       AR.set(1 - sh, t);
       var n = chips.length;
-      chips.forEach(function (c, k) { pop(c.el, 380 + (k - (n - 1) / 2) * (o.gap || 200), 448, P(c.i, c.f, .6) * (1 - sh)); });
+      chips.forEach(function (c, k) { pop(c.el, 380 + (k - (n - 1) / 2) * (o.gap || 200), o.cy || 448, P(c.i, c.f, .6) * (1 - sh)); });
       op(main, sh); return sh;
     } };
   }
