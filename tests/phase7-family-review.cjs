@@ -53,19 +53,27 @@ function boot(page, seed) {
   const F = w.HakimFamily;
   const masirIds = [...read('masir-yadgiri.html').matchAll(/\{ id: '([^']+)', title:/g)].map((m) => m[1]);
   assert.equal(JSON.stringify(F.GAMES.map((g) => g.id)), JSON.stringify(masirIds), 'catalogue mirrors the passport (masir-yadgiri) game list');
-  assert.equal(F.GAMES.length, 60, '30 games + 12 Science School lessons + math solution films + math practice programs');
+  assert.equal(F.GAMES.length, 61, '30 games + 12 Science School lessons + 11 math solution films + 4 social-studies films + 3 math practice programs + the Persian solution film');
   assert.equal(F.GAMES.filter((g) => g.program).map((g) => g.id).join(), 'riazi5-p86,riazi5-p88,riazi5-p90', 'math practice programs (pp. 86–92) are in the catalogue');
   w.localStorage.setItem('hakim.riazi5.v1', JSON.stringify({ lessons: { 88: { pct: 12, seen: { s1: 1 }, games: {} } } }));
   assert.ok(F.touched(F.game('riazi5-p88')), 'a started math program counts as touched');
   assert.ok(!F.touched(F.game('riazi5-p90')), 'other math programs stay untouched (per-program detection)');
   w.localStorage.removeItem('hakim.riazi5.v1');
-  assert.equal(F.GAMES.filter((g) => g.film).map((g) => g.id).join(), 'math-film-darsad,math-film-morur3,math-film-taqaron,math-film-markazi,math-film-zavieh,math-film-chandzeli,math-film-morur4,math-film-ashari,math-film-jamashari,math-film-tafriq,math-film-zarbashari,motaleat-film-ertebat,motaleat-film-ehsasat,motaleat-film-hamdeli,motaleat-film-goruh', 'math solution films are in the catalogue');
+  assert.equal(F.GAMES.filter((g) => g.film).map((g) => g.id).join(), 'math-film-darsad,math-film-morur3,math-film-taqaron,math-film-markazi,math-film-zavieh,math-film-chandzeli,math-film-morur4,math-film-ashari,math-film-jamashari,math-film-tafriq,math-film-zarbashari,farsi-film-d01,motaleat-film-ertebat,motaleat-film-ehsasat,motaleat-film-hamdeli,motaleat-film-goruh', 'math, Persian and social-studies solution films are in the catalogue');
   w.localStorage.setItem('hakim.mathfilm.v1', JSON.stringify({ darsad: { seen: {} } }));
   assert.ok(!F.touched(F.game('math-film-darsad')), 'an unopened math film is not touched');
   w.localStorage.setItem('hakim.mathfilm.v1', JSON.stringify({ darsad: { seen: { s03: 1 }, last: 3 } }));
   assert.ok(F.touched(F.game('math-film-darsad')), 'a watched math film counts as touched');
   assert.ok(!F.touched(F.game('math-film-morur3')), 'each math film is detected under its own id');
   w.localStorage.removeItem('hakim.mathfilm.v1');
+  // فیلم فارسی کلید و کلید جدا دارد و با فیلم ریاضی قاطی نمی‌شود
+  assert.equal(F.game('farsi-film-d01').keys.join(), 'hakim.farsifilm.v1', 'the Persian film keeps its own progress key');
+  w.localStorage.setItem('hakim.farsifilm.v1', JSON.stringify({ d01: { seen: {} } }));
+  assert.ok(!F.touched(F.game('farsi-film-d01')), 'an unopened Persian film is not touched');
+  w.localStorage.setItem('hakim.farsifilm.v1', JSON.stringify({ d01: { seen: { s05: 1 }, n: 1, total: 31 } }));
+  assert.ok(F.touched(F.game('farsi-film-d01')), 'a watched Persian film counts as touched');
+  assert.ok(!F.touched(F.game('math-film-darsad')), 'the Persian film does not mark a math film (and the other way round)');
+  w.localStorage.removeItem('hakim.farsifilm.v1');
   assert.equal(F.GAMES.filter((g) => g.lesson).map((g) => g.id).join(), Array.from({ length: 12 }, (_, i) => 'oloom5-d' + String(i + 1).padStart(2, '0')).join(), 'all 12 Science School lessons are in the catalogue');
   assert.equal(F.shortTitle(F.game('oloom5-d06')), 'درس ۶ علوم: چه خبر؟ (۱)', 'lesson short title keeps the book title intact');
   w.localStorage.setItem('hakim.oloom5.v1', JSON.stringify({ lessons: { 3: { pct: 40, seen: { s1: 1 }, games: {} } } }));
@@ -220,7 +228,7 @@ function boot(page, seed) {
   assert.ok(d.querySelectorAll('.hm-grid .hm-d').length > 200, 'year heatmap covers Mehr to Ordibehesht');
   assert.ok(d.querySelector('.hm-d.today.l2'), 'today shows two sessions on the heatmap');
   d.querySelector('[data-view="passport"]').click();
-  assert.equal(d.querySelectorAll('.pps').length, 60, 'one stamp slot per game, Science School lesson, math film and math program');
+  assert.equal(d.querySelectorAll('.pps').length, 61, 'one stamp slot per game, Science School lesson, solution film, math program and Persian film');
   assert.equal(d.querySelectorAll('.pps.on').length, 3, 'played games are stamped (sessions or saved progress)');
   const kasr = [...d.querySelectorAll('.pps.on')].find((a) => /کسرستان/.test(a.textContent));
   assert.match(kasr.textContent, /۲ جلسه/); assert.ok(kasr.querySelector('.pps-stars'), 'best stars on the stamp');
@@ -332,7 +340,7 @@ function boot(page, seed) {
   assert.match(rep, /پیامتان دیده شد/, 'opening morur shows the family note, so the report card reports it as seen');
   assert.equal(cards[0].querySelectorAll('.fc-bars i').length, 7, '7-day mini chart');
   assert.match(pri, /آمار بازدید: خاموش/); assert.match(pri, /روی همین دستگاه/); assert.match(pri, /(بایت|کیلوبایت)/);
-  assert.match(pas, /۲ از ۶۰ مهر/);
+  assert.match(pas, /۲ از ۶۱ مهر/);
   for (const a of cards) {
     // named by its own visible text (title first), so the accessible name matches what is on screen (WCAG 2.5.3)
     assert.ok(!a.hasAttribute('aria-labelledby') && !a.hasAttribute('aria-label'), 'card name comes from its visible text');

@@ -36,6 +36,7 @@
     { id: 'farsi5-vocab', title: 'واژه‌ستان فارسی پنجم', cat: 'فارسی و نگارش', icon: '📖', href: 'games/farsi5-vocab.html', keys: ['hk_farsi5_student_state_v1'] },
     { id: 'farsi5-hamava', title: 'هم‌آواستان (هم‌آواها و درست‌نویسی)', cat: 'فارسی و نگارش', icon: '🖋️', href: 'games/farsi5-hamava.html', keys: ['hakim.hamava.v1'] },
     { id: 'negaresh5-dastan', title: 'داستان‌سرا (کارگاه نویسندگی نگارش)', cat: 'فارسی و نگارش', icon: '✍️', href: 'games/negaresh5-dastan.html', keys: ['hakim.dastan.v1'] },
+    { id: 'farsi-film-d01', title: 'فیلم حل تمرین فارسی: تماشاخانه (صفحه‌های ۸ تا ۱۷)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/farsi-film-d01.html', keys: ['hakim.farsifilm.v1'], film: 'd01' },
     { id: 'khat5-qalam', title: 'قلمستان (خوشنویسی تحریری)', cat: 'فارسی و نگارش', icon: '✒️', href: 'games/khat5-qalam.html', keys: ['hakim.qalam.v1', 'hakim.qalam.notebook.v1'] },
     { id: 'quran5-bagh', title: 'باغ آیه‌ها (آموزش قرآن)', cat: 'قرآن و هدیه‌های آسمان', icon: '🌷', href: 'games/quran5-bagh.html', keys: ['hakim.bagh.v1'] },
     { id: 'hediyeh5-mehr', title: 'سفر مهربانی (هدیه‌های آسمان)', cat: 'قرآن و هدیه‌های آسمان', icon: '🚐', href: 'games/hediyeh5-mehr.html', keys: ['hakim.mehr.v1'] },
@@ -105,7 +106,7 @@
         var po = JSON.parse(s.getItem(g.keys[0]) || 'null'), pr = po && po.lessons && po.lessons[g.program];
         return !!(pr && (pr.pct > 0 || (pr.seen && Object.keys(pr.seen).length) || pr.quiz));
       }
-      if (g.film) { /* فیلم‌های حل تمرین ریاضی همه در hakim.mathfilm.v1؛ هر فیلم جداگانه زیر نام خودش */
+      if (g.film) { /* فیلم‌های حل تمرین: ریاضی در hakim.mathfilm.v1 و فارسی در hakim.farsifilm.v1؛ هر فیلم جداگانه زیر نام خودش */
         var f = JSON.parse(s.getItem(g.keys[0]) || 'null'), fr = f && f[g.film];
         return !!(fr && fr.seen && Object.keys(fr.seen).length);
       }

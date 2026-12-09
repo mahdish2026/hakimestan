@@ -129,7 +129,11 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   assert.equal(mathPrograms.join(), 'games/riazi5-p86.html,games/riazi5-p88.html,games/riazi5-p90.html', 'math practice programs on the site');
   // فیلم‌های حل تمرین ریاضی در سایت (games/math-film-*.html) — به خواست صاحب پروژه، جدا از برنامه‌های درایوی
   const mathFilms = htmlFiles.filter((f) => /^games\/math-film-[a-z0-9-]+\.html$/.test(f)).length;
-  assert.equal(htmlFiles.length, 61 + oloomLessons + mathFilms + mathPrograms.length + htmlFiles.filter((f) => /^games\/motaleat-film-[a-z0-9-]+\.html$/.test(f)).length, 'expected 60 tracked HTML files + oloom.html + science lessons (incl. panels/codes.html, privacy.html, motaleat.html, farsi.html, mahalle-hamdeli.html, shahr-ghesseha.html and the four tiny lab2d-apps redirect pages)');
+  // فیلم‌های حل تمرین فارسی در سایت (games/farsi-film-*.html) — موتور و کلید پیشرفت جدا از ریاضی
+  const farsiFilms = htmlFiles.filter((f) => /^games\/farsi-film-[a-z0-9-]+\.html$/.test(f)).length;
+  // فیلم‌های حل تمرین مطالعات در سایت (games/motaleat-film-*.html)
+  const motaleatFilms = htmlFiles.filter((f) => /^games\/motaleat-film-[a-z0-9-]+\.html$/.test(f)).length;
+  assert.equal(htmlFiles.length, 61 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms, 'expected 60 tracked HTML files + oloom.html + science lessons (incl. panels/codes.html, privacy.html, motaleat.html, farsi.html, mahalle-hamdeli.html, shahr-ghesseha.html and the four tiny lab2d-apps redirect pages)');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;
