@@ -250,7 +250,7 @@ MATHFILM.anims(function (K) {
       aR.set(p(2, 'گوشهٔ کاغذ درست', .8, .08), VR, [240, 150], [160, 200]); mR.set(p(2, 'زاویهٔ راست است', .5), VR, [240, 150], [160, 200], 14);
       pop(tk, 205, 168, p(2, 'درست جا می‌شود', .5) * (1 - p(3, 0, .5)), .55);
       aA.set(p(3, 'تنگ‌تر', 1), VA, [240, 270], VAb); chipAt(gA, 300, 520 - 22, p(3, 'تنگ‌تر', .5), p(4, 0, .5));
-      aO.set(p(4, 'بازتر', 1), VO, [240, 100], [140, 178]); chipAt(gO, 120, 120, p(4, 'بازتر', .5), p(5, 0, .5));
+      aO.set(p(4, 'بازتر', 1), VO, [240, 100], [140, 178]); chipAt(gO, 95, 150, p(4, 'بازتر', .5), p(5, 0, .5));
       chipAt(c1, 600, 150, m0); chipAt(cR, 600, 205, p(2, 'زاویهٔ راست است', .5)); chipAt(cA, 600, 255, p(3, 'زاویهٔ تند', .5)); chipAt(cO, 600, 305, p(4, 'زاویهٔ باز', .5));
       wb(cF, 600, 380, p(5, 'هر سه نوع', 1.3));
       /* قطره‌ها روی بازوهای شیب‌دار سر می‌خورند و می‌افتند */
@@ -384,7 +384,7 @@ MATHFILM.anims(function (K) {
       triL.set(sh, [E1, E2, E3]); aL1.set(sh, E3, E1, E2); aL2.set(sh, E1, E2, E3);
       var sL = p(6, 'شصت درجه. پس', .5), eqg = glow(p(6, 'با هم برابرند', 1.6)); aQl.set(sh, E2, E1, E3, 1, sL > .5 ? '60°' : '؟');
       [aL1, aL2, aQl].forEach(function (a) { a.g.setAttribute('transform', eqg > 0 ? 'translate(0 ' + (-4 * eqg).toFixed(1) + ')' : ''); });
-      chipAt(meth, 380, 135, p(1, 0, .6), p(2, 0, .5)); chipAt(q1, 380, 182, p(1, 'داخل مثلث', .5), p(2, 0, .5));
+      chipAt(meth, 380, 350, p(1, 0, .6), p(2, 0, .5)); chipAt(q1, 380, 397, p(1, 'داخل مثلث', .5), p(2, 0, .5));
       chipAt(cIn, 620, 135, p(2, 'صد و هشتاد درجه', .5), p(5, 0, .5));
       wb(eR[0], 640, 385, p(3, 'منهای شصت', 1.2)); wb(eR[1], 640, 425, p(4, 'به اضافهٔ سی', 1.2)); wb(eR[2], 640, 465, p(4, 'صد و هشتاد منهای', 1.2));
       wb(eM[0], 385, 385, p(5, 'نود و چهل', 1.2)); wb(eM[1], 385, 425, p(5, 'صد و هشتاد منهای', 1.2));
@@ -418,16 +418,18 @@ MATHFILM.anims(function (K) {
       /* تکه‌ها جدا می‌شوند و پایین می‌روند */
       var d1 = p(2, 'تکهٔ اول', 1, .06), d2 = p(3, 'تکهٔ دوم', 1, .06), fly = p(4, 'مثلثش را هم', 1.2);
       function place(s2, x1, w, dy, val, col) { at(s2.g, x1, Y + dy); s2.r.setAttribute('x', 0); s2.r.setAttribute('width', w.toFixed(1)); setT(s2.t, val); s2.t.setAttribute('x', (w / 2).toFixed(1)); void col; }
-      place(s50, xc1, 50 * PX, 58 * eio(d1), '50°'); op(s50.g, k1 > .5 ? sh * (1 - fly) : 0);
-      place(s60, xc2, 60 * PX, 58 * eio(d2), '60°'); op(s60.g, k2 > .5 ? sh * (1 - fly) : 0);
-      place(s70, X0, 70 * PX, 0, '70°'); op(s70.g, d2 > 0 ? sh * (1 - fly) : 0);
+      /* هر تکهٔ نوار به گوشهٔ خودش در مثلث می‌رود و همان‌جا زاویه می‌شود */
+      function toC(s2, x1, w, dy, Cn) { if (fly <= 0) return; var u = eio(fly); at(s2.g, lerp(x1, Cn[0] - w * .25, u), lerp(Y + dy, Cn[1] - 10, u), 1 - .5 * u); }
+      place(s50, xc1, 50 * PX, 58 * eio(d1), '50°'); op(s50.g, k1 > .5 ? sh * (1 - fly) : 0); toC(s50, xc1, 50 * PX, 58 * eio(d1), Av);
+      place(s60, xc2, 60 * PX, 58 * eio(d2), '60°'); op(s60.g, k2 > .5 ? sh * (1 - fly) : 0); toC(s60, xc2, 60 * PX, 58 * eio(d2), Bv);
+      place(s70, X0, 70 * PX, 0, '70°'); op(s70.g, d2 > 0 ? sh * (1 - fly) : 0); toC(s70, X0, 70 * PX, 0, Cv);
       setT(stT, d1 > .3 ? (d2 > .3 ? '' : '130°') : '180°');
       /* ساختن مثلث ۵۰، ۶۰، ۷۰ */
       b1.set(fly, Av, Bv); r1.set(p(4, 'مثلثش را هم', 1.2, .05), Av, Cv); r2.set(p(4, 'مثلثش را هم', 1.2, .08), Bv, Cv);
       aa.set(p(4, 'مثلثش را هم', 1, .1), Av, Bv, Cv); ab.set(p(4, 'مثلثش را هم', 1, .13), Bv, Av, Cv); ac.set(p(4, 'مثلثش را هم', 1, .16), Cv, Av, Bv);
       chipAt(c1, 610, 150, p(1, 0, .6)); wb(e1, 610, 200, p(2, 'صد و سی می‌ماند', 1.2)); wb(e2, 610, 245, p(3, 'هفتاد می‌ماند', 1.2));
       wb(e3, 610, 295, p(4, 'پنجاه و شصت', 1.2)); wb(e4, 610, 340, p(4, 'صد و ده و هفتاد', 1.2)); pop(tk, 730, 340, p(4, 'زاویه‌های یک مثلث', .5), .6);
-      pop(m1, 545, 470, p(5, 'نود، چهل و پنج', .6)); pop(m2, 665, 470, p(5, 'یا شصت', .6));
+      pop(m1, 455, 470, p(5, 'نود، چهل و پنج', .6)); pop(m2, 590, 470, p(5, 'یا شصت', .6));
       thk(x, sh, 610, 300);
       bAt(bs, 610, 340, t, x, 4, W(4, 'زاویه‌های یک مثلث'));
     };
@@ -476,7 +478,7 @@ MATHFILM.anims(function (K) {
   /* ───────── ص۱۱۴ فعالیت ۱: نیمساز با نقاله (چهار گام) ───────── */
   A.protr = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['نیم‌خط ب ت', 0, W(0, 'نیم‌خط')], ['زاویهٔ ب را نصف کرده', 0, W(0, 'نصف کرده')], ['با نقاله چگونه؟', 0, W(0, 'با نقاله')]], gap: 230, cs: 20 }), L = Q.layer;
-    var V = [250, 430], Aa = [560, 430], Ss = pol(V, 300, 80), Tt = pol(V, 330, 40), Dt = pol(V, 179, 40);
+    var V = [250, 430], Aa = [560, 430], Ss = pol(V, 300, 80), Tt = pol(V, 285, 40), Dt = pol(V, 179, 40);
     var rA = sgm(L, BLUE, 4.5), rS = sgm(L, BLUE, 4.5), vD = dotE(L, PNK, 8), nB = nm(L, 'ب', PNK), nA = nm(L, 'آ', INK), nS = nm(L, 'س', INK), nT = nm(L, 'ت', INK);
     var sw = ang(L, { col: GOLD, r: 120, fo: .35, nofill: false }), pr = protr(L, 165, 10), ring = S(L, 'circle', { r: 12, fill: 'none', stroke: RED, 'stroke-width': 3 }); op(ring, 0);
     var rd = ch(sv, L, '0°', { size: 18, bg: ORA, fill: '#fff' }), mD = dotE(L, ORA, 7);
@@ -568,7 +570,7 @@ MATHFILM.anims(function (K) {
     /* شکل ۱ */
     var B1 = [110, 420], A1 = [440, 420], P1 = triFrom(B1, 330, 100, 30)[2], S1 = pol(B1, 270, 50);
     var G1 = g(L), t1 = poly(G1, BLUE, 'rgba(255,255,255,.92)', 3.5), r1 = ray(G1, INK, 3, '8 6');
-    var a1l = ang(G1, { col: ORA, r: 50, txt: '50°' }), a1u = ang(G1, { col: PUR, r: 50, txt: '؟' }), a1t = ang(G1, { col: C.teal, r: 78, nofill: true, txt: '100°', lr: 18 }), a1a = ang(G1, { col: GRN, r: 52, txt: '30°' }), a1p = ang(G1, { col: RED, r: 40, txt: '؟' });
+    var a1l = ang(G1, { col: ORA, r: 50, txt: '50°' }), a1u = ang(G1, { col: PUR, r: 50, txt: '؟' }), a1t = ang(G1, { col: C.teal, r: 92, nofill: true, txt: '100°', lr: 22 }), a1a = ang(G1, { col: GRN, r: 52, txt: '30°' }), a1p = ang(G1, { col: RED, r: 40, txt: '؟' });
     var n1 = [nm(G1, 'ب'), nm(G1, 'آ'), nm(G1, 'پ', PNK), nm(G1, 'س')];
     /* شکل ۲ */
     var B2 = [110, 450], P2 = [110, 250], A2 = [110 + 200 / Math.tan(30 * RAD), 450], S2 = pol(B2, 320, 45), X2 = inter(B2, S2, P2, A2);
@@ -577,7 +579,7 @@ MATHFILM.anims(function (K) {
     var n2 = [nm(G2, 'ب'), nm(G2, 'آ'), nm(G2, 'پ'), nm(G2, 'س')];
     /* شکل ۳ */
     var B3 = [250, 140], P3 = pol(B3, 300, 240), A3 = pol(B3, 300, 300), S3 = pol(B3, 330, 270);
-    var G3 = g(L), l3a = sgm(G3, PNK, 4), l3b = sgm(G3, PNK, 4), r3 = ray(G3, INK, 3, '8 6'), a3t = ang(G3, { col: ORA, r: 84, nofill: true, txt: '60°', lr: 18, la: -9 }), a3q = ang(G3, { col: PUR, r: 56, txt: '؟' });
+    var G3 = g(L), l3a = sgm(G3, PNK, 4), l3b = sgm(G3, PNK, 4), r3 = ray(G3, INK, 3, '8 6'), a3t = ang(G3, { col: ORA, r: 84, nofill: true, txt: '60°', lr: 18, la: -22 }), a3q = ang(G3, { col: PUR, r: 56, txt: '؟' });
     var n3 = [nm(G3, 'ب', PNK), nm(G3, 'آ'), nm(G3, 'پ'), nm(G3, 'س')];
     var key = pc(sv, L, 'کل زاویه = ۲ × یک قسمت', '#fff', C.teal, 18);
     var E = [eqc(sv, L, '50 + 50 = 100', PUR, 18), eqc(sv, L, '30 + 100 = 130', INK, 18), eqc(sv, L, '180 − 130 = 50', RED, 18), eqc(sv, L, '90 ÷ 2 = 45', GRN, 18), eqc(sv, L, '45 + 30 = 75', INK, 18), eqc(sv, L, '180 − 75 = 105', ORA, 18), eqc(sv, L, '60 ÷ 2 = 30', PUR, 18)];
@@ -668,11 +670,11 @@ MATHFILM.anims(function (K) {
   /* ───────── ص۱۱۶ تمرین ۱: زاویهٔ ج س د ───────── */
   A.ex1 = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['س ج نیمساز زاویهٔ ر س د', 0, W(0, 'نیمساز')], ['زاویهٔ ج س د = ؟', 0, W(0, 'اندازهٔ زاویهٔ')]], gap: 290 }), L = Q.layer;
-    var D = [420, 380], Rv = [730, 380], Sv = triFrom(D, 310, 30, 50)[2], Jd = pol(Sv, 10, 260), J = inter(Sv, Jd, D, Rv), JE = pol(Sv, 175, 260);
+    var D = [445, 380], Rv = [730, 380], Sv = triFrom(D, 285, 30, 50)[2], Jd = pol(Sv, 10, 260), J = inter(Sv, Jd, D, Rv), JE = pol(Sv, 175, 260);
     var GR = g(L), tR = poly(GR, PNK, 'rgba(255,255,255,.92)', 3.5), rR = ray(GR, INK, 3, '8 6');
     var aD = ang(GR, { col: INK, r: 62, txt: '30°' }), aRr = ang(GR, { col: INK, r: 44, txt: '50°' }), aSt = ang(GR, { col: C.teal, r: 50, nofill: true, txt: '؟', lr: 18, la: 30 }), aH1 = ang(GR, { col: PNK, r: 36, txt: '؟', size: 16, lr: 22 }), aH2 = ang(GR, { col: GRN, r: 36, txt: '50°', size: 16, lr: 22 });
     var nR = [nm(GR, 'س'), nm(GR, 'د'), nm(GR, 'ر'), nm(GR, 'ج')];
-    var Vl = [180, 380], Rl = pol(Vl, 190, 0), Jl = pol(Vl, 220, 70), Dl = pol(Vl, 200, 140);
+    var Vl = [180, 380], Rl = pol(Vl, 165, 0), Jl = pol(Vl, 220, 70), Dl = pol(Vl, 200, 140);
     var GL = g(L), lR = sgm(GL, PUR, 4), lD = sgm(GL, PUR, 4), rL = ray(GL, INK, 3, '8 6'), aL7 = ang(GL, { col: GRN, r: 50, txt: '70°' }), aLq = ang(GL, { col: PNK, r: 50, txt: '؟' }), aLt = ang(GL, { col: PUR, r: 86, nofill: true, txt: '140°', lr: 18, la: 34 });
     var nL = [nm(GL, 'س'), nm(GL, 'د'), nm(GL, 'ر'), nm(GL, 'ج')];
     var rel = pc(sv, L, 'ج س د = ر س ج = نصف زاویهٔ س', '#fff', C.teal, 17);
@@ -712,9 +714,9 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       var p = PPf(P, W), sh = Q.draw(t, P, x);
       tr.set(sh, [B, Av, Sv]); bis.set(sh, B, DE);
-      mB.set(sh * (1 + glow(p(1, 'در رأس بِ', 1.4))), B, Av, Sv, 16 + 8 * glow(p(1, 'در رأس بِ', 1.4))); nmAt(l90, B, 30, -40, p(1, 'نود درجه است', .5) * (1 - p(2, 0, .5)));
+      mB.set(sh * (1 + glow(p(1, 'در رأس بِ', 1.4))), B, Av, Sv, 16 + 8 * glow(p(1, 'در رأس بِ', 1.4))); nmAt(l90, B, 40, -26, p(1, 'نود درجه است', .5) * (1 - p(2, 0, .5)));
       mD.set(sh, Dm, B, Sv, 14 + 8 * glow(p(1, 'جایی که نیمساز', 1.4)));
-      aLo.set(sh, B, Av, DE, 1 + .3 * glow(p(2, 'نصف می‌کند', 1.4))); aUp.set(p(2, 'نصف می‌کند', 1, .05), B, DE, Sv, 1, p(2, 'پس زاویهٔ سین', .5) > .5 ? '45°' : '؟');
+      aLo.set(p(2, 'نصف می‌کند', 1), B, Av, DE); aUp.set(p(2, 'نصف می‌کند', 1, .05), B, DE, Sv, 1, p(2, 'پس زاویهٔ سین', .5) > .5 ? '45°' : '؟');
       up.set(p(3, 'مثلث بالایی', 1), [Sv, B, Dm], p(3, 'مثلث بالایی', 1) * (1 - p(5, 0, .6)));
       aS.set(sh, Sv, B, Av, 1, p(4, 'زاویهٔ سین چهل', .5) > .5 ? '45°' : '؟', 42 + 6 * glow(p(3, 'زاویهٔ مجهول', 1.4)));
       dn.set(p(5, 'مثلث پایینی', 1), [Av, B, Dm], p(5, 'مثلث پایینی', 1)); aA.set(p(5, 'زاویهٔ آ هم', 1), Av, B, Sv);
@@ -836,9 +838,9 @@ MATHFILM.anims(function (K) {
     line(F3, F3.A, F3.S); line(F3, F3.A, F3.B); line(F3, F3.B, F3.D); line(F3, F3.B, F3.S, 3, true); names(F3, [['آ', 'A', -12, -6], ['س', 'S', 12, -10], ['ب', 'B', -4, 16], ['د', 'D', 14, 0]]);
     /* داده‌های کتاب */
     var g0a = ang(pans[0], { col: INK, r: 38, txt: '30°', size: 15, lr: 16 }), g0r = rtm(pans[0], INK);
-    var g1a = ang(pans[1], { col: INK, r: 30, txt: '60°', size: 15, lr: 14 }), g1t = ang(pans[1], { col: INK, r: 46, nofill: true, txt: '120°', size: 15, lr: 14, la: 20 }), g1q = ang(pans[1], { col: PNK, r: 36, txt: '؟', size: 15, lr: 14 });
+    var g1a = ang(pans[1], { col: INK, r: 30, txt: '60°', size: 15, lr: 14 }), g1t = ang(pans[1], { col: INK, r: 64, nofill: true, txt: '120°', size: 15, lr: 14, la: 22 }), g1q = ang(pans[1], { col: PNK, r: 36, txt: '؟', size: 15, lr: 14 });
     var g2r = rtm(pans[2], INK), g2f = rtm(pans[2], INK), g2a = ang(pans[2], { col: INK, r: 30, txt: '45°', size: 14, lr: 14 }), g2q = ang(pans[2], { col: PNK, r: 30, txt: '؟', size: 14, lr: 14 });
-    var g3a = ang(pans[3], { col: INK, r: 22, txt: '60°', size: 14, lr: 14 }), g3s = ang(pans[3], { col: INK, r: 22, txt: '60°', size: 14, lr: 14 }), g3t = ang(pans[3], { col: INK, r: 40, nofill: true, txt: '120°', size: 14, lr: 12, la: -20 });
+    var g3a = ang(pans[3], { col: INK, r: 22, txt: '60°', size: 14, lr: 14 }), g3s = ang(pans[3], { col: INK, r: 22, txt: '60°', size: 14, lr: 14 }), g3t = ang(pans[3], { col: INK, r: 58, nofill: true, txt: '120°', size: 14, lr: 13, la: -24 });
     var g3u = ang(pans[3], { col: ORA, r: 28, txt: '؟', size: 14, lr: 12 }), g3q = ang(pans[3], { col: PNK, r: 30, txt: '؟', size: 14, lr: 14 }), g3tri = poly(pans[3], 'none', 'rgba(255,212,59,.45)', 0);
     var stamps = [cross(L, .55), tick(L, .55), tick(L, .55), tick(L, .55)];
     var meth = pc(sv, L, 'دو قسمت برابر؟ ← نیمساز', '#fff', C.teal, 17);
@@ -888,7 +890,7 @@ MATHFILM.anims(function (K) {
     var e2a = ang(lay, { col: PNK, r: 30 }), e2b = ang(lay, { col: GRN, r: 26 });
     var t3 = lab(sv, lay, 'نیمساز: زاویه را دو قسمت مساوی می‌کند', { size: 18, bg: '#fff', fill: C.green, stroke: C.green });
     var V3 = [80, 316], b3 = ray(lay, PNK, 2.5, '6 4'), h3a = ang(lay, { col: GRN, r: 40, nofill: true }), h3b = ang(lay, { col: PUR, r: 48, nofill: true });
-    var g3s = g(lay); S(g3s, 'line', { x1: V3[0], y1: V3[1], x2: 190, y2: 316, stroke: INK, 'stroke-width': 3 }); var e3 = pol(V3, 110, 70); S(g3s, 'line', { x1: V3[0], y1: V3[1], x2: e3[0].toFixed(1), y2: e3[1].toFixed(1), stroke: INK, 'stroke-width': 3 }); op(g3s, 0);
+    var g3s = g(lay); S(g3s, 'line', { x1: V3[0], y1: V3[1], x2: 190, y2: 316, stroke: INK, 'stroke-width': 3 }); var e3 = pol(V3, 82, 70); S(g3s, 'line', { x1: V3[0], y1: V3[1], x2: e3[0].toFixed(1), y2: e3[1].toFixed(1), stroke: INK, 'stroke-width': 3 }); op(g3s, 0);
     var t4 = lab(sv, lay, 'دو زاویهٔ برابر ← نیمساز = خط تقارن', { size: 18, bg: '#fff', fill: C.blue, stroke: C.blue });
     var B4 = [120, 352], A4 = [70, 424], S4 = [170, 424], g4s = g(lay); S(g4s, 'path', { d: pathL([B4, A4, S4], true), fill: '#fff', stroke: BLUE, 'stroke-width': 3 }); op(g4s, 0); S(g4s, 'line', { x1: 120, y1: 345, x2: 120, y2: 432, stroke: INK, 'stroke-width': 2, 'stroke-dasharray': '5 4' });
     var gh4 = g(lay); S(gh4, 'path', { d: pathL([B4, A4, [120, 424]], true), fill: 'rgba(255,146,43,.45)', stroke: ORA, 'stroke-width': 2 });
@@ -900,7 +902,7 @@ MATHFILM.anims(function (K) {
       pop(t1, 450, 74, p(1, .1, .6)); op(l1, p(1, 0, .5));
       var k1 = p(1, 'سه گوشه', 1.4); ps[0].set(p(1, 0, .5), l2([70, 60], O1, k1), 0, 60); ps[1].set(p(1, 0, .5), l2([120, 40], O1, k1), lerp(240, 420, k1), 80); ps[2].set(p(1, 0, .5), l2([170, 60], O1, k1), 140, 40);
       pop(t2, 450, 180, p(2, .1, .6)); op(l2a, p(2, 0, .5)); op(r2, p(2, 0, .5)); e2a.set(p(2, 'زاویهٔ بیرونی', 1), O2, [190, 205], pol(O2, 70, 60)); e2b.set(p(2, 'زاویهٔ داخلی', 1), O2, pol(O2, 70, 60), [50, 205]);
-      pop(t3, 450, 286, p(3, .1, .6)); op(g3s, p(3, 0, .5)); b3.set(p(3, 'نیم‌خطی', 1.2), V3, pol(V3, 120, 35)); h3a.set(p(3, 'دو زاویهٔ مساوی', 1), V3, [190, 316], pol(V3, 10, 35)); h3b.set(p(3, 'دو زاویهٔ مساوی', 1, .04), V3, pol(V3, 10, 35), e3);
+      pop(t3, 450, 286, p(3, .1, .6)); op(g3s, p(3, 0, .5)); b3.set(p(3, 'نیم‌خطی', 1.2), V3, pol(V3, 112, 35)); h3a.set(p(3, 'دو زاویهٔ مساوی', 1), V3, [190, 316], pol(V3, 10, 35)); h3b.set(p(3, 'دو زاویهٔ مساوی', 1, .04), V3, pol(V3, 10, 35), e3);
       pop(t4, 450, 392, p(4, .1, .6)); op(g4s, p(4, 0, .5)); var fo = p(4, 'نیمساز زاویهٔ سوم', 1.4); flipL(gh4, 120, 380, 90, fo); op(gh4, fo > 0 ? 1 : 0);
       pop(bye, 380, 488, p(5, 0, .7));
       bs.set(380, 488, x.cues[5] == null ? 0 : cl((t - x.cues[5] - .2) / 1.6));
