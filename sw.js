@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.285';
+const VERSION = 'hakim-v1.5.286';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -237,6 +237,16 @@ const PREFETCH_PAGES = [
   './games/math-film/hamdeli/img/q07.jpg',
   './games/motaleat-film-ehsasat.html',
   './games/math-film/ehsasat/data.js',
+  './games/math-film/ehsasat/art/bees.jpg',
+  './games/math-film/ehsasat/art/comfort.jpg',
+  './games/math-film/ehsasat/art/family.jpg',
+  './games/math-film/ehsasat/art/farewell.jpg',
+  './games/math-film/ehsasat/art/joy.jpg',
+  './games/math-film/ehsasat/art/prize.jpg',
+  './games/math-film/ehsasat/art/safety.jpg',
+  './games/math-film/ehsasat/art/surprise.jpg',
+  './games/math-film/ehsasat/art/television.jpg',
+  './games/math-film/ehsasat/art/trusted.jpg',
   './games/math-film/ehsasat/img/q01.jpg',
   './games/math-film/ehsasat/img/q02.jpg',
   './games/math-film/ehsasat/img/q03.jpg',
