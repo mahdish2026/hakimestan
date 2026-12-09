@@ -56,6 +56,11 @@
 @keyframes mfPulse { from { stroke-opacity: .45; } to { stroke-opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .stage .mf-bd li.fresh, .stage .mf-in, .stage .mf-hl, .stage .mf-gn { animation: none; } }
 
+/* صحنه‌های پویانمایی‌دار (anim-kit.js): تابلو یک SVG زنده است؛ تصویر کتاب کوچک در ستون کنار، فقط برای یادآوری */
+.stage .mf-an { position: absolute; inset: 0; width: 100%; height: 100%; display: block; font-family: Vazirmatn, Tahoma, sans-serif; }
+.stage .mf-side.an .mf-thumb { max-height: 116px; }
+.stage .mf-side.an li { font-size: 19px; line-height: 1.6; padding: 5px 11px; }
+
 /* قاب داستانی اختیاری مطالعات: همان تابلو و ستون کتاب، با حرکت آرامِ هدفمند */
 .stage .mf-story { position:absolute; inset:16px; border-radius:22px; overflow:hidden; background:#174c45; box-shadow:0 12px 30px rgba(23,75,63,.17); }
 .stage .mf-story-img { display:block; width:100%; height:100%; object-fit:cover; transform:scale(1.04); animation:mfStoryCamera 18s ease-in-out infinite alternate; }

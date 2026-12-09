@@ -12,6 +12,7 @@
 (function (G) {
   'use strict';
   var D = null, GAME_ID = '', KEY = 'hakim.mathfilm.v1';
+  var ANIMF = [];   /* پویانمایی‌های صحنه‌ها (games/math-film/<id>/anim.js با جعبه‌ابزار anim-kit.js) */
   var doc = G.document;
   var FA = '۰۱۲۳۴۵۶۷۸۹';
   function fa(s) { return String(s).replace(/[0-9]/g, function (d) { return FA[+d]; }); }
@@ -431,6 +432,8 @@
     var TL = SC.map(function (s) { return TLm[s.id]; }), TOTAL = 0;
     TL.forEach(function (x) { x.start = TOTAL; TOTAL += x.dur; });
     var QS = D.scenes.filter(function (s) { return !s.card; });
+    var ANIMS = {}; ANIMF.forEach(function (f) { try { var o = f(G.MATHFILM_KIT); for (var k in o) ANIMS[k] = o[k]; } catch (e) { if (G.console) G.console.error(e); } });
+    var animFor = -1, animDraw = null;
     var t0 = Date.now(), reported = {};
     try { HC() && HC().mount({ gameId: GAME_ID, intro: 'سلام! من حکیمم. هر جا فیلم ایستاد، اول خودت فکر کن و جوابت را در دفترت بنویس؛ بعد «ادامه» را بزن.' }); } catch (e) {}
 
@@ -584,6 +587,31 @@
       $('.sh', side).textContent = fa(sc.name);
       side.classList.remove('nopts');
       var asked = tl.pauses.filter(function (p) { return t >= p.t - .05; }).map(function (p) { return ['🤔 ' + esc(fa(p.q))]; });
+      /* صحنهٔ پویانمایی‌دار: تابلو یک SVG زنده است (تصویر رنگی پرسش + حرکت‌ها)؛ کنارش: تصویر کوچک صفحهٔ کتاب و خط‌های راه‌حل */
+      var anF = sc.an && ANIMS[sc.an];
+      side.classList.toggle('an', !!anF);
+      if (anF) {
+        if (animFor !== cur) {
+          panel.innerHTML = '<svg class="mf-an" xmlns="' + NS + '" viewBox="0 0 760 528" direction="ltr" aria-hidden="true"></svg>';
+          animFor = cur; animDraw = null;
+          try { animDraw = anF($('svg', panel), { art: sc.art ? BASE + 'img/' + sc.art + '.jpg' : '', base: BASE, scene: sc }); } catch (e) { if (G.console) G.console.error(e); }
+        }
+        if (st.view === 'card' && sc.id === D.scenes[0].id) {
+          sv.innerHTML = '';
+          var L1 = [['📖 صفحه‌های ' + PG + ' کتاب'], ['✏️ همهٔ پرسش‌ها، به ترتیب کتاب'], ['🤔 هر جا فیلم ایستاد، اول خودت فکر کن'], ['📒 جوابت را در دفترت بنویس، بعد «ادامه»', 'ok']];
+          ul.innerHTML = pts(L1.slice(0, Math.max(1, Math.min(L1.length, k + 1))), Math.min(L1.length - 1, k));
+        } else {
+          var s3 = imgSrc(sc);
+          sv.innerHTML = s3 ? '<img class="mf-thumb" src="' + s3 + '" alt="پرسش کتاب" title="بزرگ کردن پرسش کتاب">' : '';
+          var lines = st.lines.map(function (l, i) { return [fmt(l.t), l.ans ? 'ok' : '']; });
+          var list = lines.length ? lines : [['📖 پرسش صفحهٔ ' + fa(sc.page) + ' کتاب']].concat(asked);
+          ul.innerHTML = pts(list, list.length - 1);
+          fitLines(ul, 20, 15);
+        }
+        var th2 = $('.mf-thumb', side); if (th2) th2.addEventListener('click', function (e) { e.stopPropagation(); openZoom(); });
+        return;
+      }
+      animFor = -1; animDraw = null;
       if (st.view === 'card' && sc.id === D.scenes[0].id) {
         if (sc.art) panel.innerHTML = '<div class="mf-opening">' + storyArt(sc, false) + '<div class="mf-opening-copy"><div class="mf-opening-kicker">' + (D.id === 'ehsasat' ? 'سفری برای شناخت احساس‌ها' : 'یک سفر برای با هم بودن') + '</div><div class="bt">' + esc(FILM_LABEL + ' ' + LESSON) + '</div><div class="bs">صفحه‌های ' + PG + ' کتاب ' + esc(SUBJECT) + '</div></div></div>';
         else panel.innerHTML = '<div class="ol-ly big tone-blue mf-in"><div class="em">🎬</div><div class="bt">' + esc(FILM_LABEL + ' ' + LESSON) + '</div><div class="bs">صفحه‌های ' + PG + ' کتاب ' + esc(SUBJECT) + '<br>' + esc(D.chapter || '') + '</div></div>';
@@ -656,6 +684,10 @@
         hf.style.transform = 'translateY(' + (talk ? -Math.abs(Math.sin(tt * 7)) * 5 : Math.sin(tt * 1.6) * 3).toFixed(1) + 'px) rotate(' + (talk ? Math.sin(tt * 5) * 4 : think ? -8 : 0).toFixed(1) + 'deg)';
         wv.forEach(function (b, j) { b.style.transform = 'scaleY(' + (talk ? .25 + .75 * Math.abs(Math.sin(tt * (9 + j * 2.3) + j)) : .18).toFixed(3) + ')'; });
         hk.classList.toggle('talk', talk); hk.classList.toggle('think', think);
+        if (animDraw && animFor === cur) {
+          var P = function (i, f, d) { var a0 = tl.cues[i], e0 = tl.ends[i]; if (a0 == null) return 0; return eio(clamp((t - (a0 + (f || 0) * (e0 - a0))) / (d || .6))); };
+          try { animDraw(t, P, { k: k, talk: talk, wait: think, clk: reduced() ? 0 : clock, e0: tl.ends[0] || 0, cues: tl.cues, ends: tl.ends, pauses: tl.pauses }); } catch (er2) { animDraw = null; if (G.console) G.console.error(er2); }
+        }
       }
       stage.classList.toggle('mf-motion-paused', !playing || !!waitFor || !!hold);
       bgUpd(reduced() ? 0 : clock);
@@ -861,5 +893,5 @@
     var cb = $('#closeHelpBtn'); if (cb && d) cb.addEventListener('click', function () { if (d.close) d.close(); else d.removeAttribute('open'); });
   }
 
-  G.MATHFILM = { data: function (d) { D = d; }, start: start, _fmt: fmt, _stateAt: stateAt };
+  G.MATHFILM = { data: function (d) { D = d; }, anims: function (f) { ANIMF.push(f); }, start: start, _fmt: fmt, _stateAt: stateAt };
 })(window);
