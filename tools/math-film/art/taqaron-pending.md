@@ -5,7 +5,7 @@ every girl/woman wears a white maqnaeh fully covering hair and neck, long sleeve
 NO neckties or bow ties on anyone; primary classrooms are single-gender; boy + girl together only as siblings;
 no blonde/western-looking kids; no text, letters or digits anywhere. 1536×1024 → ImageOps.fit(960,536) jpg q80.
 
-# taqaron status: a00–a17 done and checked (zoomed: hijab/neck, no ties, single-gender). a03 redone boys-only, a07 redone girl alone. a18–a24 pending.
+# taqaron status: a00–a24 done and checked (zoomed: hijab/neck, no ties, single-gender). a03 redone boys-only, a07 redone girl alone, a19 redone (hair fully covered).
 
 a00 intro: Iranian boys' classroom, man teacher in plain open-collar shirt (no tie) holding up a folded paper butterfly cut-out showing its two matching halves, boys at desks with scissors and coloured paper, symmetric patterns on the wall
 a01 art: front view of a beautiful Persian mansion courtyard (like Tabatabaei house, Kashan) with a large central iwan arch, matching arched windows on both sides, long pool in front reflecting the building, perfectly symmetric

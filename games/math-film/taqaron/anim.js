@@ -683,10 +683,10 @@ MATHFILM.anims(function (K) {
 
   /* ───── ابزارهای اندازه‌گیری (بدون شطرنجی): خط‌کش، گونیا، علامت قائمه، پیکان چرخش ───── */
   /* خط‌کش: صفرش در (۰،۰)، لبهٔ بالایی‌اش روی y=۰، cm پیکسل در هر سانتی‌متر */
-  function ruler(p, cm, n) {
-    var c = g(p); K.rr(c, -20, 0, cm * n + 40, 42, 5, 'rgba(255,224,150,.96)', '#e0b04a', 2);
-    for (var i = 0; i <= n * 10; i++) { var X = i * cm / 10; S(c, 'line', { x1: X, x2: X, y1: 0, y2: i % 10 ? (i % 5 ? 7 : 11) : 16, stroke: '#7a4b00', 'stroke-width': i % 10 ? 1 : 1.8 }); }
-    for (i = 0; i <= n; i++) T(c, i * cm, 29, String(i), { size: 14, w: 800, fill: '#7a4b00', ltr: true });
+  function ruler(p, cm, n, rev) {
+    var c = g(p), sg = rev ? -1 : 1; K.rr(c, rev ? -cm * n - 20 : -20, 0, cm * n + 40, 42, 5, 'rgba(255,224,150,.96)', '#e0b04a', 2);
+    for (var i = 0; i <= n * 10; i++) { var X = sg * i * cm / 10; S(c, 'line', { x1: X, x2: X, y1: 0, y2: i % 10 ? (i % 5 ? 7 : 11) : 16, stroke: '#7a4b00', 'stroke-width': i % 10 ? 1 : 1.8 }); }
+    for (i = 0; i <= n; i++) T(c, sg * i * cm, 29, String(i), { size: 14, w: 800, fill: '#7a4b00', ltr: true });
     op(c, 0); return c;
   }
   /* گونیا: گوشهٔ قائمه در (۰،۰)، یک ضلع رو به بالا (روی خط تقارن) و یک ضلع رو به چپ (روی خط عمود) */
@@ -719,6 +719,34 @@ MATHFILM.anims(function (K) {
     } };
   }
   function pdot(p, x, y, col, r) { var c = g(p); S(c, 'circle', { cx: x, cy: y, r: r || 7, fill: col || C.blue, stroke: '#fff', 'stroke-width': 2 }); return c; }
+
+  /* ساخت با ابزار: a نقطه، f پای عمود روی خط تقارن، m قرینه. مراحل با st = {g,p,r,rd,x,s,mk,fo} (هر کدام ۰ تا ۱):
+     g گونیا می‌لغزد و گوشه‌اش روی خط می‌نشیند؛ p خط عمود؛ r خط‌کش با صفر روی نقطه؛ rd خواندن فاصله؛ x ادامه آن طرف؛ s جمع؛ mk علامت؛ fo محو ابزارها */
+  function cons(sv, L, o) {
+    var a = o.a, f = o.f, m = o.m, th = Math.atan2(m[1] - a[1], m[0] - a[0]), thd = th * 180 / Math.PI, pr = Math.atan2(a[1] - f[1], a[0] - f[0]);
+    var rev = Math.cos(th) < -.01, sg = rev ? -1 : 1, nx = -Math.sin(th), ny = Math.cos(th), ux = Math.cos(pr), uy = Math.sin(pr), OF = sg * (o.off || -26), LO = sg * (o.loff || -50);
+    var go = gonia(L, o.gs || .7), pp = ln(L, C.ink, o.w || 3), ex = ln(L, C.ink, o.w || 3, '8 6'), rm = rmark(L, C.red, o.rs || 11);
+    var ru = ruler(L, o.cm, o.n, rev), z0 = S(L, 'circle', { r: 11, fill: 'none', stroke: GOLD, 'stroke-width': 4 }), rd = S(L, 'circle', { r: 9, fill: 'rgba(255,212,59,.65)', stroke: '#f08c00', 'stroke-width': 2 }); op(z0, 0); op(rd, 0);
+    var d1 = dbl(sv, L, C.violet, o.d1), d2 = dbl(sv, L, C.green, o.d2 || o.d1);
+    var sm = o.sum ? ch(sv, o.sl || L, o.sum, { size: o.ss || 19, bg: '#fff', fill: C.ink, stroke: '#ffd43b' }) : null;
+    var mk = S(L, 'line', { stroke: C.green, 'stroke-width': o.w ? o.w + 1 : 4, 'stroke-linecap': 'round' }); op(mk, 0);
+    function P2(q, k) { return [q[0] + nx * k, q[1] + ny * k]; }
+    return function (st) {
+      var fo = 1 - (st.fo || 0), g0 = st.g || 0, r0 = st.r || 0;
+      at(go, f[0] + ux * (1 - eo(g0)) * 120, f[1] + uy * (1 - eo(g0)) * 120, 1, pr * 180 / Math.PI - 180); op(go, cl(g0 * 3) * (1 - cl(r0 * 2)) * fo);
+      lnSet(pp, st.p || 0, a[0], a[1], f[0], f[1]); if ((st.p || 0) > 0) op(pp, .4 + .6 * fo);
+      at(rm, f[0], f[1], 1, pr * 180 / Math.PI - 180); op(rm, cl(((st.p || 0) - .7) * 4) * fo);
+      at(ru, a[0] + sg * nx * (1 - eo(r0)) * 70, a[1] + sg * ny * (1 - eo(r0)) * 70, 1, rev ? thd - 180 : thd); op(ru, cl(r0 * 3) * fo);
+      at(z0, a[0], a[1]); op(z0, glow(cl(r0 * 1.6 - .4)) * fo);
+      var b1 = P2(a, OF), b2 = P2(f, OF), b3 = P2(m, OF), l1 = P2([(a[0] + f[0]) / 2, (a[1] + f[1]) / 2], LO), l2 = P2([(f[0] + m[0]) / 2, (f[1] + m[1]) / 2], o.loff2 ? sg * o.loff2 : LO);
+      at(rd, f[0] + nx * 12, f[1] + ny * 12); op(rd, cl((st.rd || 0) * 3) * fo);
+      d1.set(st.rd || 0, b1[0], b1[1], b2[0], b2[1], l1[0], l1[1], fo);
+      lnSet(ex, st.x || 0, f[0], f[1], m[0], m[1]); if ((st.x || 0) > 0) op(ex, .4 + .6 * fo);
+      d2.set(st.x || 0, b2[0], b2[1], b3[0], b3[1], l2[0], l2[1], fo);
+      if (sm) wb(sm, o.sx, o.sy, st.s || 0, fo);
+      var k = st.mk || 0, q1 = P2(m, -12), q2 = P2(m, -12 + 28 * eo(k)); mk.setAttribute('x1', q1[0]); mk.setAttribute('y1', q1[1]); mk.setAttribute('x2', q2[0]); mk.setAttribute('y2', q2[1]); op(mk, k > 0 ? fo : 0);
+    };
+  }
 
   /* ───────── ص۱۰۷ فعالیت ۱: روش آموزگار با گونیا و خط‌کش ───────── */
   A.ruler = function (sv, cx) {
@@ -816,148 +844,181 @@ MATHFILM.anims(function (K) {
     };
   };
 
-  /* ───────── ص۱۰۷ فعالیت ۳: مثلث آبپ و قرینه‌اش؛ جهت چرخش برعکس ───────── */
+  /* ───────── ص۱۰۷ فعالیت ۳: مثلث آبپ؛ قرینهٔ هر رأس با گونیا و خط‌کش؛ جهت چرخش برعکس ───────── */
   A.twotri = function (sv, cx) {
     var W = Wf(cx), Q = qs(sv, cx, { chips: [['آبپ را وصل کن', 0, W(0, 'به هم وصل'), '#e7f5ff', C.blue], ['رابطهٔ دو شکل؟', 0, W(0, 'چه رابطه'), '#ebfbee', C.green]], gap: 240 }), L = Q.layer;
-    var AX = 450, V = [[380, 125], [240, 245], [370, 375]], N = ['آ', 'ب', 'پ'], M = V.map(function (v) { return [2 * AX - v[0], v[1]]; });
-    var paper = K.card(sv, L, 690, 360, { fill: '#fffef8', stroke: '#e9dfc9' });
+    var CM = 50, AX = 400, DS = [1.5, 3.5, 1.5], YV = [138, 258, 372];
+    var V = DS.map(function (d, k) { return [AX - d * CM, YV[k]]; }), N = ['آ', 'ب', 'پ'], M = V.map(function (v) { return [2 * AX - v[0], v[1]]; });
+    var paper = K.card(sv, L, 690, 370, { fill: '#fffef8', stroke: '#e9dfc9' });
     var flapG = g(L); S(flapG, 'path', { d: pd(V), fill: 'rgba(116,192,252,.5)', stroke: C.blue, 'stroke-width': 3 }); op(flapG, 0);
     var axl = ln(L, C.pink, 4.5), fT = poly(L, V, 'none', 'rgba(116,192,252,.35)'), fM = poly(L, M, 'none', 'rgba(105,219,124,.35)');
     var eT = [0, 1, 2].map(function () { return ln(L, C.blue, 4.5); }), eM = [0, 1, 2].map(function () { return ln(L, C.green, 4.5); });
     var HC = [GOLD, '#f783ac', '#66d9e8'], hT = [0, 1, 2].map(function (k) { return ln(L, HC[k], 12); }), hM = [0, 1, 2].map(function (k) { return ln(L, HC[k], 12); });
-    var vd = V.map(function (v, k) { return dot(L, N[k], C.blue, k === 1 ? -22 : -4, k === 2 ? 26 : -20); });
-    var gd = V.map(function (v, k) { return mdot(L, v, [AX, v[1]], C.green, 0.1); }), gd2 = V.map(function (v, k) { return mdot(L, [AX, v[1]], M[k], C.green); });
-    var ml = M.map(function (m, k) { var c = g(L); T(c, k === 1 ? 24 : 4, k === 2 ? 26 : -20, N[k] + '′', { size: 20, w: 900, fill: C.green, stroke: '#fff', sw: 5, raw: true }); op(c, 0); return c; });
+    var vd = V.map(function (v, k) { return dot(L, N[k], C.blue, -24, k === 2 ? 26 : -20); });
+    var DT = ['1٫5', '3٫5', '1٫5'], SUM = ['1٫5 + 1٫5 = 3', '3٫5 + 3٫5 = 7', '1٫5 + 1٫5 = 3'];
+    var CS = V.map(function (v, k) { return cons(sv, L, { a: v, f: [AX, v[1]], m: M[k], cm: CM, n: k === 1 ? 8 : 4, d1: DT[k], sum: SUM[k], sx: 380, sy: 470, off: -24, loff: -46 }); });
+    var md = M.map(function (m, k) { return dot(L, N[k] + '′', C.green, 24, k === 2 ? 26 : -20); });
+    var vh = [0, 1, 2].map(function () { var c = S(L, 'circle', { r: 20, fill: 'none', stroke: GOLD, 'stroke-width': 5 }); op(c, 0); return c; });
+    var step = ['مرحلهٔ ۱: گونیا و خط عمود', 'مرحلهٔ ۲: اندازه با خط‌کش', 'مرحلهٔ ۳: همان اندازه آن طرف'].map(function (q, k) { return lab(sv, L, q, { size: 15, bg: ['#fff4e6', '#f3f0ff', '#ebfbee'][k], fill: [C.orange, C.violet, C.green][k] }); });
     var cT = [(V[0][0] + V[1][0] + V[2][0]) / 3, (V[0][1] + V[1][1] + V[2][1]) / 3], cM = [2 * AX - cT[0], cT[1]];
-    var sT = spin(L, cT[0], cT[1], 30, false, C.blue), sM = spin(L, cM[0], cM[1], 30, true, C.green);
+    var sT = spin(L, cT[0], cT[1], 26, false, C.blue), sM = spin(L, cM[0], cM[1], 26, true, C.green);
     var trav = S(L, 'circle', { r: 9, fill: GOLD, stroke: '#f08c00', 'stroke-width': 2 }), trav2 = S(L, 'circle', { r: 9, fill: GOLD, stroke: '#f08c00', 'stroke-width': 2 }); op(trav, 0); op(trav2, 0);
     var tri = lab(sv, L, 'مثلث آبپ', { size: 17, bg: '#e7f5ff', fill: C.blue }), tri2 = lab(sv, L, 'باز هم مثلث', { size: 17, bg: '#ebfbee', fill: C.green });
     var rel = lab(sv, L, 'قرینهٔ یکدیگرند: ضلع‌ها و زاویه‌ها برابر', { size: 17, bg: '#fff9db', fill: '#7a4b00' });
     var ccw = lab(sv, L, 'برعکسِ عقربهٔ ساعت', { size: 16, bg: '#e7f5ff', fill: C.blue }), cw = lab(sv, L, 'مثل عقربهٔ ساعت', { size: 16, bg: '#ebfbee', fill: C.green });
     var thk = think(sv, L), bs = K.burst(L, 16);
-    var f = { st: W(1, 'روی یک خط راست'), cn: W(1, 'به هم وصل'), tr: W(1, 'یک مثلث'), each: W(2, 'برای هر رأس'), pp: W(2, 'خط عمود،'), sm: W(2, 'همان اندازه آن طرف'), con: W(2, 'سه قرینه را'), tr2: W(2, 'باز هم یک مثلث'),
-      rel: W(3, 'قرینهٔ یکدیگرند'), dd: W(3, 'دو به دو برابر'), fold: W(3, 'تا کنیم'), on: W(3, 'روی هم می'), dir: W(4, 'جهتشان'), go: W(4, 'از آ به ب'), cw: W(4, 'مثل عقربه'), mir: W(4, 'در آینه') };
+    /* سوزن‌ها: برای هر رأس [گونیا، عمود، خط‌کش، صفر، خواندن، ادامه، جمع، علامت، قرینه] */
+    var T3 = [
+      [W(2, 'گونیا را روی'), W(2, 'خطی عمود'), W(2, 'خط‌کش را روی'), W(2, 'صفرش روی'), W(2, 'روی عدد یک و نیم'), W(2, 'آن طرف خط ادامه'), W(2, 'یک و نیم به'), W(2, 'روی عدد سه علامت'), W(2, 'این، قرینهٔ آ')],
+      [W(3, 'گونیا روی خط'), W(3, 'خط عمود از ب'), W(3, 'خط‌کش با صفر'), W(3, 'خط‌کش با صفر') + .03, W(3, 'روی عدد سه و نیم'), W(3, 'از آ دورتر'), W(3, 'سه و نیم به'), W(3, 'روی عدد هفت'), W(3, 'این، قرینهٔ ب')],
+      [W(4, 'گونیا و خط'), W(4, 'خط عمود از پ'), W(4, 'خط‌کش نشان'), W(4, 'خط‌کش نشان') + .03, W(4, 'یک و نیم سانتی'), W(4, 'یک و نیم سانتی') + .1, W(4, 'یک و نیم به'), W(4, 'روی عدد سه'), W(4, 'این، قرینهٔ پ')]];
+    var f = { cn: W(1, 'به هم وصل'), tr: W(1, 'یک مثلث'), sep: W(1, 'جداگانه'), con: W(5, 'سه قرینه را'), e0: W(5, 'قرینهٔ آ به'), e1: W(5, 'قرینهٔ ب به'), e2: W(5, 'قرینهٔ پ به'), tr2: W(5, 'باز هم یک مثلث'),
+      rel: W(6, 'قرینهٔ یکدیگرند'), dd: W(6, 'دو به دو برابر'), fold: W(6, 'تا کنیم'), on: W(6, 'روی هم می'), go: W(7, 'از آ به ب'), cw: W(7, 'مثل عقربه') };
     function walk(el, pts, a) { if (a <= 0 || a >= 1) { op(el, 0); return; } op(el, 1); var u = a * 3, k = Math.min(2, Math.floor(u)), q = eio(u - k), p0 = pts[k], p1 = pts[(k + 1) % 3]; at(el, lerp(p0[0], p1[0], q), lerp(p0[1], p1[1], q)); }
     return function (t, P, x) {
-      var sh = Q.draw(t, P, x), fd = 1 - .8 * P(3, 0, .6);
-      pop(paper, 380, 252, P(0, 0, .6)); lnSet(axl, P(0, .05, 1), AX, 85, AX, 420);
+      var sh = Q.draw(t, P, x), fd = 1 - .8 * P(6, 0, .6);
+      pop(paper, 380, 255, P(0, 0, .6)); lnSet(axl, P(0, .05, 1), AX, 78, AX, 432);
       vd.forEach(function (d, k) { pop(d, V[k][0], V[k][1], P(0, .1 + .05 * k, .5)); });
       /* سه نقطه به هم وصل می‌شوند */
-      [0, 1, 2].forEach(function (k) { var a = V[k], b = V[(k + 1) % 3]; lnSet(eT[k], P(1, f.cn + k * .06, .7), a[0], a[1], b[0], b[1]); });
-      fT.set(0, P(1, f.tr, .6)); pop(tri, 250, 440, P(1, f.tr, .6) * (1 - P(3, 0, .5)));
-      /* قرینهٔ هر رأس: عمود تا خط، همان اندازه آن طرف */
-      [0, 1, 2].forEach(function (k) { var b0 = f.each + k * .1; gd[k].set(P(2, b0, .9), fd); gd2[k].set(P(2, b0 + .1, .9), fd); pop(ml[k], M[k][0], M[k][1], P(2, b0 + .2, .5)); });
-      [0, 1, 2].forEach(function (k) { var a = M[k], b = M[(k + 1) % 3]; lnSet(eM[k], P(2, f.con + k * .05, .7), a[0], a[1], b[0], b[1]); });
-      fM.set(0, P(2, f.tr2, .6)); pop(tri2, 640, 440, P(2, f.tr2, .6) * (1 - P(3, 0, .5)));
+      [0, 1, 2].forEach(function (k) { var a = V[k], b = V[(k + 1) % 3]; lnSet(eT[k], P(1, f.cn + k * .06, .7), a[0], a[1], b[0], b[1]); op(eT[k], P(1, f.cn + k * .06, .7) > 0 ? 1 - .55 * P(2, 0, .6) * (1 - P(5, 0, .6)) : 0); });
+      fT.set(0, P(1, f.tr, .6) * (1 - .7 * P(2, 0, .6) * (1 - P(5, 0, .6)))); pop(tri, 160, 470, P(1, f.tr, .6) * (1 - P(2, 0, .5)));
+      /* هر رأس جداگانه: سه مرحلهٔ گونیا و خط‌کش */
+      CS.forEach(function (c, k) {
+        var i = 2 + k, n = T3[k];
+        c({ g: P(i, n[0], 1), p: P(i, n[1], 1), r: P(i, n[2], .9), rd: P(i, n[4], 1), x: P(i, n[5], 1.1), s: P(i, n[6], 1.4), mk: P(i, n[7], .5), fo: P(i + 1, 0, .6) });
+        pop(md[k], M[k][0], M[k][1], P(i, n[8], .5));
+        at(vh[k], V[k][0], V[k][1]); op(vh[k], glow(P(i, 0, 1.4)));
+      });
+      /* برچسب مرحله‌ها فقط برای رأس آ */
+      var s0 = T3[0];
+      step.forEach(function (e, k) { var a = P(2, [s0[0], s0[2], s0[5]][k], .5) * (1 - P(2, [s0[2], s0[5], s0[8]][k], .4)); pop(e, 160, 470, a); });
+      /* قرینه‌ها به همان ترتیب وصل می‌شوند */
+      [0, 1, 2].forEach(function (k) { var a = M[k], b = M[(k + 1) % 3]; lnSet(eM[k], P(5, [f.e0, f.e1, f.e2][k], .8), a[0], a[1], b[0], b[1]); });
+      fM.set(0, P(5, f.tr2, .6)); pop(tri2, 600, 470, P(5, f.tr2, .6) * (1 - P(6, 0, .5)));
       /* ضلع‌های دو به دو برابر: هر جفت با یک رنگ می‌درخشد */
-      [0, 1, 2].forEach(function (k) { var gw = glow(P(3, f.dd + k * .06, 1.4)), a = V[k], b = V[(k + 1) % 3], c = M[k], d = M[(k + 1) % 3]; lnSet(hT[k], gw > 0 ? 1 : 0, a[0], a[1], b[0], b[1]); lnSet(hM[k], gw > 0 ? 1 : 0, c[0], c[1], d[0], d[1]); op(hT[k], gw * .7); op(hM[k], gw * .7); });
-      flip(flapG, AX, true, P(3, f.fold, 1.6) * (1 - P(3, f.on + .12, 1)));
-      pop(rel, 380, 455, P(3, f.rel, .6) * (1 - P(4, 0, .5)));
-      /* جهت: نقطهٔ زرد آ ← ب ← پ را می‌پیماید */
-      var wk = P(4, f.go, 2.4); walk(trav, V, wk); sT.set(P(4, f.go, 2)); pop(ccw, 250, 455, P(4, f.go + .1, .6));
-      walk(trav2, M, P(4, f.cw - .04, 2.4)); sM.set(P(4, f.cw - .04, 2)); pop(cw, 640, 455, P(4, f.cw, .6));
-      thk(x, sh, 0, 380, 455);
-      bAt(bs, cM[0], cM[1], t, x, 2, f.tr2 + .05);
+      [0, 1, 2].forEach(function (k) { var gw = glow(P(6, f.dd + k * .06, 1.4)), a = V[k], b = V[(k + 1) % 3], c = M[k], d = M[(k + 1) % 3]; lnSet(hT[k], gw > 0 ? 1 : 0, a[0], a[1], b[0], b[1]); lnSet(hM[k], gw > 0 ? 1 : 0, c[0], c[1], d[0], d[1]); op(hT[k], gw * .7); op(hM[k], gw * .7); });
+      flip(flapG, AX, true, P(6, f.fold, 1.6) * (1 - P(6, f.on + .12, 1)));
+      pop(rel, 380, 470, P(6, f.rel, .6) * (1 - P(7, 0, .5)));
+      /* جهت: نقطهٔ زرد آ، ب، پ را می‌پیماید */
+      var wk = P(7, f.go, 2.4); walk(trav, V, wk); sT.set(P(7, f.go, 2)); pop(ccw, 200, 470, P(7, f.go + .1, .6));
+      walk(trav2, M, P(7, f.cw - .04, 2.4)); sM.set(P(7, f.cw - .04, 2)); pop(cw, 580, 470, P(7, f.cw, .6));
+      thk(x, sh, 0, 380, 460);
+      bAt(bs, cM[0], cM[1], t, x, 5, f.tr2 + .05);
     };
   };
 
-  /* ───────── ص۱۰۸ کار در کلاس ۱: نقطهٔ رنگی روی کاغذ مستطیل ───────── */
+  /* ───────── ص۱۰۸ کار در کلاس ۱: نقطهٔ رنگی روی کاغذ مستطیل؛ دو قرینه با گونیا و خط‌کش ───────── */
   A.paper = function (sv, cx) {
     var W = Wf(cx), Q = qs(sv, cx, { chips: [['قرینه نسبت به خط‌های تقارن', 0, W(0, 'قرینهٔ این نقطه'), '#fff0f6', C.pink], ['روش‌های دیگر؟', 0, W(0, 'روش'), '#e7f5ff', C.blue]], gap: 280 }), L = Q.layer;
-    var X0 = 160, X1 = 600, Y0 = 120, Y1 = 370, AV = 380, AH = 245, D = [270, 330], MV = [490, 330], MH = [270, 160];
+    var CM = 48, X0 = 140, X1 = 620, Y0 = 108, Y1 = 382, AV = 380, AH = 245, D = [AV - 2.5 * CM, AH + 2 * CM], MV = [AV + 2.5 * CM, D[1]], MH = [D[0], AH - 2 * CM];
     var pap = g(L); var pr = K.rr(pap, X0, Y0, X1 - X0, Y1 - Y0, 6, '#fff', '#f783ac', 3); pr.setAttribute('filter', K.shadow(sv, 4)); op(pap, 0);
     var flap = g(L); K.rr(flap, X0, Y0, AV - X0, Y1 - Y0, 4, 'rgba(255,240,246,.92)', '#f783ac', 2); pdot(flap, D[0], D[1], C.pink, 8); op(flap, 0);
     var aV = ln(L, C.red, 4, '10 7'), aH = ln(L, C.red, 4, '10 7'), hV = ln(L, GOLD, 11), hH = ln(L, GOLD, 11);
     var dD = pdot(L, D[0], D[1], C.pink, 8); op(dD, 0);
     var n2 = lab(sv, L, 'مستطیل: 2 خط تقارن', { size: 18, bg: C.teal, fill: '#fff' });
     var qq = [MV, MH].map(function (m) { var c = g(L); S(c, 'circle', { r: 16, fill: 'none', stroke: '#adb5bd', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }); T(c, 0, 2, '؟', { size: 18, fill: '#868e96', w: 900 }); op(c, 0); return c; });
-    var v1 = dbl(sv, L, C.violet), v2 = dbl(sv, L, C.green, 'همان فاصله'), h1 = dbl(sv, L, C.violet), h2 = dbl(sv, L, C.blue, 'همان فاصله');
+    var cV = cons(sv, L, { a: D, f: [AV, D[1]], m: MV, cm: CM, n: 6, d1: '2٫5', sum: '2٫5 + 2٫5 = 5', sx: 380, sy: 420, off: -24, loff: -46 });
+    var cH = cons(sv, L, { a: D, f: [D[0], AH], m: MH, cm: CM, n: 5, d1: '2', sum: '2 + 2 = 4', sx: 380, sy: 420, off: -24, loff: -44 });
     var mV = dot(L, null, C.green), mH = dot(L, null, C.blue);
     var gh = ln(L, '#ced4da', 2.5, '3 6'), gv = ln(L, '#ced4da', 2.5, '3 6');
     var hl1 = lab(sv, L, 'ارتفاع عوض نشد', { size: 16, bg: '#ebfbee', fill: C.green }), hl2 = lab(sv, L, 'چپ و راست عوض نشد', { size: 16, bg: '#e7f5ff', fill: C.blue });
+    var step = ['مرحلهٔ ۱: گونیا و خط عمود', 'مرحلهٔ ۲: اندازه با خط‌کش', 'مرحلهٔ ۳: همان اندازه آن طرف'].map(function (q, k) { return lab(sv, L, q, { size: 15, bg: ['#fff4e6', '#f3f0ff', '#ebfbee'][k], fill: [C.orange, C.violet, C.green][k] }); });
     var pen = g(L); K.rr(pen, -6, -86, 12, 70, 3, '#ffd43b', '#e67700', 2); S(pen, 'path', { d: 'M-6 -16 L0 0 L6 -16 Z', fill: '#f8c291', stroke: '#e67700', 'stroke-width': 1.5 }); op(pen, 0);
     var mir = g(L); K.rr(mir, -7, -140, 14, 280, 4, 'rgba(165,216,255,.75)', '#4dabf7', 2); S(mir, 'line', { x1: -2, x2: -2, y1: -130, y2: 130, stroke: '#fff', 'stroke-width': 2.5 }); op(mir, 0);
-    var M3 = [['تا کردن و فشار مداد', 620], ['اندازه با خط‌کش', 380], ['آینه روی خط', 140]].map(function (q) { return [lab(sv, L, q[0], { size: 16, bg: '#fff', fill: C.ink, stroke: '#dee2e6' }), q[1]]; });
+    var M3 = [['تا کردن و فشار مداد', 540], ['آینه روی خط', 220]].map(function (q) { return [lab(sv, L, q[0], { size: 16, bg: '#fff', fill: C.ink, stroke: '#dee2e6' }), q[1]]; });
     var thk = think(sv, L), bs = K.burst(L, 16);
-    var f = { n2: W(1, 'دو خط تقارن دارد'), av: W(1, 'یک خط عمودی'), ah: W(1, 'یک خط افقی'), dq: W(1, 'دو قرینه دارد'), v: W(2, 'نسبت به خط عمودی'), vr: W(2, 'به طرف راست'), vs: W(2, 'همان فاصله'), vh: W(2, 'ارتفاعش'),
-      h: W(3, 'نسبت به خط افقی'), hu: W(3, 'به طرف بالا'), hs: W(3, 'بالای خط'), hl: W(3, 'چپ و راستش'), fold: W(4, 'تا کنیم'), pen: W(4, 'با نوک مداد'), pr: W(4, 'محکم فشار'), rl: W(4, 'یا با خط'), mr: W(4, 'یا از یک آینه') };
+    var f = { n2: W(1, 'دو خط تقارن دارد'), av: W(1, 'یک خط عمودی'), ah: W(1, 'یک خط افقی'), dq: W(1, 'دو قرینه دارد'),
+      v: W(2, 'نسبت به خط عمودی'), vg: W(2, 'گونیا را روی'), vp: W(2, 'خطی عمود'), vr: W(2, 'خط‌کش با صفر'), vn: W(2, 'روی عدد دو و نیم'), vx: W(2, 'مرحلهٔ سوم'), vs: W(2, 'دو و نیم به'), vm: W(2, 'روی عدد پنج'), vh: W(2, 'ارتفاع نقطه'),
+      h: W(3, 'نسبت به خط افقی'), hg: W(3, 'گونیا را روی'), hp: W(3, 'عمود رو به بالا'), hr: W(3, 'خط‌کش با صفر'), hn: W(3, 'روی عدد دو'), hs: W(3, 'دو به‌علاوه'), hm: W(3, 'روی عدد چهار'), hl: W(3, 'چپ و راستِ'),
+      fold: W(4, 'تا کنیم'), pen: W(4, 'با نوک مداد'), pr: W(4, 'محکم فشار'), mr: W(4, 'یا از یک آینه') };
     return function (t, P, x) {
-      var sh = Q.draw(t, P, x), f4 = 1 - .85 * P(4, 0, .6);
+      var sh = Q.draw(t, P, x);
       op(pap, P(0, 0, .6)); op(dD, P(0, .1, .5));
-      lnSet(aV, P(1, f.av, 1), AV, Y0 - 18, AV, Y1 + 18); lnSet(aH, P(1, f.ah, 1), X0 - 18, AH, X1 + 18, AH);
+      lnSet(aV, P(1, f.av, 1), AV, Y0 - 14, AV, Y1 + 14); lnSet(aH, P(1, f.ah, 1), X0 - 14, AH, X1 + 14, AH);
       pop(n2, 380, 420, P(1, f.n2, .6) * (1 - P(2, 0, .5)));
-      qq.forEach(function (q, k) { var m = [MV, MH][k]; pop(q, m[0], m[1], P(1, f.dq + k * .05, .5) * (1 - P(2 + k, k ? f.hu : f.vr, .4))); });
-      /* نسبت به خط عمودی: مستقیم به راست، همان فاصله */
+      qq.forEach(function (q, k) { var m = [MV, MH][k]; pop(q, m[0], m[1], P(1, f.dq + k * .05, .5) * (1 - P(2 + k, k ? f.hm : f.vm, .4))); });
+      /* نسبت به خط عمودی: گونیا، عمود افقی، خط‌کش ۲٫۵، ادامه تا ۵ */
       var gV = glow(P(2, f.v, 1.6)); lnSet(hV, gV > 0 ? 1 : 0, AV, Y0, AV, Y1); op(hV, gV * .55);
-      var f0 = 1 - P(4, 0, .6); v1.set(P(2, f.vr, 1), D[0], D[1], AV, D[1], null, null, f0 * (1 - .6 * P(3, 0, .6))); v2.set(P(2, f.vs, 1), AV, D[1], MV[0], MV[1], (AV + MV[0]) / 2, D[1] - 22, f0 * (1 - .6 * P(3, 0, .6)));
-      pop(mV, MV[0], MV[1], P(2, f.vs + .12, .5));
-      lnSet(gh, P(2, f.vh, 1), X0, D[1], X1, D[1]); op(gh, P(2, f.vh, 1) > 0 ? (1 - P(3, 0, .5)) : 0); pop(hl1, 490, 400, P(2, f.vh, .6) * (1 - P(3, 0, .5)));
-      /* نسبت به خط افقی: مستقیم بالا، همان فاصله */
+      cV({ g: P(2, f.vg, 1), p: P(2, f.vp, 1), r: P(2, f.vr, .9), rd: P(2, f.vn, 1), x: P(2, f.vx, 1.1), s: P(2, f.vs, 1.4), mk: P(2, f.vm, .5), fo: P(3, 0, .6) });
+      pop(mV, MV[0], MV[1], P(2, f.vm + .04, .5));
+      step.forEach(function (e, k) { var a = P(2, [f.vg, f.vr, f.vx][k], .5) * (1 - P(2, [f.vr, f.vx, f.vh][k], .4)); pop(e, 380, 465, a); });
+      lnSet(gh, P(2, f.vh, 1), X0, D[1], X1, D[1]); op(gh, P(2, f.vh, 1) > 0 ? (1 - P(3, 0, .5)) : 0); pop(hl1, 380, 465, P(2, f.vh, .6) * (1 - P(3, 0, .5)));
+      /* نسبت به خط افقی: گونیا، عمود رو به بالا، خط‌کش ۲، ادامه تا ۴ */
       var gH = glow(P(3, f.h, 1.6)); lnSet(hH, gH > 0 ? 1 : 0, X0, AH, X1, AH); op(hH, gH * .55);
-      h1.set(P(3, f.hu, 1), D[0], D[1], D[0], AH, null, null, f0); h2.set(P(3, f.hs - .08, 1), D[0], AH, MH[0], MH[1], D[0] + 62, (AH + MH[1]) / 2, f0);
-      pop(mH, MH[0], MH[1], P(3, f.hs, .5));
-      lnSet(gv, P(3, f.hl, 1), D[0], Y0, D[0], Y1); op(gv, P(3, f.hl, 1) > 0 ? (1 - P(4, 0, .5)) : 0); pop(hl2, 270, 400, P(3, f.hl, .6) * (1 - P(4, 0, .5)));
-      /* روش دیگر: تا کردن و فشار مداد */
-      var fo = P(4, f.fold, 1.4), un = P(4, f.rl - .03, 1.2); flip(flap, AV, true, fo * (1 - un));
+      cH({ g: P(3, f.hg, 1), p: P(3, f.hp, 1), r: P(3, f.hr, .9), rd: P(3, f.hn, 1), x: P(3, f.hn + .08, 1.1), s: P(3, f.hs, 1.4), mk: P(3, f.hm, .5), fo: P(4, 0, .6) });
+      pop(mH, MH[0], MH[1], P(3, f.hm + .04, .5));
+      lnSet(gv, P(3, f.hl, 1), D[0], Y0, D[0], Y1); op(gv, P(3, f.hl, 1) > 0 ? (1 - P(4, 0, .5)) : 0); pop(hl2, 380, 465, P(3, f.hl, .6) * (1 - P(4, 0, .5)));
+      /* روش دیگر: تا کردن و فشار مداد؛ آینه */
+      var fo = P(4, f.fold, 1.4), un = P(4, f.mr - .03, 1.2); flip(flap, AV, true, fo * (1 - un));
       var pa = P(4, f.pen, .8), pp = glow(P(4, f.pr, 1)); at(pen, MV[0], MV[1] - (1 - eo(pa)) * 80 + pp * 10, 1, 14); op(pen, cl(pa * 3) * (1 - un));
-      pop(M3[0][0], M3[0][1], 450, P(4, f.pen, .6)); pop(M3[1][0], M3[1][1], 450, P(4, f.rl, .6)); pop(M3[2][0], M3[2][1], 450, P(4, f.mr, .6));
+      pop(M3[0][0], M3[0][1], 450, P(4, f.pen, .6)); pop(M3[1][0], M3[1][1], 450, P(4, f.mr, .6));
       var ma = P(4, f.mr, 1); at(mir, AV, AH, 1); op(mir, ma * .95);
       thk(x, sh, 0, 380, 420);
-      bAt(bs, MV[0], MV[1], t, x, 2, f.vs + .14);
+      bAt(bs, MV[0], MV[1], t, x, 2, f.vm + .06);
     };
   };
 
-  /* ───────── ص۱۰۸ کار در کلاس ۲: قرینهٔ نقطه‌های رنگی در چهار شکل ───────── */
+  /* ───────── ص۱۰۸ کار در کلاس ۲: قرینهٔ نقطه‌های رنگی در چهار شکل؛ ذوزنقه و مربع با گونیا و خط‌کش ───────── */
   A.dots = function (sv, cx) {
     var W = Wf(cx), Q = qs(sv, cx, { chips: [['قرینهٔ نقطه‌های رنگی', 0, W(0, 'قرینهٔ نقاط'), '#e7f5ff', C.blue], ['نسبت به خط رسم‌شده', 0, W(0, 'نسبت به خط'), '#fff0f6', C.pink]], gap: 260 }), L = Q.layer;
-    var XS = [650, 470, 290, 110], YC = 245;
+    var XS = [650, 470, 290, 110], YC = 245, CY = '#22b8cf';
     var cards = XS.map(function () { return K.card(sv, L, 164, 164, { fill: '#fbf8e6', stroke: '#e9e3b0' }); });
     var c0 = cards[0], c1 = cards[1], c2 = cards[2], c3 = cards[3];
-    /* ذوزنقه */
+    /* ذوزنقه: نقطهٔ پایین ۲ سانتی‌متر، نقطهٔ بالا ۱ سانتی‌متر تا خط (هر سانتی‌متر ۲۳ واحد) */
     pth(c0, pd([[-66, 44], [66, 44], [36, -38], [-36, -38]]), '#fff', C.ink, 2.5); var ax0 = ln(c0, C.pink, 3);
-    pdot(c0, -46, 28, '#22b8cf', 6); pdot(c0, 30, -22, '#22b8cf', 6);
-    var m0a = mdot(c0, [-46, 28], [46, 28]), m0b = mdot(c0, [30, -22], [-30, -22]);
+    pdot(c0, -46, 28, CY, 6); pdot(c0, 23, -18, CY, 6);
+    var k0a = cons(sv, c0, { a: [-46, 28], f: [0, 28], m: [46, 28], cm: 23, n: 4, d1: '2', sum: '2 + 2 = 4', sl: L, sx: 380, sy: 470, gs: .38, w: 2, rs: 7, off: -12, loff: -28, ss: 20 });
+    var k0b = cons(sv, c0, { a: [23, -18], f: [0, -18], m: [-23, -18], cm: 23, n: 2, d1: '1', sum: '1 + 1 = 2', sl: L, sx: 380, sy: 470, gs: .38, w: 2, rs: 7, off: -12, loff: -26, loff2: -52, ss: 20 });
+    var m0a = pdot(c0, 0, 0, C.green, 6), m0b = pdot(c0, 0, 0, C.green, 6); op(m0a, 0); op(m0b, 0);
     /* لوزی */
     pth(c1, pd([[0, -66], [40, 0], [0, 66], [-40, 0]]), '#fff', C.ink, 2.5); var ax1 = ln(c1, C.pink, 3);
-    pdot(c1, -15, 6, '#22b8cf', 6); var m1 = mdot(c1, [-15, 6], [15, 6]);
+    pdot(c1, -15, 6, CY, 6); var m1 = mdot(c1, [-15, 6], [15, 6]);
     /* دایره */
     S(c2, 'circle', { r: 56, fill: '#fff', stroke: C.ink, 'stroke-width': 2.5 }); var ax2 = ln(c2, C.pink, 3);
-    pdot(c2, -16, -14, '#22b8cf', 6); pdot(c2, 16, -14, '#22b8cf', 6); var m2a = mdot(c2, [-16, -14], [-16, 14]), m2b = mdot(c2, [16, -14], [16, 14]);
-    /* مربع با قطر مورب */
-    var hb = g(c3); S(c3, 'rect', { x: -50, y: -50, width: 100, height: 100, fill: '#fff', stroke: C.ink, 'stroke-width': 2.5 });
+    pdot(c2, -16, -14, CY, 6); pdot(c2, 16, -14, CY, 6); var m2a = mdot(c2, [-16, -14], [-16, 14]), m2b = mdot(c2, [16, -14], [16, 14]);
+    /* مربع با قطر مورب: نقطه ۱ سانتی‌متر تا قطر */
+    S(c3, 'rect', { x: -50, y: -50, width: 100, height: 100, fill: '#fff', stroke: C.ink, 'stroke-width': 2.5 });
     var eB = ln(c3, GOLD, 9), eR = ln(c3, GOLD, 9);
-    var fl3 = g(c3); pth(fl3, pd([[-50, -50], [-50, 50], [50, 50]]), 'rgba(255,212,59,.45)', '#f08c00', 2); pdot(fl3, -25, 38, '#22b8cf', 6); op(fl3, 0);
-    var ax3 = ln(c3, C.pink, 3); pdot(c3, -25, 38, '#22b8cf', 6); var m3 = mdot(c3, [-25, 38], [38, -25]);
-    var rule = lab(sv, L, 'از نقطه عمود بر خط، همان فاصله آن طرف', { size: 17, bg: '#fff9db', fill: '#7a4b00' });
+    var fl3 = g(c3); pth(fl3, pd([[-50, -50], [-50, 50], [50, 50]]), 'rgba(255,212,59,.45)', '#f08c00', 2); pdot(fl3, -25, 38, CY, 6); op(fl3, 0);
+    var ax3 = ln(c3, C.pink, 3); pdot(c3, -25, 38, CY, 6);
+    var k3 = cons(sv, c3, { a: [-25, 38], f: [6.5, 6.5], m: [38, -25], cm: 44.5, n: 2, d1: '1', sum: '1 + 1 = 2', sl: L, sx: 640, sy: 400, gs: .3, w: 1.6, rs: 6, off: -9, loff: -20, ss: 20 });
+    var m3 = pdot(c3, 0, 0, C.green, 6); op(m3, 0);
+    var rule = ['گونیا: خط عمود', 'خط‌کش: اندازه', 'همان اندازه آن طرف'].map(function (q, k) { return lab(sv, L, q, { size: 16, bg: ['#fff4e6', '#f3f0ff', '#ebfbee'][k], fill: [C.orange, C.violet, C.green][k] }); });
     var cap5 = lab(sv, L, 'ضلع پایین روی ضلع راست افتاد', { size: 17, bg: '#fff4e6', fill: C.orange });
     var oks = XS.map(function () { return tick(L, .55); });
     var thk = think(sv, L), bs = K.burst(L, 16);
-    var f = { rule: W(1, 'قاعده برای'), pp: W(1, 'عمود بر خط'), dir: W(1, 'فقط جهت خط'), tz: W(2, 'ذوزنقه'), lo: W(2, 'پایینی'), lo2: W(2, 'به همان فاصله'), up: W(2, 'بالایی'), up2: W(2, 'سمت چپ'),
-      rh: W(3, 'لوزی'), rh2: W(3, 'به همان فاصله'), ci: W(3, 'دایره'), ci2: W(3, 'زیر خط'), sq: W(4, 'مربع'), dg: W(4, 'قطر مربع'), pp4: W(4, 'عمود بر همین قطر'), kj: W(4, 'یعنی کج'), q4: W(4, 'قرینه نزدیک'),
+    var f = { rule: W(1, 'برای همهٔ شکل‌ها'), r1: W(1, 'با گونیا'), r2: W(1, 'با خط‌کش'), r3: W(1, 'همان اندازه را'), dir: W(1, 'فقط جهت خط'),
+      tz: W(2, 'ذوزنقه'), hz: W(2, 'خط عمود افقی'), lo: W(2, 'نقطهٔ پایینی'), lo2: W(2, 'دو سانتی‌متر تا خط'), los: W(2, 'دو به‌علاوهٔ دو'), lom: W(2, 'روی عدد چهار'), up: W(2, 'نقطهٔ بالایی'), up2: W(2, 'یک سانتی‌متر تا خط'), up3: W(2, 'یک سانتی‌متر آن طرف'), upm: W(2, 'روی عدد دو.'),
+      rh: W(3, 'لوزی'), rh2: W(3, 'نیم سانتی‌متر راستِ'), ci: W(3, 'دایره'), ci2: W(3, 'زیر خط'),
+      sq: W(4, 'مربع'), dg: W(4, 'قطر مربع'), g4: W(4, 'گونیا را روی همین قطر'), kj: W(4, 'خط عمود کج'), r4: W(4, 'خط‌کش نشان'), n4: W(4, 'یک سانتی‌متر تا قطر'), x4: W(4, 'آن طرف قطر'), m4: W(4, 'علامت می‌زنیم'),
       see: W(5, 'ببین'), bot: W(5, 'ضلع پایین بود'), rgt: W(5, 'ضلع راست است'), fold: W(5, 'قطر، ضلع') };
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
-      /* مربع برای دیدن بهتر بزرگ می‌شود و به وسط می‌آید */
-      var z = P(4, 0, 1.2), others = 1 - .8 * z;
+      /* ذوزنقه در جملهٔ ۲ و مربع از جملهٔ ۴ بزرگ می‌شوند و به وسط می‌آیند */
+      var z0 = P(2, 0, 1) * (1 - P(3, 0, 1)), z = P(4, 0, 1.2), zz = Math.max(z0, z), others = 1 - .8 * zz;
       cards.forEach(function (c, k) {
-        var a = P(0, .2 + k * .06, .6);
-        if (k === 3 && z > 0) { at(c, lerp(XS[3], 380, eio(z)), lerp(YC, 262, eio(z)), 1 + 1.15 * eio(z)); op(c, 1); }
-        else { pop(c, XS[k], YC, a); if (a >= 1) op(c, k === 3 ? 1 : others); }
+        var a = P(0, .2 + k * .06, .6), zk = k === 0 ? z0 : k === 3 ? z : 0, sc = k === 0 ? 1.05 : 1.15;
+        if (zk > 0) { at(c, lerp(XS[k], 380, eio(zk)), lerp(YC, 262, eio(zk)), 1 + sc * eio(zk)); op(c, 1); }
+        else { pop(c, XS[k], YC, a); if (a >= 1) op(c, others); }
       });
-      var gw = function (k) { return P(1, f.dir + k * .06, .5); };
       lnSet(ax0, P(0, .5, .8), 0, -62, 0, 62); lnSet(ax1, P(0, .55, .8), 0, -76, 0, 76); lnSet(ax2, P(0, .6, .8), -70, 0, 70, 0); lnSet(ax3, P(0, .65, .8), -66, -66, 66, 66);
       [ax0, ax1, ax2, ax3].forEach(function (a, k) { a.setAttribute('stroke-width', 3 + 4 * glow(P(1, f.dir + k * .05, 1))); });
-      pop(rule, 380, 420, P(1, f.rule, .6) * (1 - P(2, 0, .5)));
-      m0a.set(P(2, f.lo, 1.4)); m0b.set(P(2, f.up, 1.4)); pop(oks[0], XS[0] + 62, YC + 66, P(2, f.up2 + .1, .5) * others);
+      rule.forEach(function (e, k) { pop(e, [600, 380, 160][k], 420, P(1, [f.r1, f.r2, f.r3][k], .6) * (1 - P(2, 0, .5))); });
+      /* ذوزنقه: دو نقطه، هر کدام با سه مرحله */
+      k0a({ g: P(2, f.hz, 1), p: P(2, f.lo, 1), r: P(2, f.lo2 - .05, .9), rd: P(2, f.lo2, 1), x: P(2, f.los - .04, 1), s: P(2, f.los, 1.2), mk: P(2, f.lom, .5), fo: P(2, f.up, .5) });
+      pop(m0a, 46, 28, P(2, f.lom + .03, .5));
+      k0b({ g: P(2, f.up, .8), p: P(2, f.up + .03, .8), r: P(2, f.up2 - .03, .8), rd: P(2, f.up2, .9), x: P(2, f.up3, 1), s: P(2, f.up3 + .02, 1), mk: P(2, f.upm, .5), fo: P(3, 0, .6) });
+      pop(m0b, -23, -18, P(2, f.upm + .02, .5)); pop(oks[0], XS[0] + 62, YC + 66, P(3, 0, .5) * others);
       m1.set(P(3, f.rh + .05, 1.2)); pop(oks[1], XS[1] + 62, YC + 66, P(3, f.rh2 + .1, .5) * others);
       m2a.set(P(3, f.ci2 - .12, 1.2)); m2b.set(P(3, f.ci2 - .06, 1.2)); pop(oks[2], XS[2] + 62, YC + 66, P(3, f.ci2 + .08, .5) * others);
-      /* مربع: عمود بر قطر، کج به بالا و راست */
-      m3.set(P(4, f.pp4, 1.8));
+      /* مربع: گونیا روی قطر، عمود کج، خط‌کش ۱، ادامه ۱ */
+      k3({ g: P(4, f.g4, 1), p: P(4, f.kj, 1), r: P(4, f.r4, .9), rd: P(4, f.n4, 1), x: P(4, f.x4, 1), s: P(4, f.x4 + .02, 1.2), mk: P(4, f.m4, .5), fo: P(5, 0, .6) });
+      pop(m3, 38, -25, P(4, f.m4 + .02, .5));
       lnSet(eB, P(5, f.bot, .8), -50, 50, 50, 50); lnSet(eR, P(5, f.rgt, .8), 50, 50, 50, -50); op(eB, .8 * P(5, f.bot, .8)); op(eR, .8 * P(5, f.rgt, .8));
       flipA(fl3, 0, 0, 45, P(5, f.fold, 1.8) * (1 - P(5, f.fold + .35, .8)));
-      pop(cap5, 380, 470, P(5, f.rgt, .6)); pop(oks[3], 520, 400, P(4, f.q4 + .05, .5));
+      pop(cap5, 380, 470, P(5, f.rgt, .6)); pop(oks[3], 560, 420, P(4, f.m4 + .06, .5));
       thk(x, sh, 0, 380, 420);
-      bAt(bs, 380 + 38 * 2.15, 262 - 25 * 2.15, t, x, 4, f.q4 + .05);
+      bAt(bs, 380 + 38 * 2.15, 262 - 25 * 2.15, t, x, 4, f.m4 + .05);
     };
   };
 
@@ -1020,50 +1081,75 @@ MATHFILM.anims(function (K) {
     };
   };
 
-  /* ───────── ص۱۰۸ کار در کلاس ۴: نیمهٔ دیگر هر شکل ───────── */
+  /* ───────── ص۱۰۸ کار در کلاس ۴: نیمهٔ دیگر هر شکل؛ هر رأس با خط عمود و همان فاصله ───────── */
   A.half = function (sv, cx) {
     var W = Wf(cx), Q = qs(sv, cx, { chips: [['نیمهٔ دیگر را بکش', 0, W(0, 'نیمهٔ دیگر'), '#ebfbee', C.green], ['خط آبی = خط تقارن', 0, W(0, 'خط آبی'), '#e7f5ff', C.blue]], gap: 250 }), L = Q.layer;
     var XS = [650, 472, 294, 110], YC = 240, BL = '#22b8cf';
     var cards = XS.map(function (X, k) { return K.card(sv, L, 166, 210, { fill: '#fff0f6', stroke: '#fcc2d7' }); });
     function half(c, d, col) { var h = g(c); S(h, 'path', { d: d, fill: 'none', stroke: col, 'stroke-width': 3.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }); return h; }
     function copy(c, d, col) { var h = g(c); S(h, 'path', { d: d, fill: 'none', stroke: col, 'stroke-width': 3.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'stroke-dasharray': '1 0' }); op(h, 0); return h; }
-    function vdots(c, pts, col) { return pts.map(function (q) { var d = pdot(c, q[0], q[1], col, 5); op(d, 0); d.q = q; return d; }); }
-    /* ۱: گوشهٔ قائمه با خط مورب */
+    function vdots(c, pts, col) { return pts.map(function (q) { var d = pdot(c, 0, 0, col, 5); op(d, 0); d.q = q; return d; }); }
+    function mds(c, pts) { return pts.map(function (q) { return mdot(c, q, [-q[0], q[1]], C.green, 5); }); }
+    /* ۱: گوشهٔ قائمه با خط مورب؛ رأس گوشه با گونیا و خط‌کش قرینه می‌شود */
     var c0 = cards[0], a0 = ln(c0, BL, 3.5); half(c0, 'M-45 -45 L-45 45 L45 45', '#e64980');
     var c0b = copy(c0, 'M-45 45 L45 45', C.green), c0l = copy(c0, 'M-45 -45 L-45 45', C.green), v0 = vdots(c0, [[-45, -45], [-45, 45], [45, 45]], '#e64980');
-    /* ۲: نیم شش‌ضلعی */
+    var k0 = cons(sv, c0, { a: [-45, 45], f: [0, 0], m: [45, -45], cm: 21.2, n: 6, d1: '3', cmn: 1, gs: .36, w: 2, rs: 7, off: -11, loff: -26 });
+    var m0 = pdot(c0, 0, 0, C.green, 6); op(m0, 0);
+    var e0 = g(c0); [[-45, -45], [45, 45]].forEach(function (q) { S(e0, 'circle', { cx: q[0], cy: q[1], r: 11, fill: 'none', stroke: GOLD, 'stroke-width': 4 }); }); op(e0, 0);
+    /* ۲: نیم شش‌ضلعی؛ سه رأس بیرون از خط */
     var HX = 'M0 -46 L-26 -46 L-52 0 L-26 46 L0 46', c1 = cards[1], a1 = ln(c1, BL, 3.5); half(c1, HX, '#5f3dc4'); var c1c = copy(c1, HX, C.green), v1 = vdots(c1, [[0, -46], [-26, -46], [-52, 0], [-26, 46], [0, 46]], '#5f3dc4');
-    /* ۳: سه ضلع مستطیل */
+    var g1 = mds(c1, [[-26, -46], [-52, 0], [-26, 46]]);
+    /* ۳: سه ضلع مستطیل؛ دو گوشهٔ دور */
     var RC = 'M0 -30 L-40 -30 L-40 30 L0 30', c2 = cards[2], a2 = ln(c2, BL, 3.5); half(c2, RC, '#74b816'); var c2c = copy(c2, RC, C.green), v2 = vdots(c2, [[0, -30], [-40, -30], [-40, 30], [0, 30]], '#74b816');
+    var g2 = mds(c2, [[-40, -30], [-40, 30]]);
     /* ۴: نیم گل — پنج‌ضلعی وسط با گلبرگ‌های پنج‌ضلعی */
     var c3 = cards[3], a3 = ln(c3, BL, 3.5), PR = 22, PV = [0, 1, 2, 3, 4].map(function (k) { var an = (-90 + k * 72) * Math.PI / 180; return [PR * Math.cos(an), PR * Math.sin(an)]; });
-    /* رأس‌ها: ۰ بالا، ۱ راست‌بالا، ۲ راست‌پایین، ۳ چپ‌پایین، ۴ چپ‌بالا */
     var pL1 = pent(PV[4], PV[0], [0, 0]), pL2 = pent(PV[3], PV[4], [0, 0]), pBt = pent(PV[2], PV[3], [0, 0]);
     var yb = PV[2][1], bApex = pBt.reduce(function (m, q) { return q[1] > m[1] ? q : m; }, [0, -99]), bLeft = pBt.filter(function (q) { return q[0] < -1 && Math.abs(q[1] - yb) > 1; })[0];
     var FP = [pl([PV[0], PV[4], PV[3], [0, yb]]), pl(pL1), pl(pL2), pl([[0, yb], PV[3], bLeft, bApex])];
     FP[1] += ' Z'; FP[2] += ' Z';
     FP.forEach(function (d) { half(c3, d, '#e03131'); });
     var c3c = FP.map(function (d) { return copy(c3, d, C.green); });
+    var g3 = mds(c3, pL1.filter(function (q) { return q[0] < -1; }));
     var nm = ['مربع', 'شش‌ضلعی', 'مستطیل', 'گل'].map(function (s) { return lab(sv, L, s, { size: 17, bg: C.green, fill: '#fff' }); });
-    var rule = lab(sv, L, 'هر رأس: آن طرف خط آبی، همان فاصله', { size: 17, bg: '#fff9db', fill: '#7a4b00' }), stay = lab(sv, L, 'رأسِ روی خط، سر جایش می‌ماند', { size: 16, bg: '#e7f5ff', fill: C.blue });
+    var rule = ['گونیا: خط عمود', 'خط‌کش: اندازه', 'همان اندازه آن طرف'].map(function (q, k) { return lab(sv, L, q, { size: 16, bg: ['#fff4e6', '#f3f0ff', '#ebfbee'][k], fill: [C.orange, C.violet, C.green][k] }); });
+    var stay = lab(sv, L, 'رأسِ روی خط، سر جایش می‌ماند', { size: 16, bg: '#e7f5ff', fill: C.blue });
     var x2 = K.arc(sv, L, 254, 334, 128, true, '× 2', C.orange);
     var thk = think(sv, L), bs = K.burst(L, 16);
-    var f = { r: W(1, 'باز هم همان قاعده'), fd: W(1, 'به همان فاصله'), st: W(1, 'سر جایشان'), s1: W(2, 'شکل اول از راست'), dg: W(2, 'مورب است'), bt: W(2, 'ضلع پایین را'), lf: W(2, 'و ضلع چپ'), sq: W(2, 'یک مربع کامل'),
-      s2: W(3, 'شکل دوم'), h3: W(3, 'سه ضلعش'), hr: W(3, 'برعکس تکرار'), hx: W(3, 'کامل ساخته'), s3: W(4, 'شکل سوم'), at: W(4, 'چسبیده'), rd: W(4, 'را که بکشیم'), w2: W(4, 'دو برابر'), s4: W(5, 'شکل چهارم'), cut: W(5, 'وسط را نصف'), pe: W(5, 'هر گلبرگ'), fl: W(5, 'تا گل کامل') };
+    var f = { r: W(1, 'همان سه مرحله'), r1: W(1, 'با گونیا'), r2: W(1, 'با خط‌کش'), r3: W(1, 'همان اندازه آن طرف'), st: W(1, 'سر جایشان'), cn: W(1, 'به همان ترتیب وصل'),
+      s1: W(2, 'شکل اول از راست'), dg: W(2, 'مورب است'), ends: W(2, 'دو سرِ ضلع'), cr: W(2, 'فقط رأس گوشه'), g: W(2, 'گونیا روی خط آبی'), kj: W(2, 'خط عمود کج'), r: W(2, 'اندازه با خط‌کش'), x: W(2, 'همان اندازه آن طرف'), jn: W(2, 'حالا وصل'), sq: W(2, 'یک مربع کامل'),
+      s2: W(3, 'شکل دوم'), on2: W(3, 'دو رأسش روی'), h3: W(3, 'سه رأس دیگر'), hr: W(3, 'به همان ترتیب وصل'), hx: W(3, 'کامل ساخته'),
+      s3: W(4, 'شکل سوم'), at: W(4, 'چسبیده'), fc: W(4, 'دو گوشهٔ دورش'), rd: W(4, 'وصل که کنیم'), w2: W(4, 'دو برابر'),
+      s4: W(5, 'شکل چهارم'), cut: W(5, 'وسط را نصف'), pe: W(5, 'هر گلبرگ'), pj: W(5, 'یکی‌یکی وصل'), fl: W(5, 'تا گل کامل') };
     return function (t, P, x) {
-      var sh = Q.draw(t, P, x);
-      cards.forEach(function (c, k) { pop(c, XS[k], YC, P(0, .2 + k * .06, .6)); });
+      var sh = Q.draw(t, P, x), z0 = P(2, 0, 1) * (1 - P(3, 0, 1)), others = 1 - .8 * z0;
+      cards.forEach(function (c, k) {
+        var a = P(0, .2 + k * .06, .6);
+        if (k === 0 && z0 > 0) { at(c, lerp(XS[0], 380, eio(z0)), lerp(YC, 250, eio(z0)), 1 + .7 * eio(z0)); op(c, 1); }
+        else { pop(c, XS[k], YC, a); if (a >= 1) op(c, k === 0 ? 1 : others); }
+      });
       lnSet(a0, P(0, .5, .8), -64, -64, 64, 64); lnSet(a1, P(0, .55, .8), 0, -80, 0, 80); lnSet(a2, P(0, .6, .8), 0, -66, 0, 66); lnSet(a3, P(0, .65, .8), 0, -88, 0, 88);
-      pop(rule, 380, 420, P(1, f.r, .6) * (1 - P(2, 0, .5))); pop(stay, 380, 470, P(1, f.st, .6) * (1 - P(2, 0, .5)));
-      /* رأس‌ها نقطه‌نقطه روشن می‌شوند؛ رأس‌های روی خط آبی درخشش زرد می‌گیرند */
-      [v0, v1, v2].forEach(function (vs, k) { vs.forEach(function (d, j) { var on = Math.abs(d.q[0]) < 1 && k > 0; pop(d, d.q[0], d.q[1], P(1, f.fd + j * .03, .4) * (1 - P(2 + k, .9, .6)), on ? 1 + .8 * glow(P(1, f.st, 1.6)) : 1); }); });
-      /* ۱: ضلع پایین روی ضلع راست، ضلع چپ روی ضلع بالا */
-      flipA(c0b, 0, 0, 45, P(2, f.bt, 1.6)); flipA(c0l, 0, 0, 45, P(2, f.lf, 1.6)); pop(nm[0], XS[0], YC + 132, P(2, f.sq, .6));
-      flipA(c1c, 0, 0, 90, P(3, f.hr - .06, 1.8)); pop(nm[1], XS[1], YC + 132, P(3, f.hx, .6));
-      flipA(c2c, 0, 0, 90, P(4, f.rd - .04, 1.6)); pop(nm[2], XS[2], YC + 132, P(4, f.w2, .6)); x2.set(P(4, f.w2, 1) * (1 - P(5, 0, .5)));
-      c3c.forEach(function (h, k) { flipA(h, 0, 0, 90, P(5, (k ? f.pe : f.cut) + k * .07, 1.2)); }); pop(nm[3], XS[3], YC + 132, P(5, f.fl, .6));
+      rule.forEach(function (e, k) { pop(e, [600, 380, 160][k], 420, P(1, [f.r1, f.r2, f.r3][k], .6) * (1 - P(2, 0, .5))); });
+      pop(stay, 380, 470, P(1, f.st, .6) * (1 - P(2, 0, .5)));
+      /* رأس‌ها روشن می‌شوند؛ رأس‌های روی خط آبی درخشش زرد می‌گیرند */
+      [v0, v1, v2].forEach(function (vs, k) { vs.forEach(function (d, j) { var on = Math.abs(d.q[0]) < 1 && k > 0; pop(d, d.q[0], d.q[1], P(1, f.r1 + j * .03, .4) * (1 - P(2 + k, .9, .6)), on ? 1 + .8 * glow(P(1, f.st, 1.6)) : 1); }); });
+      /* ۱: دو سرِ ضلع‌ها روی خط می‌مانند؛ رأس گوشه با سه مرحله؛ بعد وصل */
+      op(e0, glow(P(2, f.ends, 1.4)));
+      k0({ g: P(2, f.g, 1), p: P(2, f.kj, 1), r: P(2, f.r, .9), rd: P(2, f.r + .03, 1), x: P(2, f.x, 1), mk: P(2, f.x + .05, .5), fo: P(2, f.jn, .6) });
+      pop(m0, 45, -45, P(2, f.x + .07, .5));
+      flipA(c0b, 0, 0, 45, P(2, f.jn, 1.4)); flipA(c0l, 0, 0, 45, P(2, f.jn + .06, 1.4));
+      pop(nm[0], lerp(XS[0], 380, eio(z0)), lerp(YC + 132, 466, eio(z0)), P(2, f.sq, .6));
+      /* ۲: سه رأس یکی‌یکی، بعد وصل */
+      g1.forEach(function (m, k) { m.set(P(3, f.h3 + k * .07, .9), 1 - P(4, 0, .6)); });
+      flipA(c1c, 0, 0, 90, P(3, f.hr, 1.6)); pop(nm[1], XS[1], YC + 132, P(3, f.hx, .6));
+      /* ۳: دو گوشهٔ دور، بعد وصل */
+      g2.forEach(function (m, k) { m.set(P(4, f.fc + k * .08, .9), 1 - P(5, 0, .6)); });
+      flipA(c2c, 0, 0, 90, P(4, f.rd, 1.6)); pop(nm[2], XS[2], YC + 132, P(4, f.w2, .6)); x2.set(P(4, f.w2, 1) * (1 - P(5, 0, .5)));
+      /* ۴: رأس‌های یک گلبرگ، بعد گلبرگ‌ها یکی‌یکی */
+      g3.forEach(function (m, k) { m.set(P(5, f.pe + k * .05, .8), 1 - P(5, f.fl, .6)); });
+      c3c.forEach(function (h, k) { flipA(h, 0, 0, 90, P(5, f.pj - .05 + k * .06, 1.2)); }); pop(nm[3], XS[3], YC + 132, P(5, f.fl, .6));
       thk(x, sh, 0, 380, 430);
-      bAt(bs, XS[0], YC, t, x, 2, f.sq + .02);
+      bAt(bs, 380, 250, t, x, 2, f.sq + .02);
     };
   };
 
@@ -1086,22 +1172,39 @@ MATHFILM.anims(function (K) {
     SQ.forEach(function (q) { pdot(c2, q[0], q[1], GR, 7); });
     var Fa = finder(c2, SQ[0], SQ[2], 0), Fb = finder(c2, SQ[1], SQ[3], 0), d1 = ln(c2, C.red, 4), Fc = finder(c2, SQ[0], SQ[1], 0, C.teal), Fd = finder(c2, SQ[2], SQ[3], 0, C.teal), d2 = ln(c2, C.teal, 4, '10 6');
     var r1 = lab(sv, L, 'از وسط', { size: 17, bg: GOLD, fill: '#5c3d00' }), r2 = lab(sv, L, 'عمود', { size: 17, bg: C.red, fill: '#fff' });
+    /* ابزار: خط‌کش روی پاره‌خط، نصف طول، گونیا در وسط */
+    function meas(c, a, len, cm, n, half, sum, X) {
+      var ru = ruler(c, cm, n), go = gonia(c, .42), d = dbl(sv, c, C.violet, half), k = ch(sv, L, sum, { size: 18, bg: '#fff', fill: C.ink, stroke: '#ffd43b' });
+      return function (ur, ud, us, ug, fo) {
+        at(ru, a[0], a[1] + (1 - eo(ur)) * 50); op(ru, cl(ur * 3) * fo);
+        d.set(ud, a[0], a[1] - 14, a[0] + len / 2, a[1] - 14, a[0] + len / 4, a[1] - 34, fo);
+        wb(k, X, 414, us, fo);
+        at(go, a[0] + len / 2 - (1 - eo(ug)) * 60, a[1]); op(go, cl(ug * 3) * fo);
+      };
+    }
+    var T0 = meas(c0, [-58, 0], 116, 38.67, 3, '1٫5', '3 ÷ 2 = 1٫5', XS[0]), T1 = meas(c1, [-46, 42], 92, 46, 2, '1', '2 ÷ 2 = 1', XS[1]);
     var nm = ['قطر عمودی', 'رأس تا وسط قاعده', 'قطر'].map(function (s) { return lab(sv, L, s, { size: 16, bg: '#fff', fill: C.red, stroke: '#ffc9c9' }); }), nm2 = lab(sv, L, 'قطر دوم هم', { size: 16, bg: '#fff', fill: C.teal, stroke: '#99e9f2' });
     var thk = think(sv, L), bs = K.burst(L, 16);
-    var f = { r: W(1, 'دو نکته'), mid: W(1, 'از وسط'), pp: W(1, 'عمود است'), rh: W(2, 'لوزی:'), cn: W(2, 'بینشان افقی'), ax: W(2, 'پس خط تقارن'), dg: W(2, 'این همان قطر'), tr: W(3, 'مثلث:'), tax: W(3, 'خط تقارن، عمودی'), tv: W(3, 'یعنی از رأس'),
-      sq: W(4, 'مربع:'), bl: W(4, 'پایین چپ'), if4: W(4, 'اگر مربع را'), fold: W(4, 'تا کنیم'), d4: W(4, 'پس این قطر'), nt: W(5, 'یک نکته'), od: W(5, 'نسبت به قطر دیگر'), lo: W(5, 'و دو نقطه'), d5: W(5, 'پس قطر دوم') };
+    var f = { r: W(1, 'دو نکته'), mid: W(1, 'از وسط'), pp: W(1, 'عمود است'),
+      rh: W(2, 'لوزی:'), cn: W(2, 'با خط‌کش به هم وصل'), ln: W(2, 'طولش سه'), hf: W(2, 'نصفِ سه'), mk: W(2, 'وسط را علامت'), gn: W(2, 'گونیا را روی'), ax: W(2, 'خطی عمود'), dg: W(2, 'همان قطر عمودی'),
+      tr: W(3, 'مثلث:'), tcn: W(3, 'دو نقطهٔ پایین را وصل'), tln: W(3, 'طول پاره‌خط دو'), thf: W(3, 'نصفِ دو'), tmk: W(3, 'یک سانتی‌متر از نقطهٔ اول'), tax: W(3, 'با گونیا خطی عمود'), tv: W(3, 'از رأس بالا'),
+      sq: W(4, 'مربع:'), bl: W(4, 'به جفتش'), bm: W(4, 'وسط هر پاره‌خط'), bd: W(4, 'هر دو وسط'), if4: W(4, 'اگر مربع را'), fold: W(4, 'تا کنیم'), d4: W(4, 'پس این قطر'), nt: W(5, 'یک نکته'), od: W(5, 'نسبت به قطر دیگر'), lo: W(5, 'و دو نقطه'), d5: W(5, 'پس قطر دوم') };
     return function (t, P, x) {
       var sh = Q.draw(t, P, x), z = P(4, 0, 1.2), others = 1 - .8 * z;
       cards.forEach(function (c, k) {
         if (k === 2 && z > 0) { at(c, lerp(XS[2], 380, eio(z)), lerp(YC, 262, eio(z)), 1 + .6 * eio(z)); op(c, 1); }
         else { var a = P(0, .2 + k * .07, .6); pop(c, XS[k], YC, a); if (a >= 1) op(c, k === 2 ? 1 : others); }
       });
-      pop(r1, 470, 420, P(1, f.mid, .6) * (1 - P(2, 0, .5))); pop(r2, 290, 420, P(1, f.pp, .6) * (1 - P(2, 0, .5)));
-      F0(P(2, f.cn - .06, .8), P(2, f.cn + .06, .5), P(2, f.ax, 1), 1); pop(nm[0], XS[0], YC + 126, P(2, f.dg, .6) * others);
-      F1(P(3, f.tr + .05, .8), P(3, f.tax - .04, .5), P(3, f.tax, 1)); pop(nm[1], XS[1], YC + 126, P(3, f.tv, .6) * others);
+      pop(r1, 470, 440, P(1, f.mid, .6) * (1 - P(2, 0, .5))); pop(r2, 290, 440, P(1, f.pp, .6) * (1 - P(2, 0, .5)));
+      /* لوزی: وصل با خط‌کش، طول ۳، نصف ۱٫۵، علامت وسط، گونیا و خط عمود */
+      F0(P(2, f.cn, .8), P(2, f.mk, .5), P(2, f.ax, 1), 1); pop(nm[0], XS[0], YC + 126, P(2, f.dg, .6) * others);
+      T0(P(2, f.cn + .03, .8), P(2, f.hf + .03, 1), P(2, f.hf, 1.3), P(2, f.gn, 1) * (1 - P(2, f.dg, .5)), 1 - P(3, 0, .6));
+      /* مثلث: طول ۲، نصف ۱ */
+      F1(P(3, f.tcn, .8), P(3, f.tmk, .5), P(3, f.tax + .03, 1)); pop(nm[1], XS[1], YC + 126, P(3, f.tv, .6) * (1 - z));
+      T1(P(3, f.tcn + .03, .8), P(3, f.thf + .03, 1), P(3, f.thf, 1.3), P(3, f.tax, 1) * (1 - P(3, f.tv + .05, .5)), 1 - P(4, 0, .6));
       /* مربع: دو جفت، وسط‌ها روی یک قطر؛ تا کردن روی همان قطر */
-      Fa(P(4, f.bl, .8), P(4, f.bl + .08, .5), 0); Fb(P(4, f.bl + .04, .8), P(4, f.bl + .12, .5), 0);
-      lnSet(d1, P(4, f.if4, 1.2), -76, -76, 76, 76); flipA(fl2, 0, 0, 45, P(4, f.fold, 1.6) * (1 - P(4, f.d4 + .1, .8)));
+      Fa(P(4, f.bl, .8), P(4, f.bm, .5), 0); Fb(P(4, f.bl + .04, .8), P(4, f.bm + .04, .5), 0);
+      lnSet(d1, P(4, f.bd, 1.2), -76, -76, 76, 76); flipA(fl2, 0, 0, 45, P(4, f.fold, 1.6) * (1 - P(4, f.d4 + .1, .8)));
       Fc(P(5, f.od, .8), P(5, f.od + .08, .5), 0); Fd(P(5, f.lo, .8), P(5, f.lo + .08, .5), 0); lnSet(d2, P(5, f.d5, 1.2), 76, -76, -76, 76);
       pop(nm[2], 470, 470, P(4, f.d4, .6)); pop(nm2, 290, 470, P(5, f.d5, .6));
       thk(x, sh, 0, 380, 420);
@@ -1190,8 +1293,11 @@ MATHFILM.anims(function (K) {
     var nS = lab(sv, L, '0 خط', { size: 19, bg: '#40c057', fill: '#fff' }), nF = lab(sv, L, '0 خط', { size: 19, bg: '#e64980', fill: '#fff' });
     var rS = lab(sv, L, '10 نوک، 10 خط', { size: 17, bg: '#fff', fill: '#2b8a3e', stroke: '#b2f2bb' }), rF = lab(sv, L, '6 گلبرگ، 6 خط', { size: 17, bg: '#fff', fill: '#c2255c', stroke: '#fcc2d7' });
     var thk = think(sv, L), bs = K.burst(L, 16);
-    var f = { st: W(1, 'ستاره ده نوک'), tt: W(1, 'از هر نوک'), dd: W(1, 'دو به دو'), p5: W(1, 'پنج خط'), vl: W(2, 'از هر فرورفتگی'), v5: W(2, 'پنج خط دیگر'), t10: W(2, 'ده خط تقارن'),
-      gl: W(3, 'گل صورتی'), pt: W(3, 'دورش شش'), cr: W(3, 'از هر گوشه'), md: W(3, 'سه خط، و'), s6: W(3, 'روی هم شش'), rl: W(4, 'یک قاعده'), r10: W(4, 'ده نوک، ده'), r6: W(4, 'شش گلبرگ، شش') };
+    var kS = ['10 ÷ 2 = 5', '10 ÷ 2 = 5', '5 + 5 = 10'].map(function (q) { return ch(sv, L, q, { size: 18, bg: '#fff', fill: '#2b8a3e', stroke: '#b2f2bb' }); });
+    var kF = ['6 ÷ 2 = 3', '6 ÷ 2 = 3', '3 + 3 = 6'].map(function (q) { return ch(sv, L, q, { size: 18, bg: '#fff', fill: '#c2255c', stroke: '#fcc2d7' }); });
+    var pr = g(cS), prL = ln(pr, GOLD, 9); op(pr, 0);
+    var f = { st: W(1, 'ستاره ده نوک'), tt: W(1, 'از هر نوک'), dd: W(1, 'هر خط، دو نوک'), d2: W(1, 'تقسیم بر دو'), p5: W(1, 'پنج خط'), vl: W(2, 'از هر فرورفتگی'), vd: W(2, 'ده تقسیم'), v5: W(2, 'پنج خط دیگر'), vs: W(2, 'پنج به‌علاوهٔ'), t10: W(2, 'ده خط تقارن'),
+      gl: W(3, 'گل صورتی'), pt: W(3, 'دورش شش'), cr: W(3, 'شش گوشه'), c2: W(3, 'شش تقسیم'), md: W(3, 'شش ضلع هم'), md2: W(3, 'سه خط دیگر'), s6: W(3, 'سه به‌علاوهٔ'), rl: W(4, 'یک قاعده'), r10: W(4, 'ده نوک، ده'), r6: W(4, 'شش گلبرگ، شش') };
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
       pop(cS, 560, 255, P(0, .2, .6)); pop(cF, 200, 255, P(0, .3, .6));
@@ -1203,15 +1309,19 @@ MATHFILM.anims(function (K) {
         lnSet(sl[k], u, a0[0] * 1.08, a0[1] * 1.08, a1[0] * 1.08, a1[1] * 1.08); if (u >= .99) cnt++;
       }
       nS.set(cnt + ' خط'); pop(nS, 560, 440, P(1, f.tt, .5));
+      /* هر خط دو نوک روبه‌رو را با هم می‌گیرد: نوک ۱ و ۶ می‌درخشند */
+      var gd = glow(P(1, f.dd, 1.6)); op(pr, gd); lnSet(prL, gd > 0 ? 1 : 0, ST[0][0] * 1.08, ST[0][1] * 1.08, ST[10][0] * 1.08, ST[10][1] * 1.08); op(prL, .6);
+      var fS = 1 - P(3, 0, .5); wb(kS[0], 470, 482, P(1, f.d2, 1.2), (1 - P(2, 0, .5))); wb(kS[1], 470, 482, P(2, f.vd, 1.2), (1 - P(2, f.vs - .02, .4)) * fS); wb(kS[2], 470, 482, P(2, f.vs, 1.2), fS);
       /* گلبرگ‌ها یکی‌یکی می‌درخشند، بعد سه خط گوشه‌به‌گوشه و سه خط وسط‌به‌وسط */
       pets.forEach(function (p, j) { p.setAttribute('fill', glow(P(3, f.pt + j * .025, .7)) > .3 ? '#ffdeeb' : '#fff'); });
       var cf = 0;
       for (k = 0; k < 6; k++) {
         var ang = k < 3 ? k * 60 : 30 + (k - 3) * 60, r = ang * Math.PI / 180, dx = Math.cos(r) * 150, dy = -Math.sin(r) * 150;
-        var uf = k < 3 ? P(3, f.cr + k * .05, .9) : P(3, f.md + (k - 3) * .05, .9);
+        var uf = k < 3 ? P(3, f.c2 + .04 + k * .04, .9) : P(3, f.md2 + (k - 3) * .04, .9);
         lnSet(fl[k], uf, -dx, -dy, dx, dy); if (uf >= .99) cf++;
       }
       nF.set(cf + ' خط'); pop(nF, 200, 440, P(3, f.cr, .5));
+      var fF = 1 - P(4, 0, .5); wb(kF[0], 290, 482, P(3, f.c2, 1.2), 1 - P(3, f.md, .4)); wb(kF[1], 290, 482, P(3, f.md2 - .04, 1.2), 1 - P(3, f.s6 - .02, .4)); wb(kF[2], 290, 482, P(3, f.s6, 1.2), fF);
       pop(rS, 560, 482, P(4, f.r10, .6)); pop(rF, 200, 482, P(4, f.r6, .6));
       thk(x, sh, 0, 380, 255);
       bAt(bs, 560, 255, t, x, 2, f.t10 + .05);
@@ -1274,8 +1384,8 @@ MATHFILM.anims(function (K) {
     op(gr, 0);
     /* هر شکل ۶×۶ خانه؛ گوشهٔ بالا چپ شکل در ستون c0، ردیف ۱ */
     var SH = [
-      { c0: 25, col: '#4dabf7', fill: 'rgba(165,216,255,.6)', P: [[0, 0], [2, 0], [3, 1], [4, 0], [6, 0], [6, 2], [5, 3], [6, 4], [6, 6], [4, 6], [3, 5], [2, 6], [0, 6], [0, 4], [1, 3], [0, 2]], Qd: [[0, 0], [2, 0], [3, 1], [3, 3], [1, 3], [0, 2]], cut: [[[2, 0], [3, 0], [3, 1]], [[0, 2], [0, 3], [1, 3]]], cells: 9, c1: '9 − 1 = 8', c2: '8 × 4 = 32' },
-      { c0: 17, col: '#74b816', fill: 'rgba(192,235,117,.6)', P: [[1, 0], [5, 0], [6, 1], [6, 5], [5, 6], [1, 6], [0, 5], [0, 1]], hole: [[2, 2], [4, 2], [4, 4], [2, 4]], Qd: [[1, 0], [3, 0], [3, 2], [2, 2], [2, 3], [0, 3], [0, 1]], cut: [[[0, 0], [1, 0], [0, 1]], [[2, 2], [3, 2], [3, 3], [2, 3]]], cells: 9, c1: '9 − 0٫5 − 1 = 7٫5', c2: '7٫5 × 4 = 30' },
+      { c0: 25, col: '#4dabf7', fill: 'rgba(165,216,255,.6)', P: [[0, 0], [2, 0], [3, 1], [4, 0], [6, 0], [6, 2], [5, 3], [6, 4], [6, 6], [4, 6], [3, 5], [2, 6], [0, 6], [0, 4], [1, 3], [0, 2]], Qd: [[0, 0], [2, 0], [3, 1], [3, 3], [1, 3], [0, 2]], cut: [[[2, 0], [3, 0], [3, 1]], [[0, 2], [0, 3], [1, 3]]], cells: 9, ch: '0٫5 + 0٫5 = 1', c1: '9 − 1 = 8', c2: '8 × 4 = 32' },
+      { c0: 17, col: '#74b816', fill: 'rgba(192,235,117,.6)', P: [[1, 0], [5, 0], [6, 1], [6, 5], [5, 6], [1, 6], [0, 5], [0, 1]], hole: [[2, 2], [4, 2], [4, 4], [2, 4]], Qd: [[1, 0], [3, 0], [3, 2], [2, 2], [2, 3], [0, 3], [0, 1]], cut: [[[0, 0], [1, 0], [0, 1]], [[2, 2], [3, 2], [3, 3], [2, 3]]], cells: 9, ch: '9 − 0٫5 = 8٫5', c1: '8٫5 − 1 = 7٫5', c2: '7٫5 × 4 = 30' },
       { c0: 9, col: '#e64980', fill: 'rgba(250,162,193,.6)', P: [[2, 0], [4, 0], [4, 2], [6, 2], [6, 4], [4, 4], [4, 6], [2, 6], [2, 4], [0, 4], [0, 2], [2, 2]], Qd: [[2, 0], [3, 0], [3, 3], [0, 3], [0, 2], [2, 2]], cut: [], cells: [[2, 0], [2, 1], [0, 2], [1, 2], [2, 2]], c1: null, c2: '5 × 4 = 20' },
       { c0: 1, col: '#7048e8', fill: 'rgba(177,151,252,.55)', P: [[2, 0], [4, 0], [4, 1], [5, 1], [5, 2], [6, 2], [6, 4], [5, 4], [5, 5], [4, 5], [4, 6], [2, 6], [2, 5], [1, 5], [1, 4], [0, 4], [0, 2], [1, 2], [1, 1], [2, 1]], Qd: [[2, 0], [3, 0], [3, 3], [0, 3], [0, 2], [1, 2], [1, 1], [2, 1]], cut: [], cells: [[2, 0], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]], c1: '1 + 2 + 3 = 6', c2: '6 × 4 = 24' }];
     var SHS = SH.map(function (o) {
@@ -1291,19 +1401,19 @@ MATHFILM.anims(function (K) {
       /* سه نسخهٔ دیگر از همان قسمت: قرینه نسبت به خط عمودی، افقی، و هر دو */
       function cp(par) { var e = pth(par, pd(o.Qd.map(tp)), 'rgba(255,212,59,.55)', '#f08c00', 2); return e; }
       var gV = g(L), gH = g(L), gHo = g(L), gHV = g(gHo); cp(gV); cp(gH); cp(gHV); op(gV, 0); op(gH, 0); op(gHo, 0);
-      var k1 = o.c1 ? ch(sv, L, o.c1, { size: 15, bg: '#fff', fill: C.ink, stroke: '#ffd43b' }) : null, k2 = ch(sv, L, o.c2, { size: 17, bg: '#fff', fill: o.col, stroke: o.col });
-      return { o: o, c: c, av: av, ah: ah, qd: qd, cuts: cuts, nums: nums, gV: gV, gH: gH, gHo: gHo, gHV: gHV, k1: k1, k2: k2, cx: cx0, cy: cy0, ox: ox, oy: oy };
+      var kh = o.ch ? ch(sv, L, o.ch, { size: 15, bg: '#fff', fill: C.ink, stroke: '#ffd43b' }) : null, k1 = o.c1 ? ch(sv, L, o.c1, { size: 15, bg: '#fff', fill: C.ink, stroke: '#ffd43b' }) : null, k2 = ch(sv, L, o.c2, { size: 17, bg: '#fff', fill: o.col, stroke: o.col });
+      return { o: o, c: c, av: av, ah: ah, qd: qd, cuts: cuts, nums: nums, gV: gV, gH: gH, gHo: gHo, gHV: gHV, kh: kh, k1: k1, k2: k2, cx: cx0, cy: cy0, ox: ox, oy: oy };
     });
     var form = lab(sv, L, 'مساحت کل = یک قسمت × 4', { size: 18, bg: C.teal, fill: '#fff' });
     var fin = lab(sv, L, 'به جای همهٔ خانه‌ها، فقط یک‌چهارم را شمردیم', { size: 17, bg: '#fff9db', fill: '#7a4b00', stroke: '#ffd43b' });
     var thk = think(sv, L), bs = K.burst(L, 16);
     var f = { id: W(1, 'ایده این است'), dv: W(1, 'تقسیم می'), no: W(1, 'لازم نیست'), one: W(1, 'یک قسمت را'), mul: W(1, 'ضرب می'),
-      x: W(2, 'ضربدری'), x4: W(2, 'چهار قسمت مساوی'), x9: W(2, 'سه در سه'), xc: W(2, 'دو نیم'), x8: W(2, 'پس هشت خانه'), xm: W(2, 'چهار هشت'), xa: W(2, 'سی و دو'),
-      g: W(3, 'شکل سبز'), g9: W(3, 'یک قسمت'), gc: W(3, 'گوشه بریده'), gh: W(3, 'سوراخ وسط'), g7: W(3, 'پس هفت و نیم'), gm: W(3, 'چهار تا هفت'), ga: W(3, 'سی واحد'),
-      p: W(4, 'شکل صورتی'), p5: W(4, 'پنج خانه'), pm: W(4, 'چهار پنج'), pa: W(4, 'بیست واحد'), v: W(5, 'شکل بنفش'), v6: W(5, 'یک و دو و سه'), vs: W(5, 'شش خانه'), vm: W(5, 'چهار شش'), va: W(5, 'بیست و چهار'),
+      x: W(2, 'ضربدری'), x4: W(2, 'چهار قسمت مساوی'), x9: W(2, 'سه در سه'), xc: W(2, 'دو نیم'), xh: W(2, 'یعنی یک خانه'), x8: W(2, 'نُه منهای یک'), xm: W(2, 'هشت ضرب در'), xa: W(2, 'سی و دو'),
+      g: W(3, 'شکل سبز'), g9: W(3, 'یک قسمت'), gc: W(3, 'گوشه بریده'), gh: W(3, 'سوراخ وسط'), gn: W(3, 'نُه منهای نیم'), g7: W(3, 'منهای یک'), gm: W(3, 'هفت و نیم ضرب'), ga: W(3, 'سی واحد'),
+      p: W(4, 'شکل صورتی'), p5: W(4, 'یک، دو'), pm: W(4, 'پنج ضرب'), pa: W(4, 'بیست واحد'), v: W(5, 'شکل بنفش'), v6: W(5, 'یک و دو و سه'), vs: W(5, 'یک به‌علاوهٔ'), vm: W(5, 'شش ضرب'), va: W(5, 'بیست و چهار'),
       see: W(6, 'دیدی'), ez: W(6, 'آسان کردند'), q: W(6, 'فقط یک'), x4b: W(6, 'چهار برابر') };
     /* زمان‌بندی هر شکل: [جمله، شروع شمارش، بریده‌ها، جمع، ×۴، جواب] */
-    var TM = [[2, f.x9, f.xc, f.x8, f.xm, f.xa], [3, f.g9, f.gc, f.g7, f.gm, f.ga], [4, f.p5 - .08, null, null, f.pm, f.pa], [5, f.v6 - .02, null, f.vs, f.vm, f.va]];
+    var TM = [[2, f.x9, f.xc, f.x8 + .06, f.xm, f.xa, f.xh], [3, f.g9, f.gc, f.g7 + .06, f.gm, f.ga, f.gn], [4, f.p5, null, null, f.pm, f.pa], [5, f.v6 - .02, null, f.vs + .06, f.vm, f.va]];
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
       op(gr, P(0, 0, .6));
@@ -1316,12 +1426,13 @@ MATHFILM.anims(function (K) {
         /* شماره‌گذاری خانه‌ها */
         var nN = s.nums.length; s.nums.forEach(function (e, j) { pop(e, e.q[0], e.q[1], P(i0, tm[1] + j * .022, .35) * (1 - P(i0 + 1, 0, .6))); });
         s.cuts.forEach(function (e, j) { op(e, tm[2] == null ? 0 : P(i0, tm[2] + j * .06, .5) * (1 - P(i0 + 1, 0, .6))); });
-        if (s.k1) wb(s.k1, s.cx, 314, P(i0, tm[3] != null ? tm[3] - .06 : 0, 1.4));
+        if (s.kh) wb(s.kh, s.cx, 292, P(i0, tm[6], 1.4));
+        if (s.k1) wb(s.k1, s.cx, s.kh ? 334 : 314, P(i0, tm[3] != null ? tm[3] - .06 : 0, 1.4));
         /* ×۴: یک قسمت سه بار قرینه می‌شود */
         var u1 = P(i0, tm[4] - .1, 1), u2 = P(i0, tm[4] - .05, 1), u3 = P(i0, tm[4], 1), fo = 1 - P(i0 + 1, 0, .6);
         flip(s.gV, s.cx, true, u1); op(s.gV, u1 > 0 ? fo : 0); flip(s.gH, s.cy, false, u2); op(s.gH, u2 > 0 ? fo : 0);
         flip(s.gHo, s.cy, false, u3); flip(s.gHV, s.cx, true, u3 > 0 ? 1 : 0); op(s.gHo, u3 > 0 ? fo : 0);
-        wb(s.k2, s.cx, 362, P(i0, tm[4], 1.4));
+        wb(s.k2, s.cx, s.kh ? 376 : 362, P(i0, tm[4], 1.4));
       });
       pop(form, 380, 440, P(1, f.mul, .6));
       pop(fin, 380, 486, P(6, f.q, .6));
@@ -1397,36 +1508,36 @@ MATHFILM.anims(function (K) {
     ruler2: { st: [['آ: عمود و اندازه', 1, 'اول با گونیا'], ['ب: دو برابر', 2, 'از خط دورتر'], ['امتحان با تا کردن', 3, 'امتحان کن'], ['خط‌کش صاف', 4, 'یادت باشد']],
       pt: [[1, 'خطی عمود', 385, 150], [1, 'همان اندازه را', 475, 150], [2, 'از خط دورتر', 340, 330], [2, 'دو برابر آ', 385, 440], [2, 'پس قرینهٔ ب', 610, 330], [3, 'تا کنی', 430, 262], [4, 'اگر کج', 420, 266]],
       ans: [[2, 'همان سه مرحله', 520, 150, 30, 30, null, C.green, 0], [3, 'امتحان کن', 610, 330, 30, 30, null, C.green, 0]] },
-    twotri: { st: [['وصل کن: مثلث', 1, 'به هم وصل'], ['قرینهٔ رأس‌ها', 2, 'برای هر رأس'], ['رابطه: قرینه', 3, 'قرینهٔ یکدیگرند'], ['جهت برعکس', 4, 'جهتشان']],
-      pt: [[1, 'یک مثلث', 330, 245], [2, 'برای هر رأس', 415, 125], [2, 'سه قرینه را', 600, 245], [3, 'دو به دو برابر', 310, 185], [3, 'تا کنیم', 450, 250], [4, 'از آ به ب', 310, 185], [4, 'مثل عقربه', 590, 250]],
-      ans: [[2, 'باز هم یک مثلث', 640, 440, 66, 22, 3, C.green, 0]] },
-    paper: { st: [['2 خط تقارن', 1, 'دو خط تقارن دارد'], ['نسبت به خط عمودی', 2, 'نسبت به خط عمودی'], ['نسبت به خط افقی', 3, 'نسبت به خط افقی'], ['روش‌های دیگر', 4, 'روش']],
-      pt: [[1, 'یک خط عمودی', 380, 140], [1, 'یک خط افقی', 580, 245], [2, 'به طرف راست', 325, 330], [2, 'همان فاصله', 435, 330], [3, 'به طرف بالا', 270, 290], [3, 'بالای خط', 270, 200], [4, 'با نوک مداد', 490, 330], [4, 'یا از یک آینه', 380, 200]],
-      ans: [[2, 'ارتفاعش', 490, 330, 26, 26, null, C.green, 0], [3, 'چپ و راستش', 270, 160, 26, 26, null, C.blue, 0]] },
-    dots: { st: [['قاعده', 1, 'قاعده برای'], ['ذوزنقه', 2, 'ذوزنقه'], ['لوزی و دایره', 3, 'لوزی'], ['مربع: مورب', 4, 'مربع'], ['چه شد؟', 5, 'ببین']],
-      pt: [[2, 'پایینی', 604, 273], [2, 'بالایی', 680, 223], [3, 'لوزی', 455, 251], [3, 'زیر خط', 274, 259], [4, 'عمود بر همین قطر', 326, 344], [4, 'یعنی کج', 394, 276], [5, 'ضلع پایین بود', 380, 370], [5, 'ضلع راست است', 487, 262]],
-      ans: [[4, 'قرینه نزدیک', 462, 208, 26, 26, null, C.green, 0]] },
+    twotri: { st: [['وصل: مثلث', 1, 'به هم وصل'], ['رأس آ', 2, 'رأس آ'], ['رأس ب', 3, 'رأس ب'], ['رأس پ', 4, 'رأس پ'], ['وصل قرینه‌ها', 5, 'سه قرینه را'], ['رابطه', 6, 'قرینهٔ یکدیگرند'], ['جهت', 7, 'جهتشان']],
+      pt: [[1, 'یک مثلث', 290, 255], [2, 'صفرش روی', 325, 138], [2, 'روی عدد سه علامت', 475, 138], [3, 'خط‌کش با صفر', 225, 258], [3, 'روی عدد هفت', 575, 258], [4, 'روی عدد سه', 475, 372], [5, 'قرینهٔ آ به', 475, 138], [6, 'دو به دو برابر', 275, 198], [7, 'از آ به ب', 325, 138]],
+      ans: [[2, 'این، قرینهٔ آ', 366, 470, 92, 24, 3, C.orange, 0], [3, 'این، قرینهٔ ب', 366, 470, 92, 24, 4, C.orange, 0], [4, 'این، قرینهٔ پ', 366, 470, 92, 24, 5, C.orange, 0], [5, 'باز هم یک مثلث', 600, 470, 66, 22, 6, C.green, 0]] },
+    paper: { st: [['2 خط تقارن', 1, 'دو خط تقارن دارد'], ['خط عمودی: 2٫5', 2, 'نسبت به خط عمودی'], ['خط افقی: 2', 3, 'نسبت به خط افقی'], ['روش‌های دیگر', 4, 'روش']],
+      pt: [[1, 'یک خط عمودی', 380, 130], [1, 'یک خط افقی', 600, 245], [2, 'صفر روی', 260, 341], [2, 'روی عدد پنج', 500, 341], [3, 'خط‌کش با صفر', 260, 341], [3, 'روی عدد چهار', 260, 149], [4, 'با نوک مداد', 500, 341], [4, 'یا از یک آینه', 380, 200]],
+      ans: [[2, 'روی عدد پنج', 366, 420, 92, 24, 3, C.orange, 0], [2, 'ارتفاع نقطه', 500, 341, 26, 26, null, C.green, 0], [3, 'روی عدد چهار', 366, 420, 80, 24, 4, C.orange, 0], [3, 'چپ و راستِ', 260, 149, 26, 26, null, C.blue, 0]] },
+    dots: { st: [['سه مرحله', 1, 'برای همهٔ شکل‌ها'], ['ذوزنقه', 2, 'ذوزنقه'], ['لوزی و دایره', 3, 'لوزی'], ['مربع: مورب', 4, 'مربع'], ['چه شد؟', 5, 'ببین']],
+      pt: [[2, 'دو سانتی‌متر تا خط', 286, 319], [2, 'روی عدد چهار', 474, 319], [2, 'یک سانتی‌متر تا خط', 427, 225], [3, 'لوزی', 455, 251], [3, 'زیر خط', 274, 259], [4, 'خط عمود کج', 326, 344], [4, 'آن طرف قطر', 462, 208], [5, 'ضلع پایین بود', 380, 370], [5, 'ضلع راست است', 487, 262]],
+      ans: [[2, 'روی عدد دو.', 366, 470, 80, 24, 3, C.orange, 0], [4, 'علامت می‌زنیم', 462, 208, 26, 26, null, C.green, 0]] },
     symbols: { st: [['مستطیل', 1, 'مستطیل بنفش'], ['دو پیکان', 2, 'دو پیکان'], ['منفی و کارت', 3, 'منفی دو خط'], ['به‌علاوه و ضرب', 4, 'چهار بازوی'], ['تقسیم', 5, 'علامت تقسیم']],
       pt: [[1, 'یکی افقی', 650, 150], [2, 'رو به بالا', 475, 124], [2, 'اگر افقی', 475, 150], [3, 'یکی روی خود', 300, 150], [3, 'از نوک پیکان', 125, 106], [4, 'دو خط مورب', 620, 325], [4, 'که چرخیده', 380, 345], [5, 'یک خط افقی', 160, 345]],
       ans: [[2, 'فقط یک خط عمودی', 533, 206, 26, 26, null, C.green, 0], [4, 'علامت ضرب', 658, 401, 26, 26, null, C.green, 0], [5, 'علامت تقسیم', 438, 401, 26, 26, null, C.green, 0]] },
-    half: { st: [['قاعده', 1, 'باز هم همان قاعده'], ['مربع', 2, 'شکل اول از راست'], ['شش‌ضلعی', 3, 'شکل دوم'], ['مستطیل', 4, 'شکل سوم'], ['گل', 5, 'شکل چهارم']],
-      pt: [[2, 'ضلع پایین را', 650, 285], [2, 'و ضلع چپ', 605, 240], [3, 'سه ضلعش', 446, 240], [4, 'چسبیده', 294, 240], [5, 'هر گلبرگ', 85, 220]],
-      ans: [[2, 'یک مربع کامل', 650, 372, 40, 22, null, C.green, 0], [3, 'کامل ساخته', 472, 372, 58, 22, null, C.green, 0], [4, 'دو برابر', 294, 372, 52, 22, null, C.green, 0], [5, 'تا گل کامل', 110, 372, 32, 22, null, C.green, 0]] },
-    pairs: { st: [['وسط و عمود', 1, 'دو نکته'], ['لوزی', 2, 'لوزی:'], ['مثلث', 3, 'مثلث:'], ['مربع: قطر', 4, 'مربع:'], ['قطر دوم', 5, 'یک نکته']],
-      pt: [[2, 'بینشان افقی', 630, 245], [2, 'پس خط تقارن', 630, 185], [3, 'یعنی از رأس', 380, 181], [4, 'پایین چپ', 303, 310], [4, 'تا کنیم', 380, 262], [5, 'نسبت به قطر دیگر', 442, 200]],
-      ans: [[2, 'این همان قطر', 630, 371, 56, 22, null, C.red, 0], [4, 'پس این قطر', 470, 470, 40, 22, null, C.red, 0], [5, 'پس قطر دوم', 290, 470, 58, 22, null, C.teal, 0]] },
+    half: { st: [['سه مرحله', 1, 'همان سه مرحله'], ['مربع', 2, 'شکل اول از راست'], ['شش‌ضلعی', 3, 'شکل دوم'], ['مستطیل', 4, 'شکل سوم'], ['گل', 5, 'شکل چهارم']],
+      pt: [[2, 'فقط رأس گوشه', 304, 327], [2, 'همان اندازه آن طرف', 457, 174], [3, 'سه رأس دیگر', 446, 240], [4, 'دو گوشهٔ دورش', 254, 210], [5, 'هر گلبرگ', 85, 220]],
+      ans: [[2, 'یک مربع کامل', 380, 466, 40, 22, 3, C.green, 0], [3, 'کامل ساخته', 472, 372, 58, 22, null, C.green, 0], [4, 'دو برابر', 294, 372, 52, 22, null, C.green, 0], [5, 'تا گل کامل', 110, 372, 32, 22, null, C.green, 0]] },
+    pairs: { st: [['وسط و عمود', 1, 'دو نکته'], ['لوزی: 3 ÷ 2', 2, 'لوزی:'], ['مثلث: 2 ÷ 2', 3, 'مثلث:'], ['مربع: قطر', 4, 'مربع:'], ['قطر دوم', 5, 'یک نکته']],
+      pt: [[2, 'طولش سه', 630, 245], [2, 'خطی عمود', 630, 185], [3, 'طول پاره‌خط دو', 380, 287], [3, 'از رأس بالا', 380, 181], [4, 'به جفتش', 303, 310], [4, 'تا کنیم', 380, 262], [5, 'نسبت به قطر دیگر', 442, 200]],
+      ans: [[2, 'وسط را علامت', 630, 414, 80, 24, 3, C.orange, 0], [2, 'همان قطر عمودی', 630, 371, 56, 22, null, C.red, 0], [3, 'یک سانتی‌متر از', 380, 414, 70, 24, 4, C.orange, 0], [4, 'پس این قطر', 470, 470, 40, 22, null, C.red, 0], [5, 'پس قطر دوم', 290, 470, 58, 22, null, C.teal, 0]] },
     whichline: { st: [['متوازی‌الأضلاع‌ها', 1, 'هر دو به یک طرف'], ['مستطیل‌ها', 2, 'بالا راست بیرون'], ['شطرنجی‌ها', 3, 'طرح چپ'], ['دو مثلث', 4, 'دو مثلث باریک'], ['درس', 5, 'شبیه بودن']],
       pt: [[1, 'هر دو به یک طرف', 494, 168], [1, 'در قرینه، خم', 612, 168], [2, 'بالا راست بیرون', 610, 336], [2, 'ولی از گوشه', 530, 448], [3, 'طرح چپ', 175, 134], [3, 'ولی طرح راست', 201, 151], [4, 'هر رأس سمت چپ', 124, 409], [4, 'جفت دارد', 260, 409]],
       ans: [[4, 'پس فقط این', 192, 392, 30, 92, null, C.green, 0]] },
     starflower: { st: [['نوک به نوک', 1, 'از هر نوک'], ['فرورفتگی‌ها', 2, 'از هر فرورفتگی'], ['گل: 6 خط', 3, 'گل صورتی'], ['قاعده', 4, 'یک قاعده']],
-      pt: [[1, 'ستاره ده نوک', 560, 121], [1, 'دو به دو', 560, 389], [2, 'از هر فرورفتگی', 600, 180], [3, 'دورش شش', 200, 180], [3, 'از هر گوشه', 290, 255]],
-      ans: [[2, 'ده خط تقارن', 560, 440, 48, 24, null, C.green, 0], [3, 'روی هم شش', 200, 440, 44, 24, null, C.pink, 0]] },
+      pt: [[1, 'ستاره ده نوک', 560, 139], [1, 'هر خط، دو نوک', 560, 371], [2, 'از هر فرورفتگی', 600, 180], [3, 'دورش شش', 200, 180], [3, 'شش گوشه', 290, 255]],
+      ans: [[1, 'پنج خط', 458, 482, 70, 24, 2, C.green, 0], [2, 'ده خط تقارن', 560, 440, 48, 24, null, C.green, 0], [3, 'شش خط تقارن', 200, 440, 44, 24, null, C.pink, 0]] },
     more2: { st: [['بیش از 2', 1, 'بیش از دو'], ['مثلث متساوی‌الأضلاع', 2, 'مثلث متساوی'], ['مربع', 3, 'مربع است'], ['دایره', 4, 'دایره هم']],
       pt: [[1, 'پس مستطیل', 650, 228], [2, 'هر سه ضلعش', 498, 213], [2, 'از هر رأس', 472, 168], [3, 'دو خط روی قطرها', 342, 180], [4, 'هر قطری', 116, 228]],
       ans: [[2, 'سه خط.', 472, 350, 26, 24, null, C.orange, 0], [3, 'چهار خط تقارن', 294, 350, 26, 24, null, C.violet, 0], [4, 'پس بی', 116, 350, 54, 24, null, C.blue, 0]] },
     area: { st: [['یک قسمت × 4', 1, 'ایده این است'], ['آبی: 32', 2, 'ضربدری'], ['سبز: 30', 3, 'شکل سبز'], ['صورتی: 20', 4, 'شکل صورتی'], ['بنفش: 24', 5, 'شکل بنفش']],
-      pt: [[1, 'تقسیم می', 644, 180], [2, 'سه در سه', 611, 147], [2, 'دو نیم', 666, 103], [3, 'سوراخ وسط', 457, 169], [4, 'پنج خانه', 281, 147], [5, 'یک و دو و سه', 105, 147]],
-      ans: [[2, 'سی و دو', 634, 362, 64, 22, null, '#4dabf7', 0], [3, 'سی واحد', 458, 362, 70, 22, null, '#74b816', 0], [4, 'بیست واحد', 282, 362, 64, 22, null, '#e64980', 0], [5, 'بیست و چهار', 106, 362, 64, 22, null, '#7048e8', 0]] },
+      pt: [[1, 'تقسیم می', 644, 180], [2, 'سه در سه', 611, 147], [2, 'دو نیم', 666, 103], [3, 'سوراخ وسط', 457, 169], [4, 'یک، دو', 281, 147], [5, 'یک و دو و سه', 105, 147]],
+      ans: [[2, 'سی و دو', 634, 376, 64, 22, null, '#4dabf7', 0], [3, 'سی واحد', 458, 376, 70, 22, null, '#74b816', 0], [4, 'بیست واحد', 282, 362, 64, 22, null, '#e64980', 0], [5, 'بیست و چهار', 106, 362, 64, 22, null, '#7048e8', 0]] },
     art: { st: [['خط وسط', 1, 'خط عمودی'], ['تا کن', 2, 'تا کنیم'], ['چند خط؟', 3, 'کاشی‌کاری'], ['تعریف', 4, 'خط تقارن می‌گوییم']],
       pt: [[1, 'خط عمودی', 300, 128], [1, 'هر پنجره', 462, 196], [1, 'به همان فاصله', 220, 284], [2, 'روی هم قرار', 138, 222], [3, 'کاشی‌کاری', 635, 290], [3, 'حتی چند خط', 700, 230], [4, 'خط تقارن می‌گوییم', 650, 488, 'hide']],
       ans: [[3, 'حتی چند خط', 635, 290, 104, 104, 4, C.orange, 0]] },
