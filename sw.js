@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.294';
+const VERSION = 'hakim-v1.5.295';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -312,6 +312,7 @@ const PREFETCH_PAGES = [
   './games/math-film/markazi/anim.js',
   './games/math-film-zavieh.html',
   './games/math-film/zavieh/data.js',
+  './games/math-film/zavieh/anim.js',
   './games/math-film-chandzeli.html',
   './games/math-film/chandzeli/data.js',
   './games/math-film-morur4.html',

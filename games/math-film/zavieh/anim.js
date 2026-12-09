@@ -250,7 +250,7 @@ MATHFILM.anims(function (K) {
       aR.set(p(2, 'گوشهٔ کاغذ درست', .8, .08), VR, [240, 150], [160, 200]); mR.set(p(2, 'زاویهٔ راست است', .5), VR, [240, 150], [160, 200], 14);
       pop(tk, 205, 168, p(2, 'درست جا می‌شود', .5) * (1 - p(3, 0, .5)), .55);
       aA.set(p(3, 'تنگ‌تر', 1), VA, [240, 270], VAb); chipAt(gA, 300, 520 - 22, p(3, 'تنگ‌تر', .5), p(4, 0, .5));
-      aO.set(p(4, 'بازتر', 1), VO, [240, 100], [140, 178]); chipAt(gO, 95, 150, p(4, 'بازتر', .5), p(5, 0, .5));
+      aO.set(p(4, 'بازتر', 1), VO, [240, 100], [140, 178]); chipAt(gO, 92, 178, p(4, 'بازتر', .5), p(5, 0, .5));
       chipAt(c1, 600, 150, m0); chipAt(cR, 600, 205, p(2, 'زاویهٔ راست است', .5)); chipAt(cA, 600, 255, p(3, 'زاویهٔ تند', .5)); chipAt(cO, 600, 305, p(4, 'زاویهٔ باز', .5));
       wb(cF, 600, 380, p(5, 'هر سه نوع', 1.3));
       /* قطره‌ها روی بازوهای شیب‌دار سر می‌خورند و می‌افتند */
@@ -416,7 +416,7 @@ MATHFILM.anims(function (K) {
       lnSet(cutL[0], k1, xc1, Y - 34, xc1, Y + 34); lnSet(cutL[1], k2, xc2, Y - 34, xc2, Y + 34); op(cutL[0], k1 * (1 - p(4, 0, .5)) * sh); op(cutL[1], k2 * (1 - p(4, 0, .5)) * sh);
       var scu = k2 > 0 ? k2 : k1, scx = k2 > 0 ? xc2 : xc1; at(sc, scx, lerp(Y - 40, Y + 30, scu), 1, 90); op(sc, scu > 0 && scu < 1 ? sh : 0);
       /* تکه‌ها جدا می‌شوند و پایین می‌روند */
-      var d1 = p(2, 'تکهٔ اول', 1, .06), d2 = p(3, 'تکهٔ دوم', 1, .06), fly = p(4, 'مثلثش را هم', 1.2);
+      var d1 = p(2, 'تکهٔ اول', 1, .06), d2 = p(3, 'تکهٔ دوم', 1, .06), fly = p(4, 'مثلثش را هم', .8);
       function place(s2, x1, w, dy, val, col) { at(s2.g, x1, Y + dy); s2.r.setAttribute('x', 0); s2.r.setAttribute('width', w.toFixed(1)); setT(s2.t, val); s2.t.setAttribute('x', (w / 2).toFixed(1)); void col; }
       /* هر تکهٔ نوار به گوشهٔ خودش در مثلث می‌رود و همان‌جا زاویه می‌شود */
       function toC(s2, x1, w, dy, Cn) { if (fly <= 0) return; var u = eio(fly); at(s2.g, lerp(x1, Cn[0] - w * .25, u), lerp(Y + dy, Cn[1] - 10, u), 1 - .5 * u); }
@@ -425,8 +425,8 @@ MATHFILM.anims(function (K) {
       place(s70, X0, 70 * PX, 0, '70°'); op(s70.g, d2 > 0 ? sh * (1 - fly) : 0); toC(s70, X0, 70 * PX, 0, Cv);
       setT(stT, d1 > .3 ? (d2 > .3 ? '' : '130°') : '180°');
       /* ساختن مثلث ۵۰، ۶۰، ۷۰ */
-      b1.set(fly, Av, Bv); r1.set(p(4, 'مثلثش را هم', 1.2, .05), Av, Cv); r2.set(p(4, 'مثلثش را هم', 1.2, .08), Bv, Cv);
-      aa.set(p(4, 'مثلثش را هم', 1, .1), Av, Bv, Cv); ab.set(p(4, 'مثلثش را هم', 1, .13), Bv, Av, Cv); ac.set(p(4, 'مثلثش را هم', 1, .16), Cv, Av, Bv);
+      b1.set(fly, Av, Bv); r1.set(p(4, 'مثلثش را هم', .8, .02), Av, Cv); r2.set(p(4, 'مثلثش را هم', .8, .04), Bv, Cv);
+      aa.set(p(4, 'مثلثش را هم', .6, .05), Av, Bv, Cv); ab.set(p(4, 'مثلثش را هم', .6, .065), Bv, Av, Cv); ac.set(p(4, 'مثلثش را هم', .6, .08), Cv, Av, Bv);
       chipAt(c1, 610, 150, p(1, 0, .6)); wb(e1, 610, 200, p(2, 'صد و سی می‌ماند', 1.2)); wb(e2, 610, 245, p(3, 'هفتاد می‌ماند', 1.2));
       wb(e3, 610, 295, p(4, 'پنجاه و شصت', 1.2)); wb(e4, 610, 340, p(4, 'صد و ده و هفتاد', 1.2)); pop(tk, 730, 340, p(4, 'زاویه‌های یک مثلث', .5), .6);
       pop(m1, 455, 470, p(5, 'نود، چهل و پنج', .6)); pop(m2, 590, 470, p(5, 'یا شصت', .6));
@@ -708,7 +708,7 @@ MATHFILM.anims(function (K) {
     var up = poly(L, 'none', 'rgba(255,212,59,.42)', 0), dn = poly(L, 'none', 'rgba(116,192,252,.35)', 0);
     var aLo = ang(L, { col: GRN, r: 54, txt: '45°' }), aUp = ang(L, { col: PUR, r: 54, txt: '؟' }), aS = ang(L, { col: RED, r: 42, txt: '؟' }), aA = ang(L, { col: BLUE, r: 50, txt: '45°' });
     var l90 = nm(L, '90°', INK, 17), n = [nm(L, 'ب'), nm(L, 'س'), nm(L, 'آ'), nm(L, 'د')];
-    var c1 = pc(sv, L, 'زاویهٔ ب = ۹۰° ؛ نیمساز ⟂ ضلع س آ', INK, '#fff9db', 15), e1 = eqc(sv, L, '90 ÷ 2 = 45', PUR, 18), c3 = pc(sv, L, 'مثلث بالا: ۹۰° ، ۴۵° ، ؟', INK, '#fff3bf', 16);
+    var c1 = pc(sv, L, 'زاویهٔ ب = ۹۰° ؛ نیمساز عمود بر س آ', INK, '#fff9db', 15), e1 = eqc(sv, L, '90 ÷ 2 = 45', PUR, 18), c3 = pc(sv, L, 'مثلث بالا: ۹۰° ، ۴۵° ، ؟', INK, '#fff3bf', 16);
     var e2 = eqc(sv, L, '90 + 45 = 135', INK, 18), e3 = eqc(sv, L, '180 − 135 = 45', RED, 18), e4 = eqc(sv, L, '90 + 45 + 45 = 180', GRN, 17), tk = tick(L, .6);
     var thk = think(sv, L), bs = K.burst(L, 16);
     return function (t, P, x) {
@@ -819,7 +819,7 @@ MATHFILM.anims(function (K) {
   /* ───────── ص۱۱۷ تمرین ۵: در کدام شکل ب س نیمساز است؟ (چهار قاب مثل کتاب) ───────── */
   A.ex5 = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['ب س نیمساز زاویهٔ ب؟', 0, W(0, 'نیمساز')], ['کدام شکل؟', 0, W(0, 'کدام شکل')]], gap: 260 }), L = Q.layer;
-    var PN = [[565, 200, '#e5dbff'], [195, 200, '#fff9c4'], [565, 375, '#ffe8dd'], [195, 375, '#dff3fb']];
+    var PN = [[565, 212, '#e5dbff'], [195, 212, '#fff9c4'], [565, 385, '#ffe8dd'], [195, 385, '#dff3fb']];
     var pans = PN.map(function (q) { var c = g(L); var r = K.rr(c, q[0] - 172, q[1] - 82, 344, 164, 14, q[2], '#ced4da', 2); c.r = r; return c; });
     function o(k, q) { return [PN[k][0] + q[0], PN[k][1] + q[1]]; }
     function fig(k, B0, pts, col) {
@@ -862,14 +862,14 @@ MATHFILM.anims(function (K) {
       g3q.set(p(6, 'قسمت دیگر', 1), F3.B, F3.D, F3.S, 1, p(6, 'برابرند', .5) > .5 ? '60°' : '؟');
       var ST = [[2, 'پس نیمساز نیست'], [3, 'پس نیمساز است'], [4, 'پس نیمساز است'], [6, 'پس نیمساز است']];
       stamps.forEach(function (s, k) { pop(s, PN[k][0] + 145, PN[k][1] - 56, p(ST[k][0], ST[k][1], .5) * sh, .55); });
-      chipAt(meth, 380, 287, p(1, 0, .6), p(2, 0, .5));
+      chipAt(meth, 380, 298, p(1, 0, .6), p(2, 0, .5));
       E.forEach(function (e, k) {
         var on = act === k ? 1 : 0, i0 = SI[k], a1 = k === 0 ? p(2, 'برابر نیستند', .5) : k === 3 ? p(5, 'صد و هشتاد منهای', 1.2) : p(i0, 'منهای', 1.2);
         if (k === 0) chipAt(e[0], 380, 492, a1 * on); else wb(e[0], k === 3 ? 520 : 380, 492, a1, on);
         if (e[1]) wb(e[1], 240, 492, p(6, 'منهای', 1.2), on);
       });
       chipAt(ans, 380, 492, p(7, 0, .6));
-      thk(x, sh, 380, 287);
+      thk(x, sh, 380, 298);
       bAt(bs, 380, 492, t, x, 7, .3);
     };
   };
