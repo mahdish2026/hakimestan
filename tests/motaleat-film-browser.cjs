@@ -9,7 +9,7 @@ const base=process.env.BASE_URL||'http://localhost:8000/';
  try{
   const p=await b.newPage();let errs=[];p.on('pageerror',e=>errs.push(String(e)));
   await p.evaluateOnNewDocument(()=>{localStorage.setItem('hakimestan_student_name','سارا احمدی');localStorage.setItem('hk_no_stats','1')});
-  for (const [id,total] of [['ertebat',20],['ehsasat',25]]) {
+  for (const [id,total] of [['ertebat',20],['ehsasat',25],['hamdeli',9]]) {
   let data;vm.runInNewContext(fs.readFileSync(`games/math-film/${id}/data.js`,'utf8'),{MATHFILM:{data:d=>{data=d}}});
   await p.goto(base+`games/motaleat-film-${id}.html`,{waitUntil:'networkidle2'});await p.waitForFunction(()=>window.MATHFILM&&MATHFILM._debug);
   assert.equal(await p.$$eval('#olScenes .ol-sc',e=>e.length),total+3);
@@ -28,7 +28,7 @@ const base=process.env.BASE_URL||'http://localhost:8000/';
   }
   const r=await p.evaluate(async id=>{let r=await fetch(`math-film/${id}/a/s01.mp3`,{headers:{Range:'bytes=0-15'}});return {status:r.status,len:(await r.arrayBuffer()).byteLength}},id);assert.deepEqual(r,{status:206,len:16});
   await p.evaluate((id,total)=>localStorage.setItem('hakim.mathfilm.v1',JSON.stringify({[id]:{seen:{s01:1},n:1,total}})),id,total);
-  await p.goto(base+'motaleat.html',{waitUntil:'networkidle2'});assert.match(await p.$eval(`[data-film="${id}"] .social-film-progress`,e=>e.textContent),id==='ertebat'?/۱ از ۲۰/:/۱ از ۲۵/);
+  await p.goto(base+'motaleat.html',{waitUntil:'networkidle2'});assert.match(await p.$eval(`[data-film="${id}"] .social-film-progress`,e=>e.textContent),new RegExp('۱ از '+({ertebat:'۲۰',ehsasat:'۲۵',hamdeli:'۹'}[id])));
   }
   assert.deepEqual(errs,[]);
   console.log('PASS: social film playback, pause, answer layout, book images, range and school progress');
