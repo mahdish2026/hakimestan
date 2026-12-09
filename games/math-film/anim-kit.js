@@ -14,6 +14,8 @@
   'use strict';
   var NS = 'http://www.w3.org/2000/svg', XL = 'http://www.w3.org/1999/xlink';
   var FAD = '۰۱۲۳۴۵۶۷۸۹';
+  /* فونت کوچک پیکان‌ها (engine.css) را از همان اول بار کن تا ← → وسط فیلم نامرئی نماند */
+  try { if (G.document && G.document.fonts && G.document.fonts.load) { G.document.fonts.load('900 24px MFArrows', '←→⇐⇒'); G.document.fonts.load('400 24px MFArrows', '←→'); } } catch (e) {}
   var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
   var eio = function (x) { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   var eo = function (x) { x = cl(x); return 1 - Math.pow(1 - x, 3); };
@@ -51,7 +53,7 @@
   function T(p, x, y, s, o) {
     o = o || {};
     var t = S(p, 'text', { x: x, y: y, 'text-anchor': o.anchor || 'middle', 'dominant-baseline': 'central', direction: o.ltr ? 'ltr' : 'rtl', 'unicode-bidi': o.ltr ? 'isolate' : 'plaintext',
-      'font-size': o.size || 26, 'font-weight': o.w || 800, fill: o.fill || C.ink, 'font-family': 'Vazirmatn, Tahoma, sans-serif' });
+      'font-size': o.size || 26, 'font-weight': o.w || 800, fill: o.fill || C.ink, 'font-family': 'Vazirmatn, MFArrows, Tahoma, sans-serif' });
     if (o.stroke) { t.setAttribute('stroke', o.stroke); t.setAttribute('stroke-width', o.sw || 6); t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke-linejoin', 'round'); }
     t.textContent = o.raw ? s : (o.ltr ? fa(s) : iso(fa(s)));
     return t;

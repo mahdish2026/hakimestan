@@ -9,6 +9,14 @@ MATHFILM.anims(function (K) {
   function Wf(cx) { return function (i, n, off) { return K.when(cx, i, n, off); }; }
   /* جملهٔ i گفته شده؟ (برای پیدا شدن پایدار) */
   function after(P, i, f) { return P(i, f || 0, .5); }
+  /* جای «b» بعد از «a» در جملهٔ i (برای کلمه‌هایی که در جمله چند بار می‌آیند) */
+  function Wa(cx, i, a, b) {
+    var ss = cx.scene.beats.filter(function (q) { return 's' in q; }).map(function (q) { return q.s; }), t = ss[i] || '', j = t.indexOf(a), k = j < 0 ? -1 : t.indexOf(b, j);
+    if (k < 0) { if (typeof console !== 'undefined') console.warn('anim-kit: «' + a + '…' + b + '» در جملهٔ ' + i + ' نیست'); return 0; }
+    return cl(k / Math.max(1, t.length));
+  }
+  /* برچسب گام: «۳۴ × ۲۵ = ۸۵۰» یا «یک صفر می‌ماند»؛ با wb نوشته می‌شود */
+  function stepChip(sv, p, str, o) { o = o || {}; var c = K.chip(sv, p, str, { size: o.size || 19, ltr: o.ltr !== false, bg: o.bg || '#fff', fill: o.fill || C.ink, stroke: o.stroke || '#ced4da', shadow: false }); c.full = str; return c; }
   /* چیپ عبارت: کوچک پیدا می‌شود، بعد جزءبه‌جزء نوشته می‌شود و جوابش از صفر می‌شمارد (هیچ عددی یکهو ظاهر نمی‌شود) */
   function wb(el, x, y, a, fade) { pop(el, x, y, cl(a * 4) * (fade == null ? 1 : fade)); K.build(el, el.full, a); return el; }
   function wt(el, a) { K.build(el, el.full, a); op(el, cl(a * 4)); return el; }
@@ -277,7 +285,8 @@ MATHFILM.anims(function (K) {
       ['0.3', '0.9', '3', '10', '9', '10', '27', '100', '0.27', '1 ، 1 ، 2'],
       ['2.1', '0.4', '21', '10', '4', '10', '84', '100', '0.84', '1 ، 1 ، 2'],
       ['0.13', '1.9', '13', '100', '19', '10', '247', '1000', '0.247', '2 ، 1 ، 3'],
-      ['0.5', '0.42', '5', '10', '42', '100', '210', '1000', '0.210', '1 ، 2 ، 3']];
+      ['0.5', '0.42', '5', '10', '42', '100', '210', '1000', '0.210', '1 ، 2 ، 3'],
+      ['0.6', '0.35', '6', '10', '35', '100', '210', '1000', '0.210', '']];
     var work = R.map(function (r, i) {
       var c = g(L);
       var dec = T(c, -250, 0, r[0] + ' × ' + r[1], { size: 34, ltr: true, w: 900, fill: C.ink });
@@ -293,7 +302,7 @@ MATHFILM.anims(function (K) {
     /* جدول پایین */
     var tb = g(L); K.rr(tb, 30, 300, 700, 210, 16, '#fff', '#dee2e6', 2);
     T(tb, 600, 322, 'ضرب', { size: 18, fill: '#868e96' }); T(tb, 380, 322, 'حاصل', { size: 18, fill: '#868e96' }); T(tb, 150, 322, 'تعداد رقم‌های اعشاری', { size: 18, fill: '#868e96' });
-    var trows = R.slice(1).map(function (r, i) {
+    var trows = R.slice(1, 5).map(function (r, i) {
       var c = g(tb), y = 362 + i * 40;
       T(c, 600, y, r[0] + ' × ' + r[1], { size: 24, ltr: true, w: 900 }); T(c, 380, y, r[8], { size: 24, ltr: true, w: 900, fill: C.pink }); T(c, 150, y, r[9], { size: 22, ltr: true, w: 900, fill: C.orange });
       return c;
@@ -304,18 +313,22 @@ MATHFILM.anims(function (K) {
     var qm = K.qmark(sv, L), bs = K.burst(L, 18);
     var fs = [[W(0, 'در نمونه'), W(0, 'دو بر ده'), W(0, 'مساوی هشت بر صد'), W(0, 'یعنی هشت صدم')]];
     for (var i = 1; i <= 4; i++) fs.push([0, W(i, 'بر ده'), W(i, 'مساوی'), W(i, 'یعنی')]);
+    fs.push([W(4, 'شش دهم ضرب'), W(4, 'شش بر ده'), Wa(cx, 4, 'شش بر ده', 'مساوی'), W(4, 'در هر دو')]);
     var fCnt = [0, W(1, 'عامل اول'), W(2, 'باز هم'), W(3, 'عامل اول'), W(4, 'در هر دو')], fRule = W(5, 'به همین دلیل');
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
+      var two = P(4, fs[5][0], .8);
       work.forEach(function (w, i) {
-        var a = i === 0 ? P(0, fs[0][0], .6) * (1 - P(1, 0, .5)) : P(i, 0, .6) * (1 - P(i + 1, 0, .5));
+        var si = i === 5 ? 4 : i;
+        var a = i === 0 ? P(0, fs[0][0], .6) * (1 - P(1, 0, .5)) : i === 5 ? two * (1 - P(5, 0, .5)) : P(i, 0, .6) * (1 - P(i + 1, 0, .5));
         if (i === 0) a = Math.max(a, sh * (1 - P(1, 0, .5)));
-        op(w.c, a); at(w.c, 410, 200);
-        var b = P(i, fs[i][1], .6), m = P(i, fs[i][2], .7), d = P(i, fs[i][3], .7);
+        op(w.c, a);
+        if (i === 4) at(w.c, 410, lerp(200, 140, eio(two)), lerp(1, .8, eio(two))); else if (i === 5) at(w.c, 410, 250, .8); else at(w.c, 410, 200);
+        var b = P(si, fs[i][1], .6), m = P(si, fs[i][2], .7), d = P(si, fs[i][3], .7);
         op(w.dec, 1); w.toF.set(b * (1 - m)); pop(w.f1, -110, 0, b); pop(w.xx, -62, 0, b); pop(w.f2, -14, 0, b);
-        var m2 = P(i, fs[i][2], 1.8); w.up.set(m2 * (1 - d)); w.dn.set(m2 * (1 - d)); pop(w.eq1, 40, 0, m);
+        var m2 = P(si, fs[i][2], 1.8); w.up.set(m2 * (1 - d)); w.dn.set(m2 * (1 - d)); pop(w.eq1, 40, 0, m);
         pop(w.f3, 98, 0, cl(m2 * 3)); K.build(w.f3.num, w.f3.num.full, cl((m2 - .3) / .7)); K.build(w.f3.den, w.f3.den.full, cl((m2 - .3) / .7));
-        var d2 = P(i, fs[i][3], 1.6); w.toR.set(d2); pop(w.eq2, 160, 0, d); wb(w.res, 236, 0, d2);
+        var d2 = P(si, fs[i][3], 1.6); w.toR.set(d2); pop(w.eq2, 160, 0, d); wb(w.res, 236, 0, d2);
       });
       op(tb, sh);
       trows.forEach(function (r, i) { rise(r, 0, 0, P(i + 1, fCnt[i + 1], .6), 14); });
@@ -341,6 +354,7 @@ MATHFILM.anims(function (K) {
     var ms = P3.map(function (o) { var m = K.dmul(sv, L, Object.assign({ size: 46 }, o)); return m; });
     var shelf = g(L), done = P3.map(function (o, i) { return K.chip(sv, shelf, o.a + ' × ' + o.b + ' = ' + o.r, { size: 21, ltr: true, bg: '#fff0f6', fill: C.pink, shadow: false }); });
     var boy = K.kid(sv, L, 690, 330, { s: .75, shirt: '#2f9e44', flip: true });
+    var z0 = stepChip(sv, L, '43.40 = 43.4', { size: 24, fill: C.pink, stroke: '#f783ac', bg: '#fff0f6' }), z0l = stepChip(sv, L, 'صفرِ آخرِ اعشار برداشته می‌شود', { ltr: false, size: 16, fill: '#495057', bg: '#f8f9fa', stroke: '#dee2e6' }), fZ = W(1, 'صفرِ آخرِ');
     var qm = K.qmark(sv, L), bs = K.burst(L, 16);
     var F = [
       [W(1, 'بدون ممیز'), W(1, 'چهار هزار و سیصد'), W(1, 'دو رقم اعشاری'), W(1, 'چهل و سه و چهل')],
@@ -355,6 +369,7 @@ MATHFILM.anims(function (K) {
       });
       var inJar = 0; ms.forEach(function (m, i) { var s = i + 1; if (P(s, F[i][0], 1.2) >= 1 && P(s, F[i][3], .3) === 0) inJar = 2; });
       jar.dots.forEach(function (d, i) { d.setAttribute('opacity', inJar > i ? 1 : .1); });
+      wb(z0, 420, 345, P(1, fZ, 1.4), 1 - P(2, 0, .5)); wb(z0l, 420, 388, P(1, fZ, 1), 1 - P(2, 0, .5));
       done.forEach(function (c, i) { var a = i === 2 ? P(3, F[2][3] + .1, 1.6) : P(i + 2, 0, 1.6); wb(c, [590, 380, 170][i], 490, a); });
       boy.set(x.clk, { arm2: -150 + Math.sin(x.clk * 4) * 12, jump: [1, 2, 3].some(function (s, i) { var a = P(s, F[i][3], .3); return a > 0 && a < 1; }) ? 1 : 0 });
       op(boy.g, sh);
@@ -446,9 +461,9 @@ MATHFILM.anims(function (K) {
     S(five, 'circle', { cx: -7, cy: -24, r: 3, fill: '#7048e8' });
     var trail = S(L, 'path', { fill: 'none', stroke: '#b197fc', 'stroke-width': 3, 'stroke-dasharray': '6 6' });
     var ex = [
-      { s: 3, f: [W(3, 'شش صدم ضرب در پنجاه'), W(3, 'اول شش صدم'), W(3, 'بعد ضرب در ده')], l: ['0.06 × 50', '0.06 × 5 = 0.3', '0.3 × 10 = 3'] },
-      { s: 4, f: [W(4, 'دو هزار ضرب'), W(4, 'دو ضرب در سه دهم'), W(4, 'ضرب در هزار')], l: ['2000 × 0.3', '2 × 0.3 = 0.6', '0.6 × 1000 = 600'] },
-      { s: 4, f: [W(4, 'و صد ضرب'), W(4, 'و صد ضرب', .04), W(4, 'در هفت دهم', .02)], l: ['100 × 0.7', 'ممیز 2 رقم به راست', '100 × 0.7 = 70'] }];
+      { s: 3, f: [W(3, 'شش صدم ضرب در پنجاه'), W(3, 'اول شش صدم'), W(3, 'بعد ضرب در ده')], l: ['0.06 × 50', '0.06 × 5 = 0.30 = 0.3', '0.3 × 10 = 3'] },
+      { s: 4, f: [W(4, 'دو هزار ضرب'), W(4, 'دو ضرب در سه دهم'), W(4, 'دو صفر هم')], l: ['2000 × 0.3 = 2 × 0.3 × 1000', '2 × 0.3 = 0.6', '0.6 × 1000 = 600'] },
+      { s: 4, f: [W(4, 'و صد ضرب'), W(4, 'ممیز دو رقم'), W(4, 'یک صفر اضافه')], l: ['100 × 0.7', 'ممیز 2 رقم به راست', '100 × 0.7 = 70'] }];
     var exG = ex.map(function (e, i) { return e.l.map(function (s, j) { return K.chip(sv, L, s, { size: j ? 26 : 30, ltr: true, bg: j === 2 ? '#fff0f6' : '#fff', fill: j === 2 ? C.pink : C.ink, stroke: j === 2 ? '#f783ac' : '#ced4da', shadow: j === 0 }); }); });
     var arrows = ex.map(function () { return [K.flow(sv, L, { bend: .35, col: C.orange, w: 4 }), K.flow(sv, L, { bend: .35, col: C.orange, w: 4 })]; });
     var qm = K.qmark(sv, L), bs = K.burst(L, 14);
@@ -484,7 +499,7 @@ MATHFILM.anims(function (K) {
     var W = Wf(cx), Q = K.qscene(sv, cx, { chips: [['اول ضرب', .2, '#e7f5ff', C.blue], ['بعد مرتب کن', .6, '#fff3bf', '#7a4b00']] }), L = Q.layer;
     var B = [
       ['0.5 × 500', '250', 1, 'پنج دهم ضرب', 'دویست و پنجاه', '#ff8787'], ['0.4 × 500', '200', 1, 'چهار دهم ضرب', 'دویست. سه', '#ffa94d'], ['0.3 × 200', '60', 1, 'سه دهم ضرب در دویست', 'شصت', '#ffd43b'],
-      ['0.2 × 900 × 0.6', '108', 2, 'دو دهم ضرب', 'صد و هشت', '#69db7c'], ['0.3 × 0.07', '0.021', 2, 'سه دهم ضرب در هفت', 'بیست و یک هزارم', '#4dabf7'], ['6000 × 0.08', '480', 2, 'شش هزار ضرب', 'چهارصد و هشتاد', '#b197fc']];
+      ['0.2 × 900 × 0.6', '108', 2, 'دو دهم ضرب', 'خنثی می‌کنند: صد و هشت', '#69db7c'], ['0.3 × 0.07', '0.021', 2, 'سه دهم ضرب در هفت', 'بیست و یک هزارم', '#4dabf7'], ['6000 × 0.08', '480', 2, 'شش هزار ضرب', 'چهارصد و هشتاد', '#b197fc']];
     var order = [4, 2, 3, 1, 0, 5];   /* از کوچک به بزرگ */
     var boxes = B.map(function (b, i) {
       var v = parseFloat(b[1]), sz = 54 + Math.sqrt(v) * 2.6, c = g(L);
@@ -494,6 +509,10 @@ MATHFILM.anims(function (K) {
       var ex = T(c, 0, -sz / 2 - 34, b[0], { size: 19, ltr: true, w: 800, fill: '#495057' });
       return { c: c, sz: sz, tag: tag, ex: ex, fa: W(b[2], b[3]), fr: W(b[2], b[4]) - .03, s: b[2] };
     });
+    var Z = 'دو صفر − یک رقم اعشاری = یک صفر';
+    var WK = [[['5 × 5 = 25', 'پنج ضرب در پنج'], [Z, 'دو صفر و یک']], [['4 × 5 = 20', 'چهار ضرب در پنج'], [Z, 'باز یک صفر']], [['3 × 2 = 6', 'سه ضرب در دو'], [Z, 'شش؛ یک صفر']],
+      [['2 × 9 = 18 → 180', 'دو ضرب در نه'], ['18 × 6 = 108 ، صفر و رقم اعشاری خنثی', 'هجده ضرب در شش']], [['3 × 7 = 21', 'سه ضرب در هفت'], ['1 + 2 = 3 رقم اعشاری ← 0.021', 'روی هم سه رقم']], [['6 × 8 = 48', 'شش ضرب در هشت'], ['سه صفر − دو رقم اعشاری = یک صفر', 'سه صفر و دو']]];
+    var wk = WK.map(function (q, i) { var s2 = B[i][2]; return q.map(function (l, j) { var c = stepChip(sv, L, l[0], { ltr: !/[آ-ی]/.test(l[0].replace(/[0-9 ×=+→.−-]/g, '')), size: j ? 17 : 21, fill: j ? '#495057' : C.ink, bg: j ? '#f8f9fa' : '#fff' }); c.f = W(s2, l[1]); return c; }); });
     var chain = K.chip(sv, L, '0.021 < 60 < 108 < 200 < 250 < 480', { size: 30, ltr: true, bg: '#fff0f6', fill: C.pink, stroke: '#f783ac' });
     var lts = [0, 1, 2, 3, 4].map(function () { return T(L, 0, 0, '<', { size: 30, ltr: true, w: 900, fill: C.violet, raw: true }); });
     var qm = K.qmark(sv, L), bs = K.burst(L, 18);
@@ -510,6 +529,10 @@ MATHFILM.anims(function (K) {
         pop(b.c, lerp(hx, ox, e), lerp(hy, oy, e), Math.max(a, sh), lerp(1, .9, e));
         op(b.tag, cl(r * 4)); K.build(b.tag, b.tag.full, r); op(b.ex, 1 - e * .9);
       });
+      wk.forEach(function (q, i) {
+        var s2 = B[i][2], nx = boxes[i + 1], end = nx && nx.s === s2 ? P(s2, nx.fa - .01, .3) : P(s2 + 1, 0, .4);
+        q.forEach(function (c, j) { wb(c, 380, 462 + j * 38, P(s2, c.f, 1.4), 1 - end); });
+      });
       lts.forEach(function (l, i) { at(l, (xsOrd[i] + xsOrd[i + 1]) / 2 + 4, 470); op(l, cl(so * 2 - 1)); });
       wb(chain, 400, 190, cl(so * 1.6 - .6));
       pop(qm, 380, 300, (x.wait && x.k <= 1 ? 1 : 0) * sh);
@@ -521,10 +544,10 @@ MATHFILM.anims(function (K) {
   A.estimate = function (sv, cx) {
     var W = Wf(cx), Q = K.qscene(sv, cx, { chips: [['اول: پاسخ تقریبی', W(0, 'پاسخ تقریبی'), '#e7f5ff', C.blue], ['بعد: دقیق', W(0, 'برای بررسی'), '#fff0f6', C.pink]] }), L = Q.layer;
     var D = [
-      ['13.56 × 15.73', '14 × 16 = 224', '213.2988', 224, 213.2988, 300, 'دقیق'],
-      ['4.23 × 21.9', '4 × 22 = 88', '92.637', 88, 92.637, 120, 'دقیق'],
-      ['8.9 × 11.01', '9 × 11 = 99', '97.989', 99, 97.989, 120, 'دقیق'],
-      ['5.2 × 0.84', '5 × 1 = 5', '4.368', 5, 4.368, 8, 'دقیق']];
+      ['13.56 × 15.73', '14 × 16 = 224', '213.2988', 224, 213.2988, 300, 'دقیق', '1356 × 1573 = 2132988', '2 + 2 = 4'],
+      ['4.23 × 21.9', '4 × 22 = 88', '92.637', 88, 92.637, 120, 'دقیق', '423 × 219 = 92637', '2 + 1 = 3'],
+      ['8.9 × 11.01', '9 × 11 = 99', '97.989', 99, 97.989, 120, 'دقیق', '89 × 1101 = 97989', '1 + 2 = 3'],
+      ['5.2 × 0.84', '5 × 1 = 5', '4.368', 5, 4.368, 8, 'دقیق', '52 × 84 = 4368', '1 + 2 = 3']];
     var cards = D.map(function (d, i) {
       var c = g(L);
       var hd = K.chip(sv, c, d[0], { size: 32, ltr: true, bg: '#fff', stroke: '#ced4da' }); at(hd, 0, -150);
@@ -537,7 +560,8 @@ MATHFILM.anims(function (K) {
       var pe = g(ax); S(pe, 'path', { d: 'M0 0 L-10 -22 L10 -22 Z', fill: C.blue }); S(pe, 'circle', { cy: -28, r: 10, fill: C.blue });
       var px = g(ax); S(px, 'path', { d: 'M0 0 L-10 22 L10 22 Z', fill: C.pink }); S(px, 'circle', { cy: 28, r: 10, fill: C.pink });
       var near = K.chip(sv, c, 'نزدیک ✓', { size: 22, bg: C.green, fill: '#fff', shadow: false });
-      return { c: c, hd: hd, est: est, exa: exa, ax: ax, pe: pe, px: px, near: near, d: d, et: et, xt: xt, fE: fE, fX: fX };
+      var dg = stepChip(sv, c, d[7], { size: 18, fill: C.pink, stroke: '#f783ac' }), dn = stepChip(sv, c, d[8] + ' رقم اعشاری', { ltr: false, size: 17, fill: '#495057', bg: '#f8f9fa' });
+      return { dg: dg, dn: dn, c: c, hd: hd, est: est, exa: exa, ax: ax, pe: pe, px: px, near: near, d: d, et: et, xt: xt, fE: fE, fX: fX };
     });
     var qm = K.qmark(sv, L), bs = K.burst(L, 14);
     var F = [1, 2, 3, 4].map(function (i) { return [W(i, 'تقریبی'), W(i, 'دقیق'), W(i, 'رقم اعشاری')]; });
@@ -553,7 +577,8 @@ MATHFILM.anims(function (K) {
         K.build(cd.et, cd.et.full, P(s, F[i][0], 1.8)); K.build(cd.xt, cd.xt.full, P(s, F[i][2], 1.6));
         var X = function (v) { return -300 + 600 * v / cd.d[5]; };
         at(cd.pe, X(cd.d[3]), 70 - (1 - eo(a1)) * 60); at(cd.px, X(cd.d[4]), 70 + (1 - eo(a2)) * 60); op(cd.px, a2);
-        pop(cd.near, 0, 160, P(s, F[i][2] + .12, .6));
+        wb(cd.dg, 120, 136, P(s, F[i][1], 2)); wb(cd.dn, -150, 136, P(s, F[i][2] - .02, 1));
+        pop(cd.near, 0, 190, P(s, F[i][2] + .12, .6));
       });
       pop(qm, 380, 260, (x.wait && x.k <= 1 ? 1 : 0) * sh);
       var tt = x.cues[4] + W(4, 'همهٔ جواب‌ها') * (x.ends[4] - x.cues[4]); bs.set(380, 300, cl((t - tt) / 1.6));
@@ -577,6 +602,7 @@ MATHFILM.anims(function (K) {
     var res = [['1.9 × 1.9 = 3.61', 126, '#e8590c', W(1, 'سه و شصت')], ['4.7 × 2.1 = 9.87', 357, '#1c7ed6', W(2, 'نه و هشتاد')], ['4.5 × 3.9 = 17.55', 617, '#2b8a3e', W(3, 'هفده و پنجاه')]].map(function (r) {
       var c = K.chip(sv, L, r[0], { size: 21, ltr: true, bg: '#fff', fill: r[2], stroke: r[2] }); c.f = r[3]; c.x = r[1]; return c;
     });
+    var dgs = [['19 × 19 = 361', W(1, 'نوزده ضرب')], ['47 × 21 = 987', W(2, 'چهل و هفت ضرب')], ['45 × 39 = 1755', W(3, 'چهل و پنج ضرب')]].map(function (q, i) { var c = stepChip(sv, L, q[0], { size: 19, fill: ['#e8590c', '#1c7ed6', '#2b8a3e'][i] }); c.f = q[1]; return c; });
     var forms = [['ضلع × ضلع', 126], ['طول × عرض', 357], ['قاعده × ارتفاع', 617]].map(function (q) { var c = K.chip(sv, L, q[0], { size: 18, bg: '#f8f9fa', fill: '#495057', shadow: false }); c.x = q[1]; return c; });
     var down = [126, 357, 617].map(function () { return K.flow(sv, L, { bend: 0, col: '#adb5bd', w: 3 }); }), dTop = [326, 310, 352];
     var qm = K.qmark(sv, L), bs = K.burst(L, 14);
@@ -590,11 +616,12 @@ MATHFILM.anims(function (K) {
         labs[i].forEach(function (l) { op(l, sh); });
         down[i].set(P(i + 1, 0, .6), forms[i].x, dTop[i], forms[i].x, 380);
         wb(forms[i], forms[i].x, 400, P(i + 1, .02, 1.2));
-        wb(res[i], res[i].x, 452, P(i + 1, res[i].f - .04, 2));
+        wb(dgs[i], res[i].x, 448, P(i + 1, dgs[i].f, 1.6));
+        wb(res[i], res[i].x, 494, P(i + 1, res[i].f - .04, 2));
       });
       op(hgt, P(3, 0, .6));
       pop(qm, 380, 90, (x.wait && x.k <= 1 ? 1 : 0) * sh);
-      var tt = x.cues[3] + res[2].f * (x.ends[3] - x.cues[3]); bs.set(617, 400, cl((t - tt) / 1.6));
+      var tt = x.cues[3] + res[2].f * (x.ends[3] - x.cues[3]); bs.set(617, 494, cl((t - tt) / 1.6));
     };
   };
 
@@ -611,6 +638,8 @@ MATHFILM.anims(function (K) {
       ['پرتقال', '5.6', '3200', '17920', '#ffa94d', '#d9480f', W(0, 'پرتقال، پنج'), 2, W(2, 'هفده هزار')],
       ['نارنگی', '3.75', '4300', '16125', '#ffc078', '#e8590c', W(0, 'نارنگی، سه'), 3, W(3, 'شانزده هزار و صد و بیست و پنج تومان')]];
     var xs = [600, 380, 160];
+    var FW = [[['34 × 25 = 850', W(1, 'سی و چهار ضرب')], ['یک صفر می‌ماند', W(1, 'دو صفر و یک')]], [['56 × 32 = 1792', W(2, 'پنجاه و شش ضرب')], ['یک صفر می‌ماند', W(2, 'یک صفر می‌ماند')]], [['375 × 43 = 16125', W(3, 'سیصد و هفتاد و پنج ضرب')], ['صفرها و اعشار خنثی', W(3, 'دو صفر و دو')]]];
+    var fw = FW.map(function (q) { return q.map(function (l, j) { var c = stepChip(sv, L, l[0], { ltr: !j, size: j ? 15 : 18, fill: j ? '#495057' : C.ink, bg: j ? '#f8f9fa' : '#fff' }); c.f = l[1]; return c; }); });
     var cr = F.map(function (f, i) {
       var c = g(L); var b = crate(sv, c, f[4], f[5]);
       var nm = K.chip(sv, c, f[0], { size: 22, bg: f[5], fill: '#fff', shadow: false }); at(nm, 0, -86);
@@ -636,7 +665,9 @@ MATHFILM.anims(function (K) {
         op(c.glow, on * (.6 + .4 * Math.sin(x.clk * 5)));
         var fl = P(f[7], .02, 1.1); c.fk.set(fl, xs[i], 302, xs[i] - 40, 372, 40); c.fp.set(cl(fl * 1.1 - .1), xs[i], 336, xs[i] + 44, 372, 40);
         wb(c.mul, xs[i], 372, cl((fl - .8) / .2) > 0 ? P(f[7], .02, 2.2) : 0);
-        wb(c.res, xs[i], 412, P(f[7], f[8] - .03, 1.6));
+        var rA = P(f[7], f[8] - .03, 1.6);
+        fw[i].forEach(function (w, j) { wb(w, xs[i], 412 + j * 34, P(f[7], w.f, 1.4), 1 - cl(rA * 3)); });
+        wb(c.res, xs[i], 412, rA);
         c.sumA.set(P(4, fSum - .02, .9), xs[i], 432, 320 + (xs[i] - 380) * .5, 448);
       });
       pop(qm, 380, 60, 0);
@@ -670,9 +701,14 @@ MATHFILM.anims(function (K) {
       var calc = vals.slice(0, 4).map(function (v, i) { return K.chip(sv, L, v + ' ' + ops[r] + ' = ' + vals[i + 1], { size: 17, ltr: true, bg: '#fff', fill: colz[r][0], stroke: colz[r][1], shadow: false }); });
       return { balls: balls, machs: machs, cmp: cmp, trend: trend, calc: calc };
     });
+    var MW = [[['50 × 9 = 450', '1 رقم اعشاری، صفر آخر برداشته ← 45'], ['45 × 9 = 405', '1 رقم اعشاری ← 40.5'], ['405 × 9 = 3645', '2 رقم اعشاری ← 36.45'], ['3645 × 9 = 32805', '3 رقم اعشاری ← 32.805']],
+      [['50 × 11 = 550', '1 رقم اعشاری، صفر آخر برداشته ← 55'], ['55 × 11 = 605', '1 رقم اعشاری ← 60.5'], ['605 × 11 = 6655', '2 رقم اعشاری ← 66.55'], ['6655 × 11 = 73205', '3 رقم اعشاری ← 73.205']]];
+    var mw = MW.map(function (row) { return row.map(function (q) { return [stepChip(sv, L, q[0], { size: 19 }), stepChip(sv, L, q[1], { ltr: false, size: 16, fill: '#495057', bg: '#f8f9fa' })]; }); });
     var rule = K.chip(sv, L, 'ضرب در کمتر از 1 : کوچک‌تر  ؛  ضرب در بیشتر از 1 : بزرگ‌تر', { size: 20, bg: '#fff9db', fill: '#7a4b00', stroke: '#fab005' });
     var qm = K.qmark(sv, L), bs = K.burst(L, 18);
     var F = [[W(1, 'پنجاه ضرب در نه دهم'), W(1, 'چهل و پنج ضرب'), W(1, 'چهل و پنج دهم ضرب'), W(1, 'و سی و شش و چهل و پنج صدم ضرب')], [W(2, 'پنجاه ضرب در یک'), W(2, 'پنجاه و پنج ضرب'), W(2, 'شصت و پنج دهم ضرب'), W(2, 'و آخری')]];
+    var FD = [[W(1, 'پنجاه ضرب در نه،'), W(1, 'چهل و پنج ضرب در نه،'), W(1, 'چهارصد و پنج ضرب در نه'), W(1, 'سه هزار و ششصد و چهل و پنج ضرب')], [W(2, 'پنجاه ضرب در یازده'), W(2, 'پنجاه و پنج ضرب در یازده'), W(2, 'ششصد و پنج ضرب در یازده'), W(2, 'شش هزار و ششصد و پنجاه و پنج ضرب')]];
+    var FN = FD.map(function (row, r) { return row.map(function (f, i) { return Wa(cx, r + 1, [['پنجاه ضرب در نه،', 'چهل و پنج ضرب در نه،', 'چهارصد و پنج ضرب در نه', 'سه هزار و ششصد و چهل و پنج ضرب'], ['پنجاه ضرب در یازده', 'پنجاه و پنج ضرب در یازده', 'ششصد و پنج ضرب در یازده', 'شش هزار و ششصد و پنجاه و پنج ضرب']][r][i], 'رقم اعشاری'); }); });
     var fc = [W(1, 'نه دهم از یک'), W(2, 'یک و یک دهم از یک')], fT = [W(3, 'کوچک‌تر شدند'), W(3, 'بزرگ‌تر')], fR = W(3, 'ضرب در عددی کمتر');
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
@@ -690,6 +726,10 @@ MATHFILM.anims(function (K) {
         });
         var cur = -1; row.calc.forEach(function (c, i) { if (P(s, F[r][i], .1) > 0) cur = i; });
         row.calc.forEach(function (c, i) { wb(c, mx[i], ys[r] + 66, i === cur ? P(s, F[r][i], 1.6) : 0, 1 - P(3, 0, .4)); });
+        mw[r].forEach(function (q, i) {
+          var nx = i < 3 ? P(s, F[r][i + 1] - .01, .3) : P(s + 1, 0, .4), y0 = r ? 486 : 296;
+          wb(q[0], 520, y0, P(s, FD[r][i], 1.6), 1 - nx); wb(q[1], 250, y0, P(s, FN[r][i], 1.2), 1 - nx);
+        });
         pop(row.cmp, 380, ys[r] - (r ? 70 : 78), P(s, fc[r], .6));
         pop(row.trend, 380, ys[r] + (r ? 78 : 66), P(3, fT[r], .7));
       });
@@ -713,11 +753,10 @@ MATHFILM.anims(function (K) {
     var mini = g(L), minis = [];
     for (var i = 0; i < 30; i++) { var m = g(mini); S(m, 'path', { d: 'M-4 -14 L4 -14 L4 -9 Q10 -6 10 0 L10 14 L-10 14 L-10 0 Q-10 -6 -4 -9 Z', fill: '#a5d8ff', stroke: '#339af0', 'stroke-width': 1.5 }); at(m, 290 + (i % 10) * 30, 130 + Math.floor(i / 10) * 40); minis.push(m); }
     var x30 = K.chip(sv, L, '× 30', { size: 26, ltr: true, bg: C.blue, fill: '#fff' });
-    var res = [['کلسیم: 9.6 × 30 = 288 میلی‌گرم', W(1, 'دویست و هشتاد و هشت میلی‌گرم'), W(1, 'کلسیم در هر')], ['منیزیم: 3.2 × 30 = 96 میلی‌گرم', W(2, 'نود و شش'), W(2, 'منیزیم')], ['سدیم: 4.6 × 30 = 138 میلی‌گرم', W(3, 'صد و سی و هشت'), W(3, 'سدیم')]].map(function (r) { var c = K.chip(sv, L, r[0], { size: 21, bg: '#fff', fill: C.ink, stroke: '#74c0fc' }); c.f = r[1]; c.h = r[2]; return c; });
+    var res = [['کلسیم: 9.6 × 30 = 288 میلی‌گرم', W(1, 'دویست و هشتاد و هشت میلی‌گرم'), W(1, 'کلسیم در هر')], ['منیزیم: 3.2 × 30 = 96 میلی‌گرم', W(2, 'نود و شش میلی‌گرم'), W(2, 'منیزیم')], ['سدیم: 4.6 × 30 = 138 میلی‌گرم', W(3, 'صد و سی و هشت میلی‌گرم'), W(3, 'سدیم')]].map(function (r) { var c = K.chip(sv, L, r[0], { size: 21, bg: '#fff', fill: C.ink, stroke: '#74c0fc' }); c.f = r[1]; c.h = r[2]; return c; });
     var arr = [0, 1, 2].map(function () { return K.flow(sv, L, { bend: -.2, col: '#74c0fc', w: 3 }); });
-    var trick = K.chip(sv, L, '96 × 3 = 288 ، یک صفر و یک رقم اعشاری', { size: 18, bg: '#f3f0ff', fill: C.violet, shadow: false });
+    var tricks = [['96 × 3 = 288 ، یک صفر و یک رقم اعشاری خنثی', W(1, 'نود و شش ضرب در سه')], ['32 × 3 = 96 ، یک صفر و یک رقم اعشاری خنثی', W(2, 'سی و دو ضرب')], ['46 × 3 = 138 ، یک صفر و یک رقم اعشاری خنثی', W(3, 'چهل و شش ضرب')]].map(function (q) { var c = K.chip(sv, L, q[0], { size: 18, bg: '#f3f0ff', fill: C.violet, shadow: false }); c.f = q[1]; return c; });
     var qm = K.qmark(sv, L), bs = K.burst(L, 16);
-    var fT = W(1, 'نود و شش ضرب در سه');
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
       pop(bt, 130, 300, sh);
@@ -725,7 +764,7 @@ MATHFILM.anims(function (K) {
       pop(x30, 435, 270, sh);
       lrows.forEach(function (r, i) { var on = P(i + 1, res[i].h, .4) * (1 - P(i + 2, 0, .4)); op(r.hl, on); });
       res.forEach(function (r, i) { arr[i].set(P(i + 1, r.h, .8), 198, 327 + i * 34, 290, 330 + i * 54); wb(r, 470, 330 + i * 54, P(i + 1, r.f - .05, 2.2)); });
-      wb(trick, 470, 496, P(1, fT, 1.8), 1 - P(2, 0, .5));
+      tricks.forEach(function (c, i) { wb(c, 470, 496, P(i + 1, c.f, 1.8), 1 - P(i + 2, 0, .5)); });
       pop(qm, 600, 270, (x.wait && x.k <= 1 ? 1 : 0) * sh);
       var tt = x.cues[3] + res[2].f * (x.ends[3] - x.cues[3]); bs.set(470, 438, cl((t - tt) / 1.6));
     };
@@ -746,16 +785,17 @@ MATHFILM.anims(function (K) {
     }
     var r1 = rect(70, 170, 6, 6, '#ffd8a8', 'کاشی کف', '0.6', '0.6'), r2 = rect(260, 200, 12, 3, '#d0bfff', 'قفسهٔ کتاب', '1.2', '0.3'), r3 = rect(560, 180, 9, 4, '#a5d8ff', 'میز تحریر', '0.9', '0.4');
     var one = K.chip(sv, L, 'هر خانه = 0.1 × 0.1 = 0.01 متر مربع', { size: 19, bg: '#fff9db', fill: '#7a4b00', stroke: '#fab005' });
-    var res = [['0.6 × 0.6 = 0.36', W(1, 'سی و شش صدم می‌شود'), 140], ['1.2 × 0.3 = 0.36', W(2, 'سی و شش صدم متر مربع'), 380], ['0.9 × 0.4 = 0.36', W(3, 'رویهٔ یک میز'), 635]].map(function (r) { var c = K.chip(sv, L, r[0], { size: 21, ltr: true, bg: '#fff0f6', fill: C.pink, stroke: '#f783ac' }); c.f = r[1]; c.x = r[2]; return c; });
+    var res = [['0.6 × 0.6 = 0.36', W(1, 'سی و شش صدم می‌شود'), 140], ['1.2 × 0.3 = 0.36', W(2, 'سی و شش صدم متر مربع'), 380], ['0.9 × 0.4 = 0.36', W(3, 'با دو رقم اعشاری'), 635]].map(function (r) { var c = K.chip(sv, L, r[0], { size: 21, ltr: true, bg: '#fff0f6', fill: C.pink, stroke: '#f783ac' }); c.f = r[1]; c.x = r[2]; return c; });
     var qm = K.qmark(sv, L), bs = K.burst(L, 16);
     var goal = K.chip(sv, L, '؟ × ؟ = 0.36', { size: 40, ltr: true, bg: '#fff', fill: C.green, stroke: '#51cf66' });
     var sets = [[r1, 1, W(1, 'شش ضرب در شش')], [r2, 2, W(2, 'دوازده ضرب در سه')], [r3, 3, W(3, 'نه دهم متر')]];
+    sets[2][3] = W(3, 'نه ضرب در چهار');
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
       sets.forEach(function (q, i) {
         var gg = q[0], a = P(q[1], 0, .6), fill = P(q[1], q[2], 2.2);
         op(gg, a); gg.cells.forEach(function (c, j) { c.setAttribute('opacity', fill * gg.cells.length > j ? 1 : .18); });
-        wt(gg.cnt, P(q[1], q[2] + .1, 1.6));
+        wt(gg.cnt, P(q[1], q[3] != null ? q[3] : q[2] + .1, 1.6));
       });
       wb(one, 380, 110, P(1, 0, 2), 1 - P(2, 0, .5));
       res.forEach(function (r, i) { wb(r, r.x, 490, P(i + 1, r.f - .04, 2)); });
@@ -777,11 +817,13 @@ MATHFILM.anims(function (K) {
       var pc = S(c, 'path', { d: 'M-80 -30 H-12 Q-12 -44 0 -44 Q12 -44 12 -30 H80 V30 H-80 Z', fill: '#fff', stroke: cols[r][0], 'stroke-width': 3 }); pc.setAttribute('filter', K.shadow(sv, 3));
       c.tx = txt(c, 0, 2, q[0], { size: 26, ltr: true, w: 900, fill: C.ink }); ln.remove(); c.ln = K.flow(sv, L, { bend: i ? -.16 : 0, col: cols[r][0], w: 3 }); c.f = q[1]; return c;
     }); });
-    var hint = K.chip(sv, L, '8 × 5 = 40 , 0.40 = 0.4', { size: 18, ltr: true, bg: '#fff9db', fill: '#7a4b00', shadow: false });
-    var more = [K.chip(sv, L, '10 × 0.72', { size: 22, ltr: true, bg: '#f8f9fa', fill: C.violet, stroke: '#d0bfff' }), K.chip(sv, L, '2.4 × 3', { size: 22, ltr: true, bg: '#f8f9fa', fill: C.violet, stroke: '#d0bfff' })];
+    var HN = [[['2 × 2 = 4 → 0.4', W(1, 'دو ضرب در دو،')], ['8 × 5 = 40 → 0.4', W(1, 'چون هشت ضرب')], ['4 × 1 = 4 → 0.4', W(1, 'چهار ضرب در یک،')]],
+      [['8 × 9 = 72 → 7.2', W(2, 'هشت ضرب در نه،')], ['2 × 36 = 72 → 7.2', W(2, 'دو ضرب در سی و شش')], ['6 × 12 = 72 → 7.2', W(2, 'شش ضرب در دوازده')]]];
+    var hints = HN.map(function (row) { return row.map(function (q) { var c = stepChip(sv, L, q[0], { size: 16, bg: '#fff9db', fill: '#7a4b00', stroke: '#ffe066' }); c.f = q[1]; return c; }); });
+    var more = [K.chip(sv, L, '10 × 0.72 = 7.2', { size: 21, ltr: true, bg: '#f8f9fa', fill: C.violet, stroke: '#d0bfff' }), K.chip(sv, L, '2.4 × 3 : 24 × 3 = 72 → 7.2', { size: 21, ltr: true, bg: '#f8f9fa', fill: C.violet, stroke: '#d0bfff' })];
     var tryIt = K.chip(sv, L, 'جواب‌های دیگر هم درست است — امتحان کن!', { size: 20, bg: C.green, fill: '#fff' });
     var qm = K.qmark(sv, L), bs = K.burst(L, 18);
-    var fH = W(1, 'چون هشت ضرب'), fM = [W(3, 'ده ضرب'), W(3, 'دو و چهار')], fTry = W(3, 'کافی است');
+    var fM = [W(3, 'ده ضرب'), W(3, 'دو و چهار')], fTry = W(3, 'کافی است');
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
       pop(t1, 90, ys[0], sh); pop(t2, 90, ys[1], sh);
@@ -790,8 +832,8 @@ MATHFILM.anims(function (K) {
         if (i === 0) c.ln.set(la, 148, ys[r], px - 84, py); else c.ln.set(la, 128, ys[r] - 44, px - 14, py - 50);
         pop(c, px, py, cl(a * 3)); K.build(c.tx, c.tx.full, a);
       }); });
-      wb(hint, 450, ys[0] + 62, P(1, fH, 1.8), 1 - P(2, 0, .5));
-      more.forEach(function (m, i) { wb(m, 330 + i * 200, 462, P(3, fM[i], 1.4)); });
+      hints.forEach(function (row, r) { row.forEach(function (c, i) { wb(c, 270 + i * 180, ys[r] + 60, P(r + 1, c.f, 1.6), r ? 1 - P(3, 0, .5) : 1); }); });
+      more.forEach(function (m, i) { wb(m, 250 + i * 290, 462, P(3, fM[i], 2)); });
       pop(tryIt, 380, 506, P(3, fTry, .7));
       pop(qm, 380, 270, (x.wait && x.k <= 1 ? 1 : 0) * sh);
       var tt = x.cues[2] + pairs[1][2][1] * (x.ends[2] - x.cues[2]); bs.set(630, 370, cl((t - tt - .4) / 1.6));
