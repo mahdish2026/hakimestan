@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.288';
+const VERSION = 'hakim-v1.5.289';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -303,6 +303,7 @@ const PREFETCH_PAGES = [
   './games/math-film/ertebat/img/q20.jpg',
   './games/math-film-morur3.html',
   './games/math-film/morur3/data.js',
+  './games/math-film/morur3/anim.js',
   './games/math-film-taqaron.html',
   './games/math-film/taqaron/data.js',
   './games/math-film-markazi.html',

@@ -7,124 +7,9 @@ MATHFILM.anims(function (K) {
   'use strict';
   var C = K.C, g = K.g, S = K.S, T = K.T, at = K.at, op = K.op, pop = K.pop, rise = K.rise, cl = K.cl, eio = K.eio, eo = K.eo, lerp = K.lerp, fa = K.fa;
   var A = {};
-  function Wf(cx) { return function (i, n, off) { return K.when(cx, i, n, off); }; }
-  /* چیپ عبارت: کوچک پیدا می‌شود، بعد جزءبه‌جزء نوشته می‌شود و جوابش از صفر می‌شمارد */
-  function wb(el, x, y, a, fade) { pop(el, x, y, cl(a * 4) * (fade == null ? 1 : fade)); K.build(el, el.full, a); return el; }
-  function wt(el, a) { K.build(el, el.full, a); op(el, cl(a * 4)); return el; }
-  function txt(p, x, y, s, o) { var e = T(p, x, y, s, o); e.full = s; return e; }
-  function setT(el, s) { s = fa(s); if (el.__s !== s) { el.__s = s; el.textContent = s; } }
-  function fillc(el, col) { if (el.__f !== col) { el.__f = col; el.setAttribute('fill', col); } }
-  function roll(v0, v1, a) { return Math.round(lerp(v0, v1, eo(a))); }
-  function ch(sv, p, s, o) { o = o || {}; var c = K.chip(sv, p, s, { size: o.size || 22, ltr: o.ltr !== false, bg: o.bg || '#fff', fill: o.fill || C.ink, stroke: o.stroke || 'none', shadow: o.shadow }); c.full = s; return c; }
-  function lab(sv, p, s, o) { o = o || {}; o.ltr = false; return ch(sv, p, s, o); }
-  /* جرقه درست در لحظهٔ (جملهٔ i، درصد f) */
-  function bAt(bs, x0, y0, t, x, i, f) { var c0 = x.cues[i]; if (c0 == null) { bs.set(0, 0, 0); return; } bs.set(x0, y0, cl((t - (c0 + (f || 0) * (x.ends[i] - c0))) / 1.6)); }
+  var TB = K.tools(), Wf = TB.Wf, wb = TB.wb, wt = TB.wt, txt = TB.txt, setT = TB.setT, fillc = TB.fillc, roll = TB.roll, ch = TB.ch, lab = TB.lab, bAt = TB.bAt,
+    qs = TB.qs, fchain = TB.fchain, flyChip = TB.flyChip, grid = TB.grid, bar = TB.bar, brace = TB.brace, strike = TB.strike;  /* ابزارها: ../anim-kit.js → tools() */
 
-  /* صحنهٔ پرسش: تصویر بزرگ + برچسب‌های داده (از چند جمله)، بعد تصویر به گوشه می‌رود.  o.chips = [[متن, جمله, درصد, bg, fill, ltr]] ، o.until = جمله‌ای که با پایانش تصویر کوچک می‌شود */
-  function qs(sv, cx, o) {
-    o = o || {};
-    var bd = K.board(sv, o.board), main = g(sv), AR = K.art(sv, cx.art), chips = [];
-    (o.chips || []).forEach(function (s) { chips.push({ el: K.chip(sv, sv, s[0], { size: o.cs || 24, bg: s[3] || '#fff', fill: s[4] || C.ink, stroke: s[3] ? 'none' : '#ffd43b', ltr: s[5] }), i: s[1], f: s[2] }); });
-    var u = o.until || 0;
-    return { layer: main, draw: function (t, P, x) {
-      bd.set(x.clk);
-      var e = x.ends[u] != null ? x.ends[u] : x.e0, sh = eio(cl((t - (e - .9)) / 1.1));
-      AR.set(1 - sh, t);
-      var n = chips.length;
-      chips.forEach(function (c, k) { pop(c.el, 380 + (k - (n - 1) / 2) * (o.gap || 200), 448, P(c.i, c.f, .6) * (1 - sh)); });
-      op(main, sh); return sh;
-    } };
-  }
-
-  /* ───── زنجیرهٔ کسرهای مساوی: کمان ×k یا ÷k بالای صورت و زیر مخرج کشیده می‌شود و عدد تازه روی کمان می‌پرد و می‌شمارد ─────
-     o = {x:[…], y, size, items:[[صورت, مخرج], …], ops:[null, '÷ 2', …], hl: شمارهٔ کسر پررنگ} */
-  function fchain(sv, p, o) {
-    var fs = o.size || 34, y = o.y, xs = o.x, c = g(p), F = [], yN = y - fs * .62, yD = y + fs * .66;
-    o.items.forEach(function (it, k) {
-      var col = k === o.hl ? C.pink : C.ink;
-      var w = Math.max(String(it[0]).length, String(it[1]).length) * fs * .62 + fs * .4;
-      /* هالهٔ زرد پشت صورت و مخرج: وقتی همین عدد دارد ضرب یا تقسیم می‌شود روشن می‌شود */
-      var gN = K.rr(c, xs[k] - w / 2 - 6, yN - fs * .62, w + 12, fs * 1.24, fs * .45, '#ffe066'), gD = K.rr(c, xs[k] - w / 2 - 6, yD - fs * .62, w + 12, fs * 1.24, fs * .45, '#ffe066');
-      op(gN, 0); op(gD, 0);
-      var l = S(c, 'line', { y1: y, y2: y, stroke: col, 'stroke-width': Math.max(3, fs / 10), 'stroke-linecap': 'round' });
-      var eq = k ? T(c, (xs[k - 1] + xs[k]) / 2 + (o.eqd || 0), y, '=', { size: fs * .9, ltr: true, w: 900, fill: '#868e96', raw: true }) : null;
-      var ocol = (o.ops[k] || '').charAt(0) === '÷' ? C.blue : C.orange;
-      var aT = k && o.ops[k] ? K.arc(sv, c, xs[k - 1] + 8, xs[k] - 8, y - fs * 1.32, true, o.ops[k], ocol) : null;
-      var aB = k && o.ops[k] ? K.arc(sv, c, xs[k - 1] + 8, xs[k] - 8, y + fs * 1.38, false, o.ops[k], ocol) : null;
-      var n = T(c, xs[k], yN, '', { size: fs, ltr: true, w: 900, fill: col }), d = T(c, xs[k], yD, '', { size: fs, ltr: true, w: 900, fill: col });
-      F.push({ n: n, d: d, l: l, w: w, eq: eq, aT: aT, aB: aB, v: it, x: xs[k], col: col, gN: gN, gD: gD, opS: o.ops[k] });
-    });
-    function calc(ar, a, v0, opS, v1) { if (!ar || !ar.lb) return; var s2 = a > .3 && a < .995 ? v0 + ' ' + opS + ' = ' + v1 : opS; if (ar.lb.__c !== s2) { ar.lb.__c = s2; ar.lb.set(s2); } }
-    function line(f, a) { var h = f.w / 2 * eio(a); f.l.setAttribute('x1', (f.x - h).toFixed(1)); f.l.setAttribute('x2', (f.x + h).toFixed(1)); op(f.l, a > 0 ? 1 : 0); }
-    function hop(el, a, x1, y1, x2, y2, v0, v1, dir, col) {
-      if (a <= 0) { op(el, 0); return; }
-      var e = eio(a); el.setAttribute('x', lerp(x1, x2, e).toFixed(1)); el.setAttribute('y', (lerp(y1, y2, e) + dir * Math.sin(e * Math.PI) * fs * 1.05).toFixed(1));
-      setT(el, v0 == null ? v1 : roll(v0, v1, a)); op(el, 1); fillc(el, a < 1 ? C.orange : col);
-    }
-    return { g: c, F: F, yN: yN, yD: yD, fs: fs,
-      /* کسر اول: خط کسری کشیده می‌شود؛ صورت و مخرج یا از جای داده (src) پرواز می‌کنند یا از صفر می‌شمارند */
-      show: function (aN, aD, src) {
-        var f = F[0]; line(f, cl(Math.max(aN, aD) * 2.5));
-        if (src && src.n) hop(f.n, aN, src.n[0], src.n[1], f.x, yN, null, f.v[0], -1, f.col); else hop(f.n, aN, f.x, yN, f.x, yN, 0, f.v[0], 0, f.col);
-        if (src && src.d) hop(f.d, aD, src.d[0], src.d[1], f.x, yD, null, f.v[1], 1, f.col); else hop(f.d, aD, f.x, yD, f.x, yD, 0, f.v[1], 0, f.col);
-      },
-      /* قدم k: aD = کمان پایین و مخرج تازه، aN = کمان بالا و صورت تازه */
-      step: function (k, aD, aN) {
-        var f = F[k], pf = F[k - 1], m = Math.max(aD, aN);
-        if (f.eq) op(f.eq, cl(m * 4));
-        if (f.aB) f.aB.set(cl(aD / .45)); if (f.aT) f.aT.set(cl(aN / .45));
-        /* عدد مبدأ می‌درخشد و برچسب کمان، خودِ حساب را نشان می‌دهد: «۲۴ ÷ ۲ = ۱۲» */
-        var glow = function (u) { return u > 0 && u < .62 ? Math.sin(u / .62 * Math.PI) : 0; };
-        op(pf.gN, .85 * glow(aN)); op(pf.gD, .85 * glow(aD));
-        calc(f.aT, aN, pf.v[0], f.opS, f.v[0]); calc(f.aB, aD, pf.v[1], f.opS, f.v[1]);
-        hop(f.d, cl((aD - .4) / .6), pf.x, yD, f.x, yD, pf.v[1], f.v[1], 1, f.col);
-        hop(f.n, cl((aN - .4) / .6), pf.x, yN, f.x, yN, pf.v[0], f.v[0], -1, f.col);
-        line(f, cl((m - .35) / .3));
-      },
-      fade: function (a) { op(c, a); }
-    };
-  }
-  /* «۱۶٪» از صورتِ کسر بلند می‌شود و سر جایش می‌نشیند */
-  function flyChip(sv, p, str, o) {
-    o = o || {}; var c = K.chip(sv, p, str, { size: o.size || 26, ltr: true, bg: o.bg || C.pink, fill: o.fill || '#fff', stroke: 'none' });
-    return { g: c, set: function (a, x1, y1, x2, y2, h) { if (a <= 0) { op(c, 0); return; } var e = eio(a); at(c, lerp(x1, x2, e), lerp(y1, y2, e) - Math.sin(e * Math.PI) * (h == null ? 50 : h), lerp(.55, 1, e)); op(c, 1); } };
-  }
-  /* جدول خانه‌ای: cells به ترتیب ردیف‌به‌ردیف (از چپ)؛ rtl(i) = شمارهٔ خانه برای پر شدن از راست */
-  function grid(p, x0, y0, nc, nr, cs, o) {
-    o = o || {}; var c = g(p), cells = [], gp = o.gap == null ? 2 : o.gap;
-    if (o.frame !== false) K.rr(c, x0 - 4, y0 - 4, nc * cs + 8 - gp, nr * cs + 8 - gp, 6, '#fff', o.stroke || '#adb5bd', 2);
-    for (var r = 0; r < nr; r++) for (var q = 0; q < nc; q++) cells.push(S(c, 'rect', { x: x0 + q * cs, y: y0 + r * cs, width: cs - gp, height: cs - gp, rx: o.rx == null ? 3 : o.rx, fill: o.fill || '#f1f3f5' }));
-    c.cells = cells; c.nc = nc; c.nr = nr; c.cs = cs; c.x0 = x0; c.y0 = y0;
-    c.rtl = function (i) { var r = Math.floor(i / nc), q = nc - 1 - i % nc; return cells[r * nc + q]; };
-    c.pos = function (r, q) { return [x0 + q * cs + (cs - gp) / 2, y0 + r * cs + (cs - gp) / 2]; };
-    return c;
-  }
-  /* نوار n قسمتی (قسمت ۰ سمت راست، مثل خواندن فارسی) با برچسب هر قسمت */
-  function bar(sv, p, x0, y, w, h, n, o) {
-    o = o || {}; var c = g(p), pw = w / n, parts = [], labs = [];
-    K.rr(c, x0 - 4, y - h / 2 - 4, w + 8, h + 8, 12, '#fff', o.stroke || '#495057', 3);
-    for (var i = 0; i < n; i++) {
-      var xx = x0 + w - (i + 1) * pw;
-      parts.push(S(c, 'rect', { x: xx + 2, y: y - h / 2 + 2, width: pw - 4, height: h - 4, rx: 6, fill: o.fill || '#f1f3f5' }));
-      labs.push(T(c, xx + pw / 2, y + (o.ly || 0), '', { size: o.ls || 15, ltr: true, w: 900, fill: o.lc || C.ink }));
-    }
-    c.parts = parts; c.labs = labs; c.pw = pw; c.cx = function (i) { return x0 + w - (i + .5) * pw; }; c.y = y; c.h = h;
-    c.edge = function (i) { return x0 + w - i * pw; };
-    return c;
-  }
-  /* آکولاد افقی که از وسط باز می‌شود */
-  function brace(p, col) {
-    var c = g(p), pa = S(c, 'path', { fill: 'none', stroke: col || C.violet, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-    return { g: c, set: function (a, x1, x2, y, up) {
-      if (a <= 0) { op(c, 0); return; } op(c, 1);
-      var s = up ? -1 : 1, m = (x1 + x2) / 2, e = eio(a), xa = lerp(m - 9, Math.min(x1, x2), e), xb = lerp(m + 9, Math.max(x1, x2), e), h = 9 * s;
-      pa.setAttribute('d', 'M' + xa.toFixed(1) + ' ' + y + ' l0 ' + h + ' L' + (m - 9) + ' ' + (y + h) + ' l9 ' + h + ' l9 ' + (-h) + ' L' + xb.toFixed(1) + ' ' + (y + h) + ' l0 ' + (-h));
-    } };
-  }
-  /* خط قرمز رویِ یک جواب نادرست */
-  function strike(p) { var c = g(p), l1 = S(c, 'line', { stroke: C.red, 'stroke-width': 5, 'stroke-linecap': 'round' }); return { g: c, set: function (a, x1, y1, x2, y2) { if (a <= 0) { op(c, 0); return; } op(c, 1); var e = eio(a); l1.setAttribute('x1', x1); l1.setAttribute('y1', y1); l1.setAttribute('x2', lerp(x1, x2, e).toFixed(1)); l1.setAttribute('y2', lerp(y1, y2, e).toFixed(1)); } }; }
-
-  /* ───────── شروع فیلم: کارت درس ───────── */
   A.intro = function (sv, cx) {
     var W = Wf(cx), bd = K.board(sv), art = K.art(sv, cx.art);
     var rib = g(sv); K.rr(rib, -180, -40, 360, 80, 40, C.teal); T(rib, 0, 2, 'درصد', { size: 44, fill: '#fff', w: 900 });
@@ -1087,96 +972,6 @@ MATHFILM.anims(function (K) {
     };
   };
 
-  /* ═════════ لایهٔ «روند حل»: نقشهٔ قدم‌ها بالای صحنه + مداد معلم + دور جواب (روی همهٔ صحنه‌های پرسش) ═════════
-     EX[name] = { st: [[برچسب قدم, جمله, سوزن]], pt: [[جمله, سوزن, x, y]], ans: [[جمله, سوزن, cx, cy, rx, ry]] } */
-  function tAt(cx, x, i, needle) { var c0 = x.cues[i], e0 = x.ends[i]; if (c0 == null) return Infinity; return c0 + K.when(cx, i, needle) * (e0 - c0); }
-  function roadmap(sv, cx, st) {
-    /* قدم‌های آینده فقط دایرهٔ شماره‌دارند؛ قدم فعلی قرص نارنجی بزرگ با نامش؛ قدم‌های تمام‌شده تیک سبز و نامشان می‌مانند */
-    var c = g(sv), items = [], FA = 19, FD = 15, GAP = 14;
-    var head = g(c); K.rr(head, -40, -15, 80, 30, 15, C.teal); T(head, 0, 1, 'روند حل', { size: 15, fill: '#fff', w: 900 });
-    st.forEach(function (s, k) {
-      var it = g(c), n = fa(s[0]).length;
-      var box = K.rr(it, -15, -15, 30, 30, 15, '#fff', '#ced4da', 2);
-      var dot = S(it, 'circle', { cx: 0, cy: 0, r: 12, fill: '#e9ecef' });
-      var num = T(it, 0, 1, String(k + 1), { size: 14, fill: '#868e96', w: 900 });
-      var tick = S(it, 'path', { d: 'M-5 0 l4 4 l7 -8', fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-      var lbl = T(it, -15, 1, s[0], { size: FA, fill: '#fff', w: 900 });
-      var arr = k ? S(c, 'path', { d: 'M4 -6 L-3 0 L4 6', fill: 'none', stroke: '#adb5bd', 'stroke-width': 2.5, 'stroke-linecap': 'round' }) : null;
-      items.push({ g: it, box: box, dot: dot, num: num, tick: tick, lbl: lbl, arr: arr, i: s[1], n: s[2], wA: n * FA * .55 + 56, wD: n * FD * .55 + 46 });
-    });
-    var mk = S(c, 'path', { d: 'M-8 0 L8 0 L0 9 Z', fill: C.orange }), Y = 27;
-    function wOf(it, k, act) { return k < act ? it.wD : k === act ? it.wA : 30; }
-    return function (t, x) {
-      var T0 = items.map(function (it) { return tAt(cx, x, it.i, it.n); });
-      var show = cl((t - (T0[0] - 1.6)) / .8); op(c, show); if (show <= 0) return;
-      var act = -1; T0.forEach(function (tt, k) { if (t >= tt) act = k; });
-      var a = act >= 0 ? eio(cl((t - T0[act]) / .6)) : 1;
-      var W = items.map(function (it, k) { return lerp(wOf(it, k, act - 1), wOf(it, k, act), a); });
-      var tot = W.reduce(function (u, v) { return u + v; }, 0) + GAP * (items.length - 1), avail = 748 - 196 - 96, sc = Math.min(1, avail / tot);
-      at(head, 748 - 40, Y);
-      var xx = 748 - 92;
-      items.forEach(function (it, k) {
-        var st2 = k < act ? 2 : k === act ? 1 : 0, w = W[k], h = st2 === 1 ? 34 : 30, ent = cl((t - (T0[0] - 1.6) - k * .12) / .5);
-        if (k) { at(it.arr, xx - GAP * sc / 2, Y, sc); op(it.arr, ent); it.arr.setAttribute('stroke', k <= act ? C.green : '#adb5bd'); xx -= GAP * sc; }
-        var cxi = xx - w * sc / 2; xx -= w * sc; it.cx = cxi;
-        var pul = st2 === 1 ? 1 + .04 * Math.sin(x.clk * 5) : 1;
-        at(it.g, cxi, Y + (1 - eo(ent)) * -14, sc * pul); op(it.g, ent);
-        it.box.setAttribute('x', (-w / 2).toFixed(1)); it.box.setAttribute('width', w.toFixed(1)); it.box.setAttribute('y', -h / 2); it.box.setAttribute('height', h); it.box.setAttribute('rx', h / 2);
-        fillc(it.box, st2 === 1 ? C.orange : st2 === 2 ? '#d3f9d8' : '#fff'); it.box.setAttribute('stroke', st2 === 1 ? '#e8590c' : st2 === 2 ? '#69db7c' : '#ced4da');
-        at(it.dot, w / 2 - 15, 0); at(it.num, w / 2 - 15, 0); at(it.tick, w / 2 - 15, 0);
-        fillc(it.dot, st2 === 1 ? '#fff' : st2 === 2 ? C.green : '#e9ecef'); fillc(it.num, st2 === 1 ? '#e8590c' : '#868e96');
-        op(it.num, st2 === 2 ? 0 : 1); op(it.tick, st2 === 2 ? 1 : 0);
-        var lw = st2 === 0 ? 0 : (k === act ? a : k === act - 1 ? 1 : 1);
-        it.lbl.setAttribute('font-size', st2 === 1 ? FA : FD); fillc(it.lbl, st2 === 1 ? '#fff' : C.green); op(it.lbl, st2 === 0 ? 0 : cl((lw - .5) * 2));
-      });
-      if (act < 0) { op(mk, 0); return; }
-      at(mk, items[act].cx, Y + 22 + Math.sin(x.clk * 6) * 2); op(mk, a);
-    };
-  }
-  /* مداد معلم: نوکش روی چیزی است که الان درباره‌اش حرف می‌زنیم؛ با رسیدن، یک ضربهٔ موجی می‌زند */
-  function pencil(sv, cx, pts) {
-    var c = g(sv), body = g(c, { transform: 'rotate(34)' });
-    S(body, 'ellipse', { cx: 0, cy: 6, rx: 10, ry: 4, fill: '#000', opacity: .12, transform: 'rotate(-34)' });
-    S(body, 'path', { d: 'M0 0 L-8 -20 L8 -20 Z', fill: '#f4d19b', stroke: '#c0873f', 'stroke-width': 1.5, 'stroke-linejoin': 'round' });
-    S(body, 'path', { d: 'M0 0 L-3 -7 L3 -7 Z', fill: '#343a40' });
-    K.rr(body, -8, -78, 16, 58, 2, '#fcc419', '#e67700', 1.5); S(body, 'line', { x1: -2.7, y1: -78, x2: -2.7, y2: -20, stroke: '#f59f00', 'stroke-width': 1.5 }); S(body, 'line', { x1: 2.7, y1: -78, x2: 2.7, y2: -20, stroke: '#ffe066', 'stroke-width': 1.5 });
-    K.rr(body, -8.5, -88, 17, 11, 2, '#adb5bd', '#868e96', 1.5); K.rr(body, -8, -100, 16, 13, 5, '#f783ac', '#d6336c', 1.5);
-    var rip = S(sv, 'circle', { r: 8, fill: 'none', stroke: C.pink, 'stroke-width': 3 }), rip2 = S(sv, 'circle', { r: 8, fill: 'none', stroke: C.orange, 'stroke-width': 2 });
-    sv.appendChild(c);
-    return function (t, x) {
-      var T0 = pts.map(function (p) { return tAt(cx, x, p[0], p[1]); }), k = -1;
-      T0.forEach(function (tt, j) { if (t >= tt) k = j; });
-      if (k < 0) { op(c, 0); op(rip, 0); op(rip2, 0); return; }
-      var p = pts[k], q = k ? pts[k - 1] : [0, 0, p[2] + 60, p[3] - 70], a = eio(cl((t - T0[k]) / .75));
-      var hop = Math.sin(a * Math.PI) * -36, bob = a >= 1 ? Math.sin(x.clk * 3) * 2.5 : 0;
-      var X = lerp(q[2], p[2], a), Y = lerp(q[3], p[3], a) + hop + bob;
-      var fade = p[4] === 'hide' ? 1 - cl((t - T0[k]) / .5) : cl((t - T0[0]) / .4);
-      var rest = cl((t - T0[k] - 2.4) / .6); at(c, X, Y, .8); op(c, fade * (1 - .7 * rest));
-      var r = cl((t - T0[k] - .7) / .65);
-      if (r > 0 && r < 1 && p[4] !== 'hide') { rip.setAttribute('cx', p[2]); rip.setAttribute('cy', p[3]); rip.setAttribute('r', (6 + 26 * eo(r)).toFixed(1)); op(rip, 1 - r); rip2.setAttribute('cx', p[2]); rip2.setAttribute('cy', p[3]); rip2.setAttribute('r', (4 + 14 * eo(r)).toFixed(1)); op(rip2, (1 - r) * .8); }
-      else { op(rip, 0); op(rip2, 0); }
-    };
-  }
-  /* دور جواب: مثل معلم که با ماژیک دور جواب خط می‌کشد */
-  function loops(sv, cx, ans) {
-    var L = ans.map(function (a) {
-      var rx = a[4] > 50 ? a[4] * 1.1 : a[4], ry = a[5], d = 'M' + (rx * .95) + ' ' + (-ry * .25) + ' C' + (rx * 1.05) + ' ' + (ry * 1.1) + ' ' + (-rx * 1.1) + ' ' + (ry * 1.15) + ' ' + (-rx) + ' 0 C' + (-rx * 1.05) + ' ' + (-ry * 1.2) + ' ' + (rx * 1.15) + ' ' + (-ry * 1.25) + ' ' + (rx * 1.02) + ' ' + (ry * .35);
-      var c = g(sv), pa = S(c, 'path', { d: d, fill: 'none', stroke: a[7] || C.pink, 'stroke-width': 4.5, 'stroke-linecap': 'round', opacity: .95 });
-      var len = 4.2 * (rx + ry) * 1.1; pa.setAttribute('stroke-dasharray', len.toFixed(0)); at(c, a[2], a[3], 1, -4);
-      return { c: c, pa: pa, len: len, a: a };
-    });
-    return function (t, x) {
-      L.forEach(function (o) { var u = cl((t - tAt(cx, x, o.a[0], o.a[1])) / .8), hd = o.a[6] != null && x.cues[o.a[6]] != null ? 1 - cl((t - x.cues[o.a[6]]) / .5) : 1; op(o.c, u > 0 ? hd : 0); o.pa.setAttribute('stroke-dashoffset', (o.len * (1 - eio(u))).toFixed(1)); });
-    };
-  }
-  function enhance(name, ex) {
-    var orig = A[name]; if (!orig) return;
-    A[name] = function (sv, cx) {
-      var f = orig(sv, cx), lp = ex.ans ? loops(sv, cx, ex.ans) : null, rm = ex.st ? roadmap(sv, cx, ex.st) : null, pc = ex.pt ? pencil(sv, cx, ex.pt) : null;
-      return function (t, P, x) { f(t, P, x); if (lp) lp(t, x); if (rm) rm(t, x); if (pc) pc(t, x); };
-    };
-  }
-
   var EX = {
     chart: { st: [['100 خانه = همه', 1, 'فرض کنید'], ['از هر 100 تا، چند تا؟', 2, 'کنار فوتبال'], ['جمع همه', 4, 'حالا همه'], ['مقایسه', 5, 'درصد کمک']],
       pt: [[1, 'جدول ده در ده', 640, 124], [2, 'کنار فوتبال', 262, 250], [2, 'سی و سه خانه', 664, 166], [3, 'والیبال', 234, 345], [4, 'حالا همه', 668, 470], [5, 'بیشترین', 262, 250], [5, 'شطرنج', 188, 206], [6, 'پس یادمان', 188, 206, 'hide']],
@@ -1239,7 +1034,7 @@ MATHFILM.anims(function (K) {
       pt: [[1, 'هفت قسمت', 556, 153], [1, 'پس هر قسمت', 296, 318], [2, 'ده تا دو', 618, 322], [3, 'کسرش پنج', 322, 425], [3, 'بیست را در پنج', 355, 491], [3, 'صورت را هم', 355, 359], [3, 'یعنی بیست و پنج درصد', 570, 425]],
       ans: [[3, 'یعنی بیست و پنج درصد', 540, 425, 42, 32, null, C.orange]] }
   };
-  Object.keys(EX).forEach(function (k) { enhance(k, EX[k]); });
+  TB.solve(A, EX);
 
   return A;
 });
