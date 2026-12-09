@@ -39,31 +39,43 @@ MATHFILM.anims(function (K) {
     return c;
   }
   function frc(p, n, d, fs, col) { return K.frac(p, n, d, { size: fs || 26, fill: col }); }
-  /* ساده کردن عمودی: کسر بالا می‌درخشد، پیکان «÷k» پایین می‌آید و کسر ساده از روی آن سُر می‌خورد و می‌شمارد */
+  /* ساده کردن عمودی: کسر بالا می‌درخشد؛ اول صورت (پیکان راست) و بعد مخرج (پیکان چپ) جدا جدا تقسیم می‌شوند
+     و حساب هر کدام زیرِ جواب می‌ماند. b[1]==null یعنی جواب عدد صحیح است: اول b[0]/b[0] و بعد همان عدد. */
   function vchain(sv, p, x, y1, y2, a, b, opS, fs) {
     fs = fs || 26; var c = g(p), w0 = Math.max(String(a[0]).length, String(a[1]).length) * fs * .62 + fs * .4;
+    var k = opS.replace(/[^0-9]/g, ''), whole = b[1] == null, bn = b[0], bd = whole ? b[0] : b[1];
     var gl = K.rr(c, x - w0 / 2 - 6, y1 - fs * 1.35, w0 + 12, fs * 2.7, fs * .5, '#ffe066'); op(gl, 0);
     var top = frc(c, a[0], a[1], fs); op(top, 0);
-    var col = opS.charAt(0) === '÷' ? C.blue : C.orange;
-    var fl = K.flow(sv, c, { bend: -.55, col: col, w: 3, label: opS, ls: 15, lltr: true });
-    var res = g(c), whole = b[1] == null, w1 = whole ? fs : Math.max(String(b[0]).length, String(b[1]).length) * fs * .62 + fs * .4;
-    if (!whole) S(res, 'line', { x1: -w1 / 2, x2: w1 / 2, y1: 0, y2: 0, stroke: C.pink, 'stroke-width': Math.max(3, fs / 10), 'stroke-linecap': 'round' });
-    var rn = T(res, 0, whole ? 0 : -fs * .62, '', { size: whole ? fs * 1.3 : fs, ltr: true, w: 900, fill: C.pink }), rd = whole ? null : T(res, 0, fs * .66, '', { size: fs, ltr: true, w: 900, fill: C.pink });
-    op(res, 0);
+    var tn = T(c, 0, 0, '', { size: fs, ltr: true, w: 900, fill: C.blue }), td = T(c, 0, 0, '', { size: fs, ltr: true, w: 900, fill: C.blue }); op(tn, 0); op(td, 0);
+    var fN = K.flow(sv, c, { bend: -.36, col: C.pink, w: 3, label: opS, ls: 13, lltr: true }), fD = K.flow(sv, c, { bend: .36, col: C.blue, w: 3, label: opS, ls: 13, lltr: true });
+    var w1 = Math.max(String(bn).length, String(bd).length) * fs * .62 + fs * .4;
+    var res = g(c), rl = S(res, 'line', { x1: -w1 / 2, x2: w1 / 2, y1: 0, y2: 0, stroke: C.pink, 'stroke-width': Math.max(3, fs / 10), 'stroke-linecap': 'round' });
+    var rn = T(res, 0, -fs * .62, '', { size: fs, ltr: true, w: 900, fill: C.pink }), rd = T(res, 0, fs * .66, '', { size: fs, ltr: true, w: 900, fill: C.pink });
+    var big = whole ? T(c, 0, 0, String(bn), { size: fs * 1.4, ltr: true, w: 900, fill: C.pink }) : null; if (big) op(big, 0);
+    op(res, 0); at(res, x, y2);
+    var cN = ch(sv, c, a[0] + ' ÷ ' + k + ' = ' + bn, { size: 13, bg: '#fff0f6', fill: C.pink, stroke: '#f783ac' }),
+        cD = ch(sv, c, a[1] + ' ÷ ' + k + ' = ' + bd, { size: 13, bg: '#e7f5ff', fill: C.blue, stroke: '#74c0fc' });
+    var yN = y1 - fs * .62, yD = y1 + fs * .66, YN = y2 - fs * .62, YD = y2 + fs * .66;
     return { g: c, show: function (u) { pop(top, x, y1, u); },
-      step: function (u) {
-        op(gl, .85 * (u > 0 && u < .6 ? Math.sin(u / .6 * Math.PI) : 0));
-        fl.set(cl(u / .5), x + w0 / 2 + 6, y1 + fs * .2, x + w1 / 2 + 6, y2 - fs * .2);
-        var v = cl((u - .45) / .55); if (v <= 0) { op(res, 0); return; }
-        at(res, x, lerp(y1, y2, eio(v))); op(res, 1);
-        setT(rn, roll(a[0], b[0], v)); fillc(rn, v < 1 ? C.orange : C.pink);
-        if (rd) { setT(rd, roll(a[1], b[1], v)); fillc(rd, v < 1 ? C.orange : C.pink); }
+      /* un: تقسیم صورت، ud: تقسیم مخرج، uw: (فقط برای عدد صحیح) یکم ← عدد */
+      step: function (un, ud, uw) {
+        if (ud == null) { ud = cl((un - .5) * 2); un = cl(un * 2); }
+        var u0 = Math.max(un, ud); op(gl, .85 * (un > 0 && ud < 1 ? Math.sin(Math.min(1, un + ud) * Math.PI / 2) : 0) * (1 - ud));
+        fN.set(cl(un / .45), x + w0 / 2 + 4, yN, x + w1 / 2 + 4, YN); fD.set(cl(ud / .45), x - w0 / 2 - 4, yD, x - w1 / 2 - 4, YD);
+        op(res, u0 > 0 ? 1 : 0); op(rl, cl(un / .3));
+        /* صورتِ بالا به پایین سُر می‌خورد و در راه تقسیم می‌شود */
+        var vn = cl((un - .3) / .5), vd = cl((ud - .3) / .5);
+        op(tn, vn > 0 && vn < 1 ? 1 : 0); at(tn, x, lerp(yN, YN, eio(vn))); setT(tn, roll(a[0], bn, vn)); fillc(tn, C.orange);
+        op(td, vd > 0 && vd < 1 ? 1 : 0); at(td, x, lerp(yD, YD, eio(vd))); setT(td, roll(a[1], bd, vd)); fillc(td, C.orange);
+        op(rn, vn >= 1 ? 1 : 0); setT(rn, String(bn)); op(rd, vd >= 1 ? 1 : 0); setT(rd, String(bd));
+        pop(cN, x, y2 + fs * 1.9, cl((un - .75) / .25)); pop(cD, x, y2 + fs * 2.95, cl((ud - .75) / .25));
+        if (big) { var w = cl(uw || 0); op(res, (u0 > 0 ? 1 : 0) * (1 - w)); pop(big, x, y2, w); }
       }, fade: function (u) { op(c, u); } };
   }
   /* میز کار برای «جای خالی»ها: هر قسمت در وسط حل می‌شود و جوابش به ردیف پایین می‌رود */
   function work(sv, L, W, list, o) {
     var Y = o.y, it = list.map(function (p) {
-      var fc = fchain(sv, L, { x: p.x, y: Y, size: 36, items: p.it, ops: [null, p.op], hl: 1 });
+      var fc = fchain(sv, L, { x: p.x, y: Y, size: 36, items: p.it, ops: [null, p.op], hl: 1, keep: true, ls: 15 });
       var gh = ghostF(L, p.x[1], Y, 36, p.gh[0], p.gh[1]);
       var tag = lab(sv, L, p.tag, { size: 18, bg: C.teal, fill: '#fff' });
       var rc = ch(sv, L, p.res, { size: 16, bg: '#fff', stroke: '#69db7c' });
@@ -154,48 +166,49 @@ MATHFILM.anims(function (K) {
     var bA = K.rr(cmp, XR - 2 * U, 145, 2 * U, 34, 9, C.blue), bB = K.rr(cmp, XR - 6 * U, 225, 6 * U, 34, 9, C.pink);
     T(cmp, XR - U, 162, '2', { size: 20, ltr: true, w: 900, fill: '#fff' }); T(cmp, XR - 3 * U, 242, '6', { size: 20, ltr: true, w: 900, fill: '#fff' });
     var cp = [0, 1, 2].map(function (k) { var c = K.rr(cmp, 0, 0, 2 * U - 4, 30, 8, 'none', C.blue, 3); c.setAttribute('stroke-dasharray', '7 5'); return c; });
-    var t3 = lab(sv, cmp, '3 برابر', { size: 18, bg: '#fff0f6', fill: C.pink }), t13 = lab(sv, cmp, 'یک سوم', { size: 18, bg: '#e7f5ff', fill: C.blue });
+    var t3 = lab(sv, cmp, '6 سه برابرِ 2 است', { size: 17, bg: '#fff0f6', fill: C.pink }), t13 = lab(sv, cmp, '2 یک‌سومِ 6 است', { size: 17, bg: '#e7f5ff', fill: C.blue });
     /* بچه‌ها */
     var GX = [690, 604, 518, 432, 346, 260], boxes = GX.map(function (x0) { var b = K.rr(L, x0 - 36, 288, 72, 104, 12, '#fffdf5', '#ced4da', 2.5); b.setAttribute('stroke-dasharray', '7 5'); return b; });
     var boys = [], girls = [], i;
     for (i = 0; i < 12; i++) boys.push(pawn(L, false, '#1c7ed6'));
     for (i = 0; i < 18; i++) girls.push(pawn(L, true, '#d6336c'));
     var cB = lab(sv, L, '0 پسر', { size: 17, bg: '#e7f5ff', fill: C.blue }), cG = lab(sv, L, '0 دختر', { size: 17, bg: '#fff0f6', fill: C.pink });
-    var FC = fchain(sv, L, { x: [85, 185], y: 335, size: 30, items: [[12, 18], [2, 3]], ops: [null, '÷ 6'], hl: 1 });
+    var FC = fchain(sv, L, { x: [84, 196], y: 335, size: 30, items: [[12, 18], [2, 3]], ops: [null, '÷ 6'], hl: 1, keep: true, ls: 15 });
+    var gnum = GX.map(function (x0, k) { return badge(L, k + 1, '#868e96'); });
     var one = lab(sv, L, 'در هر گروه: 2 پسر و 3 دختر', { size: 17, bg: '#fff9db', fill: '#7a4b00' });
     var cA = K.card(sv, L, 250, 64, { fill: '#fff', stroke: '#74c0fc' }); T(cA, 40, 0, 'پسرها به دخترها', { size: 17, w: 900, fill: C.blue }); at(frc(cA, 2, 3, 20, C.blue), -82, 0);
     var cR = K.card(sv, L, 250, 64, { fill: '#fff', stroke: '#f783ac' }); T(cR, 40, 0, 'دخترها به پسرها', { size: 17, w: 900, fill: C.pink }); at(frc(cR, 3, 2, 20, C.pink), -82, 0);
     var neq = T(L, 380, 475, '≠', { size: 34, ltr: true, raw: true, w: 900, fill: C.red });
     var qmk = K.qmark(sv, L), bs = K.burst(L, 16);
     var f = { bars: W(1, 'مقایسهٔ دو مقدار'), x3: W(1, 'چند برابرِ'), fr: W(1, 'چه کسری'), b: W(2, 'دوازده پسر'), gl: W(2, 'هجده دختر'), fs: W(2, 'دوازده، هجدهم'),
-      grp: W(3, 'شش گروه'), mv: W(3, 'در هر گروه'), st: W(3, 'بر شش'), one: W(4, 'به ازای هر دو پسر'), ca: W(5, 'پسرها به دخترها دو سوم'), cr: W(5, 'دخترها به پسرها سه دوم') };
+      grp: W(3, 'شش گروه'), mvB: W(3, 'دوازده پسر را'), stB: W(3, 'دوازده تقسیم بر شش'), mvG: W(3, 'هجده دختر را'), stG: W(3, 'هجده تقسیم بر شش'), mv: W(3, 'دوازده پسر را'), st: W(3, 'صورتِ کسر'), one: W(4, 'به ازای هر دو پسر'), ca: W(5, 'پسرها به دخترها دو سوم'), cr: W(5, 'دخترها به پسرها سه دوم') };
     return function (t, P, x) {
       var sh = Q.draw(t, P, x), out1 = 1 - P(2, 0, .6);
       op(cmp, P(1, f.bars, .7) * out1);
       var c3 = P(1, f.x3, 1.8);
       cp.forEach(function (c, k) { var u = cl(c3 * 3 - k); at(c, lerp(XR - 2 * U + 2, XR - 2 * U * (k + 1) + 2, eio(u)), lerp(147, 227, eio(u))); op(c, u > 0 ? 1 : 0); });
-      pop(t3, XR - 6 * U - 60, 242, P(1, f.x3 + .1, .6)); pop(t13, XR - 2 * U - 64, 162, P(1, f.fr, .6));
+      pop(t3, XR - 6 * U - 84, 242, P(1, f.x3 + .1, .6)); pop(t13, XR - 2 * U - 90, 162, P(1, f.fr, .6));
       /* بچه‌ها پیدا می‌شوند و شمرده می‌شوند، بعد به ۶ گروه می‌روند */
-      var aB = P(2, f.b, 2), aG = P(2, f.gl, 2.4), mv = P(3, f.mv, 3), out5 = 1 - P(5, 0, .6) * 0;
+      var aB = P(2, f.b, 2), aG = P(2, f.gl, 2.4), mvB = P(3, f.mvB, 3), mvG = P(3, f.mvG, 3.4), out5 = 1 - P(5, 0, .6) * 0;
       boys.forEach(function (b, j) {
-        var u = cl(mv * 1.5 - j / 12 * .5), e = eio(u), x0 = 650 - j * 31, y0 = 150, x1 = GX[Math.floor(j / 2)] - 13 + 26 * (j % 2), y1 = 322;
+        var u = cl(mvB * 1.5 - j / 12 * .5), e = eio(u), x0 = 650 - j * 31, y0 = 150, x1 = GX[Math.floor(j / 2)] - 13 + 26 * (j % 2), y1 = 322;
         var ap = cl(aB * 12 - j); pop(b, lerp(x0, x1, e), lerp(y0, y1, e) - Math.sin(e * Math.PI) * 30, ap * out5);
       });
       girls.forEach(function (b, j) {
-        var u = cl(mv * 1.5 - j / 18 * .5), e = eio(u), x0 = 650 - j * 21.5, y0 = 215, x1 = GX[Math.floor(j / 3)] - 22 + 22 * (j % 3), y1 = 370;
+        var u = cl(mvG * 1.5 - j / 18 * .5), e = eio(u), x0 = 650 - j * 21.5, y0 = 215, x1 = GX[Math.floor(j / 3)] - 22 + 22 * (j % 3), y1 = 370;
         var ap = cl(aG * 18 - j); pop(b, lerp(x0, x1, e), lerp(y0, y1, e) - Math.sin(e * Math.PI) * 30, ap * out5);
       });
       setL(cB, Math.round(12 * cl(aB * 12 / 12)) + ' پسر'); setL(cG, Math.round(18 * cl(aG)) + ' دختر');
-      var cOut = 1 - P(3, f.mv, .6);
-      pop(cB, 712, 150, cl(aB * 6) * cOut); pop(cG, 712, 215, cl(aG * 6) * cOut);
+      pop(cB, 712, 150, cl(aB * 6) * (1 - P(3, f.mvB, .6))); pop(cG, 712, 215, cl(aG * 6) * (1 - P(3, f.mvG, .6)));
+      gnum.forEach(function (b, k) { pop(b, GX[k], 278, cl(P(3, f.grp, 1.8) * 6 - k) * (1 - P(5, 0, .5))); });
       var gA = P(3, f.grp, .8), hi = P(4, f.one, .5);
       boxes.forEach(function (b, k) { op(b, gA); var on = k === 0 && hi > 0; b.setAttribute('stroke', on ? '#fab005' : '#ced4da'); b.setAttribute('stroke-width', on ? 5 : 2.5); fillc(b, on ? '#fff9db' : '#fffdf5'); });
       FC.show(P(2, f.fs, 1), P(2, f.fs + .04, 1), { n: [712, 150], d: [712, 215] });
-      var s1 = P(3, f.st, 2.4); FC.step(1, s1, s1);
+      FC.step(1, P(3, f.stG, 2.4), P(3, f.stB, 2.4));
       pop(one, 520, 430, hi * (1 - P(5, 0, .5)));
       pop(cA, 560, 475, P(5, f.ca, .7)); pop(cR, 200, 475, P(5, f.cr, .7)); op(neq, P(5, f.cr + .05, .5));
       pop(qmk, 380, 300, (x.wait && x.k <= 1 ? 1 : 0) * sh);
-      bAt(bs, 185, 335, t, x, 3, f.st + .15);
+      bAt(bs, 196, 335, t, x, 3, f.st + .15);
     };
   };
 
@@ -248,7 +261,7 @@ MATHFILM.anims(function (K) {
   /* ───────── ۳) ۲/۳ = ؟/۹ ───────── */
   A.blank = function (sv, cx) {
     var W = Wf(cx), Q = qs(sv, cx, { chips: [['2/3 = ?/9', 0, W(0, 'دو سوم'), '#fff', C.ink, true]] }), L = Q.layer;
-    var FC = fchain(sv, L, { x: [270, 450], y: 210, size: 40, items: [[2, 3], [6, 9]], ops: [null, '× 3'], hl: 1 });
+    var FC = fchain(sv, L, { x: [270, 450], y: 210, size: 40, items: [[2, 3], [6, 9]], ops: [null, '× 3'], hl: 1, keep: true, ls: 16 });
     var gh = ghostF(L, 450, 210, 40, '؟', 9);
     var same = lab(sv, L, 'با صورت هم همان کار', { size: 18, bg: '#fff9db', fill: '#7a4b00' });
     var BX = 160, BW = 420, BY = 410, BH = 56, bg2 = g(L);
@@ -290,18 +303,23 @@ MATHFILM.anims(function (K) {
     var sl = SP.map(function () { return lab(sv, big, 'ضلع', { size: 15, bg: '#e7f5ff', fill: C.blue, shadow: false }); });
     var cnt = T(big, SX + SS / 2, SY + SS / 2, '', { size: 46, ltr: true, w: 900, fill: C.orange });
     var rule = lab(sv, big, 'محیط = 4 برابرِ ضلع', { size: 22, bg: C.orange, fill: '#fff' });
-    var SQ = [[1, 4, 660], [2, 8, 585], [3, 12, 480], [5, 20, 320]], U = 20, BOT = 330;
+    var SQ = [[1, 4, 668], [2, 8, 556], [3, 12, 424], [5, 20, 250]], U = 20, BOT = 300;
     var sm = SQ.map(function (q) {
       var c = g(L), s = q[0] * U; K.rr(c, -s / 2, -s, s, s, 3, '#e7f5ff', C.blue, 3);
       var tr = S(c, 'path', { d: 'M' + (s / 2) + ' ' + (-s) + ' L' + (-s / 2) + ' ' + (-s) + ' L' + (-s / 2) + ' 0 L' + (s / 2) + ' 0 Z', fill: 'none', stroke: C.orange, 'stroke-width': 5, 'stroke-dasharray': 4 * s, 'stroke-dashoffset': 4 * s });
-      return { c: c, tr: tr, s: s, q: q, sl: lab(sv, L, 'ضلع ' + q[0], { size: 15, bg: '#e7f5ff', fill: C.blue, shadow: false }), pl: lab(sv, L, 'محیط 0', { size: 15, bg: '#fff4e6', fill: C.orange, shadow: false }),
-        fr: frc(L, q[0], q[1], 24), rs: ch(sv, L, '1/4', { size: 15, bg: '#fff0f6', fill: C.pink }), fl: q[0] > 1 ? K.flow(sv, L, { bend: -.6, col: C.blue, w: 2.5, label: '÷ ' + q[0], ls: 12, lltr: true }) : null };
+      return { c: c, tr: tr, s: s, q: q, sl: lab(sv, L, 'ضلع ' + q[0], { size: 15, bg: '#e7f5ff', fill: C.blue, shadow: false }),
+        pc: ch(sv, L, q[0] + ' × 4 = ' + q[1], { size: 15, bg: '#fff4e6', fill: C.orange, stroke: '#ffc078' }),
+        fr: frc(L, q[0], q[1], 26), rs: ch(sv, L, '= 1/4', { size: 16, bg: '#fff0f6', fill: C.pink, stroke: '#f783ac' }) };
     });
-    var eqs = [622, 532, 400].map(function (xx) { return T(L, xx, 440, '=', { size: 26, ltr: true, raw: true, w: 900, fill: '#868e96' }); });
+    /* میز کار: هر کسر بالا می‌پرد و صورت و مخرجش جدا جدا تقسیم می‌شوند */
+    var WK = [null, [2, 8, '÷ 2'], [3, 12, '÷ 3'], [5, 20, '÷ 5']].map(function (w) { return w ? fchain(sv, L, { x: [480, 300], y: 225, size: 40, items: [[w[0], w[1]], [1, 4]], ops: [null, w[2]], hl: 1, keep: true, ls: 17 }) : null; });
+    var eqs = [612, 490, 337].map(function (xx) { return T(L, xx, 420, '=', { size: 26, ltr: true, raw: true, w: 900, fill: '#868e96' }); });
     var ans = K.card(sv, L, 230, 82, { fill: '#fff9db', stroke: '#fab005' }); T(ans, 36, 0, 'ضلع به محیط', { size: 18, w: 900 }); at(frc(ans, 1, 4, 26, C.pink), -66, 0);
     var qmk = K.qmark(sv, L), bs = K.burst(L, 16);
-    var f = { walk: W(1, 'اگر دورش را بپیماییم'), rule: W(1, 'محیطش چهار برابرِ'), s: [W(2, 'ضلع یک'), W(2, 'ضلع دو'), W(2, 'ضلع سه'), W(2, 'ضلع پنج')], p: [W(2, 'محیط چهار'), W(2, 'محیط هشت'), W(2, 'محیط دوازده'), W(2, 'محیط بیست')],
-      fr: [W(3, 'یک چهارم'), W(3, 'دو هشتم'), W(3, 'سه دوازدهم'), W(3, 'پنج بیستم')], simp: W(3, 'اگر هر کدام را ساده'), eq: W(3, 'همه با هم مساوی'), ans: W(4, 'همیشه یک به چهار') };
+    var f = { walk: W(1, 'اگر دورش را بپیماییم'), rule: W(1, 'محیطش چهار برابرِ'), s: [W(2, 'ضلع یک'), W(2, 'ضلع دو'), W(2, 'ضلع سه'), W(2, 'ضلع پنج')], p: [W(2, 'یک چهارتا'), W(2, 'دو چهارتا'), W(2, 'سه چهارتا'), W(2, 'پنج چهارتا')],
+      fr: [W(3, 'یک چهارم'), W(3, 'دو هشتم'), W(3, 'سه دوازدهم'), W(3, 'پنج بیستم')],
+      wn: [0, W(4, 'دو تقسیم بر دو'), W(5, 'سه تقسیم بر سه'), W(6, 'پنج تقسیم بر پنج')], wd: [0, W(4, 'هشت تقسیم بر دو'), W(5, 'دوازده تقسیم بر سه'), W(6, 'بیست تقسیم بر پنج')],
+      wr: [0, W(4, 'می‌شود یک چهارم'), W(5, 'باز هم یک چهارم'), W(6, 'این هم یک چهارم')], eq: W(6, 'همهٔ این نسبت‌ها'), ans: W(7, 'همیشه یک به چهار') };
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
       op(big, P(1, 0, .6) * (1 - P(2, 0, .6)));
@@ -311,19 +329,22 @@ MATHFILM.anims(function (K) {
       sl.forEach(function (c, k) { pop(c, SP[k][0], SP[k][1], cl((d - k * 150) / 150)); });
       setT(cnt, wk > 0 ? String(Math.min(4, Math.floor(d / 150 + .02))) : ''); op(cnt, wk > 0 ? .9 : 0);
       pop(rule, 590, 300, P(1, f.rule, .6));
+      var sqOut = 1 - P(4, 0, .8);
       sm.forEach(function (o, k) {
-        var a = P(2, f.s[k], .6); pop(o.c, o.q[2], BOT, a); pop(o.sl, o.q[2], BOT + 20, a);
-        var pa = P(2, f.p[k], 1.2); o.tr.setAttribute('stroke-dashoffset', (4 * o.s * (1 - pa)).toFixed(1));
-        setL(o.pl, 'محیط ' + roll(0, o.q[1], pa)); pop(o.pl, o.q[2], BOT + 50, cl(pa * 4));
-        pop(o.fr, o.q[2], 440, P(3, f.fr[k], .6));
-        var sa = P(3, f.simp + k * .03, 1.4);
-        if (o.fl) o.fl.set(cl(sa / .5), o.q[2] + 18, 456, o.q[2] + 18, 486);
-        pop(o.rs, o.q[2], 503, k === 0 ? 0 : cl((sa - .4) / .5));
+        var a = P(2, f.s[k], .6) * sqOut; pop(o.c, o.q[2], BOT, a); pop(o.sl, o.q[2], BOT + 20, a);
+        var pa = P(2, f.p[k], 1.6); o.tr.setAttribute('stroke-dashoffset', (4 * o.s * (1 - pa)).toFixed(1));
+        wb(o.pc, o.q[2], BOT + 50, pa, sqOut);
+        pop(o.fr, o.q[2], 420, P(3, f.fr[k], .6));
+        if (k) pop(o.rs, o.q[2], 475, P(3 + k, f.wr[k], .6));
+        var w = WK[k]; if (!w) return;
+        var vis = P(3 + k, 0, .6) * (1 - P(4 + k, 0, .5)) * (1 - P(7, 0, .5));
+        w.fade(vis); w.show(P(3 + k, 0, 1), P(3 + k, .01, 1), { n: [o.q[2], 404], d: [o.q[2], 437] });
+        w.step(1, P(3 + k, f.wd[k], 2.2), P(3 + k, f.wn[k], 2.2));
       });
-      eqs.forEach(function (e) { op(e, P(3, f.eq, .5)); });
-      pop(ans, 480, 145, P(4, f.ans, .7));
+      eqs.forEach(function (e) { op(e, P(6, f.eq, .5)); });
+      pop(ans, 480, 150, P(7, f.ans, .7));
       pop(qmk, 380, 300, (x.wait && x.k <= 1 ? 1 : 0) * sh);
-      bAt(bs, 414, 145, t, x, 4, f.ans + .1);
+      bAt(bs, 414, 150, t, x, 7, f.ans + .1);
     };
   };
 
@@ -378,28 +399,33 @@ MATHFILM.anims(function (K) {
     var mg = [0, 1, 2, 3].map(function (k) { return grid(L, 660 - k * 80, 130, 10, 10, 6, { gap: 1, rx: 1 }); });
     var mgl = lab(sv, L, 'در هر دستهٔ 100 نفری: 60 فوتبالی', { size: 16, bg: '#fff9db', fill: '#7a4b00' });
     var pre = ch(sv, L, '60% =', { size: 22, bg: '#ebfbee', fill: C.green });
-    var FC = fchain(sv, L, { x: [530, 660], y: 330, size: 30, items: [[60, 100], [3, 5]], ops: [null, '÷ 20'], hl: 1 });
+    var FC = fchain(sv, L, { x: [530, 660], y: 330, size: 30, items: [[60, 100], [3, 5]], ops: [null, '÷ 20'], hl: 1, keep: true, ls: 14 });
+    /* پنج دستهٔ بیست‌تایی روی جدول صدتایی (هر دسته دو ردیف) */
+    var bands = [0, 1, 2, 3, 4].map(function (k) { var c = g(L); K.rr(c, 47, 127 + k * 60, 306, 60, 8, k < 3 ? 'rgba(47,158,68,.10)' : 'rgba(134,142,150,.08)', k < 3 ? C.green : '#868e96', 4); return c; });
+    var bn = [0, 1, 2, 3, 4].map(function (k) { return badge(L, k + 1, k < 3 ? C.green : '#868e96'); }), b20 = [0, 1, 2, 3, 4].map(function () { return lab(sv, L, '20', { size: 13, bg: '#fff', fill: '#495057', shadow: false }); });
     var pw = [0, 1, 2, 3, 4].map(function (k) { return pawn(L, false, k < 3 ? C.green : '#adb5bd'); }), pwl = lab(sv, L, '3 از 5', { size: 15, bg: C.green, fill: '#fff', shadow: false });
     var rest = ch(sv, L, '100% − 60% = 40%', { size: 21, bg: '#fff5f5', fill: C.red }), rl = lab(sv, L, '40 نفر علاقه ندارند', { size: 16, bg: '#fff5f5', fill: C.red });
     var qmk = K.qmark(sv, L), bs = K.burst(L, 16);
-    var f = { grid: W(1, 'جدول صدتایی'), fill: W(1, 'شصت درصد یعنی'), grp: W(2, 'صد نفر صد نفر'), each: W(2, 'در هر دسته'), fs: W(3, 'شصت صدم'), st: W(3, 'بر بیست'), pw: W(3, 'پنج نفر پنج نفر'), three: W(3, 'سه نفر فوتبالی'), rest: W(4, 'چهل درصدِ'), all: W(4, 'صد درصد است') };
+    var f = { grid: W(1, 'جدول صدتایی'), fill: W(1, 'شصت درصد یعنی'), grp: W(2, 'صد نفر صد نفر'), each: W(2, 'در هر دسته'), fs: W(3, 'شصت صدم'), st: W(3, 'بر بیست ساده'), sn: W(3, 'شصت تقسیم'), sd: W(3, 'صد تقسیم'), band: W(4, 'پنج دستهٔ'), green: W(4, 'سه دسته‌اش'), pw: W(4, 'پنج نفر پنج نفر'), three: W(4, 'سه نفر فوتبالی'), rest: W(5, 'چهل درصدِ'), all: W(5, 'صد درصد است') };
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
-      var gA = P(1, f.grid, 1), fl = P(1, f.fill, 2.8), n60 = Math.round(60 * fl), pul = P(4, f.rest, .4), blink = pul > 0 ? .5 + .5 * Math.sin(x.clk * 6) : 0;
+      var gA = P(1, f.grid, 1), fl = P(1, f.fill, 2.8), n60 = Math.round(60 * fl), pul = P(5, f.rest, .4), blink = pul > 0 ? .5 + .5 * Math.sin(x.clk * 6) : 0;
       op(G1, gA);
       for (var i = 0; i < 100; i++) { var el = G1.rtl(i); fillc(el, i < n60 ? C.green : (pul > 0 && blink > .5 ? '#ffc9c9' : '#f1f3f5')); op(el, cl(gA * 3 - (i % 10 + Math.floor(i / 10)) / 9)); }
-      setL(cnt, n60 + ' از 100'); pop(cnt, 200, 462, cl(fl * 4) * (1 - P(4, 0, .4)));
-      pop(rl, 200, 462, P(4, f.rest + .05, .6));
+      setL(cnt, n60 + ' از 100'); pop(cnt, 200, 462, cl(fl * 4) * (1 - P(5, 0, .4)));
+      pop(rl, 200, 462, P(5, f.rest + .05, .6));
+      var bo = 1 - P(5, 0, .5), gp = P(4, f.green, .5) * (1 - P(4, f.green + .25, .5));
+      bands.forEach(function (c, k) { var a = P(4, f.band + k * .03, .4) * bo; op(c, a); pop(bn[k], 30, 160 + k * 60, a * (1 + (k < 3 ? .25 * gp : 0))); pop(b20[k], 372, 160 + k * 60, a); });
       var ea = P(2, f.each, 1.6);
       mg.forEach(function (m, k) { pop(m, 0, 0, P(2, f.grp + k * .04, .6)); for (var j = 0; j < 100; j++) fillc(m.rtl(j), j < 60 * ea ? C.green : '#e9ecef'); });
       pop(mgl, 570, 222, P(2, f.each, .6) * (1 - P(3, f.st, .5)));
       pop(pre, 420, 330, P(3, f.fs, .6));
-      FC.show(P(3, f.fs + .02, 1), P(3, f.fs + .05, 1)); var s1 = P(3, f.st, 2.2); FC.step(1, s1, s1);
-      var pa = P(3, f.pw, 1.2); pw.forEach(function (p, k) { pop(p, 640 - k * 36, 452, cl(pa * 5 - k)); });
-      pop(pwl, 700, 452, P(3, f.three, .6));
-      wb(rest, 560, 505, P(4, f.rest, 2));
+      FC.show(P(3, f.fs + .02, 1), P(3, f.fs + .05, 1)); FC.step(1, P(3, f.sd, 2.2), P(3, f.sn, 2.2));
+      var pa = P(4, f.pw, 1.2); pw.forEach(function (p, k) { pop(p, 640 - k * 36, 452, cl(pa * 5 - k)); });
+      pop(pwl, 700, 452, P(4, f.three, .6));
+      wb(rest, 560, 505, P(5, f.rest, 2));
       pop(qmk, 380, 300, (x.wait && x.k <= 1 ? 1 : 0) * sh);
-      bAt(bs, 660, 330, t, x, 3, f.st + .2);
+      bAt(bs, 660, 330, t, x, 3, f.sd + .1);
     };
   };
 
@@ -468,7 +494,7 @@ MATHFILM.anims(function (K) {
     var hrl = lab(sv, L, 'هر تکه 1 ساعت', { size: 15, bg: '#e7f5ff', fill: C.blue, shadow: false });
     var br = brace(L, C.green), brL = lab(sv, L, '490 متر', { size: 17, bg: '#ebfbee', fill: C.green }), tL = lab(sv, L, '7 ساعت', { size: 17, bg: '#e7f5ff', fill: C.blue });
     var tt = turtle(L);
-    var FC = fchain(sv, L, { x: [300, 470], y: 370, size: 36, items: [[490, 7], [70, 1]], ops: [null, '÷ 7'], hl: 1 });
+    var FC = fchain(sv, L, { x: [300, 470], y: 370, size: 36, items: [[490, 7], [70, 1]], ops: [null, '÷ 7'], hl: 1, keep: true, ls: 16 });
     var lN = lab(sv, L, 'مسافت', { size: 15, bg: '#ebfbee', fill: C.green, shadow: false }), lD = lab(sv, L, 'زمان', { size: 15, bg: '#e7f5ff', fill: C.blue, shadow: false });
     var h1 = ch(sv, L, '7 × 7 = 49', { size: 19, stroke: '#ffd43b' }), h2 = ch(sv, L, '7 × 70 = 490', { size: 19, stroke: '#ffd43b' });
     var chk = ch(sv, L, '70 + 70 + 70 + 70 + 70 + 70 + 70 = 490', { size: 16, stroke: '#69db7c' }), ok = K.check(L, .6);
@@ -507,22 +533,37 @@ MATHFILM.anims(function (K) {
     var OPT = [[3, 4], [6, 8], [4, 3], [10, 8], [4, 5]], OX = [680, 545, 410, 275, 140];
     var opts = OPT.map(function (v, k) { var c = K.card(sv, L, 112, 66, { fill: '#fff', stroke: '#dee2e6' }); at(frc(c, v[0], v[1], 20), -12, 0); at(badge(c, k + 1, '#868e96'), 36, -18); return c; });
     var ok = K.check(L, .7), x1 = strike(L), x2 = strike(L);
-    var sw = lab(sv, L, 'قرمز به بنفش', { size: 15, bg: '#fff5f5', fill: C.red }), e68 = ch(sv, L, '6/8 = 3/4', { size: 15, stroke: '#ff8787' });
+    var sw = lab(sv, L, 'قرمز به بنفش', { size: 17, bg: C.red, fill: '#fff' });
+    /* دام ۱: همان ۴/۳ را می‌گیریم و جای صورت و مخرج را عوض می‌کنیم */
+    var SX = 660, SY = 250, swg = g(L), sLn = S(swg, 'line', { x1: -24, x2: 24, y1: 0, y2: 0, stroke: C.ink, 'stroke-width': 4, 'stroke-linecap': 'round' });
+    var sA = T(swg, 0, 0, '4', { size: 40, ltr: true, w: 900, fill: C.violet }), sB = T(swg, 0, 0, '3', { size: 40, ltr: true, w: 900, fill: C.red });
+    var tA = lab(sv, swg, 'بنفش', { size: 15, bg: C.violet, fill: '#fff', shadow: false }), tB = lab(sv, swg, 'قرمز', { size: 15, bg: C.red, fill: '#fff', shadow: false });
+    var sArc = K.flow(sv, L, { bend: -.9, col: C.orange, w: 3 }), sArc2 = K.flow(sv, L, { bend: -.9, col: C.orange, w: 3 });
+    /* دام ۲: ۶/۸ ← صورت و مخرج هر کدام ÷۲ ← ۳/۴ */
+    var VC = vchain(sv, L, 610, 165, 265, [6, 8], [3, 4], '÷ 2', 30), same = ch(sv, L, '= گزینهٔ ۱', { size: 15, stroke: '#ff8787', fill: C.red });
     var qmk = K.qmark(sv, L), bs = K.burst(L, 16);
-    var f = { cp: W(1, 'گل‌های بنفش چهار'), cr: W(1, 'گل‌های قرمز سه'), lp: W(2, 'بنفش‌ها در صورت'), lr: W(2, 'قرمزها در مخرج'), fs: W(2, 'چهار سوم'), ok: W(3, 'گزینهٔ سه'), o1: W(4, 'گزینهٔ یک'), o2: W(4, 'شش هشتم'), o45: W(4, 'ده هشتم') };
+    var f = { cp: W(1, 'گل‌های بنفش چهار'), cr: W(1, 'گل‌های قرمز سه'), lp: W(2, 'بنفش‌ها در صورت'), lr: W(2, 'قرمزها در مخرج'), fs: W(2, 'چهار سوم'), ok: W(3, 'گزینهٔ سه'),
+      o1: W(4, 'گزینهٔ یک'), red3: W(4, 'سه قرمز'), sw: W(4, 'جای صورت'), rb: W(4, 'این نسبت قرمز'), o2: W(5, 'گزینهٔ دو'), dn: W(5, 'شش تقسیم'), dd: W(5, 'هشت تقسیم'), dm: W(5, 'همان دام'), cnt: W(6, 'فقط چهار گل'), o45: W(6, 'ده هشتم') };
     return function (t, P, x) {
-      var sh = Q.draw(t, P, x);
-      fp.forEach(function (c, k) { at(c, PUR[k][0], PUR[k][1] + Math.sin(x.clk * 1.5 + k) * 1.5, .9 * (1 + .12 * P(1, f.cp + k * .03, .3) * (1 - P(1, f.cp + k * .03 + .05, .3)))); });
-      fr.forEach(function (c, k) { at(c, RED[k][0], RED[k][1] + Math.sin(x.clk * 1.5 + k + 2) * 1.5, .9 * (1 + .12 * P(1, f.cr + k * .03, .3) * (1 - P(1, f.cr + k * .03 + .05, .3)))); });
-      np.forEach(function (b, k) { pop(b, PUR[k][0] + 16, PUR[k][1] - 22, P(1, f.cp + k * .03, .4)); });
-      nr.forEach(function (b, k) { pop(b, RED[k][0] + 16, RED[k][1] - 22, P(1, f.cr + k * .03, .4)); });
-      pop(cP, 250, 300, P(1, f.cp + .14, .6)); pop(cR, 520, 300, P(1, f.cr + .12, .6));
+      var sh = Q.draw(t, P, x), trap = P(4, 0, .6), fl = 1 - .75 * trap * (1 - P(6, f.cnt, .6));
+      fp.forEach(function (c, k) { at(c, PUR[k][0], PUR[k][1] + Math.sin(x.clk * 1.5 + k) * 1.5, .9 * (1 + .12 * P(1, f.cp + k * .03, .3) * (1 - P(1, f.cp + k * .03 + .05, .3)))); op(c, fl); });
+      fr.forEach(function (c, k) { at(c, RED[k][0], RED[k][1] + Math.sin(x.clk * 1.5 + k + 2) * 1.5, .9 * (1 + .12 * P(1, f.cr + k * .03, .3) * (1 - P(1, f.cr + k * .03 + .05, .3)))); op(c, fl); });
+      np.forEach(function (b, k) { pop(b, PUR[k][0] + 16, PUR[k][1] - 22, P(1, f.cp + k * .03, .4) * fl); });
+      nr.forEach(function (b, k) { pop(b, RED[k][0] + 16, RED[k][1] - 22, P(1, f.cr + k * .03, .4) * fl); });
+      pop(cP, 250, 300, P(1, f.cp + .14, .6) * (1 - trap)); pop(cR, 520, 300, P(1, f.cr + .12, .6) * (1 - trap));
       FC.show(P(2, f.lp, 1.1), P(2, f.lr, 1.1), { n: [250, 300], d: [520, 300] });
       pop(lP, 450, 340, P(2, f.lp, .6)); pop(lR, 450, 392, P(2, f.lr, .6));
-      opts.forEach(function (c, k) { var dim = (k === 3 || k === 4) ? .35 + .65 * (1 - P(4, f.o45, .5)) : 1; pop(c, OX[k], 470, P(1, k * .02, .6)); op(c, P(1, k * .02, .6) * dim); });
+      opts.forEach(function (c, k) { var dim = (k === 3 || k === 4) ? .35 + .65 * (1 - P(6, f.o45, .5)) : 1; pop(c, OX[k], 470, P(1, k * .02, .6) * (1 + .12 * (k === 0 ? P(4, f.o1, .4) * (1 - P(4, f.red3, .4)) : k === 1 ? P(5, f.o2, .4) * (1 - P(5, f.dn, .4)) : 0))); op(c, P(1, k * .02, .6) * dim); });
       pop(ok, 410, 428, P(3, f.ok, .6));
-      x1.set(P(4, f.o1 + .1, .5), 630, 492, 730, 448); pop(sw, 680, 420, P(4, f.o1 + .05, .6));
-      x2.set(P(4, f.o2 + .1, .5), 495, 492, 595, 448); pop(e68, 545, 420, P(4, f.o2, .6));
+      /* جابه‌جایی */
+      var sv1 = P(4, f.o1, .6) * (1 - P(5, 0, .5)), u = eio(P(4, f.sw, 1.4)), ya = lerp(-25, 27, u), yb = lerp(27, -25, u), dx = Math.sin(u * Math.PI) * 34;
+      pop(swg, SX, SY, sv1); at(sA, dx, ya + 13); at(sB, -dx, yb + 13); at(tA, 58 + dx, ya); at(tB, 58 - dx, yb);
+      sArc.set(sv1 > .5 ? P(4, f.sw, .8) : 0, SX + 30, SY - 30, SX + 30, SY + 30); sArc2.set(sv1 > .5 ? P(4, f.sw, .8) : 0, SX - 30, SY + 30, SX - 30, SY - 30);
+      x1.set(P(4, f.sw + .1, .5), 630, 492, 730, 448); pop(sw, 680, 330, P(4, f.rb, .6) * (1 - P(5, 0, .5)));
+      /* ساده کردن ۶/۸ */
+      var v2 = P(5, f.o2, .6) * (1 - P(6, 0, .5)); VC.fade(v2); VC.show(P(5, f.o2, .6)); VC.step(P(5, f.dn, 2), P(5, f.dd, 2));
+      pop(same, 700, 265, P(5, f.dm, .6) * (1 - P(6, 0, .5)));
+      x2.set(P(5, f.dm + .1, .5), 495, 492, 595, 448);
       pop(qmk, 380, 360, (x.wait && x.k <= 1 ? 1 : 0) * sh);
       bAt(bs, 410, 470, t, x, 3, f.ok);
     };
@@ -531,9 +572,9 @@ MATHFILM.anims(function (K) {
   /* ───────── تمرین ۴) ساده کردن ───────── */
   A.simplify = function (sv, cx) {
     var W = Wf(cx), Q = qs(sv, cx, { chips: [['ساده کن', 0, W(0, 'ساده کن'), '#e7f5ff', C.blue], ['تساوی', 0, W(0, 'تساوی'), '#fff4e6', C.orange]], gap: 200 }), L = Q.layer;
-    var FR = [[1, [7, 7], [1, null], '÷ 7', 'هر دو را بر هفت'], [2, [8, 16], [1, 2], '÷ 8', 'هر دو بر هشت'], [3, [45, 55], [9, 11], '÷ 5', 'پس بر پنج'], [4, [20, 40], [1, 2], '÷ 20', 'هر دو بر بیست'], [5, [18, 12], [3, 2], '÷ 6', 'هر دو بر شش']];
+    var FR = [[1, [7, 7], [1, null], '÷ 7', 'صورتش', 'مخرجش هم', 'یعنی یک'], [2, [8, 16], [1, 2], '÷ 8', 'هشت تقسیم بر هشت', 'شانزده تقسیم'], [3, [45, 55], [9, 11], '÷ 5', 'چهل و پنج تقسیم', 'پنجاه و پنج تقسیم'], [4, [20, 40], [1, 2], '÷ 20', 'بیست تقسیم', 'چهل تقسیم'], [5, [18, 12], [3, 2], '÷ 6', 'هجده تقسیم', 'دوازده تقسیم']];
     var XS = [660, 535, 410, 285, 160], Y1 = 175, Y2 = 320;
-    var V = FR.map(function (r, k) { return { v: vchain(sv, L, XS[k], Y1, Y2, r[1], r[2], r[3], 26), r: r, f: W(r[0], r[4]) }; });
+    var V = FR.map(function (r, k) { return { v: vchain(sv, L, XS[k], Y1, Y2, r[1], r[2], r[3], 26), r: r, fn: W(r[0], r[4]), fd: W(r[0], r[5]), fw: r[6] ? W(r[0], r[6]) : 0 }; });
     var rule = lab(sv, L, 'صورت و مخرج، هر دو بر یک عدد', { size: 18, bg: '#e7f5ff', fill: C.blue });
     var hl = [1, 3].map(function (k) { var c = K.rr(L, XS[k] - 30, Y2 - 40, 60, 80, 14, 'none', C.orange, 4); return c; });
     var eq = ch(sv, L, '8/16 = 20/40', { size: 22, stroke: '#ffa94d' }), tn = lab(sv, L, 'تناسب', { size: 18, bg: C.orange, fill: '#fff' });
@@ -541,12 +582,12 @@ MATHFILM.anims(function (K) {
     var f = { rule: W(1, 'بر یک عدد مشترک'), same: W(6, 'یک دوم شدند'), eq: W(6, 'پس با هم مساوی'), tn: W(6, 'تناسب می‌گوییم') };
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
-      V.forEach(function (o, k) { o.v.show(P(1, k * .03, .6)); o.v.step(P(o.r[0], o.f, 2.4)); });
-      pop(rule, 380, 430, P(1, f.rule, .6) * (1 - P(6, 0, .5)));
+      V.forEach(function (o, k) { o.v.show(P(1, k * .03, .6)); o.v.step(P(o.r[0], o.fn, 2), P(o.r[0], o.fd, 2), o.fw ? P(o.r[0], o.fw, .8) : 0); });
+      pop(rule, 380, 455, P(1, f.rule, .6) * (1 - P(6, 0, .5)));
       var ha = P(6, f.same, .6); hl.forEach(function (c) { op(c, ha); });
-      wb(eq, 380, 450, P(6, f.eq, 1.8)); pop(tn, 560, 450, P(6, f.tn, .6));
+      wb(eq, 380, 460, P(6, f.eq, 1.8)); pop(tn, 560, 460, P(6, f.tn, .6));
       pop(qmk, 380, 400, (x.wait && x.k <= 1 ? 1 : 0) * sh);
-      bAt(bs, 380, 450, t, x, 6, f.tn);
+      bAt(bs, 380, 460, t, x, 6, f.tn);
     };
   };
 
@@ -554,10 +595,10 @@ MATHFILM.anims(function (K) {
   A.eq45 = function (sv, cx) {
     var W = Wf(cx), Q = qs(sv, cx, { cs: 22, gap: 150, chips: [['4/5', 0, W(0, 'چهار پنجم'), '#fff9db', '#7a4b00', true], ['28/35', 0, W(0, 'بیست و هشت'), '#fff', C.ink, true], ['24/32', 0, W(0, 'بیست و چهار'), '#fff', C.ink, true], ['48/60', 0, W(0, 'چهل و هشت'), '#fff', C.ink, true], ['16/24', 0, W(0, 'شانزده'), '#fff', C.ink, true]] }), L = Q.layer;
     var tg = K.card(sv, L, 120, 92, { fill: '#fff9db', stroke: '#fab005', sw: 4 }); at(frc(tg, 4, 5, 32, '#7a4b00'), 0, 0);
-    var OP = [[[28, 35], [4, 5], '÷ 7', 'بر هفت', 'می‌شود چهار پنجم', 1, true], [[24, 32], [3, 4], '÷ 8', 'بر هشت', 'پس مساوی نیست', 2, false], [[48, 60], [4, 5], '÷ 12', 'بر دوازده', 'می‌شود چهار پنجم', 3, true], [[16, 24], [2, 3], '÷ 8', 'بر هشت', 'پس مساوی نیست', 4, false]];
-    var OX = [660, 520, 330, 190], Y1 = 265, Y2 = 395;
+    var OP = [[[28, 35], [4, 5], '÷ 7', 'بیست و هشت تقسیم', 'می‌شود چهار پنجم', 1, true, 'سی و پنج تقسیم'], [[24, 32], [3, 4], '÷ 8', 'بیست و چهار تقسیم', 'پس مساوی نیست', 2, false, 'سی و دو تقسیم'], [[48, 60], [4, 5], '÷ 12', 'چهل و هشت تقسیم', 'می‌شود چهار پنجم', 3, true, 'شصت تقسیم'], [[16, 24], [2, 3], '÷ 8', 'شانزده تقسیم', 'پس مساوی نیست', 4, false, 'بیست و چهار تقسیم']];
+    var OX = [660, 520, 330, 190], Y1 = 245, Y2 = 350;
     var V = OP.map(function (o, k) {
-      return { v: vchain(sv, L, OX[k], Y1, Y2, o[0], o[1], o[2], 26), b: badge(L, k + 1, '#868e96'), mk: o[6] ? K.check(L, .7) : cross(L, .8), o: o, fs: W(o[5], o[3]), fv: W(o[5], o[4]) };
+      return { v: vchain(sv, L, OX[k], Y1, Y2, o[0], o[1], o[2], 26), b: badge(L, k + 1, '#868e96'), mk: o[6] ? K.check(L, .7) : cross(L, .8), o: o, fs: W(o[5], o[3]), fd: W(o[5], o[7]), fv: W(o[5], o[4]) };
     });
     var f7 = K.flow(sv, L, { bend: -.3, col: C.orange, w: 3, label: '× 7', ls: 16, lltr: true }), f12 = K.flow(sv, L, { bend: .3, col: C.orange, w: 3, label: '× 12', ls: 16, lltr: true });
     var qmk = K.qmark(sv, L), bs = K.burst(L, 16);
@@ -567,9 +608,9 @@ MATHFILM.anims(function (K) {
       pop(tg, 425, 150, P(1, 0, .6));
       V.forEach(function (q, k) {
         q.v.show(P(1, .02 + k * .03, .6)); pop(q.b, OX[k] + 44, Y1 - 26, P(1, .02 + k * .03, .6));
-        q.v.step(P(q.o[5], q.fs, 2.4)); pop(q.mk, OX[k], 465, P(q.o[5], q.fv, .6));
+        q.v.step(P(q.o[5], q.fs, 2), P(q.o[5], q.fd, 2)); pop(q.mk, OX[k], 470, P(q.o[5], q.fv, .6));
       });
-      f7.set(P(5, f.m7, 1.2), 482, 150, 640, 232); f12.set(P(5, f.m12, 1.2), 372, 160, 350, 232);
+      f7.set(P(5, f.m7, 1.2), 482, 150, 640, 212); f12.set(P(5, f.m12, 1.2), 372, 160, 350, 212);
       pop(qmk, 425, 330, (x.wait && x.k <= 1 ? 1 : 0) * sh);
       bAt(bs, 425, 150, t, x, 5, .1);
     };
@@ -689,10 +730,10 @@ MATHFILM.anims(function (K) {
     var brc = brace(L, '#e67700'), b8 = lab(sv, L, '8 لیتر', { size: 17, bg: '#e67700', fill: '#fff' });
     var c4 = ch(sv, L, '8 ÷ 2 = 4', { size: 20, stroke: '#74c0fc' }), c4l = lab(sv, L, 'لیتر در هر قسمت', { size: 15, bg: '#e7f5ff', fill: C.blue, shadow: false });
     var rows = [['خسرو', '3 × 4 = 12', 385], ['فرهاد', '5 × 4 = 20', 440]].map(function (r) { return { n: lab(sv, L, r[0], { size: 17, bg: '#fff', fill: C.ink, stroke: '#ced4da' }), m: ch(sv, L, r[1], { size: 20, bg: '#fff', fill: C.pink, stroke: '#f783ac' }), u: lab(sv, L, 'لیتر', { size: 16, bg: '#fff0f6', fill: C.pink, shadow: false }), y: r[2] }; });
-    var diff = ch(sv, L, '20 − 12 = 8', { size: 19, stroke: '#69db7c' }), FC = fchain(sv, L, { x: [90, 190], y: 410, size: 20, items: [[12, 20], [3, 5]], ops: [null, '÷ 4'], hl: 1 }), ok = K.check(L, .65);
+    var diff = ch(sv, L, '20 − 12 = 8', { size: 19, stroke: '#69db7c' }), FC = fchain(sv, L, { x: [90, 190], y: 410, size: 20, items: [[12, 20], [3, 5]], ops: [null, '÷ 4'], hl: 1, keep: true, ls: 12 }), ok = K.check(L, .65);
     var qmk = K.qmark(sv, L), bs = K.burst(L, 16);
     var f = { k: W(1, 'سهم خسرو سه قسمت'), fh: W(1, 'سهم فرهاد پنج قسمت'), more: W(2, 'دو قسمت بیشتر'), l8: W(2, 'هشت لیتر بیشتر'), ex: W(2, 'همین دو قسمتِ اضافه'), c4: W(3, 'هشت تقسیم بر دو'), all: W(3, 'در همهٔ خانه‌ها'),
-      r1: W(4, 'سه چهارتا'), r2: W(4, 'پنج چهارتا'), df: W(5, 'بیست منهای دوازده'), fs: W(5, 'دوازده بیستم'), st: W(5, 'بر چهار'), ok: W(5, 'هر دو شرط') };
+      r1: W(4, 'سه چهارتا'), r2: W(4, 'پنج چهارتا'), df: W(5, 'بیست منهای دوازده'), fs: W(5, 'دوازده بیستم'), st: W(5, 'بر چهار'), sn: W(5, 'دوازده تقسیم'), sd: W(5, 'بیست تقسیم'), ok: W(5, 'هر دو شرط') };
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);
       var ak = P(1, f.k, 1.4), af = P(1, f.fh, 1.8), ex = P(2, f.more, .6), wv = Math.sin(x.clk * 3) * .5 + .5;
@@ -707,7 +748,7 @@ MATHFILM.anims(function (K) {
       bk.labs.forEach(function (l, i) { setT(l, cl(al * 8 - i) > 0 ? '4' : ''); }); bf.labs.forEach(function (l, i) { setT(l, cl(al * 8 - i - 3) > 0 ? '4' : ''); });
       rows.forEach(function (r, k) { var a = P(4, k ? f.r2 : f.r1, 1.8); pop(r.n, 640, r.y, cl(a * 4)); wb(r.m, 470, r.y, a); pop(r.u, 360, r.y, cl((a - .7) * 4)); });
       wb(diff, 540, 497, P(5, f.df, 1.6));
-      FC.show(P(5, f.fs, .9), P(5, f.fs + .02, .9)); var s1 = P(5, f.st, 2); FC.step(1, s1, s1);
+      FC.show(P(5, f.fs, .9), P(5, f.fs + .02, .9)); FC.step(1, P(5, f.sd, 2), P(5, f.sn, 2));
       pop(ok, 668, 497, P(5, f.ok, .6));
       pop(qmk, 380, 340, (x.wait && x.k <= 1 ? 1 : 0) * sh);
       bAt(bs, 470, 412, t, x, 4, .95);
@@ -723,10 +764,10 @@ MATHFILM.anims(function (K) {
     var gl = [0, 1, 2, 3].map(function () { return lab(sv, L, '20 کتاب', { size: 14, bg: '#fff', fill: C.ink, stroke: '#ced4da', shadow: false }); });
     var bm = brace(L, C.pink), mt = lab(sv, L, 'ریاضی', { size: 15, bg: C.pink, fill: '#fff', shadow: false });
     var one = lab(sv, L, '1 دسته از 4 دسته', { size: 17, bg: '#fff0f6', fill: C.pink });
-    var FC = fchain(sv, L, { x: [230, 370, 510], y: 380, size: 32, items: [[20, 80], [1, 4], [25, 100]], ops: [null, '÷ 20', '× 25'], hl: 2 });
+    var FC = fchain(sv, L, { x: [230, 370, 510], y: 380, size: 32, items: [[20, 80], [1, 4], [25, 100]], ops: [null, '÷ 20', '× 25'], hl: 2, keep: true, ls: 14 });
     var p25 = flyChip(sv, L, '25%', { size: 30 }), G1 = grid(L, 610, 412, 10, 10, 8, { gap: 1, rx: 1 }), gl2 = lab(sv, L, '25 از 100', { size: 14, bg: C.pink, fill: '#fff', shadow: false });
     var qmk = K.qmark(sv, L), bs = K.burst(L, 16);
-    var f = { fs: W(1, 'بیست هشتادم'), grp: W(2, 'بیست تا بیست تا'), four: W(2, 'چهار دسته'), one: W(2, 'درست یک دسته'), s1: W(2, 'بر بیست ساده'), s2d: W(3, 'چهار در بیست و پنج'), s2n: W(3, 'پس یک را هم'), pc: W(4, 'بیست و پنج درصد'), gr: W(4, 'اگر قفسه صد') };
+    var f = { fs: W(1, 'بیست هشتادم'), grp: W(2, 'بیست تا بیست تا'), four: W(2, 'چهار دسته'), one: W(2, 'درست یک دسته'), s1: W(2, 'بر بیست ساده'), s1n: W(2, 'بیست تقسیم بر بیست'), s1d: W(2, 'هشتاد تقسیم'), s2d: W(3, 'چهار در بیست و پنج'), s2n: W(3, 'پس یک را هم'), pc: W(4, 'بیست و پنج درصد'), gr: W(4, 'اگر قفسه صد') };
     function bx(j, sp) { var k = Math.floor(j / 20); return 700 - j * 6.5 - k * 24 * sp; }
     function gcx(k, sp) { return (bx(k * 20, sp) + bx(k * 20 + 19, sp)) / 2 + 2.8; }
     return function (t, P, x) {
@@ -737,7 +778,7 @@ MATHFILM.anims(function (K) {
       bm.set(on, bx(19, sp), bx(0, sp) + 6, 152, true); pop(mt, gcx(0, sp), 128, on);
       pop(one, 600, 285, on * (1 - P(3, 0, .5)));
       FC.show(P(1, f.fs, 1), P(1, f.fs + .04, 1), { n: [gcx(0, 0), 150], d: [400, 230] });
-      var a1 = P(2, f.s1, 2.2); FC.step(1, a1, a1); FC.step(2, P(3, f.s2d, 2.4), P(3, f.s2n, 2.4));
+      FC.step(1, P(2, f.s1d, 2.2), P(2, f.s1n, 2.2)); FC.step(2, P(3, f.s2d, 2.4), P(3, f.s2n, 2.4));
       p25.set(P(4, f.pc, 1), 510, FC.yN, 640, 380, 50);
       var ga = P(4, f.gr, 1.6); op(G1, cl(ga * 4)); G1.cells.forEach(function (c, j) { var r = Math.floor(j / 10), q = 9 - j % 10; fillc(c, r * 10 + q < 25 * ga ? C.pink : '#f1f3f5'); });
       pop(gl2, 650, 505, cl((ga - .8) * 5));
@@ -844,7 +885,7 @@ MATHFILM.anims(function (K) {
       return { c: c, y: r[2] };
     });
     var lay = g(sv);
-    var F1 = fchain(sv, lay, { x: [130, 230], y: 84, size: 22, items: [[2, 3], [6, 9]], ops: [null, '× 3'], hl: 1 });
+    var F1 = fchain(sv, lay, { x: [130, 230], y: 84, size: 22, items: [[2, 3], [6, 9]], ops: [null, '× 3'], hl: 1, keep: true, ls: 16 });
     var t1 = lab(sv, lay, 'صورت و مخرج در یک عدد: نسبت عوض نمی‌شود', { size: 16, bg: '#fff', fill: C.blue, stroke: C.blue });
     var FA = fchain(sv, lay, { x: [600, 510], y: 236, size: 20, items: [[4, 6], [2, 3]], ops: [null, '÷ 2'], hl: 1 }), FB = fchain(sv, lay, { x: [160, 250], y: 236, size: 20, items: [[8, 12], [2, 3]], ops: [null, '÷ 4'], hl: 1 });
     var sg = g(lay); S(sg, 'circle', { r: 18, fill: C.green }); T(sg, 0, 1, '=', { size: 24, ltr: true, raw: true, w: 900, fill: '#fff' });
@@ -880,14 +921,14 @@ MATHFILM.anims(function (K) {
     blank: { st: [['مخرج‌ها را ببین', 1, 'اول به مخرج‌ها'], ['چند برابر؟', 1, 'سه را در چند'], ['صورت هم همان‌قدر', 2, 'پس صورت را هم'], ['با شکل ببین', 3, 'در شکل ببین']],
       pt: [[1, 'مخرج اول', 300, 262], [1, 'مخرج دوم', 482, 262], [1, 'سه را در چند', 400, 330], [2, 'پس صورت را هم', 400, 100], [3, 'دو قسمتش رنگی', 600, 375], [3, 'شش تکه‌اش', 590, 445], [4, 'توضیح ما', 560, 470, 'hide']],
       ans: [[4, 'پس جای خالی شش', 450, 185, 26, 28]] },
-    square: { st: [['محیط چیست؟', 1, 'محیط یعنی'], ['مربع‌های مختلف', 2, 'چند مربع'], ['نسبت‌ها را بنویس', 3, 'حالا نسبت'], ['ساده کن', 3, 'اگر هر کدام']],
-      pt: [[1, 'اگر دورش', 398, 178], [1, 'محیطش چهار', 470, 300], [2, 'ضلع یک', 700, 300], [2, 'ضلع پنج', 385, 240], [3, 'یک چهارم', 700, 430], [3, 'اگر هر کدام', 560, 505], [4, 'همیشه', 610, 150]],
-      ans: [[4, 'همیشه یک به چهار', 414, 145, 24, 40, null, C.orange]] },
+    square: { st: [['محیط چیست؟', 1, 'محیط یعنی'], ['مربع‌های مختلف', 2, 'چند مربع'], ['نسبت‌ها را بنویس', 3, 'حالا نسبت'], ['ساده کن', 4, 'دو هشتم را ساده'], ['همه مساوی', 6, 'همهٔ این نسبت‌ها']],
+      pt: [[1, 'اگر دورش', 398, 178], [1, 'محیطش چهار', 470, 300], [2, 'یک چهارتا', 668, 350], [2, 'پنج چهارتا', 250, 350], [3, 'یک چهارم', 668, 420], [3, 'پنج بیستم', 250, 420], [4, 'دو تقسیم بر دو', 480, 165], [4, 'هشت تقسیم بر دو', 480, 290], [5, 'سه تقسیم بر سه', 480, 165], [5, 'دوازده تقسیم', 480, 290], [6, 'پنج تقسیم بر پنج', 480, 165], [6, 'بیست تقسیم', 480, 290], [6, 'همهٔ این', 490, 420], [7, 'همیشه', 610, 150]],
+      ans: [[7, 'همیشه یک به چهار', 414, 150, 24, 40, null, C.orange]] },
     walk: { st: [['مسافت‌ها', 1, 'دو مسیر'], ['زمان‌ها', 2, 'اگر این دو'], ['با کسر', 3, 'با کسر هم'], ['نتیجه', 4, 'پس جواب']],
       pt: [[1, 'درست نصفِ', 430, 290], [2, 'نصفِ شش دقیقه', 655, 345], [2, 'اما اینجا', 410, 345], [3, 'پانصد ششم', 250, 475], [3, 'مساوی نیست', 470, 380], [3, 'مخرج‌ها فرق', 600, 470], [4, 'آهسته‌تر', 480, 225]],
       ans: [[4, 'پس متناسب نیستند', 600, 492, 82, 24, null, C.red]] },
-    sixty: { st: [['جدول 100 تایی', 1, 'درصد یعنی'], ['دسته‌های 100 تایی', 2, 'مدرسه شاید'], ['ساده کن', 3, 'این را ساده‌تر'], ['باقی‌مانده', 4, 'و چهل درصدِ']],
-      pt: [[1, 'جدول صدتایی', 370, 140], [1, 'شصت نفر', 362, 300], [2, 'صد نفر صد نفر', 735, 190], [3, 'شصت صدم', 470, 380], [3, 'بر بیست', 600, 420], [3, 'پنج نفر پنج نفر', 690, 420], [4, 'چهل درصدِ', 355, 410], [4, 'صد درصد است', 690, 505]],
+    sixty: { st: [['جدول 100 تایی', 1, 'درصد یعنی'], ['دسته‌های 100 تایی', 2, 'مدرسه شاید'], ['ساده کن', 3, 'این را ساده‌تر'], ['روی جدول', 4, 'روی جدول'], ['باقی‌مانده', 5, 'و چهل درصدِ']],
+      pt: [[1, 'جدول صدتایی', 370, 140], [1, 'شصت نفر', 362, 300], [2, 'صد نفر صد نفر', 735, 190], [3, 'شصت صدم', 470, 380], [3, 'شصت تقسیم', 600, 290], [3, 'صد تقسیم', 600, 375], [4, 'پنج دستهٔ', 372, 300], [4, 'سه دسته‌اش', 30, 220], [4, 'پنج نفر پنج نفر', 690, 420], [5, 'چهل درصدِ', 355, 410], [5, 'صد درصد است', 690, 505]],
       ans: [[3, 'می‌شود سه پنجم', 660, 330, 24, 46]] },
     bar: { st: [['بشمار', 1, 'اول می‌شماریم'], ['اول صورت، دوم مخرج', 2, 'قانون نوشتن'], ['همهٔ جفت‌ها', 3, 'زرد به قرمز'], ['نسبت به کل', 7, 'این بار مقایسه'], ['جمع', 8, 'اگر این سه']],
       pt: [[1, 'سه مربع قرمز', 212, 118], [1, 'چهار مربع زرد', 380, 118], [1, 'سه مربع آبی', 548, 118], [1, 'روی هم ده', 490, 252], [2, 'قرمز به آبی', 350, 300], [3, 'زرد به قرمز', 690, 365], [4, 'آبی به زرد', 360, 430], [5, 'ترتیب دو مقدار', 712, 318], [7, 'همیشه ده', 470, 96], [7, 'زرد به کل', 420, 310], [8, 'می‌شود ده دهم', 600, 430]],
@@ -895,15 +936,15 @@ MATHFILM.anims(function (K) {
     turtle: { st: [['کسر بنویس', 1, 'الف: نسبت'], ['هفت تکه کن', 2, 'بِ: مسیر'], ['تقسیم بر 7', 3, 'چهارصد و نود تقسیم'], ['امتحان', 4, 'امتحان']],
       pt: [[1, 'در صورت', 350, 330], [1, 'زمان در مخرج', 350, 420], [2, 'هفت تکهٔ', 600, 150], [2, 'یک ساعت، یک‌هفتمِ', 420, 445], [3, 'هفت هفت‌تا', 725, 330], [3, 'هفت هفتادتا', 725, 395], [3, 'جواب هفتاد', 540, 318], [4, 'امتحان', 715, 505]],
       ans: [[4, 'در هر ساعت هفتاد', 470, 370, 32, 48]] },
-    flowers: { st: [['بشمار', 1, 'اول می‌شماریم'], ['اولی در صورت', 2, 'پرسش گفته'], ['گزینه', 3, 'پس گزینهٔ'], ['دام‌ها', 4, 'حواست']],
-      pt: [[1, 'گل‌های بنفش', 330, 140], [1, 'گل‌های قرمز', 590, 140], [2, 'بنفش‌ها در صورت', 312, 322], [2, 'قرمزها در مخرج', 312, 410], [3, 'گزینهٔ سه', 470, 440], [4, 'گزینهٔ یک', 735, 445], [4, 'شش هشتم', 600, 445], [4, 'ده هشتم', 330, 445]],
+    flowers: { st: [['بشمار', 1, 'اول می‌شماریم'], ['اولی در صورت', 2, 'پرسش گفته'], ['گزینه', 3, 'پس گزینهٔ'], ['دام: جابه‌جایی', 4, 'حواست'], ['دام: ساده کن', 5, 'گزینهٔ دو'], ['ربط ندارند', 6, 'در شکل']],
+      pt: [[1, 'گل‌های بنفش', 330, 140], [1, 'گل‌های قرمز', 590, 140], [2, 'بنفش‌ها در صورت', 312, 322], [2, 'قرمزها در مخرج', 312, 410], [3, 'گزینهٔ سه', 470, 440], [4, 'گزینهٔ یک', 735, 445], [4, 'جای صورت', 700, 250], [5, 'شش تقسیم', 645, 135], [5, 'هشت تقسیم', 575, 215], [5, 'همان دام', 600, 445], [6, 'ده هشتم', 330, 445]],
       ans: [[3, 'گزینهٔ سه', 410, 470, 52, 34]] },
     simplify: { st: [['عدد مشترک', 1, 'ساده کردن یعنی'], ['تقسیم کن', 2, 'هشت تقسیم بر هشت'], ['مقایسه', 6, 'حالا ببین']],
-      pt: [[1, 'هر دو را بر هفت', 712, 250], [2, 'هر دو بر هشت', 588, 250], [3, 'به پنج ختم', 462, 175], [4, 'هر دو بر بیست', 340, 250], [5, 'هر دو بر شش', 212, 250], [6, 'تناسب', 640, 452]],
+      pt: [[1, 'صورتش', 700, 230], [1, 'مخرجش هم', 625, 270], [2, 'هشت تقسیم بر هشت', 575, 230], [2, 'شانزده تقسیم', 500, 270], [3, 'چهل و پنج تقسیم', 455, 230], [3, 'پنجاه و پنج تقسیم', 370, 270], [4, 'بیست تقسیم', 325, 230], [4, 'چهل تقسیم', 250, 270], [5, 'هجده تقسیم', 200, 230], [5, 'دوازده تقسیم', 125, 270], [6, 'تناسب', 640, 462]],
       ans: [[6, 'یک دوم شدند', 535, 320, 26, 42, null, C.orange], [6, 'یک دوم شدند', 285, 320, 26, 42, null, C.orange]] },
     eq45: { st: [['ساده کن', 1, 'هر کدام را ساده'], ['با 4/5 مقایسه کن', 1, 'می‌شود چهار پنجم'], ['راه برعکس', 5, 'از آن طرف']],
-      pt: [[1, 'بر هفت', 718, 330], [2, 'بر هشت', 578, 330], [3, 'بر دوازده', 392, 330], [4, 'بر هشت', 250, 330], [5, 'در هفت ضرب', 600, 175], [5, 'در دوازده ضرب', 300, 185]],
-      ans: [[5, 'گزینهٔ یک و', 660, 265, 34, 40], [5, 'و گزینهٔ سه', 330, 265, 34, 40]] },
+      pt: [[1, 'بیست و هشت تقسیم', 700, 295], [1, 'سی و پنج تقسیم', 625, 330], [2, 'بیست و چهار تقسیم', 560, 295], [2, 'سی و دو تقسیم', 485, 330], [3, 'چهل و هشت تقسیم', 370, 295], [3, 'شصت تقسیم', 295, 330], [4, 'شانزده تقسیم', 230, 295], [4, 'بیست و چهار تقسیم', 155, 330], [5, 'در هفت ضرب', 600, 175], [5, 'در دوازده ضرب', 300, 185]],
+      ans: [[5, 'گزینهٔ یک و', 660, 245, 34, 40], [5, 'و گزینهٔ سه', 330, 245, 34, 40]] },
     seven5: { st: [['صورت چند برابر شد؟', 1, 'هفت در چند'], ['مخرج هم همان‌قدر', 2, 'برای اینکه'], ['مخرج چند برابر شد؟', 3, 'پنج در هفت'], ['امتحان', 4, 'امتحان']],
       pt: [[1, 'هفت در چند', 570, 150], [2, 'مخرج را هم', 570, 380], [3, 'پنج در هفت', 230, 380], [3, 'پس صورت را هم', 230, 150], [4, 'بر شش', 560, 410], [4, 'بر هفت', 210, 410]],
       ans: [[2, 'جواب: چهل و دو', 640, 260, 34, 52], [3, 'جواب: چهل و نه', 300, 260, 34, 52]] },
@@ -920,7 +961,7 @@ MATHFILM.anims(function (K) {
       pt: [[1, 'یکی سه خانه', 700, 135], [2, 'دو قسمت بیشتر', 320, 215], [2, 'هشت لیتر است', 400, 318], [3, 'هشت تقسیم', 650, 330], [3, 'در همهٔ خانه‌ها', 600, 135], [4, 'سه چهارتا', 600, 360], [4, 'پنج چهارتا', 600, 415], [5, 'بیست منهای', 700, 497], [5, 'دوازده بیستم', 245, 410]],
       ans: [[4, 'دوازده لیتر', 506, 385, 26, 22], [4, 'بیست لیتر', 506, 440, 26, 22]] },
     shelf: { st: [['کسر بنویس', 1, 'نسبت کتاب'], ['ساده کن', 2, 'کتاب‌ها را بیست'], ['مخرج را 100 کن', 3, 'برای درصد'], ['درصد بخوان', 4, 'پس بیست و پنج']],
-      pt: [[1, 'بیست هشتادم', 280, 320], [2, 'چهار دسته', 420, 262], [2, 'درست یک دسته', 610, 120], [2, 'بر بیست', 300, 470], [3, 'چهار در بیست و پنج', 440, 470], [3, 'پس یک را هم', 440, 296], [4, 'اگر قفسه صد', 712, 440]],
+      pt: [[1, 'بیست هشتادم', 280, 320], [2, 'چهار دسته', 420, 262], [2, 'درست یک دسته', 610, 120], [2, 'بیست تقسیم بر بیست', 300, 340], [2, 'هشتاد تقسیم', 300, 470], [3, 'چهار در بیست و پنج', 440, 470], [3, 'پس یک را هم', 440, 296], [4, 'اگر قفسه صد', 712, 440]],
       ans: [[4, 'بیست و پنج درصد', 640, 380, 40, 30, null, C.orange]] },
     solution: { st: [['5 قسمت مساوی', 1, 'ظرف را پنج'], ['یک قسمت چند لیتر؟', 2, 'هر قسمت چند'], ['سه قسمت آب', 3, 'شصت درصد، سه'], ['امتحان', 4, 'پانزده و ده']],
       pt: [[1, 'پنج قسمت مساوی', 352, 140], [1, 'صد تقسیم بر پنج', 690, 175], [2, 'بیست و پنج لیتر تقسیم', 670, 215], [3, 'سه قسمت آب', 362, 440], [3, 'سه پنج‌تا', 700, 360], [4, 'ده لیترِ دیگر', 362, 190], [4, 'پانزده و ده', 690, 465]],

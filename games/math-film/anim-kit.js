@@ -99,13 +99,13 @@
     c.chars = chars; c.__w = W; return c;
   }
   /* کمان پیکان‌دار با برچسب (مثل ×۱۰) — set(a) آن را می‌کشد */
-  function arc(sv, p, x1, x2, y, up, label, col) {
+  function arc(sv, p, x1, x2, y, up, label, col, lsz) {
     var c = g(p), h = Math.max(26, Math.abs(x2 - x1) * .38) * (up ? -1 : 1), mx = (x1 + x2) / 2;
     var d = 'M' + x1 + ' ' + y + ' Q' + mx + ' ' + (y + h * 1.6) + ' ' + x2 + ' ' + y;
     var path = S(c, 'path', { d: d, fill: 'none', stroke: col || C.orange, 'stroke-width': 4, 'stroke-linecap': 'round' });
     var len = Math.abs(x2 - x1) * 1.35 + 40; path.setAttribute('stroke-dasharray', len); path.setAttribute('stroke-dashoffset', len);
     var hd = S(c, 'path', { d: 'M-9 -7 L3 0 L-9 7 Z', fill: col || C.orange });
-    var lb = label ? chip(sv, c, label, { size: 20, bg: col || C.orange, fill: '#fff', ltr: true, shadow: false }) : null;
+    var lb = label ? chip(sv, c, label, { size: lsz || 20, bg: col || C.orange, fill: '#fff', ltr: true, shadow: false }) : null;
     return { g: c, lb: lb, set: function (a) {
       path.setAttribute('stroke-dashoffset', (len * (1 - a)).toFixed(1));
       var ang = Math.atan2(y - (y + h * 1.6), x2 - mx) * 180 / Math.PI;
@@ -435,7 +435,8 @@
   }
 
   /* ───── زنجیرهٔ کسرهای مساوی: کمان ×k یا ÷k بالای صورت و زیر مخرج کشیده می‌شود و عدد تازه روی کمان می‌پرد و می‌شمارد ─────
-     o = {x:[…], y, size, items:[[صورت, مخرج], …], ops:[null, '÷ 2', …], hl: شمارهٔ کسر پررنگ} */
+     o = {x:[…], y, size, items:[[صورت, مخرج], …], ops:[null, '÷ 2', …], hl: شمارهٔ کسر پررنگ,
+        keep: حساب روی کمان بماند («۱۸ ÷ ۶ = ۳») ، ls: اندازهٔ برچسب کمان} */
   function fchain(sv, p, o) {
     var fs = o.size || 34, y = o.y, xs = o.x, c = g(p), F = [], yN = y - fs * .62, yD = y + fs * .66;
     o.items.forEach(function (it, k) {
@@ -447,12 +448,12 @@
       var l = S(c, 'line', { y1: y, y2: y, stroke: col, 'stroke-width': Math.max(3, fs / 10), 'stroke-linecap': 'round' });
       var eq = k ? T(c, (xs[k - 1] + xs[k]) / 2 + (o.eqd || 0), y, '=', { size: fs * .9, ltr: true, w: 900, fill: '#868e96', raw: true }) : null;
       var ocol = (o.ops[k] || '').charAt(0) === '÷' ? C.blue : C.orange;
-      var aT = k && o.ops[k] ? K.arc(sv, c, xs[k - 1] + 8, xs[k] - 8, y - fs * 1.32, true, o.ops[k], ocol) : null;
-      var aB = k && o.ops[k] ? K.arc(sv, c, xs[k - 1] + 8, xs[k] - 8, y + fs * 1.38, false, o.ops[k], ocol) : null;
+      var aT = k && o.ops[k] ? K.arc(sv, c, xs[k - 1] + 8, xs[k] - 8, y - fs * 1.32, true, o.ops[k], ocol, o.ls) : null;
+      var aB = k && o.ops[k] ? K.arc(sv, c, xs[k - 1] + 8, xs[k] - 8, y + fs * 1.38, false, o.ops[k], ocol, o.ls) : null;
       var n = T(c, xs[k], yN, '', { size: fs, ltr: true, w: 900, fill: col }), d = T(c, xs[k], yD, '', { size: fs, ltr: true, w: 900, fill: col });
       F.push({ n: n, d: d, l: l, w: w, eq: eq, aT: aT, aB: aB, v: it, x: xs[k], col: col, gN: gN, gD: gD, opS: o.ops[k] });
     });
-    function calc(ar, a, v0, opS, v1) { if (!ar || !ar.lb) return; var s2 = a > .3 && a < .995 ? v0 + ' ' + opS + ' = ' + v1 : opS; if (ar.lb.__c !== s2) { ar.lb.__c = s2; ar.lb.set(s2); } }
+    function calc(ar, a, v0, opS, v1) { if (!ar || !ar.lb) return; var s2 = a > .3 && (o.keep || a < .995) ? v0 + ' ' + opS + ' = ' + v1 : opS; if (ar.lb.__c !== s2) { ar.lb.__c = s2; ar.lb.set(s2); } }
     function line(f, a) { var h = f.w / 2 * eio(a); f.l.setAttribute('x1', (f.x - h).toFixed(1)); f.l.setAttribute('x2', (f.x + h).toFixed(1)); op(f.l, a > 0 ? 1 : 0); }
     function hop(el, a, x1, y1, x2, y2, v0, v1, dir, col) {
       if (a <= 0) { op(el, 0); return; }
