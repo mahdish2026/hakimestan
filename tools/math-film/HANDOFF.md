@@ -34,6 +34,7 @@ git checkout FETCH_HEAD -- games/math-film/taqaron games/math-film-taqaron.html 
 
 ### ج) بازسازی فیلم‌های سبک قدیم به سبک تازه (به ترتیب کتاب)
 markazi ← zavieh ← chandzeli ← morur4 ← ashari ← jamashari ← tafriq
+- 🟡 **markazi** (در جریان، شاخهٔ `arena/9ee4fd7b-hakimestan`): گفتار تازه (`scripts/markazi_script.py`، ۱۴ صحنه، ۷۹ جمله، ۱۷:۳۷ دقیقه، voice-18، ضبط و بریده شده)؛ `markazi/anim.js` با ۱۴ پویانمایی (کاغذ شفاف که روی شکل کشیده و دور «آ» نیم دور می‌چرخد، خط‌کش شماره‌دار که از نوک تا آ و از آ تا تصویر را ۵ خانه نشان می‌دهد، شمردن خانه‌ها، رنگ‌آمیزی خانه‌به‌خانه با خط از روی مرکز، تا کردن و نیم دور چرخنده‌ها)؛ همهٔ صحنه‌ها با صدای واقعی بازبینی شد، WARN 0؛ sw ← `hakim-v1.5.294`. **مانده:** تصویر a01 و a06 دوباره (کودک بی‌حجاب در پس‌زمینه)، و a10–a12 تازه — فهرست در `art/markazi-pending.md`؛ بعد `restage.py markazi`، بازبینی s01/s06/s10–s12، CI، PR.
 
 ### د) درس‌های تازه
 مرور فصل ۵ (ص ۱۵۳ به بعد) و ادامهٔ کتاب.
@@ -46,6 +47,8 @@ markazi ← zavieh ← chandzeli ← morur4 ← ashari ← jamashari ← tafriq
 - `tools/math-film/_work/`، `__pycache__` و `node_modules` هرگز کامیت نشوند. `.drive-export/` و `/tmp` ماندگار نیستند.
 - صدا: `generate_speech` حداکثر ۱۰ بار در هر نوبت؛ متن دقیقاً از `.drive-export/math-film/<film>/bN.txt`؛ تبدیل: `ffmpeg -i bN.flac -ar 24000 -ac 1 raw/bN.wav`.
 - عکس: حداکثر ۱۰ در هر نوبت؛ ذخیره با `ImageOps.fit(im,(960,536))`، کیفیت ۸۰.
+- بازبینی با puppeteer: کلید `hakimestan_student_name` را با `evaluateOnNewDocument` در localStorage بگذار تا پنجرهٔ «اسمت چیه؟» (با پس‌زمینهٔ تار، بسیار کُند) جلوی صحنه را نگیرد؛ هر عکس در این sandbox ۸ تا ۲۰ ثانیه طول می‌کشد، پس هر صحنه را در یک اجرای جدا و با `protocolTimeout` بزرگ بگیر.
+- در anim.js هرگز `a(), X = …` ننویس (X سراسری می‌شود و با `TB` و … قاطی می‌شود)؛ و عنصری را که باید روی پس‌زمینه دیده شود، بعد از پس‌زمینه بساز (ترتیب SVG).
 - متن پویانمایی: ایموجی، «←» و «□» خراب نمایش داده می‌شوند؛ ممیز «٫»؛ «=» اول جملهٔ فارسی جابه‌جا می‌شود.
 - CI محلی: فقط تست‌های فهرست `.github/workflows/site-quality.yml` (۵۶ تا).
 - `sw.js` و فایل‌های پرتغییر هنگام merge تعارض می‌دهند ← دوباره اعمال کن (VERSION + ۱).
