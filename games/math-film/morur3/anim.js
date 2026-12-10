@@ -890,7 +890,7 @@ MATHFILM.anims(function (K) {
     var FA = fchain(sv, lay, { x: [600, 510], y: 236, size: 20, items: [[4, 6], [2, 3]], ops: [null, '÷ 2'], hl: 1 }), FB = fchain(sv, lay, { x: [160, 250], y: 236, size: 20, items: [[8, 12], [2, 3]], ops: [null, '÷ 4'], hl: 1 });
     var sg = g(lay); S(sg, 'circle', { r: 18, fill: C.green }); T(sg, 0, 1, '=', { size: 24, ltr: true, raw: true, w: 900, fill: '#fff' });
     var t2 = lab(sv, lay, 'تناسب', { size: 15, bg: C.orange, fill: '#fff' });
-    var F3 = fchain(sv, lay, { x: [120, 220, 320], y: 378, size: 20, items: [[20, 80], [1, 4], [25, 100]], ops: [null, '÷ 20', '× 25'], hl: 2 });
+    var F3 = fchain(sv, lay, { x: [100, 225, 350], y: 378, size: 20, items: [[20, 80], [1, 4], [25, 100]], ops: [null, '÷ 20', '× 25'], hl: 2 });
     var p25 = flyChip(sv, lay, '25%', { size: 24 }), t3 = lab(sv, lay, 'درصد یعنی چند از صد', { size: 16, bg: '#fff', fill: C.violet, stroke: C.violet });
     var bye = K.card(sv, sv, 520, 64, { fill: C.teal, stroke: '#e0b04a', sw: 4 }); T(bye, 0, 2, 'خسته نباشی! آموزگارت، مهدی شریفیان', { size: 26, fill: '#fff', w: 900, raw: true });
     var bs = K.burst(sv, 22);
@@ -901,10 +901,10 @@ MATHFILM.anims(function (K) {
       F1.show(P(1, .05, 1), P(1, .08, 1)); var a1 = P(1, f.c1, 2.2); F1.step(1, a1, a1); pop(t1, 470, 84, P(1, f.c1 + .1, .6));
       FA.show(P(2, .05, 1), P(2, .08, 1)); FB.show(P(2, .08, 1), P(2, .1, 1));
       var a2 = P(2, f.c2, 2.2); FA.step(1, a2, a2); FB.step(1, a2, a2); pop(sg, 380, 236, P(2, f.c2 + .2, .6)); pop(t2, 380, 196, P(2, .3, .6));
-      F3.show(P(3, .05, 1), P(3, .08, 1)); F3.step(1, P(3, f.c3 - .2, 1.8), P(3, f.c3 - .2, 1.8)); F3.step(2, P(3, f.c3, 1.8), P(3, f.c3 + .03, 1.8));
-      p25.set(P(3, f.c3 + .25, 1), 320, F3.yN, 430, 378, 40); pop(t3, 590, 378, P(3, .1, .6));
+      F3.show(P(3, .05, 1), P(3, .08, 1)); F3.step(1, P(3, .3, 1.6), P(3, .3, 1.6)); F3.step(2, P(3, f.c3, 1.8), P(3, f.c3 + .03, 1.8));
+      p25.set(P(3, f.c3 + .25, 1), 350, F3.yN, 450, 378, 40); pop(t3, 590, 378, P(3, .1, .6));
       /* کمان‌های هر ردیف بعد از کارشان کم‌رنگ می‌شوند تا به ردیف بعدی نخورند */
-      arcs(F1, 1, 1 - P(2, 0, .6)); arcs(FA, 1, 1 - P(3, 0, .6)); arcs(FB, 1, 1 - P(3, 0, .6)); arcs(F3, 1, 1 - P(4, 0, .6)); arcs(F3, 2, 1 - P(4, 0, .6));
+      arcs(F1, 1, 1 - P(2, 0, .6)); arcs(FA, 1, 1 - P(3, 0, .6)); arcs(FB, 1, 1 - P(3, 0, .6)); arcs(F3, 1, (1 - P(3, f.c3 - .06, .4)) * (1 - P(4, 0, .6))); arcs(F3, 2, 1 - P(4, 0, .6));
       pop(bye, 380, 488, P(4, 0, .7));
       bs.set(380, 488, x.cues[4] == null ? 0 : cl((t - x.cues[4] - .2) / 1.6));
     };

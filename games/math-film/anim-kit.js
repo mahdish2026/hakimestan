@@ -329,7 +329,7 @@
       at(dotR.el, dotR.x, -(1 - open) * 60, 1); op(dotR.el, a4 > 0 ? 1 : 0);
       R.ch.forEach(function (k) { if (!k.dot) k.el.setAttribute('fill', a4 > .5 ? C.pink : C.ink); });
       /* حاصلِ بی‌ممیز رقم‌به‌رقم از راست نوشته می‌شود (مثل ضرب روی کاغذ) */
-      var ndg = digitsR.length; digitsR.forEach(function (k, i) { var q = cl(a2 * (ndg + 1) - (ndg - i)); op(k.el, q); });
+      var ndg = digitsR.length; digitsR.forEach(function (k, i) { var q = cl(a2 * (ndg + 1) - (ndg - i)); if (k === R.ch[0] && R.ch[1] && R.ch[1].dot && k.el.textContent === '۰') q *= cl(a4 * 2); op(k.el, q); });
       op(r2, cl(a2 * 3) * (1 - cl(a4 * 2))); op(r2b, cl(a4 * 2 - 1));
       /* ③ شمردن رقم‌های اعشاری از راست */
       var nd = digitsR.length;
