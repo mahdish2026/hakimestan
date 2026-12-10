@@ -214,7 +214,7 @@ MATHFILM.anims(function (K) {
     for (c = 0; c < nc; c++) { R.push(nl(p, '', GRN, fs + 2)); Cy.push(nl(p, '1', ORA, 16)); }
     var BS = [], BL = [];   /* خط‌های قرض (روی رقم بالا و روی برچسب اول) و برچسب‌های کوچک */
     for (var q = 0; q < o.cols.length; q++) { BS.push([ln(p, RED, 3), ln(p, RED, 2.5)]); BL.push([nl(p, '', ORA, o.bs || 17), nl(p, '', PNK, o.bs || 17)]); }
-    var rows = o.rows.map(function (s) { return digs(s, nc, o.dot); }), res = digs(o.res || '', nc, o.dot);
+    var dP = o.dot == null ? nc - 1 : o.dot, rows = o.rows.map(function (s) { return digs(s, nc, dP); }), res = digs(o.res || '', nc, dP);
     var yB = function () { return tb.Y(n - 1) + rh / 2 + 2; };
     var me = { tb: tb, n: n, nc: nc, rows: rows, res: res, D: D, R: R, Cy: Cy,
       cyX: function (c) { return tb.X(c) + o.cw / 2 - 12; }, cyY: function () { return tb.Y(0) - rh / 2 + 10; },
@@ -663,7 +663,7 @@ MATHFILM.anims(function (K) {
     var B = beads(L, { x: 130, y: 160 });
     var leg = pc(sv, L, 'هر مهره = ۰٫۰۰۱', PNK, '#fff', 16);
     var c1 = eqc(sv, L, '0.847 = 847 × 0.001', BLUE, 20), c2 = eqc(sv, L, '0.382 = 382 × 0.001', ORA, 20), same = pc(sv, L, 'هر دو از یک جنس: یک‌هزارم', GRN, '#fff', 17);
-    var CA = colSub(sv, L, { x: 470, y: 120, cw: 72, hh: 32, rh: 48, cols: ['صدگان', 'دهگان', 'یکان'], dot: null, rows: ['847', '382'], res: '465', fs: 30, rcol: [BLUE, ORA], hs: 15, bs: 18, bx: 13 });
+    var CA = colSub(sv, L, { x: 500, y: 120, cw: 72, hh: 32, rh: 48, cols: ['صدگان', 'دهگان', 'یکان'], dot: null, rows: ['847', '382'], res: '465', fs: 30, rcol: [BLUE, ORA], hs: 15, bs: 18, bx: 13 });
     var tk1 = tokE(sv, L, '+10');
     var cs = [eqc(sv, L, '7 − 2 = 5', PNK, 20), pc(sv, L, '۴ کم آورد!', RED, '#fff', 18), eqc(sv, L, '14 − 8 = 6', BLUE, 20), eqc(sv, L, '7 − 3 = 4', '#b08900', 20)];
     var brk = pc(sv, L, 'یک صدتایی = ده تا ده‌تایی', '#b08900', '#fff', 17), r465 = eqc(sv, L, '847 − 382 = 465', GRN, 22);
@@ -688,7 +688,7 @@ MATHFILM.anims(function (K) {
       chipAt(brk, 300, 400, p(4, 'یک صدتایی', .5) * (1 - p(5, 0, .5)));
       chipAt(cs[2], 300, 400, p(5, 0, .5) * (1 - p(6, 0, .5))); chipAt(cs[3], 300, 400, p(6, 0, .5) * (1 - p(6, 'پس حاصل', .5)));
       chipAt(r465, 300, 400, p(6, 'پس حاصل', .6) * (1 - p(8, 0, .5)));
-      chipAt(conv, 560, 440, p(7, 'یعنی صفر', .6) * o7);
+      chipAt(conv, 560, 400, p(7, 'یعنی صفر', .6) * o7);
       chipAt(chk, 300, 400, p(8, 0, .6)); pop(tk, 440, 400, p(8, 'درست است', .5));
       thk(x, sh, 640, 260);
       bAt(bs, CA.X(1), CA.Y(2), t, x, 6, W(6, 'چهار. پس'));
@@ -708,7 +708,7 @@ MATHFILM.anims(function (K) {
     var u1 = pc(sv, L, '۸۲۰ تا هزارم', BLUE, '#fff', 17), u2 = pc(sv, L, '۴۵۶ تا هزارم', ORA, '#fff', 17), big = pc(sv, L, '۰٫۸۲ بزرگ‌تر است', GRN, '#fff', 18);
     /* ۴ تا ۶ */
     var B = beads(L, { x: 130, y: 160 });
-    var CA = colSub(sv, L, { x: 470, y: 120, cw: 72, hh: 32, rh: 48, cols: ['صدگان', 'دهگان', 'یکان'], dot: null, rows: ['820', '456'], res: '364', fs: 30, rcol: [BLUE, ORA], hs: 15, bs: 18, bx: 13 });
+    var CA = colSub(sv, L, { x: 500, y: 120, cw: 72, hh: 32, rh: 48, cols: ['صدگان', 'دهگان', 'یکان'], dot: null, rows: ['820', '456'], res: '364', fs: 30, rcol: [BLUE, ORA], hs: 15, bs: 18, bx: 13 });
     var tk1 = tokE(sv, L, '+10'), tk2 = tokE(sv, L, '+10');
     var cs = [eqc(sv, L, '10 − 6 = 4', PNK, 20), eqc(sv, L, '11 − 5 = 6', BLUE, 20), eqc(sv, L, '7 − 4 = 3', '#b08900', 20)];
     var r364 = eqc(sv, L, '820 − 456 = 364 → 0.364', GRN, 21), chk = eqc(sv, L, '364 + 456 = 820', GRN, 21), tk = tick(L, .7);

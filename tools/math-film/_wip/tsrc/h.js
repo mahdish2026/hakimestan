@@ -214,7 +214,7 @@ MATHFILM.anims(function (K) {
     for (c = 0; c < nc; c++) { R.push(nl(p, '', GRN, fs + 2)); Cy.push(nl(p, '1', ORA, 16)); }
     var BS = [], BL = [];   /* خط‌های قرض (روی رقم بالا و روی برچسب اول) و برچسب‌های کوچک */
     for (var q = 0; q < o.cols.length; q++) { BS.push([ln(p, RED, 3), ln(p, RED, 2.5)]); BL.push([nl(p, '', ORA, o.bs || 17), nl(p, '', PNK, o.bs || 17)]); }
-    var rows = o.rows.map(function (s) { return digs(s, nc, o.dot); }), res = digs(o.res || '', nc, o.dot);
+    var dP = o.dot == null ? nc - 1 : o.dot, rows = o.rows.map(function (s) { return digs(s, nc, dP); }), res = digs(o.res || '', nc, dP);
     var yB = function () { return tb.Y(n - 1) + rh / 2 + 2; };
     var me = { tb: tb, n: n, nc: nc, rows: rows, res: res, D: D, R: R, Cy: Cy,
       cyX: function (c) { return tb.X(c) + o.cw / 2 - 12; }, cyY: function () { return tb.Y(0) - rh / 2 + 10; },
