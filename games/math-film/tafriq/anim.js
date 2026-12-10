@@ -1264,7 +1264,7 @@ MATHFILM.anims(function (K) {
       hlMax(D, dS.map(function (q, k) { var nx = dS[k + 1]; return [q[0], p(7, q[2], .4) * (1 - (nx ? p(7, nx[2], .4) : p(7, 'اختلاف: یک', .4)))]; }));
       dS.forEach(function (q) { D.out(q[0], p(7, q[1], .6)); }); if (p(7, 'پنج، صفر', .6) > 0) fillc(D.R[0], '#adb5bd');
       chipAt(dif, 380, 420, p(7, 'اختلاف: یک', .6));
-      chipAt(chk, 320, 470, p(8, 0, .6)); pop(tk, 500, 470, p(8, 'درست است', .5)); chipAt(ans, 380, 420, p(8, 'پس گروه امید', .6) * 0);
+      var kA = 1 - p(8, 'پس گروه امید', .4); chipAt(chk, 320, 470, p(8, 0, .6) * kA); pop(tk, 500, 470, p(8, 'درست است', .5) * kA); chipAt(ans, 380, 470, p(8, 'پس گروه امید', .6, .04));
       thk(x, sh, 640, 250);
       bAt(bs, D.X(1), D.Y(2), t, x, 7, W(7, 'اختلاف: یک'));
     };
