@@ -662,3 +662,301 @@ MATHFILM.anims(function (K) {
       bAt(bs, 195, 503, t, x, 8, W(8, 'سی و یک'));
     };
   };
+
+  /* لبه‌های شمرده‌شده: {a:[P1,P2], t برچسب، i، n، d، c} ← نوار پررنگ روی لبه و عدد بیرونِ شکل */
+  function edges(L, list, col, C0) {
+    var E = list.map(function (q) { return { s: sgm(L, q.c || col, 8), t: q.t ? nl(L, q.t, q.c || col, 17) : null, q: q }; });
+    return function (p, fd) {
+      var f = fd == null ? 1 : fd;
+      E.forEach(function (e) { var q = e.q, a = p(q.i, q.n, .6, q.d || 0) * f; e.s.set(a, q.a[0], q.a[1], a > 0 ? .55 * f : 0);
+        if (e.t) { var m = mid(q.a[0], q.a[1]), dx = m[0] - C0[0], dy = m[1] - C0[1], Ln = Math.hypot(dx, dy) || 1; put(e.t, m[0] + dx / Ln * 15, m[1] + dy / Ln * 15 + 6, a); } });
+    };
+  }
+  function tileD(par, pts, fill) { return S(par, 'path', { d: pathL(pts, true), fill: fill, stroke: '#1c7ed6', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }); }
+
+  /* ───────── ص۱۶۳ تمرین ۱: کاشی‌های امین، ایمان و نیما (مساحت برابر، محیط با شمردن لبه‌های بیرونی) ───────── */
+  A.tiles = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['ضلع مربع: ۲', 0, W(0, 'ضلع مربع')], ['قاعدهٔ کوچک: ۲', 0, W(0, 'قاعدهٔ کوچک')], ['الف) مساحت', 0, W(0, 'الف')], ['ب) محیط', 0, W(0, 'ب:')]], gap: 175, cs: 19 }), L = Q.layer;
+    var r3 = Math.sqrt(3), s = 26;
+    function UFn(o) { return function (u, v) { return [o[0] + u * s, o[1] - v * s]; }; }
+    var PX = [615, 390, 165], BG = ['#f4f1c1', '#ffdde3', '#e5e0f5'], NMS = ['امین', 'ایمان', 'نیما'];
+    var pan = g(L); PX.forEach(function (xx, k) { K.rr(pan, xx - 106, 112, 212, 168, 14, BG[k]); T(pan, xx, 130, NMS[k], { size: 18, w: 900, fill: PNK }); });
+    var UA = UFn([615, 192]), UI = UFn([390, 200]), UN = UFn([176, 236]);
+    var AM = { sqL: [UA(-2, 0), UA(-1, -r3), UA(-1 - r3, -r3 - 1), UA(-2 - r3, -1)], sqR: [UA(2, 0), UA(1, -r3), UA(1 + r3, -r3 - 1), UA(2 + r3, -1)], tz: [UA(-2, 0), UA(2, 0), UA(1, -r3), UA(-1, -r3)] };
+    var IM = { s1: [UI(-2, 0), UI(0, 0), UI(0, 2), UI(-2, 2)], s2: [UI(0, 0), UI(2, 0), UI(2, 2), UI(0, 2)], tz: [UI(-2, 0), UI(2, 0), UI(1, -r3), UI(-1, -r3)] };
+    var NI = { s1: [UN(-4, 0), UN(-2, 0), UN(-2, 2), UN(-4, 2)], s2: [UN(-2, 0), UN(0, 0), UN(0, 2), UN(-2, 2)], tz: [UN(0, 0), UN(2 * r3, 2), UN(r3, 3), UN(0, 2)] };
+    var TL3 = [[AM.sqL, AM.sqR, AM.tz], [IM.s1, IM.s2, IM.tz], [NI.s1, NI.s2, NI.tz]];
+    TL3.forEach(function (row) { row.forEach(function (q, j) { tileD(L, q, j < 2 ? '#d0ebff' : '#e5dbff'); }); });
+    var hl = TL3.map(function (row) { return row.map(function () { return halo(L, GOLD, 7); }); });
+    var CEN = [cen(AM.tz.concat(AM.sqL, AM.sqR)), cen(IM.tz.concat(IM.s1, IM.s2)), cen(NI.tz.concat(NI.s1, NI.s2))];
+    var OUT = [[AM.tz[1], AM.tz[0], AM.sqL[3], AM.sqL[2], AM.sqL[1], AM.tz[2], AM.sqR[2], AM.sqR[3]], [IM.s1[3], IM.s2[2], IM.s2[1], IM.tz[2], IM.tz[3], IM.s1[0]], [NI.s1[0], NI.s2[1], NI.tz[1], NI.tz[2], NI.tz[3], NI.s1[3]]];
+    var op3 = OUT.map(function () { return poly(L, TEAL, 'none', 5); });
+    var SHR = [[[AM.tz[0], AM.tz[3]], [AM.tz[1], AM.tz[2]]], [[IM.s1[1], IM.s1[2]], [IM.tz[0], IM.tz[1]]], [[NI.s1[1], NI.s1[2]], [NI.s2[1], NI.s2[2]]]];
+    var shr = SHR.map(function (r) { return r.map(function () { return sgm(L, RED, 5, '6 5'); }); });
+    var la = [nl(L, '2', BLUE, 17), nl(L, '2', ORA, 17), nl(L, '2', ORA, 17)], hLeg = halo(L, ORA, 8), hBase = halo(L, ORA, 8);
+    var eA = edges(L, [{ a: [AM.sqL[1], AM.sqL[2]], t: '2', i: 4, n: 'سه ضلع' }, { a: [AM.sqL[2], AM.sqL[3]], t: '2', i: 4, n: 'سه ضلع', d: .03 }, { a: [AM.sqL[3], AM.sqL[0]], t: '2', i: 4, n: 'سه ضلع', d: .06 },
+      { a: [AM.sqR[0], AM.sqR[3]], t: '2', i: 4, n: 'دو مربع' }, { a: [AM.sqR[3], AM.sqR[2]], t: '2', i: 4, n: 'دو مربع', d: .02 }, { a: [AM.sqR[2], AM.sqR[1]], t: '2', i: 4, n: 'دو مربع', d: .04 },
+      { a: [AM.tz[0], AM.tz[1]], t: '4', i: 4, n: 'چهار و دو', c: PUR }, { a: [AM.tz[2], AM.tz[3]], t: '2', i: 4, n: 'چهار و دو', d: .03, c: PUR }], GRN, CEN[0]);
+    var eI = edges(L, [{ a: [IM.s1[3], IM.s1[2]], t: '2', i: 5, n: 'بالای دو مربع' }, { a: [IM.s2[3], IM.s2[2]], t: '2', i: 5, n: 'بالای دو مربع', d: .03 },
+      { a: [IM.s1[0], IM.s1[3]], t: '2', i: 5, n: 'کنارهٔ مربع‌ها' }, { a: [IM.s2[1], IM.s2[2]], t: '2', i: 5, n: 'کنارهٔ مربع‌ها', d: .03 },
+      { a: [IM.tz[0], IM.tz[3]], t: '2', i: 5, n: 'ساق‌های ذوزنقه', c: PUR }, { a: [IM.tz[1], IM.tz[2]], t: '2', i: 5, n: 'ساق‌های ذوزنقه', d: .03, c: PUR }, { a: [IM.tz[2], IM.tz[3]], t: '2', i: 5, n: 'قاعدهٔ کوچک', c: PUR }], GRN, CEN[1]);
+    var eN = edges(L, [{ a: [NI.s1[0], NI.s2[1]], t: '4', i: 6, n: 'یک مستطیل' }, { a: [NI.s1[0], NI.s1[3]], t: '2', i: 6, n: 'یک مستطیل', d: .02 }, { a: [NI.s1[3], NI.s2[2]], t: '4', i: 6, n: 'یک مستطیل', d: .04 },
+      { a: [NI.tz[0], NI.tz[1]], t: '4', i: 6, n: 'قاعدهٔ بزرگ چهار', c: PUR }, { a: [NI.tz[3], NI.tz[2]], t: '2', i: 6, n: 'قاعدهٔ کوچک دو', c: PUR }, { a: [NI.tz[2], NI.tz[1]], t: '2', i: 6, n: 'ساق دیگر', c: PUR }], GRN, CEN[2]);
+    var nRE = sgm(L, GRN, 8), xR = cross(L, .55), hP = S(L, 'rect', { x: 284, y: 112, width: 212, height: 168, rx: 14, fill: 'none', stroke: GOLD, 'stroke-width': 7, opacity: 0 });
+    var CA = CS(sv, L, [{ t: 'دو مربع + یک ذوزنقه', i: 1, n: 'همان سه کاشی', x: 615, y: 300, c: INK, r: 1, o: 2, z: 15 }, { t: 'دو مربع + یک ذوزنقه', i: 1, n: 'همان سه کاشی', x: 390, y: 300, c: INK, r: 1, o: 2, z: 15, d: .02 }, { t: 'دو مربع + یک ذوزنقه', i: 1, n: 'همان سه کاشی', x: 165, y: 300, c: INK, r: 1, o: 2, z: 15, d: .04 },
+      { t: 'مساحت همهٔ شکل‌ها برابر است', i: 1, n: 'مساحت همهٔ', x: 390, y: 492, c: GRN, r: 1, bg: '#ebfbee', o: 7 },
+      { t: '2 + 2 = 4', i: 2, n: 'دو به اضافهٔ دو', x: 390, y: 312, c: ORA },
+      { t: '3 × 2 = 6', i: 4, n: 'سه ضرب', x: 615, y: 312, c: GRN }, { t: '2 × 6 = 12', i: 4, n: 'دو مربع', x: 615, y: 354, c: GRN }, { t: '4 + 2 = 6', i: 4, n: 'چهار و دو', x: 615, y: 396, c: PUR }, { t: '12 + 6 = 18', i: 4, n: 'دوازده به اضافهٔ', x: 615, y: 442, c: INK, z: 21 },
+      { t: '7 × 2 = 14', i: 5, n: 'هفت تا دو', x: 390, y: 442, c: INK, z: 21 },
+      { t: '4 + 2 + 4 + 2 = 12', i: 6, n: 'محیط دوازده', x: 165, y: 312, c: GRN }, { t: '12 − 2 = 10', i: 6, n: 'زیر ساق', x: 165, y: 354, c: RED }, { t: '4 + 2 + 2 = 8', i: 6, n: 'دو: هشت', x: 165, y: 396, c: PUR }, { t: '10 + 8 = 18', i: 6, n: 'ده به اضافهٔ', x: 165, y: 442, c: INK, z: 21 },
+      { t: 'چسبیدگی بیشتر، محیط کمتر', i: 7, n: 'چرا', x: 390, y: 378, c: TEAL, r: 1, bg: '#e6fcf5', z: 15 },
+      { t: 'کمترین محیط: ایمان، ۱۴ سانتی‌متر', i: 7, n: 'از همه کمتر', x: 390, y: 492, c: PNK, r: 1, bg: '#fff0f6', z: 19 }]);
+    var thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x);
+      TL3.forEach(function (row, k) { row.forEach(function (q, j) { haloSet(hl[k][j], pathL(q, true), glow(p(1, 'همان سه کاشی', 1.2, j * .05))); }); });
+      put(la[0], (AM.sqL[2][0] + AM.sqL[3][0]) / 2 - 12, (AM.sqL[2][1] + AM.sqL[3][1]) / 2 + 2, p(2, 'ضلع مربع دو', .5));
+      haloSet(hLeg, 'M' + f2(AM.tz[0]) + ' L' + f2(AM.tz[3]) + ' M' + f2(AM.tz[1]) + ' L' + f2(AM.tz[2]), glow(p(2, 'هر ساق هم دو', 1.6)));
+      haloSet(hBase, 'M' + f2(IM.tz[0]) + ' L' + f2(IM.tz[1]), glow(p(2, 'قاعدهٔ بزرگ', 1.8)));
+      put(la[1], 362, 222, p(2, 'دو به اضافهٔ دو', .5)); put(la[2], 418, 222, p(2, 'دو به اضافهٔ دو', .5, .02));
+      var oS = 1 - p(4, 0, .6);
+      SHR.forEach(function (r, k) { r.forEach(function (q, j) { var a = p(3, 'روی هم گذاشته‌اند', .6, j * .02) * oS + glow(p(7, 'روی ضلع‌های بیشتری', 1.8)) * (k === 1 ? 1 : .5); shr[k][j].set(a > 0 ? 1 : 0, q[0], q[1], cl(a)); }); });
+      op3.forEach(function (e, k) { e.set(p(3, 'لبه‌های بیرونی', 1.4, k * .03) * (oS > 0 ? 1 : 0), OUT[k], null, oS); });
+      eA(p); eI(p); eN(p, 1);
+      var aRe = p(6, 'یک مستطیل', .6, .06), oRe = 1 - p(6, 'زیر ساق', .8); nRE.set(aRe, NI.s2[1], NI.s2[2], aRe > 0 ? .55 * (.3 + .7 * oRe) : 0);
+      pop(xR, NI.s2[1][0] + 14, (NI.s2[1][1] + NI.s2[2][1]) / 2, p(6, 'زیر ساق', .5));
+      op(hP, p(7, 0, .6) * (.6 + .4 * Math.sin(x.clk * 4)));
+      CA.draw(p); thk(x, shw, 640, 330);
+      bAt(bs, 390, 492, t, x, 7, W(7, 'از همه کمتر'));
+    };
+  };
+
+  /* ───────── ص۱۶۴ تمرین ۲: قطر دیگر (برعکس رفتن: ×۲ بعد ÷۵) ───────── */
+  A.diag = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['مساحت: ۱۵', 0, W(0, 'پانزده')], ['یک قطر: ۵', 0, W(0, 'پنج سانتی‌متر')]], gap: 220, cs: 22 }), L = Q.layer, kit = rk(L, 40, 7);
+    var O = [250, 270], R = rhom(O, 100, 120), pr = poly(L, PUR, LPUR, 4), dh = sgm(L, BLUE, 3.5), dvq = sgm(L, '#adb5bd', 3, '6 6'), dv = rseg(L, RED, 3.5, '8 5');
+    var l5 = nl(L, '5', BLUE, 22), lq = nl(L, '؟', RED, 26), l6 = nl(L, '6', RED, 24), cA = pc(sv, L, 'مساحت = ۱۵', PUR, '#f3f0ff', 17);
+    var back = S(L, 'path', { d: 'M668 200 C712 208 712 242 668 250', fill: 'none', stroke: ORA, 'stroke-width': 4, 'stroke-linecap': 'round' }), bh = S(L, 'path', { d: 'M0 0 L13 -7 L13 7 Z', fill: ORA }), bl = nl(L, '× 2', ORA, 17);
+    var HX = function (v) { return 222 + v * 16; }, ax = ln(L, INK, 2.5), hp = [0, 1, 2, 3, 4, 5].map(function () { return S(L, 'path', { fill: 'none', stroke: PNK, 'stroke-width': 3 }); }), hn = [0, 1, 2, 3, 4, 5].map(function (k) { return nl(L, String(k + 1), PNK, 15); }), hv = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return nl(L, String(k * 5), INK, 13); });
+    var CA = CS(sv, L, [{ t: 'قطر اول × قطر دوم ÷ ۲ = ۱۵', i: 1, n: 'دستور', x: 560, y: 150, c: PUR, r: 1, bg: '#f3f0ff' }, { t: '5 × ؟ ÷ 2 = 15', i: 1, n: 'نمی‌دانیم', x: 560, y: 200, c: INK },
+      { t: '15 × 2 = 30', i: 2, n: 'پانزده را در دو', x: 560, y: 250, c: ORA }, { t: '5 × ؟ = 30', i: 2, n: 'پس حاصل ضرب', x: 560, y: 298, c: INK },
+      { t: '30 ÷ 5 = 6', i: 3, n: 'سی تقسیم', x: 560, y: 346, c: RED, z: 22 },
+      { t: '5 × 6 = 30', i: 4, n: 'پنج ضرب', x: 640, y: 405, c: INK }, { t: '30 ÷ 2 = 15', i: 4, n: 'سی تقسیم', x: 470, y: 405, c: GRN }]);
+    var ok = tick(L, .7), thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x); kit.begin();
+      pr.set(1, R); dh.set(1, R[3], R[1]); put(l5, 300, 290, 1); chipAt(cA, 250, 128, 1);
+      var aQ = 1 - p(3, 'قطر دیگر شش', .5); dvq.set(aQ > 0 ? 1 : 0, R[0], R[2], aQ); put(lq, 268, 222, aQ);
+      dv.set(kit, p(3, 'قطر دیگر شش', 2.4), R[0], R[2], null, 6); put(l6, 268, 222, p(3, 'قطر دیگر شش', .6, .05));
+      var aB = p(2, 'خنثی', 1); if (aB > 0) { back.setAttribute('stroke-dasharray', '90'); back.setAttribute('stroke-dashoffset', f1(90 * (1 - eio(aB)))); op(back, 1); } else op(back, 0);
+      at(bh, 668, 250, 1, 180); op(bh, aB >= 1 ? 1 : 0); put(bl, 728, 228, p(2, 'خنثی', .5, .03));
+      var aX = p(3, 0, .6); lnSet(ax, aX, HX(0), 492, HX(30) + 10, 492);
+      hv.forEach(function (e, k) { put(e, HX(k * 5), 512, aX); });
+      hp.forEach(function (e, k) { var a = p(3, 0, .7, .06 + k * .07); if (a <= 0) { op(e, 0); op(hn[k], 0); return; } var x0 = HX(k * 5), x1 = HX(k * 5 + 5 * eio(a)); e.setAttribute('d', 'M' + x0 + ' 488 Q' + f1((x0 + x1) / 2) + ' ' + f1(488 - 46 * eio(a)) + ' ' + f1(x1) + ' 488'); op(e, 1); put(hn[k], HX(k * 5 + 2.5), 456, a); });
+      CA.draw(p); pop(ok, 360, 405, p(4, 'درست است', .5));
+      kit.end(); thk(x, shw, 640, 300);
+      bAt(bs, 560, 346, t, x, 3, W(3, 'قطر دیگر شش'));
+    };
+  };
+
+  /* ───────── تمرین ۳: سه جفت قطر با حاصل ضرب ۱۲ (هر لوزی از روی قطرهایش ساخته می‌شود) ───────── */
+  A.three = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['مساحت: ۶', 0, W(0, 'شش سانتی‌متر')], ['سه جواب مختلف', 0, W(0, 'سه جواب')]], gap: 240, cs: 22 }), L = Q.layer, kit = rk(L, 25, 13);
+    var CX = 380, YS = [185, 290, 400], PR = [[12, 1], [6, 2], [4, 3]], COL = [BLUE, GRN, PUR], FIL = [LSKY, LGRN, LPUR];
+    var rows = PR.map(function (q, k) { var hx = q[0] * 12.5, hy = q[1] * 12.5, O = [CX, YS[k]], Rr = rhom(O, hx, hy);
+      return { R: Rr, O: O, d1: rseg(L, COL[k], 3, '7 5'), d2: rseg(L, RED, 3, '7 5'), pl: poly(L, COL[k], FIL[k], 3.5), a: nl(L, String(q[0]), COL[k], 18), b: nl(L, String(q[1]), RED, 18), h: halo(L, GOLD, 8) }; });
+    var CA = CS(sv, L, [{ t: 'حاصل ضرب دو قطر = ۱۲', i: 1, n: 'پس حاصل ضرب', x: 380, y: 100, c: ORA, r: 1, bg: '#fff4e6' }, { t: '6 × 2 = 12', i: 1, n: 'شش ضرب', x: 600, y: 100, c: INK },
+      { t: '1 × 12 = 12', i: 2, n: 'یک و دوازده', x: 655, y: YS[0], c: BLUE }, { t: '2 × 6 = 12', i: 3, n: 'دو و شش', x: 655, y: YS[1], c: GRN }, { t: '3 × 4 = 12', i: 4, n: 'سه و چهار', x: 655, y: YS[2], c: PUR },
+      { t: '12 ÷ 2 = 6', i: 5, n: 'تقسیم بر دو', x: 600, y: 475, c: INK }, { t: 'مساحت همه: ۶', i: 5, n: 'مساحت همه', x: 410, y: 475, c: GRN, r: 1, bg: '#ebfbee' }, { t: '1.5 × 8 = 12', i: 5, n: 'یک و نیم و هشت', x: 220, y: 475, c: ORA }]);
+    var thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x); kit.begin();
+      rows.forEach(function (r, k) {
+        var i = 2 + k, a = p(i, 0, 3), q = PR[k];
+        r.d1.set(kit, cl(a * 2), r.R[3], r.R[1], null, q[0]); r.d2.set(kit, cl(a * 2 - 1), r.R[0], r.R[2], null, q[1]);
+        r.pl.set(p(i, 'لوزی', 1.2), r.R);
+        put(r.a, r.R[3][0] - 20, r.O[1] + 6, cl(a * 2 - .6)); put(r.b, r.O[0] + 16, r.R[0][1] - 6, cl(a * 2 - 1.6));
+        haloSet(r.h, pathL(r.R, true), glow(p(5, 'مساحت همه', 1.8, k * .02)) + (k === 2 ? glow(p(5, 'امتحان یکی', 1.6)) : 0));
+      });
+      CA.draw(p); kit.end(); thk(x, shw, 640, 300);
+      bAt(bs, 410, 475, t, x, 5, W(5, 'مساحت همه'));
+    };
+  };
+
+  /* ───────── تمرین ۴: دیوارهٔ استخر (ذوزنقهٔ خوابیده) و کاشی‌های لوزی ───────── */
+  A.pool = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['طول ۳۰ متر', 0, W(0, 'سی متر')], ['عمق ۲ و ۵ متر', 0, W(0, 'دو و پنج')], ['کاشی: قطرها ۱۰ سانتی‌متر', 0, W(0, 'ده سانتی‌متر')]], gap: 230, cs: 19 }), L = Q.layer;
+    var WT = [[200, 140], [520, 140], [520, 200], [200, 290]], pw = poly(L, '#e8a200', '#ffe066', 4), wat = S(L, 'rect', { x: 200, y: 132, width: 320, height: 8, fill: '#74c0fc', opacity: 0 });
+    var l5 = pc(sv, L, '۵ متر', ORA, '#fff4e6', 16), l2 = pc(sv, L, '۲ متر', ORA, '#fff4e6', 16), dT = dim(sv, L, '۳۰ متر', PNK), pa = [parr(L, BLUE), parr(L, BLUE)], rt = [rtm(L, INK), rtm(L, INK)], hS = halo(L, BLUE, 9), hT = halo(L, PNK, 10);
+    var lA = pc(sv, L, '۱۰۵ متر مربع', GRN, '#ebfbee', 18), lH = pc(sv, L, 'ارتفاعِ خوابیده', PNK, '#fff0f6', 15);
+    var TO = [655, 180], TR_ = rhom(TO, 32, 32), pt = poly(L, BLUE, LSKY, 3), td = [sgm(L, INK, 2, '4 4'), sgm(L, INK, 2, '4 4')], t10 = [nl(L, '10', INK, 14), nl(L, '10', INK, 14)];
+    var MQ = [585, 380, 110], mq = S(L, 'rect', { x: MQ[0], y: MQ[1], width: MQ[2], height: MQ[2], fill: '#fff', stroke: INK, 'stroke-width': 2.5, opacity: 0 }), m1 = pc(sv, L, '۱ متر', INK, '#fff', 14);
+    var rowsD = []; for (var r = 0; r < 10; r++) { var d = ''; for (var c = 0; c < 10; c++) { var x0 = MQ[0] + c * 11, y0 = MQ[1] + r * 11; d += 'M' + (x0 + 5.5) + ' ' + y0 + ' L' + (x0 + 11) + ' ' + (y0 + 5.5) + ' L' + (x0 + 5.5) + ' ' + (y0 + 11) + ' L' + x0 + ' ' + (y0 + 5.5) + ' Z '; } rowsD.push(S(L, 'path', { d: d, fill: '#74c0fc', stroke: '#1971c2', 'stroke-width': .6, opacity: 0 })); }
+    var CA = CS(sv, L, [{ t: '2 + 5 = 7', i: 3, n: 'دو به اضافهٔ', x: 560, y: 340, c: INK }, { t: '7 × 30 = 210', i: 3, n: 'هفت ضرب', x: 390, y: 340, c: INK }, { t: '210 ÷ 2 = 105', i: 3, n: 'دویست و ده تقسیم', x: 220, y: 340, c: GRN, z: 20 },
+      { t: '10 × 10 = 100', i: 4, n: 'ده ضرب', x: 655, y: 245, c: BLUE }, { t: '100 ÷ 2 = 50', i: 4, n: 'صد تقسیم', x: 655, y: 290, c: BLUE, z: 20 },
+      { t: '۱ متر = ۱۰۰ سانتی‌متر', i: 5, n: 'یک متر صد', x: 390, y: 410, c: INK, r: 1, o: 7 }, { t: '100 × 100 = 10000', i: 5, n: 'صد ضرب در صد', x: 390, y: 455, c: INK, o: 7 },
+      { t: '105 × 10000 = 1050000', i: 6, n: 'صد و پنج ضرب', x: 390, y: 500, c: INK, o: 7 },
+      { t: '1050000 ÷ 50 = ؟', i: 7, n: 'تعداد کاشی', x: 390, y: 410, c: INK, d: .02 }, { t: '10000 ÷ 50 = 200', i: 7, n: 'ده هزار تقسیم', x: 390, y: 455, c: BLUE }, { t: '105 × 200 = 21000', i: 7, n: 'صد و پنج ضرب', x: 390, y: 500, c: GRN, z: 20 },
+      { t: '۲۱۰۰۰ کاشی', i: 7, n: 'بیست و یک هزار', x: 200, y: 500, c: PNK, r: 1, bg: '#fff0f6', z: 19 }]);
+    var thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x);
+      var aW = p(1, 0, 1.2); pw.set(aW, WT); op(wat, aW);
+      chipAt(l2, 562, 170, p(1, 'دو متر', .6)); chipAt(l5, 160, 215, p(1, 'پنج متر', .6));
+      var aR = p(1, 'عمودی‌اند', .5); rt[0].set(aR, WT[0], WT[1], WT[3], 14); rt[1].set(aR, WT[1], WT[2], WT[0], 14);
+      var aP = p(1, 'موازی‌اند', .6); pa[0].set(aP, WT[3], WT[0], 1); pa[1].set(aP, WT[2], WT[1], 1);
+      haloSet(hS, 'M200 140 L200 290 M520 140 L520 200', glow(p(1, 'قاعده‌های ذوزنقه', 1.6)));
+      dT.set(p(2, 'سی متر', .9), WT[0], WT[1], -26); haloSet(hT, 'M200 140 L520 140', glow(p(2, 'ارتفاع ذوزنقه', 1.8))); chipAt(lH, 360, 168, p(2, 'خوابیده', .6), p(3, 0, .5));
+      chipAt(lA, 360, 200, p(3, 'صد و پنج متر', .6));
+      var aT = p(4, 0, 1); pt.set(aT, TR_); td[0].set(p(4, 0, .6, .04), TR_[3], TR_[1]); td[1].set(p(4, 0, .6, .07), TR_[0], TR_[2]);
+      put(t10[0], TO[0] + 18, TO[1] - 4, p(4, 0, .5, .08)); put(t10[1], TO[0] - 10, TO[1] + 24, p(4, 0, .5, .1));
+      var aM = p(5, 'یک متر مربع', .7); op(mq, aM); chipAt(m1, MQ[0] + 55, MQ[1] - 14, p(5, 'یک متر صد', .6));
+      rowsD.forEach(function (e, k) { op(e, p(7, 'در هر متر مربع', .4, k * .015) * .9); });
+      CA.draw(p); thk(x, shw, 640, 300);
+      bAt(bs, 200, 500, t, x, 7, W(7, 'بیست و یک هزار'));
+    };
+  };
+
+  /* ───────── تمرین ۵: ستاره، شکل وسط، دو ذوزنقهٔ روی هم ───────── */
+  A.combo = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['ستاره: قطرها ۳ و ۱', 0, W(0, 'یک ستارهٔ')], ['مستطیل و چهار ذوزنقه', 0, W(0, 'مستطیل سبز')], ['دو ذوزنقهٔ روی هم', 0, W(0, 'دو ذوزنقهٔ روی')]], gap: 230, cs: 19 }), L = Q.layer;
+    /* ستاره */
+    var SC = [330, 270], u = 45, gS = g(L), kit = rk(gS, 45, 4);
+    var RS = [0, 1, 2, 3, 4, 5, 6, 7].map(function (k) { var th = 45 * k + 22.5; return [SC, pol(SC, 1.581 * u, th - 18.43), pol(SC, 3 * u, th), pol(SC, 1.581 * u, th + 18.43)]; });
+    var ps = RS.map(function () { return poly(gS, '#1971c2', '#74c0fc', 2.5); }), hs = RS.map(function () { return halo(gS, GOLD, 7); }), cn = RS.map(function (q, k) { return nl(gS, String(k + 1), INK, 15); });
+    var K7 = RS[7], dl = rseg(gS, INK, 2.5, '6 4'), ds = rseg(gS, INK, 2.5, '6 4'), l3 = nl(gS, '3', RED, 18), l1 = nl(gS, '1', RED, 18);
+    /* شکل وسط (y رو به پایین) */
+    var gM = g(L), MC = [330, 270], m = 32; function MU(a, b) { return [MC[0] + a * m, MC[1] + b * m]; }
+    var MR = [MU(-2, -1), MU(2, -1), MU(2, 1), MU(-2, 1)], PT = [MU(-2, -1), MU(2, -1), MU(3, -3), MU(-3, -3)], PB = [MU(-2, 1), MU(2, 1), MU(3, 3), MU(-3, 3)], YR = [MU(2, -1), MU(4, -2.5), MU(4, 2.5), MU(2, 1)], YL = [MU(-2, -1), MU(-4, -2.5), MU(-4, 2.5), MU(-2, 1)];
+    var pm = [poly(gM, '#2b8a3e', '#a9e34b', 3), poly(gM, PNK, LPNK, 3), poly(gM, PNK, LPNK, 3), poly(gM, '#e8a200', LYEL, 3), poly(gM, '#e8a200', LYEL, 3)], MP = [MR, PT, PB, YR, YL];
+    var mh = [sgm(gM, SKY, 2.5, '5 4'), sgm(gM, SKY, 2.5, '5 4')], ml = [['4', MU(0, -.62)], ['2', MU(1.6, .1)], ['6', MU(0, 3.5)], ['2', MU(.35, -2)], ['5', MU(4.45, .2)], ['2', MU(-3, .5)]].map(function (q) { var e = nl(gM, q[0], INK, 17); e.__p = q[1]; return e; });
+    /* شکل سوم */
+    var gL = g(L), LT = [[209, 150], [451, 150], [407, 260], [253, 260]], LB = [[253, 260], [407, 260], [451, 348], [209, 348]];
+    var pl = [poly(gL, SKY, 'rgba(165,216,255,.55)', 3), poly(gL, SKY, 'rgba(165,216,255,.55)', 3)], lh = [sgm(gL, PNK, 2.5, '6 5'), sgm(gL, PNK, 2.5, '6 5')], lr = [rtm(gL, PNK), rtm(gL, PNK)], hs7 = halo(gL, GOLD, 9);
+    var ll = [['11', 330, 138], ['7', 330, 250], ['11', 330, 368], ['5', 268, 210], ['4', 268, 308]].map(function (q) { var e = nl(gL, q[0], INK, 18); e.__p = [q[1], q[2]]; return e; });
+    var X1 = 615, CA = CS(sv, L, [
+      { t: '3 × 1 = 3', i: 1, n: 'سه ضرب', x: X1, y: 150, c: INK, o: 3 }, { t: '3 ÷ 2 = 1.5', i: 1, n: 'سه تقسیم', x: X1, y: 195, c: BLUE, o: 3 }, { t: '8 × 1.5 = 12', i: 2, n: 'هشت ضرب', x: X1, y: 250, c: BLUE, z: 21, o: 3 },
+      { t: '4 × 2 = 8', i: 3, n: 'مساحتش هشت', x: X1, y: 110, c: GRN, o: 7 },
+      { t: '4 + 6 = 10', i: 4, n: 'چهار به اضافهٔ', x: X1, y: 150, c: INK, o: 7 }, { t: '10 × 2 = 20', i: 4, n: 'ضرب در دو', x: X1, y: 190, c: INK, o: 7 }, { t: '20 ÷ 2 = 10', i: 4, n: 'تقسیم بر دو', x: X1, y: 230, c: INK, o: 7 }, { t: '2 × 10 = 20', i: 4, n: 'دو تا', x: X1, y: 270, c: PNK, o: 7 },
+      { t: '2 + 5 = 7', i: 5, n: 'دو به اضافهٔ', x: X1, y: 310, c: INK, o: 7 }, { t: '7 × 2 = 14', i: 5, n: 'ضرب در دو', x: X1, y: 350, c: INK, o: 7 }, { t: '14 ÷ 2 = 7', i: 5, n: 'تقسیم بر دو', x: X1, y: 390, c: INK, o: 7 }, { t: '2 × 7 = 14', i: 5, n: 'دو تا', x: X1, y: 430, c: '#c08a2a', o: 7 },
+      { t: '8 + 20 + 14 = 42', i: 6, n: 'هشت به اضافهٔ', x: 600, y: 470, c: GRN, z: 20, o: 7 },
+      { t: '11 + 7 = 18', i: 7, n: 'یازده به اضافهٔ', x: X1, y: 150, c: INK }, { t: '18 × 5 = 90', i: 7, n: 'ضرب در پنج', x: X1, y: 192, c: INK }, { t: '90 ÷ 2 = 45', i: 7, n: 'تقسیم بر دو', x: X1, y: 234, c: SKY },
+      { t: '18 × 4 = 72', i: 8, n: 'هجده ضرب', x: X1, y: 282, c: INK }, { t: '72 ÷ 2 = 36', i: 8, n: 'تقسیم بر دو', x: X1, y: 324, c: SKY }, { t: '45 + 36 = 81', i: 8, n: 'کل شکل', x: X1, y: 372, c: PUR, z: 21 },
+      { t: 'ستاره: 12', i: 3, n: 0, x: 630, y: 508, c: BLUE, r: 1, bg: '#e7f5ff' }, { t: 'شکل وسط: 42', i: 7, n: 0, x: 440, y: 508, c: GRN, r: 1, bg: '#ebfbee' }, { t: 'شکل سوم: 81', i: 8, n: 'کل شکل', x: 250, y: 508, c: PUR, r: 1, bg: '#f3f0ff', d: .06 }]);
+    var thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x); kit.begin();
+      var oS = 1 - p(3, 0, .6); op(gS, oS > 0 ? oS : 0);
+      if (oS > 0) {
+        RS.forEach(function (q, k) { ps[k].set(p(1, 0, .7, k * .025), q); haloSet(hs[k], pathL(q, true), glow(p(2, 'هشت لوزی', 1.2, k * .05))); put(cn[k], pol(SC, 1.6 * u, 45 * k + 22.5)[0], pol(SC, 1.6 * u, 45 * k + 22.5)[1] + 5, p(2, 'هشت لوزی', .4, k * .05)); });
+        dl.set(kit, p(1, 'مساحت یک لوزی', 1.8), K7[0], K7[2], null, 3); ds.set(kit, p(1, 'مساحت یک لوزی', 1.8, .1), K7[1], K7[3], null, 1);
+        put(l3, mid(K7[0], K7[2])[0] + 14, mid(K7[0], K7[2])[1] + 22, p(1, 'سه ضرب', .5)); put(l1, K7[3][0] + 14, K7[3][1] + 4, p(1, 'سه ضرب', .5, .02));
+      }
+      var aM = p(3, 0, .6), oM = 1 - p(7, 0, .6); op(gM, aM * oM);
+      if (aM * oM > 0) {
+        var AM2 = [p(3, 0, 1), p(4, 0, 1), p(4, 0, 1, .02), p(5, 0, 1), p(5, 0, 1, .02)], FM = [p(3, 'مساحتش هشت', .5), p(4, 'دو تا', .5), p(4, 'دو تا', .5), p(5, 'دو تا', .5), p(5, 'دو تا', .5)];
+        pm.forEach(function (e, k) { e.set(AM2[k], MP[k], FM[k] > 0 ? FM[k] : (AM2[k] >= 1 ? .35 : 0)); });
+        mh[0].set(p(4, 'ارتفاع دو', .6), MU(0, -1), MU(0, -3)); mh[1].set(p(5, 'ارتفاع دو', .6), MU(-2, 0), MU(-4, 0));
+        var LA = [p(3, 'چهار در دو', .5), p(3, 'چهار در دو', .5, .03), p(4, 'قاعدهٔ بزرگ شش', .5), p(4, 'ارتفاع دو', .5), p(5, 'قاعدهٔ بزرگ پنج', .5), p(5, 'ارتفاع دو', .5)];
+        ml.forEach(function (e, k) { put(e, e.__p[0], e.__p[1] + 6, LA[k]); });
+      }
+      var aL = p(7, 0, .6); op(gL, aL);
+      if (aL > 0) {
+        pl[0].set(p(7, 0, 1), LT, p(7, 'بالایی', .5)); pl[1].set(p(7, 0, 1, .03), LB, p(8, 0, .5));
+        haloSet(hs7, 'M253 260 L407 260', glow(p(7, 'قاعدهٔ هفت', 1.6)));
+        lh[0].set(p(7, 'ارتفاع پنج', .6), [253, 150], [253, 260]); lh[1].set(p(8, 'ارتفاع چهار', .6), [253, 348], [253, 260]);
+        lr[0].set(p(7, 'ارتفاع پنج', .5, .03), [253, 260], [407, 260], [253, 150], 11); lr[1].set(p(8, 'ارتفاع چهار', .5, .03), [253, 348], [451, 348], [253, 260], 11);
+        var LL = [p(7, 'یازده و هفت', .5), p(7, 'قاعدهٔ هفت', .5), p(8, 'همان قاعده‌ها', .5), p(7, 'ارتفاع پنج', .5), p(8, 'ارتفاع چهار', .5)];
+        ll.forEach(function (e, k) { put(e, e.__p[0], e.__p[1] + 6, LL[k]); });
+      }
+      CA.draw(p); kit.end(); thk(x, shw, 640, 300);
+      bAt(bs, 250, 508, t, x, 8, W(8, 'هشتاد و یک'));
+    };
+  };
+
+  /* ───────── تمرین ۶: نوار لوزی‌ها (با محاسبه و بدون محاسبه) ───────── */
+  A.strip = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['نوار ۴۰ در ۵', 0, W(0, 'چهل سانتی‌متر')], ['چه کسری رنگی است؟', 0, W(0, 'چه کسری')], ['بدون محاسبه؟', 0, W(0, 'بدون محاسبه')]], gap: 230, cs: 19 }), L = Q.layer, kit = rk(L, 15, 9);
+    var X0 = 80, Y0 = 200, SW = 600, SH = 75, cw = 120, COL = ['#ffc94d', '#ff922b', '#ff6b3d', '#f03e3e', '#be2b9b'];
+    var bg = S(L, 'rect', { x: X0, y: Y0, width: SW, height: SH, fill: '#adb5bd', stroke: INK, 'stroke-width': 2.5 });
+    var RHS = [0, 1, 2, 3, 4].map(function (k) { return rhom([X0 + cw * k + cw / 2, Y0 + SH / 2], cw / 2, SH / 2); });
+    RHS.forEach(function (q, k) { S(L, 'path', { d: pathL(q, true), fill: COL[k], stroke: '#fff', 'stroke-width': 2 }); });
+    var dW = dim(sv, L, '40', INK), dH = dim(sv, L, '5', INK), hr = RHS.map(function () { return halo(L, GOLD, 7); }), cnt = RHS.map(function (q, k) { return nl(L, String(k + 1), INK, 16); });
+    var Rf = RHS[4], d8 = rseg(L, INK, 3), d5 = rseg(L, INK, 3), l8 = nl(L, '8', INK, 17), l5 = nl(L, '5', INK, 17), l20 = RHS.map(function () { return nl(L, '20', '#fff', 17); });
+    var vl = [1, 2, 3, 4].map(function () { return sgm(L, INK, 3, '7 5'); }), gn = gonE(L, 75), pen = pencilE(L);
+    var corners = []; RHS.forEach(function (q, k) { var x0 = X0 + cw * k, x1 = x0 + cw, y0 = Y0, y1 = Y0 + SH; [[q[0], [x1, y0], q[1]], [q[1], [x1, y1], q[2]], [q[2], [x0, y1], q[3]], [q[3], [x0, y0], q[0]]].forEach(function (tr) { corners.push({ tr: tr, e: piece(L, tr, '#868e96', '#fff', 1.5), M: mid(tr[0], tr[2]) }); }); });
+    var FC = TB.fchain(sv, L, { x: [130, 260], y: 440, size: 30, items: [[100, 200], [1, 2]], ops: [null, '÷ 100'], hl: 1, keep: true, ls: 12 });
+    var CA = CS(sv, L, [{ t: '40 × 5 = 200', i: 1, n: 'چهل ضرب', x: 610, y: 330, c: INK }, { t: '40 ÷ 5 = 8', i: 2, n: 'چهل تقسیم', x: 610, y: 374, c: INK },
+      { t: '8 × 5 = 40', i: 3, n: 'هشت ضرب', x: 420, y: 330, c: INK }, { t: '40 ÷ 2 = 20', i: 3, n: 'تقسیم بر دو', x: 420, y: 374, c: INK }, { t: '5 × 20 = 100', i: 3, n: 'پنج لوزی', x: 420, y: 418, c: ORA, z: 20 },
+      { t: 'هر لوزی = نصف مستطیل خودش', i: 6, n: 'نصف مستطیل', x: 540, y: 466, c: PUR, r: 1, bg: '#f3f0ff' }, { t: 'کل رنگی = نصف نوار', i: 6, n: 'نصف نوار', x: 540, y: 508, c: GRN, r: 1, bg: '#ebfbee', z: 18 }]);
+    var thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x); kit.begin();
+      dW.set(p(1, 'مساحت نوار', .9), [X0, Y0 + SH], [X0 + SW, Y0 + SH], 24); dH.set(p(1, 'پنج', .9), [X0 + SW, Y0], [X0 + SW, Y0 + SH], -24);
+      RHS.forEach(function (q, k) { var j = 4 - k; haloSet(hr[k], pathL(q, true), glow(p(2, 'پنج لوزی', 1.2, j * .04))); put(cnt[k], q[0][0], Y0 - 14, p(2, 'پنج لوزی', .4, j * .04) * (1 - p(3, 0, .5))); put(l20[k], q[0][0], Y0 + SH / 2 + 6, p(3, 'پنج لوزی', .5, j * .02)); });
+      d8.set(kit, p(2, 'قطر افقی', 2), Rf[3], Rf[1], null, 8); put(l8, Rf[0][0] + 26, Y0 + SH / 2 - 8, p(2, 'هشت است', .5) * (1 - p(3, 'پنج لوزی', .4)));
+      d5.set(kit, p(2, 'قطر عمودی', 1.8), Rf[0], Rf[2], null, 5); put(l5, Rf[0][0] - 12, Y0 + 22, p(2, 'پهنای نوار', .5) * (1 - p(3, 'پنج لوزی', .4)));
+      FC.show(p(4, 'صد دویستم', 1.2), p(4, 'صد دویستم', 1.2)); FC.step(1, p(4, 'صورت و مخرج', 2.2), p(4, 'صورت و مخرج', 2.2));
+      /* خط‌های عمودی با گونیا و مداد، یکی‌یکی */
+      var aV = p(5, 'خط‌های عمودی', 5);
+      vl.forEach(function (e, k) { var a = cl(aV * 4 - k), xk = X0 + cw * (4 - k), F0 = [xk, Y0 + SH], F1 = [xk, Y0], uu = cl((a - .3) / .5); e.set(uu, F0, F1); if (a > 0 && a < 1) { gn.place(cl(a * 3), F0, 0, cl((a - .85) / .15)); penAt(pen, l2(F0, F1, eio(uu)), uu > 0 && uu < 1 ? 1 : 0); } });
+      if (aV <= 0 || aV >= 1) { gn.place(0); op(pen, 0); }
+      /* چهار گوشهٔ خاکستری هر مستطیل نیم‌دور می‌چرخند و درست روی لوزی می‌نشینند، بعد برمی‌گردند */
+      var go = eio(p(6, 'چهار مثلث خاکستری', 1.8)), bk = eio(p(6, 'پس هر لوزی', 1.4)), r = 180 * go * (1 - bk);
+      corners.forEach(function (c, k) { pcAt(c.e, c.M, c.M, r, go > 0 && bk < 1 ? .92 : 0); });
+      CA.draw(p); kit.end(); thk(x, shw, 640, 330);
+      bAt(bs, 260, 440, t, x, 4, W(4, 'یک‌دوم'));
+    };
+  };
+
+  /* ───────── جمع‌بندی ───────── */
+  A.summary = function (sv, cx) {
+    var W = Wm(cx), bd = K.board(sv);
+    function rowC(col, bg) { return K.card(sv, sv, 660, 112, { fill: bg, stroke: col }); }
+    var r1 = rowC(BLUE, '#e7f5ff'), r2 = rowC(ORA, '#fff4e6'), r3 = rowC(PUR, '#f3f0ff');
+    T(r1, 110, -24, 'لوزی = نصف مستطیلِ دورش', { size: 21, w: 900, fill: BLUE }); T(r1, 110, 18, 'مساحت = حاصل ضرب دو قطر ÷ ۲', { size: 18, w: 900, fill: INK });
+    T(r2, 110, -24, 'دو ذوزنقه = یک متوازی‌الاضلاع', { size: 20, w: 900, fill: ORA }); T(r2, 110, 18, 'مساحت = مجموع دو قاعده × ارتفاع ÷ ۲', { size: 17, w: 900, fill: INK });
+    T(r3, 110, -24, 'شکل پیچیده: تکه‌تکه کن', { size: 21, w: 900, fill: PUR }); T(r3, 110, 18, 'مساحت تکه‌ها را جمع کن', { size: 18, w: 900, fill: INK });
+    var RR1 = rhom([-220, 0], 70, 36); S(r1, 'rect', { x: -290, y: -36, width: 140, height: 72, fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-dasharray': '6 4' });
+    var c1 = [[RR1[0], [-150, -36], RR1[1]], [RR1[1], [-150, 36], RR1[2]], [RR1[2], [-290, 36], RR1[3]], [RR1[3], [-290, -36], RR1[0]]].map(function (q) { return S(r1, 'path', { d: pathL(q, true), fill: LGRY, stroke: '#fff', 'stroke-width': 1.5 }); });
+    S(r1, 'path', { d: pathL(RR1, true), fill: LYEL, stroke: '#e8a200', 'stroke-width': 3 });
+    var Zs = [[-265, -30], [-215, -30], [-190, 30], [-290, 30]], Mz = mid(Zs[1], Zs[2]);
+    S(r2, 'path', { d: pathL(Zs, true), fill: LYEL, stroke: '#e8a200', 'stroke-width': 3, 'stroke-linejoin': 'round' }); var zc = piece(r2, Zs, LORA, ORA, 3);
+    var LP = [[[-290, 30], [-190, 30], [-190, 6], [-290, 6]], [[-290, 6], [-250, 6], [-250, -36], [-290, -36]], [[-250, -36], [-290, -36], [-250, -48]]], lpc = LP.map(function (q, k) { return S(r3, 'path', { d: pathL(q, true), fill: [LSKY, LGRN, LYEL][k], stroke: PNK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }); });
+    var bye = K.card(sv, sv, 520, 110, { fill: '#fff9db', stroke: '#fab005' });
+    T(bye, 0, -18, 'خسته نباشی!', { size: 30, w: 900, raw: true }); T(bye, 0, 26, 'آموزگارت، مهدی شریفیان', { size: 22, fill: C.green, w: 900, raw: true });
+    var bs = K.burst(sv, 22), hd = g(sv); K.rr(hd, -210, -40, 420, 80, 40, C.teal); T(hd, 0, 2, 'مساحت لوزی و ذوزنقه', { size: 32, fill: '#fff', w: 900 });
+    return function (t, P, x) {
+      var p = PPf(P, W); bd.set(x.clk); pop(hd, 380, 260, P(0, .05, .7) * (1 - p(1, 0, .5)));
+      var oB = 1 - p(4, 0, .6);
+      pop(r1, 380, 130, p(1, 0, .6) * oB); pop(r2, 380, 262, p(2, 0, .6) * oB); pop(r3, 380, 394, p(3, 0, .6) * oB);
+      var ph = (x.clk % 3) / 3; c1.forEach(function (e, k) { op(e, .35 + .65 * glow(cl(ph * 2 - k * .2))); });
+      var uz = (1 - Math.cos(Math.max(0, x.clk) * 1.2)) / 2; pcAt(zc, Mz, Mz, 180 * eio(uz), p(2, 0, .6));
+      lpc.forEach(function (e, k) { var a = p(3, 'تکه‌های آشنا', .5, k * .04); e.setAttribute('transform', 'translate(' + f1((k - 1) * 10 * glow(cl((x.clk % 4) / 2))) + ' 0)'); op(e, a); });
+      pop(bye, 380, 280, p(4, 0, .7));
+      bs.set(380, 280, x.cues[4] == null ? 0 : cl((t - x.cues[4] - .2) / 1.6));
+    };
+  };
+
+  /* ═════════ روند حل: نقشهٔ قدم‌ها ═════════ */
+  var EX = {
+    shapes: { st: [['لوزی', 1, 'لوزی است'], ['قطرها', 2, 'قطر لوزی'], ['چراغ', 3, 'کلاهک'], ['سقف', 4, 'سقف'], ['قاعده و ارتفاع', 5, 'قاعده می‌گوییم']] },
+    table: { st: [['قطرها برابر؟', 1, 'ردیف دوم'], ['نصف هم؟', 2, 'ردیف سوم'], ['عمود؟', 3, 'ردیف چهارم'], ['نتیجه', 4, 'پس لوزی']] },
+    parnian: { st: [['نیم‌قطر ۵', 1, 'قطر بزرگ'], ['نیم‌قطر ۲', 2, 'قطر کوچک'], ['گوشهٔ قائمه', 3, 'قطرها بر هم'], ['مثلث ۵', 4, 'مساحت مثلث'], ['چرا ÷۲؟', 5, 'چرا'], ['۴ مثلث', 6, 'لوزی از چهار']] },
+    parastoo: { st: [['دو مثلث', 1, 'پرستو'], ['قاعده و ارتفاع', 2, 'قاعدهٔ مثلث'], ['مثلث ۱۰', 3, 'مساحت مثلث'], ['لوزی ۲۰', 4, 'دو مثلث مساوی'], ['مستطیل دور', 5, 'راه دیگر'], ['نصف', 6, 'لوزی درست']] },
+    cut: { st: [['دو لوزی', 1, 'مرحلهٔ یک'], ['بریدن', 2, 'مرحلهٔ دو'], ['چیدن', 3, 'مرحلهٔ سه'], ['مستطیل', 4, 'شکل تازه'], ['دو برابر؟', 5, 'چرا'], ['نتیجه', 6, 'پس مستطیل']] },
+    rule: { st: [['قطر بزرگ = طول', 1, 'قطر بزرگ'], ['قطر کوچک = عرض', 2, 'قطر کوچک'], ['مستطیل', 3, 'مساحت مستطیل'], ['دستور', 4, 'لوزی نصف'], ['ساده‌تر', 5, 'به زبان'], ['مثال', 6, 'لوزی فعالیت']] },
+    class1: { st: [['نیم‌قطر', 1, 'لوزی'], ['قطر ۱۲', 2, 'قطرها'], ['قطر ۶', 3, 'عدد سه'], ['۳۶', 4, 'مساحت لوزی'], ['مربع = لوزی', 5, 'مربع'], ['۸', 6, 'مساحت'], ['امتحان', 7, 'امتحان']] },
+    trap1: { st: [['دو ذوزنقه', 1, 'دو ذوزنقهٔ'], ['همان‌طور', 2, 'همان‌طور'], ['برعکس', 3, 'برعکس'], ['نیم دور', 4, 'نیم دور'], ['متوازی‌الاضلاع', 5, 'موازی شدند']] },
+    trap2: { st: [['نصف', 1, 'دو ذوزنقهٔ'], ['ارتفاع', 2, 'ارتفاع'], ['قاعده', 3, 'قاعدهٔ پایین'], ['متوازی‌الاضلاع', 4, 'مساحت متوازی'], ['دستور', 5, 'ذوزنقه نصف'], ['مثال', 6, 'یک مثال']] },
+    class2: { st: [['سبز: تکه‌ها', 1, 'شکل سبز'], ['مربع و نوار', 2, 'مربع'], ['۲۹٫۵', 3, 'مساحت نوار'], ['بنفش ۲۰', 4, 'شکل بنفش'], ['صورتی', 5, 'شکل صورتی'], ['۲۱', 7, 'همه با هم'], ['نارنجی', 8, 'شکل نارنجی']] },
+    tiles: { st: [['مساحت', 1, 'هر سه نفر'], ['ضلع‌ها', 2, 'اندازهٔ ضلع‌ها'], ['لبهٔ بیرونی', 3, 'محیط یعنی'], ['امین ۱۸', 4, 'امین'], ['ایمان ۱۴', 5, 'ایمان'], ['نیما ۱۸', 6, 'نیما'], ['کمترین', 7, 'پس محیط']] },
+    diag: { st: [['دستور', 1, 'دستور'], ['برعکس: ×۲', 2, 'برعکس'], ['÷۵', 3, 'پنج ضرب'], ['امتحان', 4, 'امتحان']] },
+    three: { st: [['حاصل ضرب ۱۲', 1, 'مثل تمرین'], ['۱ و ۱۲', 2, 'جفت اول'], ['۲ و ۶', 3, 'جفت دوم'], ['۳ و ۴', 4, 'جفت سوم'], ['امتحان', 5, 'امتحان']] },
+    pool: { st: [['قاعده‌ها', 1, 'دیواره'], ['ارتفاع', 2, 'فاصلهٔ'], ['الف: ۱۰۵', 3, 'الف'], ['کاشی ۵۰', 4, 'ب:'], ['واحد', 5, 'واحدها'], ['تعداد', 7, 'تعداد کاشی']] },
+    combo: { st: [['یک لوزی', 1, 'ستاره'], ['ستاره ۱۲', 2, 'هشت لوزی'], ['مستطیل', 3, 'شکل وسط'], ['صورتی‌ها', 4, 'صورتی'], ['زردها', 5, 'زرد'], ['۴۲', 6, 'کل شکل'], ['بالایی', 7, 'شکل سوم'], ['پایینی', 8, 'پایینی']] },
+    strip: { st: [['نوار ۲۰۰', 1, 'مساحت نوار'], ['قطرها', 2, 'پنج لوزی'], ['لوزی‌ها ۱۰۰', 3, 'مساحت یک لوزی'], ['کسر', 4, 'کسر رنگی'], ['بی‌حساب', 5, 'بدون محاسبه'], ['نصف', 6, 'مثل فعالیت']] }
+  };
+  TB.solve(A, EX);
+  return A;
+});
