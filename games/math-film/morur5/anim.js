@@ -365,7 +365,7 @@ MATHFILM.anims(function (K) {
       chipAt(st1, X1, 180, p(2, 'سه پرسش', .6) * o3); chipAt(st2, X2, 180, p(2, 'هشت تمرین', .6) * o3); chipAt(st3, X3, 180, p(2, 'معمای شیرین', .6) * o3);
       qb.forEach(function (e, k) { chipAt(e, X1 - 44 + k * 44, 290, p(2, 'سه پرسش', .5, .02 + k * .02) * o3); });
       tb8.forEach(function (e, k) { chipAt(e, X2 - 105 + k * 30, 290, p(2, 'هشت تمرین', .5, .01 + k * .012) * o3); });
-      cds.forEach(function (e, k) { pop(e, X3 + 60 - k * 40, 292, p(2, 'معمای شیرین', .5, .03 + k * .02) * o3); });
+      cds.forEach(function (e, k) { pop(e, X3 - 60 + k * 40, 292, p(2, 'معمای شیرین', .5, .03 + k * .02) * o3); });
       pop(note, 380, 270, p(3, 'هر جا فیلم', .7));
       bAt(bs, 380, 270, t, x, 3, W(3, 'ادامه'));
     };
@@ -445,14 +445,14 @@ MATHFILM.anims(function (K) {
       chipAt(eq, 420, 82, p(1, 0, .6));
       /* ۱: حدس روی محور */
       var o2 = 1 - p(2, 0, .5); ax.set(p(1, 'اول حدس', .8) * o2, p(1, 'اول حدس', 1.2), p(1, 'اول حدس', 1.2));
-      arc.set(p(1, 'دو و نیم', 1.2) * o2, XA(0), XA(2.5), 210, 40); put(g25, XA(2.5), 250, p(1, 'دو و نیم', .5, .03) * o2, 1);
+      arc.set(p(1, 'دو و نیم', 1.2) * o2, XA(0), XA(2.5), 210, 40); put(g25, XA(2.5), 262, p(1, 'دو و نیم', .5, .03) * o2, 1);
       arc2.set(p(1, 'کمتر از نیم', 1) * o2, XA(2.5), XA(2.88), 210, 22);
       var aB = p(1, 'کمی کمتر از سه', .6) * o2; if (aB > 0) { op(band, aB); band.setAttribute('x', f1(XA(2.7))); band.setAttribute('width', f1(XA(3) - XA(2.7))); } else op(band, 0);
       chipAt(gl, 470, 300, aB); chipAt(badge, 640, 82, p(2, 0, .5));
       /* ۲: اشتباه رایج */
       var o3 = 1 - p(3, 0, .5), a2 = p(2, 'از سمت راست', 1);
       WG.set([a2 * o3, p(2, 'از سمت راست', 1, .04) * o3]);
-      var q5 = WG.pos(0, 0), q8 = WG.pos(1, 0); haloAt(h1, q5[0], (q5[1] + q8[1]) / 2, 36, 86, p(2, 'پنج دهم زیر', .5) * o3);
+      var q5 = WG.pos(0, 2), q8 = WG.pos(1, 3); haloAt(h1, q5[0], (q5[1] + q8[1]) / 2, 36, 86, p(2, 'پنج دهم زیر', .5) * o3);
       lnSet(wbar, p(2, 'جواب شصت', .6) * o3, 300, 246, 440, 246); put(wpl, 280, 214, p(2, 'جواب شصت', .5) * o3, 1);
       wres.set([p(2, 'جواب شصت', 1) * o3]); pop(wx, 500, 268, p(2, 'خیلی کمتر', .5) * o3); chipAt(wl, 380, 340, p(2, 'خیلی کمتر', .6) * o3);
       /* ۳ تا ۵: جدول */
@@ -495,7 +495,7 @@ MATHFILM.anims(function (K) {
       /* ۲: شمردن رقم‌های اعشاری */
       var o3 = 1 - p(3, 0, .5);
       put(b1, 430 - 66, 200, p(2, 'سه دهم یک رقم', .5) * o3, 1); put(b2, 430 + 66, 200, p(2, 'نه دهم هم یک', .5) * o3, 1);
-      chipAt(bl, 430, 236, p(2, 'سه دهم یک رقم', .5) * o3); chipAt(bsum, 660, 150, p(2, 'روی هم دو', .6) * o5);
+      chipAt(bl, 640, 200, p(2, 'سه دهم یک رقم', .5) * o3); chipAt(bsum, 660, 150, p(2, 'روی هم دو', .6) * o5);
       /* ۴: چرا؟ با کسر */
       put(F1, 230, 370, p(4, 'سه تقسیم بر ده', .5) * o5, 1); put(fx, 285, 370, p(4, 'نه تقسیم بر ده', .5) * o5, 1); put(F2, 340, 370, p(4, 'نه تقسیم بر ده', .5) * o5, 1);
       put(fe, 395, 370, p(4, 'صورت‌ها', .5) * o5, 1); put(F3, 460, 370, p(4, 'صورت‌ها', .5) * o5, 1);
@@ -622,7 +622,7 @@ MATHFILM.anims(function (K) {
     var B = [bandE(), bandE(), bandE()], D = [dotE(L, PNK, 8), dotE(L, PNK, 8), dotE(L, PNK, 8)], DL = [nl(L, '4.256', PNK, 17), nl(L, '4.256', PNK, 17), nl(L, '4.256', PNK, 17)];
     var q1 = ln(L, '#868e96', 2.5, '4 4'), q1l = nl(L, '1/4', '#868e96', 14), m2 = ln(L, '#868e96', 2.5, '4 4'), m3 = ln(L, '#868e96', 2.5, '4 4');
     var z1 = zoomC(L), z2 = zoomC(L), lens = lensE(L, 26);
-    var t1 = pc(sv, L, 'بین ۴ و ۵', BLUE, '#fff', 15), t2 = pc(sv, L, 'بین ۴٫۲ و ۴٫۳', BLUE, '#fff', 15), t3 = pc(sv, L, 'بین ۴٫۲۵ و ۴٫۲۶', BLUE, '#fff', 15);
+    var t1 = pc(sv, L, 'بین ۴ و ۵', BLUE, '#fff', 15), t2 = pc(sv, L, 'بین ۴٫۲ و ۴٫۳', BLUE, '#fff', 13), t3 = pc(sv, L, '۴٫۲۵ تا ۴٫۲۶', BLUE, '#fff', 13);
     var e1 = pc(sv, L, 'هر قسمت ۰٫۱', ORA, '#fff', 14), e2 = pc(sv, L, 'هر قسمت ۰٫۰۱', ORA, '#fff', 14);
     var R = ['یکان', 'دهم', 'صدم'].map(function (s) { return pc(sv, L, s, GRN, '#ebfbee', 15); }), thk = think(sv, L);
     return function (t, P, x) {
@@ -631,7 +631,7 @@ MATHFILM.anims(function (K) {
       bandAt(B[0], x1v(4), x1v(5), Y[0], p(1, 'بین چهار و پنج', .6) * (1 - p(3, 0, .5)));
       chipAt(t1, 690, Y[0], p(1, 'بین چهار و پنج', .6) * (1 - p(7, 0, .4)));
       lnSet(q1, p(2, 'یک‌چهارم است', .6) * (1 - p(3, 0, .5)), x1v(4.25), Y[0] - 22, x1v(4.25), Y[0] + 4); put(q1l, x1v(4.25), Y[0] - 32, p(2, 'یک‌چهارم است', .5) * (1 - p(3, 0, .5)), 1);
-      var u1 = eio(p(2, 'کمی جلوتر', 1.2)); put(D[0], lerp(x1v(4), x1v(4.256), u1), Y[0], p(2, 'کمی جلوتر', .5), 1); put(DL[0], x1v(4.256) - 4, Y[0] - 30, p(2, 'می‌گذاریم', .5) * (1 - p(2, 'یک‌چهارم است', .1) * 0) * (p(3, 0, .1) > 0 ? 0 : 1), 1);
+      var u1 = eio(p(2, 'کمی جلوتر', 1.2)); put(D[0], lerp(x1v(4), x1v(4.256), u1), Y[0], p(2, 'کمی جلوتر', .5), 1); put(DL[0], x1v(4.256) + 6, Y[0] - 54, p(2, 'می‌گذاریم', .5) * (1 - p(2, 'یک‌چهارم است', .1) * 0) * (p(3, 0, .1) > 0 ? 0 : 1), 1);
       /* ۳: ذره‌بین اول */
       var aL = p(3, 'با ذره‌بین', 1), aL2 = p(5, 'باز هم ذره‌بین', 1), lx = aL2 > 0 ? lerp(x1v(4.5), x2v(4.25), eio(aL2)) : x1v(4.5), ly = aL2 > 0 ? lerp(Y[0], Y[1], eio(aL2)) : Y[0];
       var lv = (aL > 0 ? 1 : 0) * (1 - p(5, 'ده قسمت', .5)); if (lv > 0) { op(lens, lv * cl(aL * 2)); at(lens, lx, ly, aL2 > 0 ? .7 : 1); } else op(lens, 0);
@@ -640,7 +640,7 @@ MATHFILM.anims(function (K) {
       chipAt(e1, 690, Y[1] - 40, p(3, 'ده قسمت', .5) * (1 - p(7, 0, .4)));
       /* ۴ */
       bandAt(B[1], x2v(4.2), x2v(4.3), Y[1], p(4, 'بین چهار و دو دهم', .6) * (1 - p(5, 'ده قسمت', .5)));
-      chipAt(t2, 690, Y[1], p(4, 'بین چهار و دو دهم', .6) * (1 - p(7, 0, .4)));
+      chipAt(t2, 682, Y[1], p(4, 'بین چهار و دو دهم', .6) * (1 - p(7, 0, .4)));
       lnSet(m2, p(4, 'از وسط', .5), x2v(4.25), Y[1] - 20, x2v(4.25), Y[1] + 4);
       var u2 = eio(p(4, 'کمی از وسط', 1)); put(D[1], lerp(x2v(4.2), x2v(4.256), u2), Y[1], p(4, 'رقم دهم', .5), 1); put(DL[1], x2v(4.256), Y[1] - 30, p(4, 'کمی از وسط', .5), 1);
       /* ۵ */
@@ -649,7 +649,7 @@ MATHFILM.anims(function (K) {
       chipAt(e2, 690, Y[2] - 40, p(5, 'هر قسمت یک صدم', .5) * (1 - p(7, 0, .4)));
       /* ۶ */
       bandAt(B[2], x3v(4.25), x3v(4.26), Y[2], p(6, 'پس بین', .6));
-      chipAt(t3, 690, Y[2], p(6, 'پس بین', .6) * (1 - p(7, 0, .4)));
+      chipAt(t3, 682, Y[2], p(6, 'پس بین', .6) * (1 - p(7, 0, .4)));
       lnSet(m3, p(6, 'کمی از وسط', .5), x3v(4.255), Y[2] - 20, x3v(4.255), Y[2] + 4);
       var u3 = eio(p(6, 'کمی از وسط', 1)); put(D[2], lerp(x3v(4.25), x3v(4.256), u3), Y[2], p(6, 'عدد ما', .5), 1); put(DL[2], x3v(4.256) + 10, Y[2] - 30, p(6, 'کمی از وسط', .5), 1);
       /* ۷ */
@@ -660,7 +660,7 @@ MATHFILM.anims(function (K) {
 
   /* ───────── تمرین ۴: نوشتن گسترده در جدول ارزش مکانی ───────── */
   A.expand = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['… = (9 × 0.001) + … + (5 × 1)', 0, W(0, 'خط اول'), null, null, true], ['23.048 = ?', 0, W(0, 'خط دوم'), null, null, true]], gap: 330, cs: 20 }), L = Q.layer;
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['خط اول: عدد چند است؟', 0, W(0, 'خط اول')], ['23.048 = ?', 0, W(0, 'خط دوم'), null, null, true]], gap: 330, cs: 20 }), L = Q.layer;
     var tb = pvt(sv, L, { x: 200, y: 120, cw: 72, hh: 30, rh: 46, rows: 1, cols: ['دهگان', 'یکان', 'دهم', 'صدم', 'هزارم'], dot: 1, hs: 15 });
     var XS = [135, 295, 455, 615], C4 = [BLUE, ORA, GRN, PUR];
     var E1 = ['(5 × 1)', '(6 × 0.1)', '(3 × 0.01)', '(9 × 0.001)'].map(function (s, k) { return eqc(sv, L, s, C4[k], 17); }), P1 = [0, 1, 2].map(function () { return nl(L, '+', INK, 22); });
@@ -703,7 +703,7 @@ MATHFILM.anims(function (K) {
     var ax = axisN(L, { x0: 130, x1: 630, y: 190, n: 20, major: 10, labs: function (k) { return k === 0 ? '2.9' : k === 10 ? '3' : k === 20 ? '3.1' : null; }, size: 19, col: PUR, ly: -30 });
     var X = function (k) { return 130 + k * 25; }, KS = [5, 9, 13, 18], AN = ['2.95', '2.99', '3.03', '3.08'];
     var arr = KS.map(function () { return arrE(L, GRN); }), bl = KS.map(function () { return blankE(L, 70, 36); }), an = AN.map(function (s) { return eqc(sv, L, s, GRN, 20); });
-    var h1 = hops(L, 10, ORA), h2 = hops(L, 10, ORA), hA = hops(L, 5, PNK), hB = hops(L, 1, PNK, function () { return '−1'; }), hC = hops(L, 3, PNK), hD = hops(L, 8, PNK), hE = hops(L, 2, BLUE, function (i) { return '−' + (i + 1); });
+    var h1 = hops(L, 10, ORA, function (i) { return i === 9 ? '' : String(i + 1); }), h2 = hops(L, 10, ORA, function (i) { return i === 9 ? '' : String(i + 1); }), hA = hops(L, 5, PNK), hB = hops(L, 1, PNK, function () { return '−1'; }), hC = hops(L, 3, PNK), hD = hops(L, 8, PNK), hE = hops(L, 2, BLUE, function (i) { return '−' + (i + 1); });
     var c1 = eqc(sv, L, '0.1 ÷ 10 = 0.01', ORA, 20), c1l = pc(sv, L, 'هر قسمت = ۰٫۰۱', ORA, '#fff', 17), z1 = eqc(sv, L, '2.9 = 2.90', PUR, 17), z2 = eqc(sv, L, '3.1 = 3.10', PUR, 17);
     var mid = pc(sv, L, 'درست وسط', PNK, '#fff', 15), s290 = eqc(sv, L, '2.90 + 0.09 = 2.99', PNK, 17), w33 = eqc(sv, L, '3.03 ≠ 3.3', RED, 20), w33l = pc(sv, L, '۳٫۳ خیلی دورتر است', RED, '#fff', 15), thk = think(sv, L), bs = K.burst(L, 18);
     return function (t, P, x) {
@@ -719,11 +719,11 @@ MATHFILM.anims(function (K) {
       /* ۳ تا ۶: چهار فلش */
       var o = function (i) { return 1 - p(i + 1, 0, .5); };
       hA.set(sp(3, 'پنج قسمت', 'دو و نود', 1.6) * 5, function (k) { return X(k); }, 190, 5, o(3), 14); chipAt(mid, X(5), 120, p(3, 'درست وسط', .5) * o(3));
-      hB.set(p(4, 'یک قسمت مانده', 1), function (k) { return X(10 - k); }, 190, 1, o(4), 16); chipAt(s290, 380, 380, p(4, 'نه قسمت جلوتر', .6) * o(4));
+      hB.set(p(4, 'یک قسمت مانده', 1), function (k) { return X(10 - k); }, 190, 1, o(4), 30); chipAt(s290, 400, 432, p(4, 'نه قسمت جلوتر', .6) * o(4));
       hC.set(sp(5, 'سه قسمت جلو', 'سه و سه صدم', 1.4) * 3, function (k) { return X(10 + k); }, 190, 3, o(5), 14);
       chipAt(w33, 300, 380, p(5, 'حواست باشد', .6) * o(5)); chipAt(w33l, 520, 380, p(5, 'خیلی دورتر', .6) * o(5));
       hD.set(sp(6, 'هشت قسمت', 'یا دو', 2) * 8, function (k) { return X(10 + k); }, 190, 8, 1, 14);
-      hE.set(p(6, 'دو قسمت مانده', 1.4) * 2, function (k) { return X(20 - k); }, 190, 2, 1, 22);
+      hE.set(p(6, 'دو قسمت مانده', 1.4) * 2, function (k) { return X(20 - k); }, 190, 2, 1, 30);
       bAt(bs, X(18), 286, t, x, 6, W(6, 'سه و هشت صدم'));
       thk(x, sh, 690, 380);
     };
@@ -736,13 +736,13 @@ MATHFILM.anims(function (K) {
     var XB = [650, 545, 440, 335, 230, 125], DEC = ['0.5', '3.6', '0.36', '306', '3.61', '0.036'], GRP = [0, 1, 0, 2, 1, 0], GC = [BLUE, ORA, RED];
     var it = [fracE(L, '', '3', '6', INK, 20), fracE(L, '3', '3', '5', INK, 20), nl(L, '0.36', INK, 24), nr(L, 'سیصد و شش', INK, 18), nl(L, '3.61', INK, 24), nl(L, '0.036', INK, 24)];
     var dc = DEC.map(function (s) { return nl(L, s, INK, 24); }), arrow = [0, 1, 2, 3, 4, 5].map(function () { return ln(L, '#ced4da', 2.5, '3 4'); });
-    var fc1 = TB.fchain(sv, L, { x: [300, 420], y: 300, size: 26, items: [['3', '6'], ['1', '2']], ops: [null, '÷ 3'], keep: true }), fe1 = nl(L, '= 0.5', GRN, 26);
-    var fc2 = TB.fchain(sv, L, { x: [320, 440], y: 300, size: 26, items: [['3', '5'], ['6', '10']], ops: [null, '× 2'], keep: true }), w3a = nl(L, '3', INK, 32), w3b = nl(L, '3', INK, 32), fe2 = nl(L, '= 3.6', GRN, 26);
+    var fc1 = TB.fchain(sv, L, { x: [300, 420], y: 300, size: 26, items: [[3, 6], [1, 2]], ops: [null, '÷ 3'], keep: true }), fe1 = nl(L, '= 0.5', GRN, 26);
+    var fc2 = TB.fchain(sv, L, { x: [320, 440], y: 300, size: 26, items: [[3, 5], [6, 10]], ops: [null, '× 2'], keep: true }), w3a = nl(L, '3', INK, 32), w3b = nl(L, '3', INK, 32), fe2 = nl(L, '= 3.6', GRN, 26);
     var nat = pc(sv, L, 'عدد طبیعی، بدون ممیز', RED, '#fff', 15);
-    var GL = [pc(sv, L, 'قسمت صحیح ۰', BLUE, '#e7f5ff', 15), pc(sv, L, 'قسمت صحیح ۳', ORA, '#fff4e6', 15), pc(sv, L, 'بزرگ‌ترین', RED, '#fff5f5', 15)];
+    var GT = ['صحیح: ۰', 'صحیح: ۳', 'بزرگ‌ترین'], GB = ['#e7f5ff', '#fff4e6', '#fff5f5'], GL = GRP.map(function (q) { return pc(sv, L, GT[q], GC[q], GB[q], 13); });
     var cA = eqc(sv, L, '0.036 < 0.36 < 0.5', BLUE, 22), cB = eqc(sv, L, '3.60 < 3.61', ORA, 22);
     /* ردیف مرتب */
-    var SO = [5, 2, 0, 1, 4, 3], XS = [130, 230, 330, 430, 530, 640], lts = [0, 1, 2, 3, 4].map(function () { return nl(L, '<', PNK, 24); });
+    var SO = [5, 2, 0, 1, 4, 3], XS = [130, 230, 330, 430, 530, 640], lts = [0, 1, 2, 3, 4].map(function () { var e = g(L); S(e, 'path', { d: 'M6 -8 L-6 0 L6 8', fill: 'none', stroke: PNK, 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); op(e, 0); return e; });
     var axl = ln(L, INK, 3), axh = S(L, 'path', { d: 'M0 -7 L12 0 L0 7 Z', fill: INK }), axt = pc(sv, L, 'بزرگ‌تر', INK, '#fff', 14); op(axh, 0);
     var thk = think(sv, L), bs = K.burst(L, 18);
     var NI = ['سه ششم همان', 'سه و سه پنجم:', 'سیصد و شش یک', 'سی و شش صدم،', 'سه و شصت و یک صدم،', 'سی و شش هزارم.'], IX = [1, 2, 3, 3, 3, 3], ID = [0, 1, 3, 2, 4, 5];
@@ -763,7 +763,7 @@ MATHFILM.anims(function (K) {
       chipAt(nat, XB[3], 250, p(3, 'بدون ممیز', .6) * (1 - p(4, 0, .4)));
       /* ۴: گروه‌ها */
       var o5 = 1 - p(5, 0, .4);
-      chipAt(GL[0], 380, 290, p(4, 'صفر است', .6) * o5); chipAt(GL[1], 210, 290, p(4, 'دو تا سه', .6) * o5); chipAt(GL[2], 560, 290, p(4, 'از همه بزرگ‌تر', .6) * o5);
+      GL.forEach(function (e, j) { chipAt(e, XB[j], 240, p(4, ['صفر است', 'دو تا سه', 'از همه بزرگ‌تر'][GRP[j]], .6) * o5); });
       chipAt(cA, 380, 290, p(5, 'از همه کوچک‌تر', .6) * ON); chipAt(cB, 380, 340, p(6, 'کمتر است', .6) * ON);
       /* ۷: ردیف مرتب و محور */
       lts.forEach(function (e, k) { put(e, (XS[k] + XS[k + 1]) / 2, 390, p(7, ['سی و شش صدم،', 'سه ششم،', 'سه و سه پنجم،', 'سه و شصت و یک صدم،', 'و سیصد و شش'][k], .5, .02), 1); });
@@ -786,6 +786,21 @@ MATHFILM.anims(function (K) {
       put(dt, lerp(xv, xr, eio(aS)), 0, aR * a, 1); chipAt(lb, x, y + 112, aR * a); chipAt(rc, x, y + 154, aRes * a);
     } };
   }
+  function bigCol(sv, L, rows, res, rcol) { return colAdd(sv, L, { x: 225, y: 118, cw: 70, hh: 32, rh: 44, cols: ['دهگان', 'یکان', 'دهم', 'صدم', 'هزارم'], dot: 1, rows: rows, res: res, fs: 28, rcol: rcol || [BLUE, ORA, PUR], hs: 15 }); }
+  function mkWalk(sv, L, CA, steps, cy, col) {
+    var chs = steps.map(function (s) { return s[5] ? eqc(sv, L, s[5], col || ORA, 18) : null; });
+    return function (p, f) {
+      f = f == null ? 1 : f; var on = 0;
+      steps.forEach(function (s, k) {
+        var nx = steps[k + 1], a = p(s[1], s[2], .4), b = nx ? p(nx[1], nx[2], .4) : p(s[1] + 1, 0, .4), w = a * (1 - b) * f;
+        if (w > 0) { CA.hl(s[0], w); on = 1; }
+        CA.out(s[0], (s[3] ? p(s[1], s[3], .6) : p(s[1], s[2], .6, .05)) * f);
+        if (s[4]) CA.carry(s[0], p(s[1], s[4], 1.1) * f);
+        if (chs[k]) chipAt(chs[k], (CA.X(0) + CA.X(CA.nc - 1)) / 2, cy || CA.bottom() + 32, w);
+      });
+      if (!on) CA.hl(0, 0);
+    };
+  }
   function jarE(L) { var c = g(L); K.rr(c, -46, -30, 92, 60, 14, '#fff9db', '#fab005', 2.5); T(c, 0, 42, 'ممیزها این‌جا', { size: 13, w: 900, fill: '#b08900' }); op(c, 0); return c; }
   function ruleE(sv, L) { return [pc(sv, L, 'رقم صدم پنج یا بیشتر: دهم یکی بالا', GRN, '#ebfbee', 16), pc(sv, L, 'رقم صدم کمتر از پنج: دهم همان', BLUE, '#e7f5ff', 16)]; }
 
@@ -800,7 +815,7 @@ MATHFILM.anims(function (K) {
     var c13 = eqc(sv, L, '1 + 3 = 4', ORA, 20), c13l = pc(sv, L, 'رقم اعشاری', ORA, '#fff', 14), dr = dnum(L, '14.5200', { size: 40, colors: [GRN, GRN, RED, GRN, GRN, GRN, GRN] }), hp = hops(L, 4, ORA), res = eqc(sv, L, '14.5200 = 14.52', GRN, 22);
     var ax = axisN(L, { x0: 160, x1: 600, y: 300, n: 30, major: 10, half: 5, labs: function (k) { return k % 10 ? null : (14.3 + k / 100).toFixed(1); }, size: 17 });
     var XA = function (v) { return 160 + (v - 14.3) * 1466.7; }, dA = dotE(L, PUR, 9), dE = dotE(L, GRN, 9), lA = pc(sv, L, 'تقریبی ۱۴٫۴', PUR, '#fff', 15), lE = pc(sv, L, 'دقیق ۱۴٫۵۲', GRN, '#fff', 15);
-    var gap = ln(L, ORA, 5), gl = eqc(sv, L, '14.52 − 14.4 = 0.12', ORA, 20), why = pc(sv, L, '۳٫۰۲۵ را کمی کوچک‌تر گرفتیم: ۳', '#868e96', '#fff', 15), thk = think(sv, L), bs = K.burst(L, 18);
+    var gap = ln(L, ORA, 5), gl = eqc(sv, L, '14.52 − 14.4 = 0.12', ORA, 20), why = pc(sv, L, 'چون به جای ۳٫۰۲۵، ۳ را گرفتیم', '#868e96', '#fff', 15), thk = think(sv, L), bs = K.burst(L, 18);
     return function (t, P, x) {
       var p = PPf(P, W), sh = Q.draw(t, P, x);
       chipAt(hd, 420, 82, sh); chipAt(badge, 640, 82, p(3, 'پس چهارده', .5));
