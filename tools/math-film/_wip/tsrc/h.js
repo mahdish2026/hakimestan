@@ -286,7 +286,7 @@ MATHFILM.anims(function (K) {
     var S1 = ST[k], row0 = k === 0 ? aPass : passOn(ST[k - 1], S1, aPass);
     S1.A.set(a, a, [row0, aPiece >= 1 ? 1 : 0], [0, aPiece >= 1 ? 1 : 0], a);
     chipAt(S1.tag, S1.cx, S1.A.bottom() + 20, a);
-    if (aPiece > 0 && aPiece < 1) { op(S1.pc, 1); flyTo(S1.pc, from[0], from[1], S1.cx, S1.A.Y(1), aPiece, 50); } else if (aPiece >= 1) op(S1.pc, 0);
+    if (aPiece > 0 && aPiece < 1) { op(S1.pc, 1); flyTo(S1.pc, from[0], from[1], S1.cx, S1.A.Y(1), aPiece, 50); } else op(S1.pc, 0);
   }
   function coverE(sv, L, s, col, x, y, dec) {
     /* عدد که قسمت اعشاری‌اش زیر یک کاغذ خاکستری پوشانده می‌شود: set(a, aCover) */

@@ -1,7 +1,7 @@
 
   /* ───────── کار در کلاس ۲: دو تفریق اشتباه ───────── */
   A.errors = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['7.4 − 1.189 = 6.389 ?', 0, W(0, 'تفریق‌های زیر'), null, null, 1], ['4.579 − 2.35 = 43.44 ?', 0, W(0, 'اشکال هر یک'), null, null, 1]], gap: 320 }), L = Q.layer;
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['7.4 − 1.189 = 6.389 ?', 0, W(0, 'تفریق‌های زیر'), null, null, 1], ['4.579 − 2.35 = 43.44 ?', 0, W(0, 'اشکال هر یک'), null, null, 1]], gap: 330, cs: 20 }), L = Q.layer;
     var CO = ['یکان', 'دهم', 'صدم', 'هزارم'];
     /* بخش ۱ */
     var est1 = eqc(sv, L, '7 − 1 = 6', PUR, 21), wr1 = eqc(sv, L, '6.389', RED, 24), q1 = pc(sv, L, 'نزدیک ۶ ، پس اشتباه کجاست؟', RED, '#fff', 17);
@@ -99,7 +99,7 @@
       }
       SB.set(a1, n10 / 10 + (p(1, 'ده قسمت', .1) > 0 ? .02 : 0), fills);
       cnt.forEach(function (e, k) { put(e, SB.X(k) + SB.pw / 2, 160, (n10 > k ? 1 : 0) * (1 - p(3, 0, .5)), 1); });
-      br.set(p(1, 'یک یعنی', .6) * (1 - p(3, 0, .5)), 590, 176, 224); chipAt(one, 660, 200, p(1, 'یک یعنی', .5) * (1 - p(3, 0, .5)));
+      br.set(p(1, 'یک یعنی', .6) * (1 - p(3, 0, .5)), 590, 176, 224); chipAt(one, 380, 262, p(1, 'یک یعنی', .5) * (1 - p(3, 0, .5)));
       /* ۲: سه خانه */
       var a2 = p(2, 0, .6);
       put(eqL, 230, 330, a2, 1); boxes.forEach(function (b, k) { pop(b, BX[k], 330, p(2, 'سه عدد', .5, k * .04)); }); plus.forEach(function (e, k) { put(e, (BX[k] + BX[k + 1]) / 2, 330, p(2, 'سه عدد', .5), 1); });
@@ -127,7 +127,7 @@
 
   /* ───────── ص۱۴۶ تمرین ۱: خانه‌های خالی دو تفریق ───────── */
   A.blank1 = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['جاهای خالی را پر کنید', 0, W(0, 'جاهای خالی')], ['اول دو تفریق سمت راست', 0, W(0, 'سمت راست')]], gap: 300 }), L = Q.layer;
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['جاهای خالی را پر کنید', 0, W(0, 'جاهای خالی')], ['اول دو تفریق سمت راست', 0, W(0, 'سمت راست')]], gap: 330, cs: 21 }), L = Q.layer;
     var T1 = colSub(sv, L, { x: 250, y: 125, cw: 72, hh: 32, rh: 50, cols: ['دهگان', 'یکان', 'دهم', 'صدم'], dot: 1, rows: ['10.42', '5.27'], res: '5.15', fs: 30, rcol: [BLUE, ORA], hs: 15, bs: 17 });
     var B1 = [blankE(L), blankE(L), blankE(L)], tk1 = tokE(sv, L, '+10'), h10 = halo(L, PNK, 4);
     var c2 = [eqc(sv, L, '? − 7 = 5', PNK, 21), eqc(sv, L, '9 − 7 = 2', RED, 20), eqc(sv, L, '12 − 7 = 5', GRN, 21)], x9 = cross(L, .6);
@@ -184,7 +184,7 @@
     var k1 = eqc(sv, L, '15.285 − 0.733 = 14.552', GRN, 20), ok1 = tick(L, .7);
     var J2 = colAdd(sv, L, { x: 260, y: 125, cw: 70, hh: 32, rh: 50, cols: ['دهگان', 'یکان', 'دهم', 'صدم'], dot: 1, rows: ['12.39', '4.66'], res: '17.05', fs: 30, rcol: [BLUE, ORA], hs: 15 });
     var B2 = [0, 1, 2, 3].map(function () { return blankE(L); });
-    var c6 = eqc(sv, L, '9 + 6 = 15', GRN, 20), c7 = eqc(sv, L, '4 + 6 = 10', GRN, 20), c8 = [eqc(sv, L, '3 + 4 = 7', GRN, 20), eqc(sv, L, '1', GRN, 20)];
+    var c6 = eqc(sv, L, '9 + 6 = 15', GRN, 20), c7 = eqc(sv, L, '4 + 6 = 10', GRN, 20), c8 = [eqc(sv, L, '3 + 4 = 7', GRN, 20)];
     var ans = eqc(sv, L, '12.39 + 4.66 = 17.05', GRN, 23), bs = K.burst(L, 18);
     return function (t, P, x) {
       var p = PPf(P, W), clk = x.clk; bd.set(x.clk); AR.set(0, t);

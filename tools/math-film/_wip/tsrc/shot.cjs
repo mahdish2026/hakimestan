@@ -8,6 +8,7 @@ const [, , L, mode, list, nArg] = process.argv;
 (async () => {
   const browser = await pup.launch({ executablePath: await chrome.executablePath(), args: [...chrome.args, '--autoplay-policy=no-user-gesture-required'], protocolTimeout: 600000 });
   const page = await browser.newPage();
+  await page.setBypassServiceWorker(true); await page.setCacheEnabled(false);
   await page.setViewport({ width: 1100, height: 760 });
   await page.evaluateOnNewDocument(() => { try { localStorage.setItem('hakimestan_student_name', 'آزمون'); } catch (e) {} });
   const msgs = [];

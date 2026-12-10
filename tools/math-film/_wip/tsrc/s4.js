@@ -128,7 +128,7 @@
 
   /* ───────── تمرین ۴: مسابقهٔ شنا ───────── */
   A.swim = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['گروه تلاش و گروه امید', 0, W(0, 'گروه تلاش')], ['زمان کمتر برنده است', 0, W(0, 'زمان کمتری')]], gap: 280 }), L = Q.layer;
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['گروه تلاش و گروه امید', 0, W(0, 'گروه تلاش')], ['زمان کمتر برنده است', 0, W(0, 'زمان کمتری')]], gap: 330, cs: 21 }), L = Q.layer;
     var lanes = [0, 1].map(function (k) { var l = K.rr(L, 150, 190 + k * 80, 500, 46, 12, k ? '#e7f5ff' : '#fff4e6', k ? BLUE : ORA, 2.5); op(l, 0); return l; });
     var sw = [swimmer(L, ORA), swimmer(L, BLUE)], ln1 = [pc(sv, L, 'تلاش', ORA, '#fff', 16), pc(sv, L, 'امید', BLUE, '#fff', 16)], fin = ln(L, RED, 4, '8 6'), less = pc(sv, L, 'زمان کمتر = برنده', GRN, '#fff', 19);
     var cf = function (x0, rows, res, col) { return colAdd(sv, L, { x: x0, y: 112, cw: 54, hh: 26, rh: 34, cols: ['دهگان', 'یکان', 'دهم', 'صدم'], dot: 1, rows: rows, res: res, fs: 22, hs: 12, rcol: [col, col, col, col] }); };

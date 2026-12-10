@@ -286,7 +286,7 @@ MATHFILM.anims(function (K) {
     var S1 = ST[k], row0 = k === 0 ? aPass : passOn(ST[k - 1], S1, aPass);
     S1.A.set(a, a, [row0, aPiece >= 1 ? 1 : 0], [0, aPiece >= 1 ? 1 : 0], a);
     chipAt(S1.tag, S1.cx, S1.A.bottom() + 20, a);
-    if (aPiece > 0 && aPiece < 1) { op(S1.pc, 1); flyTo(S1.pc, from[0], from[1], S1.cx, S1.A.Y(1), aPiece, 50); } else if (aPiece >= 1) op(S1.pc, 0);
+    if (aPiece > 0 && aPiece < 1) { op(S1.pc, 1); flyTo(S1.pc, from[0], from[1], S1.cx, S1.A.Y(1), aPiece, 50); } else op(S1.pc, 0);
   }
   function coverE(sv, L, s, col, x, y, dec) {
     /* عدد که قسمت اعشاری‌اش زیر یک کاغذ خاکستری پوشانده می‌شود: set(a, aCover) */
@@ -711,7 +711,7 @@ MATHFILM.anims(function (K) {
     var CA = colSub(sv, L, { x: 500, y: 120, cw: 72, hh: 32, rh: 48, cols: ['صدگان', 'دهگان', 'یکان'], dot: null, rows: ['820', '456'], res: '364', fs: 30, rcol: [BLUE, ORA], hs: 15, bs: 18, bx: 13 });
     var tk1 = tokE(sv, L, '+10'), tk2 = tokE(sv, L, '+10');
     var cs = [eqc(sv, L, '10 − 6 = 4', PNK, 20), eqc(sv, L, '11 − 5 = 6', BLUE, 20), eqc(sv, L, '7 − 4 = 3', '#b08900', 20)];
-    var r364 = eqc(sv, L, '820 − 456 = 364 → 0.364', GRN, 21), chk = eqc(sv, L, '364 + 456 = 820', GRN, 21), tk = tick(L, .7);
+    var r364 = eqc(sv, L, '820 − 456 = 364', GRN, 21), r364b = pc(sv, L, 'یعنی ۰٫۳۶۴', GRN, '#fff', 19), chk = eqc(sv, L, '364 + 456 = 820', GRN, 21), tk = tick(L, .7);
     var thk = think(sv, L), bs = K.burst(L, 18);
     return function (t, P, x) {
       var p = PPf(P, W), sh = Q.draw(t, P, x);
@@ -737,7 +737,7 @@ MATHFILM.anims(function (K) {
       CA.bor(0, p(5, 'هشت، هفت', .8), '7', 0); tokFly(tk2, CA, 0, 1, p(5, 'هشت، هفت', 1.2, .03)); CA.bor(1, p(5, 'یک، یازده', .8), '11', 1);
       CA.out(1, p(5, 'پنج، شش', .6)); CA.out(0, p(6, 'چهار، سه', .6));
       chipAt(cs[0], 300, 400, p(4, 'ده منهای شش', .5) * (1 - p(5, 0, .5))); chipAt(cs[1], 300, 400, p(5, 'یازده منهای', .5) * (1 - p(6, 0, .5))); chipAt(cs[2], 300, 400, p(6, 0, .5) * (1 - p(6, 'حاصل', .5)));
-      chipAt(r364, 380, 400, p(6, 'یعنی صفر', .6) * (1 - p(7, 0, .5)));
+      chipAt(r364, 290, 400, p(6, 'حاصل', .6) * (1 - p(7, 0, .5))); chipAt(r364b, 500, 400, p(6, 'یعنی صفر', .6) * (1 - p(7, 0, .5)));
       chipAt(chk, 300, 400, p(7, 0, .6)); pop(tk, 440, 400, p(7, 'درست است', .5));
       thk(x, sh, 640, 260);
       bAt(bs, CA.X(1), CA.Y(2), t, x, 6, W(6, 'چهار، سه'));
@@ -781,8 +781,8 @@ MATHFILM.anims(function (K) {
         S1.out(c, p(i, NE[k], .6));
         chipAt(cs[k], XS[k] + 78, 390, p(i, .2, .5) * (1 - p(i + 1, 0, .5)));
       });
-      chipAt(chk, 300, 446, p(7, 'امتحان', .6)); pop(tk, 470, 446, p(7, 'درست است', .5));
-      chipAt(ans, 560, 496, p(7, 'مثل حدسمان', .6));
+      chipAt(chk, 300, 432, p(7, 'امتحان', .6)); pop(tk, 470, 432, p(7, 'درست است', .5));
+      chipAt(ans, 560, 478, p(7, 'مثل حدسمان', .6));
       thk(x, sh, 640, 260);
       bAt(bs, ST[3].X(0), ST[3].Y(2), t, x, 6, W(6, 'صفر، پنج'));
     };
@@ -874,7 +874,7 @@ MATHFILM.anims(function (K) {
 
   /* ───────── کار در کلاس ۲: دو تفریق اشتباه ───────── */
   A.errors = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['7.4 − 1.189 = 6.389 ?', 0, W(0, 'تفریق‌های زیر'), null, null, 1], ['4.579 − 2.35 = 43.44 ?', 0, W(0, 'اشکال هر یک'), null, null, 1]], gap: 320 }), L = Q.layer;
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['7.4 − 1.189 = 6.389 ?', 0, W(0, 'تفریق‌های زیر'), null, null, 1], ['4.579 − 2.35 = 43.44 ?', 0, W(0, 'اشکال هر یک'), null, null, 1]], gap: 330, cs: 20 }), L = Q.layer;
     var CO = ['یکان', 'دهم', 'صدم', 'هزارم'];
     /* بخش ۱ */
     var est1 = eqc(sv, L, '7 − 1 = 6', PUR, 21), wr1 = eqc(sv, L, '6.389', RED, 24), q1 = pc(sv, L, 'نزدیک ۶ ، پس اشتباه کجاست؟', RED, '#fff', 17);
@@ -972,7 +972,7 @@ MATHFILM.anims(function (K) {
       }
       SB.set(a1, n10 / 10 + (p(1, 'ده قسمت', .1) > 0 ? .02 : 0), fills);
       cnt.forEach(function (e, k) { put(e, SB.X(k) + SB.pw / 2, 160, (n10 > k ? 1 : 0) * (1 - p(3, 0, .5)), 1); });
-      br.set(p(1, 'یک یعنی', .6) * (1 - p(3, 0, .5)), 590, 176, 224); chipAt(one, 660, 200, p(1, 'یک یعنی', .5) * (1 - p(3, 0, .5)));
+      br.set(p(1, 'یک یعنی', .6) * (1 - p(3, 0, .5)), 590, 176, 224); chipAt(one, 380, 262, p(1, 'یک یعنی', .5) * (1 - p(3, 0, .5)));
       /* ۲: سه خانه */
       var a2 = p(2, 0, .6);
       put(eqL, 230, 330, a2, 1); boxes.forEach(function (b, k) { pop(b, BX[k], 330, p(2, 'سه عدد', .5, k * .04)); }); plus.forEach(function (e, k) { put(e, (BX[k] + BX[k + 1]) / 2, 330, p(2, 'سه عدد', .5), 1); });
@@ -1000,7 +1000,7 @@ MATHFILM.anims(function (K) {
 
   /* ───────── ص۱۴۶ تمرین ۱: خانه‌های خالی دو تفریق ───────── */
   A.blank1 = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['جاهای خالی را پر کنید', 0, W(0, 'جاهای خالی')], ['اول دو تفریق سمت راست', 0, W(0, 'سمت راست')]], gap: 300 }), L = Q.layer;
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['جاهای خالی را پر کنید', 0, W(0, 'جاهای خالی')], ['اول دو تفریق سمت راست', 0, W(0, 'سمت راست')]], gap: 330, cs: 21 }), L = Q.layer;
     var T1 = colSub(sv, L, { x: 250, y: 125, cw: 72, hh: 32, rh: 50, cols: ['دهگان', 'یکان', 'دهم', 'صدم'], dot: 1, rows: ['10.42', '5.27'], res: '5.15', fs: 30, rcol: [BLUE, ORA], hs: 15, bs: 17 });
     var B1 = [blankE(L), blankE(L), blankE(L)], tk1 = tokE(sv, L, '+10'), h10 = halo(L, PNK, 4);
     var c2 = [eqc(sv, L, '? − 7 = 5', PNK, 21), eqc(sv, L, '9 − 7 = 2', RED, 20), eqc(sv, L, '12 − 7 = 5', GRN, 21)], x9 = cross(L, .6);
@@ -1057,7 +1057,7 @@ MATHFILM.anims(function (K) {
     var k1 = eqc(sv, L, '15.285 − 0.733 = 14.552', GRN, 20), ok1 = tick(L, .7);
     var J2 = colAdd(sv, L, { x: 260, y: 125, cw: 70, hh: 32, rh: 50, cols: ['دهگان', 'یکان', 'دهم', 'صدم'], dot: 1, rows: ['12.39', '4.66'], res: '17.05', fs: 30, rcol: [BLUE, ORA], hs: 15 });
     var B2 = [0, 1, 2, 3].map(function () { return blankE(L); });
-    var c6 = eqc(sv, L, '9 + 6 = 15', GRN, 20), c7 = eqc(sv, L, '4 + 6 = 10', GRN, 20), c8 = [eqc(sv, L, '3 + 4 = 7', GRN, 20), eqc(sv, L, '1', GRN, 20)];
+    var c6 = eqc(sv, L, '9 + 6 = 15', GRN, 20), c7 = eqc(sv, L, '4 + 6 = 10', GRN, 20), c8 = [eqc(sv, L, '3 + 4 = 7', GRN, 20)];
     var ans = eqc(sv, L, '12.39 + 4.66 = 17.05', GRN, 23), bs = K.burst(L, 18);
     return function (t, P, x) {
       var p = PPf(P, W), clk = x.clk; bd.set(x.clk); AR.set(0, t);
@@ -1218,7 +1218,7 @@ MATHFILM.anims(function (K) {
 
   /* ───────── تمرین ۴: مسابقهٔ شنا ───────── */
   A.swim = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['گروه تلاش و گروه امید', 0, W(0, 'گروه تلاش')], ['زمان کمتر برنده است', 0, W(0, 'زمان کمتری')]], gap: 280 }), L = Q.layer;
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['گروه تلاش و گروه امید', 0, W(0, 'گروه تلاش')], ['زمان کمتر برنده است', 0, W(0, 'زمان کمتری')]], gap: 330, cs: 21 }), L = Q.layer;
     var lanes = [0, 1].map(function (k) { var l = K.rr(L, 150, 190 + k * 80, 500, 46, 12, k ? '#e7f5ff' : '#fff4e6', k ? BLUE : ORA, 2.5); op(l, 0); return l; });
     var sw = [swimmer(L, ORA), swimmer(L, BLUE)], ln1 = [pc(sv, L, 'تلاش', ORA, '#fff', 16), pc(sv, L, 'امید', BLUE, '#fff', 16)], fin = ln(L, RED, 4, '8 6'), less = pc(sv, L, 'زمان کمتر = برنده', GRN, '#fff', 19);
     var cf = function (x0, rows, res, col) { return colAdd(sv, L, { x: x0, y: 112, cw: 54, hh: 26, rh: 34, cols: ['دهگان', 'یکان', 'دهم', 'صدم'], dot: 1, rows: rows, res: res, fs: 22, hs: 12, rcol: [col, col, col, col] }); };
