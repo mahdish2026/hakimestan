@@ -885,7 +885,7 @@ MATHFILM.anims(function (K) {
     var Rf = RHS[4], d8 = rseg(L, INK, 3), d5 = rseg(L, INK, 3), l8 = nl(L, '8', INK, 17), l5 = nl(L, '5', INK, 17), l20 = RHS.map(function () { return nl(L, '20', '#fff', 17); });
     var vl = [1, 2, 3, 4].map(function () { return sgm(L, INK, 3, '7 5'); }), gn = gonE(L, 75), pen = pencilE(L);
     var corners = []; RHS.forEach(function (q, k) { var x0 = X0 + cw * k, x1 = x0 + cw, y0 = Y0, y1 = Y0 + SH; [[q[0], [x1, y0], q[1]], [q[1], [x1, y1], q[2]], [q[2], [x0, y1], q[3]], [q[3], [x0, y0], q[0]]].forEach(function (tr) { corners.push({ tr: tr, e: piece(L, tr, '#868e96', '#fff', 1.5), M: mid(tr[0], tr[2]) }); }); });
-    var FC = TB.fchain(sv, L, { x: [130, 260], y: 440, size: 30, items: [[100, 200], [1, 2]], ops: [null, '÷ 100'], hl: 1, keep: true, ls: 12 });
+    var FC = TB.fchain(sv, L, { x: [130, 260], y: 418, size: 30, items: [[100, 200], [1, 2]], ops: [null, '÷ 100'], hl: 1, keep: true, ls: 12 });
     var CA = CS(sv, L, [{ t: '40 × 5 = 200', i: 1, n: 'چهل ضرب', x: 610, y: 330, c: INK }, { t: '40 ÷ 5 = 8', i: 2, n: 'چهل تقسیم', x: 610, y: 374, c: INK },
       { t: '8 × 5 = 40', i: 3, n: 'هشت ضرب', x: 420, y: 330, c: INK }, { t: '40 ÷ 2 = 20', i: 3, n: 'تقسیم بر دو', x: 420, y: 374, c: INK }, { t: '5 × 20 = 100', i: 3, n: 'پنج لوزی', x: 420, y: 418, c: ORA, z: 20 },
       { t: 'هر لوزی = نصف مستطیل خودش', i: 6, n: 'نصف مستطیل', x: 540, y: 466, c: PUR, r: 1, bg: '#f3f0ff' }, { t: 'کل رنگی = نصف نوار', i: 6, n: 'نصف نوار', x: 540, y: 508, c: GRN, r: 1, bg: '#ebfbee', z: 18 }]);
@@ -920,7 +920,7 @@ MATHFILM.anims(function (K) {
     var RR1 = rhom([-220, 0], 70, 36); S(r1, 'rect', { x: -290, y: -36, width: 140, height: 72, fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-dasharray': '6 4' });
     var c1 = [[RR1[0], [-150, -36], RR1[1]], [RR1[1], [-150, 36], RR1[2]], [RR1[2], [-290, 36], RR1[3]], [RR1[3], [-290, -36], RR1[0]]].map(function (q) { return S(r1, 'path', { d: pathL(q, true), fill: LGRY, stroke: '#fff', 'stroke-width': 1.5 }); });
     S(r1, 'path', { d: pathL(RR1, true), fill: LYEL, stroke: '#e8a200', 'stroke-width': 3 });
-    var Zs = [[-265, -30], [-215, -30], [-190, 30], [-290, 30]], Mz = mid(Zs[1], Zs[2]);
+    var Zs = [[-278, -20], [-250, -20], [-236, 20], [-292, 20]], Mz = mid(Zs[1], Zs[2]);
     S(r2, 'path', { d: pathL(Zs, true), fill: LYEL, stroke: '#e8a200', 'stroke-width': 3, 'stroke-linejoin': 'round' }); var zc = piece(r2, Zs, LORA, ORA, 3);
     var LP = [[[-290, 30], [-190, 30], [-190, 6], [-290, 6]], [[-290, 6], [-250, 6], [-250, -36], [-290, -36]], [[-250, -36], [-290, -36], [-250, -48]]], lpc = LP.map(function (q, k) { return S(r3, 'path', { d: pathL(q, true), fill: [LSKY, LGRN, LYEL][k], stroke: PNK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }); });
     var bye = K.card(sv, sv, 520, 110, { fill: '#fff9db', stroke: '#fab005' });
