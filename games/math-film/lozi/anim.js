@@ -95,7 +95,7 @@ MATHFILM.anims(function (K) {
       e.setAttribute('d', d);
     } };
   }
-  function eqc(sv, p, s, col, sz) { return ch(sv, p, s, { size: sz || 19, bg: '#fff', fill: col || INK, stroke: col || '#ced4da' }); }
+  function eqc(sv, p, s, col, sz) { return ch(sv, p, '\u200E' + String(s).replace(/؟/g, '\u200E؟\u200E'), { size: sz || 19, bg: '#fff', fill: col || INK, stroke: col || '#ced4da' }); }
   function pc(sv, p, s, col, bg, sz) { return lab(sv, p, s, { size: sz || 17, bg: bg || '#fff', fill: col || INK, stroke: col || '#ced4da' }); }
   function chipAt(el, x, y, a, out) { pop(el, x, y, cl(a) * (out == null ? 1 : 1 - cl(out))); }
   function tick(p, s) { return K.check(p, s || .8); }
@@ -738,7 +738,7 @@ MATHFILM.anims(function (K) {
     var l5 = nl(L, '5', BLUE, 22), lq = nl(L, '؟', RED, 26), l6 = nl(L, '6', RED, 24), cA = pc(sv, L, 'مساحت = ۱۵', PUR, '#f3f0ff', 17);
     var back = S(L, 'path', { d: 'M668 200 C712 208 712 242 668 250', fill: 'none', stroke: ORA, 'stroke-width': 4, 'stroke-linecap': 'round' }), bh = S(L, 'path', { d: 'M0 0 L13 -7 L13 7 Z', fill: ORA }), bl = nl(L, '× 2', ORA, 17);
     var HX = function (v) { return 222 + v * 16; }, ax = ln(L, INK, 2.5), hp = [0, 1, 2, 3, 4, 5].map(function () { return S(L, 'path', { fill: 'none', stroke: PNK, 'stroke-width': 3 }); }), hn = [0, 1, 2, 3, 4, 5].map(function (k) { return nl(L, String(k + 1), PNK, 15); }), hv = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return nl(L, String(k * 5), INK, 13); });
-    var CA = CS(sv, L, [{ t: 'قطر اول × قطر دوم ÷ ۲ = ۱۵', i: 1, n: 'دستور', x: 560, y: 150, c: PUR, r: 1, bg: '#f3f0ff' }, { t: '5 × ؟ ÷ 2 = 15', i: 1, n: 'نمی‌دانیم', x: 560, y: 200, c: INK },
+    var CA = CS(sv, L, [{ t: 'مساحت = قطر اول × قطر دوم ÷ ۲', i: 1, n: 'دستور', x: 560, y: 150, c: PUR, r: 1, bg: '#f3f0ff' }, { t: '5 × ؟ ÷ 2 = 15', i: 1, n: 'نمی‌دانیم', x: 560, y: 200, c: INK },
       { t: '15 × 2 = 30', i: 2, n: 'پانزده را در دو', x: 560, y: 250, c: ORA }, { t: '5 × ؟ = 30', i: 2, n: 'پس حاصل ضرب', x: 560, y: 298, c: INK },
       { t: '30 ÷ 5 = 6', i: 3, n: 'سی تقسیم', x: 560, y: 346, c: RED, z: 22 },
       { t: '5 × 6 = 30', i: 4, n: 'پنج ضرب', x: 640, y: 405, c: INK }, { t: '30 ÷ 2 = 15', i: 4, n: 'سی تقسیم', x: 470, y: 405, c: GRN }]);
@@ -792,7 +792,7 @@ MATHFILM.anims(function (K) {
     var TO = [655, 180], TR_ = rhom(TO, 32, 32), pt = poly(L, BLUE, LSKY, 3), td = [sgm(L, INK, 2, '4 4'), sgm(L, INK, 2, '4 4')], t10 = [nl(L, '10', INK, 14), nl(L, '10', INK, 14)];
     var MQ = [585, 380, 110], mq = S(L, 'rect', { x: MQ[0], y: MQ[1], width: MQ[2], height: MQ[2], fill: '#fff', stroke: INK, 'stroke-width': 2.5, opacity: 0 }), m1 = pc(sv, L, '۱ متر', INK, '#fff', 14);
     var rowsD = []; for (var r = 0; r < 10; r++) { var d = ''; for (var c = 0; c < 10; c++) { var x0 = MQ[0] + c * 11, y0 = MQ[1] + r * 11; d += 'M' + (x0 + 5.5) + ' ' + y0 + ' L' + (x0 + 11) + ' ' + (y0 + 5.5) + ' L' + (x0 + 5.5) + ' ' + (y0 + 11) + ' L' + x0 + ' ' + (y0 + 5.5) + ' Z '; } rowsD.push(S(L, 'path', { d: d, fill: '#74c0fc', stroke: '#1971c2', 'stroke-width': .6, opacity: 0 })); }
-    var CA = CS(sv, L, [{ t: '2 + 5 = 7', i: 3, n: 'دو به اضافهٔ', x: 560, y: 340, c: INK }, { t: '7 × 30 = 210', i: 3, n: 'هفت ضرب', x: 390, y: 340, c: INK }, { t: '210 ÷ 2 = 105', i: 3, n: 'دویست و ده تقسیم', x: 220, y: 340, c: GRN, z: 20 },
+    var CA = CS(sv, L, [{ t: '2 + 5 = 7', i: 3, n: 'دو به اضافهٔ', x: 580, y: 340, c: INK }, { t: '7 × 30 = 210', i: 3, n: 'هفت ضرب', x: 400, y: 340, c: INK }, { t: '210 ÷ 2 = 105', i: 3, n: 'دویست و ده تقسیم', x: 210, y: 340, c: GRN, z: 20 },
       { t: '10 × 10 = 100', i: 4, n: 'ده ضرب', x: 655, y: 245, c: BLUE }, { t: '100 ÷ 2 = 50', i: 4, n: 'صد تقسیم', x: 655, y: 290, c: BLUE, z: 20 },
       { t: '۱ متر = ۱۰۰ سانتی‌متر', i: 5, n: 'یک متر صد', x: 390, y: 410, c: INK, r: 1, o: 7 }, { t: '100 × 100 = 10000', i: 5, n: 'صد ضرب در صد', x: 390, y: 455, c: INK, o: 7 },
       { t: '105 × 10000 = 1050000', i: 6, n: 'صد و پنج ضرب', x: 390, y: 500, c: INK, o: 7 },
@@ -839,10 +839,10 @@ MATHFILM.anims(function (K) {
       { t: '4 × 2 = 8', i: 3, n: 'مساحتش هشت', x: X1, y: 110, c: GRN, o: 7 },
       { t: '4 + 6 = 10', i: 4, n: 'چهار به اضافهٔ', x: X1, y: 150, c: INK, o: 7 }, { t: '10 × 2 = 20', i: 4, n: 'ضرب در دو', x: X1, y: 190, c: INK, o: 7 }, { t: '20 ÷ 2 = 10', i: 4, n: 'تقسیم بر دو', x: X1, y: 230, c: INK, o: 7 }, { t: '2 × 10 = 20', i: 4, n: 'دو تا', x: X1, y: 270, c: PNK, o: 7 },
       { t: '2 + 5 = 7', i: 5, n: 'دو به اضافهٔ', x: X1, y: 310, c: INK, o: 7 }, { t: '7 × 2 = 14', i: 5, n: 'ضرب در دو', x: X1, y: 350, c: INK, o: 7 }, { t: '14 ÷ 2 = 7', i: 5, n: 'تقسیم بر دو', x: X1, y: 390, c: INK, o: 7 }, { t: '2 × 7 = 14', i: 5, n: 'دو تا', x: X1, y: 430, c: '#c08a2a', o: 7 },
-      { t: '8 + 20 + 14 = 42', i: 6, n: 'هشت به اضافهٔ', x: 600, y: 470, c: GRN, z: 20, o: 7 },
+      { t: '8 + 20 + 14 = 42', i: 6, n: 'هشت به اضافهٔ', x: 600, y: 465, c: GRN, z: 20, o: 7 },
       { t: '11 + 7 = 18', i: 7, n: 'یازده به اضافهٔ', x: X1, y: 150, c: INK }, { t: '18 × 5 = 90', i: 7, n: 'ضرب در پنج', x: X1, y: 192, c: INK }, { t: '90 ÷ 2 = 45', i: 7, n: 'تقسیم بر دو', x: X1, y: 234, c: SKY },
       { t: '18 × 4 = 72', i: 8, n: 'هجده ضرب', x: X1, y: 282, c: INK }, { t: '72 ÷ 2 = 36', i: 8, n: 'تقسیم بر دو', x: X1, y: 324, c: SKY }, { t: '45 + 36 = 81', i: 8, n: 'کل شکل', x: X1, y: 372, c: PUR, z: 21 },
-      { t: 'ستاره: 12', i: 3, n: 0, x: 630, y: 508, c: BLUE, r: 1, bg: '#e7f5ff' }, { t: 'شکل وسط: 42', i: 7, n: 0, x: 440, y: 508, c: GRN, r: 1, bg: '#ebfbee' }, { t: 'شکل سوم: 81', i: 8, n: 'کل شکل', x: 250, y: 508, c: PUR, r: 1, bg: '#f3f0ff', d: .06 }]);
+      { t: 'ستاره: 12', i: 3, n: 0, x: 630, y: 511, c: BLUE, r: 1, bg: '#e7f5ff' }, { t: 'شکل وسط: 42', i: 7, n: 0, x: 440, y: 511, c: GRN, r: 1, bg: '#ebfbee' }, { t: 'شکل سوم: 81', i: 8, n: 'کل شکل', x: 250, y: 511, c: PUR, r: 1, bg: '#f3f0ff', d: .06 }]);
     var thk = think(sv, L), bs = K.burst(L, 16);
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x); kit.begin();
