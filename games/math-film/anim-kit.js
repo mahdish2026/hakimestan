@@ -189,8 +189,8 @@
     var cp = S(defs(sv), 'clipPath', { id: id }); var cr = rr(cp, 0, 0, 700, 391, 24);
     var frame = rr(c, -6, -6, 712, 403, 28, '#fff', '#e9dfc9', 3); frame.setAttribute('filter', shadow(sv, 6));
     var holder = g(c, { 'clip-path': 'url(#' + id + ')' });
-    rr(holder, 0, 0, 700, 391, 24, '#eef6ff');
-    var im = S(holder, 'image', { width: 700, height: 391, preserveAspectRatio: 'xMidYMid slice' });
+    rr(holder, 0, 0, 700, 391, 24, o.book ? '#fff' : '#eef6ff');
+    var im = S(holder, 'image', { width: 700, height: 391, preserveAspectRatio: o.book ? 'xMidYMid meet' : 'xMidYMid slice' });   /* o.book: برش صفحهٔ کتاب، کامل و بی‌برش */
     if (src) { im.addEventListener('error', function () { im.style.display = 'none'; }); im.setAttribute('href', src); im.setAttributeNS(XL, 'xlink:href', src); }   /* تصویر نرسید: قاب آبی ساده بماند، نه نماد شکسته */
     var small = o.small || { x: 14, y: 14, w: 168 };
     return { g: c, set: function (big, t) {
@@ -198,7 +198,7 @@
       var x = lerp(small.x, 30, big), y = lerp(small.y, o.top != null ? o.top : 20, big), s = lerp(small.w / 700, 1, big);
       at(c, x, y, s);
       var z = 1.04 + .05 * Math.sin((t || 0) * .12);      /* زوم و جابه‌جایی آرام تصویر */
-      im.setAttribute('transform', 'translate(350 195) scale(' + z.toFixed(4) + ') translate(' + (-350 + 8 * Math.sin((t || 0) * .17)).toFixed(2) + ' -195)');
+      if (!o.book) im.setAttribute('transform', 'translate(350 195) scale(' + z.toFixed(4) + ') translate(' + (-350 + 8 * Math.sin((t || 0) * .17)).toFixed(2) + ' -195)');
       op(c, o.hide != null ? 1 - o.hide : 1);
     } };
   }
@@ -423,7 +423,7 @@
   /* صحنهٔ پرسش: تصویر بزرگ + برچسب‌های داده (از چند جمله)، بعد تصویر به گوشه می‌رود.  o.chips = [[متن, جمله, درصد, bg, fill, ltr]] ، o.until = جمله‌ای که با پایانش تصویر کوچک می‌شود */
   function qs(sv, cx, o) {
     o = o || {};
-    var bd = K.board(sv, o.board), main = g(sv), AR = K.art(sv, cx.art), chips = [];
+    var bd = K.board(sv, o.board), main = g(sv), AR = K.art(sv, cx.art, cx.artBook ? { book: 1 } : null), chips = [];
     (o.chips || []).forEach(function (s) { chips.push({ el: K.chip(sv, sv, s[0], { size: o.cs || 24, bg: s[3] || '#fff', fill: s[4] || C.ink, stroke: s[3] ? 'none' : '#ffd43b', ltr: s[5] }), i: s[1], f: s[2] }); });
     var u = o.until || 0;
     return { layer: main, draw: function (t, P, x) {

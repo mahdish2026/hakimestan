@@ -594,7 +594,7 @@
         if (animFor !== cur) {
           panel.innerHTML = '<svg class="mf-an" xmlns="' + NS + '" viewBox="0 0 760 528" direction="ltr" aria-hidden="true"></svg>';
           animFor = cur; animDraw = null;
-          try { animDraw = anF($('svg', panel), { art: sc.art ? BASE + 'img/' + sc.art + '.jpg' : '', base: BASE, scene: sc }); } catch (e) { if (G.console) G.console.error(e); }
+          try { animDraw = anF($('svg', panel), { art: sc.art ? BASE + 'img/' + sc.art + '.jpg' : (sc.img && !sc.card ? BASE + 'img/' + sc.img + '.jpg' : ''), artBook: !sc.art && !!sc.img && !sc.card, base: BASE, scene: sc });   /* صحنهٔ بی‌عکس: تصویر پرسش کتاب جای عکس */ } catch (e) { if (G.console) G.console.error(e); }
         }
         if (st.view === 'card' && sc.id === D.scenes[0].id) {
           sv.innerHTML = '';
