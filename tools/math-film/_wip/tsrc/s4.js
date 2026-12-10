@@ -136,7 +136,7 @@
     var hA = pc(sv, L, 'گروه تلاش', ORA, '#fff4e6', 16), hB = pc(sv, L, 'گروه امید', BLUE, '#e7f5ff', 16);
     var gA = eqc(sv, L, '20 + 11 + 14 + 12 = 57', PUR, 18), gB = eqc(sv, L, '18 + 12 + 10 + 15 = 55', PUR, 18);
     var cA = [eqc(sv, L, '3 + 8 + 9 + 5 = 25', ORA, 17), eqc(sv, L, '0 + 1 + 0 + 4 + 2 = 7', ORA, 17)], cB = [eqc(sv, L, '0 + 6 + 0 + 7 = 13', BLUE, 17), eqc(sv, L, '5 + 3 + 2 + 1 + 1 = 12', BLUE, 17)];
-    var bA = nl(L, '57.75', ORA, 40), bB = nl(L, '56.23', BLUE, 40), gt = nl(L, '>', INK, 40), win = pc(sv, L, 'امید زودتر رسید ، برنده!', BLUE, '#fff', 19), star = S(L, 'path', { d: 'M0 -26 L7 -8 L26 -8 L11 4 L16 23 L0 12 L-16 23 L-11 4 L-26 -8 L-7 -8 Z', fill: GOLD, stroke: '#e8a400', 'stroke-width': 2 }); op(star, 0);
+    var bA = nl(L, '57.75', ORA, 40), bB = nl(L, '56.23', BLUE, 40), gt = nl(L, '<', INK, 40), win = pc(sv, L, 'امید زودتر رسید ، برنده!', BLUE, '#fff', 19), star = S(L, 'path', { d: 'M0 -26 L7 -8 L26 -8 L11 4 L16 23 L0 12 L-16 23 L-11 4 L-26 -8 L-7 -8 Z', fill: GOLD, stroke: '#e8a400', 'stroke-width': 2 }); op(star, 0);
     var D = colSub(sv, L, { x: 250, y: 130, cw: 66, hh: 30, rh: 46, cols: ['دهگان', 'یکان', 'دهم', 'صدم'], dot: 1, rows: ['57.75', '56.23'], res: '01.52', fs: 28, rcol: [ORA, BLUE], hs: 14 });
     var dS = [[3, 'سه، دو', 'صدم:'], [2, 'دو، پنج', 'دهم:'], [1, 'شش، یک', 'یکان:'], [0, 'پنج، صفر', 'دهگان:']];
     var dif = eqc(sv, L, '57.75 − 56.23 = 1.52', GRN, 22), chk = eqc(sv, L, '1.52 + 56.23 = 57.75', GRN, 20), tk = tick(L, .7), ans = pc(sv, L, 'امید با ۱٫۵۲ ثانیه اختلاف برنده شد', GRN, '#fff', 19);
@@ -186,24 +186,24 @@
     function rowC(col, bg) { return K.card(sv, sv, 660, 104, { fill: bg, stroke: col }); }
     var r1 = rowC(BLUE, '#e7f5ff'), r2 = rowC(ORA, '#fff4e6'), r3 = rowC(PUR, '#f3f0ff');
     T(r1, 150, -26, 'ممیزها زیر هم', { size: 22, w: 900, fill: BLUE }); T(r1, 150, 14, 'جای خالی: صفر', { size: 19, w: 900, fill: INK });
-    T(r2, 150, -26, 'از کوچک‌ترین ستون', { size: 22, w: 900, fill: ORA }); T(r2, 150, 14, 'کم آورد؟ از کناری قرض: ۱ ← ۱۰', { size: 19, w: 900, fill: INK });
+    T(r2, 150, -26, 'از کوچک‌ترین ستون', { size: 22, w: 900, fill: ORA }); T(r2, 150, 14, 'کم آورد؟ یکی از کناری، ده تا این‌جا', { size: 19, w: 900, fill: INK });
     T(r3, 150, -26, 'اول حدس', { size: 22, w: 900, fill: PUR }); T(r3, 150, 14, 'آخر امتحان با جمع', { size: 19, w: 900, fill: INK });
     var G1 = cgrid(r1, -150, -18, ['26.200', '3.856'], 17, 34, [BLUE, ORA]), dl = ln(r1, RED, 3, '4 3');
-    var G2 = cgrid(r2, -170, -16, ['3.6', '2.9'], 22, 32, [BLUE, ORA]), st = ln(r2, RED, 3), l2 = nl(r2, '2', ORA, 14), l16 = nl(r2, '16', PNK, 14), res2 = nl(r2, '0.7', GRN, 22);
+    var G2 = cgrid(r2, -170, -16, ['3.6', '2.9'], 22, 32, [BLUE, ORA]), st = ln(r2, RED, 3), l2 = nl(r2, '2', ORA, 14), l16 = nl(r2, '16', PNK, 14), res2 = nl(r2, '= 0.7', GRN, 22);
     var e1 = eqc(sv, r3, '2.8 − 1.2 = 1.6', PNK, 17), e2 = eqc(sv, r3, '1.6 + 1.2 = 2.8', GRN, 17), tk2 = tick(r3, .5);
     var bye = K.card(sv, sv, 520, 110, { fill: '#fff9db', stroke: '#fab005' });
     T(bye, 0, -18, 'خسته نباشی!', { size: 30, w: 900, raw: true }); T(bye, 0, 26, 'آموزگارت، مهدی شریفیان', { size: 22, fill: C.green, w: 900, raw: true });
-    var bs = K.burst(sv, 22);
+    var bs = K.burst(sv, 22), hd = g(sv); K.rr(hd, -170, -40, 340, 80, 40, C.teal); T(hd, 0, 2, 'مرور درس', { size: 36, fill: '#fff', w: 900 });
     return function (t, P, x) {
-      var p = PPf(P, W); bd.set(x.clk);
+      var p = PPf(P, W); bd.set(x.clk); pop(hd, 380, 260, P(0, .05, .7) * (1 - p(1, 0, .5)));
       var oB = 1 - p(4, 0, .6);
       pop(r1, 380, 130, p(1, 0, .6) * oB); pop(r2, 380, 260, p(2, 0, .6) * oB); pop(r3, 380, 390, p(3, 0, .6) * oB);
       var a1 = p(1, 'زیر هم', .6), az = p(1, 'صفر می‌گذاریم', .6);
       G1.set([a1, a1]); [0, 1].forEach(function (k) { var e = G1.R[0][k].e; fillc(e, '#adb5bd'); put(e, G1.R[0][k].x, -18, az, 1); });
       lnSet(dl, p(1, 'ممیزها', .6), -150 - 3 * 17, -40, -150 - 3 * 17, 30);
       var a2 = p(2, 0, .6), b2 = p(2, 'قرض می‌گیریم', .8);
-      G2.set([a2, a2]); var q3 = G2.pos(0, 2), q6 = G2.pos(0, 0);
-      lnSet(st, b2, q3[0] - 8, q3[1] + 9, q3[0] + 8, q3[1] - 11); put(l2, q3[0] - 4, q3[1] - 24, b2, 1); put(l16, q6[0] + 4, q6[1] - 24, p(2, 'ده تا به این', .6), 1); put(res2, -192, 44, p(2, 'ده تا به این', .6, .04), 1);
+      G2.set([a2, a2]); var q3 = G2.pos(0, 0), q6 = G2.pos(0, 2);
+      lnSet(st, b2, q3[0] - 8, q3[1] + 9, q3[0] + 8, q3[1] - 11); put(l2, q3[0] - 4, q3[1] - 24, b2, 1); put(l16, q6[0] + 4, q6[1] - 24, p(2, 'ده تا به این', .6), 1); put(res2, -105, 0, p(2, 'ده تا به این', .6, .04), 1);
       chipAt(e1, -230, -18, p(3, 'حدس بزن', .5)); chipAt(e2, -230, 24, p(3, 'با جمع امتحان', .5)); pop(tk2, -120, 24, p(3, 'عدد اول بشود', .5));
       pop(bye, 380, 280, p(4, 0, .7));
       bs.set(380, 280, x.cues[4] == null ? 0 : cl((t - x.cues[4] - .2) / 1.6));

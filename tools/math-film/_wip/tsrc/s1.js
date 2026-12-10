@@ -83,7 +83,7 @@
     var arc = bigArc(L, PNK), a28 = nl(L, '2.8', PNK, 22), d28 = dotE(L, PNK, 7);
     var spl = eqc(sv, L, '1.2 = 1 + 0.2', BLUE, 21);
     var hU = hops(L, 1, BLUE, function () { return '−1'; }), hT = hops(L, 2, ORA), b18 = boxE(sv, L, '1.8', BLUE), b16 = boxE(sv, L, '1.6');
-    var chk = bigArc(L, GRN), lchk = pc(sv, L, '۱٫۶ و ۱٫۲ ← ۲٫۸', GRN, '#fff', 17), tk = tick(L, .7);
+    var chk = bigArc(L, GRN), lchk = eqc(sv, L, '1.6 + 1.2 = 2.8', GRN, 17), tk = tick(L, .7);
     var ans = eqc(sv, L, '2.8 − 1.2 = 1.6', GRN, 26), thk = think(sv, L), bs = K.burst(L, 18);
     return function (t, P, x) {
       var p = PPf(P, W), sh = Q.draw(t, P, x), sp = function (i, a, b, d) { return spanT(cx, t, x, i, a, b, d); };

@@ -1,7 +1,7 @@
 
   /* ───────── کار در کلاس ۲: دو تفریق اشتباه ───────── */
   A.errors = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['۷٫۴ − ۱٫۱۸۹ ← ۶٫۳۸۹ ؟', 0, W(0, 'تفریق‌های زیر')], ['۴٫۵۷۹ − ۲٫۳۵ ← ۴۳٫۴۴ ؟', 0, W(0, 'اشکال هر یک')]], gap: 320 }), L = Q.layer;
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['7.4 − 1.189 = 6.389 ?', 0, W(0, 'تفریق‌های زیر'), null, null, 1], ['4.579 − 2.35 = 43.44 ?', 0, W(0, 'اشکال هر یک'), null, null, 1]], gap: 320 }), L = Q.layer;
     var CO = ['یکان', 'دهم', 'صدم', 'هزارم'];
     /* بخش ۱ */
     var est1 = eqc(sv, L, '7 − 1 = 6', PUR, 21), wr1 = eqc(sv, L, '6.389', RED, 24), q1 = pc(sv, L, 'نزدیک ۶ ، پس اشتباه کجاست؟', RED, '#fff', 17);
@@ -47,9 +47,9 @@
       G.set([p(6, 0, 1) * o8, p(6, 'از سمت راست', 1) * o8, p(6, 'از سمت راست', 1, .06) * o8 * oW]);
       G.R[1].forEach(function (q) { if (sh7 > 0 && a6 > 0) at(q.e, q.x - 36 * sh7, 190 + 54); });
       lnSet(gb, a6, 150, 271, 350, 271); put(gm, 140, 244, a6, 1);
-      var dA = p(6, 'ممیزها زیر هم نیستند', .5) * (1 - sh7) * o8; if (dA > 0) { var d0 = G.pos(0, 3), d1 = G.pos(1, 2); op(dd, dA); at(dd, (d0[0] + d1[0]) / 2, (d0[1] + d1[1]) / 2); dd.setAttribute('rx', f1(Math.abs(d0[0] - d1[0]) / 2 + 22)); } else op(dd, 0);
+      var dA = p(6, 'ممیزها زیر هم نیستند', .5) * (1 - sh7) * o8; if (dA > 0) { var d0 = G.pos(0, 1), d1 = G.pos(1, 1); op(dd, dA); at(dd, (d0[0] + d1[0]) / 2, (d0[1] + d1[1]) / 2); dd.setAttribute('rx', f1(Math.abs(d0[0] - d1[0]) / 2 + 22)); } else op(dd, 0);
       chipAt(nd, 250, 400, dA);
-      var r5a = p(6, 'پنج زیر هزارم', .5) * (1 - sh7) * o8; if (r5a > 0) { var q5 = G.pos(1, 0); op(r5, r5a); at(r5, q5[0], q5[1]); } else op(r5, 0);
+      var r5a = p(6, 'پنج زیر هزارم', .5) * (1 - sh7) * o8; if (r5a > 0) { var q5 = G.pos(1, 3); op(r5, r5a); at(r5, q5[0], q5[1]); } else op(r5, 0);
       chipAt(l5, 250, 450, r5a);
       /* ۷: درستش */
       var a7 = p(7, 'جای خالی را صفر', .6) * o8;
@@ -70,7 +70,7 @@
   A.one = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['۱ = ؟ + ؟ + ؟', 0, W(0, 'یک مساوی')], ['سه عدد متفاوت', 0, W(0, 'سه عدد متفاوت')]], gap: 260 }), L = Q.layer;
     var SB = seg10(L, 180, 200, 400, 52), cnt = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (k) { return nl(L, String(k), PUR, 14); });
-    var one = pc(sv, L, '۱ = ۱۰ دهم', PUR, '#fff', 18), br = vbrace(L, PUR);
+    var one = pc(sv, L, 'یک واحد = ده دهم', PUR, '#fff', 18), br = vbrace(L, PUR);
     var eqL = nl(L, '1 =', INK, 34), BX = [330, 460, 590], boxes = BX.map(function () { var c = g(L); K.rr(c, -46, -26, 92, 52, 10, '#fff', '#adb5bd', 2.5); op(c, 0); return c; }), plus = [0, 1].map(function () { return nl(L, '+', INK, 30); });
     var VAL = [['0.5', '0.3', '0.2'], ['0.1', '0.4', '0.5'], ['0.5', '0.5', '0']], VC = [BLUE, ORA, GRN];
     var vals = VAL.map(function (row, r) { return row.map(function (s, k) { return nl(L, s, r === 2 ? RED : VC[k], 28); }); });
@@ -91,8 +91,9 @@
       for (var i = 0; i < 10; i++) {
         var f = null;
         if (i < 5) f = [LBLU, cl(c3 - i)]; else if (i < 8) f = [LORA, cl(c3b - (i - 5))]; else f = [LGRN, cl(c3c - (i - 8))];
-        if (re5 > 0) f = i < 1 ? [LBLU, 1] : i < 5 ? [LORA, 1] : [LGRN, 1];
-        if (re6 > 0) f = i < 5 ? [LBLU, 1] : [LBLU, 1];
+        var fin = p(6, 'امتحان کن', .5) >= 1;
+        if (re5 > 0 && !fin) f = i < 1 ? [LBLU, 1] : i < 5 ? [LORA, 1] : [LGRN, 1];
+        if (re6 > 0 && !fin) f = [LBLU, 1];
         if (f[1] <= 0 && n10 > 0 && n10 >= i + 1 && c3 <= 0) f = ['#f3f0ff', 1];
         fills.push(f[1] > 0 ? f : null);
       }
@@ -113,9 +114,9 @@
       }); });
       segL.forEach(function (q, k) { put(q.e, SB.X(q.x), 250, p(3, NV[0][k], .5) * (1 - re5), 1); });
       /* ۴ */
-      chipAt(s1, 300, 420, p(4, 'هشت دهم', .5) * (1 - p(5, 0, .5))); chipAt(s2, 500, 420, p(4, 'یعنی یک', .5) * (1 - p(5, 0, .5))); chipAt(full, 380, 120, p(4, 'نوار کامل', .5) * (1 - p(5, 0, .5)));
+      chipAt(s1, 240, 420, p(4, 'هشت دهم', .5) * (1 - p(5, 0, .5))); chipAt(s2, 520, 420, p(4, 'یعنی یک', .5) * (1 - p(5, 0, .5))); chipAt(full, 380, 120, p(4, 'نوار کامل', .5) * (1 - p(5, 0, .5)));
       /* ۵ */
-      chipAt(o1, 260, 420, p(5, 'یک دهم، چهار', .5) * (1 - p(6, 0, .5))); chipAt(o2, 520, 420, p(5, 'پانزده صدم', .5) * (1 - p(6, 0, .5)));
+      chipAt(o1, 200, 420, p(5, 'یک دهم، چهار', .5) * (1 - p(6, 0, .5))); chipAt(o2, 565, 420, p(5, 'پانزده صدم', .5) * (1 - p(6, 0, .5)));
       /* ۶ */
       chipAt(bad, 380, 420, p(6, 'مثل هم‌اند', .5) * (1 - p(6, 'امتحان کن', .5))); pop(xx, 660, 330, p(6, 'مثل هم‌اند', .5) * (1 - p(6, 'امتحان کن', .5)));
       chipAt(ans, 420, 440, p(6, 'امتحان کن', .6));

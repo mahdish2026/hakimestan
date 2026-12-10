@@ -24,7 +24,7 @@
   }
   /* رقم آشکارشده در جدول: سبز و با جهش کوچک */
   function revealD(CA, r, c, a) {
-    var e = r < CA.n ? CA.D[r][c] : CA.R[c]; if (a <= 0) { op(e, 0); return; }
+    var e = r < CA.n ? CA.D[r][c] : CA.R[c]; if (a <= 0) { op(e, 0); return; } if (r >= CA.n) setT(e, CA.res[c]);
     fillc(e, GRN); at(e, CA.X(c), CA.Y(r) - Math.sin(cl(a) * Math.PI) * 10, .7 + .3 * eo(cl(a * 1.5))); op(e, cl(a * 2));
   }
   /* ───── مهره‌های شمردنی (هر مهره = یک هزارم): صفحه‌های صدتایی، میله‌های ده‌تایی، مهرهٔ تکی ─────
