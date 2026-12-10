@@ -719,11 +719,11 @@ MATHFILM.anims(function (K) {
       /* ۳ تا ۶: چهار فلش */
       var o = function (i) { return 1 - p(i + 1, 0, .5); };
       hA.set(sp(3, 'پنج قسمت', 'دو و نود', 1.6) * 5, function (k) { return X(k); }, 190, 5, o(3), 14); chipAt(mid, X(5), 120, p(3, 'درست وسط', .5) * o(3));
-      hB.set(p(4, 'یک قسمت مانده', 1), function (k) { return X(10 - k); }, 190, 1, o(4), 30); chipAt(s290, 400, 432, p(4, 'نه قسمت جلوتر', .6) * o(4));
+      hB.set(p(4, 'یک قسمت مانده', 1), function (k) { return X(10 - k); }, 190, 1, o(4), 40); chipAt(s290, 400, 432, p(4, 'نه قسمت جلوتر', .6) * o(4));
       hC.set(sp(5, 'سه قسمت جلو', 'سه و سه صدم', 1.4) * 3, function (k) { return X(10 + k); }, 190, 3, o(5), 14);
       chipAt(w33, 300, 380, p(5, 'حواست باشد', .6) * o(5)); chipAt(w33l, 520, 380, p(5, 'خیلی دورتر', .6) * o(5));
       hD.set(sp(6, 'هشت قسمت', 'یا دو', 2) * 8, function (k) { return X(10 + k); }, 190, 8, 1, 14);
-      hE.set(p(6, 'دو قسمت مانده', 1.4) * 2, function (k) { return X(20 - k); }, 190, 2, 1, 30);
+      hE.set(p(6, 'دو قسمت مانده', 1.4) * 2, function (k) { return X(20 - k); }, 190, 2, 1, 40);
       bAt(bs, X(18), 286, t, x, 6, W(6, 'سه و هشت صدم'));
       thk(x, sh, 690, 380);
     };
@@ -742,7 +742,7 @@ MATHFILM.anims(function (K) {
     var GT = ['صحیح: ۰', 'صحیح: ۳', 'بزرگ‌ترین'], GB = ['#e7f5ff', '#fff4e6', '#fff5f5'], GL = GRP.map(function (q) { return pc(sv, L, GT[q], GC[q], GB[q], 13); });
     var cA = eqc(sv, L, '0.036 < 0.36 < 0.5', BLUE, 22), cB = eqc(sv, L, '3.60 < 3.61', ORA, 22);
     /* ردیف مرتب */
-    var SO = [5, 2, 0, 1, 4, 3], XS = [130, 230, 330, 430, 530, 640], lts = [0, 1, 2, 3, 4].map(function () { var e = g(L); S(e, 'path', { d: 'M6 -8 L-6 0 L6 8', fill: 'none', stroke: PNK, 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); op(e, 0); return e; });
+    var SO = [5, 2, 0, 1, 4, 3], XS = [130, 230, 330, 430, 530, 655], lts = [0, 1, 2, 3, 4].map(function () { var e = g(L); S(e, 'path', { d: 'M6 -8 L-6 0 L6 8', fill: 'none', stroke: PNK, 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); op(e, 0); return e; });
     var axl = ln(L, INK, 3), axh = S(L, 'path', { d: 'M0 -7 L12 0 L0 7 Z', fill: INK }), axt = pc(sv, L, 'بزرگ‌تر', INK, '#fff', 14); op(axh, 0);
     var thk = think(sv, L), bs = K.burst(L, 18);
     var NI = ['سه ششم همان', 'سه و سه پنجم:', 'سیصد و شش یک', 'سی و شش صدم،', 'سه و شصت و یک صدم،', 'سی و شش هزارم.'], IX = [1, 2, 3, 3, 3, 3], ID = [0, 1, 3, 2, 4, 5];
@@ -872,7 +872,7 @@ MATHFILM.anims(function (K) {
       CA.set(aT, aT, [p(4, 'زیر هم', 1), p(4, 'زیر هم', 1, .04), p(4, 'زیر هم', 1, .08)], [0, z, 0], p(5, 0, .6));
       walk(p, 1);
       var o7 = 1 - p(7, 0, .4); chipAt(res, 380, 432, p(6, 'جواب:', .6) * o7);
-      chipAt(u1, 220, 405, p(7, 'دو هزارم بالا', .6)); chipAt(u2, 540, 405, p(7, 'دو هزارم پایین', .6)); chipAt(eqx, 380, 452, p(7, 'خنثی', .6));
+      chipAt(u1, 200, 405, p(7, 'دو هزارم بالا', .6)); chipAt(u2, 565, 405, p(7, 'دو هزارم پایین', .6)); chipAt(eqx, 380, 452, p(7, 'خنثی', .6));
       bAt(bs, 380, 452, t, x, 7, W(7, 'خنثی'));
       thk(x, sh, 690, 300);
     };
@@ -912,10 +912,10 @@ MATHFILM.anims(function (K) {
 
   /* ───────── تمرین ۸: چند برابر ۰٫۴۲۷؟ (ممیز با هر ×۱۰ یک خانه می‌پرد) ───────── */
   A.times = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['427 ، 4270 ، 4.27 ، 42.7', 0, W(0, 'چهارصد و بیست و هفت،'), null, null, true], ['چند برابر 0.427؟', 0, W(0, 'چند برابر'), null, null, false]], gap: 290, cs: 21 }), L = Q.layer;
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['42.7 ، 4.27 ، 4270 ، 427', 0, W(0, 'چهارصد و بیست و هفت،'), null, null, true], ['چند برابر 0.427؟', 0, W(0, 'چند برابر'), null, null, false]], gap: 290, cs: 21 }), L = Q.layer;
     var sl = K.slider(sv, L, '04270', { size: 62 }); op(sl.g, 0);
     var mul = eqc(sv, L, '× 1', PNK, 24), rule = pc(sv, L, 'ضرب در ۱۰: ممیز یک خانه به راست', BLUE, '#fff', 17);
-    var pvH = ['یکان', 'دهم', 'صدم', 'هزارم'].map(function (s) { return pc(sv, L, s, '#b08900', '#fff3bf', 11); });
+    var pvH = ['یکان', 'دهم', 'صدم', 'هزارم'].map(function (s) { return nr(L, s, '#b08900', 12); });
     var R = ['0.427 × 10 = 4.27', '0.427 × 100 = 42.7', '0.427 × 1000 = 427', '0.427 × 10000 = 4270'].map(function (s) { return eqc(sv, L, s, GRN, 19); }), RX = [230, 530, 230, 530], RY = [330, 330, 380, 380];
     var zero = pc(sv, L, 'یک صفر هم آمد', ORA, '#fff', 14);
     var fr = fracE(L, '', '427', '1000', INK, 22), fx = nl(L, '× 1000 = 427', GRN, 24), ftk = tick(L, .6), thk = think(sv, L), bs = K.burst(L, 18);
@@ -928,7 +928,7 @@ MATHFILM.anims(function (K) {
       chipAt(mul, 380, 120, p(2, 0, .5));
       chipAt(rule, 380, 280, p(1, 'یک قاعدهٔ مهم', .6) * (1 - p(2, 0, .5)));
       /* سرستون‌های ارزش مکانی زیر رقم‌ها در قاعده */
-      var cw = 62 * .64; pvH.forEach(function (e, k) { chipAt(e, 380 - 2.5 * cw + cw * (k + .5) + (k ? 62 * .55 / 2 : -62 * .55 / 2), 252, p(1, 'هر رقم', .5, k * .02) * (1 - p(2, 0, .5))); });
+      var cw = 62 * .64; pvH.forEach(function (e, k) { put(e, 380 - 2.5 * cw + cw * (k + .5) + (k ? 62 * .55 / 2 : -62 * .55 / 2), 252, p(1, 'هر رقم', .5, k * .02) * (1 - p(2, 0, .5)), 1); });
       var NR = [[2, 'ده برابر'], [3, 'صد برابر'], [4, 'هزار برابر'], [5, 'ده هزار برابر']];
       R.forEach(function (e, k) { chipAt(e, RX[k], RY[k], p(NR[k][0], NR[k][1], .6)); });
       chipAt(zero, 620, 150, p(5, 'یک صفر', .6) * (1 - p(6, 0, .5)));
