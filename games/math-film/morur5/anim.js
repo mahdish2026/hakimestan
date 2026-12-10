@@ -608,3 +608,167 @@ MATHFILM.anims(function (K) {
       thk(x, sh, 680, 300);
     };
   };
+
+  /* ───────── تمرین ۳: ۴٫۲۵۶ روی سه محور (ذره‌بین) ───────── */
+  A.zoom = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['4.256', 0, W(0, 'چهار و دویست'), null, null, true], ['روی هر سه محور', 0, W(0, 'هر یک از محورهای')]], gap: 240 }), L = Q.layer;
+    var X0 = 150, X1 = 610, Y = [150, 275, 400];
+    var a1 = axisN(L, { x0: X0, x1: X1, y: Y[0], n: 5, labs: function (k) { return String(k); }, size: 18, col: PUR });
+    var a2 = axisN(L, { x0: X0, x1: X1, y: Y[1], n: 10, labs: function (k) { return k === 10 ? '5' : '4.' + k; }, size: 15, col: PUR });
+    var a3 = axisN(L, { x0: X0, x1: X1, y: Y[2], n: 10, labs: function (k) { return (4.2 + k / 100).toFixed(2); }, size: 13, col: PUR });
+    var x1v = function (v) { return X0 + v * 92; }, x2v = function (v) { return X0 + (v - 4) * 460; }, x3v = function (v) { return X0 + (v - 4.2) * 4600; };
+    function bandE() { var e = S(L, 'rect', { height: 30, rx: 8, fill: 'rgba(255,212,59,.35)', stroke: '#fab005', 'stroke-width': 2 }); op(e, 0); return e; }
+    function bandAt(e, xa, xb, y, a) { if (a <= 0) { op(e, 0); return; } op(e, a); e.setAttribute('x', f1(xa)); e.setAttribute('width', f1(xb - xa)); e.setAttribute('y', y - 15); }
+    var B = [bandE(), bandE(), bandE()], D = [dotE(L, PNK, 8), dotE(L, PNK, 8), dotE(L, PNK, 8)], DL = [nl(L, '4.256', PNK, 17), nl(L, '4.256', PNK, 17), nl(L, '4.256', PNK, 17)];
+    var q1 = ln(L, '#868e96', 2.5, '4 4'), q1l = nl(L, '1/4', '#868e96', 14), m2 = ln(L, '#868e96', 2.5, '4 4'), m3 = ln(L, '#868e96', 2.5, '4 4');
+    var z1 = zoomC(L), z2 = zoomC(L), lens = lensE(L, 26);
+    var t1 = pc(sv, L, 'بین ۴ و ۵', BLUE, '#fff', 15), t2 = pc(sv, L, 'بین ۴٫۲ و ۴٫۳', BLUE, '#fff', 15), t3 = pc(sv, L, 'بین ۴٫۲۵ و ۴٫۲۶', BLUE, '#fff', 15);
+    var e1 = pc(sv, L, 'هر قسمت ۰٫۱', ORA, '#fff', 14), e2 = pc(sv, L, 'هر قسمت ۰٫۰۱', ORA, '#fff', 14);
+    var R = ['یکان', 'دهم', 'صدم'].map(function (s) { return pc(sv, L, s, GRN, '#ebfbee', 15); }), thk = think(sv, L);
+    return function (t, P, x) {
+      var p = PPf(P, W), sh = Q.draw(t, P, x);
+      a1.set(p(1, 0, .8) || (sh > .99 ? .01 : 0), p(1, 0, 1), p(1, 0, 1));
+      bandAt(B[0], x1v(4), x1v(5), Y[0], p(1, 'بین چهار و پنج', .6) * (1 - p(3, 0, .5)));
+      chipAt(t1, 690, Y[0], p(1, 'بین چهار و پنج', .6) * (1 - p(7, 0, .4)));
+      lnSet(q1, p(2, 'یک‌چهارم است', .6) * (1 - p(3, 0, .5)), x1v(4.25), Y[0] - 22, x1v(4.25), Y[0] + 4); put(q1l, x1v(4.25), Y[0] - 32, p(2, 'یک‌چهارم است', .5) * (1 - p(3, 0, .5)), 1);
+      var u1 = eio(p(2, 'کمی جلوتر', 1.2)); put(D[0], lerp(x1v(4), x1v(4.256), u1), Y[0], p(2, 'کمی جلوتر', .5), 1); put(DL[0], x1v(4.256) - 4, Y[0] - 30, p(2, 'می‌گذاریم', .5) * (1 - p(2, 'یک‌چهارم است', .1) * 0) * (p(3, 0, .1) > 0 ? 0 : 1), 1);
+      /* ۳: ذره‌بین اول */
+      var aL = p(3, 'با ذره‌بین', 1), aL2 = p(5, 'باز هم ذره‌بین', 1), lx = aL2 > 0 ? lerp(x1v(4.5), x2v(4.25), eio(aL2)) : x1v(4.5), ly = aL2 > 0 ? lerp(Y[0], Y[1], eio(aL2)) : Y[0];
+      var lv = (aL > 0 ? 1 : 0) * (1 - p(5, 'ده قسمت', .5)); if (lv > 0) { op(lens, lv * cl(aL * 2)); at(lens, lx, ly, aL2 > 0 ? .7 : 1); } else op(lens, 0);
+      z1.set(p(3, 'بزرگ می‌کنیم', 1.2), x1v(4), x1v(5), Y[0] + 14, X0, X1, Y[1] - 14);
+      a2.set(p(3, 'محور دوم', .8), p(3, 'چهار، چهار و یک', 1.6), p(3, 'چهار، چهار و یک', 1.6));
+      chipAt(e1, 690, Y[1] - 40, p(3, 'ده قسمت', .5) * (1 - p(7, 0, .4)));
+      /* ۴ */
+      bandAt(B[1], x2v(4.2), x2v(4.3), Y[1], p(4, 'بین چهار و دو دهم', .6) * (1 - p(5, 'ده قسمت', .5)));
+      chipAt(t2, 690, Y[1], p(4, 'بین چهار و دو دهم', .6) * (1 - p(7, 0, .4)));
+      lnSet(m2, p(4, 'از وسط', .5), x2v(4.25), Y[1] - 20, x2v(4.25), Y[1] + 4);
+      var u2 = eio(p(4, 'کمی از وسط', 1)); put(D[1], lerp(x2v(4.2), x2v(4.256), u2), Y[1], p(4, 'رقم دهم', .5), 1); put(DL[1], x2v(4.256), Y[1] - 30, p(4, 'کمی از وسط', .5), 1);
+      /* ۵ */
+      z2.set(p(5, 'ده قسمت', 1.2), x2v(4.2), x2v(4.3), Y[1] + 14, X0, X1, Y[2] - 14);
+      a3.set(p(5, 'محور سوم', .8), p(5, 'چهار و بیست و چهار', 1.8), p(5, 'چهار و بیست و چهار', 1.8));
+      chipAt(e2, 690, Y[2] - 40, p(5, 'هر قسمت یک صدم', .5) * (1 - p(7, 0, .4)));
+      /* ۶ */
+      bandAt(B[2], x3v(4.25), x3v(4.26), Y[2], p(6, 'پس بین', .6));
+      chipAt(t3, 690, Y[2], p(6, 'پس بین', .6) * (1 - p(7, 0, .4)));
+      lnSet(m3, p(6, 'کمی از وسط', .5), x3v(4.255), Y[2] - 20, x3v(4.255), Y[2] + 4);
+      var u3 = eio(p(6, 'کمی از وسط', 1)); put(D[2], lerp(x3v(4.25), x3v(4.256), u3), Y[2], p(6, 'عدد ما', .5), 1); put(DL[2], x3v(4.256) + 10, Y[2] - 30, p(6, 'کمی از وسط', .5), 1);
+      /* ۷ */
+      R.forEach(function (e, k) { chipAt(e, 690, Y[k], p(7, ['اول یکان', 'بعد دهم', 'بعد صدم'][k], .6)); });
+      thk(x, sh, 690, 300);
+    };
+  };
+
+  /* ───────── تمرین ۴: نوشتن گسترده در جدول ارزش مکانی ───────── */
+  A.expand = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['… = (9 × 0.001) + … + (5 × 1)', 0, W(0, 'خط اول'), null, null, true], ['23.048 = ?', 0, W(0, 'خط دوم'), null, null, true]], gap: 330, cs: 20 }), L = Q.layer;
+    var tb = pvt(sv, L, { x: 200, y: 120, cw: 72, hh: 30, rh: 46, rows: 1, cols: ['دهگان', 'یکان', 'دهم', 'صدم', 'هزارم'], dot: 1, hs: 15 });
+    var XS = [135, 295, 455, 615], C4 = [BLUE, ORA, GRN, PUR];
+    var E1 = ['(5 × 1)', '(6 × 0.1)', '(3 × 0.01)', '(9 × 0.001)'].map(function (s, k) { return eqc(sv, L, s, C4[k], 17); }), P1 = [0, 1, 2].map(function () { return nl(L, '+', INK, 22); });
+    var D1 = ['5', '6', '3', '9'].map(function (d, k) { return nl(L, d, C4[k], 28); }), col1 = [1, 2, 3, 4];
+    var hr = halo(L, GRN, 4), r1 = eqc(sv, L, '= 5.639', GRN, 26), r1w = pc(sv, L, 'پنج و ششصد و سی و نه هزارم', GRN, '#fff', 16);
+    var dn = dnum(L, '23.048', { size: 40, colors: [BLUE, ORA, RED, '#868e96', GRN, PUR] }), D2 = ['2', '3', '0', '4', '8'].map(function (d, k) { return nl(L, d, [BLUE, ORA, '#868e96', GRN, PUR][k], 28); }), fi2 = [0, 1, 3, 4, 5];
+    var E2 = ['(2 × 10)', '(3 × 1)', '(4 × 0.01)', '(8 × 0.001)'].map(function (s, k) { return eqc(sv, L, s, [BLUE, '#868e96', GRN, PUR][k], 17); }), P2 = [0, 1, 2].map(function () { return nl(L, '+', INK, 22); });
+    var F2 = ['2', '3', '4', '8'].map(function (d, k) { return nl(L, d, [BLUE, ORA, GRN, PUR][k], 22); }), c2 = [0, 1, 3, 4];
+    var bk = pc(sv, L, 'کتاب نوشته', '#868e96', '#f8f9fa', 13), zx = cross(L, .55), z0 = eqc(sv, L, '0 × 0.1 = 0', RED, 19), z3 = pc(sv, L, 'پس فقط سه پرانتز خالی', RED, '#fff', 15);
+    var NF2 = ['دو در دهگان', 'سه در یکان', 'صفر در دهم', 'چهار در صدم', 'هشت در هزارم'];
+    var tot = eqc(sv, L, '20 + 3 + 0.04 + 0.008 = 23.048', GRN, 20), tk = tick(L, .6), thk = think(sv, L), bs = K.burst(L, 18);
+    return function (t, P, x) {
+      var p = PPf(P, W), sh = Q.draw(t, P, x);
+      tb.set(sh, sh);
+      /* خط اول: پرانتزها پیدا می‌شوند، رقم‌ها به ستون‌ها می‌پرند */
+      var o4 = 1 - p(4, 0, .6), N1 = [[1, 'پنج ضرب در یک'], [2, 'شش ضرب در یک دهم'], [2, 'سه ضرب در یک صدم'], [2, 'نه ضرب در یک هزارم']];
+      E1.forEach(function (e, k) { chipAt(e, XS[k], 290, cl(sh * 2 - k * .3) * o4); });
+      P1.forEach(function (e, k) { put(e, (XS[k] + XS[k + 1]) / 2, 290, cl(sh * 2 - k * .3) * o4, 1); });
+      D1.forEach(function (e, k) { var a = p(N1[k][0], N1[k][1], 1); if (a >= 1) { put(e, tb.X(col1[k]), tb.Y(0), o4, 1); } else flyTo(e, XS[k] - 30, 290, tb.X(col1[k]), tb.Y(0), a, 60); });
+      haloAt(hr, 200 + 72 * 2.5, tb.Y(0), 72 * 4 + 6, 52, glow(p(3, 0, 2.4)) * o4);
+      chipAt(r1, 380, 350, p(3, 'پنج و ششصد', .6) * o4); chipAt(r1w, 380, 400, p(3, 'پنج و ششصد', .6, .05) * o4);
+      /* خط دوم */
+      var a4 = p(4, 0, .7); op(dn, a4 * (1 - p(5, 0, .5))); at(dn, 380, 270);
+      D2.forEach(function (e, k) { var a = p(4, NF2[k], .9); if (a >= 1) { put(e, tb.X(k), tb.Y(0), 1, 1); } else flyTo(e, 380 + dn.chars[fi2[k]].x, 270, tb.X(k), tb.Y(0), a, 60); });
+      var N2 = [[5, 'دو در دهگان'], [5, 'سه در یکان'], [7, 'چهار ضرب'], [7, 'هشت ضرب']];
+      E2.forEach(function (e, k) { var a = p(N2[k][0], N2[k][1], .9); flyTo(F2[k], tb.X(c2[k]), tb.Y(0), XS[k] - 32, 300, a < 1 ? a : 0, 60); chipAt(e, XS[k], 300, cl(a * 2.2 - 1.2)); });
+      P2.forEach(function (e, k) { put(e, (XS[k] + XS[k + 1]) / 2, 300, p(N2[k + 1][0], N2[k + 1][1], .5, .03), 1); });
+      chipAt(bk, XS[1], 340, p(5, 'کتاب نوشته', .5));
+      var o8 = 1 - p(8, 0, .5); pop(zx, tb.X(2), tb.Y(0), p(6, 'لازم نیست', .5));
+      chipAt(z0, 300, 395, p(6, 'صفر ضرب در یک دهم', .6) * o8); chipAt(z3, 520, 395, p(6, 'سه پرانتز', .6) * o8);
+      chipAt(tot, 380, 420, p(8, 'می‌شود بیست', .6)); pop(tk, 600, 420, p(8, 'درست است', .5));
+      bAt(bs, 600, 420, t, x, 8, W(8, 'درست است'));
+      thk(x, sh, 690, 230);
+    };
+  };
+
+  /* ───────── تمرین ۵: محور ۲٫۹ تا ۳٫۱ ───────── */
+  A.line29 = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['2.9 … 3 … 3.1', 0, W(0, 'روی محور'), null, null, true], ['چهار خانهٔ خالی', 0, W(0, 'چهار فلش')]], gap: 240 }), L = Q.layer;
+    var ax = axisN(L, { x0: 130, x1: 630, y: 190, n: 20, major: 10, labs: function (k) { return k === 0 ? '2.9' : k === 10 ? '3' : k === 20 ? '3.1' : null; }, size: 19, col: PUR, ly: -30 });
+    var X = function (k) { return 130 + k * 25; }, KS = [5, 9, 13, 18], AN = ['2.95', '2.99', '3.03', '3.08'];
+    var arr = KS.map(function () { return arrE(L, GRN); }), bl = KS.map(function () { return blankE(L, 70, 36); }), an = AN.map(function (s) { return eqc(sv, L, s, GRN, 20); });
+    var h1 = hops(L, 10, ORA), h2 = hops(L, 10, ORA), hA = hops(L, 5, PNK), hB = hops(L, 1, PNK, function () { return '−1'; }), hC = hops(L, 3, PNK), hD = hops(L, 8, PNK), hE = hops(L, 2, BLUE, function (i) { return '−' + (i + 1); });
+    var c1 = eqc(sv, L, '0.1 ÷ 10 = 0.01', ORA, 20), c1l = pc(sv, L, 'هر قسمت = ۰٫۰۱', ORA, '#fff', 17), z1 = eqc(sv, L, '2.9 = 2.90', PUR, 17), z2 = eqc(sv, L, '3.1 = 3.10', PUR, 17);
+    var mid = pc(sv, L, 'درست وسط', PNK, '#fff', 15), s290 = eqc(sv, L, '2.90 + 0.09 = 2.99', PNK, 17), w33 = eqc(sv, L, '3.03 ≠ 3.3', RED, 20), w33l = pc(sv, L, '۳٫۳ خیلی دورتر است', RED, '#fff', 15), thk = think(sv, L), bs = K.burst(L, 18);
+    return function (t, P, x) {
+      var p = PPf(P, W), sh = Q.draw(t, P, x), sp = function (i, a, b, d) { return spanT(cx, t, x, i, a, b, d); };
+      ax.set(sh, sh, sh);
+      KS.forEach(function (k, i) { arrAt(arr[i], X(k), 258, sh); var rv = p(3 + i, AN[i] === '2.95' ? 'دو و نود و پنج' : AN[i] === '2.99' ? 'دو و نود و نه' : AN[i] === '3.03' ? 'سه و سه صدم' : 'سه و هشت صدم', .6); blankAt(bl[i], X(k), 286, sh, rv, x.clk); chipAt(an[i], X(k), 286, rv); });
+      /* ۱ و ۲: شمردن قسمت‌ها */
+      var o3 = 1 - p(3, 0, .5);
+      h1.set(sp(1, 'ده قسمت', 'فاصلهٔ', 2.5) * 10, function (k) { return X(k); }, 190, 10, o3, 12);
+      h2.set(sp(2, 'ده قسمت', 'پس آن‌جا', 2) * 10, function (k) { return X(10 + k); }, 190, 10, o3, 12);
+      chipAt(c1, 300, 380, p(1, 'یک دهم تقسیم', .6) * o3); chipAt(c1l, 520, 380, p(1, 'پس هر قسمت', .6) * (1 - p(7, 0, .3)));
+      chipAt(z1, X(0) + 10, 128, p(2, 0, .5) * o3); chipAt(z2, X(20) - 10, 128, p(2, 0, .5, .03) * o3);
+      /* ۳ تا ۶: چهار فلش */
+      var o = function (i) { return 1 - p(i + 1, 0, .5); };
+      hA.set(sp(3, 'پنج قسمت', 'دو و نود', 1.6) * 5, function (k) { return X(k); }, 190, 5, o(3), 14); chipAt(mid, X(5), 120, p(3, 'درست وسط', .5) * o(3));
+      hB.set(p(4, 'یک قسمت مانده', 1), function (k) { return X(10 - k); }, 190, 1, o(4), 16); chipAt(s290, 380, 380, p(4, 'نه قسمت جلوتر', .6) * o(4));
+      hC.set(sp(5, 'سه قسمت جلو', 'سه و سه صدم', 1.4) * 3, function (k) { return X(10 + k); }, 190, 3, o(5), 14);
+      chipAt(w33, 300, 380, p(5, 'حواست باشد', .6) * o(5)); chipAt(w33l, 520, 380, p(5, 'خیلی دورتر', .6) * o(5));
+      hD.set(sp(6, 'هشت قسمت', 'یا دو', 2) * 8, function (k) { return X(10 + k); }, 190, 8, 1, 14);
+      hE.set(p(6, 'دو قسمت مانده', 1.4) * 2, function (k) { return X(20 - k); }, 190, 2, 1, 22);
+      bAt(bs, X(18), 286, t, x, 6, W(6, 'سه و هشت صدم'));
+      thk(x, sh, 690, 380);
+    };
+  };
+
+  /* ───────── تمرین ۶: مرتب کردن از کوچک به بزرگ ───────── */
+  A.order = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['از کوچک به بزرگ', 0, W(0, 'از کوچک به بزرگ')]], gap: 200 }), L = Q.layer;
+    /* ترتیب کتاب (از راست): سه ششم، ۳ و ۳/۵، ۰٫۳۶، سیصد و شش، ۳٫۶۱، ۰٫۰۳۶ */
+    var XB = [650, 545, 440, 335, 230, 125], DEC = ['0.5', '3.6', '0.36', '306', '3.61', '0.036'], GRP = [0, 1, 0, 2, 1, 0], GC = [BLUE, ORA, RED];
+    var it = [fracE(L, '', '3', '6', INK, 20), fracE(L, '3', '3', '5', INK, 20), nl(L, '0.36', INK, 24), nr(L, 'سیصد و شش', INK, 18), nl(L, '3.61', INK, 24), nl(L, '0.036', INK, 24)];
+    var dc = DEC.map(function (s) { return nl(L, s, INK, 24); }), arrow = [0, 1, 2, 3, 4, 5].map(function () { return ln(L, '#ced4da', 2.5, '3 4'); });
+    var fc1 = TB.fchain(sv, L, { x: [300, 420], y: 300, size: 26, items: [['3', '6'], ['1', '2']], ops: [null, '÷ 3'], keep: true }), fe1 = nl(L, '= 0.5', GRN, 26);
+    var fc2 = TB.fchain(sv, L, { x: [320, 440], y: 300, size: 26, items: [['3', '5'], ['6', '10']], ops: [null, '× 2'], keep: true }), w3a = nl(L, '3', INK, 32), w3b = nl(L, '3', INK, 32), fe2 = nl(L, '= 3.6', GRN, 26);
+    var nat = pc(sv, L, 'عدد طبیعی، بدون ممیز', RED, '#fff', 15);
+    var GL = [pc(sv, L, 'قسمت صحیح ۰', BLUE, '#e7f5ff', 15), pc(sv, L, 'قسمت صحیح ۳', ORA, '#fff4e6', 15), pc(sv, L, 'بزرگ‌ترین', RED, '#fff5f5', 15)];
+    var cA = eqc(sv, L, '0.036 < 0.36 < 0.5', BLUE, 22), cB = eqc(sv, L, '3.60 < 3.61', ORA, 22);
+    /* ردیف مرتب */
+    var SO = [5, 2, 0, 1, 4, 3], XS = [130, 230, 330, 430, 530, 640], lts = [0, 1, 2, 3, 4].map(function () { return nl(L, '<', PNK, 24); });
+    var axl = ln(L, INK, 3), axh = S(L, 'path', { d: 'M0 -7 L12 0 L0 7 Z', fill: INK }), axt = pc(sv, L, 'بزرگ‌تر', INK, '#fff', 14); op(axh, 0);
+    var thk = think(sv, L), bs = K.burst(L, 18);
+    var NI = ['سه ششم همان', 'سه و سه پنجم:', 'سیصد و شش یک', 'سی و شش صدم،', 'سه و شصت و یک صدم،', 'سی و شش هزارم.'], IX = [1, 2, 3, 3, 3, 3], ID = [0, 1, 3, 2, 4, 5];
+    return function (t, P, x) {
+      var p = PPf(P, W), sh = Q.draw(t, P, x), s7 = p(7, 0, .3) > 0;
+      var fly = function (j) { return p(7, ['سی و شش هزارم،', 'سی و شش صدم،', 'سه ششم،', 'سه و سه پنجم،', 'سه و شصت و یک صدم،', 'و سیصد و شش'][SO.indexOf(j)], .9); };
+      it.forEach(function (e, j) { var a = cl(sh * 2 - j * .15), f = fly(j); if (f > 0) { op(e, 1); flyTo(e, XB[j], 125, XS[SO.indexOf(j)], 390, f, 50); } else put(e, XB[j], 125, a, 1); });
+      /* تبدیل به اعشاری */
+      var ON = 1 - p(7, 0, .5);
+      ID.forEach(function (j, q) { var a = p(IX[q], NI[q], .6, j === 0 ? .25 : j === 1 ? .35 : 0) * ON; lnSet(arrow[j], a, XB[j], 154, XB[j], 172); put(dc[j], XB[j], 196, a, 1);
+        var gA = p(4, 0, .5); fillc(dc[j], gA > 0 ? GC[GRP[j]] : INK); });
+      var o2 = 1 - p(2, 0, .4);
+      fc1.show(p(1, 'سه ششم', .6) * o2, p(1, 'سه ششم', .6) * o2); fc1.step(1, p(1, 'بر سه تقسیم', 1.2), p(1, 'بر سه تقسیم', 1.2)); fc1.fade(o2);
+      put(fe1, 530, 300, p(1, 'پنج دهم', .5) * o2, 1);
+      var o3 = 1 - p(3, 0, .4), a2 = p(2, 0, .6) * o3;
+      fc2.show(a2, a2); fc2.step(1, p(2, 'در دو', 1.2), p(2, 'در دو', 1.2)); fc2.fade(o3);
+      put(w3a, 278, 300, a2, 1); put(w3b, 398, 300, p(2, 'در دو', .5) * o3, 1); put(fe2, 550, 300, p(2, 'پس سه و شش', .5) * o3, 1);
+      chipAt(nat, XB[3], 250, p(3, 'بدون ممیز', .6) * (1 - p(4, 0, .4)));
+      /* ۴: گروه‌ها */
+      var o5 = 1 - p(5, 0, .4);
+      chipAt(GL[0], 380, 290, p(4, 'صفر است', .6) * o5); chipAt(GL[1], 210, 290, p(4, 'دو تا سه', .6) * o5); chipAt(GL[2], 560, 290, p(4, 'از همه بزرگ‌تر', .6) * o5);
+      chipAt(cA, 380, 290, p(5, 'از همه کوچک‌تر', .6) * ON); chipAt(cB, 380, 340, p(6, 'کمتر است', .6) * ON);
+      /* ۷: ردیف مرتب و محور */
+      lts.forEach(function (e, k) { put(e, (XS[k] + XS[k + 1]) / 2, 390, p(7, ['سی و شش صدم،', 'سه ششم،', 'سه و سه پنجم،', 'سه و شصت و یک صدم،', 'و سیصد و شش'][k], .5, .02), 1); });
+      var aX = p(7, 'روی محور', 1.2); lnSet(axl, aX, 100, 440, 680, 440); if (aX > 0) { op(axh, 1); at(axh, lerp(100, 680, eio(aX)), 440); } else op(axh, 0); chipAt(axt, 640, 468, p(7, 'بزرگ‌تر می‌شوند', .5));
+      bAt(bs, 640, 390, t, x, 7, W(7, 'و سیصد و شش'));
+      thk(x, sh, 690, 300); void s7;
+    };
+  };
