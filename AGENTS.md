@@ -124,3 +124,21 @@ Run `node tools/check-page.cjs <page>` before opening a PR. CI (`tests/page-chec
 ## Drive-only programs (English summary)
 
 Anything the owner requests for Google Drive (standalone math / social-studies lesson films and programs) lives **only on Drive** — never add pages, assets, cards, links, teacher-panel entries, sitemap or service-worker entries for it on the site. The earlier ones were removed; their source is recoverable from git history before commit `90a3913`. **Exceptions:** social-studies lesson films (`games/motaleat-film-*.html`), the math solution films (`games/math-film-*.html`, built with `tools/math-film/`) and the Persian solution films (`games/farsi-film-*.html`, built with `tools/farsi-film/`) are on the site by the owner's request and must be fully wired like any other page. The same holds for the math practice programs for pp. 86–92 (`games/riazi5-p86/88/90.html`, engine forked by `tools/riazi5/fork_engine.py`, test `tests/riazi5-programs.cjs`).
+
+## پرامپ‌های ساخت درس (پیش از ساختن هر فیلم یا برنامهٔ درس، اول این‌ها را بخوان)
+
+- **`tools/PROMPT-lesson.md`**: پرامپ کلی قابل کپی برای ساخت «برنامهٔ درس» هر درسی (فارسی، مطالعات، ریاضی، علوم). شامل فیلم، پاسخ‌نامه، بازی‌ها، آزمون و گواهی، و تحویل در درایو یا سایت.
+- **`tools/PROMPT-farsi-motaleat.md`**: جزئیات دو الگو:
+  - درس ۱۰ مطالعات «کشور ما چگونه اداره می‌شود؟». منبع در تاریخچهٔ گیت، پیش از کامیت `82cfb08` (PR #222)، در `tools/motaleat5/` و `games/motaleat5/`.
+  - درس ۸ فارسی «دفاع از میهن»، پرسش‌های ص ۶۲ و ۶۳، با gameId `farsi5-p62`. فقط در درایو است.
+- **`tools/math-film/PROMPT.md`**: روال فیلم‌های حل تمرین ریاضی.
+- **قاعدهٔ ثابت جذابیت:** هر صحنه از سه لایه با هم ساخته می‌شود:
+  - **عکس**: تصویر داستانی؛ در ریاضی فقط جایی که مدل واقعی لازم است.
+  - **انیمیشن**: SVG ساختنی، هم‌زمان با گفتار.
+  - **موشن**: حرکت دوربین و زوم روی عکس‌ها، ورود و خروج نرم، تغییر حالت چهره‌ها، و چراغ روی کلمهٔ گوینده.
+
+  هیچ جمله‌ای فقط متن نیست و هیچ عکسی بی‌حرکت نمی‌ماند. قاعده‌های حجاب و «بدون نوشته در تصویر» همیشه برقرارند.
+
+## Lesson-building prompts (English summary)
+
+Before building any lesson film or lesson program, read `tools/PROMPT-lesson.md` (general copy-paste prompt for any subject), `tools/PROMPT-farsi-motaleat.md` (details of the two reference programs: social-studies lesson 10, source in git history before `82cfb08`; Persian lesson 8 «دفاع از میهن», Drive-only) and `tools/math-film/PROMPT.md` (math solution films). Standing rule: every scene combines **story image + SVG animation + motion** (camera pan/zoom/parallax on images, smooth entrances, changing facial expressions, highlight synced to narration); no sentence is text-only and no image stays static (math: images only where a real model is needed).
