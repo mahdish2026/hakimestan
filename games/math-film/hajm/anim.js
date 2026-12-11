@@ -104,7 +104,7 @@ MATHFILM.anims(function (K) {
     S(c, 'path', { d: 'M-8 -8 L8 8 M8 -8 L-8 8', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round', transform: s ? 'scale(' + s + ')' : null });
     return c;
   }
-  function think(sv, L) { var q = K.qmark(sv, L); return function (x, sh, X, Y) { pop(q, X || 620, Y || 300, (x.wait ? 1 : 0) * sh); }; }
+  function think(sv, L) { var q = K.qmark(L, L); return function (x, sh, X, Y) { pop(q, X || 620, Y || 300, (x.wait ? 1 : 0) * sh); }; }
   function rotTo(el, v, q, r) { el.setAttribute('transform', 'translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ') rotate(' + (-r).toFixed(2) + ') translate(' + (-v[0]).toFixed(1) + ' ' + (-v[1]).toFixed(1) + ')'); }
   function mrul(p, pxcm, ncm) {
     var c = g(p), len = pxcm * ncm; K.rr(c, -9, -31, len + 18, 31, 5, 'rgba(255,224,150,.94)', '#e0b04a', 2);
@@ -418,7 +418,7 @@ MATHFILM.anims(function (K) {
       for (var k = 0; k < FC.n; k++) { var u = cl(aF * FC.n - k); FC.set(k, u, { f: o2 }); if (u >= 1) nF++; }
       setT(cN, String(nF)); put(cN, 380, 470, (aF > 0 ? 1 : 0) * o2);
       /* با یک ضرب */
-      var o3 = 1 - p(4, 0, .6), aT = p(3, 0, .8) * o3; big.set(aT > 0 ? aT : aB, aT > 0 ? prj([250, 380], 34) : pB, 0, 0, 0, aT > 0 ? 6 : 8 * eio(aB) + .01, aT > 0 ? 3 : 4, aT > 0 ? 4 : 6 * eio(aB) + .01, aT > 0 ? p(3, 'ضرب ساده', .8) : 0, aT > 0 ? o3 : o1);
+      var o3 = 1, aT = p(3, 0, .8); big.set(aT > 0 ? aT : aB, aT > 0 ? prj([250, 380], 34) : pB, 0, 0, 0, aT > 0 ? 6 : 8 * eio(aB) + .01, aT > 0 ? 3 : 4, aT > 0 ? 4 : 6 * eio(aB) + .01, aT > 0 ? p(3, 'ضرب ساده', .8) : 0, aT > 0 ? o3 : o1);
       chipAt(fm, 380, 150, p(3, 'ضرب ساده', .6) * o3);
       pop(note, 380, 280, p(4, 'هر جا فیلم', .7));
       bAt(bs, 380, 280, t, x, 4, W(4, 'ادامه'));
@@ -462,7 +462,7 @@ MATHFILM.anims(function (K) {
       for (k = 0; k < GR.n; k++) { var cz = GR.cells[k][2]; GR.set(k, 1, { drop: 0, dz: cz * .5 * gO, hl: cl(gC * 3 - cz) * (1 - cl(gC * 3 - cz - 1)) * (1 - p(6, 0, .4)) }); }
       cnt(nums[2], gC, 0, 12);
       var pO = p(6, 0, .8) * (1 - p(6, 'هشت مکعب', .8)), pC = p(6, 'دو طبقه', 1);
-      for (k = 0; k < PU.n; k++) { var pz = PU.cells[k][2]; PU.set(k, 1, { drop: 0, dz: pz * .5 * pO, hl: cl(pC * 2 - pz) * (1 - cl(pC * 2 - pz - 1)) * (1 - p(7, 0, .4)) }); }
+      for (k = 0; k < PU.n; k++) { var pz = PU.cells[k][2]; PU.set(k, 1, { drop: 0, dz: pz * .5 * pO, hl: cl(pC * 2 - pz) * (1 - cl(pC * 2 - pz - 1)) }); }
       cnt(nums[3], pC, 0, 8);
       [3, 4, 5, 6].forEach(function (i, j) { put(nums[j], XC[j], 395, p(i, 0, .5)); });
       okAt(tkA, 300, 210, p(7, 'هر دو دوازده', .5)); okAt(tkB, 455, 210, p(7, 'هر دو دوازده', .5, .05));
@@ -530,7 +530,7 @@ MATHFILM.anims(function (K) {
       { t: 'حجم هر سه یکسان', i: 3, n: 'فرق نمی‌کند', x: 380, y: 120, c: GRN, r: 1, bg: '#ebfbee' }]);
     var thk = think(sv, L), bs = K.burst(L, 16);
     return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x), o3 = 1 - p(3, 0, .6);
+      var p = PPf(P, W), shw = Q.draw(t, P, x), o3 = 1;
       /* طبقه‌ها از هم باز می‌شوند و نه‌تا نه‌تا شمرده می‌شوند؛ بعد طبقهٔ بالا می‌چرخد (کج می‌شود) و برمی‌گردد */
       var oL = p(1, 'هر طبقه', .8) * (1 - p(1, 'بیست و هفت', .8)), aC = p(1, 'سه طبقه', 1.6), tw = glow(p(2, 'چرخانده', 2.4));
       for (var k = 0; k < CU.n; k++) { var c = CU.cells[k], z = c[2], top = z === 2; CU.set(k, p(1, 0, .6, k * .004), { f: o3, dz: z * .45 * oL + (top ? .15 * tw : 0), dx: top ? .55 * tw : 0, dy: top ? -.4 * tw : 0, hl: cl(aC * 3 - z) * (1 - cl(aC * 3 - z - 1)) * (1 - p(1, 'بیست و هفت', .5)) }); }
@@ -555,7 +555,7 @@ MATHFILM.anims(function (K) {
       { t: 'مساحت: سانتی‌متر مربع', i: 5, n: 'برای مساحت', x: 160, y: 350, c: INK, r: 1 }, { t: 'حجم: سانتی‌متر مکعب', i: 5, n: 'برای حجم', x: 160, y: 400, c: ORA, r: 1 }]);
     var thk = think(sv, L), bs = K.burst(L, 16);
     return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x), o4 = 1 - p(4, 0, .6), o5 = 1 - p(5, 0, .6);
+      var p = PPf(P, W), shw = Q.draw(t, P, x), o4 = 1 - p(4, 0, .6), o5 = 1;
       sR.set(p(1, 0, .9) * o4, pR, 0, 0, 0, 4, 2, 2, o4); sL.set(p(1, 0, .9, .05) * o4, pL, 0, 0, 0, 4, 2, 2, o4);
       /* ردیف جلو و دو طبقه: هشت؛ بعد لایهٔ پشتی هشت تای دیگر */
       var aF = p(2, 'ردیف جلو', 1.6), aK = p(2, 'لایهٔ', 1.4), nS0 = 0;
@@ -622,7 +622,7 @@ MATHFILM.anims(function (K) {
       /* معین: یکی‌یکی؛ مهدی: طبقه به طبقه؛ ایلیا: ردیف، طبقه، ضرب */
       var aMo = p(2, 'از یک شمرد', 3.6), nMo = Math.min(60, Math.floor(aMo * 60.5));
       var m1 = p(3, 'یک طبقه را شمرد', .6), m2 = p(3, 'چهار بار', 1.6), oM = 1 - p(4, 0, .4);
-      var i1 = p(4, 'سه ردیف پنج', .6), i2 = p(4, 'یعنی پانزده', .6), i3 = p(4, 'ضرب در چهار کرد', 1), oI = 1 - p(5, 0, .4);
+      var i1 = p(4, 'سه ردیف پنج', .6), i2 = p(4, 'یعنی پانزده', .6), i3 = p(4, 'ضرب در چهار کرد', 1), oI = 1;
       for (var k = 0; k < BX.n; k++) {
         var c = BX.cells[k], ord = c[2] * 15 + (2 - c[1]) * 5 + c[0], h = 0;
         if (r1 > 0 && e1 > 0) h = Math.max(h, (c[2] === 0 && c[1] === 0 ? r1 * (1 - r2) : 0), (c[2] === 0 ? r2 * (1 - r3) : 0)) * e1;
@@ -809,7 +809,7 @@ MATHFILM.anims(function (K) {
       F.A.set(a0, pr, 0, 0, 0, 7, 2, 1, 0);
       if (ex > 0) { F.B.set(1, pr, 4, 0, 1 + sh, 3, 2, 1, 0); F.C.set(1, pr, 4, 0, 2 + 2 * sh, 3, 2, 1, 0); F.D.set(1, pr, 4, 0, 3 + 3 * sh, 3, 2, 1, 0); }
       else { F.B.set(a0, pr, 4, 0, 1, 3, 2, 3, 0); F.C.set(0); F.D.set(0); }
-      F.dims(a0, 1 - p(4, 0, .5));
+      F.dims(a0, 1);
       /* جعبهٔ خط‌چین جای خالی را پر می‌کند؛ بعد برداشته (کم) می‌شود */
       var aW = p(1, 'جای خالی', 1), oW = 1 - p(3, 0, .8), lift = eio(p(2, 'باید کمش', 1.2)) * 1.2;
       F.wb.set(aW * oW, pr, 0, 0, 1 + lift, 4, 2, 3, oW); ghost.set(aW * oW, pr, 0, 0, 1 + lift, 4, 2, 3, 0, oW * .9);
@@ -844,7 +844,7 @@ MATHFILM.anims(function (K) {
       cut.set(p(2, 'ایستاده می', 1), pr(4, 0, -.5), pr(4, 0, 9.6), 1 - p(2, 'ایستاده می', .5, .3));
       var nd = ['طول کل ده', 'بلندی کل نه', 'عرض از جلو', 'پهنایش چهار', 'سمت راست بلندی'];
       D.forEach(function (o, k) { o.e.set(p(1, nd[k], .6), pr.apply(null, o.q[1]), pr.apply(null, o.q[2]), o.q[3], 1 - cl(sp * 1.6)); });
-      n6.set(p(3, 'ده منهای چهار', .6), pr(4, 0, 5), pr(10, 0, 5), -14, 1 - p(4, 0, .5));
+      n6.set(p(3, 'ده منهای چهار', .6), pr(4, 0, 5), pr(10, 0, 5), -14, 1);
       /* راه طاها: جعبهٔ کامل ده در شش در نه و گوشهٔ خالی شش در شش در چهار */
       var aG = p(4, 'پانصد و چهل است', .8) * (1 - p(4, 'باز سیصد', .6)); gh.set(aG, pr, 4, 0, 5, 6, 6, 4);
       okAt(tk, 690, 330, p(4, 'باز سیصد', .5));
@@ -920,14 +920,14 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x), a0 = p(1, 0, .6);
       /* نیمهٔ بالای جعبهٔ بلند پایین می‌آید و پشت نیمهٔ پایینی می‌نشیند: یک مکعب ده در ده در ده می‌شود */
-      var m = p(4, 'دو برابر بلندتر', 2.4) * (1 - p(5, 0, .8)), u1 = eio(cl(m * 2)), u2 = eio(cl(m * 2 - 1));
+      var m = p(4, 'دو برابر بلندتر', 2.4), u1 = eio(cl(m * 2)), u2 = eio(cl(m * 2 - 1));
       hi.set(a0, pT, 0, 5 * u1, 10 - 10 * u2, 10, 5, 10, 0); lo.set(a0, pT, 0, 0, 0, 10, 5, 10, 0);
       /* نیمهٔ بالایی وقتی پشت نیمهٔ پایینی رفت، زودتر رسم می‌شود */
       var back = u1 > .5; if (back !== hi.__b) { hi.__b = back; if (back) L.insertBefore(hi.g, lo.g); else L.insertBefore(lo.g, hi.g); }
       cu.set(a0, pC, 0, 0, 0, 10, 10, 10, 0);
       DT.forEach(function (o, k) { o.e.set(p(2, ['طول ده', 'عرض پنج', 'ارتفاع بیست'][k], .6), pT.apply(null, o.q[1]), pT.apply(null, o.q[2]), o.q[3], 1 - cl(m * 3)); });
       DC.forEach(function (o, k) { o.e.set(p(3, 0, .6, k * .06), pC.apply(null, o.q[1]), pC.apply(null, o.q[2]), o.q[3]); });
-      put(cr, 480, 130, p(4, 'درست نبود', .5) * (1 - p(5, 0, .4)));
+      put(cr, 480, 130, p(4, 'درست نبود', .5));
       CA.draw(p); thk(x, shw, 640, 120);
       bAt(bs, 600, 230, t, x, 4, W(4, 'هر دو هزار'));
     };
@@ -972,10 +972,10 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       /* سه ستون از هم جدا می‌شوند؛ بعد هر مکعب ۲ در ۲ در ۲ (هشت) شمرده می‌شود */
-      var sp = p(2, 0, 1) * (1 - p(3, 0, 1)), cs = [p(2, 'ستون چپ', .5), p(2, 'ستون وسط', .5), p(2, 'ستون راست', .5)];
-      for (var k = 0; k < CB.n; k++) { var c = CB.cells[k]; CB.set(k, p(0, 0, .5, k * .04), { dx: c[0] * .35 * sp, hl: cs[c[0]] * (1 - p(3, 0, .4)) }); var q = pr(c[0] + .5, 0, c[2] + .5); put(eights[k], q[0], q[1], p(3, 'راه دیگر', .5, k * .03)); }
+      var sp = p(2, 0, 1), cs = [p(2, 'ستون چپ', .5), p(2, 'ستون وسط', .5), p(2, 'ستون راست', .5)];
+      for (var k = 0; k < CB.n; k++) { var c = CB.cells[k]; CB.set(k, p(0, 0, .5, k * .04), { dx: c[0] * .35 * sp, hl: cs[c[0]] }); var q = pr(c[0] + .5, 0, c[2] + .5); put(eights[k], q[0], q[1], p(3, 'راه دیگر', .5, k * .03)); }
       d2[0].set(p(1, 'پهنای هر پله', .6), pr(2, 0, 0), pr(3, 0, 0), 18); d2[1].set(p(1, 'بلندی هر پله', .6), pr(3, 0, 0), pr(3, 0, 1), 18 + s * DX); d2[2].set(p(1, 'عرض کل', .6), pr(3, 0, 0), pr(3, 1, 0), 18);
-      nums.forEach(function (e, j) { var q = pr(j * 1.35 + .5, 0, 0); put(e, q[0], q[1] + 40, cs[j] * (1 - p(3, 0, .4))); });
+      nums.forEach(function (e, j) { var q = pr(j * 1.35 + .5, 0, 0); put(e, q[0], q[1] + 40, cs[j]); });
       CA.draw(p); thk(x, shw, 640, 120);
       bAt(bs, 590, 320, t, x, 3, W(3, 'چهل و هشت'));
     };
@@ -997,7 +997,7 @@ MATHFILM.anims(function (K) {
       /* شکاف پر می‌شود؛ بعد بیرون می‌آید و کم می‌شود */
       var aP = p(2, 'شکاف را پر', 1), up = eio(p(4, 0, 1.2)) * 4;
       plug.set(aP, pr, 2, 0, 2 + 4 * (1 - eio(aP)) + up, 4, 5, 4, 0, 1 - p(4, 'صد و نود', .6));
-      w4.set(p(3, 'نه منهای دو', .6), pr(2, 0, 2), pr(6, 0, 2), 16, 1 - p(4, 0, .4));
+      w4.set(p(3, 'نه منهای دو', .6), pr(2, 0, 2), pr(6, 0, 2), 16, 1);
       okAt(tk, 700, 345, p(4, 'باز صد و نود', .5));
       CA.draw(p); thk(x, shw, 640, 120);
       bAt(bs, 580, 295, t, x, 4, W(4, 'صد و نود'));
