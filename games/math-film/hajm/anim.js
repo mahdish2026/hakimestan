@@ -533,7 +533,7 @@ MATHFILM.anims(function (K) {
       var p = PPf(P, W), shw = Q.draw(t, P, x), o3 = 1 - p(3, 0, .6);
       /* طبقه‌ها از هم باز می‌شوند و نه‌تا نه‌تا شمرده می‌شوند؛ بعد طبقهٔ بالا می‌چرخد (کج می‌شود) و برمی‌گردد */
       var oL = p(1, 'هر طبقه', .8) * (1 - p(1, 'بیست و هفت', .8)), aC = p(1, 'سه طبقه', 1.6), tw = glow(p(2, 'چرخانده', 2.4));
-      for (var k = 0; k < CU.n; k++) { var c = CU.cells[k], z = c[2], top = z === 2; CU.set(k, p(1, 0, .6, k * .004), { f: o3, dz: z * .45 * oL + (top ? .15 * tw : 0), dx: top ? .55 * tw : 0, dy: top ? -.4 * tw : 0, hl: cl(aC * 3 - z) * (1 - cl(aC * 3 - z - 1)) }); }
+      for (var k = 0; k < CU.n; k++) { var c = CU.cells[k], z = c[2], top = z === 2; CU.set(k, p(1, 0, .6, k * .004), { f: o3, dz: z * .45 * oL + (top ? .15 * tw : 0), dx: top ? .55 * tw : 0, dy: top ? -.4 * tw : 0, hl: cl(aC * 3 - z) * (1 - cl(aC * 3 - z - 1)) * (1 - p(1, 'بیست و هفت', .5)) }); }
       cnt(cN, aC, 0, 27); put(cN, 600, 320, p(1, 'سه طبقه', .5) * o3 * (1 - p(2, 'چرخانده', .4)) + p(2, 'هنوز همان', .5) * o3);
       /* سه مکعب کوچک: درست، طبقهٔ بالا چرخیده، طبقهٔ وسط چرخیده */
       sm.forEach(function (S0, j) { for (k = 0; k < S0.n; k++) { var z = S0.cells[k][2], m = (j === 1 && z === 2) || (j === 2 && z === 1); S0.set(k, p(3, 0, .6, j * .1), { drop: 20, dx: m ? .5 : 0, dy: m ? -.35 : 0 }); } put(n27[j], 165 + j * 200, 505, p(3, 'همه همان', .5, j * .05)); });
@@ -549,8 +549,8 @@ MATHFILM.anims(function (K) {
     var SM = stk(L, [440, 350], s, fillCells(4, 2, 2, PAL.pk), PAL.pk), BG = stk(L, [80, 350], 2 * s, [[0, 0, 0], [1, 0, 0]], PAL.pk), nS = nl(L, '0', PNK, 30), nB = nl(L, '0', PNK, 30);
     var ex = stk(L, [250, 470], 30, fillCells(2, 2, 2, PAL.pk), PAL.pk), ub = stk(L, [520, 470], 40, [[0, 0, 0, PAL.y]], PAL.y), d1 = dim(sv, L, '1', ORA), d2 = dim(sv, L, '1', ORA), d3 = dim(sv, L, '1', ORA);
     var CA = CS(sv, L, [{ t: 'مکعب مستطیل: شش وجه مستطیل', i: 1, n: 'مکعب مستطیل چیست', x: 380, y: 130, c: PNK, r: 1, o: 2 },
-      { t: '8 + 8 = 16', i: 2, n: 'هشت و هشت', x: 560, y: 470, c: PNK }, { t: '۲ مکعب بزرگ', i: 3, n: 'دو مکعب بزرگ', x: 180, y: 470, c: PNK, r: 1, o: 4 },
-      { t: '1 بزرگ = 8 کوچک', i: 4, n: 'هشت مکعب کوچک', x: 380, y: 130, c: PUR, o: 5 }, { t: '2 × 8 = 16', i: 4, n: 'همان شانزده', x: 580, y: 470, c: PUR, o: 5 },
+      { t: '8 + 8 = 16', i: 2, n: 'هشت و هشت', x: 560, y: 470, c: PNK, o: 4 }, { t: '۲ مکعب بزرگ', i: 3, n: 'دو مکعب بزرگ', x: 180, y: 470, c: PNK, r: 1, o: 4 },
+      { t: 'هر مکعب بزرگ = ۸ مکعب کوچک', i: 4, n: 'هشت مکعب کوچک', x: 380, y: 130, c: PUR, r: 1, o: 5 }, { t: '2 × 8 = 16', i: 4, n: 'همان شانزده', x: 580, y: 470, c: PUR, o: 5 },
       { t: 'واحد حجم: ۱ سانتی‌متر مکعب', i: 5, n: 'سانتی‌متر مکعب می‌نامیم', x: 380, y: 130, c: ORA, r: 1, bg: '#fff4e6' }, { t: 'طول: سانتی‌متر', i: 5, n: 'برای طول', x: 160, y: 300, c: INK, r: 1 },
       { t: 'مساحت: سانتی‌متر مربع', i: 5, n: 'برای مساحت', x: 160, y: 350, c: INK, r: 1 }, { t: 'حجم: سانتی‌متر مکعب', i: 5, n: 'برای حجم', x: 160, y: 400, c: ORA, r: 1 }]);
     var thk = think(sv, L), bs = K.burst(L, 16);
@@ -645,8 +645,8 @@ MATHFILM.anims(function (K) {
     var O = [140, 430], s = 40, pr = prj(O, s), bx = boxE(L, PAL.lg), fl = boxE(L, PAL.y);
     var dl = dim(sv, L, 'طول', ORA), dw = dim(sv, L, 'عرض', BLUE), dh = dim(sv, L, 'ارتفاع', PNK), n5 = nl(L, '5', ORA, 24), n3 = nl(L, '3', BLUE, 24), n4 = nl(L, '4', PNK, 24), nf = nl(L, '15', '#b07d00', 26);
     var CA = CS(sv, L, [{ t: 'طول × عرض = یک طبقه', i: 3, n: 'یک طبقه', x: 560, y: 200, c: '#b07d00', r: 1 }, { t: '5 × 3 = 15', i: 3, n: 'کف جعبه', x: 560, y: 245, c: '#b07d00' },
-      { t: '15 × 4 = 60', i: 3, n: 'ضرب در ارتفاع', x: 560, y: 290, c: PNK }, { t: 'حجم = طول × عرض × ارتفاع', i: 4, n: 'طول ضرب در عرض ضرب', x: 500, y: 410, c: PUR, z: 22 },
-      { t: 'واحد: سانتی‌متر مکعب', i: 4, n: 'برحسب سانتی', x: 520, y: 465, c: GRN, r: 1, bg: '#ebfbee' }]);
+      { t: '15 × 4 = 60', i: 3, n: 'ضرب در ارتفاع', x: 560, y: 290, c: PNK }, { t: 'حجم = طول × عرض × ارتفاع', i: 4, n: 'طول ضرب در عرض ضرب', x: 560, y: 400, c: PUR, z: 22 },
+      { t: 'واحد: سانتی‌متر مکعب', i: 4, n: 'برحسب سانتی', x: 560, y: 455, c: GRN, r: 1, bg: '#ebfbee' }]);
     var thk = think(sv, L), bs = K.burst(L, 16);
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x), a3 = p(3, 0, .4);
@@ -655,10 +655,10 @@ MATHFILM.anims(function (K) {
       bx.set(p(1, 0, .6) * (1 - a3), pr, 0, 0, 0, 5, 3, 4, p(2, 0, .6), 1 - a3);
       fl.set(a3, pr, 0, 0, 0, 5, 3, hNow, 1);
       dl.set(p(1, 'طول، درازی', .7), pr(0, 0, 0), pr(5, 0, 0), 20); dw.set(p(1, 'عرض، پهنای', .7), pr(5, 0, 0), pr(5, 3, 0), 22); dh.set(p(1, 'ارتفاع، بلندی', .7), pr(0, 0, 0), pr(0, 0, 4), -26);
-      var q = pr(2.5, 0, 0); put(n5, q[0], q[1] + 50, p(2, 'طول پنج', .5)); q = pr(5.6, 1.5, 0); put(n3, q[0] + 30, q[1] + 10, p(2, 'عرض سه', .5)); q = pr(0, 0, 2); put(n4, q[0] - 60, q[1], p(2, 'ارتفاع چهار', .5));
+      var q = pr(2.5, 0, 0); put(n5, q[0], q[1] + 50, p(2, 'طول پنج', .5)); q = pr(5.6, 1.5, 0); put(n3, q[0] + 30, q[1] + 10, p(2, 'عرض سه', .5)); q = pr(0, 0, 3.3); put(n4, q[0] - 26, q[1], p(2, 'ارتفاع چهار', .5));
       q = pr(2.5, 1.5, 1); put(nf, q[0], q[1] - 6, p(3, 'کف جعبه', .5) * (1 - p(3, 'ضرب در ارتفاع', .4)));
       CA.draw(p); thk(x, shw, 640, 120);
-      bAt(bs, 500, 410, t, x, 4, W(4, 'طول ضرب در عرض ضرب'));
+      bAt(bs, 560, 400, t, x, 4, W(4, 'طول ضرب در عرض ضرب'));
     };
   };
 
@@ -764,7 +764,7 @@ MATHFILM.anims(function (K) {
       var aC = p(2, 'افقی برید', 1), up = eio(p(2, 'افقی برید', 1, .25)) * .9;
       F.A.set(a1, pr, 0, 0, 0, 7, 2, 1, 0); F.B.set(a1, pr, 4, 0, 1 + up, 3, 2, 3, 0);
       cut.set(aC, pr(-.6, 0, 1), pr(7.6, 0, 1), 1 - p(2, 'افقی برید', .5, .3));
-      F.dims(p(1, 'طول کل شکل هفت', .8), 1 - up);
+      F.dims(p(1, 'طول کل شکل هفت', .8), 1 - cl(up * 1.5));
       var gY = glow(p(2, 'زرد پایینی', 1.6)), gO = glow(p(3, 'پهنایش سه', 1.6));
       haloSet(hl, gY > 0 ? pathL([pr(0, 0, 0), pr(7, 0, 0), pr(7, 2, 0), pr(7, 2, 1), pr(0, 2, 1), pr(0, 0, 1)], true) : pathL([pr(4, 0, 1 + up), pr(7, 0, 1 + up), pr(7, 2, 1 + up), pr(7, 2, 4 + up), pr(4, 2, 4 + up), pr(4, 0, 4 + up)], true), Math.max(gY, gO));
       CA.draw(p); thk(x, shw, 640, 120);
@@ -785,7 +785,7 @@ MATHFILM.anims(function (K) {
       var aC = p(1, 'ایستاده', 1), sp = eio(p(1, 'ایستاده', 1, .25)) * .8;
       F.A.set(a0, pr, -sp, 0, 0, 4, 2, 1, 0); F.B.set(a0, pr, 4, 0, 0, 3, 2, 4, 0);
       cut.set(aC, pr(4, 0, -.5), pr(4, 0, 4.6), 1 - p(1, 'ایستاده', .5, .3));
-      F.dims(a0, 1 - sp);
+      F.dims(a0, 1 - cl(sp * 1.6));
       var gO = glow(p(1, 'از کف تا بالا', 1.6)), gY = glow(p(2, 'هفت منهای سه', 1.6));
       haloSet(hl, gO > 0 ? pathL([pr(4, 0, 0), pr(7, 0, 0), pr(7, 2, 0), pr(7, 2, 4), pr(4, 2, 4), pr(4, 0, 4)], true) : pathL([pr(-sp, 0, 0), pr(4 - sp, 0, 0), pr(4 - sp, 2, 0), pr(4 - sp, 2, 1), pr(-sp, 2, 1), pr(-sp, 0, 1)], true), Math.max(gO, gY));
       okAt(tk, 690, 340, p(3, 'همان جواب', .5));
@@ -843,7 +843,7 @@ MATHFILM.anims(function (K) {
       TA.set(a0, pr, -sp, 0, 0, 4, 6, 9, 0); SH.set(a0, pr, 4, 0, 0, 6, 6, 5, 0);
       cut.set(p(2, 'ایستاده می', 1), pr(4, 0, -.5), pr(4, 0, 9.6), 1 - p(2, 'ایستاده می', .5, .3));
       var nd = ['طول کل ده', 'بلندی کل نه', 'عرض از جلو', 'پهنایش چهار', 'سمت راست بلندی'];
-      D.forEach(function (o, k) { o.e.set(p(1, nd[k], .6), pr.apply(null, o.q[1]), pr.apply(null, o.q[2]), o.q[3], 1 - sp); });
+      D.forEach(function (o, k) { o.e.set(p(1, nd[k], .6), pr.apply(null, o.q[1]), pr.apply(null, o.q[2]), o.q[3], 1 - cl(sp * 1.6)); });
       n6.set(p(3, 'ده منهای چهار', .6), pr(4, 0, 5), pr(10, 0, 5), -14, 1 - p(4, 0, .5));
       /* راه طاها: جعبهٔ کامل ده در شش در نه و گوشهٔ خالی شش در شش در چهار */
       var aG = p(4, 'پانصد و چهل است', .8) * (1 - p(4, 'باز سیصد', .6)); gh.set(aG, pr, 4, 0, 5, 6, 6, 4);
@@ -875,6 +875,8 @@ MATHFILM.anims(function (K) {
       /* سوراخ پر می‌شود (جعبهٔ آبی پایین می‌رود)؛ بعد بیرون کشیده می‌شود و کم می‌شود */
       var aF = p(1, 'سوراخ را پر', 1), up = eio(p(3, 'کم می', 1.4)) * 3.5;
       plug.set(aF, pr, 2, 1, 2 * (1 - eio(aF)) + up, 4, 3, 2, 0, 1 - p(3, 'پنجاه و شش', .6));
+      /* وقتی درپوش درون سوراخ نشسته، پشت دیواره‌ها و وجه بالا رسم می‌شود تا فقط رویش از سوراخ دیده شود */
+      var inside = aF >= 1 && up <= 0; if (inside !== plug.__in) { plug.__in = inside; if (inside) L.insertBefore(plug.g, fr); else L.appendChild(plug.g); }
       h4.set(p(2, 'طولش چهار', .6), pr(2, 1, 2 + up), pr(6, 1, 2 + up), 16, 1 - p(3, 'کم می', .4)); h3.set(p(2, 'طولش چهار', .6, .05), pr(6, 1, 2 + up), pr(6, 4, 2 + up), 16, 1 - p(3, 'کم می', .4));
       CA.draw(p); thk(x, shw, 640, 120);
       bAt(bs, 560, 270, t, x, 3, W(3, 'پنجاه و شش'));
@@ -908,22 +910,24 @@ MATHFILM.anims(function (K) {
   /* ───────── تمرین ۲: دو بسته‌بندی پودر ───────── */
   A.powder = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['اول حدس', 0, W(0, 'بدون محاسبه')], ['بعد حساب', 0, W(0, 'حساب کنید')], ['کدام را انتخاب می‌کند؟', 0, W(0, 'انتخاب می')]], gap: 230, cs: 19 }), L = Q.layer;
-    var s = 10, pT = prj([380, 440], s), pC = prj([110, 440], s), lo = boxE(L, PAL.b), hi = boxE(L, PAL.b), cu = boxE(L, PAL.o);
+    var s = 10, pT = prj([330, 440], s), pC = prj([100, 440], s), lo = boxE(L, PAL.b), hi = boxE(L, PAL.b), cu = boxE(L, PAL.o);
     var DT = [['10', [0, 0, 0], [10, 0, 0], 16], ['5', [10, 0, 0], [10, 5, 0], 16], ['20', [0, 0, 0], [0, 0, 20], -16]].map(function (q) { return { e: dim(sv, L, q[0], BLUE), q: q }; });
     var DC = [['10', [0, 0, 0], [10, 0, 0], 16], ['10', [10, 0, 0], [10, 10, 0], 16], ['10', [0, 0, 0], [0, 0, 10], -16]].map(function (q) { return { e: dim(sv, L, q[0], ORA), q: q }; });
     var CA = CS(sv, L, [{ t: 'حدس: بلندتر؟', i: 1, n: 'با نگاه کردن', x: 600, y: 130, c: BLUE, r: 1, o: 2 }, { t: '10 × 5 × 20 = 1000', i: 2, n: 'دو صفر جلویش', x: 600, y: 130, c: BLUE },
       { t: '10 × 10 × 10 = 1000', i: 3, n: 'صد ضرب در ده', x: 600, y: 175, c: ORA }, { t: 'هر دو ۱۰۰۰ سانتی‌متر مکعب', i: 4, n: 'هر دو هزار', x: 600, y: 230, c: GRN, r: 1, bg: '#ebfbee' },
-      { t: 'بلند: در دست راحت، جای کم در قفسه', i: 5, n: 'با یک دست', x: 520, y: 290, c: BLUE, r: 1, z: 15 }, { t: 'مکعب: مقوای کمتر، ارزان‌تر', i: 5, n: 'مقوای کمتری', x: 520, y: 335, c: ORA, r: 1, z: 15 }]);
+      { t: 'بلند: راحت در دست، جای کم', i: 5, n: 'با یک دست', x: 590, y: 300, c: BLUE, r: 1, z: 15 }, { t: 'مکعب: مقوای کمتر', i: 5, n: 'مقوای کمتری', x: 590, y: 345, c: ORA, r: 1, z: 15 }]);
     var cr = cross(L, .6), thk = think(sv, L), bs = K.burst(L, 16);
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x), a0 = p(1, 0, .6);
       /* نیمهٔ بالای جعبهٔ بلند پایین می‌آید و پشت نیمهٔ پایینی می‌نشیند: یک مکعب ده در ده در ده می‌شود */
       var m = p(4, 'دو برابر بلندتر', 2.4) * (1 - p(5, 0, .8)), u1 = eio(cl(m * 2)), u2 = eio(cl(m * 2 - 1));
       hi.set(a0, pT, 0, 5 * u1, 10 - 10 * u2, 10, 5, 10, 0); lo.set(a0, pT, 0, 0, 0, 10, 5, 10, 0);
+      /* نیمهٔ بالایی وقتی پشت نیمهٔ پایینی رفت، زودتر رسم می‌شود */
+      var back = u1 > .5; if (back !== hi.__b) { hi.__b = back; if (back) L.insertBefore(hi.g, lo.g); else L.insertBefore(lo.g, hi.g); }
       cu.set(a0, pC, 0, 0, 0, 10, 10, 10, 0);
       DT.forEach(function (o, k) { o.e.set(p(2, ['طول ده', 'عرض پنج', 'ارتفاع بیست'][k], .6), pT.apply(null, o.q[1]), pT.apply(null, o.q[2]), o.q[3], 1 - cl(m * 3)); });
       DC.forEach(function (o, k) { o.e.set(p(3, 0, .6, k * .06), pC.apply(null, o.q[1]), pC.apply(null, o.q[2]), o.q[3]); });
-      put(cr, 700, 130, p(4, 'درست نبود', .5) * (1 - p(5, 0, .4)));
+      put(cr, 480, 130, p(4, 'درست نبود', .5) * (1 - p(5, 0, .4)));
       CA.draw(p); thk(x, shw, 640, 120);
       bAt(bs, 600, 230, t, x, 4, W(4, 'هر دو هزار'));
     };
@@ -950,7 +954,7 @@ MATHFILM.anims(function (K) {
       DB.forEach(function (o, k) { o.e.set(aS, pB.apply(null, o.q[1]), pB.apply(null, o.q[2]), o.q[3]); });
       var aL = p(2, 'در طول چهل', 1), aW = p(2, 'در عرض بیست و دو', 1), aH = p(3, 'در ارتفاع بیست', 2.4), nIn = 0;
       for (var k = 0; k < TB2.n; k++) { var c = TB2.cells[k], a = c[2] === 0 ? (c[1] === 0 ? cl(aL * 2 - c[0]) : cl(aW * 2 - c[0])) : cl(aH * 3 - (c[2] - 1)); TB2.set(k, a, pB, { drop: 6 }); if (a >= 1) nIn++; }
-      var q1 = pB(20, 0, 0); put(c2a, q1[0], q1[1] + 44, aL); q1 = pB(40, 11, 0); put(c2b, q1[0] + 34, q1[1] + 8, aW); q1 = pB(0, 0, 10); put(c4, q1[0] - 48, q1[1], p(3, 'چهار طبقه', .5));
+      var q1 = pB(20, 0, 0); put(c2a, q1[0] + 60, q1[1] + 22, aL); q1 = pB(40, 11, 0); put(c2b, q1[0] + 34, q1[1] + 8, aW); q1 = pB(0, 0, 10); put(c4, q1[0] - 48, q1[1], p(3, 'چهار طبقه', .5));
       setT(cN, String(nIn)); put(cN, 340, 160, aL > 0 ? 1 : 0);
       CA.draw(p); thk(x, shw, 640, 120);
       bAt(bs, 580, 305, t, x, 3, W(3, 'شانزده جعبه'));
@@ -1003,7 +1007,7 @@ MATHFILM.anims(function (K) {
   /* ───────── تمرین ۵: جعبه‌های دور و بر ما ───────── */
   A.around = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['الف: سه جعبهٔ اطراف', 0, W(0, 'الف')], ['ب: ۱۰۰ ، ۱۰۰۰ ، ۱۰۰۰۰۰', 0, W(0, 'صد هزار')]], gap: 300, cs: 20 }), L = Q.layer;
-    var pM = prj([300, 330], 30), mb = boxE(L, ['#ffd43b', '#fff3bf', '#fab005', '#b07d00']), kit = rk2(L, 30, 6, 1), sg = [0, 1, 2].map(function () { return rseg(L, RED, 3); });
+    var pM = prj([300, 330], 30), mb = boxE(L, ['#ffd43b', '#fff3bf', '#fab005', '#b07d00']), kit = rk2(L, 30, 6, 1), sg = [0, 1, 2].map(function () { return rseg(L, RED, 3); }), md = ['5', '4', '2'].map(function (v) { return dim(sv, L, v, RED); });
     var soap = boxE(L, PAL.pk), milk = boxE(L, PAL.w), crt = boxE(L, PAL.k), pS = prj([560, 470], 6), pK = prj([340, 470], 6), pX = prj([90, 470], 2.6);
     var mlab = txtE(L, 'شیر', BLUE, 18);
     var CA = CS(sv, L, [{ t: 'کبریت: 5 × 4 × 2 = 40', i: 1, n: 'چهل سانتی', x: 560, y: 150, c: '#b07d00', o: 2 }, { t: '10 × 5 × 2 = 100', i: 2, n: 'ده در پنج در دو', x: 600, y: 340, c: PNK, z: 16 },
@@ -1017,6 +1021,7 @@ MATHFILM.anims(function (K) {
       var aR = p(1, 'صفرش را', 3);
       sg[0].set(kit, cl(aR * 3), pM(0, 0, 0), pM(5, 0, 0), o2, 5); sg[1].set(kit, cl(aR * 3 - 1), pM(5, 0, 0), pM(5, 4, 0), o2, 4); sg[2].set(kit, cl(aR * 3 - 2), pM(0, 0, 0), pM(0, 0, 2), o2, 2);
       kit.end();
+      md[0].set(cl(aR * 3 - .85) * o2, pM(0, 0, 0), pM(5, 0, 0), 20, o2); md[1].set(cl(aR * 3 - 1.85) * o2, pM(5, 0, 0), pM(5, 4, 0), 20, o2); md[2].set(cl(aR * 3 - 2.85) * o2, pM(0, 0, 0), pM(0, 0, 2), -20, o2);
       soap.set(p(2, 'ده در پنج در دو', .7), pS, 0, 0, 0, 10, 5, 2, 0); milk.set(p(3, 'ده در ده در ده', .7), pK, 0, 0, 0, 10, 10, 10, 0); crt.set(p(4, 'پنجاه در پنجاه در چهل', .7), pX, 0, 0, 0, 50, 50, 40, 0);
       var q = pK(5, 0, 5); put(mlab, q[0], q[1], p(3, 'پاکت شیر', .5));
       CA.draw(p); thk(x, shw, 640, 120);
