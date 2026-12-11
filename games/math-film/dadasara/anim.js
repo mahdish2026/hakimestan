@@ -92,10 +92,10 @@ MATHFILM.anims(function (K) {
     T(note, 0, -24, 'اول خودت فکر کن', { size: 26, w: 900, raw: true }); T(note, 0, 26, 'جوابت را بنویس؛ بعد ادامه را بزن', { size: 18, w: 900, fill: INK, raw: true });
     return function (t, P, x) {
       var p = PPf(P, W); bd.set(x.clk);
-      pop(rib, 380, 200, p(0, 0, .8));
-      pop(chp, 380, 290, p(0, 0, .8, .1));
-      cards.forEach(function (c, i) { pop(c, 130 + i * 167, 370, p(2, 'نمودار ستونی', .7, i * .12)); });
-      pop(note, 380, 265, p(3, 'هر جا فیلم ایستاد', .7));
+      pop(rib, 380, 170, p(0, 0, .8));
+      pop(chp, 380, 240, p(0, 0, .8, .1));
+      cards.forEach(function (c, i) { pop(c, 130 + i * 167, 320, p(2, 'نمودار ستونی', .7, i * .12)); });
+      pop(note, 280, 432, p(3, 'هر جا فیلم ایستاد', .7));
     };
   };
 
@@ -104,14 +104,14 @@ MATHFILM.anims(function (K) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['جدول بازی‌ها', 0, W(0, 'جدول می‌گوید')]], gap: 290, cs: 19 }), L = Q.layer;
     var thk = think(sv, L), bs = K.burst(L, 16);
     var names = ['پویا', 'مبین', 'مانی', 'آرمان', 'امیر'], vals = ['۶', '۴٫۵', '۵', '۵', '۵٫۵'];
-    var grid = tbl(L, [[300, 150], [170, 150]], [150, 190, 230, 270, 310, 350], 36, '#ffa8a8');
-    var hd1 = pc(L, 'نام', INK, '#ffd8a8', 17), hd2 = pc(L, 'مدت بازی (ساعت)', INK, '#ffd8a8', 14);
-    var nE = names.map(function (s) { return pc(L, s, INK, '#fff', 16); });
-    var vE = vals.map(function (s) { return eqc(L, s, PUR, 18); });
+    var grid = tbl(L, [[300, 150], [170, 150]], [128, 166, 204, 242, 280, 318], 36, '#ffa8a8');
+    var hd1 = pc(L, L, 'نام', INK, '#ffd8a8', 17), hd2 = pc(L, L, 'مدت بازی (ساعت)', INK, '#ffd8a8', 14);
+    var nE = names.map(function (s) { return pc(L, L, s, INK, '#fff', 16); });
+    var vE = vals.map(function (s) { return eqc(L, L, s, PUR, 18); });
     var hiA = halo(L, GOLD, 8), hiB = halo(L, SKY, 8), hiR = halo(L, RED, 8);
-    var dA = 'M' + f2([225, 170]) + ' L' + f2([385, 170]) + ' L' + f2([385, 370]) + ' L' + f2([225, 370]) + ' Z';
-    var dB = 'M' + f2([225, 210]) + ' L' + f2([385, 210]) + ' L' + f2([385, 250]) + ' L' + f2([225, 250]) + ' Z';
-    var dR = 'M' + f2([225, 290]) + ' L' + f2([385, 290]) + ' L' + f2([385, 330]) + ' L' + f2([225, 330]) + ' Z';
+    var dA = 'M' + f2([225, 148]) + ' L' + f2([385, 148]) + ' L' + f2([385, 348]) + ' L' + f2([225, 348]) + ' Z';
+    var dB = 'M' + f2([225, 188]) + ' L' + f2([385, 188]) + ' L' + f2([385, 228]) + ' L' + f2([225, 228]) + ' Z';
+    var dR = 'M' + f2([225, 268]) + ' L' + f2([385, 268]) + ' L' + f2([385, 308]) + ' L' + f2([225, 308]) + ' Z';
     var tk = tick(L, .85);
     var CA = CS(sv, L, [
       { t: 'داده و جدول داده‌ها', i: 1, n: 'جدول داده‌ها گفته', x: 560, y: 150, c: TEAL, r: 1, bg: '#ebfbee' },
@@ -122,15 +122,15 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       var a0 = p(0, 'جدول می‌گوید', .7); op(grid, a0);
-      pcoT(hd1, 300, 150, a0); pcoT(hd2, 170, 150, a0);
+      pcoT(hd1, 300, 128, a0); pcoT(hd2, 170, 128, a0);
       nE.forEach(function (e, i) { pcoT(e, 300, ys_(i), cl(a0 * 6 - i) * a0); });
       vE.forEach(function (e, i) { pcoT(e, 170, ys_(i), cl(a0 * 6 - i) * a0); });
-      function ys_(i) { return 190 + i * 40; }
+      function ys_(i) { return 166 + i * 38; }
       var a1 = p(1, 'جدول داده‌ها گفته', .7);
       haloSet(hiA, dA, p(2, 'بزرگ‌ترین‌شان', .8)); haloSet(hiB, dB, p(3, 'کوچک‌ترین عدد', .8)); haloSet(hiR, dR, p(4, 'دو بار آمده', .8));
       var a4 = p(4, 'می‌شماریم', .8);
-      CA.draw(p); pcoT(tk, 300, 405, a4);
-      thk(x, shw, 620, 130); bAt(bs, 300, 405, t, x, 4, W(4, 'می‌شماریم'));
+      CA.draw(p); pcoT(tk, 300, 372, a4);
+      thk(x, shw, 620, 130); bAt(bs, 300, 372, t, x, 4, W(4, 'می‌شماریم'));
     };
   };
 
@@ -152,7 +152,7 @@ MATHFILM.anims(function (K) {
           var X0 = bx + 20, X1 = bx + 200, y0b = y0;
           ax.set(1, [X0, y0b], [X1 + 24, y0b]); ay.set(1, [X0, y0b], [X0, y0b - ph - 14]);
           ticks.forEach(function (e, i) { var v = lo + i * step; pcoT(e, X0 - 14, y0b - (v - lo) * unit, 0); });
-          names.forEach(function (n, i) { var e = pc(L, n, INK, '#fff', 13); labs.push(e); pcoT(e, X0 + 20 + i * 34, y0b + 22, 0); });
+          names.forEach(function (n, i) { var e = pc(L, L, n, INK, '#fff', 13); labs.push(e); pcoT(e, X0 + 20 + i * 34, y0b + 22, 0); });
           hrs.forEach(function (h, i) { var e = bar(L, col); bars.push(e); e.set(0, 0, 0, 0); });
         },
         draw: function (aT, aB, aBars) {
@@ -164,8 +164,8 @@ MATHFILM.anims(function (K) {
     }
     var MA = chart(420, 460, 0, 7, 1, ORA), MB = chart(90, 460, 4, 7, 0.5, SKY);
     MA.build(); MB.build();
-    var t1 = pc(L, 'نمودار مانی (ستونی)', TEAL, '#e7f5ff', 15), t2 = pc(L, 'نمودار مبین (ستونی)', SKY, '#e7f5ff', 15);
-    var ax1 = pc(L, 'محور افقی: نام بچه‌ها', INK, '#fff', 13), ax2 = pc(L, 'محور عمودی: مدت بازی (ساعت)', INK, '#fff', 13);
+    var t1 = pc(L, L, 'نمودار مانی (ستونی)', TEAL, '#e7f5ff', 15), t2 = pc(L, L, 'نمودار مبین (ستونی)', SKY, '#e7f5ff', 15);
+    var ax1 = pc(L, L, 'محور افقی: نام بچه‌ها', INK, '#fff', 13), ax2 = pc(L, L, 'محور عمودی: مدت بازی (ساعت)', INK, '#fff', 13);
     var r1 = sgm(L, RED, 3.5), r2 = sgm(L, RED, 3.5);
     var tk = tick(L, .9);
     var CA = CS(sv, L, [
@@ -203,14 +203,14 @@ MATHFILM.anims(function (K) {
       pieSec(L, C0, R0, 90, -60, '#4dabf7'), pieSec(L, C0, R0, 30, -120, '#fa5252'),
       pieSec(L, C0, R0, -90, -60, '#51cf66'), pieSec(L, C0, R0, -150, -60, '#9775fa'),
       pieSec(L, C0, R0, -210, -60, '#adb5bd'), pieSec(L, C0, R0, -270, -60, '#adb5bd')];
-    var pl1 = pc(L, '۴٫۵ ساعت: ۲۰٪', '#1864ab', '#d0ebff', 14), pl2 = pc(L, '۵ ساعت: ۴۰٪', '#c92a2a', '#ffe3e3', 14),
-      pl3 = pc(L, '۵٫۵ ساعت: ۲۰٪', '#2b8a3e', '#ebfbee', 14), pl4 = pc(L, '۶ ساعت: ۲۰٪', '#5f3dc4', '#e5dbff', 14);
+    var pl1 = pc(L, L, '۴٫۵ ساعت: ۲۰٪', '#1864ab', '#d0ebff', 14), pl2 = pc(L, L, '۵ ساعت: ۴۰٪', '#c92a2a', '#ffe3e3', 14),
+      pl3 = pc(L, L, '۵٫۵ ساعت: ۲۰٪', '#2b8a3e', '#ebfbee', 14), pl4 = pc(L, L, '۶ ساعت: ۲۰٪', '#5f3dc4', '#e5dbff', 14);
     var cols = [[560, 130], [440, 120], [320, 120]], ys = [160, 200, 240, 280, 320, 360];
     var grid = tbl(L, cols, ys, 34, '#ffa8a8');
-    var hE = [pc(L, 'مدت بازی (ساعت)', INK, '#ffd8a8', 13), pc(L, 'تعداد افراد', INK, '#ffd8a8', 14), pc(L, 'درصد افراد', INK, '#ffd8a8', 14)];
+    var hE = [pc(L, L, 'مدت بازی (ساعت)', INK, '#ffd8a8', 13), pc(L, L, 'تعداد افراد', INK, '#ffd8a8', 14), pc(L, L, 'درصد افراد', INK, '#ffd8a8', 14)];
     var rows = [['۴٫۵', '۱'], ['۵', '۲'], ['۵٫۵', '۱'], ['۶', '۱'], ['مجموع', '۵']];
-    var rE = rows.map(function (r) { return [pc(L, r[0], INK, '#fff', 15), eqc(L, r[1], PUR, 17)]; });
-    var pE = ['۲۰٪', '۴۰٪', '۲۰٪', '۲۰٪', '۱۰۰٪'].map(function (s) { return eqc(L, s, GRN, 17); });
+    var rE = rows.map(function (r) { return [pc(L, L, r[0], INK, '#fff', 15), eqc(L, L, r[1], PUR, 17)]; });
+    var pE = ['۲۰٪', '۴۰٪', '۲۰٪', '۲۰٪', '۱۰۰٪'].map(function (s) { return eqc(L, L, s, GRN, 17); });
     var tk = tick(L, .9);
     var CA = CS(sv, L, [
       { t: 'از داده‌های صفحهٔ قبل: پنج نفر', i: 1, n: 'پنج نفرند', x: 570, y: 120, c: TEAL, r: 1, bg: '#ebfbee' },
@@ -239,15 +239,15 @@ MATHFILM.anims(function (K) {
     var thk = think(sv, L), bs = K.burst(L, 16);
     var C0 = [520, 290], R0 = 112;
     var grid = tbl(L, [[190, 140], [190, 130]], [160, 200, 240, 280, 320], 34, '#ffa8a8');
-    var hE = [pc(L, 'نوع بستنی', INK, '#ffd8a8', 15), pc(L, 'تعداد تقریبی', INK, '#ffd8a8', 14)];
+    var hE = [pc(L, L, 'نوع بستنی', INK, '#ffd8a8', 15), pc(L, L, 'تعداد تقریبی', INK, '#ffd8a8', 14)];
     var rows = [['لیوانی', '۱۰۰'], ['قیفی', '۲۰۰'], ['چوبی', '۳۰۰'], ['مجموع', '۶۰۰']];
-    var rE = rows.map(function (r) { return [pc(L, r[0], INK, '#fff', 15), eqc(L, r[1], PUR, 17)]; });
+    var rE = rows.map(function (r) { return [pc(L, L, r[0], INK, '#fff', 15), eqc(L, L, r[1], PUR, 17)]; });
     /* شش قسمت: چوبی ۳ (قرمز)، قیفی ۲ (سبز)، لیوانی ۱ (آبی) — از بالا ساعتگرد */
     var chobi = [pieSec(L, C0, R0, 90, -60, '#fa5252'), pieSec(L, C0, R0, 30, -60, '#fa5252'), pieSec(L, C0, R0, -30, -60, '#fa5252')];
     var qifi = [pieSec(L, C0, R0, -90, -60, '#51cf66'), pieSec(L, C0, R0, -150, -60, '#51cf66')];
     var liw = [pieSec(L, C0, R0, -210, -60, '#4dabf7')];
-    var c1 = eqc(L, 'چوبی: نصف دایره = ۵۰٪', '#c92a2a', 17), c2 = eqc(L, 'قیفی: یک‌سوم ≈ ۳۳٪', '#2b8a3e', 17), c3 = eqc(L, 'لیوانی: یک‌ششم ≈ ۱۷٪', '#1864ab', 17);
-    var c4 = eqc(L, '۳۳٪ + ۵۰٪ + ۱۷٪ = ۱۰۰٪', GRN, 18);
+    var c1 = eqc(L, L, 'چوبی: نصف دایره = ۵۰٪', '#c92a2a', 17), c2 = eqc(L, L, 'قیفی: یک‌سوم ≈ ۳۳٪', '#2b8a3e', 17), c3 = eqc(L, L, 'لیوانی: یک‌ششم ≈ ۱۷٪', '#1864ab', 17);
+    var c4 = eqc(L, L, '۳۳٪ + ۵۰٪ + ۱۷٪ = ۱۰۰٪', GRN, 18);
     var tk = tick(L, .9);
     var CA = CS(sv, L, [
       { t: 'مجموع: ۶۰۰ بستنی', i: 1, n: 'ششصد بستنی', x: 190, y: 120, c: PUR, r: 1, bg: '#f3f0ff' },
@@ -280,17 +280,17 @@ MATHFILM.anims(function (K) {
     /* نمودار دایره‌ای سفالگری (چپ) */
     var C0 = [205, 290], R0 = 88;
     var s75 = pieSec(L, C0, R0, 90, -270, '#fcc419'), s25 = pieSec(L, C0, R0, -180, -90, '#fd7e14');
-    var sT = pc(L, 'سفالگری', TEAL, '#e7f5ff', 16);
-    var l75 = pc(L, '۷۵٪ کلاس پنجمی', '#e67700', '#fff9db', 14), l25 = pc(L, '۲۵٪ کلاس ششمی', '#c2410c', '#ffe8cc', 14);
+    var sT = pc(L, L, 'سفالگری', TEAL, '#e7f5ff', 16);
+    var l75 = pc(L, L, '۷۵٪ کلاس پنجمی', '#e67700', '#fff9db', 14), l25 = pc(L, L, '۲۵٪ کلاس ششمی', '#c2410c', '#ffe8cc', 14);
     /* نمودار ستونی نجّاری (راست): پنجمی ۲۵، ششمی ۱۵ */
     var b1 = bar(L, '#339af0'), b2 = bar(L, '#74c0fc');
-    var nT = pc(L, 'نجّاری', BLUE, '#e7f5ff', 16);
-    var l1 = eqc(L, '۲۵', BLUE, 17), l2 = eqc(L, '۱۵', BLUE, 17);
-    var bE = [pc(L, 'کلاس پنجمی', INK, '#fff', 14), pc(L, 'کلاس ششمی', INK, '#fff', 14)];
+    var nT = pc(L, L, 'نجّاری', BLUE, '#e7f5ff', 16);
+    var l1 = eqc(L, L, '۲۵', BLUE, 17), l2 = eqc(L, L, '۱۵', BLUE, 17);
+    var bE = [pc(L, L, 'کلاس پنجمی', INK, '#fff', 14), pc(L, L, 'کلاس ششمی', INK, '#fff', 14)];
     var ax1 = sgm(L, INK, 3), ax2 = sgm(L, INK, 3);
-    var c40 = eqc(L, '۲۵ + ۱۵ = ۴۰', INK, 18), c30 = eqc(L, '۷۵٪ از ۴۰ = ۳۰', GRN, 17), c10 = eqc(L, '۲۵٪ از ۴۰ = ۱۰', ORA, 17);
-    var cmp = eqc(L, 'پنجمی‌ها در هر دو رشته بیشتر', PUR, 18);
-    var nt = pc(L, 'هر قسمت، نسبتِ یکی از داده‌ها به کلّ داده‌هاست', INK, '#fff9db', 15);
+    var c40 = eqc(L, L, '۲۵ + ۱۵ = ۴۰', INK, 18), c30 = eqc(L, L, '۷۵٪ از ۴۰ = ۳۰', GRN, 17), c10 = eqc(L, L, '۲۵٪ از ۴۰ = ۱۰', ORA, 17);
+    var cmp = eqc(L, L, 'پنجمی‌ها در هر دو رشته بیشتر', PUR, 18);
+    var nt = pc(L, L, 'هر قسمت، نسبتِ یکی از داده‌ها به کلّ داده‌هاست', INK, '#fff9db', 15);
     var tk = tick(L, .9);
     var CA = CS(sv, L, [
       { t: 'هر رشته: ۴۰ نفر', i: 1, n: 'چهل نفر ثبت‌نام‌شده‌اند', x: 380, y: 110, c: TEAL, r: 1, bg: '#ebfbee' },
@@ -323,14 +323,14 @@ MATHFILM.anims(function (K) {
     var thk = think(sv, L), bs = K.burst(L, 16);
     var days = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
     var T0 = [32, 32, 35, 34, 37, 37, 33];
-    function XX(i) { return 170 + i * 78; }
+    function XX(i) { return 110 + i * 62; }
     function YY(v) { return 470 - (v - 30) * 38; }
     var grid = g(L); for (var v = 30; v <= 38; v += 2) ln(grid, '#74c0fc', 1.5, '4 6'); op(grid, 0);
-    var gd = g(L); for (var v2 = 30; v2 <= 38; v2 += 2) { var e = ln(gd, '#74c0fc', 1.5, '4 6'); e.setAttribute('x1', 140); e.setAttribute('y1', YY(v2)); e.setAttribute('x2', 660); e.setAttribute('y2', YY(v2)); } op(gd, 0);
+    var gd = g(L); for (var v2 = 30; v2 <= 38; v2 += 2) { var e = ln(gd, '#74c0fc', 1.5, '4 6'); e.setAttribute('x1', 90); e.setAttribute('y1', YY(v2)); e.setAttribute('x2', 500); e.setAttribute('y2', YY(v2)); } op(gd, 0);
     var axX = sgm(L, INK, 3.5), axY = sgm(L, INK, 3.5);
-    var dE = days.map(function (s) { return pc(L, s, INK, '#fff', 13); });
-    var yE = [30, 32, 34, 36, 38].map(function (v) { return eqc(L, String(v).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }), '#495057', 14); });
-    var aL = pc(L, 'حداکثر دما (درجهٔ سانتی‌گراد)', INK, '#fff', 14), xL = pc(L, 'روزهای هفته', INK, '#fff', 14);
+    var dE = days.map(function (s) { return pc(L, L, s, INK, '#fff', 13); });
+    var yE = [30, 32, 34, 36, 38].map(function (v) { return eqc(L, L, String(v).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }), '#495057', 14); });
+    var aL = pc(L, L, 'حداکثر دما (درجهٔ سانتی‌گراد)', INK, '#fff', 14), xL = pc(L, L, 'روزهای هفته', INK, '#fff', 14);
     var dots = T0.map(function (v, i) { var e = S(g(L), 'circle', { r: 6, fill: INK, stroke: '#fff', 'stroke-width': 2 }); op(e, 0); return e; });
     var segs = [[0, INK], [1, RED], [2, '#1864ab'], [3, RED], [4, INK], [5, '#1864ab']].map(function (q) {
       var e = S(g(L), 'path', { fill: 'none', stroke: q[1], 'stroke-width': 5, 'stroke-linecap': 'round' }); op(e, 0);
@@ -339,21 +339,21 @@ MATHFILM.anims(function (K) {
     var sw = pieSec(L, [0, 0], 1, 0, 0, 'none');
     var tk = tick(L, .9);
     var CA = CS(sv, L, [
-      { t: 'محور افقی: روزها · عمودی: دما', i: 1, n: 'روزهای هفته', x: 380, y: 105, c: TEAL, r: 1, z: 15, bg: '#ebfbee' },
-      { t: 'افزایش: قرمز · کاهش: آبی · صاف: مشکی', i: 2, n: 'رنگ قرمز', x: 380, y: 140, c: INK, r: 1, z: 15 },
-      { t: 'شنبه تا یکشنبه: بدون تغییر', i: 3, n: 'قطعهٔ مشکی و صاف', x: 380, y: 175, c: INK, r: 1, z: 15 },
-      { t: 'یکشنبه تا دوشنبه: قرمز · دوشنبه تا سه‌شنبه: آبی', i: 4, n: 'قطعهٔ قرمز رو به بالا', x: 380, y: 210, c: INK, r: 1, z: 14 },
-      { t: 'چهارشنبه تا پنجشنبه: مشکی · پنجشنبه تا جمعه: آبی', i: 5, n: 'آبی رو به پایین', x: 380, y: 245, c: INK, r: 1, z: 14 },
-      { t: 'پ: توصیف هفته با سه عبارت', i: 6, n: 'توصیف می‌کنیم', x: 380, y: 280, c: PUR, r: 1, z: 15 },
-      { t: 'بیشترین: ۳۷ درجه (چهارشنبه و پنجشنبه)', i: 7, n: 'سی‌وهفت درجه', x: 380, y: 315, c: GRN, r: 1, z: 15, bg: '#ebfbee' }
+      { t: 'محور افقی: روزها · عمودی: دما', i: 1, n: 'روزهای هفته', x: 590, y: 110, c: TEAL, r: 1, z: 15, bg: '#ebfbee' },
+      { t: 'افزایش: قرمز · کاهش: آبی · صاف: مشکی', i: 2, n: 'رنگ قرمز', x: 590, y: 143, c: INK, r: 1, z: 15 },
+      { t: 'شنبه تا یکشنبه: بدون تغییر', i: 3, n: 'قطعهٔ مشکی و صاف', x: 590, y: 176, c: INK, r: 1, z: 15 },
+      { t: 'یکشنبه تا دوشنبه: قرمز · دوشنبه تا سه‌شنبه: آبی', i: 4, n: 'قطعهٔ قرمز رو به بالا', x: 590, y: 209, c: INK, r: 1, z: 14 },
+      { t: 'چهارشنبه تا پنجشنبه: مشکی · پنجشنبه تا جمعه: آبی', i: 5, n: 'آبی رو به پایین', x: 590, y: 242, c: INK, r: 1, z: 14 },
+      { t: 'پ: توصیف هفته با سه عبارت', i: 6, n: 'توصیف می‌کنیم', x: 590, y: 275, c: PUR, r: 1, z: 15 },
+      { t: 'بیشترین: ۳۷ درجه (چهارشنبه و پنجشنبه)', i: 7, n: 'سی‌وهفت درجه', x: 590, y: 308, c: GRN, r: 1, z: 15, bg: '#ebfbee' }
     ]);
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       var a0 = p(0, 'حداکثر دما', .8);
-      op(gd, a0); axX.set(a0, [140, 470], [665, 470]); axY.set(a0, [140, 470], [140, 140]);
-      yE.forEach(function (e, i) { pcoT(e, 118, YY(30 + i * 2), cl(a0 * 5 - i) * a0); });
-      var a1 = p(1, 'روزهای هفته', .8); pcoT(xL, 400, 500, a1); pcoT(aL, 400, 120, p(1, 'درجهٔ سانتی‌گراد', .8));
-      dE.forEach(function (e, i) { pcoT(e, XX(i), 492, cl(a1 * 7 - i) * a1); });
+      op(gd, a0); axX.set(a0, [90, 470], [500, 470]); axY.set(a0, [90, 470], [90, 140]);
+      yE.forEach(function (e, i) { pcoT(e, 68, YY(30 + i * 2), cl(a0 * 5 - i) * a0); });
+      var a1 = p(1, 'روزهای هفته', .8); pcoT(xL, 295, 506, a1); pcoT(aL, 250, 120, p(1, 'درجهٔ سانتی‌گراد', .8));
+      dE.forEach(function (e, i) { pcoT(e, XX(i), 486, cl(a1 * 7 - i) * a1); });
       CA.draw(p);
       var a3 = p(3, 'قطعهٔ مشکی و صاف', .85);
       segs[0].set(cl(a3 * 1.6 - .4)); pcoT(dots[0], XX(0), YY(32), a3); pcoT(dots[1], XX(1), YY(32), a3);
@@ -365,7 +365,7 @@ MATHFILM.anims(function (K) {
       pcoT(dots[4], XX(4), YY(37), cl(a5 * 1.4 - .2)); pcoT(dots[5], XX(5), YY(37), cl(a5 * 2 - .8)); pcoT(dots[6], XX(6), YY(33), cl(a5 * 2.6 - 1.4));
       var a6 = p(6, 'توصیف می‌کنیم', .8);
       var a7 = p(7, 'سی‌وهفت درجه', .9); pcoT(tk, XX(4), YY(37) - 28, cl(a7 * 1.5 - .5));
-      thk(x, shw, 380, 250); bAt(bs, 380, 315, t, x, 7, W(7, 'سی‌وهفت درجه'));
+      thk(x, shw, 380, 300); bAt(bs, 590, 345, t, x, 7, W(7, 'سی‌وهفت درجه'));
     };
   };
 
@@ -374,21 +374,21 @@ MATHFILM.anims(function (K) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['پایش گیاه محیا', 0, W(0, 'پایش')]], gap: 290, cs: 19 }), L = Q.layer;
     var thk = think(sv, L), bs = K.burst(L, 16);
     var days = [0, 2, 4, 6, 8, 10, 12, 14], hh = [0, 0, 0, 1, 2, 4.5, 6.5, 7.5], dd = ['', '۰', '۰', '۱', '۱', '۲٫۵', '۲', '۱'];
-    function XX(i) { return 130 + i * 70; }
+    function XX(i) { return 105 + i * 54; }
     function YY(v) { return 455 - v * 33; }
-    var gd = g(L); for (var v = 0; v <= 8; v += 2) { var e = ln(gd, '#74c0fc', 1.5, '4 6'); e.setAttribute('x1', 110); e.setAttribute('y1', YY(v)); e.setAttribute('x2', 630); e.setAttribute('y2', YY(v)); } op(gd, 0);
+    var gd = g(L); for (var v = 0; v <= 8; v += 2) { var e = ln(gd, '#74c0fc', 1.5, '4 6'); e.setAttribute('x1', 95); e.setAttribute('y1', YY(v)); e.setAttribute('x2', 500); e.setAttribute('y2', YY(v)); } op(gd, 0);
     var axX = sgm(L, INK, 3.5), axY = sgm(L, INK, 3.5);
-    var dE = days.map(function (d) { return eqc(L, String(d).replace(/[0-9]/g, function (x) { return '۰۱۲۳۴۵۶۷۸۹'[x]; }), '#495057', 13); });
-    var yE = [0, 2, 4, 6, 8].map(function (v) { return eqc(L, String(v).replace(/[0-9]/g, function (x) { return '۰۱۲۳۴۵۶۷۸۹'[x]; }), '#495057', 13); });
+    var dE = days.map(function (d) { return eqc(L, L, String(d).replace(/[0-9]/g, function (x) { return '۰۱۲۳۴۵۶۷۸۹'[x]; }), '#495057', 13); });
+    var yE = [0, 2, 4, 6, 8].map(function (v) { return eqc(L, L, String(v).replace(/[0-9]/g, function (x) { return '۰۱۲۳۴۵۶۷۸۹'[x]; }), '#495057', 13); });
     var dots = hh.map(function (v, i) { var e = S(g(L), 'circle', { r: 5.5, fill: INK, stroke: '#fff', 'stroke-width': 2 }); op(e, 0); return e; });
     var line = opl(L, ORA, 4.5);
     var hi = S(g(L), 'path', { fill: 'none', stroke: RED, 'stroke-width': 9, 'stroke-linecap': 'round' }); op(hi, 0);
     /* جدول سه‌ردیفی */
     var grid = tbl(L, [[380, 62], [318, 62], [256, 62], [194, 62], [132, 62], [570, 62], [508, 62], [442, 62]], [150, 185, 220], 30, '#ffa8a8');
     var rE = [];
-    days.forEach(function (d, i) { rE.push([eqc(L, String(d).replace(/[0-9]/g, function (x) { return '۰۱۲۳۴۵۶۷۸۹'[x]; }), INK, 14), eqc(L, String(hh[i]).replace(/[0-9]/g, function (x) { return '۰۱۲۳۴۵۶۷۸۹'[x]; }).replace('.', '٫'), PUR, 14), dd[i] ? eqc(L, dd[i], GRN, 14) : null]); });
-    var rl = [pc(L, 'روز', INK, '#ffd8a8', 13), pc(L, 'طول گیاه (سانتی‌متر)', INK, '#ffd8a8', 12), pc(L, 'تغییر طول', INK, '#ffd8a8', 12)];
-    var pT = pc(L, 'عنوان: تغییر طول گیاه', TEAL, '#e7f5ff', 15), yL = pc(L, 'طول گیاه (سانتی‌متر)', INK, '#fff', 13), xL = pc(L, 'روز', INK, '#fff', 13);
+    days.forEach(function (d, i) { rE.push([eqc(L, L, String(d).replace(/[0-9]/g, function (x) { return '۰۱۲۳۴۵۶۷۸۹'[x]; }), INK, 14), eqc(L, L, String(hh[i]).replace(/[0-9]/g, function (x) { return '۰۱۲۳۴۵۶۷۸۹'[x]; }).replace('.', '٫'), PUR, 14), dd[i] ? eqc(L, L, dd[i], GRN, 14) : null]); });
+    var rl = [pc(L, L, 'روز', INK, '#ffd8a8', 13), pc(L, L, 'طول گیاه (سانتی‌متر)', INK, '#ffd8a8', 12), pc(L, L, 'تغییر طول', INK, '#ffd8a8', 12)];
+    var pT = pc(L, L, 'عنوان: تغییر طول گیاه', TEAL, '#e7f5ff', 15), yL = pc(L, L, 'طول گیاه (سانتی‌متر)', INK, '#fff', 13), xL = pc(L, L, 'روز', INK, '#fff', 13);
     /* گلدان و گیاه */
     var pot = poly(L, '#b07d3a', 'rgba(176,125,58,.35)', 3.5), potP = [[150, 455], [205, 455], [198, 505], [157, 505]];
     var stem = sgm(L, GRN, 6), stem2 = sgm(L, GRN, 6), stem3 = sgm(L, GRN, 6), stem4 = sgm(L, GRN, 6);
@@ -414,9 +414,9 @@ MATHFILM.anims(function (K) {
       function XX_(i) { return [570, 508, 442, 380, 318, 256, 194, 132][i]; }
       rl.forEach(function (e, i) { pcoT(e, 632, [150, 185, 220][i], p(1, 'خط شکسته‌ی روبه‌رو', .8)); });
       var a2 = p(2, 'محور عمودی', .85);
-      op(gd, a2 * .9); axX.set(a2, [110, 455], [640, 455]); axY.set(a2, [110, 455], [110, 170]);
-      yE.forEach(function (e, i) { pcoT(e, 92, YY(i * 2), cl(a2 * 5 - i) * a2); });
-      pcoT(pT, 380, 120, p(2, 'محور عمودی', .8)); pcoT(yL, 90, 260, p(2, 'محور عمودی', .9)); pcoT(xL, 375, 478, p(2, 'محور عمودی', .95));
+      op(gd, a2 * .9); axX.set(a2, [95, 455], [510, 455]); axY.set(a2, [95, 455], [95, 170]);
+      yE.forEach(function (e, i) { pcoT(e, 75, YY(i * 2), cl(a2 * 5 - i) * a2); });
+      pcoT(pT, 380, 120, p(2, 'محور عمودی', .8)); pcoT(yL, 90, 260, p(2, 'محور عمودی', .9)); pcoT(xL, 300, 500, p(2, 'محور عمودی', .95));
       dE.forEach(function (e, i) { pcoT(e, XX(i), 477, cl(a2 * 8 - i) * a2); });
       var grow = cl(a2);
       var H0 = 7.5 * 33 * eio(grow);
@@ -440,17 +440,17 @@ MATHFILM.anims(function (K) {
     var thk = think(sv, L), bs = K.burst(L, 16);
     var yrs = [67, 68, 69, 70, 71, 72, 73, 74, 75, 76];
     var vals = [14, 16, 17, 19, 20, 22, 22, 23, 24, 27];
-    function XX(i) { return 140 + i * 55; }
+    function XX(i) { return 95 + i * 46; }
     function YY(v) { return 460 - (v - 14) * 21.5; }
-    var gd = g(L); for (var v = 14; v <= 28; v += 2) { var e = ln(gd, '#74c0fc', 1.5, '4 6'); e.setAttribute('x1', 120); e.setAttribute('y1', YY(v)); e.setAttribute('x2', 650); e.setAttribute('y2', YY(v)); } op(gd, 0);
+    var gd = g(L); for (var v = 14; v <= 28; v += 2) { var e = ln(gd, '#74c0fc', 1.5, '4 6'); e.setAttribute('x1', 80); e.setAttribute('y1', YY(v)); e.setAttribute('x2', 545); e.setAttribute('y2', YY(v)); } op(gd, 0);
     var axX = sgm(L, INK, 3.5), axY = sgm(L, INK, 3.5);
     var yE = [14, 16, 18, 20, 22, 24, 26, 28].map(function (v) { return nl(L, faNum(v) + 'هزار', '#495057', 12); });
-    var xE = yrs.map(function (y) { return eqc(L, faNum(y), '#495057', 13); });
+    var xE = yrs.map(function (y) { return eqc(L, L, faNum(y), '#495057', 13); });
     var dots = vals.map(function (v, i) { var e = S(g(L), 'circle', { r: 5.5, fill: PUR, stroke: '#fff', 'stroke-width': 2 }); op(e, 0); return e; });
     var line = opl(L, PUR, 4.5);
     var hi = S(g(L), 'path', { fill: 'none', stroke: INK, 'stroke-width': 9, 'stroke-linecap': 'round' }); op(hi, 0);
-    var cS = eqc(L, 'شروع محور: ۱۴۰۰۰', TEAL, 16), cU = eqc(L, 'هر خانه: ۲۰۰۰', TEAL, 16);
-    var up = eqc(L, 'همهٔ سال‌ها: افزایشی', GRN, 18), flat = pc(L, 'فقط ۷۲ تا ۷۳: بدون تغییر', INK, '#fff9db', 15);
+    var cS = eqc(L, L, 'شروع محور: ۱۴۰۰۰', TEAL, 16), cU = eqc(L, L, 'هر خانه: ۲۰۰۰', TEAL, 16);
+    var up = eqc(L, L, 'همهٔ سال‌ها: افزایشی', GRN, 18), flat = pc(L, L, 'فقط ۷۲ تا ۷۳: بدون تغییر', INK, '#fff9db', 15);
     var tk = tick(L, .9);
     function faNum(v) { return String(v).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
     var CA = CS(sv, L, [
@@ -463,19 +463,19 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       var a0 = p(0, 'مصرف برق', .7);
-      op(gd, a0); axX.set(a0, [120, 460], [655, 460]); axY.set(a0, [120, 460], [120, 150]);
+      op(gd, a0); axX.set(a0, [80, 460], [545, 460]); axY.set(a0, [80, 460], [80, 150]);
       var a1 = p(1, 'هزار و سیصد و شصت و هفت', .85);
       xE.forEach(function (e, i) { pcoT(e, XX(i), 482, cl(a1 * 10 - i) * a1); });
       var a2 = p(2, 'هر خانه را دو هزار', .85);
-      yE.forEach(function (e, i) { pcoT(e, 95, YY(14 + i * 2), cl(a2 * 8 - i) * a2); });
-      chipAt(cS, 300, 120, a2); chipAt(cU, 300, 150, cl(a2 * 1.3 - .3));
+      yE.forEach(function (e, i) { pcoT(e, 62, YY(14 + i * 2), cl(a2 * 8 - i) * a2); });
+      chipAt(cS, 280, 120, a2); chipAt(cU, 280, 152, cl(a2 * 1.3 - .3));
       var a3 = p(3, 'به هم وصل', .9);
       line.set(cl(a3), vals.map(function (v, i) { return [XX(i), YY(v)]; }), a3);
       dots.forEach(function (e, i) { pcoT(e, XX(i), YY(vals[i]), cl(a3 * 10 - i)); });
       var a4 = p(4, 'افزایشی بوده', .85);
       haloSet(hi, 'M' + f2([XX(5), YY(22)]) + ' L' + f2([XX(6), YY(22)]), a4);
-      chipAt(up, 380, 120, a4); chipAt(flat, 480, YY(22) - 26, cl(a4 * 1.4 - .4)); pcoT(tk, 380, 150, cl(a4 * 1.6 - .6));
-      CA.draw(p); thk(x, shw, 620, 250); bAt(bs, 380, 150, t, x, 4, W(4, 'افزایشی بوده'));
+      chipAt(up, 450, 110, a4); chipAt(flat, 480, 330, cl(a4 * 1.4 - .4)); pcoT(tk, 380, 150, cl(a4 * 1.6 - .6));
+      CA.draw(p); thk(x, shw, 620, 300); bAt(bs, 380, 150, t, x, 4, W(4, 'افزایشی بوده'));
     };
   };
 
@@ -489,18 +489,18 @@ MATHFILM.anims(function (K) {
     });
     var PX = [[170, 160], [380, 160], [590, 160], [280, 240], [480, 240]];
     var items = ['الف: خواهر و برادرها', 'ب: فاصلهٔ سیاره‌ها', 'پ: با کاله آمدن', 'ت: بارندگی ماه‌ها', 'ث: فعالیت‌ها و زمان', 'ج: گازهای هوا'];
-    var IE = items.map(function (s) { return pc(L, s, INK, '#fff', 15); });
+    var IE = items.map(function (s) { return pc(L, L, s, INK, '#fff', 15); });
     var hl = cards.map(function () { return halo(L, GOLD, 7); });
     var tk = tick(L, .9);
     var CA = CS(sv, L, [
-      { t: 'الف: پرسیدن', i: 1, n: 'پرسیدن یا پرسش‌نامه', x: 620, y: 320, c: INK, r: 1, z: 15 },
-      { t: 'ب: کتاب‌ها و سایت‌ها', i: 2, n: 'کتاب‌ها یا سایت‌ها', x: 620, y: 355, c: INK, r: 1, z: 15 },
-      { t: 'پ: مشاهده‌کردن', i: 3, n: 'مشاهده‌کردن', x: 620, y: 390, c: INK, r: 1, z: 15 },
-      { t: 'ت: اندازه‌گیری و سایت', i: 4, n: 'سایت هواشناسی', x: 620, y: 425, c: INK, r: 1, z: 15 },
-      { t: 'ث: پرسیدن و پرسش‌نامه', i: 5, n: 'پرسیدن و پرسش‌نامه', x: 620, y: 460, c: INK, r: 1, z: 15 },
-      { t: 'ج: کتاب‌ها و سایت‌ها', i: 6, n: 'کتاب‌های علوم', x: 620, y: 495, c: INK, r: 1, z: 15 }
+      { t: 'الف: پرسیدن', i: 1, n: 'پرسیدن یا پرسش‌نامه', x: 650, y: 300, c: INK, r: 1, z: 15 },
+      { t: 'ب: کتاب‌ها و سایت‌ها', i: 2, n: 'کتاب‌ها یا سایت‌ها', x: 650, y: 333, c: INK, r: 1, z: 15 },
+      { t: 'پ: مشاهده‌کردن', i: 3, n: 'مشاهده‌کردن', x: 650, y: 366, c: INK, r: 1, z: 15 },
+      { t: 'ت: اندازه‌گیری و سایت', i: 4, n: 'سایت هواشناسی', x: 650, y: 399, c: INK, r: 1, z: 15 },
+      { t: 'ث: پرسیدن و پرسش‌نامه', i: 5, n: 'پرسیدن و پرسش‌نامه', x: 650, y: 432, c: INK, r: 1, z: 15 },
+      { t: 'ج: کتاب‌ها و سایت‌ها', i: 6, n: 'کتاب‌های علوم', x: 650, y: 465, c: INK, r: 1, z: 15 }
     ]);
-    var IX = [160, 380, 600, 160, 380, 600], IY = [330, 330, 330, 400, 400, 400];
+    var IX = [150, 400, 150, 400, 150, 400], IY = [330, 330, 405, 405, 480, 480];
     var HD = ['M' + f2([170, 184]) + ' L' + f2([255, 184]), 'M' + f2([380, 184]) + ' L' + f2([465, 184]), 'M' + f2([590, 184]) + ' L' + f2([675, 184]), 'M' + f2([280, 264]) + ' L' + f2([365, 264]), 'M' + f2([480, 264]) + ' L' + f2([565, 264])];
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
@@ -513,7 +513,7 @@ MATHFILM.anims(function (K) {
         pcoT(IE[i], IX[i], IY[i], cl(a * 1.4 - .4));
       });
       CA.draw(p);
-      thk(x, shw, 620, 250); bAt(bs, 380, 330, t, x, 6, W(6, 'کتاب‌های علوم'));
+      thk(x, shw, 650, 240); bAt(bs, 650, 510, t, x, 6, W(6, 'کتاب‌های علوم'));
     };
   };
 
@@ -522,33 +522,34 @@ MATHFILM.anims(function (K) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['چه نوع نمایشی؟', 0, W(0, 'چه نوع نمایشی')]], gap: 290, cs: 19 }), L = Q.layer;
     var thk = think(sv, L), bs = K.burst(L, 16);
     /* چهار کارت: جدول، ستونی، خط شکسته، دایره‌ای */
-    var PX = [155, 300, 450, 595];
+    var PX = [140, 285, 430, 575];
     /* مینی‌جدول */
     var tb = tbl(L, [[PX[0], 110]], [215, 245], 26, '#ffd8a8');
-    var tbL = pc(L, 'جدول داده‌ها', TEAL, '#e7f5ff', 14);
+    var tbL = pc(L, L, 'جدول داده‌ها', TEAL, '#e7f5ff', 14);
     /* مینی‌ستونی */
     var b1 = bar(L, '#339af0'), b2 = bar(L, '#74c0fc'), b3 = bar(L, '#a5d8ff');
-    var sbL = pc(L, 'نمودار ستونی و تصویری', BLUE, '#e7f5ff', 13);
+    var sbL = pc(L, L, 'نمودار ستونی و تصویری', BLUE, '#e7f5ff', 13);
     /* مینی‌خط شکسته */
     var pl = opl(L, ORA, 4), plD = [0, 1, 2].map(function () { var e = S(g(L), 'circle', { r: 4.5, fill: ORA }); op(e, 0); return e; });
-    var lnL = pc(L, 'نمودار خط شکسته', ORA, '#fff4e6', 14);
+    var lnL = pc(L, L, 'نمودار خط شکسته', ORA, '#fff4e6', 14);
     /* مینی‌دایره */
     var pc1 = pieSec(L, [PX[3], 235], 40, 90, -180, '#fa5252'), pc2 = pieSec(L, [PX[3], 235], 40, -90, -120, '#51cf66'), pc3 = pieSec(L, [PX[3], 235], 40, -210, -60, '#4dabf7');
-    var piL = pc(L, 'نمودار دایره‌ای', PUR, '#f3f0ff', 14);
-    var rL = ['مقایسه', 'تغییر در گذر زمان', 'قسمت‌های یک کل'].map(function (s) { return pc(L, s, INK, '#fff9db', 13); });
+    var piL = pc(L, L, 'نمودار دایره‌ای', PUR, '#f3f0ff', 14);
+    var rL = ['مقایسه', 'تغییر در گذر زمان', 'قسمت‌های یک کل'].map(function (s) { return pc(L, L, s, INK, '#fff9db', 13); });
     var items = ['الف: خواهر و برادرها', 'ب: فاصلهٔ سیاره‌ها', 'پ: با کاله آمدن', 'ت: بارندگی', 'ث: فعالیت‌ها', 'ج: گازهای هوا'];
-    var IE = items.map(function (s) { return pc(L, s, INK, '#fff', 14); });
-    var IX = [155, 300, 450, 155, 300, 450], IY = [400, 400, 400, 465, 465, 465];
+    var IE = items.map(function (s) { return pc(L, L, s, INK, '#fff', 14); });
+    var IX = [150, 400, 150, 400, 150, 400], IY = [375, 375, 435, 435, 495, 495];
     var halos = [PX.map(function () { return halo(L, GOLD, 7); })][0];
-    var HD = ['M' + f2([PX[1] - 60, 300]) + ' L' + f2([PX[1] + 60, 300]), 'M' + f2([PX[0] - 55, 262]) + ' L' + f2([PX[0] + 55, 262]), 'M' + f2([PX[1] - 60, 300]) + ' L' + f2([PX[1] + 60, 300]), 'M' + f2([PX[2] - 60, 262]) + ' L' + f2([PX[2] + 60, 262]), 'M' + f2([PX[0] - 55, 262]) + ' L' + f2([PX[0] + 55, 262]), 'M' + f2([PX[3], 278]) + ' L' + f2([PX[3], 192])];
+    var map0 = [1, 0, 1, 2, 0, 3];
+    var HD = map0.map(function (mi) { return 'M' + f2([PX[mi] - 55, 202]) + ' L' + f2([PX[mi] + 55, 202]); });
     var tk = tick(L, .9);
     var CA = CS(sv, L, [
-      { t: 'الف: ستونی یا تصویری', i: 1, n: 'ستونی یا تصویری', x: 620, y: 380, c: BLUE, r: 1, z: 15 },
-      { t: 'ب: جدول داده‌ها', i: 2, n: 'جدول داده‌ها', x: 620, y: 415, c: TEAL, r: 1, z: 15 },
-      { t: 'پ: ستونی', i: 3, n: 'مقایسهٔ روزها', x: 620, y: 450, c: BLUE, r: 1, z: 15 },
-      { t: 'ت: خط شکسته', i: 4, n: 'خط شکسته', x: 620, y: 485, c: ORA, r: 1, z: 15 },
-      { t: 'ث: جدول (فعالیت و زمان)', i: 5, n: 'فعالیت و زمان', x: 620, y: 520, c: TEAL, r: 1, z: 14 },
-      { t: 'ج: دایره‌ای', i: 6, n: 'نمودار دایره‌ای', x: 620, y: 555, c: PUR, r: 1, z: 15 }
+      { t: 'الف: ستونی یا تصویری', i: 1, n: 'ستونی یا تصویری', x: 640, y: 110, c: BLUE, r: 1, z: 15 },
+      { t: 'ب: جدول داده‌ها', i: 2, n: 'جدول داده‌ها', x: 640, y: 143, c: TEAL, r: 1, z: 15 },
+      { t: 'پ: ستونی', i: 3, n: 'مقایسهٔ روزها', x: 640, y: 176, c: BLUE, r: 1, z: 15 },
+      { t: 'ت: خط شکسته', i: 4, n: 'خط شکسته', x: 640, y: 209, c: ORA, r: 1, z: 15 },
+      { t: 'ث: جدول (فعالیت و زمان)', i: 5, n: 'فعالیت و زمان', x: 640, y: 242, c: TEAL, r: 1, z: 14 },
+      { t: 'ج: دایره‌ای', i: 6, n: 'نمودار دایره‌ای', x: 640, y: 275, c: PUR, r: 1, z: 15 }
     ]);
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
@@ -565,14 +566,14 @@ MATHFILM.anims(function (K) {
       op(pc1, cl(a3 * 2 - .4)); op(pc2, cl(a3 * 2.4 - .8)); op(pc3, cl(a3 * 2.8 - 1.2)); pcoT(piL, PX[3], 175, a3);
       var a7 = p(7, 'قسمت‌های یک کل', .9);
       rL.forEach(function (e, i) { pcoT(e, [PX[1], PX[2], PX[3]][i], 320, cl(a7 * 3 - i) * a7); });
-      var map = [1, 0, 1, 2, 0, 3];
+      var map = map0;
       map.forEach(function (mi, i) {
         var a = p(i + 1, ['ستونی یا تصویری', 'جدول داده‌ها', 'مقایسهٔ روزها', 'خط شکسته', 'فعالیت و زمان', 'نمودار دایره‌ای'][i], .8);
         haloSet(halos[mi], HD[i], cl(a * 1.6 - .6) * .8);
         pcoT(IE[i], IX[i], IY[i], cl(a * 1.5 - .5));
       });
-      CA.draw(p); pcoT(tk, 620, 320, a7);
-      thk(x, shw, 620, 130); bAt(bs, 380, 400, t, x, 7, W(7, 'قسمت‌های یک کل'));
+      CA.draw(p); pcoT(tk, 450, 350, a7);
+      thk(x, shw, 640, 60); bAt(bs, 550, 440, t, x, 7, W(7, 'قسمت‌های یک کل'));
     };
   };
 
@@ -582,43 +583,43 @@ MATHFILM.anims(function (K) {
     var thk = think(sv, L), bs = K.burst(L, 16);
     var labs = ['آتش‌نشانی', 'فوریت‌های پلیسی', 'داده‌های تلفنی', 'ساعت گویا', 'اورژانس تهران', 'اورژانس اجتماعی'];
     var vals = [20, 19, 17, 14, 5, 1];
-    function XX(i) { return 585 - i * 88; }
+    function XX(i) { return 465 - i * 76; }
     var bE = vals.map(function () { return bar(L, '#339af0'); });
-    var vE = vals.map(function (v) { return eqc(L, faNum(v), BLUE, 16); });
-    var lE = labs.map(function (s) { return pc(L, s, INK, '#fff', 12); });
+    var vE = vals.map(function (v) { return eqc(L, L, faNum(v), BLUE, 16); });
+    var lE = labs.map(function (s) { return pc(L, L, s, INK, '#fff', 12); });
     var axX = sgm(L, INK, 3.5), axY = sgm(L, INK, 3.5);
-    var yE = [0, 4, 8, 12, 16, 20].map(function (v) { return eqc(L, faNum(v), '#495057', 13); });
-    var xL = pc(L, 'عنوان شماره‌های تلفن', INK, '#fff', 14), yL = pc(L, 'تعداد دانش‌آموزانی که می‌دانند', INK, '#fff', 14);
-    var cH = pc(L, 'هر خانه: دو نفر', TEAL, '#ebfbee', 14);
+    var yE = [0, 4, 8, 12, 16, 20].map(function (v) { return eqc(L, L, faNum(v), '#495057', 13); });
+    var xL = pc(L, L, 'عنوان شماره‌های تلفن', INK, '#fff', 14), yL = pc(L, L, 'تعداد دانش‌آموزانی که می‌دانند', INK, '#fff', 14);
+    var cH = pc(L, L, 'هر خانه: دو نفر', TEAL, '#ebfbee', 14);
     /* پاره‌خط اشتباه روی ستون‌ها */
     var wr = opl(L, RED, 5, null), cr = cross(L, .9);
-    var no = eqc(L, 'نمودار خط شکسته: مناسب نیست', RED, 18), why = pc(L, 'داده‌ها در گذر زمان تغییر نمی‌کنند', INK, '#fff9db', 15);
+    var no = eqc(L, L, 'نمودار خط شکسته: مناسب نیست', RED, 18), why = pc(L, L, 'داده‌ها در گذر زمان تغییر نمی‌کنند', INK, '#fff9db', 15);
     var tk = tick(L, .9);
     function faNum(v) { return String(v).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
     var CA = CS(sv, L, [
-      { t: 'از ۲۰ نفر پرسش‌نامه گرفتن', i: 1, n: 'جدول می‌گوید', x: 620, y: 110, c: TEAL, r: 1, z: 15, bg: '#ebfbee' },
-      { t: 'محور افقی: عنوان · عمودی: تعداد', i: 2, n: 'هر خانه دو نفر', x: 620, y: 145, c: INK, r: 1, z: 15 },
-      { t: 'ستون‌ها از راست به چپ', i: 3, n: 'اورژانس اجتماعی یک', x: 620, y: 180, c: BLUE, r: 1, z: 15 },
-      { t: 'خط شکسته برای تغییر در گذر زمان است', i: 4, n: 'در گذر زمان تغییر', x: 620, y: 215, c: ORA, r: 1, z: 15, bg: '#fff4e6' },
-      { t: 'وصل‌کردن این ستون‌ها معنا ندارد', i: 5, n: 'معنا ندارد', x: 620, y: 250, c: RED, r: 1, z: 16, bg: '#fff5f5' }
+      { t: 'از ۲۰ نفر پرسش‌نامه گرفتن', i: 1, n: 'جدول می‌گوید', x: 600, y: 110, c: TEAL, r: 1, z: 15, bg: '#ebfbee' },
+      { t: 'محور افقی: عنوان · عمودی: تعداد', i: 2, n: 'هر خانه دو نفر', x: 600, y: 145, c: INK, r: 1, z: 15 },
+      { t: 'ستون‌ها از راست به چپ', i: 3, n: 'اورژانس اجتماعی یک', x: 600, y: 180, c: BLUE, r: 1, z: 15 },
+      { t: 'خط شکسته برای تغییر در گذر زمان است', i: 4, n: 'در گذر زمان تغییر', x: 600, y: 215, c: ORA, r: 1, z: 15, bg: '#fff4e6' },
+      { t: 'وصل‌کردن این ستون‌ها معنا ندارد', i: 5, n: 'معنا ندارد', x: 600, y: 250, c: RED, r: 1, z: 16, bg: '#fff5f5' }
     ]);
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       var a0 = p(0, 'شماره‌های تلفن', .8);
-      axX.set(a0, [70, 460], [655, 460]); axY.set(a0, [70, 460], [70, 150]);
+      axX.set(a0, [70, 460], [600, 460]); axY.set(a0, [70, 460], [70, 85]);
       yE.forEach(function (e, i) { pcoT(e, 50, 460 - i * 74, cl(a0 * 6 - i) * a0); });
-      pcoT(xL, 360, 500, p(2, 'هر خانه دو نفر', .8)); pcoT(yL, 90, 130, p(2, 'هر خانه دو نفر', .9));
+      pcoT(xL, 335, 536, p(2, 'هر خانه دو نفر', .8)); pcoT(yL, 150, 120, p(2, 'هر خانه دو نفر', .9));
       lE.forEach(function (e, i) { pcoT(e, XX(i), 480, cl(p(1, 'جدول می‌گوید', .8) * 6 - i)); });
       var a1 = p(1, 'جدول می‌گوید', .85);
-      var a2 = p(2, 'هر خانه دو نفر', .85); chipAt(cH, 360, 130, cl(a2 * 1.5 - .5));
+      var a2 = p(2, 'هر خانه دو نفر', .85); chipAt(cH, 270, 100, cl(a2 * 1.5 - .5));
       var a3 = p(3, 'اورژانس اجتماعی یک', .9);
-      bE.forEach(function (e, i) { e.set(cl(a3 * 6 - i), XX(i), vals[i] * 37, 460); });
-      vE.forEach(function (e, i) { pcoT(e, XX(i), 460 - vals[i] * 37 - 20, cl(a3 * 6 - i) * a3); });
-      var a4 = p(4, 'در گذر زمان تغییر', .85); chipAt(no, 360, 110, a4); chipAt(why, 360, 145, cl(a4 * 1.4 - .4));
+      bE.forEach(function (e, i) { e.set(cl(a3 * 6 - i), XX(i), vals[i] * 18.5, 460); });
+      vE.forEach(function (e, i) { pcoT(e, XX(i), 460 - vals[i] * 18.5 - 20, cl(a3 * 6 - i) * a3); });
+      var a4 = p(4, 'در گذر زمان تغییر', .85); chipAt(no, 595, 295, a4); chipAt(why, 595, 330, cl(a4 * 1.4 - .4));
       var a5 = p(5, 'معنا ندارد', .9);
-      wr.set(a5, vals.map(function (v, i) { return [XX(i), 460 - v * 37]; }), 1);
-      pcoT(cr, XX(2), 460 - 17 * 37 - 4, cl(a5 * 1.6 - .6)); pcoT(tk, 620, 285, a5);
-      CA.draw(p); thk(x, shw, 620, 250); bAt(bs, 620, 250, t, x, 5, W(5, 'معنا ندارد'));
+      wr.set(a5, vals.map(function (v, i) { return [XX(i), 460 - v * 18.5]; }), 1);
+      pcoT(cr, XX(2), 460 - 17 * 18.5 - 4, cl(a5 * 1.6 - .6)); pcoT(tk, 450, 120, a5);
+      CA.draw(p); thk(x, shw, 450, 240); bAt(bs, 620, 368, t, x, 5, W(5, 'معنا ندارد'));
     };
   };
 
