@@ -603,3 +603,219 @@ MATHFILM.anims(function (K) {
       bAt(bs, 200, 425, t, x, 4, W(4, 'قوطی کبریت'));
     };
   };
+
+  /* ───────── ص۱۷۲ فعالیت ۳: سه راه معین، مهدی و ایلیا ───────── */
+  A.three = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['سه راه، یک جواب: ۶۰', 0, W(0, 'جواب شصت')], ['کدام سریع‌تر؟', 0, W(0, 'سریع‌تر')]], gap: 300, cs: 21 }), L = Q.layer;
+    var O = [110, 440], s = 34, BX = stk(L, O, s, fillCells(5, 3, 4, PAL.lg), PAL.lg), pr = BX.pr, cN = nl(L, '0', ORA, 34);
+    var d5 = dim(sv, L, '5', GRN), d3 = dim(sv, L, '3', GRN), d4 = dim(sv, L, '4', GRN);
+    var who = [['معین', ORA], ['مهدی', BLUE], ['ایلیا', PUR]].map(function (q) { return pc(sv, L, q[0], q[1], '#fff', 18); });
+    var CA = CS(sv, L, [{ t: 'یکی‌یکی تا ۶۰', i: 2, n: 'از یک شمرد', x: 560, y: 175, c: ORA, r: 1 }, { t: '15 + 15 + 15 + 15', i: 3, n: 'چهار بار', x: 560, y: 255, c: BLUE },
+      { t: '4 × 15 = 60', i: 3, n: 'که می‌شود شصت', x: 560, y: 295, c: BLUE }, { t: '3 × 5 = 15', i: 4, n: 'یعنی پانزده', x: 560, y: 375, c: PUR }, { t: '15 × 4 = 60', i: 4, n: 'ضرب در چهار کرد', x: 560, y: 415, c: PUR },
+      { t: 'سریع‌ترین: ایلیا', i: 5, n: 'راه ایلیا', x: 560, y: 470, c: PUR, r: 1, bg: '#f3f0ff' }, { t: 'حجم = ۶۰ سانتی‌متر مکعب', i: 5, n: 'شصت سانتی', x: 230, y: 490, c: GRN, r: 1, bg: '#ebfbee' }]);
+    var tk = tick(L, .7), slow = cross(L, .6), thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x);
+      /* نگاه به جعبه: ردیف جلوی پنج‌تایی، سه ردیف، چهار طبقه */
+      var r1 = p(1, 'ردیف جلو پنج', .5), r2 = p(1, 'سه ردیف', .5), r3 = p(1, 'چهار طبقه', .8), e1 = 1 - p(2, 0, .4);
+      d5.set(r1, pr(0, 0, 0), pr(5, 0, 0), 18); d3.set(r2, pr(5, 0, 0), pr(5, 3, 0), 16); d4.set(r3, pr(0, 0, 0), pr(0, 0, 4), -18);
+      /* معین: یکی‌یکی؛ مهدی: طبقه به طبقه؛ ایلیا: ردیف، طبقه، ضرب */
+      var aMo = p(2, 'از یک شمرد', 3.6), nMo = Math.min(60, Math.floor(aMo * 60.5));
+      var m1 = p(3, 'یک طبقه را شمرد', .6), m2 = p(3, 'چهار بار', 1.6), oM = 1 - p(4, 0, .4);
+      var i1 = p(4, 'سه ردیف پنج', .6), i2 = p(4, 'یعنی پانزده', .6), i3 = p(4, 'ضرب در چهار کرد', 1), oI = 1 - p(5, 0, .4);
+      for (var k = 0; k < BX.n; k++) {
+        var c = BX.cells[k], ord = c[2] * 15 + (2 - c[1]) * 5 + c[0], h = 0;
+        if (r1 > 0 && e1 > 0) h = Math.max(h, (c[2] === 0 && c[1] === 0 ? r1 * (1 - r2) : 0), (c[2] === 0 ? r2 * (1 - r3) : 0)) * e1;
+        if (aMo > 0 && aMo < 1.2 && m1 <= 0) h = ord < nMo ? .55 : 0;
+        if (m1 > 0 && oM > 0) h = (c[2] === 0 ? m1 : 0) * (1 - m2) + (c[2] < m2 * 4 ? m2 : 0) * oM * (m2 < 1 ? 1 : 0);
+        if (i1 > 0 && oI > 0) h = ((c[2] === 0 && c[1] === 0 ? i1 * (1 - i2) : 0) + (c[2] === 0 ? i2 * (1 - i3) : 0) + (c[2] < i3 * 4 && i3 < 1 ? 1 : 0)) * oI;
+        BX.set(k, p(1, 0, .5, ord * .003), { hl: h, dz: c[2] * .3 * glow(m2) });
+      }
+      setT(cN, String(nMo)); put(cN, 380, 260, (aMo > 0 ? 1 : 0) * (1 - p(3, 0, .4)));
+      chipAt(who[0], 680, 175, p(2, 0, .5)); chipAt(who[1], 680, 275, p(3, 0, .5)); chipAt(who[2], 680, 395, p(4, 0, .5));
+      put(slow, 440, 175, p(2, 'خیلی طول', .5)); okAt(tk, 440, 470, p(5, 'راه ایلیا', .5));
+      CA.draw(p); thk(x, shw, 640, 120);
+      bAt(bs, 560, 470, t, x, 5, W(5, 'راه ایلیا'));
+    };
+  };
+
+  /* ───────── دستور کلی حجم ───────── */
+  A.formula = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['دستور کلی حجم؟', 0, W(0, 'دستور کلی')]], gap: 300, cs: 21 }), L = Q.layer;
+    var O = [140, 430], s = 40, pr = prj(O, s), bx = boxE(L, PAL.lg), fl = boxE(L, PAL.y);
+    var dl = dim(sv, L, 'طول', ORA), dw = dim(sv, L, 'عرض', BLUE), dh = dim(sv, L, 'ارتفاع', PNK), n5 = nl(L, '5', ORA, 24), n3 = nl(L, '3', BLUE, 24), n4 = nl(L, '4', PNK, 24), nf = nl(L, '15', '#b07d00', 26);
+    var CA = CS(sv, L, [{ t: 'طول × عرض = یک طبقه', i: 3, n: 'یک طبقه', x: 560, y: 200, c: '#b07d00', r: 1 }, { t: '5 × 3 = 15', i: 3, n: 'کف جعبه', x: 560, y: 245, c: '#b07d00' },
+      { t: '15 × 4 = 60', i: 3, n: 'ضرب در ارتفاع', x: 560, y: 290, c: PNK }, { t: 'حجم = طول × عرض × ارتفاع', i: 4, n: 'طول ضرب در عرض ضرب', x: 500, y: 410, c: PUR, z: 22 },
+      { t: 'واحد: سانتی‌متر مکعب', i: 4, n: 'برحسب سانتی', x: 520, y: 465, c: GRN, r: 1, bg: '#ebfbee' }]);
+    var thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x), a3 = p(3, 0, .4);
+      /* جعبه با خط‌های واحد؛ در قدم سوم، کف زرد (یک طبقه) پر می‌شود و طبقه‌ها روی هم بالا می‌روند */
+      var hU = p(3, 'ضرب در ارتفاع', 2.4), hNow = a3 > 0 ? Math.max(1, Math.min(4, 1 + Math.floor(hU * 3.99))) : 4;
+      bx.set(p(1, 0, .6) * (1 - a3), pr, 0, 0, 0, 5, 3, 4, p(2, 0, .6), 1 - a3);
+      fl.set(a3, pr, 0, 0, 0, 5, 3, hNow, 1);
+      dl.set(p(1, 'طول، درازی', .7), pr(0, 0, 0), pr(5, 0, 0), 20); dw.set(p(1, 'عرض، پهنای', .7), pr(5, 0, 0), pr(5, 3, 0), 22); dh.set(p(1, 'ارتفاع، بلندی', .7), pr(0, 0, 0), pr(0, 0, 4), -26);
+      var q = pr(2.5, 0, 0); put(n5, q[0], q[1] + 50, p(2, 'طول پنج', .5)); q = pr(5.6, 1.5, 0); put(n3, q[0] + 30, q[1] + 10, p(2, 'عرض سه', .5)); q = pr(0, 0, 2); put(n4, q[0] - 60, q[1], p(2, 'ارتفاع چهار', .5));
+      q = pr(2.5, 1.5, 1); put(nf, q[0], q[1] - 6, p(3, 'کف جعبه', .5) * (1 - p(3, 'ضرب در ارتفاع', .4)));
+      CA.draw(p); thk(x, shw, 640, 120);
+      bAt(bs, 500, 410, t, x, 4, W(4, 'طول ضرب در عرض ضرب'));
+    };
+  };
+
+  /* ───────── ص۱۷۳ کار در کلاس ۱: سه جعبه ───────── */
+  A.kk1 = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['حجم هر شکل', 0, W(0, 'حجم هر شکل')]], gap: 300, cs: 21 }), L = Q.layer, s = 13;
+    var BX = [{ O: [520, 330], l: 10, d: 5, h: 6, pal: PAL.pk, c: PNK, i: 1, eq: ['10 × 5 = 50', '50 × 6 = 300'], n: ['ده ضرب در پنج', 'پنجاه ضرب در شش'] },
+      { O: [345, 330], l: 4, d: 4, h: 4, pal: PAL.b, c: BLUE, i: 2, eq: ['4 × 4 = 16', '16 × 4 = 64'], n: ['چهار ضرب در چهار', 'شانزده ضرب در چهار'] },
+      { O: [150, 330], l: 6, d: 5, h: 10, pal: PAL.g, c: GRN, i: 3, eq: ['6 × 5 = 30', '30 × 10 = 300'], n: ['شش ضرب در پنج', 'سی ضرب در ده'] }];
+    BX.forEach(function (b) { b.pr = prj(b.O, s); b.e = boxE(L, b.pal, 2); b.dl = dim(sv, L, String(b.l), b.c); b.dw = dim(sv, L, String(b.d), b.c); b.dh = dim(sv, L, String(b.h), b.c); });
+    var arr = []; BX.forEach(function (b, j) { arr.push({ t: b.eq[0], i: b.i, n: b.n[0], x: b.O[0] + 50, y: 400, c: b.c, z: 17 }, { t: b.eq[1], i: b.i, n: b.n[1], x: b.O[0] + 50, y: 438, c: b.c, z: 17 }); });
+    arr.push({ t: '۳۰۰ سانتی‌متر مکعب', i: 1, n: 'سیصد سانتی', x: 570, y: 476, c: PNK, r: 1, z: 15 }, { t: '۶۴ سانتی‌متر مکعب', i: 2, n: 'شصت و چهار سانتی', x: 395, y: 476, c: BLUE, r: 1, z: 15 },
+      { t: '۳۰۰ سانتی‌متر مکعب', i: 3, n: 'سیصد سانتی', x: 200, y: 476, c: GRN, r: 1, z: 15 }, { t: 'صورتی = سبز', i: 4, n: 'حجمشان برابر', x: 380, y: 140, c: PUR, r: 1, bg: '#f3f0ff' });
+    var CA = CS(sv, L, arr), hP = halo(L, GOLD, 9), hG = halo(L, GOLD, 9), thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x);
+      BX.forEach(function (b) {
+        /* اول کف (یک طبقه) پر می‌شود، بعد طبقه‌ها یکی‌یکی روی هم بالا می‌روند */
+        var a0 = p(b.i, 0, .5), aF = p(b.i, b.n[0], .8), aH = p(b.i, b.n[1], 1.8), h = aF <= 0 ? 0 : 1 + Math.floor(Math.min(.999, aH) * b.h) * (aH > 0 ? 1 : 0);
+        if (aH >= 1) h = b.h; if (aH > 0 && h < 1) h = 1;
+        var pr = b.pr; b.e.set(aF > 0 ? 1 : 0, pr, 0, 0, 0, b.l * eio(cl(aF * 1.5)) + .01, b.d, Math.max(.15, h), 1);
+        b.dl.set(a0, pr(0, 0, 0), pr(b.l, 0, 0), 14); b.dw.set(a0, pr(b.l, 0, 0), pr(b.l, b.d, 0), 14); b.dh.set(a0, pr(0, 0, 0), pr(0, 0, b.h), -14);
+      });
+      var g4 = glow(p(4, 'حجمشان برابر', 1.6)), P0 = BX[0].pr, G0 = BX[2].pr;
+      haloSet(hP, pathL([P0(0, 0, 0), P0(10, 0, 0), P0(10, 5, 0), P0(10, 5, 6), P0(0, 5, 6), P0(0, 0, 6)], true), g4); haloSet(hG, pathL([G0(0, 0, 0), G0(6, 0, 0), G0(6, 5, 0), G0(6, 5, 10), G0(0, 5, 10), G0(0, 0, 10)], true), g4);
+      CA.draw(p); thk(x, shw, 640, 120);
+      bAt(bs, 380, 140, t, x, 4, W(4, 'حجمشان برابر'));
+    };
+  };
+
+  /* خط‌کش ریزمقیاس (هر ev سانتی‌متر یک عدد) + مداد: مثل rk */
+  function rk2(L, pxcm, ncm, ev) {
+    var ru = mrulE(L, pxcm, ncm, ev), pen = pencilE(L), used = 0;
+    return { begin: function () { used = 0; }, end: function () { if (!used) { op(ru.g, 0); op(pen, 0); } },
+      use: function (a, P1, P2, rd) { if (a <= 0 || a >= 1) return; used = 1; ru.place(cl(a * 3.5), P1, svgA(P1, P2), cl((a - .86) / .14)); var u = cl((a - .28) / .56); penAt(pen, l2(P1, P2, eio(u)), a < .9 ? 1 : 0); ru.read(rd != null && u >= 1 ? 1 : 0, rd || 0); } };
+  }
+
+  /* ───────── کار در کلاس ۲: گسترده، بریدن، تا کردن ───────── */
+  A.net = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['گسترده را بکش', 0, W(0, 'روی مقوا')], ['جعبه بساز، حجم؟', 0, W(0, 'حجم آن')]], gap: 300, cs: 21 }), L = Q.layer;
+    var k8 = 8, N0 = [300, 360], pr = prj([290, 430], k8);
+    function n2(u, v) { return [N0[0] + k8 * u, N0[1] - k8 * v]; }
+    /* [گوشه‌های گسترده، گوشه‌های سه‌بعدی، رنگ، شمارهٔ ترتیب تا شدن] */
+    var FC = [[[[0, 0], [20, 0], [20, 10], [0, 10]], [[0, 0, 0], [20, 0, 0], [20, 10, 0], [0, 10, 0]], '#ffe8cc'],
+      [[[0, 10], [20, 10], [20, 15], [0, 15]], [[0, 10, 0], [20, 10, 0], [20, 10, 5], [0, 10, 5]], '#ffd8a8'],
+      [[[0, 0], [0, 10], [-5, 10], [-5, 0]], [[0, 0, 0], [0, 10, 0], [0, 10, 5], [0, 0, 5]], '#ffc078'],
+      [[[20, 0], [20, 10], [25, 10], [25, 0]], [[20, 0, 0], [20, 10, 0], [20, 10, 5], [20, 0, 5]], '#ffa94d'],
+      [[[0, 0], [20, 0], [20, -5], [0, -5]], [[0, 0, 0], [20, 0, 0], [20, 0, 5], [0, 0, 5]], '#ffd8a8'],
+      [[[0, 15], [20, 15], [20, 25], [0, 25]], [[0, 10, 5], [20, 10, 5], [20, 0, 5], [0, 0, 5]], '#fff4e6']];
+    var LID1 = [[0, 10, 5], [20, 10, 5], [20, 10, 15], [0, 10, 15]];
+    var FE = FC.map(function (f) { var e = S(L, 'path', { fill: f[2], stroke: '#d9480f', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }); op(e, 0); return e; });
+    var nums = FC.map(function (f, k) { return nl(L, String(k + 1), '#d9480f', 18); });
+    var OUT = [[-5, 0], [-5, 10], [0, 10], [0, 25], [20, 25], [20, 10], [25, 10], [25, 0], [20, 0], [20, -5], [0, -5], [0, 0], [-5, 0]].map(function (q) { return n2(q[0], q[1]); });
+    var kit = rk2(L, k8, 22, 5), sB = [0, 1, 2, 3].map(function () { return rseg(L, INK, 3); }), sc = scis(L);
+    var d20 = dim(sv, L, '20', ORA), d10 = dim(sv, L, '10', BLUE), d5 = dim(sv, L, '5', PNK), e20 = dim(sv, L, '20', ORA), e10 = dim(sv, L, '10', BLUE), e5 = dim(sv, L, '5', PNK);
+    var CA = CS(sv, L, [{ t: '۶ مستطیل = ۶ وجه', i: 1, n: 'شش مستطیل', x: 600, y: 160, c: '#d9480f', r: 1, o: 3 }, { t: 'کف: ۲۰ در ۱۰', i: 2, n: 'کف جعبه', x: 600, y: 210, c: ORA, r: 1, o: 3 },
+      { t: 'لبه: ۵', i: 2, n: 'پهنای پنج', x: 600, y: 255, c: PNK, r: 1, o: 3 }, { t: '20 × 10 = 200', i: 4, n: 'دویست', x: 580, y: 180, c: ORA }, { t: '200 × 5 = 1000', i: 4, n: 'دویست ضرب', x: 580, y: 230, c: PNK },
+      { t: 'حجم = ۱۰۰۰ سانتی‌متر مکعب', i: 4, n: 'جعبه هزار', x: 520, y: 290, c: GRN, r: 1, bg: '#ebfbee' }]);
+    var thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x); kit.begin();
+      /* تا کردن: دیواره‌ها با هم بالا می‌آیند؛ در پایان در (وجه ۶) روی جعبه می‌خوابد */
+      var uW = p(3, 'تا می', 1.8), uL1 = uW, uL2 = p(3, 'با چسب', 1.4), aN = p(1, 0, .7);
+      FC.forEach(function (f, k) {
+        var flat = f[0].map(function (q) { return n2(q[0], q[1]); }), d3 = f[1].map(function (q) { return pr(q[0], q[1], q[2]); }), pts;
+        if (k === 0) pts = morph(flat, d3, uW);
+        else if (k === 5) { var mid1 = LID1.map(function (q) { return pr(q[0], q[1], q[2]); }); pts = uL2 > 0 ? morph(mid1, d3, uL2) : morph(flat, mid1, uL1); }
+        else pts = morph(flat, d3, uW);
+        FE[k].setAttribute('d', pathL(pts, true)); op(FE[k], cl(aN * 6 - k));
+        var cc = cen(pts); put(nums[k], cc[0], cc[1], cl(p(1, 'شش مستطیل', .6) * 6 - k) * (1 - p(2, 0, .4)));
+      });
+      /* کف با خط‌کش کشیده می‌شود؛ اندازه‌ها؛ قیچی دور گسترده را می‌بُرد */
+      var BB = [n2(0, 0), n2(20, 0), n2(20, 10), n2(0, 10)], aR = p(2, 'مستطیل بزرگ وسط', 3.2), oR = 1 - p(3, 0, .4);
+      for (var k = 0; k < 4; k++) sB[k].set(kit, cl(aR * 4 - k), BB[k], BB[(k + 1) % 4], oR, k % 2 ? 10 : 20);
+      d20.set(p(2, 'مستطیل بزرگ وسط', .6, .3) * oR, n2(0, 10), n2(20, 10), 0, oR); d10.set(p(2, 'مستطیل بزرگ وسط', .6, .5) * oR, n2(0, 0), n2(0, 10), 0, oR); d5.set(p(2, 'پهنای پنج', .6) * oR, n2(25, 0), n2(25, 10), 26, oR);
+      cutAlong(sc, OUT, p(2, 'با قیچی', 2.2), x.clk);
+      kit.end();
+      var a4 = p(3, 'طولش بیست', .6); e20.set(a4, pr(0, 0, 0), pr(20, 0, 0), 18); e10.set(a4, pr(20, 0, 0), pr(20, 10, 0), 18); e5.set(a4, pr(0, 0, 0), pr(0, 0, 5), -18);
+      CA.draw(p); thk(x, shw, 640, 120);
+      bAt(bs, 520, 290, t, x, 4, W(4, 'جعبه هزار'));
+    };
+  };
+
+  /* ═════════ شکل پله‌ای ص۱۷۳ و ۱۷۴: پایه ۷ × ۲ × ۱ و برج ۳ × ۲ × ۴ در سمت راست ═════════ */
+  function stepFig(sv, L, O, s) {
+    var pr = prj(O, s), F = { pr: pr, A: boxE(L, PAL.y), B: boxE(L, PAL.o), C: boxE(L, PAL.o), D: boxE(L, PAL.o), wb: wbox(L, BLUE, 3) };
+    F.d7 = dim(sv, L, '7', INK); F.d2 = dim(sv, L, '2', INK); F.d1 = dim(sv, L, '1', INK); F.d3 = dim(sv, L, '3', INK); F.d4 = dim(sv, L, '4', INK);
+    F.dims = function (a, fd) { F.d7.set(a, pr(0, 0, 0), pr(7, 0, 0), 18, fd); F.d2.set(a, pr(7, 0, 0), pr(7, 2, 0), 18, fd); F.d1.set(a, pr(0, 0, 0), pr(0, 0, 1), -16, fd); F.d3.set(a, pr(4, 0, 4), pr(7, 0, 4), -16, fd); F.d4.set(a, pr(7, 0, 0), pr(7, 0, 4), 18 + s * DX * 2, fd); };
+    return F;
+  }
+
+  /* ───────── فعالیت ص۱۷۳: راه پوریا (برش افقی) ───────── */
+  A.pourya = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['حجم شکل پله‌ای؟', 0, W(0, 'حجم آن')], ['راه هر دانش‌آموز', 0, W(0, 'راه‌حل')]], gap: 300, cs: 21 }), L = Q.layer;
+    var F = stepFig(sv, L, [130, 420], 46), pr = F.pr, cut = sgm(L, RED, 4, '10 7'), hl = halo(L, GOLD, 10);
+    var CA = CS(sv, L, [{ t: 'مکعب مستطیل ساده نیست', i: 1, n: 'شبیه یک پله', x: 560, y: 130, c: RED, r: 1, o: 2 }, { t: 'پایینی: 1 × 7 × 2 = 14', i: 2, n: 'یک ضرب در هفت', x: 560, y: 130, c: '#b07d00' },
+      { t: '4 − 1 = 3', i: 3, n: 'چهار منهای یک', x: 600, y: 180, c: ORA }, { t: 'بالایی: 3 × 2 × 3 = 18', i: 3, n: 'یعنی هجده', x: 560, y: 225, c: ORA },
+      { t: '14 + 18 = 32', i: 4, n: 'چهارده به', x: 560, y: 290, c: GRN, z: 24 }]);
+    var thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x), a1 = p(1, 0, .6);
+      /* برش افقی روی خط z = ۱؛ تکهٔ نارنجی بالا بلند می‌شود */
+      var aC = p(2, 'افقی برید', 1), up = eio(p(2, 'افقی برید', 1, .25)) * .9;
+      F.A.set(a1, pr, 0, 0, 0, 7, 2, 1, 0); F.B.set(a1, pr, 4, 0, 1 + up, 3, 2, 3, 0);
+      cut.set(aC, pr(-.6, 0, 1), pr(7.6, 0, 1), 1 - p(2, 'افقی برید', .5, .3));
+      F.dims(p(1, 'طول کل شکل هفت', .8), 1 - up);
+      var gY = glow(p(2, 'زرد پایینی', 1.6)), gO = glow(p(3, 'پهنایش سه', 1.6));
+      haloSet(hl, gY > 0 ? pathL([pr(0, 0, 0), pr(7, 0, 0), pr(7, 2, 0), pr(7, 2, 1), pr(0, 2, 1), pr(0, 0, 1)], true) : pathL([pr(4, 0, 1 + up), pr(7, 0, 1 + up), pr(7, 2, 1 + up), pr(7, 2, 4 + up), pr(4, 2, 4 + up), pr(4, 0, 4 + up)], true), Math.max(gY, gO));
+      CA.draw(p); thk(x, shw, 640, 120);
+      bAt(bs, 560, 290, t, x, 4, W(4, 'چهارده به'));
+    };
+  };
+
+  /* ───────── ص۱۷۴: راه کوروش (برش ایستاده) ───────── */
+  A.kourosh = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['راست و چپ', 0, W(0, 'سمت راست')], ['حجم کل؟', 0, W(0, 'حجم کل')]], gap: 300, cs: 21 }), L = Q.layer;
+    var F = stepFig(sv, L, [130, 420], 46), pr = F.pr, cut = sgm(L, RED, 4, '10 7'), hl = halo(L, GOLD, 10);
+    var CA = CS(sv, L, [{ t: 'راست: 3 × 2 × 4 = 24', i: 1, n: 'بیست و چهار', x: 560, y: 130, c: ORA }, { t: '7 − 3 = 4', i: 2, n: 'هفت منهای سه', x: 600, y: 180, c: '#b07d00' },
+      { t: 'چپ: 4 × 2 × 1 = 8', i: 2, n: 'ضرب در یک', x: 560, y: 225, c: '#b07d00' }, { t: '24 + 8 = 32', i: 3, n: 'بیست و چهار به', x: 560, y: 290, c: GRN, z: 24 },
+      { t: 'همان جواب پوریا', i: 3, n: 'همان جواب', x: 560, y: 340, c: PUR, r: 1, bg: '#f3f0ff' }]);
+    var tk = tick(L, .7), thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x), a0 = p(0, 0, .6);
+      var aC = p(1, 'ایستاده', 1), sp = eio(p(1, 'ایستاده', 1, .25)) * .8;
+      F.A.set(a0, pr, -sp, 0, 0, 4, 2, 1, 0); F.B.set(a0, pr, 4, 0, 0, 3, 2, 4, 0);
+      cut.set(aC, pr(4, 0, -.5), pr(4, 0, 4.6), 1 - p(1, 'ایستاده', .5, .3));
+      F.dims(a0, 1 - sp);
+      var gO = glow(p(1, 'از کف تا بالا', 1.6)), gY = glow(p(2, 'هفت منهای سه', 1.6));
+      haloSet(hl, gO > 0 ? pathL([pr(4, 0, 0), pr(7, 0, 0), pr(7, 2, 0), pr(7, 2, 4), pr(4, 2, 4), pr(4, 0, 4)], true) : pathL([pr(-sp, 0, 0), pr(4 - sp, 0, 0), pr(4 - sp, 2, 0), pr(4 - sp, 2, 1), pr(-sp, 2, 1), pr(-sp, 0, 1)], true), Math.max(gO, gY));
+      okAt(tk, 690, 340, p(3, 'همان جواب', .5));
+      CA.draw(p); thk(x, shw, 640, 120);
+      bAt(bs, 560, 290, t, x, 3, W(3, 'بیست و چهار به'));
+    };
+  };
+
+  /* ───────── راه طاها: کامل کردن و کم کردن؛ و راه طبقه‌ای ───────── */
+  A.taha = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['کامل کن، بعد کم کن', 0, W(0, 'کامل کنیم')], ['راه دیگر؟', 0, W(0, 'راه حل دیگری')]], gap: 300, cs: 21 }), L = Q.layer;
+    var F = stepFig(sv, L, [130, 420], 46), pr = F.pr, ghost = boxE(L, ['rgba(116,192,252,.35)', 'rgba(208,235,255,.5)', 'rgba(51,154,240,.35)', BLUE], 2), hl = halo(L, GOLD, 10);
+    var CA = CS(sv, L, [{ t: 'بزرگ: 7 × 2 × 4 = 56', i: 1, n: 'پنجاه و شش', x: 560, y: 130, c: BLUE }, { t: 'خط‌چین: 4 × 3 × 2 = 24', i: 2, n: 'چهار ضرب در سه', x: 560, y: 180, c: RED },
+      { t: '56 − 24 = 32', i: 3, n: 'منهای بیست و چهار', x: 560, y: 240, c: GRN, z: 24, o: 4 }, { t: '14 + 6 + 6 + 6 = 32', i: 4, n: 'چهارده و هجده', x: 540, y: 240, c: GRN, z: 22 }]);
+    var lay = [0, 1, 2, 3].map(function (k) { return nl(L, k ? '6' : '14', k ? ORA : '#b07d00', 22); });
+    var thk = think(sv, L), bs = K.burst(L, 16);
+    return function (t, P, x) {
+      var p = PPf(P, W), shw = Q.draw(t, P, x), a0 = p(0, 0, .6);
+      /* راه طبقه‌ای: چهار طبقهٔ یک‌واحدی از هم باز می‌شوند */
+      var ex = p(4, 'راه دیگر', 1) * (1 - p(4, 'چهارده و هجده', 1)), sh = .35 * ex;
+      F.A.set(a0, pr, 0, 0, 0, 7, 2, 1, 0);
+      if (ex > 0) { F.B.set(1, pr, 4, 0, 1 + sh, 3, 2, 1, 0); F.C.set(1, pr, 4, 0, 2 + 2 * sh, 3, 2, 1, 0); F.D.set(1, pr, 4, 0, 3 + 3 * sh, 3, 2, 1, 0); }
+      else { F.B.set(a0, pr, 4, 0, 1, 3, 2, 3, 0); F.C.set(0); F.D.set(0); }
+      F.dims(a0, 1 - p(4, 0, .5));
+      /* جعبهٔ خط‌چین جای خالی را پر می‌کند؛ بعد برداشته (کم) می‌شود */
+      var aW = p(1, 'جای خالی', 1), oW = 1 - p(3, 0, .8), lift = eio(p(2, 'باید کمش', 1.2)) * 1.2;
+      F.wb.set(aW * oW, pr, 0, 0, 1 + lift, 4, 2, 3, oW); ghost.set(aW * oW, pr, 0, 0, 1 + lift, 4, 2, 3, 0, oW * .9);
+      var g1 = glow(p(1, 'پنجاه و شش', 1.6)); haloSet(hl, pathL([pr(0, 0, 0), pr(7, 0, 0), pr(7, 2, 0), pr(7, 2, 4), pr(0, 2, 4), pr(0, 0, 4)], true), g1);
+      lay.forEach(function (e, k) { var q = pr(k ? 7.4 + DX * 2 : -.9, 0, k ? k + .5 + k * sh : .5); put(e, q[0] + (k ? 20 : 0), q[1], p(4, k ? 'سه در دو' : 'هفت در دو', .5, k * .04) * (ex > 0 ? 1 : 0)); });
+      CA.draw(p); thk(x, shw, 640, 120);
+      bAt(bs, 560, 240, t, x, 3, W(3, 'منهای بیست و چهار'));
+    };
+  };
