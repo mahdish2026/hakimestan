@@ -400,12 +400,12 @@ function boot(page, seed) {
   for (let i = 1; i <= 12; i++) {
     const nn = String(i).padStart(2, '0');
     assert.ok(judges.includes(`href="games/oloom5-d${nn}.html"`), `judges.html introduces Science lesson ${nn}`);
-    assert.ok(read('videos.html').includes(`'games/oloom5-d${nn}.html'`), `videos.html lists the film of Science lesson ${nn}`);
+    assert.ok(!read('videos.html').includes(`games/oloom5-d${nn}.html`), `videos.html must not list Science lesson program ${nn} (only real video files)`);
   }
   for (const n of [86, 88, 90]) {
     assert.ok(judges.includes(`href="games/riazi5-p${n}.html"`), `judges.html introduces math program p${n}`);
-    assert.ok(read('videos.html').includes(`'games/riazi5-p${n}.html'`), `videos.html lists the film of math program p${n}`);
+    assert.ok(!read('videos.html').includes(`games/riazi5-p${n}.html`), `videos.html must not list math program p${n} (only real video files)`);
   }
   assert.match(masir, /g\.cat === 'ریاضی پنجم' && !g\.film && !g\.program && g\.active/, 'math programs are not counted among the ten math-school games');
-  console.log('PASS hub coverage: every school game/lesson is in the passport, calendar, review/report catalogue, videos and judges page');
+  console.log('PASS hub coverage: every school game/lesson is in the passport, calendar, review/report catalogue and judges page (programs stay out of videos.html)');
 }

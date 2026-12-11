@@ -88,7 +88,7 @@ for (const n of PROGRAMS) {
     assert.ok(new RegExp(`\\{ id: '${id}', [^}]*program: ${n} \\}`).test(masir), 'passport lists ' + id);
     assert.ok(masir.includes(`href: '${page}'`), 'learning calendar links ' + page);
     assert.ok(ml.includes(`href="${page}"`) && ml.includes(`data-prog-lesson="${n}"`), 'math school shelf links ' + page);
-    assert.ok(videos.includes(`id:'${id}'`) && videos.includes(`link:'${page}'`), 'videos.html lists ' + id);
+    assert.ok(!videos.includes(`id:'${id}'`) && !videos.includes(page), 'videos.html must NOT list the program ' + id + ' (only real video files)');
     assert.ok(judges.includes(`href="${page}"`), 'judges.html introduces ' + id);
     assert.ok(readme.includes(`riazi5-p${n}.html`), 'README documents ' + page);
   }
