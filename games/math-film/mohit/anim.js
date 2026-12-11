@@ -239,6 +239,8 @@ MATHFILM.anims(function (K) {
       } };
   }
   /* دایره‌ای که با پرگار کشیده می‌شود (خط و رنگ داخلش) */
+  /* پرگار دو مرحله‌ای: a1 باز شدن دهانه روی خط‌کش و ماندن با خط‌کش، a2 چرخیدن و کشیدن */
+  function c2(a1, a2) { return a2 > 0 ? .29 + .71 * a2 : .29 * a1; }
   function ccirc(L, col, w, fill, dash) {
     var f = S(L, 'circle', { fill: fill || 'none', stroke: 'none' }), e = arcE(L, col, w, dash); op(f, 0);
     return { e: e, f: f, set: function (kit, a, C0, r, a0, rd, fd) {
@@ -466,8 +468,8 @@ MATHFILM.anims(function (K) {
       var p = PPf(P, W), shw = Q.draw(t, P, x); ck.begin(); ck2.begin();
       var o4 = 1 - p(4, 0, .6) * .0;
       /* دهانهٔ پرگار روی خط‌کش ۱۰ سانتی‌متر؛ دایره کشیده می‌شود */
-      cc.set(ck, p(1, 0, 3.4), O, R, 0, 10); dotAt(cD, O, p(1, 0, .4));
-      var aRl = p(1, 'مرکز است', .7); rl.set(aRl, O, pol(O, R, 0)); rd.set(p(1, 'مرکز است', .8), O, pol(O, R, 0), -14);
+      cc.set(ck, c2(p(1, 'دهانهٔ پرگار', 2.6), p(1, 'آرام می‌چرخانیم', 3)), O, R, 0, 10); dotAt(cD, O, p(1, 'مرکز است', .4));
+      var aRl = p(1, 'فاصله دارد', .7); rl.set(aRl, O, pol(O, R, 0)); rd.set(p(1, 'فاصله دارد', .8), O, pol(O, R, 0), -14);
       dl.set(p(1, 'قطرش', .8), pol(O, R, 90), pol(O, R, 270)); dd.set(p(1, 'قطرش', .9, .05), pol(O, R, 90), pol(O, R, 270), 22);
       /* متر از نقطهٔ پایین دور دایره می‌پیچد */
       dotAt(st, Pb, p(2, 0, .5) * (1 - p(3, 'صاف', .5)));
@@ -525,8 +527,8 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       /* دایره روی زمین می‌غلتد و محیطش صورتی روی زمین می‌ماند */
-      var aR = p(1, 'نخ صاف', 2.6); ro.set(1, x0, G, aR);
-      var o5 = 1 - p(5, 0, .5); dl.set(p(1, 'محیط باز', .8), Ds, De, o5);
+      var aR = p(1, 'می‌غلتانیم', 3.2); ro.set(1, x0, G, aR);
+      var o5 = 1 - p(5, 0, .5); dl.set(p(1, 'نخ صاف', .8), Ds, De, o5);
       /* قطر یک بار، دو بار، سه بار */
       ['یک بار', 'دو بار', 'سه بار'].forEach(function (nd, j) {
         var u = p(2, nd, 1), e = eio(u), d1 = [x0 + j * D, G + 16], d2 = [x0 + (j + 1) * D, G + 16], hop = -70 * Math.sin(e * Math.PI);
@@ -760,10 +762,10 @@ MATHFILM.anims(function (K) {
     var thk = think(sv, L), bs = K.burst(L, 16);
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x); ck.begin();
-      cA.set(ck, p(1, 0, 3.4), OA, 4 * px, 0, 4); dotAt(dA, OA, p(1, 0, .4));
+      cA.set(ck, c2(p(1, 'دهانهٔ پرگار', 2.4), p(1, 'می‌چرخانیم', 2.6)), OA, 4 * px, 0, 4); dotAt(dA, OA, p(1, 'روی کاغذ', .4));
       lA.set(p(1, 'هشت', .7), [OA[0] - 100, OA[1]], [OA[0] + 100, OA[1]]); mA.set(p(1, 'هشت', .9), [OA[0] - 100, OA[1]], [OA[0] + 100, OA[1]], -22);
-      cB.set(ck, p(3, 'دو سانتی', 3.2), OB, 2 * px, 0, 2); dotAt(dB, OB, p(3, 'دو سانتی', .4));
-      lB.set(p(3, 0, .7), [OB[0] - 50, OB[1]], [OB[0] + 50, OB[1]]); mB.set(p(3, 0, .9), [OB[0] - 50, OB[1]], [OB[0] + 50, OB[1]], -22);
+      cB.set(ck, c2(p(3, 'روی خط‌کش', 2.2), p(3, 'دایره را می‌کشیم', 2.4)), OB, 2 * px, 0, 2); dotAt(dB, OB, p(3, 'روی خط‌کش', .4));
+      lB.set(p(3, 'محیط: قطر چهار', .7), [OB[0] - 50, OB[1]], [OB[0] + 50, OB[1]]); mB.set(p(3, 'محیط: قطر چهار', .9), [OB[0] - 50, OB[1]], [OB[0] + 50, OB[1]], -22);
       /* محیط‌ها کنار هم: دو تا محیط کوچک = محیط بزرگ */
       var a4 = p(4, 0, .8), cA_ = 25.12 * k12, cB_ = 12.56 * k12, aC = p(4, 'ضرب در دو', 1);
       barSet(bA, a4, 110, 448, cA_ * eio(a4), 14); barSet(bB, a4, 110, 476, cB_ * eio(a4), 14); barSet(bB2, aC, lerp(110, 110 + cB_, eio(aC)), 476 - 26 * (1 - eio(aC)), cB_, 14);
