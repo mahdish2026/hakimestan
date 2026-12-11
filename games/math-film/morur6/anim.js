@@ -154,9 +154,9 @@ MATHFILM.anims(function (K) {
     var rPts = [[440, 110], [610, 280], [440, 450], [270, 280]];
     var d1 = sgm(L, ORA, 4.5), d2 = sgm(L, ORA, 4.5);
     var up = poly(L, GOLD, 'rgba(255,212,59,.5)', 0), dn = poly(L, GOLD, 'rgba(255,212,59,.5)', 0);
-    var d1L = eqc(L, 'قطر۱', ORA, 17), d2L = eqc(L, 'قطر۲', ORA, 17);
-    var dmF = dim(L, 'کف مثلث = قطر۱', INK), dmH = dim(L, 'ارتفاع = نصف قطر۲', INK), dmH2 = dim(L, 'نصف قطر۲', INK);
-    var eq = eqc(L, 'مساحت = قطر۱ × قطر۲ ÷ ۲', PUR, 22), tk = tick(L, .9);
+    var d1L = eqc(L, L, 'قطر۱', ORA, 17), d2L = eqc(L, L, 'قطر۲', ORA, 17);
+    var dmF = dim(sv, L, 'کف مثلث = قطر۱', INK), dmH = dim(sv, L, 'ارتفاع = نصف قطر۲', INK), dmH2 = dim(sv, L, 'نصف قطر۲', INK);
+    var eq = eqc(L, L, 'مساحت = قطر۱ × قطر۲ ÷ ۲', PUR, 22), tk = tick(L, .9);
     var CA = CS(sv, L, [
       { t: 'دو قطر', i: 1, n: 'دو قطر', x: 620, y: 110, c: ORA, r: 1 },
       { t: 'تقسیم به مثلث', i: 2, n: 'تکه‌های سادهٔ مثلثی', x: 620, y: 150, c: PUR, r: 1 },
@@ -189,11 +189,11 @@ MATHFILM.anims(function (K) {
     var O = [330, 285], R = 130;
     var disc = S(g(L), 'circle', { r: R, fill: 'rgba(173,181,189,.30)', stroke: '#868e96', 'stroke-width': 5 }); op(disc, 0);
     var hub = S(g(L), 'circle', { r: 26, fill: '#f1f3f5', stroke: '#868e96', 'stroke-width': 3 }); op(hub, 0);
-    var dia = sgm(L, RED, 5), dot1 = dotE(L, RED, 8), dot2 = dotE(L, RED, 8), cN = dotE(L, INK, 9), cL = pc(L, 'مرکز', INK, '#fff', 15);
-    var diaL = pc(L, 'قطر', RED, '#fff', 17);
+    var dia = sgm(L, RED, 5), dot1 = dotE(L, RED, 8), dot2 = dotE(L, RED, 8), cN = dotE(L, INK, 9), cL = pc(L, L, 'مرکز', INK, '#fff', 15);
+    var diaL = pc(L, L, 'قطر', RED, '#fff', 17);
     var kord = sgm(L, '#868e96', 4), crX = cross(L, .8);
-    var rad = sgm(L, GRN, 5), radL = pc(L, 'شعاع', GRN, '#fff', 16);
-    var eq = eqc(L, 'قطر = ۲ × شعاع', PUR, 22), ex = eqc(L, 'مثال: شعاع ۶ ← قطر ۱۲', TEAL, 18), tk = tick(L, .85);
+    var rad = sgm(L, GRN, 5), radL = pc(L, L, 'شعاع', GRN, '#fff', 16);
+    var eq = eqc(L, L, 'قطر = ۲ × شعاع', PUR, 22), ex = eqc(L, L, 'مثال: شعاع ۶ ← قطر ۱۲', TEAL, 18), tk = tick(L, .85);
     var CA = CS(sv, L, [
       { t: 'لبه تا لبه، از مرکز', i: 1, n: 'پهنای کامل', x: 620, y: 120, c: RED, r: 1 },
       { t: 'بلندترین خط = قطر', i: 2, n: 'از همه بیشتر شد', x: 620, y: 160, c: INK, r: 1, z: 15 },
@@ -225,10 +225,10 @@ MATHFILM.anims(function (K) {
     var box = poly(L, SKY, 'none', 5), lid = ln(L, SKY, 5);
     var water = poly(L, 'none', 'rgba(77,171,247,.75)', 0);
     var pjar = poly(L, TEAL, 'rgba(12,166,120,.18)', 4), pwater = poly(L, 'none', 'rgba(77,171,247,.75)', 0);
-    var jl = pc(L, 'پارچ ۲ لیتری', TEAL, '#fff', 16), bl = pc(L, 'آکواریوم', SKY, '#fff', 17);
+    var jl = pc(L, L, 'پارچ ۲ لیتری', TEAL, '#fff', 16), bl = pc(L, L, 'آکواریوم', SKY, '#fff', 17);
     var stream = sgm(L, 'rgba(77,171,247,.85)', 6);
-    var nCnt = nl(L, '۰', INK, 26), nL = pc(L, 'بار ریختن', INK, '#fff', 15);
-    var eq = eqc(L, 'آب = گنجایش پارچ × تعداد بار', PUR, 20), aC = eqc(L, 'مثال: ۹ پارچ و نیم', GRN, 17), tk = tick(L, .85);
+    var nCnt = nl(L, '۰', INK, 26), nL = pc(L, L, 'بار ریختن', INK, '#fff', 15);
+    var eq = eqc(L, L, 'آب = گنجایش پارچ × تعداد بار', PUR, 20), aC = eqc(L, L, 'مثال: ۹ پارچ و نیم', GRN, 17), tk = tick(L, .85);
     var CA = CS(sv, L, [
       { t: 'تا سرِ لبه پر می‌کنیم', i: 2, n: 'تا سرِ لبه', x: 260, y: 120, c: TEAL, r: 1 },
       { t: 'می‌ریزیم و می‌شماریم', i: 3, n: 'می‌شماریم', x: 260, y: 160, c: SKY, r: 1 },
@@ -263,12 +263,12 @@ MATHFILM.anims(function (K) {
     var thk = think(sv, L), bs = K.burst(L, 16);
     var cols = [[330, 150], [500, 150], [670, 190]], ys = [140, 205, 270, 335, 400];
     var grid = tbl(L, cols, ys, 52, '#ffa8a8');
-    var hd = [pc(L, 'قطر دایره', RED, '#ffd8a8', 18), pc(L, 'شعاع دایره', INK, '#fff3bf', 18), pc(L, 'محیط دایره', INK, '#fff3bf', 18)];
+    var hd = [pc(L, L, 'قطر دایره', RED, '#ffd8a8', 18), pc(L, L, 'شعاع دایره', INK, '#fff3bf', 18), pc(L, L, 'محیط دایره', INK, '#fff3bf', 18)];
     var qds = [nl(L, '۲', RED, 24), nl(L, '۴', RED, 24), nl(L, '۶', RED, 24)];
     var sh = [nl(L, '۱', BLUE, 24), nl(L, '۲', BLUE, 24), nl(L, '۳', BLUE, 24)];
     var mh = [nl(L, '۶٫۲۸', GRN, 21), nl(L, '۱۲٫۵۶', GRN, 21), nl(L, '۱۸٫۸۴', GRN, 21)];
     var hi = halo(L, GOLD, 9);
-    var eq = eqc(L, 'محیط = قطر × ۳٫۱۴', PUR, 21);
+    var eq = eqc(L, L, 'محیط = قطر × ۳٫۱۴', PUR, 21);
     var CA = CS(sv, L, [
       { t: 'شعاع = نصف قطر', i: 1, n: 'نصف قطر', x: 400, y: 470, c: BLUE, r: 1 },
       { t: 'محیط = قطر × ۳٫۱۴', i: 2, n: 'سه و چهارده صدم', x: 400, y: 505, c: GRN, r: 1, z: 16 },
@@ -304,8 +304,8 @@ MATHFILM.anims(function (K) {
     var qPts = [[O[0], O[1]], [O[0] + R, O[1]]].concat(arcPts(O, R, 0, 90).slice(1));
     var qs2 = poly(L, BLUE, 'rgba(28,126,214,.15)', 5);
     var arcG = opl(L, GOLD, 8);
-    var dR = dim(L, 'شعاع ۲۰۰', INK), dR2 = dim(L, 'شعاع ۲۰۰', INK);
-    var eq1 = eqc(L, '۲۰۰ + ۲۰۰ = ۴۰۰', INK, 20), eq2 = eqc(L, 'کامل: ۴۰۰ × ۳٫۱۴ = ۱۲۵۶', PUR, 19), eq3 = eqc(L, '۱۲۵۶ ÷ ۴ = ۳۱۴٫۲۸', ORA, 21), eq4 = eqc(L, '۴۰۰ + ۳۱۴٫۲۸ = ۷۱۴٫۲۸', GRN, 21);
+    var dR = dim(sv, L, 'شعاع ۲۰۰', INK), dR2 = dim(sv, L, 'شعاع ۲۰۰', INK);
+    var eq1 = eqc(L, L, '۲۰۰ + ۲۰۰ = ۴۰۰', INK, 20), eq2 = eqc(L, L, 'کامل: ۴۰۰ × ۳٫۱۴ = ۱۲۵۶', PUR, 19), eq3 = eqc(L, L, '۱۲۵۶ ÷ ۴ = ۳۱۴٫۲۸', ORA, 21), eq4 = eqc(L, L, '۴۰۰ + ۳۱۴٫۲۸ = ۷۱۴٫۲۸', GRN, 21);
     var fullC = S(g(L), 'circle', { r: R, fill: 'none', stroke: '#adb5bd', 'stroke-width': 3, 'stroke-dasharray': '10 8' }); op(fullC, 0);
     var tk = tick(L, .9);
     var CA = CS(sv, L, [
@@ -335,7 +335,7 @@ MATHFILM.anims(function (K) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['همیشه / هیچ‌وقت / گاهی', 0, W(0, 'کلمه‌های همیشه')]], gap: 300, cs: 19 }), L = Q.layer;
     var thk = think(sv, L), bs = K.burst(L, 16);
     /* سه واژه */
-    var words = [pc(L, 'همیشه', GRN, '#ebfbee', 18), pc(L, 'هیچ‌وقت', RED, '#ffe3e3', 18), pc(L, 'گاهی', ORA, '#fff4e6', 18)];
+    var words = [pc(L, L, 'همیشه', GRN, '#ebfbee', 18), pc(L, L, 'هیچ‌وقت', RED, '#ffe3e3', 18), pc(L, L, 'گاهی', ORA, '#fff4e6', 18)];
     /* شکل‌های راهنما */
     var rh = poly(L, PUR, 'rgba(112,72,232,.15)', 3.5), rhD1 = sgm(L, ORA, 3), rhD2 = sgm(L, ORA, 3);
     var rhP = [[150, 205], [215, 265], [150, 325], [85, 265]];
@@ -345,8 +345,8 @@ MATHFILM.anims(function (K) {
     var rows = ['الف) قطرهای لوزی با هم برابرند؟', 'ب) دو ضلع ذوزنقه موازی‌اند؟', 'پ) قطرهای لوزی عمودند؟', 'ت) دو ضلع ذوزنقه مساوی‌اند؟', 'ث) سه زاویهٔ راست ممکن است؟', 'ج) دو زاویهٔ راست ممکن است؟'];
     var ans = ['هیچ‌وقت', 'همیشه', 'همیشه', 'گاهی', 'هیچ‌وقت', 'گاهی'];
     var ansc = [RED, GRN, GRN, ORA, RED, ORA];
-    var rE = rows.map(function (s) { return pc(L, s, INK, '#fff', 15); });
-    var aE = ans.map(function (s, i) { return pc(L, s, ansc[i], '#fff', 16); });
+    var rE = rows.map(function (s) { return pc(L, L, s, INK, '#fff', 15); });
+    var aE = ans.map(function (s, i) { return pc(L, L, s, ansc[i], '#fff', 16); });
     var CA = CS(sv, L, [
       { t: 'قطر یکی بلند، یکی کوتاه', i: 1, n: 'یکی بلند و یکی کوتاه', x: 560, y: 130, c: PUR, r: 1, z: 15 },
       { t: 'قاعدهٔ ذوزنقه: دو ضلع موازی', i: 2, n: 'موازی‌اند', x: 560, y: 170, c: BLUE, r: 1, z: 15 },
@@ -378,16 +378,16 @@ MATHFILM.anims(function (K) {
     var thk = think(sv, L), bs = K.burst(L, 16);
     /* ۱: متوازی‌الاضلاع ۱۲×۵ */
     var p1 = poly(L, GOLD, 'rgba(255,212,59,.55)', 4), P1 = [[135, 245], [255, 245], [225, 355], [105, 355]];
-    var d12 = dim(L, '۱۲', INK), d5 = dim(L, '۵', INK), ht1 = ln(L, INK, 2.5, '7 6');
-    var e1 = eqc(L, '۱۲ × ۵ = ۶۰', ORA, 19);
+    var d12 = dim(sv, L, '۱۲', INK), d5 = dim(sv, L, '۵', INK), ht1 = sgm(L, INK, 2.5, '7 6');
+    var e1 = eqc(L, L, '۱۲ × ۵ = ۶۰', ORA, 19);
     /* ۲: مربع ۸ با مربع ۲ بریده */
     var p2 = poly(L, PNK, 'rgba(230,73,128,.4)', 4), P2 = [[400, 245], [530, 245], [530, 375], [400, 375]];
     var h2 = poly(L, '#fff', '#fff', 0), P2h = [[447, 292], [482, 292], [482, 327], [447, 327]];
-    var e2 = eqc(L, '۶۴ − ۴ = ۶۰', PNK, 19);
+    var e2 = eqc(L, L, '۶۴ − ۴ = ۶۰', PNK, 19);
     /* ۳: مستطیل ۸×۵ با نوار ۲×۵ */
     var p3 = poly(L, BLUE, 'rgba(28,126,214,.32)', 4), P3 = [[615, 245], [740, 245], [740, 375], [615, 375]];
     var nb = poly(L, '#fff', '#fff', 0), P3n = [[650, 245], [688, 245], [670, 375], [632, 375]];
-    var e3 = eqc(L, '۴۰ − ۱۰ = ۳۰', BLUE, 19);
+    var e3 = eqc(L, L, '۴۰ − ۱۰ = ۳۰', BLUE, 19);
     var t1 = tick(L, .8), t2 = tick(L, .8), t3 = tick(L, .8);
     var CA = CS(sv, L, [
       { t: 'متوازی‌الاضلاع: قاعده × ارتفاع', i: 1, n: 'قاعده ضرب در ارتفاع', x: 380, y: 110, c: ORA, r: 1, z: 16 },
@@ -398,7 +398,7 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       var a1 = p(1, 'شکل اول', .8);
-      p1.set(a1, P1, a1); d12.set(a1, [105, 380], [225, 380], -16); ht1.set(p(1, 'خط‌چین کشیده شده', .8), 180, 240, 180, 360); d5.set(p(1, 'پنج است', .8), [180, 245], [180, 355], 18);
+      p1.set(a1, P1, a1); d12.set(a1, [105, 380], [225, 380], -16); ht1.set(p(1, 'خط‌چین کشیده شده', .8), [180, 240], [180, 360]); d5.set(p(1, 'پنج است', .8), [180, 245], [180, 355], 18);
       chipAt(e1, 190, 425, p(1, 'می‌شود شصت', .8)); pcoT(t1, 90, 425, p(1, 'می‌شود شصت', .95));
       var a2 = p(2, 'شکل دوم', .8);
       p2.set(a2, P2, a2); h2.set(p(2, 'بریده‌اند', .8), P2h, p(2, 'بریده‌اند', .9));
@@ -417,13 +417,13 @@ MATHFILM.anims(function (K) {
     var thk = think(sv, L), bs = K.burst(L, 16);
     /* مکعب ۴×۴×۴ */
     var cb = cubeE(L, 56, PAL.g);
-    var dm = [dim(L, '۴', GRN), dim(L, '۴', GRN), dim(L, '۴', GRN)];
-    var e1 = eqc(L, '۴ × ۴ × ۴ = ۶۴', GRN, 20);
+    var dm = [dim(sv, L, '۴', GRN), dim(sv, L, '۴', GRN), dim(sv, L, '۴', GRN)];
+    var e1 = eqc(L, L, '۴ × ۴ × ۴ = ۶۴', GRN, 20);
     /* جعبهٔ ۸×۴×؟: دستی با prj */
     var O = [560, 400], s = 24, pr = prj(O, s);
     var faces = [poly(L, PAL.p[0], 'rgba(177,151,252,.45)', 3.5), poly(L, PAL.p[1], 'rgba(229,219,255,.6)', 3.5), poly(L, PAL.p[2], 'rgba(151,117,250,.45)', 3.5)];
-    var dm8 = dim(L, '۸', INK), dm4 = dim(L, '۴', INK), qm = eqc(L, '؟', RED, 26);
-    var e2 = eqc(L, '۸ × ۴ = ۳۲', INK, 19), e3 = eqc(L, '۳۲ × ? = ۶۴', PUR, 20), e4 = eqc(L, '۳۲ × ۲ = ۶۴', GRN, 20);
+    var dm8 = dim(sv, L, '۸', INK), dm4 = dim(sv, L, '۴', INK), qm = eqc(L, L, '؟', RED, 26);
+    var e2 = eqc(L, L, '۸ × ۴ = ۳۲', INK, 19), e3 = eqc(L, L, '۳۲ × ? = ۶۴', PUR, 20), e4 = eqc(L, L, '۳۲ × ۲ = ۶۴', GRN, 20);
     var tk = tick(L, .9);
     var CA = CS(sv, L, [
       { t: 'حجم = طول × عرض × ارتفاع', i: 1, n: 'طول ضرب در عرض ضرب در ارتفاع', x: 380, y: 105, c: GRN, r: 1, z: 16 },
@@ -458,13 +458,13 @@ MATHFILM.anims(function (K) {
     var O = [170, 430], s = 26, pr = prj(O, s);
     /* جعبهٔ کامل ۷×۵×۴ */
     var Fb = [poly(L, PAL.pk[0], 'rgba(250,162,193,.45)', 3.5), poly(L, PAL.pk[1], 'rgba(255,222,235,.6)', 3.5), poly(L, PAL.pk[2], 'rgba(246,101,149,.45)', 3.5)];
-    var dmL = dim(L, '۷', INK), dmW = dim(L, '۵', INK), dmH = dim(L, '۴', INK);
-    var e0 = eqc(L, '۷ × ۵ × ۴ = ۱۴۰', PUR, 20);
+    var dmL = dim(sv, L, '۷', INK), dmW = dim(sv, L, '۵', INK), dmH = dim(sv, L, '۴', INK);
+    var e0 = eqc(L, L, '۷ × ۵ × ۴ = ۱۴۰', PUR, 20);
     /* برش مثلثی: کف ۲، ارتفاع ۳، عمق کامل ۵ */
     var cut = poly(L, '#fff', '#f3f8ff', 0);
     var tri = poly(L, ORA, 'rgba(247,103,7,.5)', 3.5);
-    var d2 = dim(L, '۲', ORA), d3 = dim(L, '۳', ORA), d5 = dim(L, 'عمق ۵', ORA);
-    var e1 = eqc(L, 'مساحت مثلث: ۲ × ۳ ÷ ۲ = ۳', ORA, 18), e2 = eqc(L, 'حجم برش: ۳ × ۵ = ۱۵', ORA, 19), e3 = eqc(L, '۱۴۰ − ۱۵ = ۱۲۵', GRN, 23);
+    var d2 = dim(sv, L, '۲', ORA), d3 = dim(sv, L, '۳', ORA), d5 = dim(sv, L, 'عمق ۵', ORA);
+    var e1 = eqc(L, L, 'مساحت مثلث: ۲ × ۳ ÷ ۲ = ۳', ORA, 18), e2 = eqc(L, L, 'حجم برش: ۳ × ۵ = ۱۵', ORA, 19), e3 = eqc(L, L, '۱۴۰ − ۱۵ = ۱۲۵', GRN, 23);
     var tk = tick(L, .9);
     var CA = CS(sv, L, [
       { t: 'نقشه: کامل منهاست برش', i: 1, n: 'تکه را از کامل کم', x: 620, y: 120, c: INK, r: 1 },
@@ -505,9 +505,9 @@ MATHFILM.anims(function (K) {
     /* دو قاب */
     var f1 = poly(L, INK, 'none', 3), f2 = poly(L, INK, 'none', 3);
     var Q1 = [[95, 160], [355, 160], [355, 400], [95, 400]], Q2 = [[415, 160], [675, 160], [675, 400], [415, 400]];
-    var t1 = pc(L, 'تصویر ۱', INK, '#fff', 15), t2 = pc(L, 'تصویر ۲', INK, '#fff', 15);
+    var t1 = pc(L, L, 'تصویر ۱', INK, '#fff', 15), t2 = pc(L, L, 'تصویر ۲', INK, '#fff', 15);
     /* بخش‌بندی با خط‌های نقطه‌چین */
-    var dv = [ln(L, '#868e96', 2.5, '6 6'), ln(L, '#868e96', 2.5, '6 6'), ln(L, '#868e96', 2.5, '6 6')];
+    var dv = [sgm(L, '#868e96', 2.5, '6 6'), sgm(L, '#868e96', 2.5, '6 6'), sgm(L, '#868e96', 2.5, '6 6')];
     /* شکل‌های باغ (جفت): [تصویر۱، تصویر۲] با تفاوت‌های کوچک */
     function cyl(cx0, cy0, w, h, col, off) {
       var c = g(L), top = S(c, 'ellipse', { rx: w / 2, ry: 9, fill: col[1], stroke: col[3], 'stroke-width': 2 }), body = S(c, 'path', { fill: col[0], stroke: col[3], 'stroke-width': 2, d: 'M' + (-w / 2) + ' 0 L' + (-w / 2) + ' ' + h + ' A' + (w / 2) + ' 9 0 0 0 ' + (w / 2) + ' ' + h + ' L' + (w / 2) + ' 0 Z' });
@@ -530,7 +530,7 @@ MATHFILM.anims(function (K) {
     shapes.push(triS(0, 62, 58, BC, -1), triS(0, 62, 58, BC, -1));        /* ۵: هرم */
     var rings = [0, 1, 2, 3, 4, 5].map(function () { var e = S(g(L), 'circle', { r: 24, fill: 'none', stroke: RED, 'stroke-width': 4 }); op(e, 0); return e; });
     var nums = [1, 2, 3, 4, 5, 6].map(function (i) { return nl(L, String(i), RED, 17); });
-    var cntE = nl(L, '۰', INK, 26), cntL = pc(L, 'تفاوت پیدا شده', INK, '#fff', 15);
+    var cntE = nl(L, '۰', INK, 26), cntL = pc(L, L, 'تفاوت پیدا شده', INK, '#fff', 15);
     var CA = CS(sv, L, [
       { t: 'بخش‌بخش بگرد: آسمان، درخت‌ها، دروازه', i: 1, n: 'بخش‌های کوچک تقسیم می‌کنیم', x: 385, y: 105, c: INK, r: 1, z: 15 },
       { t: 'درخت‌ها و دروازه یکی‌یکی', i: 2, n: 'درخت‌های دو تصویر', x: 385, y: 440, c: GRN, r: 1, z: 15 },
@@ -545,7 +545,7 @@ MATHFILM.anims(function (K) {
       var a0 = p(0, 'حداقل ده اختلاف', .8);
       f1.set(a0, Q1, 0); f2.set(a0, Q2, 0); chipAt(t1, 225, 130, a0); chipAt(t2, 545, 130, a0);
       var a1 = p(1, 'بخش‌های کوچک', .7);
-      dv[0].set(a1, 225, 160, 225, 400); dv[1].set(a1, 545, 160, 545, 400); dv[2].set(a1, 95, 300, 355, 300);
+      dv[0].set(a1, [225, 160], [225, 400]); dv[1].set(a1, [545, 160], [545, 400]); dv[2].set(a1, [95, 300], [355, 300]);
       /* شکل‌ها: با تفاوت‌ها */
       var aS = p(3, 'شکل‌های هندسیِ درون باغ', .8);
       for (var k = 0; k < 12; k += 2) { shapes[k].set(aS, PZ[k][0], PZ[k][1], PZ[k][2]); shapes[k + 1].set(aS, PZ[k + 1][0], PZ[k + 1][1], PZ[k + 1][2]); }
@@ -577,12 +577,12 @@ MATHFILM.anims(function (K) {
       op(c, 0); return c;
     }
     var shp = [face(0, PAL.g, 'cube'), face(0, PAL.o, 'cyl'), face(0, PAL.b, 'pyr'), face(0, PAL.y, 'ball')];
-    var shpL = [pc(L, 'مکعب: ۶ صورت مربع', GRN, '#ebfbee', 15), pc(L, 'استوانه: ۲ دایره + خمیده', ORA, '#fff4e6', 15), pc(L, 'هرم: قاعده + نوک', BLUE, '#e7f5ff', 15), pc(L, 'گوی: کاملاً گرد', GOLD, '#fff9db', 15)];
+    var shpL = [pc(L, L, 'مکعب: ۶ صورت مربع', GRN, '#ebfbee', 15), pc(L, L, 'استوانه: ۲ دایره + خمیده', ORA, '#fff4e6', 15), pc(L, L, 'هرم: قاعده + نوک', BLUE, '#e7f5ff', 15), pc(L, L, 'گوی: کاملاً گرد', GOLD, '#fff9db', 15)];
     /* بنزین */
-    var bz = nl(L, '۰', RED, 30), bzL = pc(L, 'لیتر بنزین در روز', INK, '#fff', 15);
+    var bz = nl(L, '۰', RED, 30), bzL = pc(L, L, 'لیتر بنزین در روز', INK, '#fff', 15);
     var cars = [], i; for (i = 0; i < 8; i++) { var c = g(L); S(c, 'rect', { x: -26, y: -12, width: 52, height: 24, rx: 6, fill: PAL.b[0], stroke: PAL.b[3], 'stroke-width': 2 }); S(c, 'circle', { cx: -14, cy: 14, r: 5, fill: INK }); S(c, 'circle', { cx: 14, cy: 14, r: 5, fill: INK }); op(c, 0); cars.push(c); }
-    var pg = eqc(L, 'صف: ۷۰۰۰ کیلومتر ≈ ۸ برابر تهران–مشهد', PUR, 16);
-    var eq = eqc(L, '۲٬۴۰۰٬۰۰۰ ÷ ۴۰٬۰۰۰ = ۶۰', GRN, 21), tk = tick(L, .9);
+    var pg = eqc(L, L, 'صف: ۷۰۰۰ کیلومتر ≈ ۸ برابر تهران–مشهد', PUR, 16);
+    var eq = eqc(L, L, '۲٬۴۰۰٬۰۰۰ ÷ ۴۰٬۰۰۰ = ۶۰', GRN, 21), tk = tick(L, .9);
     var CA = CS(sv, L, [
       { t: 'لمس کن: صورت‌ها، لبه‌ها، گوشه‌ها', i: 2, n: 'لمس و شمردن', x: 620, y: 120, c: INK, r: 1, z: 15 },
       { t: 'شش صورت مربع ← مکعب', i: 3, n: 'مکعب است', x: 620, y: 160, c: GRN, r: 1 },
