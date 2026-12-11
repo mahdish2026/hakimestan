@@ -29,6 +29,7 @@
     { id: 'math-film-morur5', title: 'فیلم حل تمرین ریاضی: مرور فصل ۵ (صفحه‌های ۱۵۳ تا ۱۵۵)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-morur5.html', keys: ['hakim.mathfilm.v1'], film: 'morur5' },
     { id: 'math-film-lozi', title: 'فیلم حل تمرین ریاضی: مساحت لوزی و ذوزنقه (صفحه‌های ۱۵۸ تا ۱۶۴)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-lozi.html', keys: ['hakim.mathfilm.v1'], film: 'lozi' },
     { id: 'math-film-mohit', title: 'فیلم حل تمرین ریاضی: محیط دایره (صفحه‌های ۱۶۵ تا ۱۶۹)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-mohit.html', keys: ['hakim.mathfilm.v1'], film: 'mohit' },
+    { id: 'math-film-hajm', title: 'فیلم حل تمرین ریاضی: حجم (صفحه‌های ۱۷۰ تا ۱۷۶)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-hajm.html', keys: ['hakim.mathfilm.v1'], film: 'hajm' },
     { id: 'riazi5-p86', title: 'برنامهٔ ریاضی: نسبت‌های مساوی (صفحه‌های ۸۶ و ۸۷)', cat: 'ریاضی پنجم', icon: '➗', href: 'games/riazi5-p86.html', keys: ['hakim.riazi5.v1'], program: 86 },
     { id: 'riazi5-p88', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۸۸ تا ۹۰)', cat: 'ریاضی پنجم', icon: '🥛', href: 'games/riazi5-p88.html', keys: ['hakim.riazi5.v1'], program: 88 },
     { id: 'riazi5-p90', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۹۰ تا ۹۲)', cat: 'ریاضی پنجم', icon: '🧩', href: 'games/riazi5-p90.html', keys: ['hakim.riazi5.v1'], program: 90 },
