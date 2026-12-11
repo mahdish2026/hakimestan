@@ -484,13 +484,7 @@ body[data-theme] .page-hero .cinema-copy h1 { background:none; color:#fff7e6; -w
 .video-card { counter-increment:frame; backdrop-filter:none; -webkit-backdrop-filter:none; }
 .card-thumb::after { content:counter(frame,decimal-leading-zero); position:absolute; left:10px; top:10px; direction:ltr; font:700 .75rem/1 monospace; letter-spacing:.08em; padding:5px 7px; border:1px solid #ffffff65; border-radius:4px; color:#fff; background:#122b34e6; pointer-events:none; }
 .card-title { margin:0; }
-/* Unpublished science films read as a compact programme, not empty players. */
-/* فیلم‌های درون درس (مدرسهٔ علوم) */
 .sec-note { margin: -.4rem 0 1rem; color: var(--muted); font-size: .88rem; line-height: 1.9; }
-.in-lesson .card-thumb { display: block; }
-.in-lesson .card-thumb img { opacity: 1; }
-.in-lesson .lesson-dur { position: absolute; bottom: 8px; left: 8px; background: rgba(3,8,18,.72); color: #fff; font-size: .72rem; font-weight: 700; padding: .15rem .55rem; border-radius: 999px; }
-.in-lesson a.btn-play { text-decoration: none; display: inline-block; }
 .video-card.upcoming { flex-direction:row; align-items:stretch; }
 .upcoming .card-thumb { width:65px; aspect-ratio:auto; cursor:default; background:#24585b; }
 .upcoming .card-thumb::after { left:50%; transform:translateX(-50%); }
@@ -561,7 +555,7 @@ html.hk-reduce-motion .cinema-toggle, html.hk-reduce-motion .cinema-grain { disp
 @media print { .cinema-grain, .cinema-toggle { display:none; } .projector .beam { mix-blend-mode:normal; } }
 </style>
 <!-- hakim-meta:start -->
-<meta name="description" content="فیلم‌های آموزشی حکیمستان — ویدیوهای درس و کارگاه، به‌همراه فیلم‌های ۱۲ درس مدرسهٔ علوم، برای معلمان و دانش‌آموزان با پخش روان روی موبایل.">
+<meta name="description" content="فیلم‌های آموزشی حکیمستان — ویدیوهای معرفی بازی‌ها و ابزارها برای معلمان و دانش‌آموزان با پخش روان روی موبایل.">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="manifest" href="manifest.json">
 <link rel="canonical" href="https://hakimistan.ir/videos.html">
@@ -569,7 +563,7 @@ html.hk-reduce-motion .cinema-toggle, html.hk-reduce-motion .cinema-grain { disp
 <meta property="og:site_name" content="حکیمستان">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="فیلم‌های حکیمستان">
-<meta property="og:description" content="فیلم‌های آموزشی حکیمستان — ویدیوهای درس و کارگاه، به‌همراه فیلم‌های ۱۲ درس مدرسهٔ علوم، برای معلمان و دانش‌آموزان با پخش روان روی موبایل.">
+<meta property="og:description" content="فیلم‌های آموزشی حکیمستان — ویدیوهای معرفی بازی‌ها و ابزارها برای معلمان و دانش‌آموزان با پخش روان روی موبایل.">
 <meta property="og:url" content="https://hakimistan.ir/videos.html">
 <meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -577,7 +571,7 @@ html.hk-reduce-motion .cinema-toggle, html.hk-reduce-motion .cinema-grain { disp
 <meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="فیلم‌های حکیمستان">
-<meta name="twitter:description" content="فیلم‌های آموزشی حکیمستان — ویدیوهای درس و کارگاه، به‌همراه فیلم‌های ۱۲ درس مدرسهٔ علوم، برای معلمان و دانش‌آموزان با پخش روان روی موبایل.">
+<meta name="twitter:description" content="فیلم‌های آموزشی حکیمستان — ویدیوهای معرفی بازی‌ها و ابزارها برای معلمان و دانش‌آموزان با پخش روان روی موبایل.">
 <meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <!-- hakim-meta:end -->
 <link rel="stylesheet" href="css/folio.css">
@@ -662,7 +656,7 @@ html.hk-reduce-motion .cinema-toggle, html.hk-reduce-motion .cinema-grain { disp
       <button type="button" class="cinema-toggle" id="cinemaToggle" aria-pressed="false" aria-label="توقف انیمیشن سرتیتر" title="توقف انیمیشن"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-pause" d="M8 6v12M16 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
       <div class="cinema-copy"><p class="hk-folio">فیلم‌خانه · راهنمای دیداری</p>
         <h1 id="hero-title" class="cinema-title">فیلم‌های حکیمستان</h1>
-        <p>پیش از ورود به بازی یا ابزار، چند دقیقه آن را در عمل ببین؛ فیلم دوازده درس مدرسهٔ علوم هم این‌جاست.</p>
+        <p>پیش از ورود به بازی یا ابزار، چند دقیقه آن را در عمل ببین.</p>
       </div>
       <svg class="projector" viewBox="0 0 330 210" fill="none" aria-hidden="true" focusable="false">
         <defs>
@@ -709,8 +703,6 @@ html.hk-reduce-motion .cinema-toggle, html.hk-reduce-motion .cinema-grain { disp
     <nav class="quicknav" aria-label="ناوبری صفحه">
       <a href="#sec-games">بازی‌ها</a>
       <a href="#sec-tools">ابزارها</a>
-      <a href="#sec-concepts">علوم پنجم</a>
-      <a href="#sec-motaleat">مطالعات پنجم</a>
     </nav>
 
     <!-- ================= محتوا (ساخت با جاوااسکریپت) ================= -->
@@ -777,7 +769,7 @@ html.hk-reduce-motion .cinema-toggle, html.hk-reduce-motion .cinema-grain { disp
             <small>دیار حکیم · سرزمین یادگیری</small>
           </span>
         </div>
-        <p class="footer-note">معرفی بازی‌ها و ابزارها با ویدیو و فیلم دوازده درس مدرسهٔ علوم — پخش روان روی موبایل، بدون نیاز به نصب.</p>
+        <p class="footer-note">معرفی بازی‌ها و ابزارها با ویدیو — پخش روان روی موبایل، بدون نیاز به نصب.</p>
       </div>
 
       <nav class="footer-links" aria-label="پیوندهای پانوشت">
@@ -836,73 +828,6 @@ const SECTIONS = [
       { id:'hqf-converter', title:'مبدل سؤال',        desc:'تبدیل خروجی آزمون‌ساز به فرمت استاندارد بازی‌ها', link:'hqf-converter.html',    linkLabel:'برو به ابزار' },
       { id:'payamresan',    title:'پیام‌رسان',         desc:'ارتباط امن کلاسی بین معلم و دانش‌آموزان',         link:'payamresan.html',       linkLabel:'برو به ابزار' },
       { id:'teacher-panel', title:'پنل معلم',          desc:'مدیریت سؤال‌های بازی‌ها، نتایج و تحلیل بازدید',   link:'panels/teacher.html',   linkLabel:'برو به ابزار' }
-    ]
-  },
-  {
-    id: 'sec-concepts',
-    inLesson: true, // فیلم هر درس درون برنامهٔ همان درس در مدرسهٔ علوم پخش می‌شود (همراه بازی‌ها، پاسخ‌ها و آزمون)
-    title: 'فیلم‌های درس‌های مدرسهٔ علوم',
-    icon: '🔬',
-    note: 'هر فیلم با صدای حکیم صحنه به صحنه پخش می‌شود و سر پرسش‌ها مکث می‌کند تا فکر کنی؛ بعد از فیلم، آزمایشگاه‌های تعاملی، پاسخ پرسش‌های کتاب و آزمون پایانی منتظرت است.',
-    more: { href: 'oloom.html', label: 'ورود به مدرسهٔ علوم' },
-    videos: [
-      { id:'oloom5-d01', title:'درس ۱: زنگ علوم', desc:'فرفره‌های کاغذی، پیش‌بینی و طراحی یک آزمایش منصفانه', link:'games/oloom5-d01.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d01/img/cover.jpg', mins:8 },
-      { id:'oloom5-d02', title:'درس ۲: مادّه تغییر می‌کند', desc:'تغییر فیزیکی و شیمیایی، تغییرهای سریع و کند و دخالت انسان', link:'games/oloom5-d02.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d02/img/cover.jpg', mins:11 },
-      { id:'oloom5-d03', title:'درس ۳: رنگین کمان', desc:'تجزیهٔ نور با آب و منشور، ذرّه‌بین، کانون و کاربرد عدسی‌ها', link:'games/oloom5-d03.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d03/img/cover.jpg', mins:11 },
-      { id:'oloom5-d04', title:'درس ۴: برگی از تاریخ زمین', desc:'ردّ پای جانوران، لایه‌های رسوبی و چگونگی ساخته شدن فسیل', link:'games/oloom5-d04.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d04/img/cover.jpg', mins:14 },
-      { id:'oloom5-d05', title:'درس ۵: حرکت بدن', desc:'ماهیچه‌ها، اسکلت، مفصل، ستون مهره‌ها و فرمان مغز', link:'games/oloom5-d05.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d05/img/cover.jpg', mins:16 },
-      { id:'oloom5-d06', title:'درس ۶: چه خبر؟ (۱)', desc:'چشم و دیدن، نزدیک‌بینی و دوربینی، گوش و سفر صدا تا مغز', link:'games/oloom5-d06.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d06/img/cover.jpg', mins:14 },
-      { id:'oloom5-d07', title:'درس ۷: چه خبر؟ (۲)', desc:'چشایی، بویایی، پوست و گیرنده‌های لمسی و خطّ بریل', link:'games/oloom5-d07.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d07/img/cover.jpg', mins:13 },
-      { id:'oloom5-d08', title:'درس ۸: کارها آسان می‌شود (۱)', desc:'الاکلنگ، اهرم و تکیه‌گاه، تعادل و سه گروه اهرم', link:'games/oloom5-d08.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d08/img/cover.jpg', mins:12 },
-      { id:'oloom5-d09', title:'درس ۹: کارها آسان می‌شود (۲)', desc:'سطح شیب‌دار، گوه، پیچ، قرقره و چرخ و محور', link:'games/oloom5-d09.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d09/img/cover.jpg', mins:11 },
-      { id:'oloom5-d10', title:'درس ۱۰: خاک با ارزش', desc:'تشکیل خاک، گیاخاک، نفوذ آب و راه‌های جلوگیری از فرسایش', link:'games/oloom5-d10.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d10/img/cover.jpg', mins:12 },
-      { id:'oloom5-d11', title:'درس ۱۱: بکارید و بخورید', desc:'نیازهای گیاه به آب، خاک، هوا و نور با آزمایش منصفانه', link:'games/oloom5-d11.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d11/img/cover.jpg', mins:10 },
-      { id:'oloom5-d12', title:'درس ۱۲: از ریشه تا برگ', desc:'تار کشنده، آوند و رگبرگ، روزنه و سفر قطره در گیاه', link:'games/oloom5-d12.html', linkLabel:'تماشای فیلم در درس', thumb:'games/oloom5/d12/img/cover.jpg', mins:8 }
-    ]
-  },
-  {
-    id: 'sec-motaleat', inLesson: true,
-    title: 'فیلم‌های درس مطالعات پنجم', icon: '🧭',
-    note: 'آموزش و حل فعالیت‌های کتاب، به ترتیب و با مکث برای فکر کردن.',
-    more: { href: 'motaleat.html#films', label: 'مدرسهٔ مطالعات' },
-    videos: [ { id:'motaleat-film-ertebat', title:'درس ۱: من با دیگران ارتباط برقرار می‌کنم', desc:'پرسش‌ها و فعالیت‌های صفحه‌های ۲ تا ۶، کاربرگه و فعالیت پایانی', link:'games/motaleat-film-ertebat.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/ertebat/art/classroom.jpg', mins:15 }, { id:'motaleat-film-ehsasat', title:'درس ۲: احساسات ما', desc:'پرسش‌ها و فعالیت‌های صفحه‌های ۷ تا ۱۱، کاربرگه و فعالیت پایانی', link:'games/motaleat-film-ehsasat.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/ehsasat/art/joy.jpg', mins:18 }, { id:'motaleat-film-hamdeli', title:'درس ۳: همدلی با دیگران', desc:'فعالیت‌های صفحه‌های ۱۲ تا ۱۵ با تصویر کتاب و روایت', link:'games/motaleat-film-hamdeli.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/hamdeli/img/q01.jpg', mins:5 }, { id:'motaleat-film-goruh', title:'درس ۴: من عضو گروه هستم', desc:'فعالیت‌های صفحه‌های ۱۶ تا ۱۹ و به کار ببندیم', link:'games/motaleat-film-goruh.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/goruh/img/q01.jpg', mins:11 } ]
-  },
-  {
-    id: 'sec-math-films',
-    inLesson: true, // فیلم حل تمرین در صفحهٔ خودش پخش می‌شود (تخته، شکل‌ها و مکث «فکر کن» هم‌زمان با صدا)
-    title: 'فیلم‌های حل تمرین ریاضی پنجم',
-    icon: '🧮',
-    note: 'همهٔ پرسش‌های کتاب، به ترتیب کتاب و قدم‌به‌قدم روی تخته حل می‌شوند؛ سر هر پرسش فیلم می‌ایستد تا اول خودت فکر کنی و جوابت را بنویسی.',
-    more: { href: 'math-learning.html', label: 'ورود به مدرسهٔ ریاضی' },
-    videos: [
-      { id:'riazi5-p86', title:'نسبت‌های مساوی (صفحه‌های ۸۶ و ۸۷)', desc:'برنامهٔ تمرین: ساختن نسبت‌های مساوی، ساده کردن و مقایسهٔ نسبت‌ها و پیدا کردن جای خالی؛ با بازی، پاسخ‌ها و آزمون', link:'games/riazi5-p86.html', linkLabel:'تماشای فیلم در برنامه', thumb:'games/riazi5/d86/img/p86.jpg', mins:13 },
-      { id:'riazi5-p88', title:'تناسب (صفحه‌های ۸۸ تا ۹۰)', desc:'برنامهٔ تمرین: تناسب و جدول تناسب کلسیم و شیر، ضلع و محیط مربّع و الگوی شکل‌ها؛ با بازی، پاسخ‌ها و آزمون', link:'games/riazi5-p88.html', linkLabel:'تماشای فیلم در برنامه', thumb:'games/riazi5/d88/img/page88.jpg', mins:12 },
-      { id:'riazi5-p90', title:'تناسب (صفحه‌های ۹۰ تا ۹۲)', desc:'برنامهٔ تمرین: پیدا کردن عدد نامعلوم در تناسب و مسئله‌های مجموع و اختلاف؛ با بازی، پاسخ‌ها و آزمون', link:'games/riazi5-p90.html', linkLabel:'تماشای فیلم در برنامه', thumb:'games/riazi5/d90/img/p90.jpg', mins:15 },
-      { id:'math-film-darsad', title:'درس درصد (صفحه‌های ۹۳ تا ۹۷)', desc:'۲۰ پرسش کتاب: مفهوم درصد، درصد گرفتن، تخفیف و پیدا کردن کل از روی درصد', link:'games/math-film-darsad.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/darsad/img/q04.jpg', mins:17 },
-      { id:'math-film-morur3', title:'مرور فصل ۳ (صفحه‌های ۹۸ تا ۱۰۱)', desc:'۲۰ پرسش مرور فصل: نسبت، نسبت‌های مساوی، تناسب، درصد و معمای گندم دیم', link:'games/math-film-morur3.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/morur3/img/q07.jpg', mins:18 },
-      { id:'math-film-taqaron', title:'تقارن محوری (صفحه‌های ۱۰۳ تا ۱۰۹)', desc:'۲۴ پرسش کتاب: خط تقارن، قرینهٔ نقطه و شکل روی شطرنجی و با گونیا و خط‌کش، شمردن خط‌های تقارن و مساحت با تقارن', link:'games/math-film-taqaron.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/taqaron/img/q08.jpg', mins:22 },
-      { id:'math-film-markazi', title:'تقارن مرکزی (صفحه‌های ۱۱۰ تا ۱۱۲)', desc:'۱۲ پرسش کتاب: نیم دور چرخاندن شکل حول نقطه، قرینه نسبت به نقطه روی شطرنجی، رنگ‌آمیزی با مرکز تقارن و مقایسهٔ تقارن محوری و مرکزی', link:'games/math-film-markazi.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/markazi/img/q04.jpg', mins:15 },
-      { id:'math-film-zavieh', title:'زاویه و نیمساز (صفحه‌های ۱۱۳ تا ۱۱۷)', desc:'۱۵ پرسش کتاب: مجموع زاویه‌های مثلث، پیدا کردن زاویهٔ مجهول، رسم نیمساز با نقاله و نیمساز و خط تقارن مثلث', link:'games/math-film-zavieh.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/zavieh/img/q04.jpg', mins:23 },
-      { id:'math-film-chandzeli', title:'چندضلعی‌ها و مجموع زاویه‌های آنها (صفحه‌های ۱۱۸ تا ۱۲۳)', desc:'۱۸ پرسش کتاب: ویژگی‌های چهارضلعی‌ها، مجموع زاویه‌های چهارضلعی، قطرهای متوازی‌الاضلاع، مستطیل، لوزی و مربع و رسم چهارضلعی با قطرها', link:'games/math-film-chandzeli.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/chandzeli/img/a01.jpg', mins:23 },
-      { id:'math-film-morur4', title:'مرور فصل ۴ (صفحه‌های ۱۲۴ تا ۱۲۸)', desc:'۱۶ پرسش مرور فصل: خط تقارن، نیمساز، مجموع زاویه‌های مثلث و چهارضلعی، معمای چوب‌کبریت‌ها و مرکز تقارن', link:'games/math-film-morur4.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/morur4/img/a01.jpg', mins:18 },
-      { id:'math-film-ashari', title:'عددهای اعشاری (صفحه‌های ۱۳۰ تا ۱۳۸)', desc:'۲۰ پرسش آغاز فصل ۵: دهم، صدم و هزارم روی نوار، خط‌کش، مربع و محور، جدول ارزش مکانی، گسترده، الگوها و مقایسهٔ عددهای اعشاری', link:'games/math-film-ashari.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/ashari/img/a01.jpg', mins:27 },
-      { id:'math-film-jamashari', title:'جمع عددهای اعشاری (صفحه‌های ۱۳۹ تا ۱۴۲)', desc:'۱۴ پرسش کتاب: جمع روی محور، جمع مرحله‌به‌مرحله در جدول ارزش مکانی، جمع ستونی، حاصل تقریبی و دقیق، هرم‌ها، کارت‌ها، محیط و ترازو', link:'games/math-film-jamashari.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/jamashari/img/a04.jpg', mins:31 },
-      { id:'math-film-tafriq', title:'تفریق عددهای اعشاری (صفحه‌های ۱۴۳ تا ۱۴۶)', desc:'۱۵ پرسش کتاب: جهش‌های رو به عقب روی محور، تفریق مرحله‌به‌مرحله، هزارم‌ها با مهره‌های شمردنی و قرض گرفتن، جدول‌ها، تفریق‌های اشتباه، جاهای خالی، ماشین‌ها، هرم‌ها و مسابقهٔ شنا', link:'games/math-film-tafriq.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/tafriq/img/q03.jpg', mins:28 },
-      { id:'math-film-zarbashari', title:'ضرب عددهای اعشاری (صفحه‌های ۱۴۷ تا ۱۵۲)', desc:'۱۶ پرسش کتاب: ضرب روی محور و جدول صدتایی، ضرب با کسر و شمردن رقم‌های اعشاری، جای ممیز، ضرب در ۱۰ و ۱۰۰ و ۱۰۰۰، حاصل تقریبی، مساحت، خرید میوه، ماشین‌های ضرب و بطری آب', link:'games/math-film-zarbashari.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/zarbashari/img/q02.jpg', mins:21 },
-      { id:'math-film-morur5', title:'مرور فصل ۵ (صفحه‌های ۱۵۳ تا ۱۵۵)', desc:'۱۶ پرسش مرور فصل: صفرهای آخر، جمع و تفریق و ضرب اعشاری، محورهای ذره‌بینی، شکل گسترده، مرتب کردن، حاصل تقریبی و دقیق، چند برابر و معمای کارت‌ها', link:'games/math-film-morur5.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/morur5/img/q01.jpg', mins:24 },
-      { id:'math-film-lozi', title:'مساحت لوزی و ذوزنقه (صفحه‌های ۱۵۸ تا ۱۶۴)', desc:'۱۶ پرسش کتاب: قطرهای لوزی، روش پرنیان و پرستو، بریدن و چیدن دو لوزی، دستور مساحت لوزی، دو ذوزنقه و متوازی‌الاضلاع، دستور مساحت ذوزنقه، شکل‌های ترکیبی، کاشی‌کاری، دیوار استخر و نوار لوزی‌ها', link:'games/math-film-lozi.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/lozi/img/f05.jpg', mins:24 },
-      { id:'math-film-mohit', title:'محیط دایره (صفحه‌های ۱۶۵ تا ۱۶۹)', desc:'۱۸ پرسش کتاب: شعاع و قطر با پرگار، متر نواری دور دایره، عدد پی و غلتاندن دایره، اشیای گرد، چرخ دوچرخه، عقربهٔ ساعت، نیم‌دایره و حلزون، رومیزی، شکل‌های ترکیبی و جدول‌بندی میدان', link:'games/math-film-mohit.html', linkLabel:'تماشای فیلم', thumb:'games/math-film/mohit/img/f01.jpg', mins:31 }
-    ]
-  },
-  {
-    id: 'sec-farsi-films',
-    inLesson: true, // فیلم حل تمرین در صفحهٔ خودش پخش می‌شود (تخته، تصویر کتاب و مکث «فکر کن» هم‌زمان با صدا)
-    title: 'فیلم‌های حل تمرین فارسی پنجم',
-    icon: '📖',
-    note: 'متن درس و همهٔ پرسش‌های کتاب، به ترتیب کتاب، روی تخته خوانده و حل می‌شوند؛ سر هر پرسش فیلم می‌ایستد تا اول خودت فکر کنی و جوابت را در دفترت بنویسی.',
-    more: { href: 'farsi.html', label: 'ورود به مدرسهٔ فارسی' },
-    videos: [
-      { id:'farsi-film-d01', title:'درس اول: تماشاخانه (صفحه‌های ۸ تا ۱۷)', desc:'ستایش، هفت بند درس، نوشتهٔ «آفریده‌های ساکت خدا»، درست و نادرست، درک مطلب، واژه‌آموزی، تصویرخوانی، بخوان و حفظ کن و خوانش و فهم — با مکث سر هر پرسش کتاب', link:'games/farsi-film-d01.html', linkLabel:'تماشای فیلم', thumb:'games/farsi-film/d01/img/q02.jpg', mins:22 }
     ]
   }
 ];
@@ -972,56 +897,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 
 /* ── BUILD CARD ───────────────────────────────────────────── */
 const videoStatus = {};   // id → 'ready' | 'soon'
-
-/* کارت فیلمِ درون درس: فایل mp4 جدا ندارد؛ با جلد کتاب و پیوند به برنامهٔ درس */
-function buildLessonCard(video) {
-  const card = document.createElement('article');
-  card.className = 'video-card in-lesson reveal';
-  const thumb = document.createElement('a');
-  thumb.className = 'card-thumb has-image';
-  thumb.href = video.link;
-  thumb.tabIndex = -1;
-  thumb.setAttribute('aria-hidden', 'true');
-  const img = document.createElement('img');
-  img.alt = '';
-  img.loading = 'lazy';
-  img.decoding = 'async';
-  img.onload = () => img.classList.add('loaded');
-  img.src = video.thumb;
-  thumb.appendChild(img);
-  const play = document.createElement('div');
-  play.className = 'play-overlay visible';
-  play.innerHTML = '<div class="play-circle">▶</div>';
-  thumb.appendChild(play);
-  if (video.mins) {
-    const dur = document.createElement('span');
-    dur.className = 'lesson-dur';
-    dur.textContent = '⏱ حدود ' + video.mins.toLocaleString('fa-IR') + ' دقیقه';
-    thumb.appendChild(dur);
-  }
-  card.appendChild(thumb);
-  const body = document.createElement('div');
-  body.className = 'card-body';
-  const title = document.createElement('h3');
-  title.className = 'card-title';
-  title.textContent = video.title;
-  const desc = document.createElement('div');
-  desc.className = 'card-desc';
-  desc.textContent = video.desc;
-  const actions = document.createElement('div');
-  actions.className = 'card-actions';
-  const go = document.createElement('a');
-  go.className = 'btn-play';
-  go.href = video.link;
-  go.textContent = '▶ ' + video.linkLabel;
-  go.setAttribute('aria-label', video.linkLabel + ': ' + video.title);
-  actions.appendChild(go);
-  body.appendChild(title);
-  body.appendChild(desc);
-  body.appendChild(actions);
-  card.appendChild(body);
-  return card;
-}
 
 function buildCard(video, upcoming) {
   const card = document.createElement('article');
@@ -1225,7 +1100,7 @@ function renderSections() {
 
     const grid = document.createElement('div');
     grid.className = 'video-grid';
-    sec.videos.forEach(v => grid.appendChild(sec.inLesson ? buildLessonCard(v) : buildCard(v, v.upcoming ?? sec.upcoming)));
+    sec.videos.forEach(v => grid.appendChild(buildCard(v, v.upcoming ?? sec.upcoming)));
     section.appendChild(grid);
 
     main.appendChild(section);

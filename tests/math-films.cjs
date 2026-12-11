@@ -65,9 +65,9 @@ for (const id of ids) {
   assert.ok(masir.includes(`href: '${page}' }`), `${id}: linked from the learning calendar (MONTHS)`);
   const questions = L.scenes.filter((s) => !s.card).length;
   assert.match(learning, new RegExp(`<a href="${esc(page)}" class="film-card" data-film="${id}" data-total="${questions}"`), `${id}: film card in math-learning.html with data-total=${questions}`);
-  assert.ok(videos.includes(`id:'${gid}'`) && videos.includes(`link:'${page}'`), `${id}: listed in videos.html`);
+  assert.ok(!videos.includes(`id:'${gid}'`) && !videos.includes(page), `${id}: NOT in videos.html (the films page is only for real video files, not programs)`);
   assert.ok(judges.includes(`<a href="${page}">`), `${id}: linked from judges.html`);
   assert.ok(readme.includes(`| \`${gid}.html\` |`), `${id}: README.md line`);
   assert.ok(agents.includes(`\`${id}\``), `${id}: listed among existing films in AGENTS.md`);
 }
-console.log(`PASS: ${ids.length} math films (${ids.join(', ')}) fully wired: page/player, data, narration, crops, offline audio, sw, sitemap, teacher panel, passport, calendar, school page, videos, judges, README.`);
+console.log(`PASS: ${ids.length} math films (${ids.join(', ')}) fully wired: page/player, data, narration, crops, offline audio, sw, sitemap, teacher panel, passport, calendar, school page, judges, README (and kept out of videos.html).`);

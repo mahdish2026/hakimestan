@@ -77,7 +77,7 @@ for (const id of ids) {
   const questions = L.scenes.filter((s) => !s.card).length;
   assert.match(farsi, new RegExp(`<a href="${esc(page)}" class="game-card[^"]*"[^>]*data-film="${id}" data-total="${questions}"`), `${id}: film card in farsi.html with data-total=${questions}`);
   assert.ok(farsi.includes(`data-book="farsiFilm"`), `${id}: farsi.html reads the film progress (data-book="farsiFilm")`);
-  assert.ok(videos.includes(`id:'${gid}'`) && videos.includes(`link:'${page}'`), `${id}: listed in videos.html`);
+  assert.ok(!videos.includes(`id:'${gid}'`) && !videos.includes(page), `${id}: NOT in videos.html (the films page is only for real video files, not programs)`);
   assert.ok(judges.includes(`<a href="${page}">`), `${id}: linked from judges.html`);
   assert.ok(readme.includes(`| \`${gid}.html\` |`), `${id}: README.md line`);
   assert.ok(agents.includes(`\`${id}\``), `${id}: listed among existing films in AGENTS.md`);
@@ -96,7 +96,7 @@ for (const id of ids) {
   assert.ok(exists('games/farsi-film/engine.css'), 'the Persian engine skin exists');
   assert.ok(eng.includes("'hakim.farsifilm.v1'"), 'the Persian engine saves under hakim.farsifilm.v1');
   assert.ok(!eng.includes('hakim.mathfilm.v1'), 'the Persian engine never touches the math film key');
-  assert.ok(videos.includes("id: 'sec-farsi-films'"), 'videos.html has a dedicated Persian films section');
+  assert.ok(!videos.includes('sec-farsi-films'), 'videos.html has no Persian films section (programs are not video files)');
   assert.ok(agents.includes('tools/farsi-film/build.py') && agents.includes('tests/farsi-film.cjs'), 'AGENTS.md documents the build tool and the test');
 }
-console.log(`PASS: ${ids.length} persian films (${ids.join(', ')}) fully wired: page/player, data, narration, crops, offline audio, sw, sitemap, teacher panel, passport, calendar, school page, videos, judges, README.`);
+console.log(`PASS: ${ids.length} persian films (${ids.join(', ')}) fully wired: page/player, data, narration, crops, offline audio, sw, sitemap, teacher panel, passport, calendar, school page, judges, README (and kept out of videos.html).`);

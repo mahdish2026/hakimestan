@@ -28,7 +28,8 @@ for (const file of fs.readdirSync(path.join(root,'tools/motaleat-film')).filter(
   for(const x of [`'${gid}':'`,`<option value="${gid}">`,`'${page}':'`])assert.ok(teacher.includes(x),x);
   for(const f of ['js/hakim-family.js','masir-yadgiri.html'])for(const x of [gid,`film: '${id}'`,"'hakim.mathfilm.v1'"])assert.ok(read(f).includes(x),f+' '+x);
   assert.ok(read('masir-yadgiri.html').includes(`href: '${page}' }`));
-  for(const f of ['motaleat.html','videos.html','judges.html','README.md'])assert.ok(read(f).includes(page),f);
+  for(const f of ['motaleat.html','judges.html','README.md'])assert.ok(read(f).includes(page),f);
+  assert.ok(!read('videos.html').includes(page)&&!read('videos.html').includes('sec-motaleat'),'videos.html is only for real video files, not lesson programs');
   assert.ok(read('motaleat.html').includes(`data-film="${id}" data-total="${total}"`));assert.ok(read('AGENTS.md').includes(`\`${id}\``));
 }
 console.log('PASS: social lesson film source, player, questions, narration, crops and all site wiring');

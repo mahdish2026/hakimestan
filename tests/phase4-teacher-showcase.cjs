@@ -180,7 +180,7 @@ for (const bookRel of stripBooks) {
   assert.equal(buf.toString('ascii'), '%PDF-', `${bookRel}: invalid PDF header`);
 }
 
-// Mount videos.html in JSDOM and verify all 16 published MP4s + posters + links + 12 Science School lesson films
+// Mount videos.html in JSDOM and verify all 16 published MP4s + posters + links (and no lesson programs)
 {
   const dom = new JSDOM(videosHtml.replace(/<script\s+src="[^"]+"[^>]*><\/script>/gi, ''), {
     url: 'https://hakimistan.ir/videos.html',
@@ -197,19 +197,12 @@ for (const bookRel of stripBooks) {
   const doc = dom.window.document;
   const publishedCards = [...doc.querySelectorAll('.video-card:not(.upcoming):not(.in-lesson)')];
   const upcomingCards = [...doc.querySelectorAll('.video-card.upcoming')];
-  const lessonCards = [...doc.querySelectorAll('#sec-concepts .video-card.in-lesson')];
   assert.equal(publishedCards.length, 16, 'videos.html must render 16 published video cards (9 games + 7 tools)');
-  assert.equal(upcomingCards.length, 0, 'no stale «coming soon» science cards: every science lesson film is published in its lesson');
-  assert.equal(lessonCards.length, 12, 'videos.html must list the 12 Science School lesson films');
-  lessonCards.forEach((card, i) => {
-    const nn = String(i + 1).padStart(2, '0');
-    const go = card.querySelector('a.btn-play');
-    assert.equal(go && go.getAttribute('href'), `games/oloom5-d${nn}.html`, `lesson film ${nn} opens its lesson`);
-    assert.ok(exists(go.getAttribute('href')), `lesson page ${nn} exists`);
-    const cover = card.querySelector('img').getAttribute('src');
-    assert.ok(exists(cover), `lesson film ${nn} cover exists: ${cover}`);
-  });
-  assert.ok(doc.querySelector('#sec-concepts .sec-note a[href="oloom.html"]'), 'science film section links to the Science School');
+  assert.equal(upcomingCards.length, 0, 'no stale «coming soon» cards');
+  // خواست صاحب پروژه: صفحهٔ فیلم‌ها فقط برای فایل‌های فیلم است، نه برنامه‌ها (فیلم‌های درس علوم، مطالعات، ریاضی و فارسی)
+  assert.equal(doc.querySelectorAll('.video-card').length, 16, 'videos.html lists only the 16 real video files');
+  assert.equal(doc.querySelectorAll('.in-lesson, #sec-concepts, #sec-motaleat, #sec-math-films, #sec-farsi-films').length, 0, 'no lesson-program sections on the films page');
+  assert.doesNotMatch(videosHtml, /games\/(oloom5-d|riazi5-p|math-film-|farsi-film-|motaleat-film-)/, 'videos.html must not link lesson programs');
 
   for (const card of publishedCards) {
     const img = card.querySelector('img');
