@@ -383,17 +383,17 @@ MATHFILM.anims(function (K) {
   A.eggs1 = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['دفتر آقای حکیمی', 0, W(0, 'مرغداری کوچک')]], gap: 290, cs: 19 }), L = Q.layer;
     var thk = think(sv, L), bs = K.burst(L, 16);
-    var vals = [53, 55, 56, 58, 58];
+    var vals = [53, 58, 58, 56, 55];
     var XX = function (i) { return 120 + i * 80; };
     var eg = vals.map(function () { return egg(L); });
     var vE = vals.map(function (v) { return eqc(L, L, faNum(v), INK, 17); });
     var base = pc(L, L, 'کوچک‌ترین: ۵۳ گرم', RED, '#fff5f5', 15);
-    var dE = [0, 2, 3, 5, 5].map(function (d) { return eqc(L, L, faNum(d), GRN, 19); });
-    var sum15 = eqc(L, L, '۰+۲+۳+۵+۵ = ۱۵', GRN, 22);
+    var dE = [0, 5, 5, 3, 2].map(function (d) { return eqc(L, L, faNum(d), GRN, 19); });
+    var sum15 = eqc(L, L, '۰+۵+۵+۳+۲ = ۱۵', GRN, 22);
     var step = eqc(L, L, '۱۵ ÷ ۵ = ۳', PUR, 26), fin = eqc(L, L, '۵۳ + ۳ = ۵۶ گرم', RED, 30);
     var tk = tick(L, .9);
     var CA = CS(sv, L, [
-      { t: 'شنبه: ۵۳ و ۵۵ و ۵۶ و ۵۸ و ۵۸', i: 1, n: 'پنجاه و سه گرم', x: 640, y: 130, c: INK, r: 1, z: 14, bg: '#fff4e6' },
+      { t: 'شنبه: ۵۳ و ۵۸ و ۵۸ و ۵۶ و ۵۵', i: 1, n: 'پنجاه و سه گرم', x: 640, y: 130, c: INK, r: 1, z: 14, bg: '#fff4e6' },
       { t: 'اضافه‌ها روی ۵۳: جمع ۱۵', i: 2, n: 'در مجموع ۱۵ گرم', x: 640, y: 165, c: GRN, r: 1, z: 15, bg: '#ebfbee' },
       { t: '۵۳ + (۱۵÷۵) = ۵۶ گرم', i: 3, n: 'پنجاه و شش گرم', x: 640, y: 200, c: RED, r: 1, z: 16 },
       { t: 'راه حکیمی: اختلاف با کوچک‌ترین', i: 4, n: 'اختلافِ هر عدد با کوچک‌ترین', x: 640, y: 235, c: PUR, r: 1, z: 15, bg: '#f3f0ff' }
