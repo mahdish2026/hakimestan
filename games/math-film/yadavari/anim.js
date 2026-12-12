@@ -36,12 +36,12 @@ MATHFILM.anims(function (K) {
     var c = g(L), H = [], F = [], D = [], w = heads.length * cw;
     heads.forEach(function (h, i) {
       var x = x0 + cw * i + cw / 2;
-      var hd = lab(c, c, h, { size: 13, bg: '#ffe9c8', fill: '#7c4a03', stroke: 'none' }); pop(hd, x, y, 0); H.push(hd);
+      var hd = lab(c, c, h, { size: 13, bg: '#ffe9c8', fill: '#7c4a03', stroke: 'none' }); hd.__x = x; hd.__y = y; pop(hd, x, y, 0); H.push(hd);
       var fr = K.rr(c, x0 + cw * i + 3, y + hh / 2 + 4, cw - 6, hh, 6, '#f1f3f5', '#adb5bd', 1.5); op(fr, 0); F.push(fr);
       var dg = T(c, x, y + hh + 30, '', { size: 25, ltr: true, w: 900, fill: INK }); D.push(dg);
     });
     return { g: c, H: H, F: F, D: D, cx: function (i) { return x0 + cw * i + cw / 2; }, y: y, hh: hh,
-      show: function (a) { if (a <= 0) { op(c, 0); return; } op(c, cl(a * 2)); },
+      show: function (a) { if (a <= 0) { op(c, 0); return; } op(c, 1); H.forEach(function (e, i) { pop(e, e.__x, e.__y, cl(a * 3 - i * .25)); }); F.forEach(function (fr, i) { op(fr, cl(a * 3 - .4 - i * .12)); }); },
       marble: function (i, k, n, a, col) { if (a <= 0) return; var x = this.cx(i), y0 = y + hh / 2 + 4 + hh - 9 - k * 15; var d = dot(c, col || PUR, x, y0, 6.5); op(d, cl(a * 2)); },
       digit: function (i, s, a, col) { var e = D[i]; if (a <= 0) { op(e, 0); return; } if (e.__s !== s) { e.__s = s; e.textContent = s; } e.setAttribute('fill', col || INK); op(e, cl(a * 2)); } };
   }
@@ -91,9 +91,9 @@ MATHFILM.anims(function (K) {
       for (var i = 0; i < 7; i++) { (function (i) { for (var k = 0; k < cnt[i]; k++) tb.marble(i, k, cnt[i], p(1, 'سه مهره تو خانۀ صدهزار', .8, i * .1 + k * .08)); })(i); }
       tb.D.forEach(function (e, i) { tb.digit(i, '۱۳۲۰۰۰۱'.charAt(i), p(2, 'حالا عدد رو از بزرگ‌ترین', .6, i * .07)); });
       var ba = p(2, 'یک میلیون و سیصد و بیست هزار و یازده', .6);
-      chipAt(big, 380, 340, ba);
-      pcoT(rd, 380, 400, cl(p(2, 'عدد ۱٬۳۲۰٬۰۱۱', .6) * 1.4 - .4));
-      pcoT(zero, 380, 452, cl(p(3, 'نکتهٔ مهم بازی', .7)));
+      chipAt(big, 380, 368, ba);
+      pcoT(rd, 380, 428, cl(p(2, 'عدد ۱٬۳۲۰٬۰۱۱', .6) * 1.4 - .4));
+      pcoT(zero, 380, 476, cl(p(3, 'نکتهٔ مهم بازی', .7)));
       thk(x, shw, 640, 260); bAt(bs, 640, 260, t, x, 0, W(0, 'عدد بزرگ‌تری بیاره'));
     };
   };
@@ -218,9 +218,9 @@ MATHFILM.anims(function (K) {
       tb.show(p(1, 'عدد ۲٬۴۰۰٬۰۰۰ رو می‌چینیم', .7));
       tb.digit(0, '۲', p(1, 'دو تا در خانۀ میلیون‌ها', .6), PUR); tb.digit(1, '۴', cl(p(1, 'دو تا در خانۀ میلیون‌ها', .6) * 2 - .4), BLUE);
       ['۲', '۳', '۴', '۵', '۶'].forEach(function (s, k) { tb.digit(k + 2, '۰', cl(p(1, 'بقیهٔ خانواده صفر', .7) * 3 - .5 - k * .3), '#868e96'); });
-      sl.forEach(function (e, i) { chipAt(e, [180, 580, 180, 580][i], 330 + Math.floor(i / 2) * 96, p(2, 'حالا پرتابه‌ها', .6, i * .15)); });
-      rl.forEach(function (e, i) { chipAt(e, [340, 420, 340, 420][i], 330 + Math.floor(i / 2) * 96, cl(p(2, 'حالا پرتابه‌ها', .6) * 6 - i * 1.2 - 1)); });
-      pcoT(zero, 380, 480, cl(p(3, 'حواستون باشه', .7)));
+      sl.forEach(function (e, i) { chipAt(e, 600, 318 + i * 55, p(2, 'حالا پرتابه‌ها', .6, i * .15)); });
+      rl.forEach(function (e, i) { chipAt(e, 320, 314 + i * 54, cl(p(2, 'حالا پرتابه‌ها', .6) * 6 - i * 1.2 - 1)); });
+      pcoT(zero, 380, 520, cl(p(3, 'حواستون باشه', .7)));
       thk(x, shw, 660, 240); bAt(bs, 660, 240, t, x, 0, W(0, 'پر کنید'));
     };
   };
