@@ -88,10 +88,10 @@ MATHFILM.anims(function (K) {
   A.blocks = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['فعالیت ۱ ص۱۸: شکل‌ها', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
     var thk = think(sv, L), bs = K.burst(L, 16);
-    function cube(x, y, s, col) { var c = g(L); K.rr(c, x - s / 2, y - s / 2, s, s, 3, col || '#ffec99', '#e67700', 2); op(c, 0); return c; }
-    function stack(x, y, n, s, col) { var c = g(L); for (var i = 0; i < n; i++) K.rr(c, x - s / 2, y - s * n / 2 + i * s, s, s, 2, col || '#ffec99', '#e67700', 1.5); op(c, 0); return c; }
-    function slab(x, y, n, s, col) { var c = g(L); for (var r = 0; r < n; r++) for (var q = 0; q < n; q++) K.rr(c, x - n * s / 2 + q * s, y - n * s / 2 + r * s, s, s, 2, col || '#ffec99', '#e67700', 1); op(c, 0); return c; }
-    var k1 = cube(150, 165, 26), k2 = stack(280, 165, 10, 9), k3 = slab(440, 165, 10, 8), k4 = slab(610, 165, 16, 7, '#ffe8cc');
+    function cube(s, col) { var c = g(L); K.rr(c, -s / 2, -s / 2, s, s, 3, col || '#ffec99', '#e67700', 2); op(c, 0); return c; }
+    function stack(n, s, col) { var c = g(L); for (var i = 0; i < n; i++) K.rr(c, -s / 2, -s * n / 2 + i * s, s, s, 2, col || '#ffec99', '#e67700', 1.5); op(c, 0); return c; }
+    function slab(n, s, col) { var c = g(L); for (var r = 0; r < n; r++) for (var q = 0; q < n; q++) K.rr(c, -n * s / 2 + q * s, -n * s / 2 + r * s, s, s, 2, col || '#ffec99', '#e67700', 1); op(c, 0); return c; }
+    var k1 = cube(26), k2 = stack(10, 9), k3 = slab(10, 8), k4 = slab(16, 7, '#ffe8cc');
     var r1 = pc(L, L, '۱۰ تا یکی = ۱۰؛ ۱۰ تا ۱۰تایی = ۱۰۰؛ ۱۰ تا ۱۰۰تایی = ۱٬۰۰۰', GRN, '#ebfbee', 15);
     var r2 = pc(L, L, '۱۰ تا ۱۰۰۰تایی = ۱۰٬۰۰۰؛ ۱۰ تا ۱۰٬۰۰۰تایی = ۱۰۰٬۰۰۰؛ ۱۰ تا ۱۰۰٬۰۰۰تایی = ۱٬۰۰۰٬۰۰۰', BLUE, '#e7f5ff', 14);
     var big = ch(L, L, '۱۰ تا ۱۰ میلیون = یک میلیارد (۱٬۰۰۰٬۰۰۰٬۰۰۰)', { size: 24, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
@@ -232,10 +232,10 @@ MATHFILM.anims(function (K) {
   A.checks = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['فعالیت ۲ ص۲۰: چک‌پول‌ها', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
     var thk = think(sv, L), bs = K.burst(L, 16);
-    function check(x, y) { var c = g(L); K.rr(c, x - 55, y - 27, 110, 54, 7, '#d3f9d8', '#2b8a3e', 2.5); T(c, 0, -8, 'چک پول', { size: 14, fill: '#2b8a3e', w: 900, raw: true }); T(c, 0, 12, '۵۰۰٬۰۰۰ ریال', { size: 15, ltr: true, fill: INK, w: 900, raw: true }); op(c, 0); return c; }
-    var cs1 = [check(180, 170), check(300, 170)], cs2 = [], cs3 = [];
-    for (var i = 0; i < 4; i++) cs2.push(check(110 + i * 115, 300));
-    for (var j = 0; j < 6; j++) cs3.push(check(110 + (j % 3) * 115, 430 + Math.floor(j / 3) * 62));
+    function check() { var c = g(L); K.rr(c, -55, -27, 110, 54, 7, '#d3f9d8', '#2b8a3e', 2.5); T(c, 0, -8, 'چک پول', { size: 14, fill: '#2b8a3e', w: 900, raw: true }); T(c, 0, 12, '۵۰۰٬۰۰۰ ریال', { size: 15, ltr: true, fill: INK, w: 900, raw: true }); op(c, 0); return c; }
+    var cs1 = [check(), check()], cs2 = [], cs3 = [];
+    for (var i = 0; i < 4; i++) cs2.push(check());
+    for (var j = 0; j < 6; j++) cs3.push(check());
     var a1 = ch(L, L, '۲ × ۵۰۰٬۰۰۰ = ۱٬۰۰۰٬۰۰۰ ریال', { size: 22, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var a2 = ch(L, L, '۲٬۰۰۰ × ۵۰۰٬۰۰۰ = ۱٬۰۰۰٬۰۰۰٬۰۰۰ ریال', { size: 22, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var a3 = ch(L, L, '۱۰۰ × ۵۰۰٬۰۰۰ = ۵۰٬۰۰۰٬۰۰۰ ریال = ۵۰٬۰۰۰ تومان', { size: 19, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
