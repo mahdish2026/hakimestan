@@ -34,6 +34,7 @@
     { id: 'math-film-morur6', title: 'فیلم حل تمرین ریاضی: مرور فصل ۶ (صفحه‌های ۱۸۲ تا ۱۸۴)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-morur6.html', keys: ['hakim.mathfilm.v1'], film: 'morur6' },
     { id: 'math-film-dadasara', title: 'فیلم حل تمرین ریاضی: جمع‌آوری و نمایش داده‌ها (صفحه‌های ۱۸۶ تا ۱۹۲)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-dadasara.html', keys: ['hakim.mathfilm.v1'], film: 'dadasara' },
     { id: 'math-film-miangin', title: 'فیلم حل تمرین ریاضی: میانگین (صفحه‌های ۱۹۳ تا ۱۹۶)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-miangin.html', keys: ['hakim.mathfilm.v1'], film: 'miangin' },
+    { id: 'math-film-ehtemal', title: 'فیلم حل تمرین ریاضی: احتمال (صفحه‌های ۱۹۷ تا ۲۰۲)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-ehtemal.html', keys: ['hakim.mathfilm.v1'], film: 'ehtemal' },
     { id: 'riazi5-p86', title: 'برنامهٔ ریاضی: نسبت‌های مساوی (صفحه‌های ۸۶ و ۸۷)', cat: 'ریاضی پنجم', icon: '➗', href: 'games/riazi5-p86.html', keys: ['hakim.riazi5.v1'], program: 86 },
     { id: 'riazi5-p88', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۸۸ تا ۹۰)', cat: 'ریاضی پنجم', icon: '🥛', href: 'games/riazi5-p88.html', keys: ['hakim.riazi5.v1'], program: 88 },
     { id: 'riazi5-p90', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۹۰ تا ۹۲)', cat: 'ریاضی پنجم', icon: '🧩', href: 'games/riazi5-p90.html', keys: ['hakim.riazi5.v1'], program: 90 },
