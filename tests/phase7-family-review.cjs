@@ -53,7 +53,7 @@ function boot(page, seed) {
   const F = w.HakimFamily;
   const masirIds = [...read('masir-yadgiri.html').matchAll(/\{ id: '([^']+)', title:/g)].map((m) => m[1]);
   assert.equal(JSON.stringify(F.GAMES.map((g) => g.id)), JSON.stringify(masirIds), 'catalogue mirrors the passport (masir-yadgiri) game list');
-  assert.equal(F.GAMES.length, 72, '30 games + 12 Science School lessons + 22 math solution films + 4 social-studies films + 3 math practice programs + the Persian solution film');
+  assert.equal(F.GAMES.length, 73, '30 games + 12 Science School lessons + 23 math solution films + 4 social-studies films + 3 math practice programs + the Persian solution film');
   assert.equal(F.GAMES.filter((g) => g.program).map((g) => g.id).join(), 'riazi5-p86,riazi5-p88,riazi5-p90', 'math practice programs (pp. 86–92) are in the catalogue');
   w.localStorage.setItem('hakim.riazi5.v1', JSON.stringify({ lessons: { 88: { pct: 12, seen: { s1: 1 }, games: {} } } }));
   assert.ok(F.touched(F.game('riazi5-p88')), 'a started math program counts as touched');
