@@ -312,10 +312,10 @@ MATHFILM.anims(function (K) {
     tickLbl(ax2, 5, '۶ میلیارد'); tickLbl(ax2, 6, '۷ میلیارد'); tickLbl(ax2, 7, '۸ میلیارد');
     tickLbl(ax3, 6, '۷۰ میلیارد'); tickLbl(ax3, 7, '۸۰ میلیارد');
     var c1 = ch(L, L, '۱٬۲۵۰٬۰۰۰٬۰۰۰ بین ۱٬۲۰۰ و ۱٬۳۰۰', { size: 16, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var c2 = ch(L, L, '۳٬۷۹۴٬۶۷۰٬۰۰۰ بین ۳ و ۴ میلیارد', { size: 16, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
+    var c2 = ch(L, L, '۳٬۲۹۴٬۶۷۰٬۰۰۰ بین تیک ۳ و ۴', { size: 16, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var c3 = ch(L, L, '۴۳٬۹۷۵٬۰۰۰٬۰۰۰ بین ۴۰ و ۵۰ میلیارد', { size: 16, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var f1 = ch(L, L, 'فلش ≈ ۹۵۰٬۰۰۰٬۰۰۰', { size: 17, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var f2 = ch(L, L, 'فلش ≈ ۶٬۰۰۰٬۰۰۰٬۰۰۰', { size: 17, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
+    var f2 = ch(L, L, 'فلش ≈ ۵٬۰۰۰٬۰۰۰٬۰۰۰', { size: 17, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
     var f3 = ch(L, L, 'فلش ≈ ۷۰٬۰۰۰٬۰۰۰٬۰۰۰', { size: 17, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
     var gv = S(g(L), 'path', { d: 'M0 -12 L0 8 M-6 1 L0 10 L6 1', fill: 'none', stroke: GRN, 'stroke-width': 5, 'stroke-linecap': 'round' }); op(gv, 0);
     return function (t, P, x) {
@@ -325,7 +325,7 @@ MATHFILM.anims(function (K) {
       chipAt(c2, 380, 260, cl(p(2, 'کادر زرد', .7) * 2 - .5));
       chipAt(c3, 380, 385, cl(p(2, 'کادر زرد', .7) * 2.5 - .8));
       chipAt(f1, 760, 175, cl(p(1, 'فلش سبز محور اول', .7) * 1.5 - .5));
-      chipAt(f2, 760, 300, cl(p(2, 'فلش سبز روی تیک ششم', .7) * 2 - .3));
+      chipAt(f2, 760, 300, cl(p(2, 'فلش سبز روی تیک پنجم', .7) * 2 - .3));
       chipAt(f3, 760, 425, cl(p(2, 'فلش سبز هم نزدیک تیک هفتمه', .7) * 2.5 - .6));
       var ga = cl(p(3, 'نکتهٔ این فعالیت', .7) * 2 - 1.8); at(gv, 500, 175); op(gv, ga);
       pcoT(tick(L, .9), 380, 500, cl(p(3, 'اول مقیاس تیک‌ها', .8)));
@@ -466,7 +466,7 @@ MATHFILM.anims(function (K) {
   A.t4 = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['تمرین ۴ ص۲۳: چهار کشور', 0, 0]], gap: 300, cs: 19, until: 0 }), L = Q.layer;
     var thk = think(sv, L), bs = K.burst(L, 16);
-    var rows = [['ایران', '۷۸٬۴۲۰٬۰۰۰'], ['افغانستان', '۳۱٬۳۰۰٬۰۰۰'], ['پاکستان', '۱۸۰٬۲۲۰٬۰۰۰'], ['قزاقستان', '۱۷٬۶۱۰٬۰۰۰']];
+    var rows = [['ایران', '۷۸٬۴۲۰٬۰۰۰'], ['افغانستان', '۳۱٬۳۰۰٬۰۰۰'], ['پاکستان', '۱۸۰٬۲۳۰٬۰۰۰'], ['قزاقستان', '۱۷٬۶۱۰٬۰۰۰']];
     var nm = rows.map(function (q) { return pc(L, L, q[0] + ' ' + q[1], INK, '#f8f9fa', 15); });
     var g1 = ['۷۸م', '۳۱م', '۱۸۰م', '۱۸م'].map(function (v, i) { return ch(L, L, v, { size: 17, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' }); });
     var s1 = ch(L, L, 'الف) ۷۸ + ۳۱ + ۱۸۰ + ۱۸ = ۳۰۷ → ۳۰۷٬۰۰۰٬۰۰۰', { size: 20, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
