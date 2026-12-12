@@ -21,7 +21,7 @@ MATHFILM.anims(function (K) {
   function f2(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
   function pathL(pts, z) { return 'M' + pts.map(f2).join(' L') + (z ? ' Z' : ''); }
   function Wm(cx) { var W = Wf(cx), m = {}; return function (i, n, off) { var k = i + '|' + n + '|' + (off || 0); if (!(k in m)) m[k] = W(i, n, off); return m[k]; }; }
-  function PPf(P, W) { return function (i, typeof_n, d, dl) { return P(i, typeof_n === 'string' ? W(i, typeof_n, 0) : (typeof_n || 0), d, dl); }; }
+  function PPf(P, W) { return function (i, n, d, off, dl) { return P(i, typeof n === 'string' ? W(i, n, off) : (n || 0), d, dl); }; }
   function out(p, o) { return o == null ? 0 : typeof o === 'number' ? p(o, 0, .5) : p(o[0], o[1], .5, o[2] || 0); }
   function put(e, x, y, a) { if (a <= 0) { op(e, 0); return; } at(e, x, y, .6 + .4 * eo(cl(a))); op(e, cl(a * 2)); }
   function ln(p, col, w, dash) { var e = S(p, 'line', { stroke: col || INK, 'stroke-width': w || 4, 'stroke-linecap': 'round', 'stroke-dasharray': dash || null }); op(e, 0); return e; }
@@ -226,9 +226,9 @@ MATHFILM.anims(function (K) {
       var cc = g(L); S(cc, 'rect', { x: 90 + c * 42, y: 165 + r * 42, width: 40, height: 40, rx: 6, fill: '#ffe8cc', stroke: '#e8590c', 'stroke-width': 2 }); op(cc, 0); CELLS.push(cc);
     }
     var aEq = eqc(L, L, '۱۰۰ × ۵ = ۵۰۰ مترمربع', BLUE, 21);
-    var cv = eqc(L, L, '۴۰ تُن = ۴۰٬۰۰۰ کیلوگرم', ORA, 20);
-    var dEq = eqc(L, L, '۴۰٬۰۰۰ ÷ ۵۰۰ = ۸۰ کیلوگرم', GRN, 22);
-    var chk = pc(L, L, 'چک منطقی: ۸۰ کیلوگرم برای لایهٔ آسفالت منطقی است', TEAL, '#ebfbee', 15);
+    var cv = eqc(L, L, '۵۰ تُن = ۵۰٬۰۰۰ کیلوگرم', ORA, 20);
+    var dEq = eqc(L, L, '۵۰٬۰۰۰ ÷ ۵۰۰ = ۱۰۰ کیلوگرم', GRN, 22);
+    var chk = pc(L, L, 'چک منطقی: ۱۰۰ کیلوگرم برای لایهٔ آسفالت منطقی است', TEAL, '#ebfbee', 15);
     var tk = tick(L, .9);
     var hi = halo(L, GOLD, 9);
     return function (t, P, x) {
@@ -237,8 +237,8 @@ MATHFILM.anims(function (K) {
       CELLS.forEach(function (c, i) { op(c, cl(p(1, 'صد ضربدر پنج', .8) * 20 - i)); });
       pcoT(aEq, 560, 180, cl(p(1, 'صد ضربدر پنج', .8) * 1.5 - .5));
       pcoT(cv, 560, 250, cl(p(2, 'هر تُن هزار کیلوگرمه', .8) * 1.5 - .5));
-      haloSet(hi, 'M' + f2([430, 415]) + ' L' + f2([720, 415]) + ' L' + f2([720, 460]) + ' L' + f2([430, 460]) + ' Z', cl(p(3, 'می‌شه هشتاد', .85) * 1.6 - .6));
-      pcoT(dEq, 575, 320, cl(p(3, 'می‌شه هشتاد', .85) * 1.5 - .5));
+      haloSet(hi, 'M' + f2([430, 415]) + ' L' + f2([720, 415]) + ' L' + f2([720, 460]) + ' L' + f2([430, 460]) + ' Z', cl(p(3, 'می‌شه صد', .85) * 1.6 - .6));
+      pcoT(dEq, 575, 320, cl(p(3, 'می‌شه صد', .85) * 1.5 - .5));
       pcoT(chk, 300, 480, cl(p(4, 'چکِ منطقی', .85) * 1.5 - .5));
       pcoT(tk, 620, 480, cl(p(4, 'چکِ منطقی', .85) * 1.7 - .7));
       thk(x, shw, 640, 430); bAt(bs, 620, 480, t, x, 4, W(4, 'چکِ منطقی'));
