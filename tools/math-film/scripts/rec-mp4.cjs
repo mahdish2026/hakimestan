@@ -8,6 +8,7 @@ const path = require('path');
 const URL_ = process.argv[2] || 'http://127.0.0.1:8017/drive/dars-darsad-j2.html';
 const OUT = process.argv[3] || '/tmp/mp4frames';
 const MAXS = +(process.argv[4] || 950);
+const CLEAN = process.argv[5] === 'clean';
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 const times = [];
@@ -20,7 +21,7 @@ const times = [];
     env: { ...process.env, LD_LIBRARY_PATH: '/tmp/alib/lib:/tmp/alib/bin:/tmp', FONTCONFIG_PATH: '/tmp/fonts' },
   });
   const page = await browser.newPage();
-  await page.setViewport({ width: 1280, height: 800 });
+  await page.setViewport({ width: 1280, height: 720 });
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + String(e).slice(0, 160)));
   await page.evaluateOnNewDocument(() => {
@@ -97,8 +98,19 @@ const times = [];
   // شروع ضبط صدا و فیلم
   const recState = await page.evaluate(() => { window.__actx && window.__actx.resume && window.__actx.resume(); return window.__startRec(); });
   await page.click('#olCvPlay').catch(async () => { await page.click('#olPlay').catch(() => {}); });
+  if (CLEAN) {
+    // حالت تمیز: تمام‌صفحهٔ خودِ فیلم (فقط صحنه؛ بدون نوارها و دکمه‌ها). اگر API در headless نپذیرفت، کلاس را دستی می‌گذاریم.
+    await page.click('#olFull').catch(() => {});
+    await new Promise(r => setTimeout(r, 500));
+    await page.evaluate(() => {
+      const h = document.querySelector('#olHolder');
+      if (!h.classList.contains('fs')) { h.classList.add('fs'); window.dispatchEvent(new Event('resize')); }
+    });
+    await new Promise(r => setTimeout(r, 300));
+    await page.screenshot({ path: path.join(OUT, 'probe-fs.png') });
+  }
   await page.evaluate(() => { window.__actx && window.__actx.resume && window.__actx.resume(); });
-  console.log('REC started', new Date().toISOString(), 'audio:', String(recState).slice(0, 60));
+  console.log('REC started', new Date().toISOString(), 'audio:', String(recState).slice(0, 60), 'clean:', CLEAN);
 
   const deadline = Date.now() + MAXS * 1000;
   let stable = 0, lastTime = '';
