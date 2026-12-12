@@ -375,7 +375,7 @@ MATHFILM.anims(function (K) {
     var b = ch(L, L, '۸۰۰÷۱۰=۸۰ سپس ۸۰÷۲=۴۰', { size: 20, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var d1 = ch(L, L, '۴۰۰۰÷۲۰۰ = ۲۰', { size: 21, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
     var d2 = ch(L, L, '۶۰۰۰۰÷۳۰۰ = ۲۰۰', { size: 21, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var d2x = pc(L, L, 'شصت هزار = شصت تا صدتا؛ تقسیم بر سه تا صدتا', SKY, '#e3fafc', 14);
+    var d2x = pc(L, L, 'شصت هزار = ششصد تا صدتا؛ تقسیم بر سه تا صدتا', SKY, '#e3fafc', 14);
     var tip = pc(L, L, 'تقسیم دو مرحله‌ای یا تکه‌های صدتایی: حساب را ساده می‌کند', GRN, '#ebfbee', 16);
     /* ده دستهٔ مهره */
     var ms = [];
@@ -390,7 +390,7 @@ MATHFILM.anims(function (K) {
       chipAt(c4, 380, 395, cl(p(1, 'هشتاد تقسیم بر دو', .8) * 1.5 - .4));
       pcoT(b, 660, 300, cl(p(1, 'تو هر دسته چهل تا مهره‌ست', .8) * 1.4 - .4));
       chipAt(d1, 220, 430, p(2, 'تقسیم اول پایین', .6)); chipAt(d2, 540, 430, cl(p(2, 'تقسیم دوم', .6) * 2 - .6));
-      pcoT(d2x, 540, 470, cl(p(2, 'شصت تا صدتا', .7) * 1.4 - .4));
+      pcoT(d2x, 540, 470, cl(p(2, 'ششصد تا صدتا', .7) * 1.4 - .4));
       pcoT(tip, 380, 500, cl(p(3, 'پیام این تمرین', .7)));
       thk(x, 1, 660, 190); bAt(bs, 660, 190, t, x, 0, W(0, '۸۰۰ مهره'));
     };
@@ -426,15 +426,15 @@ MATHFILM.anims(function (K) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['کار در کلاس ۱ ص۱۶', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
     var thk = think(sv, L), bs = K.burst(L, 16);
     var r1 = ch(L, L, '۳۰۲۴۰ + ۷۰۹۰۳ = ۱۰۱٬۱۴۳', { size: 23, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var r1x = pc(L, L, 'از راست: ۳، ۴، یازده (ذخیره ۱)، صفر به‌علاوهٔ ذخیره، ده (ذخیره)، دو', SKY, '#e3fafc', 14);
+    var r1x = pc(L, L, 'از راست: ۳؛ ۴؛ یازده (یک، ذخیره ۱)؛ یک؛ ده (ذخیره ۱)؛ و ذخیره: یک', SKY, '#e3fafc', 14);
     var r2 = ch(L, L, '۹۰٬۰۰۰ − ۲۵٬۰۰۰ = ۶۵٬۰۰۰', { size: 22, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var r3 = ch(L, L, '۸٬۰۴۰٬۰۰۰ − ۷۳۰٬۰۰۰ = ۷٬۳۱۰٬۰۰۰', { size: 22, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
+    var r3 = ch(L, L, '۸۰۴٬۰۰۰ − ۷۳۰٬۰۰۰ = ۷۴٬۰۰۰', { size: 22, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
     var bw = pc(L, L, 'قرض: هر واحد مرتبۀ بالا ده تا از این مرتبه است', TEAL, '#ebfbee', 16);
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       chipAt(r1, 380, 190, p(1, 'جمع اول', .6)); pcoT(r1x, 380, 238, cl(p(1, 'یک ذخیره می‌ذاریم', .7) * 1.5 - .5));
       chipAt(r2, 220, 310, p(2, 'تفریق دوم', .55)); chipAt(r3, 550, 310, cl(p(2, 'تفریق سوم', .6) * 2 - .6));
-      pcoT(txtE(L, 'قرض از میلیون: ۴۰ صدتا می‌شود ۱۴ صدتا', PNK, 15), 550, 360, cl(p(2, 'از میلیون قرض می‌گیریم', .7) * 1.5 - .5));
+      pcoT(txtE(L, 'قرض از صد‌هزار: ده ده‌هزار منهای سه می‌شود هفت', PNK, 15), 550, 360, cl(p(2, 'از صد‌هزار قرض می‌گیریم', .7) * 1.5 - .5));
       pcoT(bw, 380, 420, cl(p(3, 'روش قرض رو مرور کنیم', .7)));
       pcoT(K.check(L, .9), 380, 465, cl(p(3, 'جواب سبز شد', .8) * 1.4 - .4));
       thk(x, shw, 660, 250); bAt(bs, 660, 250, t, x, 0, W(0, 'به‌دست بیارید'));
@@ -448,9 +448,9 @@ MATHFILM.anims(function (K) {
     var m1 = ch(L, L, '۴۳۰٬۰۰۰ × ۲۰۰ = ۸۶٬۰۰۰٬۰۰۰', { size: 21, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var m2 = ch(L, L, '۸٬۰۰۰ × ۲٬۰۰۰ = ۱۶٬۰۰۰٬۰۰۰', { size: 21, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var m3 = ch(L, L, '۸٬۰۲۰ × ۵۰ = ۴۰۱٬۰۰۰', { size: 21, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var d1 = ch(L, L, '۸۰٬۰۰۰÷۴٬۰۰۰ = ۲۰', { size: 20, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var d2 = ch(L, L, '۹۰٬۰۰۰÷۳۰۰ = ۳۰۰', { size: 20, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var v1 = ch(L, L, '۸۰٬۰۰۰|۳۰٬۰۰۰: ۲ و باقی ۲۰٬۰۰۰', { size: 19, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
+    var d1 = ch(L, L, '۸٬۰۰۰÷۴٬۰۰۰ = ۲', { size: 20, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
+    var d2 = ch(L, L, '۹٬۰۰۰÷۳۰۰ = ۳۰', { size: 20, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
+    var v1 = ch(L, L, '۸٬۰۰۰|۳٬۰۰۰: ۲ و باقی ۲٬۰۰۰', { size: 19, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
     var v2 = ch(L, L, '۷٬۰۰۰٬۰۰۰|۴٬۰۰۰٬۰۰۰: ۱ و باقی ۳٬۰۰۰٬۰۰۰', { size: 19, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
     var tip = pc(L, L, 'صفرها را بشمار؛ صدتاها را بشکن؛ خارج‌قسمت را بیاب', GRN, '#ebfbee', 16);
     return function (t, P, x) {
@@ -501,7 +501,7 @@ MATHFILM.anims(function (K) {
     var W = Wm(cx), bd = K.board(sv), L = g(sv);
     var thk = think(sv, L), bs = K.burst(L, 16);
     var e1 = ch(L, L, '۱۲ × ۱۰۰ + ۱ × ۱۰۰۰ = ۲٬۲۰۰', { size: 22, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
-    var e2 = ch(L, L, '۱۷ × ۱۰۰ − ۵۰۰ = ۱٬۲۲۰', { size: 22, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
+    var e2 = ch(L, L, '۱۷ × ۱۰۰ − ۵۰۰ = ۱٬۲۰۰', { size: 22, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
     var vals = ['۵٬۰۰۰٬۰۰۰', '۶٬۰۰۰٬۰۰۰', '۷٬۰۰۰٬۰۰۰', '۸٬۰۰۰٬۰۰۰', '۹٬۰۰۰٬۰۰۰', '۱۰٬۰۰۰٬۰۰۰'];
     var vl = vals.map(function (v, i) { return ch(L, L, v, { size: i < 3 ? 18 : 20, bg: i < 3 ? '#f8f9fa' : GOLD, fill: i < 3 ? '#495057' : '#5c3d00', stroke: 'none' }); });
     var plus = pc(L, L, 'هر قدم + ۱٬۰۰۰٬۰۰۰', ORA, '#fff4e6', 17);
