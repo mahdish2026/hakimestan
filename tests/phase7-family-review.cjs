@@ -59,7 +59,7 @@ function boot(page, seed) {
   assert.ok(F.touched(F.game('riazi5-p88')), 'a started math program counts as touched');
   assert.ok(!F.touched(F.game('riazi5-p90')), 'other math programs stay untouched (per-program detection)');
   w.localStorage.removeItem('hakim.riazi5.v1');
-  assert.equal(F.GAMES.filter((g) => g.film).map((g) => g.id).join(), 'math-film-darsad,math-film-morur3,math-film-taqaron,math-film-markazi,math-film-zavieh,math-film-chandzeli,math-film-morur4,math-film-ashari,math-film-jamashari,math-film-tafriq,math-film-zarbashari,math-film-morur5,math-film-lozi,math-film-mohit,math-film-hajm,math-film-ganjayesh,math-film-morur6,math-film-dadasara,math-film-miangin,math-film-ehtemal,math-film-morur7,math-film-yadavari,farsi-film-d01,motaleat-film-ertebat,motaleat-film-ehsasat,motaleat-film-hamdeli,motaleat-film-goruh', 'math, Persian and social-studies solution films are in the catalogue');
+  assert.equal(F.GAMES.filter((g) => g.film).map((g) => g.id).join(), 'math-film-darsad,math-film-morur3,math-film-taqaron,math-film-markazi,math-film-zavieh,math-film-chandzeli,math-film-morur4,math-film-ashari,math-film-jamashari,math-film-tafriq,math-film-zarbashari,math-film-morur5,math-film-lozi,math-film-mohit,math-film-hajm,math-film-ganjayesh,math-film-morur6,math-film-dadasara,math-film-miangin,math-film-ehtemal,math-film-morur7,math-film-yadavari,math-film-miliard,farsi-film-d01,motaleat-film-ertebat,motaleat-film-ehsasat,motaleat-film-hamdeli,motaleat-film-goruh', 'math, Persian and social-studies solution films are in the catalogue');
   w.localStorage.setItem('hakim.mathfilm.v1', JSON.stringify({ darsad: { seen: {} } }));
   assert.ok(!F.touched(F.game('math-film-darsad')), 'an unopened math film is not touched');
   w.localStorage.setItem('hakim.mathfilm.v1', JSON.stringify({ darsad: { seen: { s03: 1 }, last: 3 } }));
@@ -228,7 +228,7 @@ function boot(page, seed) {
   assert.ok(d.querySelectorAll('.hm-grid .hm-d').length > 200, 'year heatmap covers Mehr to Ordibehesht');
   assert.ok(d.querySelector('.hm-d.today.l2'), 'today shows two sessions on the heatmap');
   d.querySelector('[data-view="passport"]').click();
-  assert.equal(d.querySelectorAll('.pps').length, 72, 'one stamp slot per game, Science School lesson, solution film, math program and Persian film');
+  assert.equal(d.querySelectorAll('.pps').length, 73, 'one stamp slot per game, Science School lesson, solution film, math program and Persian film');
   assert.equal(d.querySelectorAll('.pps.on').length, 3, 'played games are stamped (sessions or saved progress)');
   const kasr = [...d.querySelectorAll('.pps.on')].find((a) => /کسرستان/.test(a.textContent));
   assert.match(kasr.textContent, /۲ جلسه/); assert.ok(kasr.querySelector('.pps-stars'), 'best stars on the stamp');
@@ -340,7 +340,7 @@ function boot(page, seed) {
   assert.match(rep, /پیامتان دیده شد/, 'opening morur shows the family note, so the report card reports it as seen');
   assert.equal(cards[0].querySelectorAll('.fc-bars i').length, 7, '7-day mini chart');
   assert.match(pri, /آمار بازدید: خاموش/); assert.match(pri, /روی همین دستگاه/); assert.match(pri, /(بایت|کیلوبایت)/);
-  assert.match(pas, /۲ از ۷۲ مهر/);
+  assert.match(pas, /۲ از ۷۳ مهر/);
   for (const a of cards) {
     // named by its own visible text (title first), so the accessible name matches what is on screen (WCAG 2.5.3)
     assert.ok(!a.hasAttribute('aria-labelledby') && !a.hasAttribute('aria-label'), 'card name comes from its visible text');
