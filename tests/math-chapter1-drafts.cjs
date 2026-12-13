@@ -85,6 +85,7 @@ assert.ok(fs.readFileSync(path.join(root, 'games/math-film/morakab/anim.js'), 'u
 assert.equal(JSON.stringify(all.morakab.timeline), JSON.stringify(JSON.parse(fs.readFileSync(path.join(root, 'tools/math-film/drafts/morakab-25-26.json'), 'utf8')).timeline), 'جدول زمان‌بندی پیش‌نویس و برنامه باید یکسان باشد');
 const massAnim = fs.readFileSync(path.join(root, 'games/math-film/morakab28/anim.js'), 'utf8');
 assert.ok(massAnim.includes('x0=x0+(300-x0)*group') && massAnim.includes('cl((group-.55)/.45)'), 'صفحه ۲۸: دسته‌بندی و تبدیل ده قسمت');
+assert.ok(massAnim.includes('۲۷ + ۶ = ۳۳') && massAnim.includes('۳۳ − ۳۰ = ۳') && massAnim.includes('سه روز باقی می‌ماند؛ ماه پس از دی') && massAnim.includes('fly.set(transfer,205,335,555,335,35)'), 'صفحه ۲۸: گذر از دی به بهمن');
 const metroAnim = fs.readFileSync(path.join(root, 'games/math-film/morakab29/anim.js'), 'utf8');
 assert.ok(metroAnim.includes('var trains=times.map') && metroAnim.includes('position+=(xs[j]-xs[j-1])*p'), 'صفحه ۲۹: حرکت نشانگر قطار در مسیر ایستگاه‌ها');
 assert.ok(metroAnim.includes('۵۰ − ۱۵ = ۳۵') && metroAnim.includes('۷:۴۵ + ۴:۰۰ = ۱۱:۴۵') && metroAnim.includes('i%2===0?cl(classes*5') && metroAnim.includes('۱۱:۴۵ + ۰:۵۰ = ۱۲:۳۵'), 'صفحه ۲۹: محاسبهٔ مرحله‌ای زنگ‌ها و تعطیلی');

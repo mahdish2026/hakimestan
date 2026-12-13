@@ -32,16 +32,23 @@ MATHFILM.anims(function(K){
     };
   };}
   function date(sv,cx){
-    var z=setup(sv,cx), intro=chip(sv,z.intro,'۲۷ مهر ۱۳۸۴؛ بعد از ۸ سال و ۳ ماه و ۶ روز',false);
+    var z=setup(sv,cx),intro=chip(sv,z.intro,'۲۷ مهر ۱۳۸۴؛ بعد از ۸ سال و ۳ ماه و ۶ روز',false),timeline=g(z.body),column=g(z.body);
     var names=['۲۷ مهر ۱۳۸۴','۲۷ مهر ۱۳۹۲','۲۷ دی ۱۳۹۲','۳۰ دی ۱۳۹۲','۳ بهمن ۱۳۹۲'],xv=[85,235,385,535,675],y=270;
-    T(z.body,380,145,'مسیر شماتیک؛ فاصله‌ها هم‌مقیاس نیستند',{size:15,fill:'#526a74'});
-    S(z.body,'line',{x1:85,y1:y,x2:675,y2:y,stroke:'#c3d7cf','stroke-width':5});
-    var labels=names.map(function(n,i){return chip(sv,z.body,n,false);});
-    var needles=['هشت سال جلو','سه ماه جلو','از بیست و هفتم دی تا سی‌ام دی','یک، دو، سه بهمن'];
-    var texts=['۸ سال','۳ ماه','۳ روز','۳ روز'];
-    var edges=needles.map(function(n,i){var line=S(z.body,'line',{x1:xv[i],y1:y,x2:xv[i],y2:y,stroke:['#1971c2','#7950f2','#e67700','#2f9e44'][i],'stroke-width':7,'stroke-linecap':'round'});return {line:line,label:chip(sv,z.body,texts[i],false),needle:n};});
-    var days=chip(sv,z.body,'دی ۳۰ روز دارد؛ ۶ روز = ۳ روز + ۳ روز',false),answer=chip(sv,z.body,'تاریخ جشن: ۳ بهمن ۱۳۹۲',false);
-    return function(t,P,x){z.draw(t,P,x);pop(intro,380,270,P(0,.2,.8));var ps=edges.map(function(e,i){var p=P(1,K.when(cx,1,e.needle),2);e.line.setAttribute('x2',xv[i]+(xv[i+1]-xv[i])*p);pop(e.label,(xv[i]+xv[i+1])/2,215,p);return p;});labels.forEach(function(v,i){pop(v,xv[i],315,i===0?1:ps[i-1]);});pop(days,380,390,P(1,K.when(cx,1,'دی سی روز دارد'),.8));pop(answer,380,455,P(1,K.when(cx,1,'پس تاریخ جشن'),.8));};
+    T(timeline,380,135,'مسیر شماتیک؛ فاصله‌ها هم‌مقیاس نیستند',{size:15,fill:'#526a74'});
+    S(timeline,'line',{x1:85,y1:y,x2:675,y2:y,stroke:'#c3d7cf','stroke-width':5});
+    var labels=names.map(function(n){return K.chip(sv,timeline,n,{size:15,bg:'#e7f5ff',fill:C.ink,stroke:'none'});});
+    var needles=['هشت سال جلو','سه ماه جلو','از بیست و هفتم دی تا سی‌ام دی','یک، دو، سه بهمن'],texts=['۸ سال','۳ ماه','۳ روز','۳ روز'];
+    var edges=texts.map(function(v,i){return K.flow(sv,timeline,{x1:xv[i],y1:y,x2:xv[i+1],y2:y,bend:-.3,col:['#1971c2','#7950f2','#e67700','#2f9e44'][i],label:v,ls:14});});
+    var flies=texts.map(function(v){return K.fly(sv,timeline,v,{size:12,bg:'#fff3bf'});});
+    var days=chip(sv,timeline,'دی ۳۰ روز دارد؛ ۶ روز = ۳ روز + ۳ روز',false),answer=chip(sv,timeline,'تاریخ جشن: ۳ بهمن ۱۳۹۲',false);
+    var d=chip(sv,column,'۲۷ + ۶ = ۳۳',true),rem=chip(sv,column,'۳۳ − ۳۰ = ۳',true),month=chip(sv,column,'۳۰ روز دی با یک ماه عوض می‌شود',false),begin=chip(sv,column,'دی',false),end=chip(sv,column,'بهمن',false),finalDate=chip(sv,column,'۳ بهمن ۱۳۹۲',false);
+    var flow=K.flow(sv,column,{x1:205,y1:335,x2:555,y2:335,bend:-.25,col:'#e67700',label:'یک ماه',ls:16}),fly=K.fly(sv,column,'۱ ماه',{size:15,bg:'#fff3bf'});
+    return function(t,P,x){
+      z.draw(t,P,x);pop(intro,380,270,P(0,.2,.8));var change=P(1,K.when(cx,1,'در جمع ستونی هم'),.6);op(timeline,1-change);op(column,change);
+      var ps=edges.map(function(e,i){var p=P(1,K.when(cx,1,needles[i]),1.5);e.set(p);flies[i].set(p,xv[i],y,xv[i+1],y,30);return p;});
+      labels.forEach(function(v,i){pop(v,xv[i],i%2?345:315,i===0?1:ps[i-1]);});pop(days,380,405,P(1,K.when(cx,1,'دی سی روز دارد'),.8));pop(answer,380,465,P(1,K.when(cx,1,'پس تاریخ جشن'),.8));
+      pop(d,380,165,P(1,K.when(cx,1,'بیست و هفت و شش'),.8));var transfer=P(1,K.when(cx,1,'سی روز دی با یک ماه عوض می‌شود'),1.8);pop(month,380,230,transfer);pop(begin,205,390,change);flow.set(transfer);fly.set(transfer,205,335,555,335,35);pop(end,555,390,transfer);pop(rem,380,435,P(1,K.when(cx,1,'سه روز باقی می‌ماند؛ ماه پس از دی'),.8));pop(finalDate,380,505,P(1,K.when(cx,1,'ماه پس از دی بهمن است'),.8));
+    };
   }
   function rails(sv,cx){
     var z=setup(sv,cx),intro=chip(sv,z.intro,'فاصلهٔ دو ریل: ۱۴۳۵ میلی‌متر',false);
