@@ -47,6 +47,8 @@
     { id: 'math-film-olgo34', title: 'پیش‌نویس فیلم ریاضی: الگوها و مرور: صفحه‌های ۳۴ و ۳۵', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-olgo34.html', keys: ['hakim.mathfilm.v1'], film: 'olgo34' },
     { id: 'math-film-morur135', title: 'پیش‌نویس فیلم ریاضی: مرور فصل: صفحه‌های ۳۵ و ۳۶', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-morur135.html', keys: ['hakim.mathfilm.v1'], film: 'morur135' },
     { id: 'math-film-morur137', title: 'پیش‌نویس فیلم ریاضی: مرور فصل: صفحهٔ ۳۷', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-morur137.html', keys: ['hakim.mathfilm.v1'], film: 'morur137' },
+    { id: 'math-film-markab', title: 'فیلم حل تمرین ریاضی: جمع و تفریق عددهای مخلوط (صفحه‌های ۴۶ تا ۵۰)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-markab.html', keys: ['hakim.mathfilm.v1'], film: 'markab' },
+    { id: 'math-film-tarkib95', title: 'فیلم حل تمرین ریاضی: درصدها، جلسهٔ دوم (صفحه‌های ۹۵ و ۹۶)', cat: 'ریاضی پنجم', icon: '🎬', href: 'games/math-film-tarkib95.html', keys: ['hakim.mathfilm.v1'], film: 'tarkib95' },
     { id: 'riazi5-p86', title: 'برنامهٔ ریاضی: نسبت‌های مساوی (صفحه‌های ۸۶ و ۸۷)', cat: 'ریاضی پنجم', icon: '➗', href: 'games/riazi5-p86.html', keys: ['hakim.riazi5.v1'], program: 86 },
     { id: 'riazi5-p88', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۸۸ تا ۹۰)', cat: 'ریاضی پنجم', icon: '🥛', href: 'games/riazi5-p88.html', keys: ['hakim.riazi5.v1'], program: 88 },
     { id: 'riazi5-p90', title: 'برنامهٔ ریاضی: تناسب (صفحه‌های ۹۰ تا ۹۲)', cat: 'ریاضی پنجم', icon: '🧩', href: 'games/riazi5-p90.html', keys: ['hakim.riazi5.v1'], program: 90 },
