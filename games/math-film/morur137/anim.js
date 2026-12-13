@@ -1,0 +1,26 @@
+/* پیش‌نویس پایان مرور فصل: بازبینی واقعی گفتار و حرکت لازم است. */
+MATHFILM.anims(function(K){
+ 'use strict';var C=K.C,g=K.g,S=K.S,T=K.T,op=K.op,pop=K.pop,cl=K.cl;
+ function frame(sv,cx){var bd=K.board(sv),intro=g(sv),body=g(sv),art=K.art(sv,cx.art,{book:1}),title=K.chip(sv,sv,cx.scene.name,{size:24,bg:C.teal,fill:'#fff',stroke:'none'});return{intro:intro,body:body,draw:function(t,P,x){bd.set(x.clk);pop(title,380,68,P(0,0,.7));art.set(1,t);op(art.g,1-cl((t-(x.cues[0]+5))/.6));var st=x.cues[1]!=null&&t>=x.cues[1];op(intro,st?0:1);op(body,st?1:0);}};}
+ function tag(sv,p,s,ltr,size){return K.chip(sv,p,s,{size:size||19,ltr:!!ltr,bg:'#e7f5ff',fill:C.ink,stroke:'none'});}
+ function pr(P,cx,s){return P(1,K.when(cx,1,s),.9);}
+ function heart(sv,cx){
+  var z=frame(sv,cx),q=tag(sv,z.intro,'هر دقیقه تقریباً ۷۰ تپش',false,23),stages=[g(z.body),g(z.body),g(z.body)];
+  var icon=g(z.body);S(icon,'path',{d:'M 0 20 C -60 -15 -57 -65 -25 -65 C -12 -65 -3 -56 0 -46 C 3 -56 12 -65 25 -65 C 57 -65 60 -15 0 20 Z',fill:'#fa5252',stroke:'#c92a2a','stroke-width':4});
+  var title=['هر ساعت ۶۰ دقیقه','هر شبانه‌روز ۲۴ ساعت','سال مسئله ۳۶۵ روز'];
+  var left=['۷۰ تپش در دقیقه','۴٬۲۰۰ تپش در ساعت','۱۰۰٬۸۰۰ تپش در روز'],right=['۴٬۲۰۰ تپش در ساعت','۱۰۰٬۸۰۰ تپش در روز','۳۶٬۷۹۲٬۰۰۰ تپش در سال'];
+  var eqs=['۷۰ × ۶۰ = ۴٬۲۰۰','۴٬۲۰۰ × ۲۴ = ۱۰۰٬۸۰۰','۱۰۰٬۸۰۰ × ۳۶۵ = ۳۶٬۷۹۲٬۰۰۰'],factors=['۶۰','۲۴','۳۶۵'];
+  var elements=stages.map(function(group,i){return {title:tag(sv,group,title[i],false,20),left:tag(sv,group,left[i],false,19),right:tag(sv,group,right[i],false,18),eq:tag(sv,group,eqs[i],true,21),flow:K.flow(sv,group,{x1:185,y1:300,x2:575,y2:300,bend:-.25,col:['#1971c2','#e67700','#2f9e44'][i],label:'ضرب در '+factors[i],ls:16}),fly:K.fly(sv,group,'× '+factors[i],{size:16,bg:'#fff3bf'})};});
+  var note=tag(sv,stages[2],'تقریبی: فرض می‌کنیم سرعت تپش ثابت است',false,18);
+  return function(t,P,x){
+   z.draw(t,P,x);pop(q,380,265,P(0,.15,.8));K.at(icon,100,185,1+.08*Math.max(0,Math.sin(t*6)));
+   var second=P(1,K.when(cx,1,'هر شبانه‌روز بیست و چهار ساعت'),.7),third=P(1,K.when(cx,1,'حالا صد هزار و هشتصد'),.7);op(stages[0],1-second);op(stages[1],second*(1-third));op(stages[2],third);
+   var needles=['هفتاد ضربدر شصت','چهار هزار و دویست ضربدر بیست و چهار','ضرب می‌کنیم'];elements.forEach(function(v,i){var p=P(1,K.when(cx,1,needles[i]),1.8);pop(v.title,410,155,1);pop(v.left,185,365,1);v.flow.set(p);v.fly.set(p,185,300,575,300,40);pop(v.right,575,365,p);pop(v.eq,380,430,p);});
+   pop(note,380,490,pr(P,cx,'این عدد تقریبی است'));
+  };
+ }
+ function groups(sv,cx){var z=frame(sv,cx),q=tag(sv,z.intro,'تعداد دسته × اندازهٔ هر دسته',false,23),data=[['دوازده دسته ده هزارتایی','۱۲','۱۰٬۰۰۰','۱۲۰٬۰۰۰'],['صد دسته ده هزارتایی','۱۰۰','۱۰٬۰۰۰','۱٬۰۰۰٬۰۰۰'],['بیست و سه دسته صد هزارتایی','۲۳','۱۰۰٬۰۰۰','۲٬۳۰۰٬۰۰۰'],['پانزده دسته ده میلیونی','۱۵','۱۰٬۰۰۰٬۰۰۰','۱۵۰٬۰۰۰٬۰۰۰']],rows=data.map(function(a){var group=g(z.body),left=K.rr(group,-255,-23,120,46,10,'#fff3bf','#f08c00',2),right=K.rr(group,-70,-23,150,46,10,'#d0ebff','#1971c2',2);T(group,-195,0,a[1],{size:21,ltr:true,fill:C.ink});T(group,-102,0,'×',{size:25,ltr:true,fill:C.ink});T(group,5,0,a[2],{size:20,ltr:true,fill:C.ink});T(group,102,0,'=',{size:23,ltr:true,fill:C.ink});var out=T(group,205,0,a[3],{size:20,ltr:true,fill:'#087f5b'});return{g:group,answer:out,needle:a[0],fly:K.fly(sv,z.body,a[2],{size:13,bg:'#fff3bf'})};});var hint=tag(sv,z.body,'تعداد دسته ≠ اندازهٔ هر دسته',false,18);return function(t,P,x){z.draw(t,P,x);pop(q,380,265,P(0,.2,.8));rows.forEach(function(v,i){var y=165+i*75,a=P(1,K.when(cx,1,v.needle),1.5);pop(v.g,380,y,cl(a*3));op(v.answer,cl(a*2-1));v.fly.set(a,385,y,585,y,22);});pop(hint,380,475,pr(P,cx,'اشتباه نگیر'));};}
+ function mirror(sv,cx){var z=frame(sv,cx),q=tag(sv,z.intro,'با آینه خط تقارن پیشنهادی را بررسی کن',false,22),data=[['leaf','برگ','برای برگ'],['tower','بنا','در تصویر بنا'],['tile','کاشی','در نقش کاشی']],defs=S(sv,'defs'),pics=data.map(function(a,i){var group=g(z.body),w=168,h=205,clipid='mirror37-'+i;K.rr(group,0,0,w,h,12,'#fff','#d8e6e1',2);S(group,'image',{href:'math-film/morur137/img/'+a[0]+'.jpg',x:0,y:0,width:w,height:h,preserveAspectRatio:'none'});var clip=S(defs,'clipPath',{id:clipid,clipPathUnits:'userSpaceOnUse'});S(clip,'rect',{x:w/2,y:0,width:w/2,height:h});var reflected=g(group);reflected.setAttribute('clip-path','url(#'+clipid+')');S(reflected,'image',{href:'math-film/morur137/img/'+a[0]+'.jpg',x:0,y:0,width:w,height:h,transform:'translate('+w+' 0) scale(-1 1)',preserveAspectRatio:'none'});var mirror=S(group,'rect',{x:-10,y:-5,width:8,height:h+10,rx:3,fill:'#78c9db',stroke:'#1864ab','stroke-width':2,opacity:.9});var lbl=tag(sv,z.body,a[1],false,18);return {group:group,reflection:reflected,mirror:mirror,label:lbl,needle:a[2],w:w};});var note=tag(sv,z.body,'تقارن عکس‌ها ممکن است تقریبی باشد',false,18),hint=tag(sv,z.body,'نیمهٔ راست: تصویر آینه‌ای نیمهٔ چپ',false,18);
+ return function(t,P,x){z.draw(t,P,x);pop(q,380,265,P(0,.2,.8));pics.forEach(function(a,i){var p=pr(P,cx,a.needle);K.at(a.group,95+i*200,180);op(a.group,p);a.mirror.setAttribute('x',-10+(a.w/2+6)*p);op(a.reflection,cl((p-.7)/.3));pop(a.label,179+i*200,425,p);});pop(hint,380,465,pr(P,cx,'تصویر یک طرف در آینه'));pop(note,380,510,pr(P,cx,'ممکن است دو نیمه کاملاً یکسان'));};}
+ return {heart:heart,groups:groups,mirror:mirror};
+});

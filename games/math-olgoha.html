@@ -465,6 +465,16 @@ body[data-land="4"] .play-card{border-color:#fbcfe8;background:linear-gradient(1
   .bubble{grid-template-columns:52px 1fr}
 }
 
+/* حرکت فقط هنگام افزودن مثلث تازه؛ کنترل کامل با دانش‌آموز است. */
+.tri-walk{width:100%;text-align:center}.tri-walk h3{font-size:1rem;margin:0 0 .6rem}
+.tri-walk svg{height:100px;width:min(100%,260px);overflow:visible}
+.tri-explain{min-height:4.5em;line-height:2;font-weight:700}
+.tri-controls{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.tri-controls button:disabled{opacity:.45;cursor:not-allowed}
+.tri-new{animation:tri-arrive .6s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes tri-arrive{from{opacity:0;transform:translateY(-12px) scale(.85)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.tri-new{animation:none}}
+
 /* ===== نوار بالای صفحه + عبارت‌های ریاضی ایزوله ===== */
 .topbar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -897,15 +907,38 @@ function wood(x1,y1,x2,y2){
   return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
           <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>`;
 }
-function matchTris(n){
+function matchTris(n, highlightLast=false){
   const s=34, h=s*Math.sqrt(3)/2, pad=12;
   let d='';
   for(let i=0;i<n;i++){
     const x=pad+i*s, y=pad+h;
-    d += wood(x,y,x+s/2,pad)+wood(x+s/2,pad,x+s,y)+wood(x,y,x+s,y);
+    const triangle=wood(x,y,x+s/2,pad)+wood(x+s/2,pad,x+s,y)+wood(x,y,x+s,y);
+    d += `<g${highlightLast && i===n-1 ? ' class="tri-new"' : ''}>${triangle}</g>`;
   }
   return svg(pad*2+n*s, pad*2+h, d);
 }
+function triangleWalkthrough(){
+  return `<div class="tri-walk" aria-label="آموزش مرحله‌ای الگوی مثلث‌ها"><h3>کشف کن: هر بار چند چوب اضافه می‌شود؟</h3><div data-tri-picture></div><p class="tri-explain" data-tri-text role="status"></p><div class="tri-controls"><button class="btn ghost" type="button" data-tri-prev>گام قبل</button><button class="btn primary" type="button" data-tri-next>گام بعد ←</button></div></div>`;
+}
+function mountTriangleWalkthrough(container){
+  let step=0;
+  const messages=[
+    'گام ۱ از ۴: شکل اول یک مثلث دارد. سه ضلع آن را بشمار: ۳ چوب.',
+    'گام ۲ از ۴: یک مثلث کامل اضافه شد؛ ۳ چوب تازه داریم. ۳ + ۳ = ۶ چوب.',
+    'گام ۳ از ۴: مثلث سوم هم ۳ چوب می‌خواهد. ۶ + ۳ = ۹ چوب؛ رأس مشترک، ضلع مشترک نیست.',
+    'گام ۴ از ۴: شکل چهارم ۴ مثلث دارد: ۴ دستهٔ ۳تایی یعنی ۱۲ چوب. برای شکل دهم، ۱۰ × ۳ = ۳۰.'
+  ];
+  function draw(){
+    container.querySelector('[data-tri-picture]').innerHTML=matchTris(step+1, true);
+    container.querySelector('[data-tri-text]').textContent=messages[step];
+    container.querySelector('[data-tri-prev]').disabled=step===0;
+    container.querySelector('[data-tri-next]').disabled=step===3;
+  }
+  container.querySelector('[data-tri-prev]').onclick=()=>{if(step>0){step--;draw();}};
+  container.querySelector('[data-tri-next]').onclick=()=>{if(step<3){step++;draw();}};
+  draw();
+}
+
 function matchHouses(n, share){
   const W=36, gap = share?0:14, pad=10, roof=22;
   let d='', x=pad;
@@ -1116,7 +1149,7 @@ const STEPS = [
     options:['پله محیط بیشتری دارد','مربع محیط بیشتری دارد','محیط هر دو برابر ۱۲ سانتی‌متر است'],
     answer:2,
     visual:()=>figs([figCap(stair(3,'#93c5fd','#1d4ed8'),'۶ مربع کوچک'), figCap(rectGrid(3,3),'۹ مربع کوچک')]),
-    hakim:'به ضلع‌های افقی و عمودیِ پله دقت کن؛ اگر پله‌ها را به بیرون هل بدهی همان مربع ۳×۳ ساخته می‌شود!',
+    hakim:'به ضلع‌های افقی و عمودیِ پله دقت کن؛ مجموع پله‌های افقی و عمودی را با ضلع‌های مربع مقایسه کن؛ تعداد مربع‌های کوچک در دو شکل متفاوت است.',
     diagChoice:{
       0:'پله ضلع‌های ریزتری دارد اما مجموع طول افقی‌ها ۳ و مجموع عمودی‌ها هم ۳ سانتی‌متر است.',
       1:'مربع ۳ مربع کوچک بیشتر دارد (مساحت بیشتر)، اما طول مرز بیرونی هر دو یکسان است!'
@@ -1224,57 +1257,50 @@ const STEPS = [
 
   /* ===== LAND 1 ===== */
   {
-    land:1, teach:true, title:'الگو با چوب‌کبریت و ضلع مشترک',
-    body:'حالا الگو با <b>چوب‌کبریت</b> ساخته می‌شود. نکتهٔ کلیدی: وقتی دو مثلث کنار هم یک <b>ضلع مشترک</b> دارند، آن ضلع مشترک فقط <b>یک بار</b> با چوب‌کبریت ساخته می‌شود!',
-    visual:()=>figs([
-      figCap(matchTris(1),'شکل (۱)'), figCap(matchTris(2),'شکل (۲)'),
-      figCap(matchTris(3),'شکل (۳)'), figCap(matchTris(4),'شکل (۴)')
-    ]),
-    hakim:'شکل اول ۳ چوب دارد، اما برای چسباندن هر مثلثِ جدید فقط ۲ چوب‌کبریت تازه لازم است چون ضلع سوم از قبل هست!'
+    land:1, teach:true, title:'الگوی مثلث‌های چوب‌کبریتی',
+    body:'در فعالیت صفحهٔ ۳۱، مثلث‌ها فقط در یک رأس به هم می‌رسند؛ <b>ضلع مشترک ندارند</b>. چوب‌های هر مثلث را جدا بشمار و با دکمه‌ها گام‌به‌گام پیش برو.',
+    visual:()=>triangleWalkthrough(),
+    walkthrough:'triangles',
+    hakim:'هر مثلث ۳ چوب دارد. هر بار یک مثلث کامل اضافه می‌کنیم؛ پس تعداد چوب‌ها هر بار ۳ تا بیشتر می‌شود.'
   },
   {
     land:1, title:'الف) جدول مثلث‌های چوب‌کبریتی',
     body:'چوب‌کبریت‌های شکل‌های ۱ تا ۴ را بشمار و جدول را تا شکل ۵ کامل کن.',
     visual:()=>figs([figCap(matchTris(1),'شکل (۱)'), figCap(matchTris(2),'شکل (۲)'), figCap(matchTris(3),'شکل (۳)'), figCap(matchTris(4),'شکل (۴)')]),
-    hakim:'مثلث اول ۳ چوب دارد و هر مثلث بعدی ۲ چوب اضافه می‌کند؛ دقت کن ضلع‌های مشترک را دو بار نشماری!',
-    hint:'از ۳ شروع کن و در هر ستون ۲ واحد اضافه کن.',
+    hakim:'هر مثلث سه چوب جدا دارد. از یک شکل به شکل بعد، یک مثلث و ۳ چوب اضافه می‌شود.',
+    hint:'از ۳ شروع کن و در هر ستون ۳ واحد اضافه کن.',
     type:'table',
-    table:{
-      head:['شمارهٔ شکل','۱','۲','۳','۴','۵'],
-      lab:'تعداد چوب‌کبریت',
-      given:{},
-      answers:{0:3,1:5,2:7,3:9,4:11}
-    },
+    table:{ head:['شمارهٔ شکل','۱','۲','۳','۴','۵'], lab:'تعداد چوب‌کبریت', given:{}, answers:{0:3,1:6,2:9,3:12,4:15} },
     diagTable:vals=>{
-      if(vals[1]===6&&vals[2]===9) return 'دام ضلع مشترک! تو ۳، ۶، ۹، ۱۲ نوشتی (انگار مثلث‌ها از هم جدا هستند)، اما مثلث‌ها به هم چسبیده‌اند و هر مثلث جدید فقط ۲ چوب اضافه می‌کند!';
-      return 'شکل اول ۳ چوب‌کبریت دارد و گام تغییر +۲ است؛ خانه‌های جدول را دوباره بررسی کن.';
+      if(vals[1]===5||vals[2]===7) return 'در این شکل‌ها فقط رأس‌ها به هم می‌رسند؛ مثلث‌ها ضلع مشترک ندارند. برای هر مثلث ۳ چوب کامل بشمار.';
+      return 'هر مثلث ۳ چوب دارد؛ در هر ستون ۳ تا به ستون قبل اضافه کن.';
     },
-    why:['شکل ۱: ۳ چوب؛ و هر مثلث جدید ۲ چوب اضافه می‌کند: ۳، ۵، ۷، ۹، ۱۱.','قاعدهٔ کلی الگو: تعداد چوب‌کبریت = ۲ × شمارهٔ شکل + ۱.']
+    why:['شکل ۱ سه چوب دارد؛ هر مثلث تازه ۳ چوب اضافه می‌کند: ۳، ۶، ۹، ۱۲، ۱۵.','تعداد چوب‌ها = ۳ × شمارهٔ شکل.']
   },
   {
     land:1, title:'شکل دهم مثلث‌ها چند چوب‌کبریت دارد؟',
-    body:'در الگوی مثلث‌های چسبیده با چوب‌کبریت (شکل ۱: ۳، شکل ۲: ۵، شکل ۳: ۷)، <b>شکل دهم</b> از چند چوب‌کبریت تشکیل شده است؟',
-    visual:()=>figs([figCap(matchTris(1),'۱ ← ۳'), figCap(matchTris(2),'۲ ← ۵'), figCap(matchTris(3),'۳ ← ۷')]),
-    type:'input', answer:21, unit:'چوب‌کبریت',
-    hakim:'مراقب دام تناسب باش! ۱۰ مثلث چسبیده، ۱۰ برابرِ شکل اول نیستند؛ از قاعدهٔ الگو استفاده کن.',
-    hint:'هر یک از ۱۰ مثلث ۲ چوب جدید می‌خواهد و ۱ چوبِ ابتدایی هم در اول زنجیره داریم (۲ × ۱۰ + ۱).',
-    diagFn:v=>v===30?'دام تناسب مستقیم! گفتی شکل ۱ سه چوب دارد پس شکل ۱۰ می‌شود ۱۰ × ۳ = ۳۰؛ اما مثلث‌ها ضلع مشترک دارند و قاعده «۲ × شماره + ۱» است!':(v===20?'۲ × ۱۰ = ۲۰ را درست رفتی، اما ۱ چوب‌کبریتِ آغازینِ شکل اول (+ ۱) را جا انداختی!':(v===11||v===13?'تعداد چوب‌های شکل پنجم یا ششم را نوشتی؛ سؤال «شکل دهم» را خواسته است.':null)),
-    why:['هر مثلث ۲ چوب و در ابتدای زنجیره ۱ چوب داریم: ۲ × شمارهٔ شکل + ۱.','برای شکل دهم: ۲ × ۱۰ + ۱ = ۲۱ چوب‌کبریت.']
+    body:'در الگوی مثلث‌های صفحهٔ ۳۱ (شکل ۱: ۳، شکل ۲: ۶، شکل ۳: ۹)، <b>شکل دهم</b> از چند چوب‌کبریت تشکیل شده است؟',
+    visual:()=>figs([figCap(matchTris(1),'۱ ← ۳'), figCap(matchTris(2),'۲ ← ۶'), figCap(matchTris(3),'۳ ← ۹')]),
+    type:'input', answer:30, unit:'چوب‌کبریت',
+    hakim:'شکل دهم ۱۰ مثلث دارد. هر مثلث ۳ چوب کامل دارد؛ پس ۱۰ دستهٔ ۳تایی را حساب کن.',
+    hint:'۱۰ × ۳ را حساب کن.',
+    diagFn:v=>v===21?'اینجا مثلث‌ها ضلع مشترک ندارند؛ برای هر کدام ۳ چوب حساب کن.':(v===13?'شمارهٔ شکل و ۳ را جمع کردی؛ باید ۱۰ دستهٔ ۳تایی را حساب کنی.':(v===27||v===33?'به شمارهٔ شکل دقت کن؛ شکل دهم را می‌خواهیم.':null)),
+    why:['برای هر مثلث ۳ چوب لازم است؛ شکل دهم ۱۰ مثلث دارد.','۱۰ × ۳ = ۳۰ چوب‌کبریت.']
   },
   {
     land:1, title:'آیا شکلی با ۱۶ چوب‌کبریت ساخته می‌شود؟',
-    body:'در همان الگوی مثلث‌های چسبیده (۳، ۵، ۷، ۹، …) آیا شکلی وجود دارد که دقیقاً با ۱۶ چوب‌کبریت کامل ساخته شود؟',
+    body:'در الگوی مثلث‌ها (۳، ۶، ۹، ۱۲، …) آیا شکلی وجود دارد که دقیقاً با ۱۶ چوب‌کبریت کامل ساخته شود؟',
     type:'choice',
-    options:['بله، شکل هشتم','بله، شکل هفتم','خیر، چون تعداد چوب‌ها در این الگو همیشه فرد است','بله، شکل شانزدهم'],
+    options:['بله، شکل ششم','بله، شکل پنجم','خیر، ۱۶ بین تعداد چوب‌های شکل پنجم و ششم است','بله، شکل شانزدهم'],
     answer:2,
-    hakim:'به زوج یا فرد بودن جمله‌های ۳، ۵، ۷، ۹، ۱۱ دقت کن؛ «۲ ضرب در هر عدد به‌علاوهٔ ۱» زوج است یا فرد؟',
-    hint:'شکل هفتم ۱۵ چوب و شکل هشتم ۱۷ چوب دارد؛ آیا ۱۶ بینشان ساخته می‌شود؟',
+    hakim:'الگو را ادامه بده: شکل پنجم ۱۵ چوب و شکل ششم ۱۸ چوب دارد. آیا ۱۶ در جدول دیده می‌شود؟',
+    hint:'۱۵ < ۱۶ < ۱۸؛ از ۱۵ با افزودن ۳ چوب به ۱۸ می‌رسیم.',
     diagChoice:{
-      0:'برای شکل هشتم: ۲ × ۸ + ۱ = ۱۷ چوب لازم است، نه ۱۶ چوب (۱ چوب کم می‌آید)!',
-      1:'برای شکل هفتم: ۲ × ۷ + ۱ = ۱۵ چوب مصرف می‌شود و ۱ چوب اضافه می‌ماند!',
-      3:'شکل شانزدهم ۲ × ۱۶ + ۱ = ۳۳ چوب می‌خواهد!'
+      0:'شکل ششم ۶ × ۳ = ۱۸ چوب می‌خواهد، نه ۱۶.',
+      1:'شکل پنجم ۵ × ۳ = ۱۵ چوب دارد، نه ۱۶.',
+      3:'شکل شانزدهم ۱۶ × ۳ = ۴۸ چوب دارد.'
     },
-    why:['تعداد چوب‌ها از رابطهٔ ۲ × n + ۱ به دست می‌آید: ۳، ۵، ۷، ۹، ۱۱، ۱۳، ۱۵، ۱۷… که همه عددهای فرد هستند.','چون ۱۶ زوج است، هیچ شکلی در این الگو دقیقاً ۱۶ چوب‌کبریت ندارد.']
+    why:['شکل پنجم ۱۵ و شکل ششم ۱۸ چوب دارد؛ هر گام ۳ چوب اضافه می‌شود.','۱۶ مضرب ۳ نیست، پس در این الگو هیچ شکلی دقیقاً ۱۶ چوب ندارد.']
   },
   {
     land:1, teach:true, title:'ب) خانه‌های چوب‌کبریتیِ جدا از هم',
@@ -1519,7 +1545,7 @@ const STEPS = [
     hakim:'به ساختار هندسیِ ردیف و ستون در مربع فکر کن.',
     diagChoice:{
       0:'۹ + ۱۰ برابر ۱۹ می‌شود نه ۱۰۰!',
-      2:'در هر الگویی شکل دهم ۱۰۰ نمی‌شود (مثلاً در مثلث‌های چوب‌کبریتی ۲۱ شد)؛ دلیلش ساختار ۱۰×۱۰ این الگوست.'
+      2:'در هر الگویی شکل دهم ۱۰۰ نمی‌شود (مثلاً در مثلث‌های چوب‌کبریتی ۳۰ شد)؛ دلیلش ساختار ۱۰×۱۰ این الگوست.'
     },
     why:['تعداد دایره‌ها در آرایش مربعی برابر «تعداد ردیف × تعداد ستون» یعنی شمارهٔ شکل × خودش است.']
   },
@@ -1563,7 +1589,7 @@ const STEPS = [
       figCap(Lshape(1),'شکل (۱) — ۳'), figCap(Lshape(2),'شکل (۲) — ۵'),
       figCap(Lshape(3),'شکل (۳) — ۷'), figCap(`<div style="font-size:2rem;font-weight:900;color:#be123c">؟</div>`,'شکل (۴)')
     ]),
-    hakim:'۳، ۵، ۷، … هر بار ۲ مربع اضافه می‌شود؛ پس قاعده‌اش مثل مثلث‌های چوب‌کبریتی «۲ × شمارهٔ شکل + ۱» است!'
+    hakim:'۳، ۵، ۷، … هر بار ۲ مربع اضافه می‌شود. در این الگو، دو ردیف را بشمار و یک مربع ثابت را هم در نظر بگیر: «۲ × شمارهٔ شکل + ۱».'
   },
   {
     land:4, title:'شکل چهارم الگوی L کدام است؟',
@@ -1808,6 +1834,7 @@ function renderPlay(){
   if(window.HakimReadAloud) window.HakimReadAloud.refresh();
   const vis = st.visual ? st.visual() : '';
   $('#visual').innerHTML = vis;
+  if(st.walkthrough === 'triangles') mountTriangleWalkthrough($('#visual'));
   $('#visual').style.display = vis ? '' : 'none';
   $('#hakimText').innerHTML = mathify(st.hakim||'با دقت نگاه کن، بعد جواب بده.');
   $('#feed').innerHTML='';

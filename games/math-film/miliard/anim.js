@@ -43,7 +43,7 @@ MATHFILM.anims(function (K) {
         var i = gi * 3 + j, x = x0 + cw * i + cw / 2;
         var sub = lab(c, c, ['صدگان', 'ده‌گان', 'یکان'][j], { size: 11, bg: '#ffe9c8', fill: '#7c4a03', stroke: 'none' }); sub.__x = x; sub.__y = y; pop(sub, x, y, 0); H.push(sub);
         var fr = K.rr(c, x0 + cw * i + 3, y + hh / 2 + 4, cw - 6, hh, 6, '#f1f3f5', '#adb5bd', 1.5); op(fr, 0); F.push(fr);
-        var dg = T(c, x, y + hh + 30, '', { size: 21, ltr: true, w: 900, fill: INK }); D.push(dg);
+        var dg = T(c, x, y + hh + 4, '', { size: 21, ltr: true, w: 900, fill: INK }); D.push(dg);
       }
     });
     return { g: c, H: H, G: G, F: F, D: D, cx: function (i) { return x0 + cw * i + cw / 2; }, y: y, hh: hh,
@@ -72,6 +72,7 @@ MATHFILM.anims(function (K) {
     [['یک میلیارد = هزار میلیون', '#b2f2bb'], ['×۱۰: یه خانه به چپ', '#a5d8ff'], ['تقریب عددهای بزرگ', '#ffec99']].forEach(function (q, i) {
       var c = g(sv); K.rr(c, -120, -26, 240, 52, 14, q[1], '#e8590c', 2); T(c, 0, 2, q[0], { size: 17, w: 900, fill: INK, raw: true }); op(c, 0); cards.push(c);
     });
+    var introTip = txtE(sv, 'ده تا صد میلیون می‌شود یک میلیارد', TEAL, 19);
     var note = K.card(sv, sv, 380, 120, { fill: '#fff', stroke: C.teal });
     T(note, 0, -24, 'اول خودت فکر کن', { size: 26, w: 900, raw: true }); T(note, 0, 26, 'جوابت را بنویس؛ بعد ادامه را بزن', { size: 18, w: 900, fill: INK, raw: true });
     return function (t, P, x) {
@@ -79,7 +80,7 @@ MATHFILM.anims(function (K) {
       pop(rib, 380, 165, p(0, .05, .8));
       pop(chp, 380, 235, p(0, .05, .8, .1));
       cards.forEach(function (c, i) { pop(c, 160 + i * 220, 300, p(1, 'یادگاری', .7, i * .15)); });
-      pcoT(txtE(sv, 'ده تا صد میلیون می‌شود یک میلیارد', TEAL, 19), 380, 385, p(1, 'می‌شه یک میلیارد', .9));
+      pcoT(introTip, 380, 385, p(1, 'می‌شه یک میلیارد', .9));
       pop(note, 280, 460, p(2, 'دکمهٔ ادامه', .7));
     };
   };
@@ -91,19 +92,19 @@ MATHFILM.anims(function (K) {
     function cube(s, col) { var c = g(L); K.rr(c, -s / 2, -s / 2, s, s, 3, col || '#ffec99', '#e67700', 2); op(c, 0); return c; }
     function stack(n, s, col) { var c = g(L); for (var i = 0; i < n; i++) K.rr(c, -s / 2, -s * n / 2 + i * s, s, s, 2, col || '#ffec99', '#e67700', 1.5); op(c, 0); return c; }
     function slab(n, s, col) { var c = g(L); for (var r = 0; r < n; r++) for (var q = 0; q < n; q++) K.rr(c, -n * s / 2 + q * s, -n * s / 2 + r * s, s, s, 2, col || '#ffec99', '#e67700', 1); op(c, 0); return c; }
-    var k1 = cube(26), k2 = stack(10, 9), k3 = slab(10, 8), k4 = slab(16, 7, '#ffe8cc');
-    var r1 = pc(L, L, '۱۰ تا یکی = ۱۰؛ ۱۰ تا ۱۰تایی = ۱۰۰؛ ۱۰ تا ۱۰۰تایی = ۱٬۰۰۰', GRN, '#ebfbee', 15);
-    var r2 = pc(L, L, '۱۰ تا ۱۰۰۰تایی = ۱۰٬۰۰۰؛ ۱۰ تا ۱۰٬۰۰۰تایی = ۱۰۰٬۰۰۰؛ ۱۰ تا ۱۰۰٬۰۰۰تایی = ۱٬۰۰۰٬۰۰۰', BLUE, '#e7f5ff', 14);
-    var big = ch(L, L, '۱۰ تا ۱۰ میلیون = یک میلیارد (۱٬۰۰۰٬۰۰۰٬۰۰۰)', { size: 24, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
-    var big2 = ch(L, L, '۱۰۰۰ تا یک میلیون = یک میلیارد', { size: 20, bg: '#fff3bf', fill: '#8a0d0d', stroke: 'none' });
+    var k1 = cube(26), k2 = stack(10, 9), k3 = slab(10, 8), k4 = cube(94, '#ffe8cc'); T(k4, 0, 0, '۱٬۰۰۰', { size: 20, w: 900, fill: INK, raw: true });
+    var r1 = pc(L, L, 'ده یکی، ده است؛ ده ده‌تایی، صد است؛ ده صدتایی، هزار است', GRN, '#ebfbee', 15);
+    var r2 = pc(L, L, 'ده هزارتایی، ده‌هزار است؛ ده صدهزارتایی، یک میلیون است', BLUE, '#e7f5ff', 14);
+    var big = ch(L, L, 'ده دستهٔ صد میلیونی، یک میلیارد', { size: 24, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
+    var big2 = ch(L, L, 'هزار دستهٔ یک میلیونی، یک میلیارد', { size: 20, bg: '#fff3bf', fill: '#8a0d0d', stroke: 'none' });
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       pop(k1, 150, 165, p(0, 'سه تا ردیف شکل داریم', .7)); pop(k2, 280, 165, cl(p(0, 'سه تا ردیف شکل داریم', .7) * 2 - .7));
       pop(k3, 440, 165, cl(p(0, 'سه تا ردیف شکل داریم', .7) * 3 - 1.4)); pop(k4, 610, 165, cl(p(0, 'سه تا ردیف شکل داریم', .7) * 4 - 2.1));
       pcoT(r1, 380, 265, cl(p(1, 'ردیف اول', .7)));
       pcoT(r2, 380, 325, cl(p(2, 'ردیف دوم', .7) * 1.4 - .4));
-      chipAt(big, 380, 400, cl(p(3, 'ردیف سوم، قلب درسه', .7) * 1.2 - .2));
-      chipAt(big2, 380, 460, cl(p(3, 'مهم‌ترینش', .8) * 1.4 - .4));
+      chipAt(big, 380, 400, cl(p(3, 'ده تا صد میلیون', .7) * 1.2 - .2));
+      chipAt(big2, 380, 460, cl(p(3, 'هزار تا یک میلیون', .8) * 1.4 - .4));
       thk(x, shw, 640, 240); bAt(bs, 640, 240, t, x, 0, W(0, 'پر کنید'));
     };
   };
@@ -189,65 +190,39 @@ MATHFILM.anims(function (K) {
   /* ───────── s05: کار در کلاس ص۱۹ — جمعیت‌ها در جدول ───────── */
   A.pop = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['کار در کلاس ص۱۹: جمعیت‌ها', 0, 0]], gap: 300, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var tb = pv12(L, 55, 205, ['میلیاردها', 'میلیون‌ها', 'هزارها', 'یک‌ها'], 57, 44);
-    var D = tb.D;
-    function putNum(nums, key, col) {
-      return function () { nums.forEach(function (q) { tb.digit(q[0], q[1], cl(p(2, key, .7) * (q[2] + 1) - .3), col); }); };
-    }
-    var tags = [
-      ['زمین ۷٬۲۹۶٬۵۴۳٬۵۷۰', '#fff9db', '#87510d'], ['آسیا ۴٬۱۶۴٬۲۵۲٬۰۰۰', '#e7f5ff', '#1864ab'],
-      ['مسلمانان ۱٬۶۰۰٬۰۰۰٬۰۰۰', '#d3f9d8', '#2b8a3e'], ['ایران ۷۸٬۴۲۰٬۰۰۰', '#fff4e6', '#e8590c'], ['تهران ۱۲٬۵۵۰٬۰۰۰', '#f3f0ff', '#7048e8']
+    var tb = pv12(L, 38, 190, ['میلیاردها', 'میلیون‌ها', 'هزارها', 'یک‌ها'], 57, 44);
+    var rows = [
+      ['زمین: ۷٬۲۹۶٬۵۴۳٬۵۷۰', '۰۰۷۲۹۶۵۴۳۵۷۰'], ['آسیا: ۴٬۱۶۴٬۲۵۲٬۰۰۰', '۰۰۴۱۶۴۲۵۲۰۰۰'],
+      ['مسلمانان: ۱٬۶۰۰٬۰۰۰٬۰۰۰', '۰۰۱۶۰۰۰۰۰۰۰۰'], ['ایران: ۷۸٬۴۲۰٬۰۰۰', '۰۰۰۰۷۸۴۲۰۰۰۰'], ['تهران: ۱۲٬۵۵۰٬۰۰۰', '۰۰۰۰۱۲۵۵۰۰۰۰']
     ];
-    var tg = tags.map(function (q, i) { return ch(L, L, q[0], { size: 17, bg: q[1], fill: q[2], stroke: 'none' }); });
-    var ord = pc(L, L, 'تهران < ایران < مسلمانان < آسیا < کرهٔ زمین', GRN, '#ebfbee', 17);
+    var labels = rows.map(function(r, i) { return ch(L, L, r[0], {size: 17, bg: i % 2 ? '#e7f5ff' : '#fff9db', fill: i % 2 ? BLUE : '#87510d', stroke: 'none'}); });
+    var hint = pc(L, L, 'از راست: یک‌ها ← هزارها ← میلیون‌ها ← میلیاردها', GRN, '#ebfbee', 16);
     return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      tb.show(p(1, 'عدد اول، کرهٔ زمین', .7));
-      var a1 = p(1, 'عدد اول، کرهٔ زمین', .6);
-      ['۷', '۲', '۹', '۶', '۵', '۴', '۳', '۵', '۷', '۰'].forEach(function (s, k) { tb.digit([2, 3, 4, 5, 6, 7, 8, 9, 10, 11][k], s, cl(a1 * 2 - .3 - k * .14), '#87510d'); });
-      tb.digit(0, '۰', cl(a1 * 2 - 1.7), '#868e96'); tb.digit(1, '۰', cl(a1 * 2 - 1.8), '#868e96');
-      var a2 = p(2, 'عدد دوم، آسیا', .5);
-      ['۴', '۱', '۶', '۴', '۲', '۵', '۲', '۰', '۰', '۰'].forEach(function (s, k) { tb.digit([2, 3, 4, 5, 6, 7, 8, 9, 10, 11][k], s, cl(a2 * 2 - .3 - k * .12), '#1864ab'); });
-      tb.digit(0, '۰', cl(a2 * 2 - 1.5), '#868e96'); tb.digit(1, '۰', cl(a2 * 2 - 1.6), '#868e96');
-      chipAt(tg[0], 200, 375, cl(a1 * 1.2 - .2)); chipAt(tg[1], 560, 375, cl(a2 * 1.2 - .2));
-      var a3 = p(2, 'مسلمانان', .5, .3);
-      tb.digit(2, '۱', cl(a3 * 2 - .3), '#2b8a3e'); tb.digit(3, '۶', cl(a3 * 2 - .5), '#2b8a3e');
-      ['۰', '۰', '۰', '۰', '۰', '۰', '۰', '۰'].forEach(function (s, k) { tb.digit([4, 5, 6, 7, 8, 9, 10, 11][k], s, cl(a3 * 2 - .7 - k * .08), '#868e96'); });
-      var a4 = p(3, 'ایران', .5);
-      tb.digit(3, '۷', cl(a4 * 2 - .3), '#e8590c'); tb.digit(4, '۸', cl(a4 * 2 - .4), '#e8590c'); tb.digit(5, '۴', cl(a4 * 2 - .55), '#e8590c'); tb.digit(6, '۲', cl(a4 * 2 - .7), '#e8590c');
-      ['۰', '۰', '۰', '۰', '۰', '۰', '۰'].forEach(function (s, k) { tb.digit([0, 1, 2, 7, 8, 9, 10, 11][k], s, cl(a4 * 2 - .85 - k * .07), '#868e96'); });
-      tb.digit(11, '۰', cl(a4 * 2 - 1.4), '#868e96');
-      chipAt(tg[2], 200, 425, cl(a3 * 1.2 - .2)); chipAt(tg[3], 560, 425, cl(a4 * 1.2 - .2));
-      var a5 = p(3, 'تهران', .5, .3);
-      tb.digit(3, '۱', cl(a5 * 2 - .3), '#7048e8'); tb.digit(4, '۲', cl(a5 * 2 - .4), '#7048e8'); tb.digit(5, '۵', cl(a5 * 2 - .55), '#7048e8'); tb.digit(6, '۵', cl(a5 * 2 - .7), '#7048e8'); tb.digit(7, '۰', cl(a5 * 2 - .85), '#868e96');
-      ['۰', '۰', '۰', '۰', '۰', '۰'].forEach(function (s, k) { tb.digit([0, 1, 2, 8, 9, 10, 11][k], s, cl(a5 * 2 - 1 - k * .07), '#868e96'); });
-      chipAt(tg[4], 380, 475, cl(a5 * 1.2 - .2));
-      pcoT(ord, 380, 520, cl(p(3, 'حالا مقایسه کنید', .8) * 1.3 - .3));
-      thk(x, shw, 660, 230); bAt(bs, 660, 230, t, x, 0, W(0, 'کرهٔ زمین'));
+      var p = PPf(P, W); Q.draw(t, P, x);
+      var a = [p(1, 'جمعیت کره زمین', .6), p(2, 'جمعیت آسیا', .6), p(2, 'جمعیت مسلمانان', .6), p(3, 'جمعیت ایران', .6), p(3, 'جمعیت تهران', .6)];
+      var active = -1; for (var j = 0; j < a.length; j++) if (a[j] > 0) active = j;
+      tb.show(a[0]);
+      for (var k = 0; k < 12; k++) tb.digit(k, active < 0 ? '' : rows[active][1].charAt(k), active < 0 ? 0 : cl(a[active] * 2 - k * .06), active < 0 ? INK : (rows[active][1].charAt(k) === '۰' ? '#868e96' : BLUE));
+      labels.forEach(function(e, i) { chipAt(e, i % 2 ? 560 : 200, 335 + Math.floor(i / 2) * 50, a[i]); });
+      pcoT(hint, 380, 505, p(3, 'از راست گروه یکان', .6));
     };
   };
 
   /* ───────── s06: فعالیت ۲ ص۲۰ — چک‌پول‌ها ───────── */
   A.checks = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['فعالیت ۲ ص۲۰: چک‌پول‌ها', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    function check() { var c = g(L); K.rr(c, -55, -27, 110, 54, 7, '#d3f9d8', '#2b8a3e', 2.5); T(c, 0, -8, 'چک پول', { size: 14, fill: '#2b8a3e', w: 900, raw: true }); T(c, 0, 12, '۵۰۰٬۰۰۰ ریال', { size: 15, ltr: true, fill: INK, w: 900, raw: true }); op(c, 0); return c; }
-    var cs1 = [check(), check()], cs2 = [], cs3 = [];
-    for (var i = 0; i < 4; i++) cs2.push(check());
-    for (var j = 0; j < 6; j++) cs3.push(check());
-    var a1 = ch(L, L, '۲ × ۵۰۰٬۰۰۰ = ۱٬۰۰۰٬۰۰۰ ریال', { size: 22, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var a2 = ch(L, L, '۲٬۰۰۰ × ۵۰۰٬۰۰۰ = ۱٬۰۰۰٬۰۰۰٬۰۰۰ ریال', { size: 22, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var a3 = ch(L, L, '۱۰۰ × ۵۰۰٬۰۰۰ = ۵۰٬۰۰۰٬۰۰۰ ریال = ۵۰٬۰۰۰ تومان', { size: 19, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
-    return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      cs1.forEach(function (c, i) { pop(c, 180 + i * 120, 170, p(1, 'سؤال اول', .7, i * .2)); });
-      chipAt(a1, 560, 170, cl(p(1, 'سؤال اول', .7) * 1.5 - .4));
-      cs2.forEach(function (c, i) { pop(c, 110 + i * 115, 300, cl(p(2, 'سؤال دوم', .7) * 4 - i * .3)); });
-      chipAt(a2, 560, 300, cl(p(2, 'سؤال دوم', .7) * 1.5 - .3));
-      cs3.forEach(function (c, i) { pop(c, 110 + (i % 3) * 115, 430 + Math.floor(i / 3) * 62, cl(p(3, 'سؤال سوم', .7) * 6 - i * .25)); });
-      chipAt(a3, 560, 430, cl(p(3, 'سؤال سوم', .7) * 1.5 - .3));
-      thk(x, shw, 660, 230); bAt(bs, 660, 230, t, x, 0, W(0, 'می‌توانیم بخریم'));
+    var W = Wm(cx), Q = qs(sv, cx, {chips: [['فعالیت ۲ ص۲۰: چک‌پول‌ها', 0, 0]], gap: 280, cs: 19, until: 0}), L = Q.layer;
+    function row(t,c){ return ch(L,L,t,{size:21,bg:c || '#e7f5ff',fill:INK,stroke:'none'}); }
+    var a = row('۲ × ۵۰۰٬۰۰۰ = ۱٬۰۰۰٬۰۰۰');
+    var b = row('۱٬۰۰۰٬۰۰۰٬۰۰۰ ÷ ۵۰۰٬۰۰۰ = ۲٬۰۰۰', '#fff9db');
+    var c = row('۱۰۰ × ۵۰۰٬۰۰۰ = ۵۰٬۰۰۰٬۰۰۰');
+    var d = row('۵۰٬۰۰۰٬۰۰۰ ÷ ۱۰ = ۵٬۰۰۰٬۰۰۰', '#d3f9d8');
+    var r = pc(L,L,'ریال به تومان: تقسیم بر ده',GRN,'#ebfbee',17);
+    return function(t,P,x) { var p=PPf(P,W); Q.draw(t,P,x);
+      chipAt(a,380,160,p(1,'سؤال اول',.6));
+      chipAt(b,380,235,p(2,'یک میلیارد را',.6));
+      chipAt(c,380,310,p(3,'صد چک',.6));
+      chipAt(d,380,385,p(3,'بر ده تقسیم',.6));
+      pcoT(r,380,450,p(3,'هر تومان ده ریال',.6));
     };
   };
 
@@ -260,7 +235,7 @@ MATHFILM.anims(function (K) {
       var mc = ch(L, L, mid, { size: 19, bg: tag, fill: '#87510d', stroke: 'none' });
       var rc = ch(L, L, right, { size: 18, bg: '#f8f9fa', fill: INK, stroke: '#ced4da' });
       var ring = K.rr(g(L), 0, 0, 0, 0, 10, 'none', win === 'R' ? ORA : GRN, 4);
-      var f1 = pc(L, L, tag === '#fff9db' ? 'فاصله تا ' + right.slice(0, 7) : 'فاصله تا ' + left.slice(0, 7), SKY, '#e3fafc', 13);
+      var f1 = pc(L, L, y === 190 ? 'فاصله‌ها: ۷۵ میلیون و ۲۵ میلیون' : 'فاصلهٔ چپ: ۴ میلیون؛ فاصلهٔ راست: ۶ میلیون', SKY, '#e3fafc', 15);
       return { lc: lc, mc: mc, rc: rc, ring: ring, f1: f1 };
     }
     var r1 = row(190, '۴٬۹۰۰٬۰۰۰٬۰۰۰', '۴٬۹۷۵٬۰۰۰٬۰۰۰', '۵٬۰۰۰٬۰۰۰٬۰۰۰', 'R', '#fff9db');
@@ -270,11 +245,11 @@ MATHFILM.anims(function (K) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       chipAt(r1.lc, 150, 190, p(0, 'ردیف اول', .6)); chipAt(r1.mc, 380, 190, cl(p(0, 'ردیف اول', .6) * 1.5 - .4)); chipAt(r1.rc, 620, 190, cl(p(0, 'ردیف اول', .6) * 2 - .8));
       pcoT(r1.f1, 380, 240, cl(p(1, 'فاصله تا سمت راست', .7) * 1.4 - .4));
-      at(r1.ring, 620, 190, 0); r1.ring.setAttribute('width', 210); r1.ring.setAttribute('height', 60); r1.ring.setAttribute('x', -105); r1.ring.setAttribute('y', -30); op(r1.ring, cl(p(1, 'بیست‌وپنج از هفتاد‌وپنج کوچک‌تره', .8) * 1.5 - .5));
+      at(r1.ring, 620, 190, 1); r1.ring.setAttribute('width', 210); r1.ring.setAttribute('height', 60); r1.ring.setAttribute('x', -105); r1.ring.setAttribute('y', -30); op(r1.ring, cl(p(1, 'بیست‌وپنج از هفتاد‌وپنج کوچک‌تره', .8) * 1.5 - .5));
       chipAt(r2.lc, 150, 330, p(2, 'ردیف دوم', .6)); chipAt(r2.mc, 380, 330, cl(p(2, 'ردیف دوم', .6) * 1.5 - .4)); chipAt(r2.rc, 620, 330, cl(p(2, 'ردیف دوم', .6) * 2 - .8));
-      pcoT(r2.f1, 380, 380, cl(p(2, 'فاصله تا راست', .7) * 1.4 - .4));
-      at(r2.ring, 150, 330, 0); r2.ring.setAttribute('width', 210); r2.ring.setAttribute('height', 60); r2.ring.setAttribute('x', -105); r2.ring.setAttribute('y', -30); op(r2.ring, cl(p(2, 'چهار کوچک‌تره', .8) * 1.5 - .5));
-      pcoT(tip, 380, 450, cl(p(2, 'این همون ایدهٔ تقریبه', .8)));
+      pcoT(r2.f1, 380, 380, cl(p(2, 'فاصلهٔ عدد وسط تا سمت چپ', .7) * 1.4 - .4));
+      at(r2.ring, 150, 330, 1); r2.ring.setAttribute('width', 210); r2.ring.setAttribute('height', 60); r2.ring.setAttribute('x', -105); r2.ring.setAttribute('y', -30); op(r2.ring, cl(p(2, 'چون چهار کمتر از شش است', .8) * 1.5 - .5));
+      pcoT(tip, 380, 450, cl(p(2, 'نزدیک‌تر است', .8)));
       thk(x, shw, 660, 240); bAt(bs, 660, 240, t, x, 0, W(0, 'رنگ کنید'));
     };
   };
@@ -302,55 +277,64 @@ MATHFILM.anims(function (K) {
 
   /* ───────── s09: ص۲۱ فعالیت ۱ — سه محور تقریب ───────── */
   A.axes = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['فعالیت ۱ ص۲۱: محورها', 0, 0]], gap: 300, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var ax1 = axis(L, 90, 700, 175, 8, ['۶۰۰م', '۷۰۰م', '', '', '', '', '', '']);
-    var ax2 = axis(L, 90, 700, 300, 8, ['۱ میلیارد', '۲ میلیارد', '', '', '', '', '', '']);
-    var ax3 = axis(L, 90, 700, 425, 8, ['۱۰ میلیارد', '۲۰ میلیارد', '', '', '', '', '', '']);
-    function tickLbl(ax, idx, s) { ax.tl[idx].e.textContent = s; }
-    tickLbl(ax1, 1, '۷۰۰م'); tickLbl(ax1, 5, '۱٬۱۰۰م'); tickLbl(ax1, 6, '۱٬۲۰۰م'); tickLbl(ax1, 7, '۱٬۳۰۰م');
-    tickLbl(ax2, 5, '۶ میلیارد'); tickLbl(ax2, 6, '۷ میلیارد'); tickLbl(ax2, 7, '۸ میلیارد');
-    tickLbl(ax3, 6, '۷۰ میلیارد'); tickLbl(ax3, 7, '۸۰ میلیارد');
-    var c1 = ch(L, L, '۱٬۲۵۰٬۰۰۰٬۰۰۰ بین ۱٬۲۰۰ و ۱٬۳۰۰', { size: 16, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var c2 = ch(L, L, '۳٬۲۹۴٬۶۷۰٬۰۰۰ بین تیک ۳ و ۴', { size: 16, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var c3 = ch(L, L, '۴۳٬۹۷۵٬۰۰۰٬۰۰۰ بین ۴۰ و ۵۰ میلیارد', { size: 16, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var f1 = ch(L, L, 'فلش ≈ ۹۵۰٬۰۰۰٬۰۰۰', { size: 17, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var f2 = ch(L, L, 'فلش ≈ ۵٬۰۰۰٬۰۰۰٬۰۰۰', { size: 17, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var f3 = ch(L, L, 'فلش ≈ ۷۰٬۰۰۰٬۰۰۰٬۰۰۰', { size: 17, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var gv = S(g(L), 'path', { d: 'M0 -12 L0 8 M-6 1 L0 10 L6 1', fill: 'none', stroke: GRN, 'stroke-width': 5, 'stroke-linecap': 'round' }); op(gv, 0);
-    return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      ax1.show(p(1, 'محور اول', .6)); ax2.show(p(3, 'محور دوم', .5)); ax3.show(p(4, 'محور سوم', .5));
-      chipAt(c1, 380, 135, cl(p(1, 'کادر زرد', .7) * 1.3 - .3));
-      chipAt(c2, 380, 260, cl(p(3, 'کادر زرد', .7) * 2 - .5));
-      chipAt(c3, 380, 385, cl(p(4, 'کادر زرد', .7) * 2.5 - .8));
-      chipAt(f1, 760, 175, cl(p(2, 'فلش سبز محور اول', .7) * 1.5 - .5));
-      chipAt(f2, 760, 300, cl(p(3, 'فلش سبز روی تیک پنجم', .7) * 2 - .3));
-      chipAt(f3, 760, 425, cl(p(4, 'فلش سبز هم نزدیک تیک هفتمه', .7) * 2.5 - .6));
-      var ga = cl(p(4, 'نکتهٔ این فعالیت', .7) * 2 - 1.8); at(gv, 500, 175); op(gv, ga);
-      pcoT(tick(L, .9), 380, 500, cl(p(4, 'اول مقیاس تیک‌ها', .8)));
-      thk(x, shw, 660, 230); bAt(bs, 660, 230, t, x, 0, W(0, 'مشخص کنید'));
+    var W = Wm(cx), Q = qs(sv, cx, {chips: [['فعالیت ۱ ص۲۱: محورهای عددی', 0, 0]], gap: 300, cs: 19, until: 0}), L = Q.layer;
+    var xs = 75, xe = 685, step = (xe - xs) / 8, y = 300;
+    function makeAxis(labels, title) {
+      var root = g(L), line = S(root, 'line', {x1: xs, y1:y, x2:xe, y2:y, stroke: PUR, 'stroke-width': 4});
+      var ticks = [], nums = [];
+      labels.forEach(function(v,i) { var x=xs+i*step;
+        ticks.push(S(root, 'line', {x1:x, y1:y-9, x2:x, y2:y+9, stroke:PNK, 'stroke-width':3}));
+        nums.push(T(root,x,y+34,v,{size:15,w:900,fill:INK,ltr:true,raw:true}));
+      });
+      var head=pc(L,L,title,BLUE,'#e7f5ff',17);
+      op(root,0); return {root:root,ticks:ticks,nums:nums,head:head};
+    }
+    var a=makeAxis(['۶۰۰','۷۰۰','۸۰۰','۹۰۰','۱٬۰۰۰','۱٬۱۰۰','۱٬۲۰۰','۱٬۳۰۰','۱٬۴۰۰'],'محور اول: عددها به میلیون؛ گام صد میلیون');
+    var b=makeAxis(['۱','۲','۳','۴','۵','۶','۷','۸','۹'],'محور دوم: عددها به میلیارد؛ گام یک میلیارد');
+    var c=makeAxis(['۱۰','۲۰','۳۰','۴۰','۵۰','۶۰','۷۰','۸۰','۹۰'],'محور سوم: عددها به میلیارد؛ گام ده میلیارد');
+    function marker(color) { var r=g(L); S(r,'circle',{cx:0,cy:0,r:8,fill:color,stroke:'#fff','stroke-width':2}); op(r,0); return r; }
+    function arrow() { var r=g(L); S(r,'path',{d:'M0 -32 L0 -10 M-7 -17 L0 -9 L7 -17',fill:'none',stroke:GRN,'stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'}); op(r,0); return r; }
+    var d1=marker(ORA), d2=marker(ORA), d3=marker(ORA), f1=arrow(), f2=arrow(), f3=arrow();
+    function msg(text,bg) {return ch(L,L,text,{size:18,bg:bg||'#fff9db',fill:INK,stroke:'none'});}
+    var a1=msg('۱٬۲۰۰٬۰۰۰٬۰۰۰ < ۱٬۲۵۰٬۰۰۰٬۰۰۰ < ۱٬۳۰۰٬۰۰۰٬۰۰۰');
+    var a2=pc(L,L,'پیکان بین نهصد میلیون و یک میلیارد؛ تخمین: نهصد و هشتاد میلیون',GRN,'#ebfbee',14);
+    var b1=msg('۳٬۰۰۰٬۰۰۰٬۰۰۰ < ۳٬۷۹۴٬۶۷۰٬۰۰۰ < ۴٬۰۰۰٬۰۰۰٬۰۰۰');
+    var b2=pc(L,L,'پیکان بین پنج و شش میلیارد؛ تخمین: پنج میلیارد و دویست و پنجاه میلیون',GRN,'#ebfbee',14);
+    var c1=msg('۴۰٬۰۰۰٬۰۰۰٬۰۰۰ < ۴۳٬۹۷۵٬۰۰۰٬۰۰۰ < ۵۰٬۰۰۰٬۰۰۰٬۰۰۰');
+    var c2=pc(L,L,'پیکان بین هفتاد و هشتاد میلیارد؛ تخمین: هفتاد و هشت میلیارد',GRN,'#ebfbee',14);
+    var legend=pc(L,L,'نقطهٔ نارنجی: عدد زرد کتاب   •   پیکان سبز: مقدار تقریبی',TEAL,'#ebfbee',14);
+    function showAxis(ax,alpha,fill) {op(ax.root,alpha); pcoT(ax.head,380,180,alpha);
+      ax.nums.forEach(function(n,i){op(n,i<2?1:cl(fill*9-(i-2)*.75));});
+      ax.ticks.forEach(function(n,i){op(n,i<2?1:cl(fill*9-(i-2)*.75));});
+    }
+    function markerAt(m,index,alpha) {at(m,xs+step*index,y);op(m,cl(alpha));}
+    return function(t,P,x) {
+      var p=PPf(P,W); Q.draw(t,P,x);
+      var aVis=cl(p(1,0,.6))*(1-cl(p(4,0,.3))), bVis=cl(p(4,0,.5))*(1-cl(p(5,0,.3))), cVis=cl(p(5,0,.5));
+      showAxis(a,aVis,p(1,'هر تیک صد میلیون',.7));showAxis(b,bVis,p(4,'هر تیک یک میلیارد',.7));showAxis(c,cVis,p(5,'هر تیک ده میلیارد',.7));
+      markerAt(d1,6.5,aVis*p(2,'وسط تیک',.6)); markerAt(f1,3.82,aVis*p(3,'پیکان سبز محور اول',.6));
+      markerAt(d2,2.795,bVis*p(4,'نزدیک‌تر به چهار میلیارد',.6));markerAt(f2,4.25,bVis*p(4,'پیکان سبز بین پنج',.6));
+      markerAt(d3,3.3975,cVis*p(5,'بین چهل و پنجاه میلیارد',.6));markerAt(f3,6.8,cVis*p(5,'پیکان سبز بین هفتاد',.6));
+      chipAt(a1,380,400,aVis*p(2,'درست وسط تیک',.6));pcoT(a2,380,455,aVis*p(3,'نهصد و هشتاد میلیون',.6));
+      chipAt(b1,380,400,bVis*p(4,'بین سه و چهار میلیارد',.6));pcoT(b2,380,455,bVis*p(4,'پنج میلیارد و دویست و پنجاه',.6));
+      chipAt(c1,380,400,cVis*p(5,'بین چهل و پنجاه میلیارد',.6));pcoT(c2,380,455,cVis*p(5,'هفتاد و هشت میلیارد',.6));
+      pcoT(legend,380,495,cl(p(2,'نقطه را',.6)));
     };
   };
 
   /* ───────── s10: ص۲۱ فعالیت ۲ — مقایسهٔ دو عدد ───────── */
   A.cmp21 = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['فعالیت ۲ ص۲۱: مقایسه', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var n1 = ch(L, L, '۹۹۹٬۷۸۵٬۰۰۰ — ۹ رقم', { size: 23, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var n1x = pc(L, L, 'گروه‌ها: ۹۹۹ | ۷۸۵ | ۰۰۰', SKY, '#e3fafc', 15);
-    var n2 = ch(L, L, '۱٬۰۰۰٬۷۵۳٬۰۰۰ — ۱۰ رقم', { size: 23, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var n2x = pc(L, L, 'گروه‌ها: ۱ | ۰۰۰ | ۷۵۳ | ۰۰۰', GRN, '#ebfbee', 15);
-    var res = ch(L, L, '۹۹۹٬۷۸۵٬۰۰۰ < ۱٬۰۰۰٬۷۵۳٬۰۰۰', { size: 26, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
-    var law = pc(L, L, 'هر عدد ده‌رقمی از هر نه‌رقمی بزرگ‌تر است', TEAL, '#ebfbee', 17);
-    return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      chipAt(n1, 250, 170, p(1, 'گام اول، تعداد رقم‌ها', .6)); pcoT(n1x, 250, 218, cl(p(1, 'گام اول، تعداد رقم‌ها', .7) * 1.4 - .4));
-      chipAt(n2, 540, 170, cl(p(1, 'گام اول، تعداد رقم‌ها', .6) * 2 - .7)); pcoT(n2x, 540, 218, cl(p(1, 'گام اول، تعداد رقم‌ها', .7) * 2 - 1));
-      chipAt(res, 380, 290, cl(p(1, 'کوچک‌تر از', .7) * 1.3 - .3));
-      pcoT(law, 380, 350, cl(p(1, 'چون خانۀ میلیارد داره', .8) * 1.4 - .4));
-      pcoT(txtE(L, '۹۹۹٬۷۸۵٬۰۰۰ فقط یک میلیون و دویست‌وهشتاد‌وپنج هزار مونده به یک میلیارد', PNK, 15), 380, 420, cl(p(2, 'یه نگاه قشنگ دیگه', .7) * 1.4 - .4));
-      thk(x, shw, 660, 240); bAt(bs, 660, 240, t, x, 0, W(0, 'توضیح دهید'));
+    var W=Wm(cx), Q=qs(sv,cx,{chips:[['فعالیت ۲ ص۲۱: مقایسه',0,0]],gap:280,cs:19,until:0}), L=Q.layer;
+    function row(t,c){return ch(L,L,t,{size:21,bg:c||'#e7f5ff',fill:INK,stroke:'none'});}
+    var a=row('۹۹۹٬۷۸۵٬۰۰۰ < ۱٬۰۰۰٬۷۵۳٬۰۰۰','#fff9db');
+    var b=pc(L,L,'عدد اول: نه رقم؛ عدد دوم: ده رقم',BLUE,'#e7f5ff',18);
+    var c=row('۱٬۰۰۰٬۰۰۰٬۰۰۰ − ۹۹۹٬۷۸۵٬۰۰۰ = ۲۱۵٬۰۰۰');
+    var d=row('۱٬۰۰۰٬۷۵۳٬۰۰۰ − ۱٬۰۰۰٬۰۰۰٬۰۰۰ = ۷۵۳٬۰۰۰','#d3f9d8');
+    var note=pc(L,L,'اولی کمتر و دومی بیشتر از یک میلیارد است',GRN,'#ebfbee',17);
+    return function(t,P,x){var p=PPf(P,W);Q.draw(t,P,x);
+      chipAt(a,380,170,p(1,'بزرگ‌تر است',.6));pcoT(b,380,230,p(1,'نه رقم دارد',.6));
+      chipAt(c,380,310,p(2,'دویست و پانزده هزار',.6));chipAt(d,380,375,p(2,'هفتصد و پنجاه و سه هزار',.6));
+      pcoT(note,380,440,p(2,'پس عدد اول',.6));
     };
   };
 
@@ -366,8 +350,8 @@ MATHFILM.anims(function (K) {
     var way = pc(L, L, 'روش همیشه یکی است: هزینه منهای اهدا', TEAL, '#ebfbee', 16);
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
-      pcoT(st, 380, 150, p(1, 'توضیح راه دانش‌آموز', .6));
-      chipAt(dv, 380, 215, cl(p(1, 'توضیح راه دانش‌آموز', .7) * 1.3 - .3)); pcoT(dvx, 380, 262, cl(p(1, 'پولی که هنوز لازمه', .7) * 1.5 - .5));
+      pcoT(st, 380, 150, p(1, 'هزینه کل', .6));
+      chipAt(dv, 380, 215, cl(p(1, 'هشتصد و هفتاد منهای', .7) * 1.3 - .3)); pcoT(dvx, 380, 262, cl(p(1, 'از کل کم می‌کنیم', .7) * 1.5 - .5));
       pcoT(q2, 380, 325, cl(p(2, 'حالا سؤال ادامهٔ کتاب', .7)));
       chipAt(a2, 380, 385, cl(p(2, 'پس دیگر لازمه', .7) * 1.3 - .3));
       pcoT(way, 380, 445, cl(p(2, 'اگه خیّران مقدار دیگه‌ای', .8) * 1.4 - .4));
@@ -377,132 +361,128 @@ MATHFILM.anims(function (K) {
 
   /* ───────── s12: فعالیت ۲ ص۲۲ — فروش روزانهٔ خودرو ───────── */
   A.cars = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['فعالیت ۲ ص۲۲: فروش خودرو', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var st = pc(L, L, 'قیمت هر خودرو: ۲۹۵٬۰۰۰٬۰۰۰ ریال؛ روزانه ۶۰ دستگاه', INK, '#f8f9fa', 15);
-    var s1 = ch(L, L, '۲۹۵ × ۶ = ۱٬۷۷۰', { size: 21, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
-    var s2 = ch(L, L, '۲۹۵ × ۶۰ = ۱۷٬۷۰۰', { size: 21, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
-    var s3 = ch(L, L, '۷ تا صفر می‌چسبد → ۱۷٬۷۰۰٬۰۰۰٬۰۰۰ ریال', { size: 22, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
-    var chk = pc(L, L, 'چکِ تقریبی: ۶۰ × ~۳۰۰ میلیون ≈ ۱۸ میلیارد', TEAL, '#ebfbee', 15);
-    return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      pcoT(st, 380, 150, p(1, 'فروش روزانه', .6));
-      chipAt(s1, 250, 220, p(1, 'راز ضرب‌های صفردار', .6)); chipAt(s2, 250, 280, cl(p(2, 'حالا ضربدر شیشده', .7) * 2 - .7));
-      chipAt(s3, 550, 250, cl(p(2, 'صفرهای خود عددها', .7) * 1.3 - .3));
-      pcoT(txtE(L, 'هفده میلیارد و هفتصد میلیون ریال در روز!', '#8a0d0d', 17), 380, 340, cl(p(2, 'هفت تا صفر', .8) * 1.4 - .4));
-      pcoT(chk, 380, 410, cl(p(3, 'چک تقریبی', .7)));
-      pcoT(tick(L, .9), 380, 460, cl(p(3, 'حسابمون سالمه', .8) * 1.4 - .4));
-      thk(x, shw, 660, 240); bAt(bs, 660, 240, t, x, 0, W(0, 'می‌شود'));
+    var W=Wm(cx), Q=qs(sv,cx,{chips:[['کار در کلاس ص۲۲: فروش خودرو',0,0]],gap:280,cs:19,until:0}), L=Q.layer;
+    function row(t,c){return ch(L,L,t,{size:20,bg:c||'#e7f5ff',fill:INK,stroke:'none'});}
+    var a=row('۲۹۵ × ۶ = ۱٬۷۷۰');
+    var b=row('۱٬۷۷۰ × ۱۰٬۰۰۰٬۰۰۰ = ۱۷٬۷۰۰٬۰۰۰٬۰۰۰','#fff9db');
+    var c=row('۲۹۵٬۰۰۰٬۰۰۰ × ۶۰ = ۱۷٬۷۰۰٬۰۰۰٬۰۰۰','#d3f9d8');
+    var d=pc(L,L,'فروش روزانه به ریال',GRN,'#ebfbee',17);
+    var e=row('۳۰۰٬۰۰۰٬۰۰۰ × ۶۰ = ۱۸٬۰۰۰٬۰۰۰٬۰۰۰');
+    var difference=row('۱۸٬۰۰۰٬۰۰۰٬۰۰۰ − ۱۷٬۷۰۰٬۰۰۰٬۰۰۰ = ۳۰۰٬۰۰۰٬۰۰۰','#fff9db');
+    return function(t,P,x){var p=PPf(P,W);Q.draw(t,P,x);
+      chipAt(a,380,160,p(1,'هزار و هفتصد و هفتاد',.6));
+      chipAt(b,380,235,p(2,'هزار و هفتصد و هفتاد را',.6));
+      chipAt(c,380,310,p(2,'هفده میلیارد و هفتصد میلیون',.6));
+      pcoT(d,380,355,p(2,'هفده میلیارد و هفتصد میلیون',.6));
+      chipAt(e,380,420,p(2,'سیصد میلیون ضربدر شصت',.6));
+      chipAt(difference,380,480,p(3,'فاصله این دو عدد',.6));
     };
   };
 
   /* ───────── s13: تمرین ۱ ص۲۲ — برج کاغذ ───────── */
   A.paper = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['تمرین ۱ ص۲۲: برج کاغذ', 0, 0]], gap: 300, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var p1 = ch(L, L, '۵۰۰ برگ = ۵ سانتی‌متر → ۱۰۰ برگ ≈ ۱ سانتی‌متر', { size: 20, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
-    var p2 = ch(L, L, '۱٬۰۰۰٬۰۰۰٬۰۰۰ ÷ ۱۰۰ = ۱۰٬۰۰۰٬۰۰۰ دستهٔ صدتایی', { size: 19, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var p3 = ch(L, L, '۱۰٬۰۰۰٬۰۰۰ سانتی‌متر = ۱۰۰٬۰۰۰ متر', { size: 19, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var p4 = ch(L, L, '۱۰۰٬۰۰۰ متر = ۱۰۰ کیلومتر!', { size: 24, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
-    var cmp = pc(L, L, 'حدوداً نصفِ راهِ تهران تا اصفهان', PNK, '#fff0f6', 16);
-    var stack = g(L); for (var i = 0; i < 14; i++) K.rr(stack, -40, -i * 9, 80, 8, 2, '#ffec99', '#e67700', 1.5); op(stack, 0);
-    return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      pop(stack, 130, 190, p(1, 'قدم اول', .6));
-      chipAt(p1, 470, 165, p(1, 'قدم اول', .6));
-      chipAt(p2, 470, 225, cl(p(2, 'قدم دوم', .7) * 1.3 - .3));
-      chipAt(p3, 470, 285, cl(p(3, 'قدم سوم', .7) * 1.3 - .3));
-      chipAt(p4, 380, 350, cl(p(3, 'می‌شه صد کیلومتر', .8) * 1.3 - .3));
-      pcoT(cmp, 380, 410, cl(p(3, 'نصفِ فاصلهٔ تهران', .7) * 1.4 - .4));
-      thk(x, shw, 660, 240); bAt(bs, 660, 240, t, x, 0, W(0, 'چند سانتی‌متر'));
+    var W=Wm(cx), Q=qs(sv,cx,{chips:[['تمرین ۱ ص۲۲: برج کاغذ',0,0]],gap:280,cs:19,until:0}), L=Q.layer;
+    function row(text,color){return ch(L,L,text,{size:20,bg:color||'#e7f5ff',fill:INK,stroke:'none'});}
+    var a=row('۵۰۰ ÷ ۱۰۰ = ۵');
+    var a2=row('۵ ÷ ۵ = ۱','#d3f9d8');
+    var b=row('۱٬۰۰۰٬۰۰۰٬۰۰۰ ÷ ۱۰۰ = ۱۰٬۰۰۰٬۰۰۰','#fff9db');
+    var c=row('۱۰٬۰۰۰٬۰۰۰ ÷ ۱۰۰ = ۱۰۰٬۰۰۰');
+    var d=row('۱۰۰٬۰۰۰ ÷ ۱٬۰۰۰ = ۱۰۰','#d3f9d8');
+    var l1=pc(L,L,'پنج دستهٔ صدبرگی؛ هر دسته تقریباً یک سانتی‌متر',BLUE,'#e7f5ff',15);
+    var l2=pc(L,L,'تبدیل سانتی‌متر به متر و سپس کیلومتر',GRN,'#ebfbee',15);
+    return function(t,P,x){var p=PPf(P,W);Q.draw(t,P,x);
+      chipAt(a,380,135,p(1,'قدم اول',.6));chipAt(a2,380,195,p(1,'یک سانتی',.6));
+      pcoT(l1,380,240,p(1,'یک‌پنجم',.6));chipAt(b,380,300,p(2,'تقسیم بر صد',.6));
+      chipAt(c,380,360,p(3,'بر صد تقسیم',.6));chipAt(d,380,420,p(3,'تقسیم بر هزار',.6));
+      pcoT(l2,380,470,p(3,'تبدیل واحد',.6));
     };
   };
 
   /* ───────── s14: تمرین ۲ ص۲۲ — سه کارت عددنویسی ───────── */
   A.cards = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['تمرین ۲ ص۲۲: کارت‌ها', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var tgt = ch(L, L, 'دویست و هفتاد میلیون و هفده هزار = ۲۷۰٬۰۱۷٬۰۰۰', { size: 20, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
-    var c1 = K.card(L, L, 160, 240, { fill: '#fff', stroke: RED }); T(c1, 0, -20, 'کارت ۱', { size: 16, w: 900, fill: RED, raw: true }); T(c1, 0, 16, '۲۷۰۱۷۰۰۰', { size: 24, ltr: true, w: 900, fill: INK, raw: true });
-    var c2 = K.card(L, L, 380, 240, { fill: '#fff', stroke: GRN }); T(c2, 0, -20, 'کارت ۲', { size: 16, w: 900, fill: GRN, raw: true }); T(c2, 0, 16, '۲۷۰۰۱۷۰۰۰', { size: 24, ltr: true, w: 900, fill: INK, raw: true });
-    var c3 = K.card(L, L, 600, 240, { fill: '#fff', stroke: RED }); T(c3, 0, -20, 'کارت ۳', { size: 16, w: 900, fill: RED, raw: true }); T(c3, 0, 16, '۲۷۰۱۷۰۰۰۰', { size: 24, ltr: true, w: 900, fill: INK, raw: true });
-    var e1 = pc(L, L, '۸ رقم! می‌شود ۲۷٬۰۱۷٬۰۰۰ — عدد را کوچک کرده', RED, '#fff5f5', 14);
-    var e3 = pc(L, L, 'می‌شود ۲۷۰٬۱۷۰٬۰۰۰ — یک صفر اضافه در هزارها', ORA, '#fff4e6', 14);
-    var ok = ch(L, L, 'کارت ۲ درست است', { size: 22, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      chipAt(tgt, 380, 150, p(1, 'عدد کتابی', .6));
-      pop(c1, 160, 240, p(2, 'کارت اول', .6)); pop(c2, 380, 240, cl(p(3, 'کارت دوم', .6) * 2 - .6)); pop(c3, 600, 240, cl(p(2, 'کارت سوم', .6) * 3 - 1.2));
-      pcoT(e1, 160, 315, cl(p(2, 'هشت رقمه', .7) * 1.4 - .4));
-      pcoT(e3, 600, 315, cl(p(2, 'کارت سوم', .7) * 1.4 - .4));
-      chipAt(ok, 380, 380, cl(p(3, 'این کارت درسته', .8) * 1.3 - .3));
-      pcoT(txtE(L, 'گروه‌گروه سه‌سه‌تا بخوانید؛ یک صفر جابه‌جا = صد برابر تفاوت', TEAL, 15), 380, 440, cl(p(3, 'درسِ این تمرین', .8) * 1.3 - .3));
-      thk(x, shw, 660, 240); bAt(bs, 660, 240, t, x, 0, W(0, 'درست است'));
+    var W=Wm(cx), Q=qs(sv,cx,{chips:[['تمرین ۲ ص۲۲: ارزش مکانی کارت‌ها',0,0]],gap:280,cs:19,until:0}), L=Q.layer;
+    var xs=[250,410,570], titleY=155;
+    var heads=['میلیون‌ها','هزارها','یکان'].map(function(t,i){var e=pc(L,L,t,BLUE,'#e7f5ff',16); at(e,xs[i],titleY);op(e,0);return e;});
+    function makeRow(label, groups, y, bad, bg) {
+      var out={label:pc(L,L,label,INK,'#f8f9fa',15), cells:[],y:y};
+      groups.forEach(function(v,i){
+        var g0=g(L), fill=i===bad ? '#fff0f0' : bg;
+        K.rr(g0,-65,-23,130,46,12,fill,i===bad ? RED : '#adb5bd',i===bad ? 3 : 1.5);
+        T(g0,0,0,v,{size:23,ltr:true,w:900,fill:i===bad?RED:INK,raw:true});op(g0,0);out.cells.push(g0);
+      });
+      return out;
+    }
+    var target=makeRow('عدد درست',['۲۷۰','۰۱۷','۰۰۰'],225,-1,'#d3f9d8');
+    var left=makeRow('کارت چپ',['۲۷','۰۱۷','۰۰۰'],300,0,'#fff');
+    var mid=makeRow('کارت وسط',['۲۷۰','۰۱۷','۰۰۰'],375,-1,'#d3f9d8');
+    var right=makeRow('کارت راست',['۲۷۰','۱۷۰','۰۰۰'],450,1,'#fff');
+    var explain=pc(L,L,'از راست سه‌تا سه‌تا جدا کن؛ هر گروه را در جای خودش بخوان',TEAL,'#ebfbee',15);
+    function show(row,alpha,parts) {pcoT(row.label,100,row.y,alpha); row.cells.forEach(function(c,i){pop(c,xs[i],row.y,alpha*parts[i]);});}
+    return function(t,P,x){var p=PPf(P,W); Q.draw(t,P,x);
+      var stage=cl(p(1,0,.6));heads.forEach(function(h){op(h,stage);});
+      show(target,stage,[p(1,'دویست و هفتاد می‌نویسیم',.5),p(1,'صفر، یک، هفت',.5),p(1,'سه صفر می‌گذاریم',.5)]);
+      var l=p(2,'کارت سمت چپ',.6), m=p(3,'کارت وسط',.6), r=p(4,'کارت سمت راست',.6);
+      show(left,l,[1,1,1]);show(mid,m,[1,1,1]);show(right,r,[1,1,1]);
+      pcoT(explain,380,510,p(4,'جای هر رقم',.6));
     };
   };
 
   /* ───────── s15: تمرین ۳ ص۲۲ — نابرابری ───────── */
   A.ineq = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['تمرین ۳ ص۲۲: نابرابری', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var ex = ch(L, L, '؟ + ۹۰۰٬۰۰۰٬۰۰۰ < ۱٬۰۰۰٬۰۰۰٬۰۰۰', { size: 25, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var b1 = pc(L, L, '۹۰۰ + ۱۰۰ = ۱٬۰۰۰ میلیون: برابر می‌شود؛ پس باید کمتر از ۱۰۰ میلیون باشد', TEAL, '#ebfbee', 15);
-    var e1 = ch(L, L, '۰ + ۹۰۰م = ۹۰۰م < ۱٬۰۰۰م', { size: 18, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var e2 = ch(L, L, '۱۰٬۰۰۰٬۰۰۰: می‌شود ۹۱۰٬۰۰۰٬۰۰۰', { size: 18, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var e3 = ch(L, L, '۵۰٬۰۰۰٬۰۰۰: می‌شود ۹۵۰٬۰۰۰٬۰۰۰', { size: 18, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var e4 = ch(L, L, '۹۹٬۹۹۹٬۹۹۹: می‌شود ۹۹۹٬۹۹۹٬۹۹۹ (بزرگ‌ترین)', { size: 18, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
-    return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      chipAt(ex, 380, 165, p(1, 'بیایید مرز رو پیدا کنیم', .6));
-      pcoT(b1, 380, 225, cl(p(1, 'بیایید مرز رو پیدا کنیم', .7) * 1.3 - .3));
-      chipAt(e1, 190, 300, p(2, 'چهار تا مثال', .55)); chipAt(e2, 560, 300, cl(p(2, 'چهار تا مثال', .55) * 2 - .6));
-      chipAt(e3, 190, 360, cl(p(2, 'چهار تا مثال', .55) * 3 - 1.3)); chipAt(e4, 560, 360, cl(p(2, 'چهار تا مثال', .55) * 4 - 2));
-      pcoT(txtE(L, 'جای خالی: هر عددی از ۰ تا ۹۹٬۹۹۹٬۹۹۹', PUR, 16), 380, 425, cl(p(2, 'بزرگ‌ترین ممکن', .8) * 1.3 - .3));
-      thk(x, shw, 660, 240); bAt(bs, 660, 240, t, x, 0, W(0, 'مثال بزنید'));
+    var W=Wm(cx), Q=qs(sv,cx,{chips:[['تمرین ۳ ص۲۲: نابرابری',0,0]],gap:280,cs:19,until:0}), L=Q.layer;
+    function row(t,c){return ch(L,L,t,{size:20,bg:c||'#e7f5ff',fill:INK,stroke:'none'});}
+    var q=pc(L,L,'یک میلیارد از جمع نهصد میلیون و جای خالی کوچک‌تر است',TEAL,'#ebfbee',16);
+    var b=row('۹۰۰٬۰۰۰٬۰۰۰ + ۱۰۰٬۰۰۰٬۰۰۰ = ۱٬۰۰۰٬۰۰۰٬۰۰۰','#fff9db');
+    var tip=pc(L,L,'برابری کافی نیست؛ جای خالی باید بزرگ‌تر از صد میلیون باشد',ORA,'#fff4e6',16);
+    var e=row('۹۰۰٬۰۰۰٬۰۰۰ + ۱۱۰٬۰۰۰٬۰۰۰ = ۱٬۰۱۰٬۰۰۰٬۰۰۰','#d3f9d8');
+    var r=row('۱٬۰۰۰٬۰۰۰٬۰۰۰ < ۱٬۰۱۰٬۰۰۰٬۰۰۰','#d3f9d8');
+    var note=pc(L,L,'در عددهای طبیعی، کوچک‌ترین جواب: صد میلیون و یک',BLUE,'#e7f5ff',16);
+    return function(t,P,x){var p=PPf(P,W);Q.draw(t,P,x);
+      pcoT(q,380,145,p(0,'در کتاب',.6)); chipAt(b,380,215,p(1,'دقیقاً یک میلیارد',.6));
+      pcoT(tip,380,275,p(1,'برابری کافی نیست',.6)); chipAt(e,380,340,p(2,'برای نمونه',.6));
+      chipAt(r,380,400,p(2,'کوچک‌تر است',.6));pcoT(note,380,455,p(1,'کوچک‌ترین جواب',.6));
     };
   };
 
   /* ───────── s16: تمرین ۴ ص۲۳ — جمعیت چهار کشور ───────── */
   A.t4 = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['تمرین ۴ ص۲۳: چهار کشور', 0, 0]], gap: 300, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var rows = [['ایران', '۷۸٬۴۲۰٬۰۰۰'], ['افغانستان', '۳۱٬۳۰۰٬۰۰۰'], ['پاکستان', '۱۸۰٬۲۳۰٬۰۰۰'], ['قزاقستان', '۱۷٬۶۱۰٬۰۰۰']];
-    var nm = rows.map(function (q) { return pc(L, L, q[0] + ' ' + q[1], INK, '#f8f9fa', 15); });
-    var g1 = ['۷۸م', '۳۱م', '۱۸۰م', '۱۸م'].map(function (v, i) { return ch(L, L, v, { size: 17, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' }); });
-    var s1 = ch(L, L, 'الف) ۷۸ + ۳۱ + ۱۸۰ + ۱۸ = ۳۰۷ → ۳۰۷٬۰۰۰٬۰۰۰', { size: 20, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var g2 = ['۷۸٬۴۰۰', '۳۱٬۳۰۰', '۱۸۰٬۲۰۰', '۱۷٬۶۰۰'].map(function (v) { return ch(L, L, v, { size: 16, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' }); });
-    var s2 = ch(L, L, 'ب) ۳۰۷٬۵۰۰٬۰۰۰ (دقیق‌تر از الف)', { size: 20, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
-    var tip = pc(L, L, 'تقریبِ ریزتر، جابه‌جاییِ کمتر', TEAL, '#ebfbee', 16);
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['تمرین ۴ ص۲۳: جمعیت چهار کشور', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
+    var rows = ['ایران: ۷۸٬۴۲۰٬۰۰۰', 'افغانستان: ۳۱٬۳۰۰٬۰۰۰', 'پاکستان: ۱۸۰٬۲۲۰٬۰۰۰', 'قزاقستان: ۱۷٬۶۱۰٬۰۰۰'];
+    var names = rows.map(function(v) { return pc(L, L, v, INK, '#f8f9fa', 16); });
+    var sum = ch(L, L, 'مجموع دقیق: ۳۰۷٬۵۵۰٬۰۰۰', {size: 22, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none'});
+    var partA = ch(L, L, 'الف) با حذف: ۳۰۷٬۰۰۰٬۰۰۰', {size: 22, bg: '#fff9db', fill: '#87510d', stroke: 'none'});
+    var partB = ch(L, L, 'ب) ۷۸٬۴۰۰٬۰۰۰ + ۳۱٬۳۰۰٬۰۰۰', {size: 18, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none'});
+    var partB2 = ch(L, L, '+ ۱۸۰٬۲۰۰٬۰۰۰ + ۱۷٬۶۰۰٬۰۰۰', {size: 18, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none'});
+    var result = ch(L, L, '= ۳۰۷٬۵۰۰٬۰۰۰', {size: 22, bg: GOLD, fill: '#5c3d00', stroke: 'none'});
     return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      nm.forEach(function (e, i) { chipAt(e, 150, 150 + i * 52, p(1, 'گام الف', .55, i * .15)); });
-      g1.forEach(function (e, i) { chipAt(e, 390, 150 + i * 52, cl(p(1, 'گام الف', .55) * 4 - i * .35)); });
-      chipAt(s1, 590, 210, cl(p(2, 'جمع الف', .7) * 1.3 - .3));
-      g2.forEach(function (e, i) { chipAt(e, 390, 150 + i * 52, cl(p(3, 'گام ب، مثل نمونهٔ کتاب', .6) * 6 - i * .4 - 2.2)); });
-      chipAt(s2, 590, 320, cl(p(3, 'گام ب', .7) * 1.6 - .6));
-      pcoT(tip, 590, 375, cl(p(3, 'جواب ب دقیق‌تره', .8) * 1.3 - .3));
-      thk(x, shw, 660, 230); bAt(bs, 660, 230, t, x, 0, W(0, 'پیدا کنید'));
+      var p = PPf(P, W); Q.draw(t, P, x);
+      names.forEach(function(e,i) { chipAt(e, 380, 130 + i * 38, p(1, 0, .6, i * .08)); });
+      chipAt(sum, 380, 310, p(1, 'می‌شه سیصد', .7));
+      chipAt(partA, 380, 355, p(2, 'سیصد و هفت میلیون می‌نویسیم', .7));
+      chipAt(partB, 380, 400, p(3, 0, .7));
+      chipAt(partB2, 380, 440, p(3, 'پاکستان', .7));
+      chipAt(result, 380, 485, p(3, 'جمع این چهار عدد', .7));
     };
   };
 
   /* ───────── s17: ص۲۴ با ماشین‌حساب کار کن ───────── */
   A.calc = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['ص۲۴: ماشین‌حساب', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var s1a = ch(L, L, '۱٬۵۰۰٬۰۰۰ × ۱۰۰ = ۱۵۰٬۰۰۰٬۰۰۰', { size: 17, bg: '#fff', fill: INK, stroke: '#ced4da' });
-    var s1b = ch(L, L, '× ۱۰ = ۱۵٬۰۰۰٬۰۰۰؛ × ۳ = ۴٬۵۰۰٬۰۰۰', { size: 17, bg: '#fff', fill: INK, stroke: '#ced4da' });
-    var s1 = ch(L, L, 'الف) ۱٬۵۰۰٬۰۰۰ × ۱۱۳ = ۱۶۹٬۵۰۰٬۰۰۰ تومان', { size: 20, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var s2a = ch(L, L, '۵۰ × ۱٬۰۰۰٬۰۰۰ = ۵۰٬۰۰۰٬۰۰۰', { size: 17, bg: '#fff', fill: INK, stroke: '#ced4da' });
-    var s2b = ch(L, L, '۵۰ × ۷۰۰٬۰۰۰ = ۳۵٬۰۰۰٬۰۰۰', { size: 17, bg: '#fff', fill: INK, stroke: '#ced4da' });
-    var s2 = ch(L, L, 'ب) ۸۵٬۰۰۰٬۰۰۰ تومان = ۸۵۰٬۰۰۰٬۰۰۰ ریال', { size: 20, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var tip = pc(L, L, 'هر تومان = ۱۰ ریال؛ صفرها را با ذهن چک کنید', TEAL, '#ebfbee', 16);
+    function row(text, color) { return ch(L, L, text, {size: 19, bg: color || '#e7f5ff', fill: INK, stroke: 'none'}); }
+    var a1 = row('۱٬۵۰۰٬۰۰۰ × ۱۰۰ = ۱۵۰٬۰۰۰٬۰۰۰');
+    var a2 = row('۱۵٬۰۰۰٬۰۰۰ + ۴٬۵۰۰٬۰۰۰ + ۱۵۰٬۰۰۰٬۰۰۰ = ۱۶۹٬۵۰۰٬۰۰۰', '#fff9db');
+    var b1 = row('۵۰ × ۱٬۷۰۰٬۰۰۰ = ۸۵٬۰۰۰٬۰۰۰');
+    var b2 = row('۸۵٬۰۰۰٬۰۰۰ × ۱۰ = ۸۵۰٬۰۰۰٬۰۰۰', '#d3f9d8');
+    var noteA = pc(L, L, 'قیمت بخش الف به تومان', BLUE, '#e7f5ff', 15);
+    var noteB = pc(L, L, 'تومان به ریال: ضرب در ده', GRN, '#ebfbee', 15);
     return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      chipAt(s1a, 220, 165, p(1, 'مسئلهٔ الف', .55)); chipAt(s1b, 220, 212, cl(p(1, 'مسئلهٔ الف', .55) * 2 - .7)); chipAt(s1, 220, 265, cl(p(1, 'مسئلهٔ الف', .6) * 2 - .9));
-      chipAt(s2a, 550, 165, p(2, 'مسئلهٔ ب', .55)); chipAt(s2b, 550, 212, cl(p(2, 'مسئلهٔ ب', .55) * 2 - .7)); chipAt(s2, 550, 265, cl(p(2, 'مسئلهٔ ب', .6) * 2 - .9));
-      pcoT(tip, 380, 330, cl(p(3, 'نکتهٔ ماشین‌حساب', .7)));
-      pcoT(tick(L, .9), 380, 380, cl(p(3, 'سرعت می‌ده', .8) * 1.4 - .4));
-      thk(x, shw, 660, 240); bAt(bs, 660, 240, t, x, 0, W(0, 'چقدر است'));
+      var p = PPf(P, W); Q.draw(t, P, x);
+      chipAt(a1, 380, 150, p(1, 'ضربدر صد', .6));
+      chipAt(a2, 380, 215, p(1, 'جمع این سه', .6));
+      pcoT(noteA, 380, 260, p(1, 'جمع این سه', .6));
+      chipAt(b1, 380, 320, p(2, 'هشتاد و پنج میلیون تومان', .6));
+      chipAt(b2, 380, 390, p(2, 'در ده ضرب', .6));
+      pcoT(noteB, 380, 440, p(2, 'هر تومان ده ریال', .6));
     };
   };
 
@@ -525,7 +505,7 @@ MATHFILM.anims(function (K) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       var fk = ['گلبول قرمز', 'مسلمانان دنیا', 'کلّ انسان‌ها', 'جمعیت جهان', 'سلّول عصبی', 'ضربان قلب', 'رگ‌های بدن'], fj = [0, 0, 1, 1, 1, 1, 1];
       fl.forEach(function (e, i) { chipAt(e, i % 2 ? 570 : 190, 160 + Math.floor(i / 2) * 78, p(fj[i], fk[i], .6, (i % 2) * .2 + Math.floor(i / 2) * .12)); });
-      pcoT(end, 380, 420, cl(p(2, 'پس یک میلیارد چقدر بزرگه', .8) * 1.3 - .3));
+      pcoT(end, 380, 420, cl(p(2, 'یک میلیارد ثانیه', .8) * 1.3 - .3));
       thk(x, shw, 660, 220); bAt(bs, 660, 220, t, x, 0, W(0, 'می‌دونید'));
     };
   };
@@ -550,5 +530,27 @@ MATHFILM.anims(function (K) {
   };
 
   TB.solve(A, {});
+  /* برش کتاب در تمام خوانش صورت سؤال و مکث دیده می‌شود؛ پس از آغاز حل، محو می‌شود.
+     فقط برای همین فیلم است و جست‌وجوی زمانی هم مستقیماً به زمان صدا وابسته است. */
+  Object.keys(A).forEach(function (name) {
+    var original = A[name];
+    A[name] = function (sv, cx) {
+      var draw = original(sv, cx);
+      if (!cx.artBook || !cx.art || cx.scene.card) return draw;
+      var book = K.art(sv, cx.art, { book: 1 }), ready = false;
+      var image = book.g.querySelector('image');
+      if (image) {
+        image.addEventListener('load', function () { ready = true; });
+        image.addEventListener('error', function () { ready = false; });
+      }
+      return function (t, P, x) {
+        draw(t, P, x);
+        var next = x.cues[1];
+        var fade = next == null ? cl((t - x.ends[0]) / .65) : cl((t - next) / .65);
+        book.set(1, t);
+        op(book.g, ready ? 1 - fade : 0);
+      };
+    };
+  });
   return A;
 });

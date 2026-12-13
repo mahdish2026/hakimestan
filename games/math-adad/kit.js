@@ -330,24 +330,48 @@
   /* addcol: جمع و تفریق ذهنی در جدول */
   W.addcol = function (el, cfg, emit) {
     const OPS = [[300, '+ ۳۰۰'], [400, '+ ۴۰۰'], [-1, '− ۱'], [-600, '− ۶۰۰'], [20, '+ ۲۰'], [-100, '− ۱۰۰']];
-    let v = 527, hist = ['۵۲۷'], hi = -1;
+    let v = 527, hist = ['۵۲۷'], changed = [], detail = '', example = 'carry', step = 0;
+    const examples = {
+      carry: [
+        { number: 927, cols: [], text: 'مسئله: ۹۲۷ + ۴۰۰. چهارصد یعنی ۴ دستهٔ صدتایی؛ ابتدا به ستون صدگان نگاه کن.' },
+        { number: 927, cols: [2], text: 'در صدگان، ۹ صدتایی داریم. با ۴ صدتایی دیگر می‌شود ۱۳ صدتایی؛ ۱۳ صدتایی یعنی ۱ هزار و ۳ صدتایی.' },
+        { number: 1327, cols: [2, 3], text: '۳ را در صدگان می‌گذاریم و ۱ هزار به هزارگان می‌بریم. دهگان و یکان همان ۲ و ۷ می‌مانند؛ پاسخ ۱٬۳۲۷ است.' }
+      ],
+      borrow: [
+        { number: 1000, cols: [], text: 'مسئله: ۱٬۰۰۰ − ۱. در ستون یکان صفر داریم؛ چطور یک واحد کم کنیم؟' },
+        { number: 1000, cols: [0, 1, 2, 3], text: 'یک هزار را به ۱۰ صدتایی تبدیل کن؛ یک صدتایی را به ۱۰ ده‌تایی و سپس یک ده‌تایی را به ۱۰ یکی تبدیل کن. حالا ۹ صدتایی، ۹ ده‌تایی و ۱۰ یکی داریم.' },
+        { number: 999, cols: [0, 1, 2, 3], text: 'از ۱۰ یکی، ۱ یکی کم می‌کنیم؛ ۹ یکی می‌ماند. همراه ۹ ده‌تایی و ۹ صدتایی، پاسخ ۹۹۹ است.' }
+      ]
+    };
     function draw() {
-      const d = digitsOf(v, 4);
-      el.innerHTML = pvTable(4, (i) => `<span class="ak-dg${hi === i ? ' ak-pop' : ''}">${i > lead(d) ? '' : fa(d[i])}</span>`, { label: 'جدول جمع و تفریق ذهنی', cellClass: (i) => (hi === i ? 'ak-hi' : i <= lead(d) ? 'ak-on' : '') }) +
+      const d = digitsOf(v, 4), ex = examples[example][step], ed = digitsOf(ex.number, 4);
+      el.innerHTML = pvTable(4, (i) => `<span class="ak-dg${changed.includes(i) ? ' ak-pop' : ''}">${i > lead(d) && !changed.includes(i) ? '' : fa(d[i])}</span>`, { label: 'جدول جمع و تفریق ذهنی', cellClass: (i) => (changed.includes(i) ? 'ak-hi' : i <= lead(d) ? 'ak-on' : '') }) +
         `<div class="ak-readout"><b class="ak-num" dir="ltr">${fmt(v)}</b><span class="ak-words">${esc(hist.join(' '))}</span></div>
         <div class="ak-tools">${OPS.map(([k, l]) => `<button type="button" class="${k > 0 ? 'btn-primary' : 'btn-gold'}" data-op="${k}" ${v + k < 0 || v + k > 9999 ? 'disabled' : ''}>${l}</button>`).join('')}<button type="button" class="btn-soft" data-r>↺ ۵۲۷</button></div>
-        <p class="ak-note" role="status">${hi >= 0 ? `فقط ستون «${PLACE[hi]}» عوض شد؛ بقیهٔ رقم‌ها ثابت ماندند.` : 'یک دکمه را بزن.'}</p>`;
+        <p class="ak-note" role="status">${esc(detail || 'یک دکمه را بزن و تغییر رقم‌ها را تماشا کن.')}</p>
+        <section class="ak-guided" aria-label="نمونه‌های مرحله‌ای حمل و قرض">
+          <h3>با هم مرحله‌به‌مرحله حل کنیم</h3>
+          <div class="ak-tools"><button type="button" class="${example === 'carry' ? 'btn-primary' : 'btn-soft'}" data-example="carry" aria-pressed="${example === 'carry'}">نمونهٔ حمل</button><button type="button" class="${example === 'borrow' ? 'btn-primary' : 'btn-soft'}" data-example="borrow" aria-pressed="${example === 'borrow'}">نمونهٔ قرض</button></div>
+          ${pvTable(4, (i) => `<span class="ak-dg${ex.cols.includes(i) ? ' ak-pop' : ''}">${i > lead(ed) && !ex.cols.includes(i) ? '' : fa(ed[i])}</span>`, { label: 'جدول نمونهٔ مرحله‌ای', cellClass: (i) => ex.cols.includes(i) ? 'ak-hi' : i <= lead(ed) ? 'ak-on' : '' })}
+          ${example === 'borrow' && step === 1 ? `<div class="ak-regroup" aria-label="بازگروه‌بندی یک هزار"><span class="ak-pop">۹ صدتایی</span><span>+</span><span class="ak-pop">۹ ده‌تایی</span><span>+</span><span class="ak-pop">۱۰ یکی</span><span>=</span><span>۱٬۰۰۰</span></div>` : ''}
+          ${example === 'carry' && step === 1 ? `<div class="ak-regroup" aria-label="تبدیل سیزده صدتایی"><span class="ak-pop">۱۳ صدتایی</span><span>=</span><span class="ak-pop">۱ هزارتایی</span><span>+</span><span class="ak-pop">۳ صدتایی</span></div>` : ''}
+          <p class="ak-explain" role="status"><b>گام ${fa(step + 1)} از ۳:</b> ${esc(ex.text)}</p>
+          <div class="ak-tools"><button type="button" class="btn-soft" data-prev ${step === 0 ? 'disabled' : ''}>گام قبل</button><button type="button" class="btn-primary" data-next ${step === 2 ? 'disabled' : ''}>گام بعد ←</button></div>
+        </section>`;
       el.querySelectorAll('[data-op]').forEach((b) => (b.onclick = () => {
         const k = +b.dataset.op;
         const a = digitsOf(v, 4), nv = v + k, bb = digitsOf(nv, 4);
-        const changed = bb.map((x, i) => (x !== a[i] ? i : -1)).filter((i) => i >= 0);
-        hi = changed.length === 1 ? changed[0] : Math.round(Math.log10(Math.abs(k)));
-        hist.push((k > 0 ? '+ ' : '− ') + fa(Math.abs(k)));
-        hist.push('= ' + fmt(nv));
+        changed = bb.map((x, i) => (x !== a[i] ? i : -1)).filter((i) => i >= 0);
+        const changes = changed.map(i => `${PLACE[i]} از ${fa(a[i])} به ${fa(bb[i])}`).join('، ');
+        detail = `${fmt(v)} ${k > 0 ? '+' : '−'} ${fmt(Math.abs(k))} = ${fmt(nv)}. ${changes} تغییر کرد.` + (changed.length > 1 ? (k > 0 ? ' به علت حمل، بیش از یک ستون تغییر کرد.' : ' به علت قرض، بیش از یک ستون تغییر کرد.') : ' فقط همین ستون تغییر کرد.');
+        hist.push((k > 0 ? '+ ' : '− ') + fa(Math.abs(k)), '= ' + fmt(nv));
         if (hist.length > 7) hist = hist.slice(-7);
         v = nv; draw(); emit();
       }));
-      el.querySelector('[data-r]').onclick = () => { v = 527; hist = ['۵۲۷']; hi = -1; draw(); emit(); };
+      el.querySelector('[data-r]').onclick = () => { v = 527; hist = ['۵۲۷']; changed = []; detail = ''; draw(); emit(); };
+      el.querySelectorAll('[data-example]').forEach(b => b.onclick = () => { example = b.dataset.example; step = 0; draw(); });
+      el.querySelector('[data-prev]').onclick = () => { if (step > 0) { step--; draw(); } };
+      el.querySelector('[data-next]').onclick = () => { if (step < 2) { step++; draw(); } };
     }
     draw();
     return { value: () => v };
