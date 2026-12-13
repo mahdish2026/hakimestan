@@ -60,6 +60,12 @@ for (const s of D.stages) {
 }
 assert.ok(choicePos.every((n) => n >= 1), 'correct choice positions must be spread out: ' + choicePos);
 assert.equal(ids.size, 30, 'thirty golden questions');
+const bookSubtraction = D.stages.flatMap(s => s.tasks).find(t => t.id === 'ac-num-3');
+assert.equal(bookSubtraction.answer, 8040000 - 730000, 'page 16 subtraction');
+assert.ok(bookSubtraction.prompt.includes('۸٬۰۴۰٬۰۰۰'));
+assert.equal(D.checkAnswer(bookSubtraction, '۷٬۳۱۰٬۰۰۰'), true);
+assert.equal(D.checkAnswer(bookSubtraction, '۷۴٬۰۰۰'), false);
+
 
 // ---- 2) عدد به حروف -------------------------------------------------------
 assert.equal(K.words(7296543570), 'هفت میلیارد و دویست و نود و شش میلیون و پانصد و چهل و سه هزار و پانصد و هفتاد');
@@ -107,6 +113,22 @@ assert.equal(K.fmt(1000000000), '۱٬۰۰۰٬۰۰۰٬۰۰۰');
   api = KK.mount(el, 'cut', { number: 7296543570 });
   el.querySelector('[data-cut="7"]').click();
   assert.equal(api.value(), 7290000000);
+  // نمایش تمام ستون‌های تغییرکرده و نمونه‌های حمل و قرض
+  el = box();
+  api = KK.mount(el, 'addcol', {});
+  el.querySelector('[data-op="400"]').click(); // ۵۲۷ ← ۹۲۷
+  assert.equal(el.querySelectorAll('.ak-pv:first-child .ak-hi').length, 1);
+  el.querySelector('[data-op="400"]').click(); // ۹۲۷ ← ۱٬۳۲۷
+  assert.equal(api.value(), 1327);
+  assert.equal(el.querySelectorAll('.ak-pv:first-child .ak-hi').length, 2);
+  assert.match(el.querySelector('.ak-note').textContent, /حمل/);
+  el.querySelector('[data-next]').click();
+  assert.match(el.querySelector('.ak-regroup').textContent, /۱۳ صدتایی/);
+  el.querySelector('[data-example="borrow"]').click();
+  el.querySelector('[data-next]').click();
+  assert.match(el.querySelector('.ak-regroup').textContent, /۱۰ یکی/);
+  el.querySelector('[data-next]').click();
+  assert.match(el.querySelector('.ak-guided .ak-explain').textContent, /۹۹۹/);
   // همهٔ نمایش‌های درسنامه بدون خطا ساخته می‌شوند
   for (const s of D.stages) {
     const e = box();

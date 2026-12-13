@@ -258,6 +258,9 @@
   function when(cx, i, needle, off) {
     var ss = cx.scene.beats.filter(function (b) { return 's' in b; }).map(function (b) { return b.s; }), s = ss[i] || '', j = s.indexOf(needle);
     if (j < 0) { if (G.console) G.console.warn('anim-kit: «' + needle + '» در جملهٔ ' + i + ' نیست'); return off || 0; }
+    // Optional ASR-derived timing for this exact phrase; older films retain the character-ratio fallback.
+    var map = cx.scene.motionTimes && cx.scene.motionTimes[i], calibrated = map && map[needle];
+    if (typeof calibrated === 'number' && isFinite(calibrated) && calibrated >= 0 && calibrated <= 1) return cl(calibrated + (off || 0));
     return cl(j / Math.max(1, s.length) + (off || 0));
   }
   /* لغزندهٔ ممیز: رقم‌ها ثابت‌اند و ممیز بین آنها جابه‌جا می‌شود؛ صفرهای بی‌اثرِ اول و آخر کم‌رنگ می‌شوند.
