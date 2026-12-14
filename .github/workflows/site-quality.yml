@@ -92,7 +92,7 @@ jobs:
           trap 'kill $!' EXIT
           curl -fsS --retry 5 --retry-connrefused http://localhost:8000/ -o /dev/null
           # فصل اول: آزمون مرورگری مکث، زمان صوت و موشن. اینها جای بازبینی شنیداری را نمی‌گیرند.
-          for test in mobile scene yadavari miliard timepattern sharedhouses separatehouses division mirror review-sticks camp borrow mixedunits tenth-square placevalue longdivision metro sequence focus groups; do
+          for test in mobile scene yadavari miliard timepattern sharedhouses separatehouses division mirror review-sticks camp borrow mixedunits tenth-square placevalue longdivision metro sequence focus groups nearest; do
             node "tests/math-chapter1-${test}-browser.cjs"
           done
           node tools/math-film/collect-needles.cjs

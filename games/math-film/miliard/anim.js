@@ -1,7 +1,7 @@
 /*!
  * math-film/miliard/anim.js — پویانمایی صحنه‌های فیلم «معرفی میلیارد» (صص ۱۸–۲۴ ریاضی پنجم)
  * ابزارها: ../anim-kit.js → K.tools()
- * قاعده: هیچ چیز یکهو نه. مکعب‌های پایه‌ده پله‌پله تا مکعب یک‌میلیاردی بزرگ می‌شوند؛ زنجیرهٔ ۱۱خانه‌ای ×۱۰ خانه‌به‌خانه پر می‌شود؛
+ * قاعده: هیچ چیز یکهو نه. مکعب‌های پایه‌ده پله‌پله تا مکعب یک‌میلیاردی بزرگ می‌شوند؛ زنجیرهٔ ۱۰خانه‌ای ×۱۰ خانه‌به‌خانه پر می‌شود؛
  * چهار ردیف الگو که هر سه ردیف بالایی به یک میلیارد می‌رسند؛ پنج جمعیت روی نقشه دانه‌دانه در جدول ۱۲ستونی می‌نشینند؛
  * چک‌پول‌ها دسته‌دسته جمع می‌شوند؛ ترازوی فاصله دو ردیف نزدیک‌تر را می‌سنجد؛ کادرهای علی و احمد یکی‌یکی باز می‌شوند؛
  * سه محور تقریب با مقیاس تیک‌ها و فلش سبز کامل می‌شوند؛ دو عدد رقم‌به‌رقم مقایسه می‌شوند؛ کادر تفریق مدرسه و درمانگاه سبز می‌شود؛
@@ -218,8 +218,12 @@ MATHFILM.anims(function (K) {
       var mc = ch(L, L, mid, { size: 19, bg: tag, fill: '#87510d', stroke: 'none' });
       var rc = ch(L, L, right, { size: 18, bg: '#f8f9fa', fill: INK, stroke: '#ced4da' });
       var ring = K.rr(g(L), 0, 0, 0, 0, 10, 'none', win === 'R' ? ORA : GRN, 4);
-      var f1 = pc(L, L, y === 190 ? 'فاصله‌ها: ۷۵ میلیون و ۲۵ میلیون' : 'فاصلهٔ چپ: ۴ میلیون؛ فاصلهٔ راست: ۶ میلیون', SKY, '#e3fafc', 15);
-      return { lc: lc, mc: mc, rc: rc, ring: ring, f1: f1 };
+      ring.setAttribute('data-selected', y === 190 ? 'first-right' : 'second-left');
+      var leftDistance = pc(L, L, y === 190 ? 'چپ: ۷۵ میلیون' : 'چپ: ۴ میلیون', SKY, '#e3fafc', 16);
+      var rightDistance = pc(L, L, y === 190 ? 'راست: ۲۵ میلیون' : 'راست: ۶ میلیون', SKY, '#e3fafc', 16);
+      leftDistance.setAttribute('data-distance', y === 190 ? 'first-left' : 'second-left');
+      rightDistance.setAttribute('data-distance', y === 190 ? 'first-right' : 'second-right');
+      return { lc: lc, mc: mc, rc: rc, ring: ring, leftDistance: leftDistance, rightDistance: rightDistance };
     }
     var r1 = row(190, '۴٬۹۰۰٬۰۰۰٬۰۰۰', '۴٬۹۷۵٬۰۰۰٬۰۰۰', '۵٬۰۰۰٬۰۰۰٬۰۰۰', 'R', '#fff9db');
     var r2 = row(330, '۷٬۳۸۰٬۰۰۰٬۰۰۰', '۷٬۳۸۴٬۰۰۰٬۰۰۰', '۷٬۳۹۰٬۰۰۰٬۰۰۰', 'L', '#fff9db');
@@ -227,10 +231,12 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
       chipAt(r1.lc, 150, 190, p(0, 'ردیف اول', .6)); chipAt(r1.mc, 380, 190, cl(p(0, 'ردیف اول', .6) * 1.5 - .4)); chipAt(r1.rc, 620, 190, cl(p(0, 'ردیف اول', .6) * 2 - .8));
-      pcoT(r1.f1, 380, 240, cl(p(1, 'فاصله تا سمت راست', .7) * 1.4 - .4));
+      pcoT(r1.rightDistance, 560, 240, p(1, 'می‌شه بیست‌وپنج میلیون', .7));
+      pcoT(r1.leftDistance, 200, 240, p(1, 'می‌شه هفتاد‌وپنج میلیون', .7));
       at(r1.ring, 620, 190, 1); r1.ring.setAttribute('width', 210); r1.ring.setAttribute('height', 60); r1.ring.setAttribute('x', -105); r1.ring.setAttribute('y', -30); op(r1.ring, cl(p(1, 'بیست‌وپنج از هفتاد‌وپنج کوچک‌تره', .8) * 1.5 - .5));
       chipAt(r2.lc, 150, 330, p(2, 'ردیف دوم', .6)); chipAt(r2.mc, 380, 330, cl(p(2, 'ردیف دوم', .6) * 1.5 - .4)); chipAt(r2.rc, 620, 330, cl(p(2, 'ردیف دوم', .6) * 2 - .8));
-      pcoT(r2.f1, 380, 380, cl(p(2, 'فاصلهٔ عدد وسط تا سمت چپ', .7) * 1.4 - .4));
+      pcoT(r2.leftDistance, 200, 380, p(2, 'تا سمت چپ چهار میلیون', .7));
+      pcoT(r2.rightDistance, 560, 380, p(2, 'تا سمت راست شش میلیون', .7));
       at(r2.ring, 150, 330, 1); r2.ring.setAttribute('width', 210); r2.ring.setAttribute('height', 60); r2.ring.setAttribute('x', -105); r2.ring.setAttribute('y', -30); op(r2.ring, cl(p(2, 'چون چهار کمتر از شش است', .8) * 1.5 - .5));
       pcoT(tip, 380, 450, cl(p(2, 'نزدیک‌تر است', .8)));
       thk(x, shw, 660, 240); bAt(bs, 660, 240, t, x, 0, W(0, 'رنگ کنید'));

@@ -7,6 +7,7 @@ function lesson(id) {
   const js = read(`games/math-film/${id}/data.js`);
   const out = JSON.parse(js.slice(js.indexOf('MATHFILM.data(') + 14, js.lastIndexOf(');')));
   assert.deepEqual(out.scenes, src.scenes, `${id}: narration and source differ`);
+  assert.equal(out.summary, src.summary, `${id}: summary and source differ`);
   for (const sid of id === 'yadavari' ? ['s01', 's02', 's03', 's21', 's06', 's07', 's08', 's09', 's10', 's12', 's13', 's15', 's16', 's17', 's18', 's19'] : ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's09', 's10', 's11', 's12', 's13', 's14', 's15', 's16', 's17', 's18']) {
     const sc = src.scenes.find(s => s.id === sid), tl = out.timeline.find(t => t.id === sid);
     assert.equal(tl.cues.length, sc.beats.filter(b => b.s).length);
@@ -59,6 +60,9 @@ assert.equal(3450000 - (600000 + 2700000), 150000);
 assert.equal(3450000 - 2000000 - 600000 - 30000, 820000);
 assert.equal(600000 + 2700000, 3300000);
 assert.equal(2*1000000 + 7*100000 + 5*100, 2700500);
+assert.match(m.summary, /جدول ×۱۰ ده‌خانه‌ای/);
+assert.match(m.summary, /جدول ۱۲ستونی/);
+assert.doesNotMatch(m.summary, /یازده‌خانه‌ای|جدول ۹ستونی/);
 assert.match(text(m,'s01'), /ده تا ده میلیون می‌شود صد میلیون/);
 assert.match(text(m,'s02'), /از عدد یک در سمت چپ/);
 assert.match(text(m,'s02'), /ده خانه داریم/);
