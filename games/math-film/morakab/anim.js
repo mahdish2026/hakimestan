@@ -176,7 +176,7 @@ MATHFILM.anims(function (K) {
     T(column,215,282,'+',{size:32,ltr:true,fill:'#c2255c'});K.S(column,'line',{x1:220,y1:315,x2:540,y2:315,stroke:'#365c54','stroke-width':3});
     var h=T(column,285,355,'۱۰',{size:30,ltr:true,fill:'#087f5b'}),m=T(column,475,355,'۷۰',{size:30,ltr:true,fill:'#087f5b'});
     var who=K.chip(sv,column,'روش مریم',{size:20,bg:'#fff3bf',fill:C.ink,stroke:'none'}), carry=K.chip(sv,column,'۱ ساعت انتقالی',{size:18,bg:'#ffd43b',fill:C.ink,stroke:'none'});
-    var conversion=K.chip(sv,column,'۷۰ دقیقه: ۱ ساعت و ۱۰ دقیقه',{size:19,bg:'#e7f5ff',fill:C.ink,stroke:'none'}),answer=K.chip(sv,column,'پاسخ: ۱۱:۱۰',{size:21,bg:'#d3f9d8',fill:C.ink,stroke:'none'});
+    var conversion=K.chip(sv,column,'۷۰ دقیقه: ۱ ساعت و ۱۰ دقیقه',{size:19,bg:'#e7f5ff',fill:C.ink,stroke:'none'}),maryamAnswer=K.chip(sv,column,'مریم: ۱۱ ساعت و ۱۰ دقیقه',{size:20,bg:'#d3f9d8',fill:C.ink,stroke:'none'}),answer=K.chip(sv,column,'پاسخ: ۱۱:۱۰',{size:21,bg:'#d3f9d8',fill:C.ink,stroke:'none'});
     var altTitle=K.chip(sv,alternate,'راه دیگر: نخست دقیقه‌ها، سپس ساعت‌ها',{size:22,bg:'#fff3bf',fill:C.ink,stroke:'none'});
     var alt1=K.chip(sv,alternate,'۸:۲۰ + ۰:۴۰ = ۹:۰۰',{size:22,ltr:true,bg:'#e7f5ff',fill:C.ink,stroke:'none'});
     var alt2=K.chip(sv,alternate,'۹:۰۰ + ۰:۱۰ = ۹:۱۰',{size:22,ltr:true,bg:'#e7f5ff',fill:C.ink,stroke:'none'});
@@ -191,7 +191,7 @@ MATHFILM.anims(function (K) {
       if(replay>0)mx=xs[0]+(xs[1]-xs[0])*r1+(xs[2]-xs[1])*r2+(xs[3]-xs[2])*r3;marker.setAttribute('cx',mx);pop(zohre,380,405,replay);
       who.set(setare>.5?'روش ستاره':'روش مریم');pop(who,380,115,maryam);var sumHour=P(1,K.when(cx,1,'می‌شود ده ساعت'),.7),sumMin=P(1,K.when(cx,1,'می‌شود هفتاد دقیقه'),.7),carryP=P(1,K.when(cx,1,'یک ساعت انتقال می‌دهد'),.7),final=P(1,K.when(cx,1,'در ستون ساعت، هشت و دو'),.7);
       h.textContent=setare>.5?(final>.5?'۱۱':''):'۱۰';m.textContent=setare>.5?(carryP>.5?'۱۰':'۷۰'):'۷۰';op(h,setare>.5?final:sumHour);op(m,setare>.5?1:sumMin);
-      pop(carry,100,205,carryP);pop(conversion,380,450,P(1,K.when(cx,1,'هفتاد دقیقه را به یک ساعت'),.8));pop(answer,380,505,P(1,K.when(cx,1,'هر چهار راه'),.8));
+      pop(carry,100,205,carryP);pop(conversion,380,450,P(1,K.when(cx,1,'هفتاد دقیقه را به یک ساعت'),.8));var mp=P(1,K.when(cx,1,'می‌شود یازده ساعت و ده دقیقه'),.8);pop(maryamAnswer,380,505,mp);op(maryamAnswer,mp*(1-setare));pop(answer,380,505,P(1,K.when(cx,1,'هر چهار راه'),.8));
     };
   };
   A.prayer=movingTime('prayer');return A;
