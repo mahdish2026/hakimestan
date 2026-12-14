@@ -109,81 +109,64 @@ MATHFILM.anims(function (K) {
     };
   };
 
-  /* ───────── s02: فعالیت ۲ ص۱۸ — جدول ×۱۰ ───────── */
-  A.chain = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['فعالیت ۲ ص۱۸: ×۱۰', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var vals = ['۱', '۱۰', '۱۰۰', '۱٬۰۰۰', '۱۰٬۰۰۰', '۱۰۰٬۰۰۰', '۱٬۰۰۰٬۰۰۰', '۱۰٬۰۰۰٬۰۰۰', '۱۰۰٬۰۰۰٬۰۰۰', 'یک میلیارد'];
-    var boxes = [], ars = [], ah = [];
-    vals.forEach(function (v, i) {
-      var c = g(L); K.rr(c, 0, 0, 118, 56, 10, i === 9 ? GOLD : (i === 6 ? '#fff9db' : '#fff'), i === 9 ? '#e67700' : '#e8590c', 2);
-      T(c, 0, 1, v, { size: i === 9 ? 20 : 19, fill: i === 9 ? '#5c3d00' : INK, w: 900, raw: true }); op(c, 0); boxes.push(c);
-      if (i < 9) { var a = ln(L, GRN, 3.5), h = arrow(L, GRN); ars.push({ a: a, i: i }); ah.push(h); }
-    });
-    var tip = pc(L, L, 'از یک تا یک میلیارد: دقیقاً ۹ تا صفر اضافه می‌شود', TEAL, '#ebfbee', 17);
-    var tip2 = pc(L, L, '۳ صفر = هزار؛ ۶ صفر = میلیون؛ ۹ صفر = میلیارد', PUR, '#f3f0ff', 16);
-    var xs = [70, 192, 314, 436, 558, 680, 380, 380, 380, 380], ys = [180, 180, 180, 180, 180, 180, 265, 265, 265, 265];
-    xs[6] = 70; xs[7] = 192; xs[8] = 314; ys[6] = 265; ys[7] = 265; ys[8] = 265; ys[9] = 265; xs[9] = 436;
-    return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      boxes.forEach(function (c, i) { pop(c, xs[i], ys[i], p(1, 'خانه‌به‌خانه جلو می‌ریم', .6, i * .1)); });
-      ars.forEach(function (q, k) {
-        var a = cl(p(1, 'خانه‌به‌خانه جلو می‌ریم', .6) * 12 - k - 1.5);
-        if (k < 5) { lnSet(q.a, a, xs[k] + 62, 180, xs[k + 1] - 62, 180); at(ah[k], xs[k + 1] - 62, 180, a > 0 ? 1 : 0); op(ah[k], cl(a)); }
-        else { lnSet(q.a, a, xs[k] + 62, ys[k], xs[k + 1] - 62, ys[k]); at(ah[k], xs[k + 1] - 62, ys[k], a > 0 ? 1 : 0); op(ah[k], cl(a)); }
-      });
-      pcoT(tip, 380, 360, cl(p(2, 'حالا کل ردیف رو', .7)));
-      pcoT(tip2, 380, 420, cl(p(2, 'ترفند شمردن', .7) * 1.3 - .3));
-      thk(x, shw, 660, 230); bAt(bs, 660, 230, t, x, 0, W(0, 'کامل کنید'));
+  /* ص۱۸: ده خانه از چپ به راست، هر گام ده برابر */
+  A.chain = function(sv,cx) {
+    var W=Wm(cx), Q=qs(sv,cx,{chips:[['فعالیت ۲ ص۱۸: جدول ده‌برابری',0,0]],cs:19,until:0}), L=Q.layer;
+    var values=['۱','۱۰','۱۰۰','۱٬۰۰۰','۱۰٬۰۰۰','۱۰۰٬۰۰۰','۱٬۰۰۰٬۰۰۰','۱۰٬۰۰۰٬۰۰۰','۱۰۰٬۰۰۰٬۰۰۰','۱٬۰۰۰٬۰۰۰٬۰۰۰'];
+    var words=['یک، ده، صد و هزار','ده، صد و هزار','صد و هزار','هزار. خانه‌های بعدی','ده هزار','صد هزار','یک میلیون','ده میلیون','صد میلیون قرار دارد','یک میلیارد'];
+    var boxes=values.map(function(v,i){return ch(L,L,v,{size:16,bg:i===9?GOLD:'#e7f5ff',fill:INK,stroke:'none'});});
+    var steps=values.map(function(v,i){return i===0||i===5?null:K.flow(sv,L,{x1:105+((i%5)-1)*137+52,y1:186+Math.floor(i/5)*110,x2:105+(i%5)*137-52,y2:186+Math.floor(i/5)*110,bend:-.5,col:GRN,w:2});});
+    var title=pc(L,L,'در هر گام ×۱۰',GRN,'#ebfbee',18), total=pc(L,L,'از یک تا یک میلیارد: ۱۰ خانه',TEAL,'#ebfbee',17);
+    return function(t,P,x){ var p=PPf(P,W); Q.draw(t,P,x);
+      boxes.forEach(function(c,i){ var row=i<5?0:1,col=i%5; chipAt(c,105+col*137,210+row*110,p(1,words[i],.5)); if(steps[i]) steps[i].set(p(1,words[i],.7)); });
+      pcoT(title,380,145,p(1,'از چپ به راست',.5)); pcoT(total,380,420,p(1,'ده خانه داریم',.5));
     };
   };
 
-  /* ───────── s03: فعالیت ۳ ص۱۹ — چهار الگو ───────── */
-  A.pat4 = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['فعالیت ۳ ص۱۹: الگوها', 0, 0]], gap: 300, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var rows = [
-      [['۵۰۰٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۶۰۰٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۷۰۰٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۸۰۰٬۰۰۰٬۰۰۰', '#fff9db'], ['۹۰۰٬۰۰۰٬۰۰۰', '#fff9db'], ['۱٬۰۰۰٬۰۰۰٬۰۰۰', GOLD]],
-      [['۹۵۰٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۹۶۰٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۹۷۰٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۹۸۰٬۰۰۰٬۰۰۰', '#fff9db'], ['۹۹۰٬۰۰۰٬۰۰۰', '#fff9db'], ['۱٬۰۰۰٬۰۰۰٬۰۰۰', GOLD]],
-      [['۹۹۵٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۹۹۶٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۹۹۷٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۹۹۸٬۰۰۰٬۰۰۰', '#fff9db'], ['۹۹۹٬۰۰۰٬۰۰۰', '#fff9db'], ['۱٬۰۰۰٬۰۰۰٬۰۰۰', GOLD]],
-      [['۷۰۰٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۶۰۰٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۵۰۰٬۰۰۰٬۰۰۰', '#f8f9fa'], ['۴۰۰٬۰۰۰٬۰۰۰', '#fff9db'], ['۳۰۰٬۰۰۰٬۰۰۰', '#fff9db'], ['۲۰۰٬۰۰۰٬۰۰۰', '#fff9db']]
+  /* ص۱۹: چهار ردیف افزایشی؛ ردیف چهارم نوشتاری است. */
+  A.pat4 = function(sv,cx) {
+    var W=Wm(cx),Q=qs(sv,cx,{chips:[['فعالیت ۳ ص۱۹: الگوها',0,0]],cs:19,until:0}),L=Q.layer;
+    var rows=[
+      ['۵۰۰٬۰۰۰٬۰۰۰','۶۰۰٬۰۰۰٬۰۰۰','۷۰۰٬۰۰۰٬۰۰۰','۸۰۰٬۰۰۰٬۰۰۰','۹۰۰٬۰۰۰٬۰۰۰','۱٬۰۰۰٬۰۰۰٬۰۰۰'],
+      ['۹۵۰٬۰۰۰٬۰۰۰','۹۶۰٬۰۰۰٬۰۰۰','۹۷۰٬۰۰۰٬۰۰۰','۹۸۰٬۰۰۰٬۰۰۰','۹۹۰٬۰۰۰٬۰۰۰','۱٬۰۰۰٬۰۰۰٬۰۰۰'],
+      ['۹۹۵٬۰۰۰٬۰۰۰','۹۹۶٬۰۰۰٬۰۰۰','۹۹۷٬۰۰۰٬۰۰۰','۹۹۸٬۰۰۰٬۰۰۰','۹۹۹٬۰۰۰٬۰۰۰','۱٬۰۰۰٬۰۰۰٬۰۰۰'],
+      ['۵۰۰ میلیون','۶۰۰ میلیون','۷۰۰ میلیون','۸۰۰ میلیون','۹۰۰ میلیون','۱۰۰۰ میلیون']
     ];
-    var cells = [];
-    rows.forEach(function (rw, ri) {
-      rw.forEach(function (q, ci) { var c = ch(L, L, q[0], { size: 17, bg: q[1], fill: q[1] === GOLD ? '#5c3d00' : (q[1] === '#fff9db' ? '#87510d' : '#495057'), stroke: 'none' }); cells.push({ e: c, x: 130 + ci * 100, y: 165 + ri * 72 }); });
-    });
-    var st1 = pc(L, L, 'قدم‌ها: +۱۰۰ میلیون؛ +۱۰ میلیون؛ +۱ میلیون؛ و آخرین ردیف −۱۰۰ میلیون', TEAL, '#ebfbee', 15);
-    var msg = pc(L, L, 'سه ردیف از پایین به بالا به یک میلیارد می‌رسند!', GRN, '#ebfbee', 16);
-    return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      cells.forEach(function (q, i) { chipAt(q.e, q.x, q.y, p(1 + Math.floor(i / 6), 'ردیف', .55, (i % 6) * .14 + Math.floor(i / 6) * .1)); });
-      pcoT(st1, 380, 470, cl(p(4, 'ردیف آخر برعکسه', .7)));
-      pcoT(msg, 380, 520, cl(p(4, 'قدم‌ها همیشه ثابتن', .8) * 1.3 - .3));
-      thk(x, shw, 660, 230); bAt(bs, 660, 230, t, x, 0, W(0, 'ادامه دهید'));
+    // Use a distinct spoken anchor for every answer, not one reveal per row.
+    var answer=[
+      ['هشتصد میلیون، نهصد میلیون و یک میلیارد','نهصد میلیون و یک میلیارد هستند','یک میلیارد هستند'],
+      ['نهصد و هشتاد میلیون','نهصد و نود میلیون و یک میلیارد','یک میلیارد. در ردیف سوم'],
+      ['نهصد و نود و هشت میلیون','نهصد و نود و نه میلیون','یک میلیارد. ردیف چهارم'],
+      ['هشتصد میلیون، نهصد میلیون و هزار میلیون','نهصد میلیون و هزار میلیون','هزار میلیون. هزار میلیون']
+    ];
+    var cells=[], flows=[];
+    rows.forEach(function(r,ri){r.forEach(function(v,ci){
+      cells.push({el:ch(L,L,v,{size:13,bg:ci<3?'#f8f9fa':'#fff3bf',fill:INK,stroke:'none'}),row:ri,col:ci});
+      if(ci>=3) flows.push({row:ri,col:ci,el:K.flow(sv,L,{x1:70+(ci-1)*123+44,y1:142+ri*75,x2:70+ci*123-44,y2:142+ri*75,bend:-.4,col:ri===2?PUR:GRN,w:2})});
+    });});
+    var note=pc(L,L,'گام‌ها: ۱۰۰ میلیون، ۱۰ میلیون، ۱ میلیون، ۱۰۰ میلیون',TEAL,'#ebfbee',15);
+    return function(t,P,x){var p=PPf(P,W),sh=Q.draw(t,P,x);
+      cells.forEach(function(c){var a=c.col<3?sh:p(1,answer[c.row][c.col-3],.45);chipAt(c.el,70+c.col*123,160+c.row*75,a);});
+      flows.forEach(function(f){f.el.set(p(1,answer[f.row][f.col-3],.65));});
+      pcoT(note,380,480,p(1,'ردیف چهارم نیز',.6));
     };
   };
 
-  /* ───────── s04: فعالیت ۴ ص۱۹ — جدول ۱۲ستونی ───────── */
-  A.pv9 = function (sv, cx) {
-    var W = Wm(cx), Q = qs(sv, cx, { chips: [['فعالیت ۴ ص۱۹: جدول ارزش مکانی', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var tb = pv12(L, 55, 190, ['میلیاردها', 'میلیون‌ها', 'هزارها', 'یک‌ها'], 57, 44);
-    var w1 = ch(L, L, 'یک‌هزار = ۱٬۰۰۰ (یکانِ هزارها)', { size: 19, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
-    var w2 = ch(L, L, 'یک‌میلیون = ۱٬۰۰۰٬۰۰۰ (یکانِ میلیون‌ها)', { size: 19, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var w3 = ch(L, L, 'یک‌میلیارد = ۱٬۰۰۰٬۰۰۰٬۰۰۰ (یکانِ میلیاردها)', { size: 19, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
-    var eq = pc(L, L, 'همیشه یک مهره؛ فرق فقط جای مهره است', TEAL, '#ebfbee', 16);
-    return function (t, P, x) {
-      var p = PPf(P, W), shw = Q.draw(t, P, x);
-      tb.show(p(1, 'عدد اول، یک‌هزار', .7));
-      tb.digit(8, '۱', p(1, 'در ستون یکانِ هزارها', .7), BLUE); ['۰', '۰', '۰', '۰', '۰', '۰', '۰', '۰'].forEach(function (s, k) { tb.digit(k < 6 ? k + 2 : k - 6, s, cl(p(1, 'در ستون یکانِ هزارها', .7) * 2 - .6 - k * .12), '#868e96'); });
-      var a2 = p(1, 'عدد دوم، یک میلیون', .5);
-      tb.digit(5, '۱', cl(a2 * 2 - .3), GRN); ['۰'].forEach(function () {}); tb.digit(2, '۰', cl(a2 * 2 - .5), '#868e96'); tb.digit(3, '۰', cl(a2 * 2 - .6), '#868e96'); tb.digit(4, '۰', cl(a2 * 2 - .7), '#868e96'); tb.digit(6, '۰', cl(a2 * 2 - .8), '#868e96'); tb.digit(7, '۰', cl(a2 * 2 - .9), '#868e96'); tb.digit(8, '۰', cl(a2 * 2 - 1), '#868e96'); tb.digit(9, '۰', cl(a2 * 2 - 1.1), '#868e96'); tb.digit(10, '۰', cl(a2 * 2 - 1.2), '#868e96'); tb.digit(11, '۰', cl(a2 * 2 - 1.3), '#868e96');
-      chipAt(w1, 240, 335, cl(a2 * 1.2 - .2));
-      var a3 = p(1, 'و عدد سوم، یک میلیارد', .5);
-      tb.digit(2, '۱', cl(a3 * 2 - .3), '#e67700'); tb.digit(3, '۰', cl(a3 * 2 - .5), '#868e96'); tb.digit(4, '۰', cl(a3 * 2 - .6), '#868e96'); tb.digit(5, '۰', cl(a3 * 2 - .7), '#868e96'); tb.digit(6, '۰', cl(a3 * 2 - .8), '#868e96'); tb.digit(7, '۰', cl(a3 * 2 - .9), '#868e96'); tb.digit(8, '۰', cl(a3 * 2 - 1), '#868e96'); tb.digit(9, '۰', cl(a3 * 2 - 1.1), '#868e96'); tb.digit(10, '۰', cl(a3 * 2 - 1.2), '#868e96'); tb.digit(11, '۰', cl(a3 * 2 - 1.3), '#868e96');
-      chipAt(w2, 610, 335, cl(a3 * 1.2 - .2)); chipAt(w3, 380, 395, cl(a3 * 1.4 - .4));
-      pcoT(eq, 380, 450, cl(p(2, 'یک مقایسهٔ قشنگ', .8) * 1.3 - .3));
-      thk(x, shw, 660, 230); bAt(bs, 660, 230, t, x, 0, W(0, 'بنویسید'));
+  /* ص۱۹: هر چهار گروه در جدول کتاب دیده می‌شوند. */
+  A.pv9 = function(sv,cx) {
+    var W=Wm(cx),Q=qs(sv,cx,{chips:[['فعالیت ۴ ص۱۹: جدول ارزش مکانی',0,0]],cs:19,until:0}),L=Q.layer;
+    var tb=pv12(L,38,205,['میلیارد','میلیون','هزار','یکان'],57,44);
+    var rows=['۰۰۰۰۰۰۰۰۱۰۰۰','۰۰۰۰۰۱۰۰۰۰۰۰','۰۰۱۰۰۰۰۰۰۰۰۰'];
+    var labels=['۱٬۰۰۰','۱٬۰۰۰٬۰۰۰','۱٬۰۰۰٬۰۰۰٬۰۰۰'].map(function(v){return ch(L,L,v,{size:21,bg:'#fff3bf',fill:INK,stroke:'none'});});
+    var flights=[0,1,2].map(function(){return K.fly(sv,L,'۱',{size:17,bg:'#d0ebff',fill:BLUE,stroke:'none'});});
+    var columns=[8,5,2];
+    var tip=pc(L,L,'سه ستون برای هر گروه؛ ۱۲ ستون در مجموع',GRN,'#ebfbee',16);
+    return function(t,P,x){var p=PPf(P,W),sh=Q.draw(t,P,x);
+      var a=[p(1,'برای یک هزار',1.1),p(1,'برای یک میلیون',1.1),p(1,'برای یک میلیارد',1.1)], active=-1;
+      for(var n=0;n<3;n++) if(a[n]>0) active=n;
+      tb.show(sh); for(var k=0;k<12;k++){var char=active<0?'':rows[active].charAt(k);tb.digit(k,char,active<0?0:cl(a[active]*2-1),char==='۱'?BLUE:'#868e96');}
+      labels.forEach(function(e,i){chipAt(e,150+i*225,355,a[i]);flights[i].set(a[i],150+i*225,335,tb.cx(columns[i]),tb.y+tb.hh+4,45);});
+      pcoT(tip,380,435,p(1,'هر گروه ستون یکان',.6));
     };
   };
 

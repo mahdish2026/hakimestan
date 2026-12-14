@@ -27,8 +27,25 @@ MATHFILM.anims(function(K){
   var labels=nums.map(function(v){return tag(sv,z.body,v,true,22);}),last=tag(sv,z.body,'۱ + ۲ + ۳ + ۴ = ۱۰',true,23);
   return function(t,P,x){z.draw(t,P,x);pop(q,380,265,P(0,.2,.8));groups.forEach(function(a,i){var p=P(1,K.when(cx,1,needles[i]),1.5);K.at(a.g,110+i*145,205+(3-i)*24);a.rows.forEach(function(row,j){op(row,cl(p*a.rows.length-j));});pop(labels[i],130+i*145,350,p);});pop(last,380,435,pr(P,cx,'شش و چهار می‌شود ده'));};
  }
- function place(sv,cx){var z=frame(sv,cx),q=tag(sv,z.intro,'ضرب در ۱۰۰ و تقسیم ۶۰۰۰۰ بر ۲۰',false,22),cols=['ده‌هزار','هزار','صد','ده','یک'],xs=[150,260,370,480,590];cols.forEach(function(a,i){K.rr(z.body,xs[i]-45,175,90,170,12,'#f1f8ff','#a5d8ff',2);T(z.body,xs[i],205,a,{size:14,fill:C.ink});});var digits=['۳','۲','۴'].map(function(a){return T(z.body,0,260,a,{size:35,ltr:true,fill:'#c2255c'});}),zeros=['۰','۰'].map(function(a){return T(z.body,0,260,a,{size:35,ltr:true,fill:'#868e96'});}),result=tag(sv,z.body,'۳۲۴ × ۱۰۰ = ۳۲۴۰۰',true,22),division=tag(sv,z.body,'۶۰۰۰۰ ÷ ۲۰ = ۶۰۰۰ ÷ ۲ = ۳۰۰۰',true,21);
- return function(t,P,x){z.draw(t,P,x);pop(q,380,265,P(0,.2,.8));var show=pr(P,cx,'در عدد سیصد و بیست و چهار'),move=pr(P,cx,'عدد سی و دو هزار و چهارصد');digits.forEach(function(e,i){var start=xs[i+2],end=xs[i];e.setAttribute('x',start+(end-start)*move);op(e,show);});zeros.forEach(function(e,i){e.setAttribute('x',xs[i+3]);op(e,move);});pop(result,380,390,move);pop(division,380,460,pr(P,cx,'شش هزار تقسیم بر دو'));};}
+ function place(sv,cx){
+  var z=frame(sv,cx),q=tag(sv,z.intro,'ضرب در ۱۰۰ و تقسیم ۶۰۰۰۰ بر ۲۰',false,22),placeView=g(z.body),divideView=g(z.body);
+  var cols=['ده‌هزار','هزار','صد','ده','یک'],xs=[150,260,370,480,590];
+  cols.forEach(function(a,i){K.rr(placeView,xs[i]-45,175,90,170,12,'#f1f8ff','#a5d8ff',2);T(placeView,xs[i],205,a,{size:14,fill:C.ink});});
+  var digits=['۳','۲','۴'].map(function(a){return T(placeView,0,260,a,{size:35,ltr:true,fill:'#c2255c'});}),zeros=['۰','۰'].map(function(a){return T(placeView,0,260,a,{size:35,ltr:true,fill:'#868e96'});});
+  var result=tag(sv,placeView,'۳۲۴ × ۱۰۰ = ۳۲۴۰۰',true,22);
+  var original=tag(sv,divideView,'۶۰۰۰۰ ÷ ۲۰',true,29),left=tag(sv,divideView,'۶۰۰۰۰ ÷ ۱۰ = ۶۰۰۰',true,22),right=tag(sv,divideView,'۲۰ ÷ ۱۰ = ۲',true,22),same=tag(sv,divideView,'خارج قسمت تغییر نمی‌کند',false,20),reduced=tag(sv,divideView,'۶۰۰۰ ÷ ۲ = ۳۰۰۰',true,25),answer=tag(sv,divideView,'۶۰۰۰۰ ÷ ۲۰ = ۳۰۰۰',true,24);
+  return function(t,P,x){
+   z.draw(t,P,x);pop(q,380,265,P(0,.2,.8));
+   var div=pr(P,cx,'برای تقسیم شصت هزار'),both=pr(P,cx,'هر دو را بر ده'),unchanged=pr(P,cx,'خارج قسمت عوض نمی‌شود');
+   op(placeView,1-div);op(divideView,div);
+   var show=pr(P,cx,'در عدد سیصد و بیست و چهار'),move=pr(P,cx,'عدد سی و دو هزار و چهارصد');
+   digits.forEach(function(e,i){var start=xs[i+2],end=xs[i];e.setAttribute('x',start+(end-start)*move);op(e,show);});
+   zeros.forEach(function(e,i){e.setAttribute('x',xs[i+3]);op(e,move);});pop(result,380,390,move);
+   pop(original,380,160,div);pop(left,220,245,both);pop(right,530,245,both);pop(same,380,315,unchanged);
+   pop(reduced,380,385,pr(P,cx,'شش هزار تقسیم بر دو'));pop(answer,380,455,pr(P,cx,'پس شصت هزار تقسیم'));
+  };
+ }
+
  function arithmetic(sv,cx){
   var z=frame(sv,cx),q=tag(sv,z.intro,'تفریق میلیارد و جمع ساعت و دقیقه',false,23),bill=g(z.body),clock=g(z.body);
   var eq=tag(sv,bill,'۱ میلیارد = ۱۰۰۰ میلیون',false,21),parts=[];

@@ -87,7 +87,7 @@ MATHFILM.anims(function (K) {
   // الگوهای زمان: هر پرش جداگانه ترسیم می‌شود و تبدیل شصت‌تایی روی تخته می‌ماند.
   A.patterns=function(sv,cx){
     var bd=K.board(sv), art=K.art(sv,cx.art,{book:cx.artBook});
-    var layer0=g(sv),layer1=g(sv),title=K.chip(sv,sv,cx.scene.name,{size:24,bg:C.teal,fill:'#fff',stroke:'none'});
+    var layer0=g(sv),layer1=g(sv),layer2=g(sv),title=K.chip(sv,sv,cx.scene.name,{size:24,bg:C.teal,fill:'#fff',stroke:'none'});
     function sequence(layer, values, y, step){
       var n=values.length,x0=n===4?115:70,gap=n===4?175:103;
       var boxes=values.map(function(v,i){return K.chip(sv,layer,v,{size:n===4?24:18,ltr:true,bg:'#fff',fill:C.ink,stroke:'#91a7ff'});});
@@ -99,21 +99,29 @@ MATHFILM.anims(function (K) {
     var sec=sequence(layer1,['۰:۴۰','۰:۵۰','۱:۰۰','۱:۱۰','۱:۲۰','۱:۳۰','۱:۴۰'],205,'۱۰ ثانیه');
     var sec30=K.chip(sv,layer0,'۳۰ + ۳۰ = ۶۰',{size:22,ltr:true,bg:'#fff3bf',fill:C.ink,stroke:'none'});
     var eqHour=K.chip(sv,layer0,'۶۰ دقیقه برابر یک ساعت است',{size:20,bg:'#d3f9d8',fill:C.ink,stroke:'none'});
-    var sec50=K.chip(sv,layer1,'۵۰ + ۱۰ = ۶۰',{size:21,ltr:true,bg:'#fff3bf',fill:C.ink,stroke:'none'});
-    var eqMinute=K.chip(sv,layer1,'۶۰ ثانیه برابر یک دقیقه است',{size:18,bg:'#d3f9d8',fill:C.ink,stroke:'none'});
-    var timeBefore=K.chip(sv,layer1,'۱:۲۰:۵۰',{size:22,ltr:true,bg:'#fff',fill:C.ink,stroke:'#91a7ff'});
-    var timeAfter=K.chip(sv,layer1,'۱:۲۱:۰۰',{size:22,ltr:true,bg:'#fff',fill:C.ink,stroke:'#20a886'});
-    var timeArrow=K.flow(sv,layer1,{x1:294,y1:390,x2:461,y2:390,bend:-.28,col:'#e67700',label:'۱۰ ثانیه',ls:14});
-    var finalSeq=sequence(layer1,['۱:۲۱:۱۰','۱:۲۱:۲۰','۱:۲۱:۳۰','۱:۲۱:۴۰'],485,'۱۰ ثانیه');
+    var sec50=K.chip(sv,layer2,'۵۰ + ۱۰ = ۶۰',{size:21,ltr:true,bg:'#fff3bf',fill:C.ink,stroke:'none'});
+    var eqMinute=K.chip(sv,layer2,'۶۰ ثانیه برابر یک دقیقه است',{size:18,bg:'#d3f9d8',fill:C.ink,stroke:'none'});
+    var timeBefore=K.chip(sv,layer2,'۱:۲۰:۵۰',{size:22,ltr:true,bg:'#fff',fill:C.ink,stroke:'#91a7ff'});
+    var timeAfter=K.chip(sv,layer2,'۱:۲۱:۰۰',{size:22,ltr:true,bg:'#fff',fill:C.ink,stroke:'#20a886'});
+    var timeArrow=K.flow(sv,layer2,{x1:294,y1:390,x2:461,y2:390,bend:-.28,col:'#e67700',label:'۱۰ ثانیه',ls:14});
+    var finalSeq=sequence(layer2,['۱:۲۱:۱۰','۱:۲۱:۲۰','۱:۲۱:۳۰','۱:۲۱:۴۰'],485,'۱۰ ثانیه');
     return function(t,P,x){
       bd.set(x.clk);art.set(1,t);op(art.g,1-cl((t-(x.cues[0]+5))/.6));pop(title,380,70,P(0,0,.7));
-      var stage=x.cues[1]!=null&&t>=x.cues[1]?1:0;op(layer0,stage?0:1);op(layer1,stage?1:0);
-      var a=P(0,K.when(cx,0,'از ساعت یک و سی'),.8),b=P(0,K.when(cx,0,'پس زمان بعدی'),1.8),c=P(0,K.when(cx,0,'سی دقیقه بعد دو و نیم'),1.8),d=P(0,K.when(cx,0,'سی دقیقه بعد از اون سه'),1.8);
+      var stage=x.cues[2]!=null&&t>=x.cues[2]?2:(x.cues[1]!=null&&t>=x.cues[1]?1:0);
+      op(layer0,stage===0?1:0);op(layer1,stage===1?1:0);op(layer2,stage===2?1:0);
+      var a=P(0,K.when(cx,0,'از ساعت یک و سی'),.8),b=P(0,K.when(cx,0,'پس یک و سی به دو'),1.3),c=P(0,K.when(cx,0,'سی دقیقه بعد دو و سی'),1.3),d=P(0,K.when(cx,0,'دوباره سی دقیقه بعد سه'),1.3);
       minute([a,b,c,d]);var q=P(0,K.when(cx,0,'سی دقیقه به سی دقیقه'),.8);pop(sec30,380,350,q);pop(eqHour,380,405,q);
-      var z=P(1,K.when(cx,1,'چهل، پنجاه'),1),z2=P(1,K.when(cx,1,'بعد شصت ثانیه'),1.2),z3=P(1,K.when(cx,1,'بعد یک دقیقه و ده'),1.2),z4=P(1,K.when(cx,1,'یک دقیقه و بیست'),1.2),z5=P(1,K.when(cx,1,'یک دقیقه و سی'),1.2),z6=P(1,K.when(cx,1,'یک دقیقه و چهل'),1.2);
-      sec([P(1,0,.6),z,z2,z3,z4,z5,z6]);var p=P(1,K.when(cx,1,'پنجاه و ده'),.8);pop(sec50,260,305,p);pop(eqMinute,510,305,p);
-      var j=P(1,K.when(cx,1,'از یک و بیست دقیقه و پنجاه'),.8),k=P(1,K.when(cx,1,'پس یک دقیقه اضافه'),1.8);pop(timeBefore,210,390,j);timeArrow.set(k);pop(timeAfter,555,390,k);
-      var finalStart=P(1,K.when(cx,1,'سه زمان بعدی'),4);finalSeq([finalStart,cl(finalStart*4-1),cl(finalStart*4-2),cl(finalStart*4-3)]);
+      var z=P(1,K.when(cx,1,'چهل، پنجاه'),.7),z2=P(1,K.when(cx,1,'بعد شصت ثانیه'),1),z3=P(1,K.when(cx,1,'سپس یک دقیقه و ده'),1),z4=P(1,K.when(cx,1,'یک دقیقه و بیست'),1),z5=P(1,K.when(cx,1,'یک دقیقه و سی'),1),z6=P(1,K.when(cx,1,'یک دقیقه و چهل'),1);
+      sec([P(1,0,.6),z,z2,z3,z4,z5,z6]);
+      var p=P(2,K.when(cx,2,'پنجاه ثانیه به اضافه ده ثانیه'),.8);pop(sec50,260,305,p);pop(eqMinute,510,305,P(2,K.when(cx,2,'شصت ثانیه را با یک دقیقه'),.8));
+      var j=P(2,K.when(cx,2,'از یک ساعت و بیست دقیقه و پنجاه'),.8),k=P(2,K.when(cx,2,'بیست دقیقه، بیست و یک دقیقه'),1.4);
+      pop(timeBefore,210,390,j);timeArrow.set(k);pop(timeAfter,555,390,k);
+      finalSeq([
+        P(2,K.when(cx,2,'ده ثانیه بعد، یک و بیست و یک دقیقه و ده'),1.1),
+        P(2,K.when(cx,2,'ده ثانیه دیگر می‌شود'),1.1),
+        P(2,K.when(cx,2,'باز ده ثانیه اضافه کنیم'),1.1),
+        P(2,K.when(cx,2,'و یک بار دیگر'),1.1)
+      ]);
     };
   };
   // محورهای اختصاصی: خط و نشانگر واقعاً از مبدأ به مقصد حرکت می‌کنند.

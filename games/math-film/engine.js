@@ -417,6 +417,14 @@
     GAME_ID = (opts && opts.gameId) || D.gameId;
     var BASE = 'math-film/' + D.id + '/'; FIGBASE = BASE;
     var store = loadStore(), rec = store[D.id] = store[D.id] || { seen: {}, last: 0 };
+    // The page-13 number-line scene was inserted before s06. Older resume
+    // positions were numeric indexes (including the opening card), so migrate once.
+    if (D.id === 'yadavari' && D.scenes.some(function (s) { return s.id === 's21'; }) && !rec.axes13PositionV1) {
+      if (rec.pos && Number.isInteger(rec.pos.s) && rec.pos.s >= 7) rec.pos.s++;
+      if (Number.isInteger(rec.last) && rec.last >= 6) rec.last++;
+      rec.axes13PositionV1 = 1;
+      saveStore(store);
+    }
     rec.seen = rec.seen || {};
     var p0 = D.pages[0], p1 = D.pages[1], PG = fa(p0) + ' تا ' + fa(p1);
     var NAME = D.cardTitle || D.title, LESSON = D.cardTitle ? '«' + D.cardTitle + '»' : 'درس «' + D.title + '»';

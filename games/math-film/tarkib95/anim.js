@@ -117,7 +117,7 @@ MATHFILM.anims(function (K) {
   A.intro = function (sv, cx) {
     var W = Wm(cx), bd = K.board(sv);
     var rib = g(sv); K.rr(rib, -230, -44, 460, 88, 44, C.teal); T(rib, 0, 2, 'درصدها — جلسهٔ دوم', { size: 30, fill: '#fff', w: 900 });
-    var chp = g(sv); K.rr(chp, -270, -22, 540, 44, 22, GOLD); T(chp, 0, 1, 'ریاضی پنجم · فصل ۲: درصد · صفحه‌های ۹۵ و ۹۶', { size: 19, fill: '#5c3d00', w: 900 });
+    var chp = g(sv); K.rr(chp, -270, -22, 540, 44, 22, GOLD); T(chp, 0, 1, 'ریاضی پنجم · فصل ۳: نسبت، تناسب و درصد · صفحه‌های ۹۵ و ۹۶', { size: 19, fill: '#5c3d00', w: 900 });
     var cards = [];
     [['درصد = از هر صد تا', '#b2f2bb'], ['۱٪ = یک‌صدم؛ ۱ از ۱۰۰', '#a5d8ff'], ['کل ÷ ۱۰۰ × تعدادِ درصد', '#ffec99']].forEach(function (q, i) {
       var c = g(sv); K.rr(c, -125, -26, 250, 52, 14, q[1], '#e8590c', 2); T(c, 0, 2, q[0], { size: 17, w: 900, fill: INK, raw: true }); op(c, 0); cards.push(c);

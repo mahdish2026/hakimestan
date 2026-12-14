@@ -67,6 +67,12 @@ for (const [id, sc] of [['morakab27','s03'], ['morakab28','s01'], ['morakab29','
   const scene = all[id].scenes.find(s => s.id === sc);
   assert.ok(scene.art && fs.existsSync(path.join(root, 'games/math-film', id, 'img', `${scene.art}.jpg`)), `${id}/${sc}: story image`);
 }
+const timePatterns = all.morakab.scenes.find(s => s.id === 's03');
+const timePatternTimeline = all.morakab.timeline.find(t => t.id === 's03');
+assert.equal(timePatternTimeline.pauses.length, 2, 'p25: pause for each distinct time-pattern exercise');
+assert.ok(timePatterns.beats.some(b => b.s?.includes('این زمان در کتاب داده شده')), 'p25: identify the given ۱:۲۱:۱۰');
+const steps = ['ده ثانیه بعد، یک و بیست و یک دقیقه و ده', 'ده ثانیه دیگر می‌شود', 'باز ده ثانیه اضافه کنیم', 'و یک بار دیگر'];
+assert.ok(steps.every((phrase, i) => timePatterns.motionTimes['2'][phrase] != null && (!i || timePatterns.motionTimes['2'][phrase] > timePatterns.motionTimes['2'][steps[i-1]])), 'p25: next times must appear at successive spoken steps');
 const cell = all.morakab.scenes.find(s => s.id === 's02');
 assert.ok(cell.beats.some(b => b.s?.includes('چهار جای خالی') && b.s.includes('و سه ساعت')), 'صفحه ۲۵: هر چهار جای خالی الگوی سلول');
 const cellAnim = fs.readFileSync(path.join(root, 'games/math-film/morakab/anim.js'), 'utf8');
@@ -94,9 +100,24 @@ assert.ok(metroAnim.includes('۱۵:۴۸ + ۰:۰۹ = ۱۵:۵۷') && metroAnim.inc
 assert.ok(metroAnim.includes('آغاز پنجشنبه') && metroAnim.includes('۸ − ۳ = ۵') && metroAnim.includes('پنج ساعت بعد از نیمه‌شب'), 'صفحه ۲۹: گذر از نیمه‌شب و تقسیم هشت ساعت');
 assert.ok(metroAnim.includes('تفاضل سال‌های تولد، نه لزوماً سن دقیق') && metroAnim.includes('۱۴۰۵ − ۱۳۷۹ = ۲۶') && metroAnim.includes('۱۴۰۵ − ۱۳۸۲ = ۲۳'), 'صفحه ۲۹: تفاوت سال تولد و سن دقیق');
 const patternAnim = fs.readFileSync(path.join(root, 'games/math-film/olgo30/anim.js'), 'utf8');
+const houses31 = all.olgo30.scenes.find(s => s.id === 's05');
+const houses31Source = JSON.parse(fs.readFileSync(path.join(root, 'tools/math-film/drafts/olgo30.json'), 'utf8'));
+assert.equal(JSON.stringify(houses31), JSON.stringify(houses31Source.scenes.find(s => s.id === 's05')), 'صفحه ۳۱: متن و لنگرهای نسخهٔ پخش و پیش‌نویس یکسان باشند');
+assert.equal(all.olgo30.timeline.find(t => t.id === 's05').pauses.length, 2, 'صفحه ۳۱: فرصت فکر جدا برای جدول و مقایسهٔ روش‌ها');
+assert.ok(patternAnim.includes('هر عدد: چوب‌های همهٔ خانه‌ها تا آنجا') && patternAnim.includes("brace.setAttribute('d'") && patternAnim.includes('۷ × ۶ = ۴۲'), 'صفحه ۳۱: مفهوم تجمعی و دو روش مشخص باشند');
 assert.ok(patternAnim.includes('count=i+1') && patternAnim.includes('j<count') && patternAnim.includes('width=tri?16:13'), 'صفحه ۳۱: هر شکل تعداد درست اجزای مستقل خود را نشان دهد');
 assert.ok(patternAnim.includes('o.length*(1-p)') && patternAnim.includes('Math.hypot(points[k][0]-points[k-1][0]'), 'صفحه ۳۰: پیشروی مرز همگام با طول واقعی شکل');
 const dotsAnim = fs.readFileSync(path.join(root, 'games/math-film/olgo32/anim.js'), 'utf8');
+const sharedScene = all.olgo32.scenes.find(s => s.id === 's01');
+const sharedSteps = ['جدول به ترتیب شش', 'یازده، شانزده', 'شانزده و بیست و یک', 'بیست و یک چوب دارد', 'بیست و شش و سی و یک', 'سی و یک چوب دارند'];
+assert.ok(sharedSteps.every((phrase, i) => typeof sharedScene.motionTimes?.['1']?.[phrase] === 'number' && (!i || sharedScene.motionTimes['1'][phrase] > sharedScene.motionTimes['1'][sharedSteps[i-1]])), 'صفحه ۳۲: شمارش با گام‌های مستقل');
+assert.ok(dotsAnim.includes('added.forEach') && dotsAnim.includes('paintStick(sharedLine,commonP)'), 'صفحه ۳۲: پنج چوب تازه و دیوار مشترک نشان داده می‌شوند');
+const olgo32Scene = all.olgo32.scenes.find(s => s.id === 's05');
+const olgo32Source = JSON.parse(fs.readFileSync(path.join(root, 'tools/math-film/drafts/olgo32.json'), 'utf8'));
+assert.equal(JSON.stringify(olgo32Scene), JSON.stringify(olgo32Source.scenes.find(s => s.id === 's05')), 'صفحه ۳۴: سناریوی موشن و نسخهٔ پخش هماهنگ باشند');
+for (const phrase of ['هر بار یک مربع', 'یک مربع به ردیف پایین', 'دو مربع بیشتر داریم']) {
+  assert.equal(typeof olgo32Scene.motionTimes?.['1']?.[phrase], 'number', `صفحه ۳۴: لنگر تقریبی ${phrase}`);
+}
 assert.ok(dotsAnim.includes('rows.push(rowGroup)') && dotsAnim.includes('op(row,cl(show*v.rows.length-j))'), 'صفحات ۳۲ و ۳۳: ساخت مرحله‌ای ردیف‌ها');
 assert.ok(dotsAnim.includes('op(row,cl(v*a.rows.length-j))'), 'صفحه ۳۳: نمایش مرحله‌ای ردیف مثلث‌ها');
 const reviewAnim = fs.readFileSync(path.join(root, 'games/math-film/olgo34/anim.js'), 'utf8');
@@ -129,4 +150,80 @@ assert.ok(shapeAnimation.includes('mix=reform*(1-restore)') && shapeAnimation.in
 const source = fs.readFileSync(path.join(root, 'games/math-film/yadavari/anim.js'), 'utf8');
 assert.ok(source.includes('اولین اختلاف در صدگان: ۱ در برابر ۰'));
 assert.ok(!source.includes('تا ده‌ها یکی است؛ ده‌ها: ۱ برابر ۰'));
+
+// Page 30: the animated perimeter must follow adjacent outside edges, not jump
+// through interior grid lines. Exercise the actual shape helper for every size.
+{
+  const source = fs.readFileSync(path.join(root, 'games/math-film/olgo30/anim.js'), 'utf8');
+  const start = source.indexOf(' function shape(parent,n,size,stair)');
+  const end = source.indexOf('\n function compare(', start);
+  assert.ok(start >= 0 && end > start, 'page 30 perimeter helper exists');
+  let lines = [];
+  const context = {
+    g: () => ({}), K: { rr() {} },
+    S(parent, tag, attrs) {
+      const line = { ...attrs, setAttribute(k, v) { this[k] = v; } };
+      lines.push(line);
+      return line;
+    },
+    cl: n => Math.max(0, Math.min(1, n))
+  };
+  vm.createContext(context);
+  vm.runInContext(source.slice(start, end), context);
+  for (const stair of [true, false]) for (let n = 1; n <= 5; n++) {
+    lines = [];
+    const shape = context.shape({}, n, 20, stair);
+    assert.equal(lines.length, 4 * n, `page 30: perimeter length, n=${n}, stair=${stair}`);
+    for (let i = 0; i < lines.length; i++) {
+      const a = lines[i], b = lines[(i + 1) % lines.length];
+      assert.equal(a.x2, b.x1, 'perimeter edges connect horizontally');
+      assert.equal(a.y2, b.y1, 'perimeter edges connect vertically');
+      assert.equal(Math.abs(a.x2 - a.x1) + Math.abs(a.y2 - a.y1), 20, 'unit-length edge');
+    }
+    shape.set(0); assert.ok(lines.every(line => line['stroke-dashoffset'] === 20));
+    shape.set(1 / lines.length / 2);
+    assert.equal(lines[0]['stroke-dashoffset'], 10, 'partial stroke advances along first edge');
+    assert.equal(lines[1]['stroke-dashoffset'], 20, 'next edge waits');
+    shape.set(1); assert.ok(lines.every(line => line['stroke-dashoffset'] === 0));
+  }
+}
+
+
+// Page 34: the fourth figure adds one square to each row separately.
+{
+  const source = fs.readFileSync(path.join(root, 'games/math-film/olgo32/anim.js'), 'utf8');
+  const start = source.indexOf(' function tiles(sv,cx)');
+  const end = source.indexOf('\n return {shared:', start);
+  assert.ok(start >= 0 && end > start);
+  const rects = [], flows = [];
+  const context = {
+    frame: () => ({ intro: {}, body: {}, draw() {} }),
+    tag: () => ({}), g: () => ({}), pop() {},
+    op(el, value) { el.opacity = value; },
+    pr(P, cx, needle) { return P(1, needle); },
+    K: {
+      rr(parent, x, y) {
+        const el = { x, y, setAttribute(key, value) { this[key] = value; } };
+        rects.push(el); return el;
+      },
+      when(cx, beat, needle) { return needle; },
+      flow() { const flow = { set(value) { this.value = value; } }; flows.push(flow); return flow; }
+    }
+  };
+  vm.createContext(context); vm.runInContext(source.slice(start, end), context);
+  const render = context.tiles({}, {});
+  const values = { 'هر بار یک مربع': 1, 'یک مربع به ردیف پایین': 0, 'دو مربع بیشتر داریم': 0 };
+  render(0, (beat, needle) => values[needle] || 0, {});
+  assert.equal(rects.length, 24, 'three, five, seven and nine cells');
+  assert.equal(rects[19].opacity, 1, 'upper new square arrives first');
+  assert.equal(rects[19].y, 0);
+  assert.equal(rects[23].opacity, 0, 'lower new square waits for its phrase');
+  assert.equal(rects[23].y, 58);
+  values['یک مربع به ردیف پایین'] = 1; values['دو مربع بیشتر داریم'] = 1;
+  render(0, (beat, needle) => values[needle] || 0, {});
+  assert.equal(rects[23].opacity, 1);
+  assert.equal(rects[23].y, 28, 'lower square reaches the second row');
+  assert.equal(flows[0].value, 1, 'two-square arrow appears');
+}
+
 console.log(`PASS: ${ids.length} chapter-one draft structures, assets and selected answers (not AV review or publication readiness)`);

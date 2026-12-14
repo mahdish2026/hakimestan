@@ -2,7 +2,7 @@
  * math-film/yadavari/anim.js — پویانمایی صحنه‌های فیلم «یادآوری عددنویسی و محاسبات عددی» (صص ۱۲–۱۷ ریاضی پنجم)
  * ابزارها: ../anim-kit.js → K.tools()
  * قاعده: هیچ چیز یکهو نه. مهره‌های صفحهٔ بازی دانه‌دانه روی جدول ارزش مکانی می‌نشینند و عدد ۱٬۳۲۰٬۰۱۱ رقم‌به‌رقم ساخته می‌شود؛
- * اسکناس‌های فاطمه گروه‌گروه ضرب و جمع می‌شوند تا ۶٬۰۸۰٬۰۰۰ ریال؛ قیمت‌ها جفت‌جفت با پول فاطمه مقایسه می‌شوند؛
+ * اسکناس‌های فاطمه گروه‌گروه ضرب و جمع می‌شوند تا ۳٬۴۵۰٬۰۰۰ ریال؛ قیمت‌ها جفت‌جفت با پول فاطمه مقایسه می‌شوند؛
  * رقم‌های جدول با ×۱۰ یک خانه به چپ می‌لغزند؛ رقم ۷ عدد ۷۳۰ با دو پرش صدبرابری به ده‌هزارگان می‌پرد؛
  * جدول نفت با چهار پرتابهٔ ×۱۰ و ÷۱۰ و ÷۱۰۰ و ÷۱۰۰۰ چهار جواب می‌سازد؛ کارت‌های ضرب جمع‌به‌جمع حاصل می‌گیرند؛
  * ترازوها عددها را مقایسه می‌کنند؛ هشتصد مهره به ده دسته و بعد بیست دسته تقسیم می‌شود؛ تقسیم‌های عمودی رقم‌به‌رقم پر می‌شوند؛
@@ -204,6 +204,38 @@ MATHFILM.anims(function (K) {
     };
   };
 
+  /* ص۱۳ کار در کلاس ۱: فاصله‌های برابر روی دو محور */
+  A.axes13 = function (sv, cx) {
+    var W = Wm(cx), Q = qs(sv, cx, { chips: [['محورهای عددی ص۱۳', 0, 0]], cs: 19, until: 0 }), L = Q.layer;
+    var lines = [], marks = [], values = [], thinkMark = think(sv, L);
+    [200, 365].forEach(function (y, row) {
+      var x0 = 65, step = row ? 44 : 106, n = row ? 14 : 7;
+      var axis = ln(L, row ? PUR : BLUE, 3);
+      lines.push([axis, x0, y, x0 + step * (n - 1), y]);
+      for (var i = 0; i < n; i++) {
+        var x = x0 + i * step, mark = ln(L, row ? PUR : BLUE, 2);
+        marks.push([mark, x, y - 8, x, y + 8]);
+      }
+    });
+    function value(text, x, y, word, given) {
+      values.push({el: ch(L, L, text, {size: 16, bg: given ? '#e7f5ff' : '#fff3bf', fill: INK, stroke:'none'}), x:x, y:y, word:word, given:given});
+    }
+    value('۰',65,235,'',true); value('۱۰٬۰۰۰',171,235,'',true); value('۴۰٬۰۰۰',489,235,'',true);
+    value('۲۰٬۰۰۰',277,235,'بیست هزار است',false); value('۵۰٬۰۰۰',595,235,'پنجاه هزار',false);
+    value('۰',65,400,'',true); value('۲۰۰٬۰۰۰',153,400,'',true);
+    value('۶۰۰٬۰۰۰',329,400,'ششصد هزار',false); value('۱٬۰۰۰٬۰۰۰',505,400,'یک میلیون،',false); value('۱٬۳۰۰٬۰۰۰',637,400,'یک میلیون و سیصد هزار',false);
+    var label1 = pc(L,L,'هر فاصله: ۱۰٬۰۰۰',BLUE,'#e7f5ff',16), label2 = pc(L,L,'هر فاصله: ۱۰۰٬۰۰۰',PUR,'#f3f0ff',16);
+    return function(t,P,x) {
+      var p=PPf(P,W), show=Q.draw(t,P,x);
+      lines.forEach(function(l){lnSet(l[0],show,l[1],l[2],l[3],l[4]);});
+      marks.forEach(function(l){lnSet(l[0],show,l[1],l[2],l[3],l[4]);});
+      values.forEach(function(v){ chipAt(v.el,v.x,v.y,v.given ? show : p(1,v.word,.5)); });
+      pcoT(label1,380,145,p(1,'هر فاصله ده هزار است',.5));
+      pcoT(label2,380,310,p(1,'هر فاصله صد هزار است',.5));
+      thinkMark(x,show,680,280);
+    };
+  };
+
   /* ───────── s06: ص۱۴ فعالیت ۲ — جدول‌های ارزش مکانی ───────── */
   A.oil = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['فعالیت ۲ ص۱۴: جدول ارزش مکانی', 0, 0]], gap: 280, cs: 19, until: 0 }), L = Q.layer;
@@ -286,26 +318,38 @@ MATHFILM.anims(function (K) {
   A.cards = function (sv, cx) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['فعالیت ۱ ص۱۵: کارت‌های ضرب', 0, 0]], gap: 300, cs: 19, until: 0 }), L = Q.layer;
     var thk = think(sv, L), bs = K.burst(L, 16);
-    var s1 = ch(L, L, '۴۹ × ۷ = ۳۴۳', { size: 19, bg: '#fff', fill: INK, stroke: '#ced4da' });
-    var s2 = ch(L, L, '۴۹ × ۱۰ = ۴۹۰', { size: 19, bg: '#fff', fill: INK, stroke: '#ced4da' });
-    var s3 = ch(L, L, '۳۴۳ + ۴۹۰ = ۸۳۳', { size: 22, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
+    var split = ch(L, L, '۱۷ = ۷ + ۱۰', { size: 18, bg: '#e7f5ff', fill: INK, stroke: 'none' });
+    var s1 = ch(L, L, '۹۴ × ۷ = ۶۵۸', { size: 19, bg: '#fff', fill: INK, stroke: '#ced4da' });
+    var s2 = ch(L, L, '۹۴ × ۱۰ = ۹۴۰', { size: 19, bg: '#fff', fill: INK, stroke: '#ced4da' });
+    var s3 = ch(L, L, '۶۵۸ + ۹۴۰ = ۱٬۵۹۸', { size: 21, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var m1 = ch(L, L, '۴۷ × ۱ = ۴۷', { size: 19, bg: '#fff', fill: INK, stroke: '#ced4da' });
     var m2 = ch(L, L, '۴۷ × ۹۰ = ۴٬۲۳۰', { size: 19, bg: '#fff', fill: INK, stroke: '#ced4da' });
-    var m3 = ch(L, L, '۴۷ + ۴٬۲۳۰ = ۴٬۲۷۷', { size: 22, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var cmp = pc(L, L, 'الف) ۴٬۲۷۷ از ۸۳۳ خیلی بزرگ‌تر است: عدد مائده', GRN, '#ebfbee', 16);
+    var m3 = ch(L, L, '۴۷ + ۴٬۲۳۰ = ۴٬۲۷۷', { size: 21, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
+    var cmp = pc(L, L, 'الف) حاصل ضرب مائده بزرگ‌تر است', GRN, '#ebfbee', 16);
+    var cmpEq = ch(L, L, '۴٬۲۷۷ > ۱٬۵۹۸', { size: 19, bg: '#ebfbee', fill: GRN, stroke: 'none' });
     var e1 = ch(L, L, '۱۴ × ۹۷ = ۱٬۳۵۸', { size: 19, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
     var e2 = ch(L, L, '۹۱ × ۷۴ = ۶٬۷۳۴', { size: 20, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
-    var e3 = pc(L, L, 'پ) رقم‌های بزرگ در ده‌گان‌ها: بزرگ‌ترین حاصل', TEAL, '#ebfbee', 15);
-    var labelS = txtE(L, 'صدیقه: ۴۹ × ۱۷', INK, 18), labelM = txtE(L, 'مائده: ۴۷ × ۹۱', INK, 18);
+    var e3 = pc(L, L, 'پ) رقم‌های بزرگ در دهگان‌ها: بزرگ‌ترین حاصل', TEAL, '#ebfbee', 15);
+    var labelS = txtE(L, 'صدیقه: ۹۴ × ۱۷', INK, 18), labelM = txtE(L, 'مائده: ۴۷ × ۹۱', INK, 18);
+    var arrow7 = K.flow(sv, L, {x1:100,y1:190,x2:100,y2:235,bend:-.3,col:BLUE,w:3});
+    var arrow10 = K.flow(sv, L, {x1:100,y1:190,x2:100,y2:280,bend:-.4,col:ORA,w:3});
     return function (t, P, x) {
       var p = PPf(P, W), shw = Q.draw(t, P, x);
-      pcoT(labelS, 190, 140, p(1, 'صدیقه عددهای چهل‌ونُه', .6));
-      chipAt(s1, 190, 200, p(1, 'هفت ضربدر نُه', .6)); chipAt(s2, 190, 245, cl(p(1, 'ده ضربدر چهل‌ونُه', .7) * 2 - .7)); chipAt(s3, 190, 295, cl(p(1, 'می‌شه هشتصد و سی‌وسه', .7) * 2 - .9));
-      pcoT(labelM, 570, 140, p(2, 'مائده عددهای چهل‌وهفت', .6));
-      chipAt(m1, 570, 200, p(2, 'یک ضربدر چهل‌وهفت', .6)); chipAt(m2, 570, 245, cl(p(2, 'نود ضربدر چهل‌وهفت', .7) * 2 - .7)); chipAt(m3, 570, 295, cl(p(2, 'جمع می‌کنیم', .7) * 2 - .9));
-      pcoT(cmp, 380, 350, cl(p(2, 'حاصل ضرب کدوم بزرگ‌تره', .7) * 1.3 - .3));
-      chipAt(e1, 210, 410, p(3, 'مثلاً چهارده و نودوهفت', .6)); chipAt(e2, 550, 410, cl(p(3, 'بزرگ‌ترین حاصل', .7) * 2 - .6));
-      pcoT(e3, 550, 455, cl(p(3, 'نودویک ضربدر هفتاد‌وچهار', .8) * 1.4 - .4));
+      pcoT(labelS, 190, 140, p(1, 'صدیقه عددهای نود و چهار', .6));
+      pop(split, 190, 185, p(1, 'هفده را به هفت و ده', .6));
+      var seven=p(1, 'اول هفت ضربدر نود و چهار', 1), ten=p(1, 'بعد ده ضربدر نود و چهار', 1);
+      arrow7.set(seven); arrow10.set(ten);
+      chipAt(s1, 190, 245, seven); chipAt(s2, 190, 290, ten);
+      chipAt(s3, 190, 335, p(1, 'پاسخ، هزار و پانصد', .7));
+      pcoT(labelM, 570, 140, p(2, 'مائده عددهای چهل و هفت', .6));
+      chipAt(m1, 570, 245, p(2, 'یک ضربدر چهل و هفت', .6));
+      chipAt(m2, 570, 290, p(2, 'نود ضربدر چهل و هفت', .7));
+      chipAt(m3, 570, 335, p(2, 'این دو را جمع می‌کنیم', .7));
+      pcoT(cmp, 380, 385, p(2, 'حالا مقایسه کنیم', .7));
+      chipAt(cmpEq, 380, 425, p(2, 'چهار هزار و دویست و هفتاد و هفت از', .7));
+      chipAt(e1, 210, 470, p(3, 'مثلاً نود و هفت', .6));
+      chipAt(e2, 550, 470, p(3, 'نود و یک ضربدر هفتاد و چهار', .7));
+      pcoT(e3, 550, 510, p(3, 'در میان حالت‌های ممکن', .8));
       thk(x, shw, 660, 250); bAt(bs, 660, 250, t, x, 0, W(0, 'حاصل ضرب'));
     };
   };
