@@ -51,7 +51,25 @@ MATHFILM.anims(function(K){
    K.at(twenty,385,320);big.forEach(function(el,i){op(el,cl(b*20-i));});pop(kg,520,390,b);pop(tw,500,435,pr(P,cx,'بیست ضربدر پنج هزار'));pop(approx,380,490,pr(P,cx,'این یک تخمین است'));
   };
  }
- function sticks(sv,cx){var z=frame(sv,cx),q=tag(sv,z.intro,'هر واحد چند چوب دارد؟',false,24),units=[],values=['۶','۱۲','۱۸','۲۴'];for(var n=1;n<=4;n++){var group=g(z.body),sz=22;for(var i=0;i<n;i++){var off=i*sz*1.45;S(group,'path',{d:'M '+off+' 0 L '+(off+sz)+' 0 L '+(off+sz)+' '+sz+' L '+off+' '+sz+' Z M '+off+' 0 L '+(off-5)+' -18 M '+(off+sz)+' 0 L '+(off+sz+5)+' -18',fill:'none',stroke:'#b96838','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'});}units.push(group);}var labels=values.map(function(v){return tag(sv,z.body,v,true,21);}),desc=tag(sv,z.body,'۴ چوب مربع + ۲ چوب مورب = ۶ چوب',false),ten=tag(sv,z.body,'۱۰ × ۶ = ۶۰',true,23),note=tag(sv,z.body,'تماس نقطه‌ای، چوب مشترک نیست',false);
- return function(t,P,x){z.draw(t,P,x);pop(q,380,265,P(0,.2,.8));var p=pr(P,cx,'شکل‌های اول، دوم و سوم'),four=pr(P,cx,'شکل چهارم چهار واحد');units.forEach(function(a,i){var v=i<3?cl(p*3-i):four;pop(a,90+i*155,260,v);pop(labels[i],100+i*155,335,v);});pop(desc,380,170,pr(P,cx,'یعنی هر واحد شش چوب'));pop(note,380,390,pr(P,cx,'چوب مشترک ندارند'));pop(ten,380,455,pr(P,cx,'ده ضربدر شش'));};}
+ function sticks(sv,cx){
+  var z=frame(sv,cx),q=tag(sv,z.intro,'هر واحد چند چوب دارد؟',false,24),units=[],values=['۶','۱۲','۱۸','۲۴'],example=g(z.body);
+  example.setAttribute('data-example','sticks');
+  var segments=[[235,255,315,255],[315,255,315,335],[315,335,235,335],[235,335,235,255],[235,255,215,185],[315,255,335,185]];
+  var first=segments.map(function(a,i){return S(example,'line',{x1:a[0],y1:a[1],x2:a[0],y2:a[1],stroke:i<4?'#1971c2':'#e67700','stroke-width':7,'stroke-linecap':'round','data-stick':i+1});});
+  var neighbour=g(example);neighbour.setAttribute('data-example','neighbour');
+  S(neighbour,'path',{d:'M 355 255 L 435 255 L 435 335 L 355 335 Z M 355 255 L 335 185 M 435 255 L 455 185',fill:'none',stroke:'#b96838','stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round'});
+  var contact=S(example,'circle',{cx:335,cy:185,r:9,fill:'#e03131','data-example':'contact'});
+  for(var n=1;n<=4;n++){var group=g(z.body),sz=22;for(var i=0;i<n;i++){var off=i*sz*1.45;S(group,'path',{d:'M '+off+' 0 L '+(off+sz)+' 0 L '+(off+sz)+' '+sz+' L '+off+' '+sz+' Z M '+off+' 0 L '+(off-5)+' -18 M '+(off+sz)+' 0 L '+(off+sz+5)+' -18',fill:'none',stroke:'#b96838','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'});}units.push(group);}
+  var labels=values.map(function(v){return tag(sv,z.body,v,true,21);}),desc=tag(sv,z.body,'۴ چوب مربع + ۲ چوب مورب = ۶ چوب',false),ten=tag(sv,z.body,'۱۰ × ۶ = ۶۰',true,23),note=tag(sv,z.body,'تماس نقطه‌ای، چوب مشترک نیست',false);
+  return function(t,P,x){
+   z.draw(t,P,x);pop(q,380,265,P(0,.2,.8));
+   var p=pr(P,cx,'شکل‌های اول، دوم و سوم'),four=pr(P,cx,'شکل چهارم چهار واحد');op(example,1-p);
+   var square=P(1,K.when(cx,1,'هر مربع چهار چوب'),2.2),slopes=P(1,K.when(cx,1,'بالای آن دو چوب مورب'),1.5);
+   first.forEach(function(line,i){var a=segments[i],v=i<4?cl(square*4-i):cl(slopes*2-(i-4));line.setAttribute('x2',a[0]+(a[2]-a[0])*v);line.setAttribute('y2',a[1]+(a[3]-a[1])*v);op(line,v);});
+   op(neighbour,pr(P,cx,'واحدهای کنار هم'));op(contact,pr(P,cx,'در نوک چوب‌های مورب'));
+   units.forEach(function(a,i){var v=i<3?cl(p*3-i):four;pop(a,90+i*155,260,v);pop(labels[i],100+i*155,335,v);});pop(desc,380,155,pr(P,cx,'یعنی هر واحد شش چوب'));pop(note,380,390,pr(P,cx,'چوب مشترک ندارند'));pop(ten,380,455,pr(P,cx,'ده ضربدر شش'));
+  };
+ }
+
  return {paper:paper,before:axis('before'),rice:rice,sticks:sticks,night:night};
 });
