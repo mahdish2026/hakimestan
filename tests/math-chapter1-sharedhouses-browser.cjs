@@ -20,7 +20,7 @@ const assert=require('node:assert/strict');
   async function visible(time,value){
    await page.evaluate((i,t)=>MATHFILM._debug.at(i,t),index,time);
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
-   return page.evaluate(value=>Array.from(document.querySelectorAll('svg text')).filter(e=>e.textContent===value).some(e=>{
+   return page.evaluate(value=>Array.from(document.querySelectorAll('[data-shared-houses="body"] text')).filter(e=>e.textContent===value).some(e=>{
     for(let n=e;n&&n instanceof SVGElement;n=n.parentElement) if(Number(getComputedStyle(n).opacity)<.1||getComputedStyle(n).display==='none')return false;
     return true;
    }),value);
