@@ -285,7 +285,7 @@ MATHFILM.anims(function (K) {
     var m1 = ch(L, L, '۱۰ × ۲٬۴۰۰٬۰۰۰ = ۲۴٬۰۰۰٬۰۰۰', { size: 25, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var m2 = ch(L, L, '۲ × ۲٬۴۰۰٬۰۰۰ = ۴٬۸۰۰٬۰۰۰', { size: 25, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var w1 = pc(L, L, 'ده روز از ماه آبان: ۲۴٬۰۰۰٬۰۰۰ بشکه', GRN, '#ebfbee', 16);
-    var w2 = pc(L, L, 'فروش دوبرابر: روزانه ۴٬۸۰۰٬۰۰۰ بشکه', GRN, '#ebfbee', 16);
+    var w2 = pc(L, L, 'فروش دوبرابر: روزانه ۴٬۸۰۰٬۰۰۰ بشکه', GRN, '#ebfbee', 16); w2.setAttribute('data-ship-double', ''); op(w2, 0);
     var chk = pc(L, L, 'چکِ منطقی: دو برابر باید از خودش بزرگ‌تر باشد', TEAL, '#ebfbee', 15);
     /* ده بشکهٔ کوچک و دو بشکهٔ بزرگ */
     var brs = [], bb = [];
@@ -300,7 +300,9 @@ MATHFILM.anims(function (K) {
       var a2 = p(2, 'دو برابرِ فروشِ روزانه', .5);
       bb.forEach(function (c, i) { pop(c, 320 + i * 120, 385, cl(a2 * 2 - i * .3)); });
       chipAt(m2, 380, 435, a2);
-      pcoT(chk, 380, 478, cl(p(3, 'چکِ منطقی', .7)));
+      var checking = p(3, 'چکِ منطقی', .7);
+      pcoT(w2, 380, 478, cl(a2 * 1.5 - .5) * (1 - checking));
+      pcoT(chk, 380, 478, cl(checking));
       thk(x, 1, 660, 190); bAt(bs, 660, 190, t, x, 0, W(0, 'باید بفروشیم'));
     };
   };
@@ -399,7 +401,7 @@ MATHFILM.anims(function (K) {
     var c2 = ch(L, L, 'هر دسته ۸۰', { size: 20, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
     var c3 = ch(L, L, '÷ ۲: نصفِ هر دسته', { size: 20, bg: '#fff4e6', fill: '#e8590c', stroke: 'none' });
     var c4 = ch(L, L, 'هر دسته ۴۰', { size: 24, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
-    var b = ch(L, L, '۸۰۰÷۱۰=۸۰ سپس ۸۰÷۲=۴۰', { size: 20, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
+    var b = ch(L, L, '۸۰۰÷۱۰=۸۰ سپس ۸۰÷۲=۴۰', { size: 20, bg: '#fff9db', fill: '#87510d', stroke: 'none' }); b.setAttribute('data-marbles-summary', '');
     var d1 = ch(L, L, '۴۰۰۰÷۲۰۰ = ۲۰', { size: 21, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
     var d2 = ch(L, L, '۶۰۰۰۰÷۳۰۰ = ۲۰۰', { size: 21, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
     var d2x = pc(L, L, 'شصت هزار = ششصد تا صدتا؛ تقسیم بر سه تا صدتا', SKY, '#e3fafc', 14);
@@ -415,7 +417,7 @@ MATHFILM.anims(function (K) {
       chipAt(c2, 380, 300, cl(p(1, 'هر دسته هشتاد تا مهره', .7) * 1.5 - .4));
       chipAt(c3, 380, 345, cl(p(1, 'مهره‌های هر دسته نصف می‌شه', .7) * 1.5 - .4));
       chipAt(c4, 380, 395, cl(p(1, 'هشتاد تقسیم بر دو', .8) * 1.5 - .4));
-      pcoT(b, 660, 300, cl(p(1, 'تو هر دسته چهل تا مهره‌ست', .8) * 1.4 - .4));
+      pcoT(b, 380, 455, cl(p(1, 'تو هر دسته چهل تا مهره‌ست', .8) * 1.4 - .4) * (1 - p(2, 'تقسیم اول پایین', .4)));
       chipAt(d1, 220, 430, p(2, 'تقسیم اول پایین', .6)); chipAt(d2, 540, 430, cl(p(2, 'تقسیم دوم', .6) * 2 - .6));
       pcoT(d2x, 540, 470, cl(p(2, 'ششصد تا صدتا', .7) * 1.4 - .4));
       pcoT(tip, 380, 500, cl(p(3, 'پیام این تمرین', .7)));
@@ -513,7 +515,7 @@ MATHFILM.anims(function (K) {
     var W = Wm(cx), Q = qs(sv, cx, { chips: [['تمرین ۱ ص۱۷: صلیب سه‌عددی', 0, 0]], gap: 300, cs: 19, until: 0 }), L = Q.layer;
     var thk = think(sv, L), bs = K.burst(L, 16);
     /* صلیب: خانهٔ وسط + بالا + پایین + چپ + راست */
-    function sq(x, y) { var c = g(L); K.rr(c, x - 27, y - 27, 54, 54, 8, '#fff', '#7048e8', 3); op(c, 0); var t = T(c, 0, 1, '', { size: 26, ltr: true, w: 900, fill: INK }); return { g: c, t: t, set: function (a, s, col) { if (a <= 0) { op(c, 0); return; } op(c, cl(a * 3)); if (t.__s !== s) { t.__s = s; t.textContent = s; } t.setAttribute('fill', col || INK); op(t, cl(a * 3)); } }; }
+    function sq(x, y) { var c = g(L); K.rr(c, x - 27, y - 27, 54, 54, 8, '#fff', '#7048e8', 3); op(c, 0); var t = T(c, x, y + 1, '', { size: 26, ltr: true, w: 900, fill: INK }); c.setAttribute('data-cross-cell', x + ',' + y); return { g: c, t: t, set: function (a, s, col) { if (a <= 0) { op(c, 0); return; } op(c, cl(a * 3)); if (t.__s !== s) { t.__s = s; t.textContent = s; } t.setAttribute('fill', col || INK); op(t, cl(a * 3)); } }; }
     var up = sq(380, 175), mid = sq(380, 235), dn = sq(380, 295), lf = sq(316, 235), rt = sq(444, 235);
     var eq = pc(L, L, 'جمع بالا و پایین = جمع چپ و راست', TEAL, '#ebfbee', 17);
     var st8 = pc(L, L, '۲ + ۱ + ۵ = ۳ + ۱ + ۴ = ۸', GRN, '#ebfbee', 18);

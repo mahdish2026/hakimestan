@@ -34,8 +34,11 @@ const ids = ['yadavari', 'miliard', 'morakab', 'morakab27', 'morakab28', 'moraka
         await page.click('#olCvPlay');
         await page.evaluate(() => MATHFILM._debug.pause());
         for (const [i, scene] of data.scenes.entries()) {
+          const index = await page.evaluate(id => MATHFILM._debug.scenes.findIndex(s => s.id === id), scene.id);
+          assert.ok(index >= 0, `${id}/${scene.id}: missing player scene`);
           for (const fraction of [0.1, 0.5, 0.9]) {
-            await page.evaluate(([index, time]) => MATHFILM._debug.at(index, time), [i, data.timeline[i].dur * fraction]);
+            await page.evaluate(([index, time]) => MATHFILM._debug.at(index, time), [index, data.timeline[i].dur * fraction]);
+            assert.equal(await page.evaluate(() => MATHFILM._debug.state().id), scene.id, `${id}/${scene.id}: wrong player scene`);
             // Let the player's animation frame run, rather than checking only the seek call.
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${id}/${scene.id}: horizontal overflow`);

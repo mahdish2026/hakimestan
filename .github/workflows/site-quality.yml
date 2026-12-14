@@ -5,7 +5,7 @@ permissions:
 jobs:
   public-pages:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -73,6 +73,7 @@ jobs:
           run_test tests/math-chapter1-drafts.cjs
           run_test tests/math-chapter1-wiring.cjs
           run_test tests/math-chapter1-corrections.cjs
+          python3 tests/math-chapter1-asr-timing.py
           run_test tests/math-film-chapter1-visual.cjs
           run_test tests/farsi-film.cjs
           run_test tests/cert-credit.cjs
@@ -92,7 +93,7 @@ jobs:
           trap 'kill $!' EXIT
           curl -fsS --retry 5 --retry-connrefused http://localhost:8000/ -o /dev/null
           # فصل اول: آزمون مرورگری مکث، زمان صوت و موشن. اینها جای بازبینی شنیداری را نمی‌گیرند.
-          for test in mobile scene yadavari miliard timepattern sharedhouses separatehouses division mirror review-sticks camp borrow mixedunits tenth-square placevalue longdivision metro sequence focus groups nearest inequality cars; do
+          for test in mobile scene yadavari miliard timepattern sharedhouses separatehouses division mirror review-sticks camp borrow mixedunits tenth-square placevalue longdivision metro sequence focus groups nearest inequality cars cross all-pauses all-beats audio-metadata; do
             node "tests/math-chapter1-${test}-browser.cjs"
           done
           node tools/math-film/collect-needles.cjs

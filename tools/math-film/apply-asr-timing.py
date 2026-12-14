@@ -4,7 +4,8 @@
 Inputs: qa-asr.py's JSON report and a browser-collected JSON array of
 {film, scene, beat, needle} records. This is approximate machine alignment,
 not evidence of listening or final AV review. Only exact matched starts inside
-a beat, within five seconds of the former estimate, are used.
+a beat, within five seconds of the former estimate, are used. Existing timing
+anchors are preserved and are never silently overwritten.
 """
 import argparse
 import json
@@ -31,9 +32,6 @@ def main():
         pre, suffix = source.split('MATHFILM.data(', 1)
         data = json.loads(suffix.rsplit(');', 1)[0])
         by_id = {s['id']: (s, t) for s, t in zip(data['scenes'], data['timeline'])}
-        for scene in data['scenes']:
-            if (film, scene['id']) in indexed:
-                scene.pop('motionTimes', None)
         for needle in needles:
             if needle['film'] != film or needle['scene'] not in by_id:
                 continue
@@ -56,8 +54,11 @@ def main():
             if end <= start or not (start <= actual <= end) or abs(actual - old) > 5:
                 continue
             frac = round((actual - start) / (end - start), 5)
-            scene.setdefault('motionTimes', {}).setdefault(str(beat), {})[needle['needle']] = frac
-        count += sum(len(v) for scene in data['scenes'] for v in scene.get('motionTimes', {}).values())
+            # Hand-calibrated anchors (or anchors from a newer report) take precedence.
+            timings = scene.setdefault('motionTimes', {}).setdefault(str(beat), {})
+            if needle['needle'] not in timings:
+                timings[needle['needle']] = frac
+                count += 1
         path.write_text(pre + 'MATHFILM.data(' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ');\n', encoding='utf8')
         draft = ROOT / 'tools/math-film/drafts' / (draft_name + '.json')
         d = json.loads(draft.read_text(encoding='utf8'))
