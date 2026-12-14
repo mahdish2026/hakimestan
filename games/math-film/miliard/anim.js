@@ -350,21 +350,32 @@ MATHFILM.anims(function (K) {
 
   /* ───────── s12: فعالیت ۲ ص۲۲ — فروش روزانهٔ خودرو ───────── */
   A.cars = function (sv, cx) {
-    var W=Wm(cx), Q=qs(sv,cx,{chips:[['کار در کلاس ص۲۲: فروش خودرو',0,0]],gap:280,cs:19,until:0}), L=Q.layer;
-    function row(t,c){return ch(L,L,t,{size:20,bg:c||'#e7f5ff',fill:INK,stroke:'none'});}
+    var W=Wm(cx), Q=qs(sv,cx,{chips:[['کار در کلاس ص۲۲: فروش خودرو',0,0]],gap:280,cs:19,until:0}), L=Q.layer, breakdown=g(L);
+    function row(t,c,parent){var target=parent||L;return ch(target,target,t,{size:20,bg:c||'#e7f5ff',fill:INK,stroke:'none'});}
+    var header=pc(breakdown,breakdown,'۲۹۵ را به ۲۰۰، ۹۰ و ۵ تقسیم می‌کنیم',TEAL,'#ebfbee',18);
+    var parts=['۶ × ۲۰۰ = ۱٬۲۰۰','۶ × ۹۰ = ۵۴۰','۶ × ۵ = ۳۰'].map(function(v,i){var e=row(v,null,breakdown);e.setAttribute('data-cars-part',String(i));return e;});
+    var sum=row('۱٬۲۰۰ + ۵۴۰ + ۳۰ = ۱٬۷۷۰','#fff9db',breakdown), firstResult=row('۲۹۵ × ۶ = ۱٬۷۷۰','#d3f9d8',breakdown);
+    sum.setAttribute('data-cars-part','sum');
     var a=row('۲۹۵ × ۶ = ۱٬۷۷۰');
+    var multiply=row('۱٬۷۷۰ × ۱۰٬۰۰۰٬۰۰۰','#fff9db');
     var b=row('۱٬۷۷۰ × ۱۰٬۰۰۰٬۰۰۰ = ۱۷٬۷۰۰٬۰۰۰٬۰۰۰','#fff9db');
     var c=row('۲۹۵٬۰۰۰٬۰۰۰ × ۶۰ = ۱۷٬۷۰۰٬۰۰۰٬۰۰۰','#d3f9d8');
     var d=pc(L,L,'فروش روزانه به ریال',GRN,'#ebfbee',17);
     var e=row('۳۰۰٬۰۰۰٬۰۰۰ × ۶۰ = ۱۸٬۰۰۰٬۰۰۰٬۰۰۰');
     var difference=row('۱۸٬۰۰۰٬۰۰۰٬۰۰۰ − ۱۷٬۷۰۰٬۰۰۰٬۰۰۰ = ۳۰۰٬۰۰۰٬۰۰۰','#fff9db');
+    multiply.setAttribute('data-cars-stage','multiply');b.setAttribute('data-cars-stage','product');e.setAttribute('data-cars-stage','estimate');difference.setAttribute('data-cars-stage','difference');
     return function(t,P,x){var p=PPf(P,W);Q.draw(t,P,x);
-      chipAt(a,380,160,p(1,'هزار و هفتصد و هفتاد',.6));
-      chipAt(b,380,235,p(2,'هزار و هفتصد و هفتاد را',.6));
-      chipAt(c,380,310,p(2,'هفده میلیارد و هفتصد میلیون',.6));
-      pcoT(d,380,355,p(2,'هفده میلیارد و هفتصد میلیون',.6));
-      chipAt(e,380,420,p(2,'سیصد میلیون ضربدر شصت',.6));
-      chipAt(difference,380,480,p(3,'فاصله این دو عدد',.6));
+      var next=p(2,'حالا به ارزش عددها',.6), old=1-next;op(breakdown,old);
+      pcoT(header,380,145,p(1,'دویست و نود و پنج ضربدر شش',.6));
+      var needles=['می‌شود هزار و دویست','می‌شود پانصد و چهل','می‌شود سی'];
+      parts.forEach(function(el,i){chipAt(el,380,205+i*60,p(1,needles[i],.6));});
+      var sumTime=p(1,'مجموعشان هزار و هفتصد و هفتاد',.6);chipAt(sum,380,395,sumTime);chipAt(firstResult,380,455,sumTime);
+      chipAt(a,380,160,next);
+      var m=p(2,'هزار و هفتصد و هفتاد را',.6),result=p(2,'هفده میلیارد و هفتصد میلیون',.6);
+      chipAt(multiply,380,235,m*(1-result));chipAt(b,380,235,result);
+      chipAt(c,380,310,result);pcoT(d,380,355,result);
+      chipAt(e,380,420,p(2,'هجده میلیارد می‌شود',.6));
+      chipAt(difference,380,480,p(3,'سیصد میلیون ریال است',.6));
     };
   };
 
