@@ -426,10 +426,19 @@ MATHFILM.anims(function (K) {
     var e=row('۹۰۰٬۰۰۰٬۰۰۰ + ۱۱۰٬۰۰۰٬۰۰۰ = ۱٬۰۱۰٬۰۰۰٬۰۰۰','#d3f9d8');
     var r=row('۱٬۰۰۰٬۰۰۰٬۰۰۰ < ۱٬۰۱۰٬۰۰۰٬۰۰۰','#d3f9d8');
     var note=pc(L,L,'در عددهای طبیعی، کوچک‌ترین جواب: صد میلیون و یک',BLUE,'#e7f5ff',16);
+    var heading=pc(L,L,'چهار پاسخ ممکن برای جای خالی',TEAL,'#ebfbee',18);
+    var examples=['۱۰۰٬۰۰۰٬۰۰۱','۱۱۰٬۰۰۰٬۰۰۰','۲۰۰٬۰۰۰٬۰۰۰','۳۰۰٬۰۰۰٬۰۰۰'].map(function(v,i){var a=row(v,'#fff9db');a.setAttribute('data-inequality-example',String(i));return a;});
+    var noMax=pc(L,L,'بزرگ‌ترین جواب وجود ندارد',BLUE,'#e7f5ff',17);
+    b.setAttribute('data-inequality-phase','boundary');e.setAttribute('data-inequality-phase','calculation');r.setAttribute('data-inequality-phase','comparison');noMax.setAttribute('data-inequality-phase','unbounded');
     return function(t,P,x){var p=PPf(P,W);Q.draw(t,P,x);
-      pcoT(q,380,145,p(0,'در کتاب',.6)); chipAt(b,380,215,p(1,'دقیقاً یک میلیارد',.6));
-      pcoT(tip,380,275,p(1,'برابری کافی نیست',.6)); chipAt(e,380,340,p(2,'برای نمونه',.6));
-      chipAt(r,380,400,p(2,'کوچک‌تر است',.6));pcoT(note,380,455,p(1,'کوچک‌ترین جواب',.6));
+      var next=p(2,'چهار مثال',.5),first=1-next;
+      pcoT(q,380,145,p(0,'در کتاب',.6)*first); chipAt(b,380,215,p(1,'دقیقاً یک میلیارد',.6)*first);
+      pcoT(tip,380,275,p(1,'برابری کافی نیست',.6)*first);pcoT(note,380,455,p(1,'کوچک‌ترین جواب',.6)*first);
+      pcoT(heading,380,145,next);
+      var n=['صد میلیون و یک','صد و ده میلیون','دویست میلیون','سیصد میلیون'];
+      examples.forEach(function(el,i){chipAt(el,i%2?550:210,215+Math.floor(i/2)*65,p(2,n[i],.6));});
+      chipAt(e,380,355,p(2,'می‌شود یک میلیارد و ده میلیون',.6));
+      chipAt(r,380,415,p(2,'از این حاصل کوچک‌تر است',.6));pcoT(noMax,380,480,p(2,'بزرگ‌ترین جواب وجود ندارد',.6));
     };
   };
 
