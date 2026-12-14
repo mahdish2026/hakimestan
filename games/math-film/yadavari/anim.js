@@ -45,15 +45,6 @@ MATHFILM.anims(function (K) {
       marble: function (i, k, n, a, col) { if (a <= 0) return; var x = this.cx(i), y0 = y + hh / 2 + 4 + hh - 9 - k * 15; var d = dot(c, col || PUR, x, y0, 6.5); op(d, cl(a * 2)); },
       digit: function (i, s, a, col) { var e = D[i]; if (a <= 0) { op(e, 0); return; } if (e.__s !== s) { e.__s = s; e.textContent = s; } e.setAttribute('fill', col || INK); op(e, cl(a * 2)); } };
   }
-  /* تقسیم عمودی: مقسوم | مقسوم‌علیه با خارج‌قسمت رشدکننده */
-  function divCol(p, x, y, dv, ds, o) {
-    o = o || {}; var c = g(p), fs = o.fs || 24;
-    var n1 = T(c, x, y, dv, { size: fs, ltr: true, w: 900, fill: INK }), n2 = T(c, x + 64, y + fs * .8, ds, { size: fs, ltr: true, w: 900, fill: INK });
-    var br = S(c, 'path', { d: 'M' + (x + 56) + ' ' + (y - fs * .75) + ' L' + (x + 58) + ' ' + (y + fs * .55) + ' L' + (x + 108) + ' ' + (y + fs * .55), fill: 'none', stroke: PNK, 'stroke-width': 3, 'stroke-linecap': 'round' });
-    var q = T(c, x + 66, y - fs * .8, '', { size: fs, ltr: true, w: 900, fill: PUR });
-    op(c, 0);
-    return { g: c, set: function (a, qs2) { if (a <= 0) { op(c, 0); return; } op(c, cl(a * 3)); if (q.__s !== qs2) { q.__s = qs2; q.textContent = qs2; } op(q, cl(a * 3 - 1) * (qs2 ? 1 : 0)); } };
-  }
 
   /* ───────── s00: شروع فیلم ───────── */
   A.intro = function (sv, cx) {
@@ -434,26 +425,43 @@ MATHFILM.anims(function (K) {
 
   /* ───────── s14: ص۱۶ فعالیت ۵ — تقسیم‌های عمودی ───────── */
   A.divcol = function (sv, cx) {
-    var W = Wm(cx), bd = K.board(sv), L = g(sv);
-    var thk = think(sv, L), bs = K.burst(L, 16);
-    var dv1 = divCol(L, 150, 200, '۴۷۵', '۹');
-    var d1 = ch(L, L, '۴۷۵÷۹ = ۵۲ و باقی ۷', { size: 21, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var d1x = pc(L, L, '۴۷÷۹=۵؛ ۵×۹=۴۵؛ ۴۷−۴۵=۲؛ پایین میاریم ۵؛ ۲۵÷۹=۲؛ ۲۵−۱۸=۷', SKY, '#e3fafc', 13);
-    var dv2 = divCol(L, 460, 200, '۴۳۲۸', '۱۱');
-    var d2 = ch(L, L, '۴۳۲۸÷۱۱ = ۳۹۳ و باقی ۵', { size: 21, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var d2x = pc(L, L, '۴۳÷۱۱=۳؛ ۴۳−۳۳=۱۰؛ پایین ۲؛ ۱۰۲÷۱۱=۹؛ ۱۰۲−۹۹=۳؛ پایین ۸؛ ۳۸÷۱۱=۳؛ ۳۸−۳۳=۵', SKY, '#e3fafc', 13);
-    var chk = ch(L, L, '۵۲ × ۹ + ۷ = ۴۷۵', { size: 20, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var chk2 = ch(L, L, '۳۹۳ × ۱۱ + ۵ = ۴٬۳۲۸', { size: 20, bg: '#d3f9d8', fill: '#2b8a3e', stroke: 'none' });
-    var tip = pc(L, L, 'چکِ سریع: خارج‌قسمت × مقسوم‌علیه + باقی‌مانده = مقسوم', TEAL, '#ebfbee', 16);
-    return function (t, P, x) {
-      var p = PPf(P, W); bd.set(x.clk);
-      dv1.set(p(1, 'تقسیم اول', .5), '۵۲');
-      chipAt(d1, 190, 290, cl(p(1, 'می‌شه ۵۲ باقی‌مانده ۷', .7) * 1.5 - .5)); pcoT(d1x, 190, 335, cl(p(1, 'بیست‌وپنج تقسیم بر نُه', .7) * 1.6 - .6));
-      dv2.set(p(2, 'تقسیم دوم', .5), '۳۹۳');
-      chipAt(d2, 560, 290, cl(p(2, 'می‌شه ۳۹۳ باقی‌مانده ۵', .7) * 1.5 - .5)); pcoT(d2x, 560, 335, cl(p(2, 'پایین میاریم هشت', .7) * 1.6 - .6));
-      chipAt(chk, 220, 410, p(3, 'چکِ سریع', .6)); chipAt(chk2, 550, 410, cl(p(3, 'شما هم این چک', .7) * 2 - .6));
-      pcoT(tip, 380, 460, cl(p(3, 'امتحان کنید', .8) * 1.3 - .3));
-      thk(x, 1, 660, 190); bAt(bs, 660, 190, t, x, 0, W(0, 'عمودیِ کامل'));
+    var W=Wm(cx), Q=qs(sv,cx,{chips:[['تقسیم‌های عمودی ص۱۶',0,0]],gap:280,cs:19,until:0}), L=Q.layer;
+    var first=g(L),second=g(L),check=g(L);
+    function table(parent, digits, divisor, xs){
+      var bracketX=365, digitNodes=digits.split('').map(function(v,i){return T(parent,xs[i],145,v,{size:31,ltr:true,fill:INK});});
+      S(parent,'path',{d:'M '+bracketX+' 117 L '+bracketX+' 172 L 465 172',fill:'none',stroke:PNK,'stroke-width':4,'stroke-linecap':'round'});
+      var divisorNode=T(parent,415,145,divisor,{size:31,ltr:true,fill:INK});divisorNode.setAttribute('data-division-divisor',divisor);
+      return {digits:digitNodes};
+    }
+    function item(parent,label,x,y,size,role){var e=T(parent,x,y,label,{size:size||27,ltr:true,fill:INK});if(role)e.setAttribute('data-division',role);op(e,0);return e;}
+    function bar(parent,x1,x2,y,role){var e=S(parent,'line',{x1:x1,y1:y,x2:x2,y2:y,stroke:'#516067','stroke-width':2.5,'data-division':role});op(e,0);return e;}
+    table(first,'۴۷۵','۹',[237,272,307]);table(second,'۴۳۲۸','۱۱',[202,237,272,307]);
+    var q1=[item(first,'۵',401,202,30,'first-q1'),item(first,'۲',432,202,30,'first-q2')];
+    var a45=item(first,'−۴۵',247,211,26,'first-product1'),aLine1=bar(first,218,289,231,'first-line1');
+    var a2=item(first,'۲',272,252,27,'first-rem1'),a5=item(first,'۵',307,252,27,'first-down');
+    var a18=item(first,'−۱۸',282,293,26,'first-product2'),aLine2=bar(first,253,324,313,'first-line2'),a7=item(first,'۷',307,335,27,'first-rem2');
+    var q2=[item(second,'۳',391,202,30,'second-q1'),item(second,'۹',420,202,30,'second-q2'),item(second,'۳',449,202,30,'second-q3')];
+    var b33=item(second,'−۳۳',212,211,26,'second-product1'),bLine1=bar(second,183,254,231,'second-line1');
+    var b10=item(second,'۱۰',219,252,27,'second-rem1'),b2=item(second,'۲',272,252,27,'second-down1');
+    var b99=item(second,'−۹۹',247,293,26,'second-product2'),bLine2=bar(second,218,289,313,'second-line2');
+    var b3=item(second,'۳',272,334,27,'second-rem2'),b8=item(second,'۸',307,334,27,'second-down2');
+    var b33b=item(second,'−۳۳',282,375,26,'second-product3'),bLine3=bar(second,253,324,395,'second-line3'),b5=item(second,'۵',307,416,27,'second-rem3');
+    var title1=pc(L,first,'۴۷۵ تقسیم بر ۹',TEAL,'#ebfbee',19),title2=pc(L,second,'۴۳۲۸ تقسیم بر ۱۱',TEAL,'#ebfbee',19);
+    var hint1=pc(L,first,'ابتدا ۴۷ را بر ۹ تقسیم می‌کنیم',BLUE,'#e7f5ff',17),hint2=pc(L,second,'ابتدا ۴۳ را بر ۱۱ تقسیم می‌کنیم',BLUE,'#e7f5ff',17);
+    var answer1=ch(L,first,'خارج‌قسمت ۵۲، باقی‌مانده ۷',{size:19,bg:'#d3f9d8',fill:'#087f5b',stroke:'none'});
+    var answer2=ch(L,second,'خارج‌قسمت ۳۹۳، باقی‌مانده ۵',{size:19,bg:'#d3f9d8',fill:'#087f5b',stroke:'none'});
+    var checkTitle=pc(L,check,'بررسی با ضرب و باقی‌مانده',TEAL,'#ebfbee',20);
+    var check1=ch(L,check,'۵۲ × ۹ + ۷ = ۴۷۵',{size:23,bg:'#d3f9d8',fill:'#087f5b',stroke:'none'}),check2=ch(L,check,'۳۹۳ × ۱۱ + ۵ = ۴٬۳۲۸',{size:23,bg:'#e7f5ff',fill:'#1864ab',stroke:'none'});
+    return function(t,P,x){
+      var p=PPf(P,W);Q.draw(t,P,x);
+      var two=P(2,0,.5),review=P(3,0,.5);op(first,(1-two)*(1-review));op(second,two*(1-review));op(check,review);
+      pop(title1,570,130,p(1,'تقسیم اول',.5));pop(hint1,570,300,p(1,'از چهل‌وهفت ده‌تا شروع',.5));
+      var a=p(1,'می‌شه پنج؛ پنج ضربدر',.6),b=p(1,'نُه می‌شه چهل و پنج',.6),c=p(1,'چهل‌وپنج می‌شه دو',.6),d=p(1,'پایین میاریم پنج',.6),e=p(1,'می‌شه دو؛ دو ضربدر',.6),f=p(1,'نُه می‌شه هجده',.6),g1=p(1,'هجده می‌شه هفت',.6);
+      op(q1[0],a);op(a45,b);op(aLine1,b);op(a2,c);op(a5,d);op(q1[1],e);op(a18,f);op(aLine2,f);op(a7,g1);pop(answer1,385,475,p(1,'می‌شه ۵۲ باقی‌مانده ۷',.7));
+      pop(title2,570,130,p(2,'تقسیم دوم',.5));pop(hint2,570,300,p(2,'چهل و سه تقسیم بر یازده',.5));
+      var h=p(2,'می‌شه سه؛ سه ضربدر یازده می‌شه',.6),i=p(2,'یازده می‌شه سی‌وسه',.6),j=p(2,'سی‌وسه می‌شه ده',.6),k=p(2,'پایین میاریم دو',.6),l=p(2,'می‌شه نُه؛ نُه ضربدر',.6),m=p(2,'یازده نود و نه',.6),n=p(2,'نودونه می‌شه سه',.6),o=p(2,'پایین میاریم هشت',.6),r=p(2,'می‌شه سه؛ سه ضربدر یازده سی‌وسه',.6),u=p(2,'یازده سی‌وسه',.6),v=p(2,'سی‌وسه می‌شه پنج',.6);
+      op(q2[0],h);op(b33,i);op(bLine1,i);op(b10,j);op(b2,k);op(q2[1],l);op(b99,m);op(bLine2,m);op(b3,n);op(b8,o);op(q2[2],r);op(b33b,u);op(bLine3,u);op(b5,v);pop(answer2,385,475,p(2,'می‌شه ۳۹۳ باقی‌مانده ۵',.7));
+      pop(checkTitle,380,155,p(3,'چکِ سریع',.6));pop(check1,380,245,p(3,'پنجاه‌ودو ضربدر',.7));pop(check2,380,335,p(3,'شما هم این چک',.7));
     };
   };
 
