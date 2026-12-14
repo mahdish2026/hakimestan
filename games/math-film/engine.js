@@ -446,7 +446,7 @@
     try { HC() && HC().mount({ gameId: GAME_ID, intro: 'سلام! من حکیمم. هر جا فیلم ایستاد، اول خودت فکر کن و جوابت را در دفترت بنویس؛ بعد «ادامه» را بزن.' }); } catch (e) {}
 
     var main = $('#main');
-    main.innerHTML = '<section class="ol-pane on" id="p-lesson" aria-label="فیلم حل تمرین"><div id="olHolder"><div id="olStage" aria-hidden="true"></div>' +
+    main.innerHTML = '<section class="ol-pane on" id="p-lesson" aria-label="فیلم حل تمرین">' + (D.id === 'morakab29' ? '<div class="ol-sw"><button type="button" id="mfBoardFocus" aria-pressed="false" disabled>🔍 بزرگ‌نمایی تابلو</button></div>' : '') + '<div id="olHolder"><div id="olStage" aria-hidden="true"></div>' +
       '<div class="ol-cover" id="olCover"><span class="cv-n">' + esc(COURSE) + '</span><span class="cv-t">' + esc(TITLE) + '</span>' +
       '<button type="button" class="cv-play" id="olCvPlay" aria-label="پخش فیلم حل تمرین">▶</button><span class="cv-p" id="olCvSub"></span><div class="cv-res" id="olCvRes" hidden></div></div>' +
       '<div class="ol-note" id="olNote" role="status"></div>' +
@@ -462,7 +462,7 @@
       '<div class="ol-scenes" id="olScenes"></div></section>';
 
     /* صحنه */
-    var stage = $('#olStage'); stage.classList.add('stage');
+    var stage = $('#olStage'), focusBoard = false; stage.classList.add('stage');
     var bgs = doc.createElementNS(NS, 'svg'); bgs.setAttribute('class', 'bx ol-fx'); bgs.setAttribute('width', W); bgs.setAttribute('height', H); bgs.setAttribute('viewBox', '0 0 ' + W + ' ' + H); bgs.style.left = '0px'; bgs.style.top = '0px'; stage.appendChild(bgs);
     var bgUpd = mathBg(bgs, D.id === 'ertebat' || D.id === 'ehsasat');
     var hdr = box(stage, 'hdr', 0, 0, W, 64, '<span class="hn"></span><span class="hp"></span><span class="hb">' + esc(SUBJECT + ' · ' + FILM_LABEL + ' · ' + NAME) + '</span><span class="ht"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>آموزگار: <b>' + esc(IDINFO.teacher) + '</b></span>');
@@ -741,7 +741,7 @@
       cur = Math.max(0, Math.min(N - 1, i)); t = tt || 0; doneP = {}; waitFor = null; hold = null; $('#olWait').classList.remove('on');
       TL[cur].pauses.forEach(function (p, k) { if (p.t < t - .05) doneP[k] = 1; });
       if (cvReady) $('#olCover').hidden = true;
-      aud(); lastKey = ''; zoom.hidden = true; paint();
+      aud(); lastKey = ''; zoom.hidden = true; paint(); if ($('#mfBoardFocus')) fit();
     }
     function lessonPlay() {
       playing = true; voTap = false; waitFor = null; hold = null; $('#olWait').classList.remove('on'); $('#olCover').hidden = true;
@@ -799,8 +799,14 @@
       var holder = $('#olHolder'); if (!holder || !holder.parentNode.clientWidth) return;
       var w = holder.parentNode.clientWidth, k = Math.min(w, 1176, (G.innerHeight - 200) * 16 / 9) / W;
       k = Math.max(k, Math.min(w, 1176) / W * .62);
-      if (holder.classList.contains('fs')) k = Math.min(G.innerWidth / W, G.innerHeight / H);
-      stage.style.transform = 'scale(' + k + ')'; holder.style.width = W * k + 'px'; holder.style.height = H * k + 'px';
+      var fs = holder.classList.contains('fs'), canFocus = !!(SC[cur] && !SC[cur].card && SC[cur].an && ANIMS[SC[cur].an]);
+      var focus = focusBoard && canFocus && !fs;
+      var focusButton = $('#mfBoardFocus');
+      if (focusButton) { focusButton.disabled = !canFocus || fs; focusButton.title = 'در حالت بزرگ‌نمایی، حاشیهٔ کنار تابلو پنهان می‌شود؛ پرسش و دکمه‌های پخش زیر فیلم در دسترس‌اند.'; focusButton.setAttribute('aria-pressed', String(focus)); focusButton.textContent = focus ? '↩ نمایش کامل فیلم' : '🔍 بزرگ‌نمایی تابلو'; }
+      if (fs) k = Math.min(G.innerWidth / W, G.innerHeight / H);
+      if (focus) k = Math.min(w / 760, Math.max(1, G.innerHeight - 200) / 528, 1176 / 760);
+      stage.style.transform = (focus ? 'translate(' + (-36 * k) + 'px,' + (-86 * k) + 'px) ' : '') + 'scale(' + k + ')';
+      holder.style.width = (focus ? 760 : W) * k + 'px'; holder.style.height = (focus ? 528 : H) * k + 'px';
     }
 
     $('#olPlay').onclick = function () {
@@ -816,6 +822,7 @@
       var g = TL[cur].start + t;
       if (e.key === 'ArrowLeft') { e.preventDefault(); seekFrac((g + 5) / TOTAL); } else if (e.key === 'ArrowRight') { e.preventDefault(); seekFrac((g - 5) / TOTAL); }
     };
+    if ($('#mfBoardFocus')) $('#mfBoardFocus').onclick = function () { focusBoard = !focusBoard; fit(); };
     $('#olStop').onclick = function () { stopAtQ = !stopAtQ; this.setAttribute('aria-pressed', String(stopAtQ)); };
     $('#olSubBtn').onclick = function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', String(on)); $('#olSub').hidden = !on; };
     $('#olFull').onclick = function () {
