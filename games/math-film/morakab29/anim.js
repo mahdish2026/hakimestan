@@ -11,7 +11,7 @@ MATHFILM.anims(function(K){
   var heads=names.map(function(n){return tag(sv,z.body,n,false,18);});
   var gaps=['۳ دقیقه','۲ دقیقه','۴ دقیقه','۳ دقیقه'].map(function(n){return tag(sv,z.body,n,false,14);});
   S(z.body,'line',{x1:90,y1:215,x2:670,y2:215,stroke:'#adb5bd','stroke-width':5});
-  var cells=times.map(function(row){return row.map(function(v){return tag(sv,z.body,v,true,22);});});
+  var cells=times.map(function(row,i){return row.map(function(v,j){var cell=tag(sv,z.body,v,true,22);cell.setAttribute('data-metro-cell',i+'-'+j);return cell;});});
   // نشانگر هر قطار هم‌زمان با گفتن ساعت ایستگاه بعدی روی مسیر خود حرکت می‌کند.
   var trains=times.map(function(_,i){var a=g(z.body);S(a,'circle',{cx:0,cy:0,r:8,fill:['#1971c2','#e67700','#7048e8'][i],stroke:'#fff','stroke-width':2});return a;});
   var note=tag(sv,z.body,'هر ساعت ۶۰ دقیقه است',false,18);
