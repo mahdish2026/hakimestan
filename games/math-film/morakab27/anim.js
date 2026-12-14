@@ -203,8 +203,8 @@ MATHFILM.anims(function(K){
     var token=K.chip(sv,transfer,'۱ دقیقه',{size:17,bg:'#ffd43b',fill:C.ink,stroke:'none'});
     var conversion=K.chip(sv,first,'یک دقیقه = شصت ثانیه',{size:18,bg:'#fff3bf',fill:C.ink,stroke:'none'});
     var regroup=K.chip(sv,first,'۲۸ + ۶۰ = ۸۸',{size:20,ltr:true,bg:'#fff3bf',fill:C.ink,stroke:'none'});
-    var calc1=K.chip(sv,first,'۸۸ − ۴۸ = ۴۰',{size:20,ltr:true,bg:'#d3f9d8',fill:C.ink,stroke:'none'});
-    var calc2=K.chip(sv,second,'۴۹ − ۲۹ = ۲۰',{size:20,ltr:true,bg:'#d3f9d8',fill:C.ink,stroke:'none'});
+    var calc1=['۸۸ − ۴۸ = ۴۰ ثانیه','۴۰ − ۲۰ = ۲۰ دقیقه','۱۵ − ۳ = ۱۲ ساعت'].map(function(v){return K.chip(sv,first,v,{size:20,ltr:true,bg:'#d3f9d8',fill:C.ink,stroke:'none'});});
+    var calc2=['۴۹ − ۲۹ = ۲۰ ثانیه','۵۰ − ۲ = ۴۸ دقیقه','۶ − ۴ = ۲ ساعت'].map(function(v){return K.chip(sv,second,v,{size:20,ltr:true,bg:'#d3f9d8',fill:C.ink,stroke:'none'});});
     function atText(el,value){el.textContent=value;}
     function fadeResult(el,progress,value){atText(el,value);op(el,progress);}
     return function(t,P,x){
@@ -221,9 +221,11 @@ MATHFILM.anims(function(K){
       var a=P(1,K.when(cx,1,'هشتاد و هشت منهای چهل و هشت'),.8);
       var b=P(1,K.when(cx,1,'چهل منهای بیست'),.8), c=P(1,K.when(cx,1,'پانزده منهای سه'),.8);
       fadeResult(one.result[2],a,'۴۰');fadeResult(one.result[1],b,'۲۰');fadeResult(one.result[0],c,'۱۲');
-      pop(regroup,380,495,reform);op(regroup,reform*(1-a));pop(calc1,380,495,a);
+      pop(regroup,380,495,reform);op(regroup,reform*(1-a));
+      [a,b,c].forEach(function(p,i,all){pop(calc1[i],380,495,p);op(calc1[i],p*(i<2?1-all[i+1]:1));});
       var d=P(1,K.when(cx,1,'چهل و نه منهای بیست و نه'),.8),e=P(1,K.when(cx,1,'پنجاه منهای دو'),.8),f=P(1,K.when(cx,1,'شش منهای چهار'),.8);
-      fadeResult(two.result[2],d,'۲۰');fadeResult(two.result[1],e,'۴۸');fadeResult(two.result[0],f,'۲');pop(calc2,380,455,d);
+      fadeResult(two.result[2],d,'۲۰');fadeResult(two.result[1],e,'۴۸');fadeResult(two.result[0],f,'۲');
+      [d,e,f].forEach(function(p,i,all){pop(calc2[i],380,455,p);op(calc2[i],p*(i<2?1-all[i+1]:1));});
     };
   };
   return A;

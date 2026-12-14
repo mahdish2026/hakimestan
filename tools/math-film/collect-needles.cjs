@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('node:fs');
 const pup = require('puppeteer-core');
-const ids = ['morakab', 'morakab27', 'morakab28', 'morakab29', 'olgo30', 'olgo32', 'olgo34', 'morur135', 'morur137'];
+const ids = ['yadavari', 'miliard', 'morakab', 'morakab27', 'morakab28', 'morakab29', 'olgo30', 'olgo32', 'olgo34', 'morur135', 'morur137'];
 const base = process.env.BASE_URL || 'http://localhost:8000/';
 (async () => {
   if (!process.env.CHROME_PATH) throw Error('Set CHROME_PATH to a Chromium executable');

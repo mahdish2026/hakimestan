@@ -8,14 +8,14 @@ MATHFILM.anims(function(K){
   var z=frame(sv,cx),pic=S(z.intro,'image',{href:'math-film/morakab29/img/metro.png',x:75,y:120,width:610,height:300,preserveAspectRatio:'xMidYMid slice'});
   var xs=[90,235,380,525,670],names=['مفتح','بهشتی','مصلا','همت','میرداماد'],times=[['۱۰:۲۱','۱۰:۲۴','۱۰:۲۶','۱۰:۳۰','۱۰:۳۳'],['۱۱:۴۹','۱۱:۵۲','۱۱:۵۴','۱۱:۵۸','۱۲:۰۱'],['۱۲:۵۵','۱۲:۵۸','۱۳:۰۰','۱۳:۰۴','۱۳:۰۷']];
   var needles=[['برای قطار اول','ده و بیست و چهار','ده و بیست و شش','چهار دقیقه دیگر ده و سی','سه دقیقه بعد ده و سی و سه'],['قطار دوم','یازده و پنجاه و دو','یازده و پنجاه و چهار','یازده و پنجاه و هشت','دوازده و یک دقیقه'],['قطار سوم','دوازده و پنجاه و هشت','سیزده و صفر','سیزده و چهار','سیزده و هفت دقیقه']];
-  var heads=names.map(function(n){return tag(sv,z.body,n,false,18);});
-  var gaps=['۳ دقیقه','۲ دقیقه','۴ دقیقه','۳ دقیقه'].map(function(n){return tag(sv,z.body,n,false,14);});
+  var heads=names.map(function(n){return tag(sv,z.body,n,false,22);});
+  var gaps=['۳ دقیقه','۲ دقیقه','۴ دقیقه','۳ دقیقه'].map(function(n){return tag(sv,z.body,n,false,17);});
   S(z.body,'line',{x1:90,y1:215,x2:670,y2:215,stroke:'#adb5bd','stroke-width':5});
-  var cells=times.map(function(row){return row.map(function(v){return tag(sv,z.body,v,true,22);});});
+  var cells=times.map(function(row,i){return row.map(function(v,j){var cell=tag(sv,z.body,v,true,25);cell.setAttribute('data-metro-cell',i+'-'+j);return cell;});});
   // نشانگر هر قطار هم‌زمان با گفتن ساعت ایستگاه بعدی روی مسیر خود حرکت می‌کند.
   var trains=times.map(function(_,i){var a=g(z.body);S(a,'circle',{cx:0,cy:0,r:8,fill:['#1971c2','#e67700','#7048e8'][i],stroke:'#fff','stroke-width':2});return a;});
   var note=tag(sv,z.body,'هر ساعت ۶۰ دقیقه است',false,18);
-  return function(t,P,x){z.draw(t,P,x);op(pic,1-cl((t-(x.cues[0]+8))/.6));heads.forEach(function(e,i){pop(e,xs[i],158,1);});gaps.forEach(function(e,i){pop(e,(xs[i]+xs[i+1])/2,210,1);});cells.forEach(function(row,i){var position=xs[0],start=prog(P,cx,needles[i][0]);row.forEach(function(el,j){var p=prog(P,cx,needles[i][j]);pop(el,xs[j],275+i*62,p);if(j>0)position+=(xs[j]-xs[j-1])*p;});pop(trains[i],position,300+i*62,start);});pop(note,380,485,prog(P,cx,'چرا ساعت عوض شد'));};
+  return function(t,P,x){z.draw(t,P,x);op(pic,1-cl((t-(x.cues[0]+8))/.6));heads.forEach(function(e,i){pop(e,xs[i],158,1);});gaps.forEach(function(e,i){pop(e,(xs[i]+xs[i+1])/2,190,1);});cells.forEach(function(row,i){var position=xs[0],start=prog(P,cx,needles[i][0]);row.forEach(function(el,j){var p=prog(P,cx,needles[i][j]);pop(el,xs[j],275+i*62,p);if(j>0)position+=(xs[j]-xs[j-1])*p;});pop(trains[i],position,300+i*62,start);});pop(note,380,485,prog(P,cx,'چرا ساعت عوض شد'));};
  }
  function route(sv,cx){
   var z=frame(sv,cx),q=tag(sv,z.intro,'حرکت از بهشتی: ۱۵:۴۸',false,24),xs=[100,285,470,655],names=['بهشتی','مصلا','همت','میرداماد'],dur=['۲ دقیقه','۴ دقیقه','۳ دقیقه'];

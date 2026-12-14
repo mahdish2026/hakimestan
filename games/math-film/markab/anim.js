@@ -69,7 +69,7 @@ MATHFILM.anims(function (K) {
   A.intro = function (sv, cx) {
     var W = Wm(cx), bd = K.board(sv);
     var rib = g(sv); K.rr(rib, -250, -46, 500, 92, 46, C.teal); T(rib, 0, 2, 'جمع و تفریق عددهای مخلوط', { size: 32, fill: '#fff', w: 900 });
-    var sub = g(sv); K.rr(sub, -300, -24, 600, 48, 24, GOLD); T(sub, 0, 1, 'ریاضی پنجم · فصل ۱: عددهای مخلوط · صفحه‌های ۴۶ تا ۵۰', { size: 19, fill: '#5c3d00', w: 900 });
+    var sub = g(sv); K.rr(sub, -300, -24, 600, 48, 24, GOLD); T(sub, 0, 1, 'ریاضی پنجم · فصل ۲: کسر · صفحه‌های ۴۶ تا ۵۰', { size: 19, fill: '#5c3d00', w: 900 });
     var cards = [];
     [['مخرج مشترک پیدا کن', '#a5d8ff', BLUE], ['کسر بزرگ‌تر از واحد → عدد مخلوط', '#ffec99', ORA], ['محور اعداد و شکل کمک می‌کنن', '#d3f9d8', GRN]].forEach(function (q, i) {
       var c = g(sv); K.rr(c, -150, -26, 300, 52, 14, q[1], q[2], 2); T(c, 0, 2, q[0], { size: 17, w: 900, fill: INK, raw: true }); op(c, 0); cards.push(c);

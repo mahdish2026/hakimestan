@@ -24,7 +24,7 @@ MATHFILM.anims(function(K){
       z.draw(t,P,x);if(photo)op(photo,1-cl((t-(x.cues[0]+7))/.8));pop(lead,380,mass?430:275,P(0,.2,.8));
       var build=P(1,K.when(cx,1,mass?'پانصد گرم به اضافه':'هشتاد و پنجاه'),2.4);
       var group=P(1,K.when(cx,1,mass?'هر هزار گرم':'صد سانتی‌متر یک متر'),1.5);
-      var rest=P(1,K.when(cx,1,mass?'دویست گرم':'سی سانتی‌متر تبدیل'),.8);
+      var rest=P(1,K.when(cx,1,mass?'یعنی یک کیلوگرم و دویست گرم':'سی سانتی‌متر تبدیل'),.8);
       var add=P(1,K.when(cx,1,mass?'پنج و چهار و یک':'چهار و یک'),1);
       pop(explain,380,155,build);pop(sum,380,198,build);
       blocks.forEach(function(el,i){var a=cl(build*total-i), x0=110+i*52,y0=251; if(i>=10){x0=110+(i-10)*52;y0=323;} else {x0=x0+(300-x0)*group;y0=y0+(350-y0)*group;a=a*(1-group);} pop(el,x0,y0,a);});
@@ -61,7 +61,7 @@ MATHFILM.anims(function(K){
       z.draw(t,P,x);pop(intro,380,265,P(0,.2,.8));var switchStage=P(1,K.when(cx,1,'هر ده میلی‌متر یک سانتی‌متر'),.7);op(first,1-switchStage);op(second,switchStage);
       var splitFirst=P(1,K.when(cx,1,'هزار میلی‌متر را جدا'),1.5),rest=P(1,K.when(cx,1,'چهارصد و سی و پنج میلی‌متر باقی'),.8),m=P(1,K.when(cx,1,'این یک متر است'),1.5);
       pop(source,380,165,1);part1.setAttribute('width',400*splitFirst);part2.setAttribute('width',174*rest);pop(n1000,290,200,splitFirst);pop(n435,575,200,rest);transfer.set(m);fly1.set(m,250,320,250,385,20);pop(one,250,420,m);pop(sub,510,420,rest);
-      pop(rule,380,125,switchStage);var divided=P(1,K.when(cx,1,'چهارصد و سی میلی‌متر برابر'),1.7),remainder=P(1,K.when(cx,1,'پنج میلی‌متر باقی'),.8);pop(split,380,175,remainder);pop(from,205,335,switchStage);arrow.set(divided);fly2.set(divided,205,275,555,275,35);pop(to,555,335,divided);pop(remain,380,385,remainder);pop(answer,380,430,P(1,K.when(cx,1,'پس جواب'),.8));var showCheck=P(1,K.when(cx,1,'برای بررسی'),.8),showExample=P(1,K.when(cx,1,'یک مثال دیگر'),.8);pop(check,380,485,showCheck);op(check,showCheck*(1-showExample));pop(example,380,485,showExample);
+      pop(rule,380,125,switchStage);var divided=P(1,K.when(cx,1,'چهارصد و سی میلی‌متر برابر'),1.7),remainder=P(1,K.when(cx,1,'است و پنج میلی‌متر باقی می‌ماند'),.8);pop(split,380,175,remainder);pop(from,205,335,switchStage);arrow.set(divided);fly2.set(divided,205,275,555,275,35);pop(to,555,335,divided);pop(remain,380,385,remainder);pop(answer,380,430,P(1,K.when(cx,1,'پس جواب'),.8));var showCheck=P(1,K.when(cx,1,'برای بررسی'),.8),showExample=P(1,K.when(cx,1,'یک مثال دیگر'),.8);pop(check,380,485,showCheck);op(check,showCheck*(1-showExample));pop(example,380,485,showExample);
     };
   }
   return {mass:regroup('mass'),cloth:regroup('cloth'),date:date,rails:rails};
