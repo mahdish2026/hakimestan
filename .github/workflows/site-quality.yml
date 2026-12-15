@@ -32,6 +32,7 @@ jobs:
           run_test tests/offline-page.cjs
           run_test tests/pwa-a11y.cjs
           run_test tests/site-metadata.cjs
+          run_test tests/math-school-route.cjs
           run_test tests/math-school-cards.cjs
           run_test tests/math-school-progress.cjs
           run_test tests/math-fasl2-mistakes.cjs
@@ -70,10 +71,30 @@ jobs:
           run_test tests/phase6-book-workshops.cjs
           run_test tests/phase7-family-review.cjs
           run_test tests/math-films.cjs
+          run_test tests/math-chapter4-taqaron-audit.cjs
+          run_test tests/math-film-shelf.cjs
+          run_test tests/math-film-markab-corrections.cjs
+          run_test tests/math-reading-pages-preview.cjs
+          run_test tests/math-chapter3-nesbat-preview.cjs
+          run_test tests/math-chapter3-nesbat80-preview.cjs
+          run_test tests/math-chapter3-nesbat82-preview.cjs
+          run_test tests/math-chapter3-nesbat84-preview.cjs
+          node tools/math-film/coverage-index.cjs --check
+          run_test tests/riazi5-film-endings.cjs
+          run_test tests/riazi5-p90-airplane.cjs
+          run_test tests/math-chapter-curriculum.cjs
+          node tools/math-chapter/curriculum-index.cjs --check
+          run_test tests/math-chapter2-draft.cjs
+          run_test tests/math-chapter2-answers.cjs
           run_test tests/math-chapter1-drafts.cjs
           run_test tests/math-chapter1-wiring.cjs
           run_test tests/math-chapter1-corrections.cjs
           python3 tests/math-chapter1-asr-timing.py
+          python3 tests/math-chapter1-motion-audit.py
+          python3 tests/math-chapter1-asr-negation.py
+          python3 tests/math-chapter1-audio-silence.py
+          python3 tests/math-film-audio-signal.py
+          python3 tests/math-chapter4-taqaron-calibration.py
           run_test tests/math-film-chapter1-visual.cjs
           run_test tests/farsi-film.cjs
           run_test tests/cert-credit.cjs
@@ -93,9 +114,27 @@ jobs:
           trap 'kill $!' EXIT
           curl -fsS --retry 5 --retry-connrefused http://localhost:8000/ -o /dev/null
           # فصل اول: آزمون مرورگری مکث، زمان صوت و موشن. اینها جای بازبینی شنیداری را نمی‌گیرند.
-          for test in mobile scene yadavari miliard timepattern sharedhouses separatehouses division mirror review-sticks camp borrow mixedunits tenth-square placevalue longdivision metro sequence focus groups nearest inequality cars cross all-pauses all-beats audio-metadata; do
+          for test in mobile scene yadavari miliard timepattern sharedhouses separatehouses division mirror review-sticks camp borrow mixedunits tenth-square placevalue longdivision metro sequence focus groups nearest inequality cars cross all-pauses all-beats audio-metadata completion text-overlap; do
             node "tests/math-chapter1-${test}-browser.cjs"
           done
+          node tests/math-chapter-certification-browser.cjs
+          node tests/math-chapter-telemetry-browser.cjs
+          node tests/math-film-shelf-browser.cjs
+          node tests/riazi5-film-only-browser.cjs
+          node tests/math-chapter2-reference-browser.cjs
+          node tests/math-chapter2-preview-browser.cjs
+          node tests/math-chapter2-jam51-browser.cjs
+          node tests/math-chapter2-zarb53-browser.cjs
+          node tests/math-chapter2-taqsim59-browser.cjs
+          node tests/math-chapter2-makhlut66-browser.cjs
+          node tests/math-chapter2-morur2-browser.cjs
+          node tests/math-reading-pages-preview-browser.cjs
+          node tests/math-chapter3-ratio-subtitles-browser.cjs
+          node tests/math-chapter3-nesbat-pause-browser.cjs
+          node tests/math-chapter3-nesbat80-pause-browser.cjs
+          node tests/math-chapter3-nesbat82-pause-browser.cjs
+          node tests/math-chapter3-nesbat84-pause-browser.cjs
+          node tests/math-chapter4-taqaron-browser.cjs
           node tools/math-film/collect-needles.cjs
           node tests/site-pages-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/kohan-start-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)

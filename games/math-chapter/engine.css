@@ -1,0 +1,938 @@
+/* ============================================================
+   حکیمستان — موتور ایستگاه پایان فصل ریاضی پنجم (بازی‌های کوتاه + آزمون + گواهی)
+   ============================================================ */
+:root {
+  color-scheme: light;
+  --mc-accent: #1d4fa8;
+  --mc-accent-2: #0f766e;
+  --mc-soft: var(--mc-soft-light, #e8f0fe);
+  --mc-page: #f7f8fc;
+  --mc-surface: #ffffff;
+  --mc-surface-2: #f4f6fb;
+  --mc-line: #dfe5f2;
+  --mc-ink: #1a2438;
+  --mc-muted: #5b6880;
+  --mc-ok: #15803d;
+  --mc-ok-bg: #ecfdf5;
+  --mc-no: #b91c1c;
+  --mc-no-bg: #fef2f2;
+  --mc-gold: #b45309;
+  --mc-gold-bg: #fffbeb;
+  --mc-shadow: 0 12px 30px rgba(15, 23, 42, .07), 0 2px 6px rgba(15, 23, 42, .04);
+  --mc-radius: 22px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --mc-page: #0b1120;
+  --mc-surface: #131c31;
+  --mc-surface-2: #1a2540;
+  --mc-line: #283655;
+  --mc-ink: #f1f5f9;
+  --mc-muted: #94a3b8;
+  --mc-soft: color-mix(in srgb, var(--mc-accent) 22%, #131c31);
+  --mc-ok: #4ade80;
+  --mc-ok-bg: rgba(34, 197, 94, .14);
+  --mc-no: #f87171;
+  --mc-no-bg: rgba(239, 68, 68, .14);
+  --mc-gold: #fbbf24;
+  --mc-gold-bg: rgba(251, 191, 36, .14);
+  --mc-shadow: 0 14px 32px rgba(2, 6, 23, .45);
+}
+[data-theme="dark"] .mc-name-bar input { background: #0f172a; color: #f8fafc; border: 1px solid #334155; }
+[data-theme="dark"] .mc-pv-step { background: #1e293b; color: #f1f5f9; border-color: #334155; }
+[data-theme="dark"] .mc-opt-key { background: #1e293b; color: #93c5fd; }
+[data-theme="dark"] .mc-btn.ghost { background: #1a2540; color: #e2e8f0; border-color: #334155; }
+[data-theme="dark"] .mc-game-card small,
+[data-theme="dark"] .mc-stage-head small,
+[data-theme="dark"] .mc-game-ic { color: #93c5fd !important; }
+[data-theme="dark"] .mc-tab:not(.is-active) .mc-tab-badge { background: #1e293b; color: #cbd5e1; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 6%, color-mix(in srgb, var(--mc-accent) 11%, transparent), transparent 28rem),
+    radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--mc-accent-2) 10%, transparent), transparent 26rem),
+    var(--mc-page);
+  color: var(--mc-ink);
+  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── نوار بالا ── */
+.mc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--mc-surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mc-line);
+}
+.mc-topbar-in {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 10px clamp(12px, 3vw, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.mc-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--mc-ink);
+  min-width: 0;
+}
+.brand-badge {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--mc-accent) 76%, white), var(--mc-accent));
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 1.15rem;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--mc-accent) 28%, transparent);
+}
+.mc-brand h1 {
+  margin: 0;
+  font-size: clamp(.98rem, 2.2vw, 1.16rem);
+  font-weight: 900;
+  line-height: 1.3;
+}
+.mc-brand small {
+  display: block;
+  color: var(--mc-muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+.mc-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.mc-nav-btn,
+.mc-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--mc-line);
+  background: var(--mc-surface);
+  color: var(--mc-ink);
+  text-decoration: none;
+  font: inherit;
+  font-size: .81rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .16s ease, border-color .16s ease;
+}
+.mc-nav-btn:hover,
+.mc-nav-link:hover { border-color: var(--mc-accent); transform: translateY(-1px); }
+.mc-nav-btn:focus-visible,
+.mc-nav-link:focus-visible { outline: 3px solid var(--mc-accent); outline-offset: 2px; }
+
+/* ── بدنهٔ اصلی ── */
+.mc-wrap {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 28px) clamp(12px, 3vw, 22px) 120px;
+}
+
+/* ── بنر قهرمان فصل ── */
+.mc-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255, 255, 255, .16), transparent 45%),
+    linear-gradient(135deg, var(--mc-accent), color-mix(in srgb, var(--mc-accent) 62%, #0c1b36));
+  color: #ffffff;
+  box-shadow: 0 18px 38px color-mix(in srgb, var(--mc-accent) 26%, transparent);
+}
+.mc-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.mc-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  font-size: .78rem;
+  font-weight: 800;
+}
+.mc-hero h2 {
+  margin: 10px 0 6px;
+  font-size: clamp(1.35rem, 3.2vw, 1.95rem);
+  font-weight: 900;
+  line-height: 1.35;
+}
+.mc-hero p {
+  margin: 0;
+  color: rgba(255, 255, 255, .88);
+  font-size: .92rem;
+  max-width: 58ch;
+}
+.mc-hero-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mc-stat-box {
+  min-width: 102px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .22);
+  text-align: center;
+}
+.mc-stat-box b { display: block; font-size: 1.18rem; font-weight: 900; line-height: 1.2; }
+.mc-stat-box small { display: block; font-size: .73rem; opacity: .88; margin-top: 2px; }
+
+/* نوار نام دانش‌آموز */
+.mc-name-bar {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .13);
+  border: 1px solid rgba(255, 255, 255, .22);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mc-name-bar label { font-size: .84rem; font-weight: 800; color: #fff; }
+.mc-name-bar input {
+  flex: 1 1 210px;
+  min-height: 40px;
+  padding: 6px 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, .36);
+  background: rgba(255, 255, 255, .96);
+  color: #162136;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+}
+.mc-name-bar input:focus { outline: 3px solid #fde047; outline-offset: 1px; }
+.mc-name-hint { font-size: .76rem; color: rgba(255, 255, 255, .86); }
+
+/* ── تب‌های اصلی (بازی‌ها · آزمون · گواهی‌نامه) ── */
+.mc-tabs {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 8px;
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-line);
+  border-radius: 20px;
+  box-shadow: var(--mc-shadow);
+}
+.mc-tab {
+  appearance: none;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--mc-muted);
+  font: inherit;
+  font-weight: 800;
+  font-size: .9rem;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: transform .16s ease, border-color .16s ease, color .16s ease;
+}
+.mc-tab svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.mc-tab:hover { color: var(--mc-ink); background: var(--mc-surface-2); }
+.mc-tab.is-active {
+  background: var(--mc-accent);
+  color: #ffffff;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--mc-accent) 28%, transparent);
+}
+.mc-tab:focus-visible { outline: 3px solid var(--mc-accent); outline-offset: 2px; }
+.mc-tab-badge {
+  font-size: .72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .08);
+}
+.mc-tab.is-active .mc-tab-badge { background: rgba(255, 255, 255, .22); color: #fff; }
+
+.mc-panel { margin-top: 20px; }
+.mc-panel[hidden] { display: none; }
+
+/* ── کارت‌های مینی‌بازی ── */
+.mc-games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.mc-game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--mc-surface);
+  border: 1.5px solid var(--mc-line);
+  box-shadow: var(--mc-shadow);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.mc-game-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--mc-accent);
+  box-shadow: 0 18px 34px rgba(15, 23, 42, .10);
+}
+.mc-game-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.mc-game-ic {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--mc-accent) 12%, var(--mc-surface));
+  color: var(--mc-accent);
+  border: 1px solid color-mix(in srgb, var(--mc-accent) 24%, transparent);
+}
+.mc-game-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.mc-game-card h3 { margin: 0; font-size: 1.06rem; font-weight: 900; }
+.mc-game-card p { margin: 0; font-size: .88rem; color: var(--mc-muted); line-height: 1.8; }
+.mc-game-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--mc-line);
+}
+.mc-stars { display: inline-flex; gap: 3px; font-size: 1.05rem; letter-spacing: 1px; color: #cbd5e1; }
+.mc-stars .on { color: #f59e0b; }
+
+/* ── دکمه‌های استاندارد ── */
+.mc-btn {
+  appearance: none;
+  border: 1.5px solid transparent;
+  background: var(--mc-accent);
+  color: #ffffff;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 800;
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.mc-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px color-mix(in srgb, var(--mc-accent) 28%, transparent); }
+.mc-btn:active { transform: translateY(0); }
+.mc-btn:disabled { opacity: .48; cursor: not-allowed; transform: none; box-shadow: none; }
+.mc-btn.ghost {
+  background: var(--mc-surface);
+  color: var(--mc-ink);
+  border-color: var(--mc-line);
+  box-shadow: none;
+}
+.mc-btn.ghost:hover { border-color: var(--mc-accent); color: var(--mc-accent); }
+.mc-btn.ok { background: var(--mc-ok); }
+
+/* ── صحنهٔ فعال مینی‌بازی ── */
+.mc-stage {
+  background: var(--mc-surface);
+  border: 1.5px solid var(--mc-line);
+  border-radius: 24px;
+  padding: clamp(16px, 3vw, 26px);
+  box-shadow: var(--mc-shadow);
+}
+.mc-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--mc-line);
+}
+.mc-stage-title { margin: 0; font-size: 1.12rem; font-weight: 900; }
+.mc-round-pills { display: flex; gap: 6px; align-items: center; }
+.mc-round-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: .78rem;
+  font-weight: 800;
+  background: var(--mc-surface-2);
+  border: 1px solid var(--mc-line);
+  color: var(--mc-muted);
+}
+.mc-round-dot.cur { background: var(--mc-accent); border-color: var(--mc-accent); color: #fff; }
+.mc-round-dot.ok { background: var(--mc-ok-bg); border-color: #86efac; color: var(--mc-ok); }
+.mc-round-dot.no { background: var(--mc-no-bg); border-color: #fca5a5; color: var(--mc-no); }
+
+.mc-prompt {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--mc-soft);
+  border: 1px solid color-mix(in srgb, var(--mc-accent) 22%, transparent);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--mc-ink);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+/* جدول ارزش مکانی تعاملی */
+.mc-pv-readout {
+  text-align: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: #0f2942;
+  color: #fffef5;
+  margin-bottom: 16px;
+}
+.mc-fbar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 14px;
+  border-radius: 18px;
+  background: var(--mc-surface-2);
+  border: 1.5px solid var(--mc-line);
+  margin-bottom: 16px;
+}
+.mc-fbar-grid {
+  display: grid;
+  gap: 6px;
+  width: min(540px, 100%);
+  direction: ltr;
+}
+.mc-fbar-cell {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--mc-accent) 34%, var(--mc-line));
+  background: var(--mc-surface);
+  cursor: pointer;
+  transition: transform .12s ease, border-color .15s ease;
+}
+.mc-fbar-cell:hover { transform: scale(1.03); border-color: var(--mc-accent); }
+.mc-fbar-cell.is-on {
+  background: linear-gradient(135deg, var(--mc-accent), var(--mc-accent-2));
+  border-color: var(--mc-accent);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35);
+}
+.mc-fbar-status {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--mc-ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.mc-dec-grid {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  direction: ltr;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.mc-dec-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.3rem;
+  font-weight: 900;
+  color: var(--mc-accent);
+  padding: 0 4px;
+}
+.mc-ang-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.mc-ang-range {
+  width: min(340px, 90%);
+  accent-color: var(--mc-accent);
+  cursor: pointer;
+}
+[data-theme="dark"] .mc-dec-sep { color: #93c5fd; }
+.mc-pv-num {
+  font-size: clamp(1.6rem, 4vw, 2.35rem);
+  font-weight: 900;
+  letter-spacing: 2px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.mc-pv-words { font-size: .84rem; color: #bae6fd; margin-top: 4px; font-weight: 700; }
+.mc-pv-periods {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  direction: ltr;
+  margin-bottom: 16px;
+}
+.mc-pv-period {
+  border-radius: 16px;
+  padding: 10px 8px;
+  border: 1.5px solid var(--mc-line);
+  background: var(--mc-surface-2);
+  text-align: center;
+}
+.mc-pv-period-lbl {
+  font-size: .78rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  display: inline-block;
+  direction: rtl;
+}
+.mc-pv-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.mc-pv-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-line);
+  border-radius: 11px;
+  padding: 6px 2px;
+}
+.mc-pv-col small { font-size: .63rem; color: var(--mc-muted); font-weight: 700; direction: rtl; }
+.mc-pv-val { font-size: 1.25rem; font-weight: 900; color: var(--mc-ink); min-width: 24px; }
+.mc-pv-step {
+  width: 28px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--mc-line);
+  background: var(--mc-surface-2);
+  color: var(--mc-ink);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  line-height: 1;
+}
+.mc-pv-step:hover { background: var(--mc-accent); color: #fff; border-color: var(--mc-accent); }
+
+/* جعبهٔ SVG آزمایشگاه (محور تقریب، ساعت، الگو) */
+.mc-svg-box {
+  background: var(--mc-surface-2);
+  border: 1px solid var(--mc-line);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.mc-svg-box svg { width: 100%; max-width: 680px; height: auto; display: block; }
+
+/* گزینه‌ها و بازخورد */
+.mc-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.mc-opt {
+  appearance: none;
+  text-align: right;
+  padding: 13px 16px;
+  min-height: 54px;
+  border-radius: 15px;
+  border: 1.5px solid var(--mc-line);
+  background: var(--mc-surface);
+  color: var(--mc-ink);
+  font: inherit;
+  font-size: .94rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.mc-opt:hover:not(:disabled) { border-color: var(--mc-accent); transform: translateY(-1px); }
+.mc-opt:focus-visible { outline: 3px solid var(--mc-accent); outline-offset: 2px; }
+.mc-opt-key {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--mc-surface-2);
+  border: 1px solid var(--mc-line);
+  font-size: .8rem;
+  font-weight: 900;
+  color: var(--mc-muted);
+}
+.mc-opt.is-picked { border-color: var(--mc-accent); background: var(--mc-soft); }
+.mc-opt.is-picked .mc-opt-key { background: var(--mc-accent); border-color: var(--mc-accent); color: #fff; }
+.mc-opt.is-ok { border-color: var(--mc-ok); background: var(--mc-ok-bg); color: var(--mc-ok); }
+.mc-opt.is-ok .mc-opt-key { background: var(--mc-ok); border-color: var(--mc-ok); color: #fff; }
+.mc-opt.is-no { border-color: var(--mc-no); background: var(--mc-no-bg); color: var(--mc-no); }
+.mc-opt.is-no .mc-opt-key { background: var(--mc-no); border-color: var(--mc-no); color: #fff; }
+
+.mc-feedback {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.8;
+  display: none;
+}
+.mc-feedback.show { display: block; }
+.mc-feedback.ok { background: var(--mc-ok-bg); border: 1px solid #86efac; color: #14532d; }
+.mc-feedback.no { background: var(--mc-no-bg); border: 1px solid #fca5a5; color: #7f1d1d; }
+
+.mc-actions {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ── آزمون جامع پایان فصل ── */
+.mc-quiz-card {
+  background: var(--mc-surface);
+  border: 1.5px solid var(--mc-line);
+  border-radius: 24px;
+  padding: clamp(18px, 3vw, 28px);
+  box-shadow: var(--mc-shadow);
+}
+.mc-quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.mc-topic-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--mc-soft);
+  color: var(--mc-accent);
+  font-size: .78rem;
+  font-weight: 800;
+}
+.mc-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--mc-surface-2);
+  border: 1px solid var(--mc-line);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.mc-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(270deg, var(--mc-accent), var(--mc-accent-2));
+  border-radius: inherit;
+  transition: width .3s ease;
+}
+.mc-qmap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.mc-qmap button {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--mc-line);
+  background: var(--mc-surface-2);
+  color: var(--mc-muted);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mc-qmap button.cur { border-color: var(--mc-accent); background: var(--mc-accent); color: #fff; }
+.mc-qmap button.ans { border-color: #86efac; background: var(--mc-ok-bg); color: var(--mc-ok); }
+
+/* کارنامه و تحلیل آزمون */
+.mc-score-hero {
+  text-align: center;
+  padding: 24px 16px;
+  border-radius: 20px;
+  background: var(--mc-soft);
+  border: 1.5px solid color-mix(in srgb, var(--mc-accent) 24%, transparent);
+  margin-bottom: 20px;
+}
+.mc-score-big {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  color: var(--mc-accent);
+  line-height: 1.2;
+}
+.mc-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+.mc-skill-item {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--mc-surface-2);
+  border: 1px solid var(--mc-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: .86rem;
+  font-weight: 800;
+}
+.mc-review-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.mc-review-item {
+  padding: 14px 16px;
+  border-radius: 15px;
+  border: 1px solid var(--mc-line);
+  background: var(--mc-surface-2);
+  font-size: .88rem;
+}
+.mc-review-item.ok { border-inline-start: 4px solid var(--mc-ok); }
+.mc-review-item.no { border-inline-start: 4px solid var(--mc-no); background: var(--mc-no-bg); }
+.mc-review-item b { display: block; margin-bottom: 5px; }
+.mc-review-item small { display: block; color: var(--mc-muted); margin-top: 4px; line-height: 1.75; }
+
+/* ── گواهی‌نامه ── */
+.mc-cert-box {
+  background: var(--mc-surface);
+  border: 1.5px solid var(--mc-line);
+  border-radius: 24px;
+  padding: clamp(16px, 3vw, 26px);
+  box-shadow: var(--mc-shadow);
+}
+.mc-cert-lock {
+  text-align: center;
+  padding: 32px 18px;
+}
+.mc-cert-lock h3 { margin: 8px 0; font-size: 1.18rem; font-weight: 900; }
+.mc-cert-lock p { margin: 0 auto 18px; color: var(--mc-muted); max-width: 46ch; }
+.mc-cert-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+/* ── گواهی‌نامهٔ اختصاصی مدرسهٔ ریاضی: قاب تذهیب تصویری و مهرها (math-chapter/tazhib.js) ── */
+.hk-a4.hk-a4--math {
+  --hk-ink: #11224a;
+  --hk-gold: #bd8622;
+  background: #f8f0dc;
+  box-shadow: 0 1.4em 3.2em -1.2em rgba(12, 27, 66, .55), 0 0 0 1px rgba(21, 46, 110, .35);
+  animation: mtzIn .85s ease both;
+}
+@keyframes mtzIn { from { opacity: 0; transform: translateY(1.1em) scale(.985); } }
+@media (prefers-reduced-motion: reduce) { .hk-a4.hk-a4--math { animation: none; } }
+.hk-a4--math .hk-a4-art { position: absolute; inset: 0; pointer-events: none; }
+.hk-a4--math .hk-a4-art img.mtz-img,
+.hk-a4--math .hk-a4-art svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* فاصلهٔ دقیق محتوای متنی داخل کادر روشن تذهیب (دور از تاج اسطرلاب، ترنج پایین و حاشیه‌های چپ و راست) */
+.hk-a4.hk-a4--math .hk-a4-in { inset: 14.0% 15.6% 18.0%; }
+.hk-a4--math .hk-a4-mid { padding-top: 2.35em; }
+.hk-a4--math .hk-a4-box { background: rgba(255, 252, 244, .82); border-color: rgba(21, 46, 110, .42); border-top: .28em solid #152e6e; margin-top: .65em; }
+.hk-a4--math .hk-a4-box-t { color: #152e6e; border-bottom-color: rgba(189, 134, 34, .65); }
+.hk-a4--math .hk-a4-sub { color: #152e6e; font-weight: 900; }
+.hk-a4--math .hk-a4-name { color: #152e6e; border-bottom: .12em double #bd8622; }
+.hk-a4--math .hk-a4-rule::before { border-top: .22em double #bd8622; }
+.hk-a4--math .hk-a4-rule::after {
+  width: 1em; height: 1em; border-radius: 0;
+  background: #152e6e;
+  box-shadow: 0 0 0 .14em #e5b84b;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  transform: translate(-50%, -50%);
+}
+.hk-a4--math .hk-a4-stat { background: rgba(255, 252, 244, .84); border-color: rgba(21, 46, 110, .24); border-top: .32em solid var(--hk-c); }
+.hk-a4--math .hk-a4-skills h3 { color: #152e6e; }
+.hk-a4--math .hk-a4-skills li { background: rgba(255, 252, 245, .8); border-color: rgba(21, 46, 110, .22); }
+.hk-a4--math .hk-a4-skills li.done { background: rgba(238, 244, 255, .82); border-color: rgba(29, 79, 168, .38); }
+.hk-a4--math .hk-a4-skills li.done > i { color: #1d4fa8; }
+.hk-a4--math .hk-a4-quote {
+  display: flex; align-items: center; gap: .7em;
+  background: linear-gradient(90deg, rgba(236, 243, 255, .85), rgba(255, 249, 230, .88));
+  border: .08em solid rgba(21, 46, 110, .28); border-inline-start: .3em solid #152e6e;
+}
+.hk-a4--math .mtz-face {
+  flex: none; width: 3.3em; height: 3.3em; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #fff9e6, #ffe7a8);
+  box-shadow: 0 0 0 .16em #bd8622, 0 0 0 .32em #fff, 0 0 0 .4em #152e6e;
+}
+.hk-a4--math .mtz-face svg { width: 100%; height: 100%; display: block; }
+.hk-a4--math .hk-a4-sign .hk-a4-dev { color: #152e6e; }
+.hk-a4--math .hk-a4-foot { gap: 1.2em; align-items: center; padding-bottom: 0; }
+.hk-a4--math .hk-a4-note { margin-top: .25em; padding-bottom: 0; }
+.hk-a4--math .mtz-seal { width: 7.1em; }
+.hk-a4--math .mtz-seal svg { width: 6.1em; filter: drop-shadow(0 .15em .25em rgba(12, 27, 66, .35)); }
+.hk-a4--math .mtz-seal small { color: #152e6e; }
+.hk-a4--math .mtz-stamp {
+  order: 3; display: grid; justify-items: center; width: 8.2em;
+  margin-inline-start: -1.2em; transform: rotate(-11deg);
+  opacity: .95; mix-blend-mode: multiply;
+}
+.hk-a4--math .mtz-stamp svg { width: 8.0em; height: auto; display: block; }
+
+/* ── فرمول ریاضی و کسر روی‌هم ── */
+.mx {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-weight: 800;
+  vertical-align: middle;
+}
+.mf {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+  margin: 0 2px;
+  font-size: .92em;
+}
+.mf b { border-bottom: 1.6px solid currentColor; padding: 0 4px 1px; font-weight: 800; }
+.mf i { font-style: normal; padding: 1px 4px 0; font-weight: 800; }
+
+.site-footer {
+  text-align: center;
+  padding: 20px 14px 32px;
+  color: var(--mc-muted);
+  font-size: .82rem;
+  border-top: 1px solid var(--mc-line);
+  margin-top: 24px;
+}
+
+@media (max-width: 820px) {
+  .mc-pv-periods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .mc-topbar { position: relative; }
+  .mc-tabs { grid-template-columns: 1fr; }
+  .mc-games-grid,
+  .mc-opts,
+  .mc-skills-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  .mc-pv-periods { grid-template-columns: 1fr; }
+}
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  html, body {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .mc-topbar, .mc-hero, .mc-tabs, .mc-cert-actions, .site-footer, .hk-companion, .a11y-fab, #hkA11yBtn {
+    display: none !important;
+  }
+  .mc-wrap, .mc-panel, .mc-cert-box, #mcCertMount {
+    display: block !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: hidden !important;
+  }
+  .mc-panel[hidden] { display: none !important; }
+  .hk-a4-wrap {
+    width: 210mm !important;
+    height: 297mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .hk-a4.hk-a4--math {
+    width: 210mm !important;
+    height: 296.5mm !important;
+    max-height: 296.5mm !important;
+    margin: 0 !important;
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

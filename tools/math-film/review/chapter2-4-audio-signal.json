@@ -1,0 +1,1111 @@
+{
+  "warning": "Decoded-signal diagnostics only; they do not confirm spoken words, pronunciation, voice quality, or audiovisual synchronization.",
+  "method": "ffmpeg decode to mono float32 PCM at 24 kHz; sample peak (not true peak), whole-file RMS and 20 ms low-level runs",
+  "thresholds": {
+    "lowLevelDbfs": -45.0,
+    "nearFullScaleSampleThreshold": 0.999
+  },
+  "summary": {
+    "filmCount": 2,
+    "sceneCount": 36,
+    "decodeErrors": 0,
+    "durationMismatches": 0,
+    "speechSilenceFlags": 0,
+    "scenesWithSamplesAtOrAbove0_999": 1,
+    "durationToleranceSeconds": 0.2,
+    "speechSilenceThresholdSeconds": 2.0
+  },
+  "signalReviewCues": [
+    {
+      "film": "taqaron",
+      "scene": "s17",
+      "audioPath": "games/math-film/taqaron/a/s17.mp3",
+      "peakSampleSeconds": 2.3912,
+      "samplePeakDbfs": 0.16,
+      "samplesAtOrAbove0_999": 1,
+      "purpose": "listen for possible audible distortion; decoded sample peaks alone do not prove clipping"
+    }
+  ],
+  "scenes": [
+    {
+      "film": "taqaron",
+      "scene": "s00",
+      "audioPath": "games/math-film/taqaron/a/s00.mp3",
+      "audioBytes": 167084,
+      "audioSha256": "e78b02eb13c07a9b9a42ba996ceda9433dbbca7b99ddc4dfcf5406de880f1427",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 41.647
+      },
+      "declaredAudioDurationSeconds": 41.64,
+      "durationDeltaSeconds": 0.007,
+      "samplePeakDbfs": -0.88,
+      "peakSampleSeconds": 25.4352,
+      "wholeFileRmsDbfs": -18.07,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 92,
+        "longestRunSeconds": 0.62,
+        "longestRunStartEndSeconds": [
+          13.34,
+          13.96
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.38,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s01",
+      "audioPath": "games/math-film/taqaron/a/s01.mp3",
+      "audioBytes": 269228,
+      "audioSha256": "b58865e1d1606d32fdacff2cefa9ef803508612b09630474ce1fc12a1d42ec40",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 67.188
+      },
+      "declaredAudioDurationSeconds": 67.18,
+      "durationDeltaSeconds": 0.008,
+      "samplePeakDbfs": -1.57,
+      "peakSampleSeconds": 11.1525,
+      "wholeFileRmsDbfs": -18.38,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 142,
+        "longestRunSeconds": 1.5,
+        "longestRunStartEndSeconds": [
+          13.82,
+          15.32
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.96,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s02",
+      "audioPath": "games/math-film/taqaron/a/s02.mp3",
+      "audioBytes": 258572,
+      "audioSha256": "d1cc52dc09d2edb4383792fdb241ae66ee8e67d86abf84f54dc762713af7ff50",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 64.522
+      },
+      "declaredAudioDurationSeconds": 64.52,
+      "durationDeltaSeconds": 0.002,
+      "samplePeakDbfs": -1.64,
+      "peakSampleSeconds": 47.2783,
+      "wholeFileRmsDbfs": -18.61,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 128,
+        "longestRunSeconds": 1.54,
+        "longestRunStartEndSeconds": [
+          24.96,
+          26.5
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.74,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s03",
+      "audioPath": "games/math-film/taqaron/a/s03.mp3",
+      "audioBytes": 373676,
+      "audioSha256": "14e12a4f194287685b2537d9e30ce097b34da3ce16b8148db63838835f33c00f",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 93.305
+      },
+      "declaredAudioDurationSeconds": 93.3,
+      "durationDeltaSeconds": 0.005,
+      "samplePeakDbfs": -2.11,
+      "peakSampleSeconds": 60.3612,
+      "wholeFileRmsDbfs": -17.72,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 206,
+        "longestRunSeconds": 1.52,
+        "longestRunStartEndSeconds": [
+          54.4,
+          55.92
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.7,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s04",
+      "audioPath": "games/math-film/taqaron/a/s04.mp3",
+      "audioBytes": 314060,
+      "audioSha256": "4c73d1de4646eaac6687b666dd75d777cfb0612d6c1d9f50851eaa06819544ae",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 78.386
+      },
+      "declaredAudioDurationSeconds": 78.38,
+      "durationDeltaSeconds": 0.006,
+      "samplePeakDbfs": -1.34,
+      "peakSampleSeconds": 60.5126,
+      "wholeFileRmsDbfs": -18.55,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 166,
+        "longestRunSeconds": 1.54,
+        "longestRunStartEndSeconds": [
+          10.98,
+          12.52
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 1.32,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s05",
+      "audioPath": "games/math-film/taqaron/a/s05.mp3",
+      "audioBytes": 273452,
+      "audioSha256": "9dd0c979379d0e65eb66c597ecdc84e067ae9a6648ad3ad3b2deb7a4392d484b",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 68.238
+      },
+      "declaredAudioDurationSeconds": 68.23,
+      "durationDeltaSeconds": 0.008,
+      "samplePeakDbfs": -1.22,
+      "peakSampleSeconds": 0.5828,
+      "wholeFileRmsDbfs": -18.0,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 139,
+        "longestRunSeconds": 1.5,
+        "longestRunStartEndSeconds": [
+          5.42,
+          6.92
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.82,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s06",
+      "audioPath": "games/math-film/taqaron/a/s06.mp3",
+      "audioBytes": 320780,
+      "audioSha256": "33562efba6dec72aa527cf16aa09c21db7e4bf2a4f6adaf0a227b3fcbfc5cd4d",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 80.067
+      },
+      "declaredAudioDurationSeconds": 80.06,
+      "durationDeltaSeconds": 0.007,
+      "samplePeakDbfs": -1.65,
+      "peakSampleSeconds": 49.7767,
+      "wholeFileRmsDbfs": -18.2,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 162,
+        "longestRunSeconds": 1.5,
+        "longestRunStartEndSeconds": [
+          10.34,
+          11.84
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.5,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s07",
+      "audioPath": "games/math-film/taqaron/a/s07.mp3",
+      "audioBytes": 293324,
+      "audioSha256": "527def3fa4299500a103e37bb3880417da125e390a9068107b516b03cbf9b694",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 73.203
+      },
+      "declaredAudioDurationSeconds": 73.2,
+      "durationDeltaSeconds": 0.003,
+      "samplePeakDbfs": -1.4,
+      "peakSampleSeconds": 12.3584,
+      "wholeFileRmsDbfs": -18.04,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 131,
+        "longestRunSeconds": 1.5,
+        "longestRunStartEndSeconds": [
+          8.74,
+          10.24
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.72,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s08",
+      "audioPath": "games/math-film/taqaron/a/s08.mp3",
+      "audioBytes": 385484,
+      "audioSha256": "4a87ab453629b06313ecf25ca96a88375cdc0e9e3e862f8706e7149fb61dc365",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 96.252
+      },
+      "declaredAudioDurationSeconds": 96.25,
+      "durationDeltaSeconds": 0.002,
+      "samplePeakDbfs": -0.55,
+      "peakSampleSeconds": 27.5051,
+      "wholeFileRmsDbfs": -18.04,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 197,
+        "longestRunSeconds": 1.52,
+        "longestRunStartEndSeconds": [
+          78.24,
+          79.76
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.62,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s09",
+      "audioPath": "games/math-film/taqaron/a/s09.mp3",
+      "audioBytes": 289196,
+      "audioSha256": "a0a8dbc0e5d1dbcdc63947ca68bb22a6825ca79a51ffdf58ce67b177cde96cfa",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 72.177
+      },
+      "declaredAudioDurationSeconds": 72.17,
+      "durationDeltaSeconds": 0.007,
+      "samplePeakDbfs": -1.2,
+      "peakSampleSeconds": 63.7596,
+      "wholeFileRmsDbfs": -17.9,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 159,
+        "longestRunSeconds": 1.48,
+        "longestRunStartEndSeconds": [
+          7.74,
+          9.22
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.66,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s10",
+      "audioPath": "games/math-film/taqaron/a/s10.mp3",
+      "audioBytes": 256364,
+      "audioSha256": "eda162dc8aec7f14e3cd1bb8504eaf5e3d1d62e186c4c1fbb6f654f3fa611f57",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 63.971
+      },
+      "declaredAudioDurationSeconds": 63.97,
+      "durationDeltaSeconds": 0.001,
+      "samplePeakDbfs": -0.97,
+      "peakSampleSeconds": 10.947,
+      "wholeFileRmsDbfs": -17.85,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 146,
+        "longestRunSeconds": 1.52,
+        "longestRunStartEndSeconds": [
+          8.06,
+          9.58
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.58,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s11",
+      "audioPath": "games/math-film/taqaron/a/s11.mp3",
+      "audioBytes": 276236,
+      "audioSha256": "c260ed58760562130ea6c3a2247b8587c2be6321ef070bef8c0041f8965981e0",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 68.951
+      },
+      "declaredAudioDurationSeconds": 68.95,
+      "durationDeltaSeconds": 0.001,
+      "samplePeakDbfs": -1.15,
+      "peakSampleSeconds": 8.1895,
+      "wholeFileRmsDbfs": -18.19,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 171,
+        "longestRunSeconds": 1.52,
+        "longestRunStartEndSeconds": [
+          11.24,
+          12.76
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.52,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s12",
+      "audioPath": "games/math-film/taqaron/a/s12.mp3",
+      "audioBytes": 341324,
+      "audioSha256": "351f4d5a2dc66d0fa99256a097e7adaa534c448926762457599b54955c146891",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 85.206
+      },
+      "declaredAudioDurationSeconds": 85.2,
+      "durationDeltaSeconds": 0.006,
+      "samplePeakDbfs": -1.15,
+      "peakSampleSeconds": 4.198,
+      "wholeFileRmsDbfs": -18.29,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 168,
+        "longestRunSeconds": 1.52,
+        "longestRunStartEndSeconds": [
+          7.82,
+          9.34
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.58,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s13",
+      "audioPath": "games/math-film/taqaron/a/s13.mp3",
+      "audioBytes": 257420,
+      "audioSha256": "288e633069839a1a3cab060f24bd35802f6f60e5058e0064436aaa0b4122971e",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 64.245
+      },
+      "declaredAudioDurationSeconds": 64.24,
+      "durationDeltaSeconds": 0.005,
+      "samplePeakDbfs": -1.31,
+      "peakSampleSeconds": 41.7275,
+      "wholeFileRmsDbfs": -17.5,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 134,
+        "longestRunSeconds": 1.52,
+        "longestRunStartEndSeconds": [
+          13.36,
+          14.88
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.54,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s14",
+      "audioPath": "games/math-film/taqaron/a/s14.mp3",
+      "audioBytes": 236492,
+      "audioSha256": "bb859804759de99805b49c2b488ffc6b37e4d07d5f85cf45b54919448c893df2",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 58.997
+      },
+      "declaredAudioDurationSeconds": 58.99,
+      "durationDeltaSeconds": 0.007,
+      "samplePeakDbfs": -1.78,
+      "peakSampleSeconds": 41.5878,
+      "wholeFileRmsDbfs": -18.08,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 129,
+        "longestRunSeconds": 1.52,
+        "longestRunStartEndSeconds": [
+          11.7,
+          13.22
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.68,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s15",
+      "audioPath": "games/math-film/taqaron/a/s15.mp3",
+      "audioBytes": 649196,
+      "audioSha256": "1af59006185cd19956f9ff0f3388b38ebdff74bdec201e6dfbf4c0da469be3d1",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 162.18
+      },
+      "declaredAudioDurationSeconds": 162.18,
+      "durationDeltaSeconds": 0.0,
+      "samplePeakDbfs": -1.35,
+      "peakSampleSeconds": 150.0848,
+      "wholeFileRmsDbfs": -18.28,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 311,
+        "longestRunSeconds": 1.5,
+        "longestRunStartEndSeconds": [
+          20.24,
+          21.74
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 1.08,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s16",
+      "audioPath": "games/math-film/taqaron/a/s16.mp3",
+      "audioBytes": 403820,
+      "audioSha256": "43f937ea1bd91a39956059356f00a8ee09c268720e53f6028944848ce5d95788",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 100.832
+      },
+      "declaredAudioDurationSeconds": 100.83,
+      "durationDeltaSeconds": 0.002,
+      "samplePeakDbfs": -1.5,
+      "peakSampleSeconds": 81.8296,
+      "wholeFileRmsDbfs": -18.48,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 241,
+        "longestRunSeconds": 1.5,
+        "longestRunStartEndSeconds": [
+          18.52,
+          20.02
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.96,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s17",
+      "audioPath": "games/math-film/taqaron/a/s17.mp3",
+      "audioBytes": 430988,
+      "audioSha256": "0190be3de064790ffb9d3251e5caa560cb17588876484ec14eddf1225ee4063d",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 107.634
+      },
+      "declaredAudioDurationSeconds": 107.63,
+      "durationDeltaSeconds": 0.004,
+      "samplePeakDbfs": 0.16,
+      "peakSampleSeconds": 2.3912,
+      "wholeFileRmsDbfs": -17.85,
+      "samplesAtOrAbove0_999": 1,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 278,
+        "longestRunSeconds": 1.54,
+        "longestRunStartEndSeconds": [
+          8.44,
+          9.98
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.9,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s18",
+      "audioPath": "games/math-film/taqaron/a/s18.mp3",
+      "audioBytes": 278348,
+      "audioSha256": "287d8e144badaf9f1e31dd4be99f866c7f02e763b0303c1b4717f3bc0a25aac2",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 69.473
+      },
+      "declaredAudioDurationSeconds": 69.47,
+      "durationDeltaSeconds": 0.003,
+      "samplePeakDbfs": -1.43,
+      "peakSampleSeconds": 51.2302,
+      "wholeFileRmsDbfs": -18.21,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 164,
+        "longestRunSeconds": 1.52,
+        "longestRunStartEndSeconds": [
+          5.92,
+          7.44
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.94,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s19",
+      "audioPath": "games/math-film/taqaron/a/s19.mp3",
+      "audioBytes": 454700,
+      "audioSha256": "d6ce3d924c9fae04ce27af6f1524bc5f9a24e6810b2da0e7fa81220342ea73e9",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 113.562
+      },
+      "declaredAudioDurationSeconds": 113.56,
+      "durationDeltaSeconds": 0.002,
+      "samplePeakDbfs": -0.94,
+      "peakSampleSeconds": 3.5323,
+      "wholeFileRmsDbfs": -17.95,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 238,
+        "longestRunSeconds": 1.5,
+        "longestRunStartEndSeconds": [
+          8.26,
+          9.76
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.7,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s20",
+      "audioPath": "games/math-film/taqaron/a/s20.mp3",
+      "audioBytes": 447884,
+      "audioSha256": "ff0dc0c0f15fe07b9500e9f1b01c4b636be997dfa661885ebe725703608aff49",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 111.85
+      },
+      "declaredAudioDurationSeconds": 111.84,
+      "durationDeltaSeconds": 0.01,
+      "samplePeakDbfs": -1.44,
+      "peakSampleSeconds": 13.8969,
+      "wholeFileRmsDbfs": -18.12,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 248,
+        "longestRunSeconds": 1.56,
+        "longestRunStartEndSeconds": [
+          8.86,
+          10.42
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.72,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s21",
+      "audioPath": "games/math-film/taqaron/a/s21.mp3",
+      "audioBytes": 341036,
+      "audioSha256": "37e969f15417d996b183d5a2b0e5955772cfe800cf3680c7a71fd70e0c2dfa5e",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 85.147
+      },
+      "declaredAudioDurationSeconds": 85.14,
+      "durationDeltaSeconds": 0.007,
+      "samplePeakDbfs": -1.59,
+      "peakSampleSeconds": 40.4016,
+      "wholeFileRmsDbfs": -17.91,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 169,
+        "longestRunSeconds": 1.46,
+        "longestRunStartEndSeconds": [
+          8.26,
+          9.72
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.76,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s22",
+      "audioPath": "games/math-film/taqaron/a/s22.mp3",
+      "audioBytes": 280364,
+      "audioSha256": "8cc03e7aa19f246927ac7335f4d2e513e82b913cb87d5392330e38c80f48796b",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 69.978
+      },
+      "declaredAudioDurationSeconds": 69.97,
+      "durationDeltaSeconds": 0.008,
+      "samplePeakDbfs": -1.74,
+      "peakSampleSeconds": 20.8785,
+      "wholeFileRmsDbfs": -17.39,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 150,
+        "longestRunSeconds": 1.52,
+        "longestRunStartEndSeconds": [
+          5.92,
+          7.44
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.68,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s23",
+      "audioPath": "games/math-film/taqaron/a/s23.mp3",
+      "audioBytes": 207500,
+      "audioSha256": "4b9f744f11a3979b5ae5937568900e324a5e804bcdf6215d2d17f990deb0aa06",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 51.746
+      },
+      "declaredAudioDurationSeconds": 51.74,
+      "durationDeltaSeconds": 0.006,
+      "samplePeakDbfs": -1.69,
+      "peakSampleSeconds": 48.9971,
+      "wholeFileRmsDbfs": -18.56,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 117,
+        "longestRunSeconds": 1.52,
+        "longestRunStartEndSeconds": [
+          8.06,
+          9.58
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.4,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s24",
+      "audioPath": "games/math-film/taqaron/a/s24.mp3",
+      "audioBytes": 451820,
+      "audioSha256": "5f76333d57e0e42cfd86480f612c55bf4de00acf92c300eced5c48dcfedc8e15",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 112.844
+      },
+      "declaredAudioDurationSeconds": 112.84,
+      "durationDeltaSeconds": 0.004,
+      "samplePeakDbfs": -0.47,
+      "peakSampleSeconds": 97.4182,
+      "wholeFileRmsDbfs": -18.35,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 207,
+        "longestRunSeconds": 1.54,
+        "longestRunStartEndSeconds": [
+          14.36,
+          15.9
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.74,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "taqaron",
+      "scene": "s25",
+      "audioPath": "games/math-film/taqaron/a/s25.mp3",
+      "audioBytes": 169484,
+      "audioSha256": "44bc03d711f77cc1855bbb0d78d4f80f7ccccb8c07a70ff87c766ddbf8e63e8e",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 42.259
+      },
+      "declaredAudioDurationSeconds": 42.25,
+      "durationDeltaSeconds": 0.009,
+      "samplePeakDbfs": -1.41,
+      "peakSampleSeconds": 8.1572,
+      "wholeFileRmsDbfs": -17.92,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 90,
+        "longestRunSeconds": 0.64,
+        "longestRunStartEndSeconds": [
+          28.1,
+          28.74
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.44,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "makhlut66-preview",
+      "scene": "s00",
+      "audioPath": "games/math-film/makhlut66-preview/a/s00.mp3",
+      "audioBytes": 153164,
+      "audioSha256": "9b97898f480bb0922dbc42e0873719505c42864f94f9b95cce852a898eacc33d",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 38.18
+      },
+      "declaredAudioDurationSeconds": 38.18,
+      "durationDeltaSeconds": 0.0,
+      "samplePeakDbfs": -1.69,
+      "peakSampleSeconds": 18.8514,
+      "wholeFileRmsDbfs": -19.97,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 72,
+        "longestRunSeconds": 0.78,
+        "longestRunStartEndSeconds": [
+          0.0,
+          0.78
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.6,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "makhlut66-preview",
+      "scene": "s01",
+      "audioPath": "games/math-film/makhlut66-preview/a/s01.mp3",
+      "audioBytes": 643628,
+      "audioSha256": "488361b0d74a3f0e74469f4f00ea71757c4d5471e0dc658a10bee2cb78adc6cf",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 160.78
+      },
+      "declaredAudioDurationSeconds": 160.78,
+      "durationDeltaSeconds": 0.0,
+      "samplePeakDbfs": -1.0,
+      "peakSampleSeconds": 108.4703,
+      "wholeFileRmsDbfs": -20.26,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 346,
+        "longestRunSeconds": 1.92,
+        "longestRunStartEndSeconds": [
+          46.78,
+          48.7
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.86,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "makhlut66-preview",
+      "scene": "s02",
+      "audioPath": "games/math-film/makhlut66-preview/a/s02.mp3",
+      "audioBytes": 613868,
+      "audioSha256": "b248316702be39abbba3df3962c84ce3ddea85067549e8ec2319cf1ae5710d41",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 153.34
+      },
+      "declaredAudioDurationSeconds": 153.34,
+      "durationDeltaSeconds": 0.0,
+      "samplePeakDbfs": -1.28,
+      "peakSampleSeconds": 48.9254,
+      "wholeFileRmsDbfs": -19.97,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 335,
+        "longestRunSeconds": 1.94,
+        "longestRunStartEndSeconds": [
+          46.94,
+          48.88
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.72,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "makhlut66-preview",
+      "scene": "s03",
+      "audioPath": "games/math-film/makhlut66-preview/a/s03.mp3",
+      "audioBytes": 543116,
+      "audioSha256": "ac7308c7fb6e25c4f22b6880762743130848cbff806300e7991bcbdacc489216",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 135.66
+      },
+      "declaredAudioDurationSeconds": 135.66,
+      "durationDeltaSeconds": 0.0,
+      "samplePeakDbfs": -2.03,
+      "peakSampleSeconds": 101.6217,
+      "wholeFileRmsDbfs": -20.18,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 245,
+        "longestRunSeconds": 1.8,
+        "longestRunStartEndSeconds": [
+          42.26,
+          44.06
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 1.02,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "makhlut66-preview",
+      "scene": "s04",
+      "audioPath": "games/math-film/makhlut66-preview/a/s04.mp3",
+      "audioBytes": 498668,
+      "audioSha256": "788eb271cb8fc1758326193e566bf84eb98e36d3742e32e3ec5276c37f42e946",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 124.54
+      },
+      "declaredAudioDurationSeconds": 124.54,
+      "durationDeltaSeconds": 0.0,
+      "samplePeakDbfs": -1.51,
+      "peakSampleSeconds": 56.3229,
+      "wholeFileRmsDbfs": -20.13,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 255,
+        "longestRunSeconds": 1.86,
+        "longestRunStartEndSeconds": [
+          45.46,
+          47.32
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.84,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "makhlut66-preview",
+      "scene": "s05",
+      "audioPath": "games/math-film/makhlut66-preview/a/s05.mp3",
+      "audioBytes": 636524,
+      "audioSha256": "b2e9f848295410c00edb526fce52b85f6d572be9f008db75d1fdff2e4d68b22a",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 159.02
+      },
+      "declaredAudioDurationSeconds": 159.02,
+      "durationDeltaSeconds": 0.0,
+      "samplePeakDbfs": -1.27,
+      "peakSampleSeconds": 64.7412,
+      "wholeFileRmsDbfs": -20.46,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 355,
+        "longestRunSeconds": 1.96,
+        "longestRunStartEndSeconds": [
+          45.58,
+          47.54
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.82,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "makhlut66-preview",
+      "scene": "s06",
+      "audioPath": "games/math-film/makhlut66-preview/a/s06.mp3",
+      "audioBytes": 565964,
+      "audioSha256": "aae9f6967b875c9b0c53b3a2e7b870e74ca3567548fcab8a3aa394c16645fdfb",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 141.38
+      },
+      "declaredAudioDurationSeconds": 141.38,
+      "durationDeltaSeconds": 0.0,
+      "samplePeakDbfs": -2.11,
+      "peakSampleSeconds": 92.0991,
+      "wholeFileRmsDbfs": -20.06,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 264,
+        "longestRunSeconds": 1.68,
+        "longestRunStartEndSeconds": [
+          41.68,
+          43.36
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.94,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "makhlut66-preview",
+      "scene": "s07",
+      "audioPath": "games/math-film/makhlut66-preview/a/s07.mp3",
+      "audioBytes": 571148,
+      "audioSha256": "d28b8e2c56764b6bbbf728e2806a850aa524251373da379f9cbe663194dc7ffa",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 142.66
+      },
+      "declaredAudioDurationSeconds": 142.66,
+      "durationDeltaSeconds": 0.0,
+      "samplePeakDbfs": -1.36,
+      "peakSampleSeconds": 98.4127,
+      "wholeFileRmsDbfs": -19.99,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 267,
+        "longestRunSeconds": 1.88,
+        "longestRunStartEndSeconds": [
+          43.86,
+          45.74
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.74,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "makhlut66-preview",
+      "scene": "s08",
+      "audioPath": "games/math-film/makhlut66-preview/a/s08.mp3",
+      "audioBytes": 622796,
+      "audioSha256": "16a85af3c80d4b3598f07f4b06db62b298a2fb0a9357063b2493fa22ab0861d5",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 155.58
+      },
+      "declaredAudioDurationSeconds": 155.58,
+      "durationDeltaSeconds": 0.0,
+      "samplePeakDbfs": -0.87,
+      "peakSampleSeconds": 45.8425,
+      "wholeFileRmsDbfs": -20.63,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 285,
+        "longestRunSeconds": 2.18,
+        "longestRunStartEndSeconds": [
+          42.64,
+          44.82
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.68,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    },
+    {
+      "film": "makhlut66-preview",
+      "scene": "s09",
+      "audioPath": "games/math-film/makhlut66-preview/a/s09.mp3",
+      "audioBytes": 195404,
+      "audioSha256": "73e08be368f0ac9cb36a503d82a959e0987e7a3958599004ea0e419f713ed596",
+      "decodedPcm": {
+        "sampleRateHz": 24000,
+        "channels": 1,
+        "durationSeconds": 48.74
+      },
+      "declaredAudioDurationSeconds": 48.74,
+      "durationDeltaSeconds": 0.0,
+      "samplePeakDbfs": -1.4,
+      "peakSampleSeconds": 45.1786,
+      "wholeFileRmsDbfs": -19.89,
+      "samplesAtOrAbove0_999": 0,
+      "lowLevelSilence": {
+        "method": "20 ms PCM RMS frames at or below -45 dBFS",
+        "runCount": 98,
+        "longestRunSeconds": 0.76,
+        "longestRunStartEndSeconds": [
+          0.0,
+          0.76
+        ],
+        "maxOverlapWithDeclaredSpeechIntervalSeconds": 0.68,
+        "speechOverlapFlagsAtOrAboveThreshold": [],
+        "speechSilenceThresholdSeconds": 2.0
+      }
+    }
+  ]
+}

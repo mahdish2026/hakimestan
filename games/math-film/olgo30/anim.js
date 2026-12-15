@@ -86,7 +86,7 @@ MATHFILM.anims(function(K){
    pop(tableTitle,380,140,toTable);pop(tableNote,380,430,toTable);
    pop(methodTitle,380,135,P(2,K.when(cx,2,'فاطمه از شش شروع'),.7));
    groups.forEach(function(o,i){var p=P(2,K.when(cx,2,methodNeedles[i]),.65);pop(o.six,75+i*100,210,p);pop(o.total,75+i*100,315,p);if(o.arrow)o.arrow.set(p);var collect=P(2,K.when(cx,2,'سعیده هفت خانه'),1.2);o.fly.set(collect,75+i*100,210,380,435,70);});
-   pop(methodOther,380,385,P(2,K.when(cx,2,'سعیده هفت خانه'),.7));pop(multiply,380,455,P(2,K.when(cx,2,'هفت ضربدر شش'),.8));pop(both,380,515,P(2,K.when(cx,2,'هر دو روش یک جواب'),.8));
+   pop(methodOther,380,375,P(2,K.when(cx,2,'سعیده هفت خانه'),.7));pop(multiply,380,435,P(2,K.when(cx,2,'هفت ضربدر شش'),.8));pop(both,380,490,P(2,K.when(cx,2,'هر دو روش یک جواب'),.8));
   };
  }
 

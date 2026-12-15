@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');let d;
+vm.runInNewContext(fs.readFileSync('games/riazi5/d90/data.js','utf8'),{OLOOM:{data:x=>d=x}});
+const s=d.scenes.find(x=>x.id==='s11'),t=d.timeline.scenes.find(x=>x.id==='s11');
+assert.ok(s.text[2].includes('ضریب چهار سوم'));assert.ok(!s.text.join(' ').includes('نود با ضرب در یک عدد درست'));
+assert.equal(90*4/3,120);assert.equal(1200/3*4,1600);
+assert.equal(t.cues.length,4);assert.equal(t.ends.length,4);assert.ok(t.ends.every((n,i)=>n>t.cues[i]));assert.ok(t.cues.every((n,i)=>!i||n>t.ends[i-1]));
+assert.equal(t.pauses.length,1);assert.ok(t.pauses[0].s>t.ends[1]&&t.pauses[0].e<t.cues[2]);assert.ok(Math.abs(t.adur+d.timeline.lead-t.ends[3])<.1);
+assert.ok(fs.statSync('games/riazi5/d90/a/s11.mp3').size>10000);
+for(let i=0;i<4;i++)assert.ok(fs.statSync(`tools/riazi5/audio-corrections/p90-s11-${i}.mp3`).size>1000);
+console.log('PASS: p92 airplane correct ratio, source audio and pause/timing (not human AV review)');

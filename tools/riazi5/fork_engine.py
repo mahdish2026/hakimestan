@@ -69,6 +69,25 @@ X=[
 for a,b in X:
     assert s.count(a)>=1, a[:80]
     s=s.replace(a,b)
+# Film-only mode for the three chapter-3 pages. Keep legacy progress and data,
+# but do not initialize game/quiz/certificate UI or fetch teacher questions.
+film_edits = [
+    ("  var D = null, LS = null;", "  var D = null, LS = null, FILM_ONLY = false;"),
+    ("    var gs = LS.games || [], gsum = 0;", "    if (FILM_ONLY) return Math.round(100 * seen / ns);\n    var gs = LS.games || [], gsum = 0;"),
+    ("    cfg = cfg || {};\n    if (!D || !LS)", "    cfg = cfg || {}; FILM_ONLY = !!cfg.filmOnly;\n    if (!D || !LS)"),
+    ("    if (BOOK) initBook(); else { initPlayer(); if (D.book) initBook(); }", "    if (BOOK) initBook(); else { initPlayer(); if (!FILM_ONLY && D.book) initBook(); }"),
+    ("    initGames();\n    initSong();\n    initAnswers();\n    loadTeacherQs();\n    initQuiz();", "    if (!FILM_ONLY) { initGames(); initSong(); initAnswers(); loadTeacherQs(); initQuiz(); }"),
+    ("    if (STEPS) { stHash(); G.addEventListener('hashchange', stHash); }", "    if (!FILM_ONLY && STEPS) { stHash(); G.addEventListener('hashchange', stHash); }"),
+    ("name: kidName(), intro: BOOK ?", "name: kidName(), intro: FILM_ONLY ? 'سلام! فیلم را ببین و سر هر پرسش کمی فکر کن. بازی و آزمون در ایستگاه پایان فصل منتظر تو هستند.' : BOOK ?"),
+    ("    var tabs = '<nav class=\"ol-tabs\"", "    if (FILM_ONLY) TABS = [{ id: 'lesson', label: '🎬 فیلم درس' }];\n    var tabs = '<nav class=\"ol-tabs\""),
+    ("      '<div class=\"ol-banner\" style=\"margin:12px 0 0\"><span>📽 فیلم درس را قبلاً دیده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b> و گواهی‌نامه‌ات را بگیر.</span><button type=\"button\" class=\"ol-btn yel\" data-go=\"quiz\">برو به آزمون ←</button></div>' +\n      labBanner() +", "      (FILM_ONLY ? '<div class=\"ol-banner\"><span>پس از مرور فصل، بازی و آزمون جامع را در ایستگاه پایان فصل انجام بده.</span><a class=\"ol-btn yel\" href=\"math-ch3-end.html\">ایستگاه پایان فصل ۳ ←</a></div>' : '<div class=\"ol-banner\" style=\"margin:12px 0 0\"><span>📽 فیلم درس را قبلاً دیده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b> و گواهی‌نامه‌ات را بگیر.</span><button type=\"button\" class=\"ol-btn yel\" data-go=\"quiz\">برو به آزمون ←</button></div>' + labBanner()) +"),
+    ("    var n = D.scenes.filter(function (s) { return rec.seen[s.id]; }).length;\n    if (n === NSC)", "    var n = D.scenes.filter(function (s) { return rec.seen[s.id]; }).length;\n    if (FILM_ONLY && n === NSC) { rec.filmDone = true; persist(); }\n    if (n === NSC)")
+]
+for a,b in film_edits:
+    assert s.count(a) == 1, a[:100]
+    s = s.replace(a,b,1)
+
+s = s.replace('صدای بازی:', 'صدای بازخورد:')
 open('games/riazi5/engine.js','w').write(s)
 
 # ── engine.css: همان پوستهٔ مدرسهٔ علوم + افزوده‌های ریاضی ──

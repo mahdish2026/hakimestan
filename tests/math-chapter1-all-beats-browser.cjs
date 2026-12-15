@@ -1,5 +1,5 @@
 /* Check visible SVG text stays within the animation board at each spoken-beat
- * midpoint. This is a geometry smoke test, not a visual/AV content review. */
+ * at quarter intervals and near its end. This is a geometry smoke test, not an AV review. */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const ids=['yadavari','miliard','morakab','morakab27','morakab28','morakab29','olgo30','olgo32','olgo34','morur135','morur137'];
@@ -16,14 +16,16 @@ const ids=['yadavari','miliard','morakab','morakab27','morakab28','morakab29','o
     await page.click('#olCvPlay');await page.evaluate(()=>document.fonts.ready);const lookup=await page.evaluate(()=>MATHFILM._debug.scenes.map(s=>s.id));
     for(const tl of data.timeline){const index=lookup.indexOf(tl.id);assert.ok(index>0,`${id}/${tl.id}: scene missing`);
      for(let k=0;k<tl.cues.length;k++){
-      const time=(tl.cues[k]+tl.ends[k])/2;await page.evaluate((i,t)=>MATHFILM._debug.at(i,t),index,time);
+      for(const time of [.25,.5,.75].map(f=>tl.cues[k]+f*(tl.ends[k]-tl.cues[k])).concat(Math.max(tl.cues[k],tl.ends[k]-.2))) {
+      await page.evaluate((i,t)=>MATHFILM._debug.at(i,t),index,time);
       const result=await page.evaluate(()=>{const root=document.querySelector('.mf-an');if(!root)return {outside:[],invalid:[]};const r=root.getBoundingClientRect(),outside=[];for(const e of root.querySelectorAll('text')){let visible=true;for(let n=e;n&&n instanceof SVGElement;n=n.parentElement){const st=getComputedStyle(n);if(Number(st.opacity)<.2||st.display==='none'||st.visibility==='hidden'){visible=false;break;}}if(!visible||!e.textContent.trim())continue;const b=e.getBoundingClientRect();if(b.width>2&&b.height>2&&(b.left<r.left-4||b.right>r.right+4||b.top<r.top-4||b.bottom>r.bottom+4))outside.push(e.textContent.trim());}const invalid=[];for(const e of root.querySelectorAll('*'))for(const a of e.attributes)if(/(?:NaN|Infinity)/.test(a.value))invalid.push(`${a.name}=${a.value}`);return {outside,invalid};});
-      assert.deepEqual(result.outside,[],`${id}/${tl.id} beat ${k+1}: text outside board`);assert.deepEqual(result.invalid,[],`${id}/${tl.id} beat ${k+1}: invalid SVG`);beats++;
+      assert.deepEqual(result.outside,[],`${id}/${tl.id} beat ${k+1}: text outside board`);assert.deepEqual(result.invalid,[],`${id}/${tl.id} beat ${k+1}: invalid SVG`);
+      } beats++;
      }
     }
     assert.deepEqual(errors,[],`${id}: page errors`);
    }finally{await context.close();}
   }
-  assert.equal(beats,247);console.log(`PASS: ${beats} spoken-beat midpoints in ${ids.length} films: SVG text bounds/finite attributes (not human AV review)`);
+  assert.equal(beats,247);console.log(`PASS: ${beats} spoken beats checked at quarter intervals and end in ${ids.length} films: SVG text bounds/finite attributes (not human AV review)`);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

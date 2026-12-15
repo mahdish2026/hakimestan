@@ -14,7 +14,7 @@
   var NS = 'http://www.w3.org/2000/svg';
   var W = 1280, H = 720;
   var KEY = 'hakim.riazi5.v1';
-  var D = null, LS = null;
+  var D = null, LS = null, FILM_ONLY = false;
   var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
   var eo = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
   var eio = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -214,6 +214,7 @@
   var store = null, rec = null;
   function pct() {
     var ns = D.scenes.length, seen = D.scenes.filter(function (s) { return rec.seen[s.id]; }).length;
+    if (FILM_ONLY) return Math.round(100 * seen / ns);
     var gs = LS.games || [], gsum = 0;
     gs.forEach(function (g) { gsum += Math.min(3, rec.games[g.id] || 0) / 3; });
     var q = rec.quiz ? rec.quiz.best / rec.quiz.tot : 0;
@@ -265,7 +266,7 @@
 
   /* ═════════════════════════ اجرا ═════════════════════════ */
   function start(cfg) {
-    cfg = cfg || {};
+    cfg = cfg || {}; FILM_ONLY = !!cfg.filmOnly;
     if (!D || !LS) { console.error('OLOOM: data.js or lesson.js missing'); return; }
     D.nn = (D.n < 10 ? '0' : '') + D.n; GAME_ID = cfg.gameId || ('riazi5-p' + D.nn); if (cfg.base) BASE = cfg.base;
     store = loadAll(); store.lessons = store.lessons || {};
@@ -274,15 +275,11 @@
     BOOK = !D.timeline;
     stIndex();
     buildShell();
-    if (BOOK) initBook(); else { initPlayer(); if (D.book) initBook(); }
-    initGames();
-    initSong();
-    initAnswers();
-    loadTeacherQs();
-    initQuiz();
+    if (BOOK) initBook(); else { initPlayer(); if (!FILM_ONLY && D.book) initBook(); }
+    if (!FILM_ONLY) { initGames(); initSong(); initAnswers(); loadTeacherQs(); initQuiz(); }
     initTop();
-    if (STEPS) { stHash(); G.addEventListener('hashchange', stHash); }
-    try { HC() && HC().mount({ gameId: GAME_ID, name: kidName(), intro: BOOK ? 'سلام! من حکیمم. درس را صفحه به صفحه، مثل کتاب، بخوان و سر هر پرسش اول خودت فکر کن. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' : 'سلام! من حکیمم. اول فیلم درس را ببین؛ سر هر پرسش صبر می‌کنم تا فکر کنی. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' }); } catch (e) {}
+    if (!FILM_ONLY && STEPS) { stHash(); G.addEventListener('hashchange', stHash); }
+    try { HC() && HC().mount({ gameId: GAME_ID, name: kidName(), intro: FILM_ONLY ? 'سلام! فیلم را ببین و سر هر پرسش کمی فکر کن. بازی و آزمون در ایستگاه پایان فصل منتظر تو هستند.' : BOOK ? 'سلام! من حکیمم. درس را صفحه به صفحه، مثل کتاب، بخوان و سر هر پرسش اول خودت فکر کن. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' : 'سلام! من حکیمم. اول فیلم درس را ببین؛ سر هر پرسش صبر می‌کنم تا فکر کنی. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' }); } catch (e) {}
     persist();
   }
 
@@ -292,6 +289,7 @@
     var games = LS.games || [];
     TABS = [{ id: 'lesson', label: BOOK ? '📖 درس صفحه به صفحه' : '🎬 فیلم درس' }].concat(!BOOK && D.book ? [{ id: 'book', label: '📖 صفحه‌های کتاب' }] : []).concat(games.map(function (g) { return { id: 'g-' + g.id, label: g.tab, game: g }; }),
       LS.song ? [{ id: 'song', label: '🎵 آهنگ درس' }] : [], [{ id: 'ans', label: '✍ پاسخ‌ها' }, { id: 'quiz', label: '🏆 آزمون پایانی', cls: 'qt' }, { id: 'cert', label: '📜 گواهی‌نامه', hidden: true }]);
+    if (FILM_ONLY) TABS = [{ id: 'lesson', label: '🎬 فیلم درس' }];
     var tabs = '<nav class="ol-tabs" role="tablist" aria-label="بخش‌های درس">' + TABS.filter(function (t) { return !t.hidden; }).map(function (t, i) {
       return '<button type="button" role="tab" id="tab-' + t.id + '" aria-controls="p-' + t.id + '" aria-selected="' + (i === 0) + '" data-p="' + t.id + '"' + (t.cls ? ' class="' + t.cls + '"' : '') + '>' + FA(i + 1) + '. ' + t.label + (t.game ? ' <span class="st" aria-hidden="true"></span>' : '') + '</button>';
     }).join('') + '</nav>';
@@ -342,8 +340,7 @@
       '<span class="ol-time" id="olTime"></span></div>' +
       '<div class="ol-wait" id="olWait" role="status"><span>⏸ وقت فکر کردن! <b id="olWaitQ"></b> جوابت را بگو، بعد ادامه بده.</span><button type="button" class="ol-btn green" id="olGo">ادامه ←</button></div>' +
       '<div class="ol-sw" style="margin-top:8px"><button type="button" id="olStop" aria-pressed="true">⏸ سر هر پرسش صبر کن</button><button type="button" id="olSubBtn" aria-pressed="true">💬 زیرنویس</button><button type="button" id="olRate" aria-pressed="false"></button><button type="button" id="olFull" aria-pressed="false">⛶ تمام‌صفحه (برای ضبط فیلم)</button></div>' +
-      '<div class="ol-banner" style="margin:12px 0 0"><span>📽 فیلم درس را قبلاً دیده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b> و گواهی‌نامه‌ات را بگیر.</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>' +
-      labBanner() + '<div class="ol-scenes" id="olScenes"></div>';
+      (FILM_ONLY ? '<div class="ol-banner"><span>پس از مرور فصل، بازی و آزمون جامع را در ایستگاه پایان فصل انجام بده.</span><a class="ol-btn yel" href="math-ch3-end.html">ایستگاه پایان فصل ۳ ←</a></div>' : '<div class="ol-banner" style="margin:12px 0 0"><span>📽 فیلم درس را قبلاً دیده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b> و گواهی‌نامه‌ات را بگیر.</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>' + labBanner()) + '<div class="ol-scenes" id="olScenes"></div>';
     TL = D.timeline; NSC = D.scenes.length;
     var t0 = 0; TL.scenes.forEach(function (s) { s.start = t0; t0 += s.dur; });
     stageInit($('#olStage'));
@@ -473,6 +470,7 @@
     var id = D.scenes[i].id; if (rec.seen[id]) return;
     rec.seen[id] = 1; persist();
     var n = D.scenes.filter(function (s) { return rec.seen[s.id]; }).length;
+    if (FILM_ONLY && n === NSC) { rec.filmDone = true; persist(); }
     if (n === NSC) {
       reportStage({ stage: (BOOK ? 'خواندن درس: ' : 'فیلم درس: ') + D.title, stageId: BOOK ? 'book' : 'film', solved: n, total: NSC, stars: 3, durationSec: BOOK ? (Date.now() - bookT0) / 1000 : total() });
       try { HC() && HC().stageDone(BOOK ? 'خواندن همهٔ صفحه‌های درس' : 'فیلم درس', true); } catch (e) {}
@@ -1564,7 +1562,7 @@
   function initTop() {
     var cb = $('#certNavBtn'); if (cb) cb.onclick = function () { openTab('cert'); };
     var sb = $('#soundBtn');
-    var paint = function () { sb.innerHTML = '<span class="ic" aria-hidden="true">' + (sfxOn ? '🔊' : '🔇') + '</span><span class="tx">صدای بازی: ' + (sfxOn ? 'روشن' : 'خاموش') + '</span>'; sb.setAttribute('aria-label', 'صدای بازی: ' + (sfxOn ? 'روشن' : 'خاموش')); sb.setAttribute('aria-pressed', String(sfxOn)); };
+    var paint = function () { sb.innerHTML = '<span class="ic" aria-hidden="true">' + (sfxOn ? '🔊' : '🔇') + '</span><span class="tx">صدای بازخورد: ' + (sfxOn ? 'روشن' : 'خاموش') + '</span>'; sb.setAttribute('aria-label', 'صدای بازخورد: ' + (sfxOn ? 'روشن' : 'خاموش')); sb.setAttribute('aria-pressed', String(sfxOn)); };
     /* دکمهٔ پوسته (روشن ← کاغذی ← شب) */
     var nav = $('.top-nav'), hbtn = $('#helpBtn');
     if (nav && !$('#themeBtn')) {

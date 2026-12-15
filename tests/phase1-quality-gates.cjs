@@ -133,7 +133,11 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   const farsiFilms = htmlFiles.filter((f) => /^games\/farsi-film-[a-z0-9-]+\.html$/.test(f)).length;
   // فیلم‌های حل تمرین مطالعات در سایت (games/motaleat-film-*.html)
   const motaleatFilms = htmlFiles.filter((f) => /^games\/motaleat-film-[a-z0-9-]+\.html$/.test(f)).length;
-  assert.equal(htmlFiles.length, 61 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms, 'expected 60 tracked HTML files + oloom.html + science lessons (incl. panels/codes.html, privacy.html, motaleat.html, farsi.html, mahalle-hamdeli.html, shahr-ghesseha.html and the four tiny lab2d-apps redirect pages)');
+  const chapterEndStations = htmlFiles.filter((f) => /^games\/math-ch[1-7]-end\.html$/.test(f)).length;
+  const unlistedMathPreviews = htmlFiles.filter((f) => /^tools\/math-film\/(?:chapter[23]|reading-pages)\/.+\/index\.html$/.test(f)).length;
+  assert.equal(chapterEndStations, 7, 'one end-of-chapter station per mathematics chapter');
+  assert.equal(unlistedMathPreviews, 13, 'all chapter-two, chapter-three and reading-page previews remain unlisted');
+  assert.equal(htmlFiles.length, 61 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms + chapterEndStations + unlistedMathPreviews, 'expected the existing pages, seven chapter-end stations and thirteen unlisted math previews');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;
