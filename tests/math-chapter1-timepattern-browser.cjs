@@ -36,6 +36,24 @@ const assert = require('node:assert/strict');
         return true;
       }),value);
     }
+    // At this instant the final 30-minute marker is flying; it must not
+    // overlap a second copy of its static arrow label.
+    await page.evaluate(i=>MATHFILM._debug.at(i,20.3),index);
+    const collisions = await page.evaluate(()=>{
+      const visible=[];
+      for(const e of document.querySelectorAll('.mf-an text')){
+        if(e.textContent.trim()!=='۳۰ دقیقه')continue;
+        let opacity=1;
+        for(let n=e;n && n instanceof SVGElement;n=n.parentElement){const s=getComputedStyle(n);opacity*=Number(s.opacity);if(s.display==='none'||s.visibility==='hidden')opacity=0;}
+        if(opacity<.5)continue;
+        const r=e.getBoundingClientRect();visible.push({l:r.left,r:r.right,t:r.top,b:r.bottom});
+      }
+      for(let i=0;i<visible.length;i++)for(let j=i+1;j<visible.length;j++){
+        const a=visible[i],b=visible[j];if(Math.min(a.r,b.r)>Math.max(a.l,b.l)+1 && Math.min(a.b,b.b)>Math.max(a.t,b.t)+1)return true;
+      }
+      return false;
+    });
+    assert.equal(collisions,false,'flying and static time labels must not overlap');
     assert.equal(await visibleAt(86.5,'۱:۲۱:۲۰'),true);
     assert.equal(await visibleAt(86.5,'۱:۲۱:۳۰'),false);
     assert.equal(await visibleAt(90.5,'۱:۲۱:۳۰'),true);

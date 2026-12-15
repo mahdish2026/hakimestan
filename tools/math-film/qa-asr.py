@@ -3,7 +3,8 @@
 
 Requires vosk, imageio-ffmpeg and a Persian Vosk model. Example:
   python tools/math-film/qa-asr.py --model /path/to/model --output .cache/chapter1-asr.json
-The model is external and is not distributed with the project.
+Use `--film taqaron` to audit chapter four without adding it to the default chapter-one sweep.
+The model is external and is not distributed with the project; ASR is not human review.
 """
 import argparse
 import difflib
@@ -18,6 +19,7 @@ import imageio_ffmpeg
 
 ROOT = Path(__file__).resolve().parents[2]
 IDS = ['morakab', 'morakab27', 'morakab28', 'morakab29', 'olgo30', 'olgo32', 'olgo34', 'morur135', 'morur137']
+OPTIONAL_IDS = ['taqaron']  # Run explicitly with --film; keep the default chapter-one sweep unchanged.
 
 def tokens(text):
     """Normalized tokens and character positions in the original sentence."""
@@ -54,15 +56,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--model', required=True)
     ap.add_argument('--output', required=True)
-    ap.add_argument('--film', choices=IDS + ['yadavari', 'miliard'], help='limit the audit to one film')
+    ap.add_argument('--film', choices=IDS + OPTIONAL_IDS + ['yadavari', 'miliard'], help='limit the audit to one film')
     ap.add_argument('--scene', help='limit the audit to one scene ID')
     args = ap.parse_args()
     SetLogLevel(-1)
     model = Model(args.model)
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     reports = []
-    for film in IDS + ['yadavari', 'miliard']:
-        if not args.film and film == 'miliard':
+    for film in IDS + OPTIONAL_IDS + ['yadavari', 'miliard']:
+        if not args.film and film in OPTIONAL_IDS + ['miliard']:
             continue
         if args.film and film != args.film:
             continue

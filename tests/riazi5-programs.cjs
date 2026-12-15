@@ -47,7 +47,7 @@ for (const n of PROGRAMS) {
   }
   assert.equal(scripts.filter((s) => /hakim-visit/.test(s)).length, 1, page + ': exactly one visit tracker');
   assert.ok(scripts.indexOf('../hakim-core.js') === 0, page + ': Hakim Core first');
-  assert.match(html, new RegExp(`OLOOM\\.start\\(\\{ gameId: 'riazi5-p${n}' \\}\\)`), page + ': gameId');
+  assert.match(html, new RegExp(`OLOOM\\.start\\(\\{ gameId: 'riazi5-p${n}', filmOnly: true \\}\\)`), page + ': gameId');
   assert.ok(doc.querySelector('a[href="../math-learning.html"]'), page + ': back link to the math school');
   assert.ok(doc.querySelector('a[href="../index.html"]'), page + ': lobby link');
   assert.match(doc.querySelector('.site-footer').textContent, /آموزگار: مهدی شریفیان/);
@@ -92,12 +92,12 @@ for (const n of PROGRAMS) {
     assert.ok(judges.includes(`href="${page}"`), 'judges.html introduces ' + id);
     assert.ok(readme.includes(`riazi5-p${n}.html`), 'README documents ' + page);
   }
-  // پنل معلم: آموزگار برای آزمون هر برنامه هم سؤال می‌گذارد
-  assert.match(teacher, /\/\^\(oloom5-d\|riazi5-p\)\\d\\d\$\//, 'teacher questions can target the math programs');
+  // این سه صفحه اکنون فقط فیلم هستند و آزمون جداگانه ندارند.
+  assert.ok(teacher.includes("!/^riazi5-p(?:86|88|90)$/.test(String(g.id))"), 'film-only pages are excluded from teacher question authoring');
   // ده بازی مدرسهٔ ریاضی همان ده تا می‌ماند
   assert.match(masir, /g\.cat === 'ریاضی پنجم' && !g\.film && !g\.program && g\.active/);
   assert.match(agents, /riazi5-p/, 'AGENTS.md documents the math programs');
   assert.ok(!exists('incoming'), 'uploaded raw files are not left on the site');
 }
 
-console.log('riazi5-programs: 3 math programs (pp. 86–92) with film, games, answers and quiz; engine fork and site wiring OK');
+console.log('riazi5-programs: 3 film-only chapter-three pages; engine fork, source assets and site wiring OK');

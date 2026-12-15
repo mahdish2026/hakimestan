@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.360';
+const VERSION = 'hakim-v1.5.382';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -192,6 +192,24 @@ const PREFETCH_PAGES = [
   './games/khat5-qalam/trip.js',
   './games/khat5-qalam/qalam-nastaliq.woff2',
   './games/khat5-qalam/OFL.txt',
+  './games/math-chapter/engine.css',
+  './games/math-chapter/tazhib.js',
+  './games/math-chapter/img/tazhib-frame.jpg',
+  './games/math-chapter/engine.js',
+  './games/math-chapter/ch1.js',
+  './games/math-ch1-end.html',
+  './games/math-chapter/ch2.js',
+  './games/math-ch2-end.html',
+  './games/math-chapter/ch3.js',
+  './games/math-ch3-end.html',
+  './games/math-chapter/ch4.js',
+  './games/math-ch4-end.html',
+  './games/math-chapter/ch5.js',
+  './games/math-ch5-end.html',
+  './games/math-chapter/ch6.js',
+  './games/math-ch6-end.html',
+  './games/math-chapter/ch7.js',
+  './games/math-ch7-end.html',
   './games/riazi5/engine.css',
   './games/riazi5/engine.js',
   './games/riazi5-p86.html',

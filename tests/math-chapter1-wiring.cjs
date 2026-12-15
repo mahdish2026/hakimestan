@@ -17,7 +17,11 @@ for (const id of ids) {
   for(const text of [family,masir]) assert.ok(text.includes(`id: '${gid}'`) && text.includes(`film: '${id}'`),`${id}: catalogue`);
   assert.ok(masir.includes(`href: '${page}' }`),`${id}: calendar`);
   assert.ok(learning.includes(`<a href="${page}" class="film-card" data-film="${id}" data-total="${data.scenes.filter(s=>!s.card).length}"`),`${id}: school shelf and count`);
+  const card = learning.match(new RegExp(`<a href="${page.replace(/\./g, '\\.')}" class="film-card"[\\s\\S]*?<\\/a>`));
+  assert.ok(card && !card[0].includes('پیش‌نویس') && !card[0].includes('data-kind="draft"'), `${id}: visible as a film`);
+  assert.ok(!data.summary.includes('پیش‌نویس') && !data.summary.includes('ادامهٔ این درس و فصل هنوز آماده نشده'), `${id}: accurate film description`);
   assert.ok(judges.includes(`<a href="${page}">`) && readme.includes(`| \`${gid}.html\` |`),`${id}: judges and README`);
   assert.ok(!videos.includes(page),`${id}: not in videos`);
 }
-console.log('PASS: 9 chapter-one drafts wired for preview; not an AV review or publication approval');
+assert.ok(learning.includes('بازبینی شنیداری کامل آن‌ها هنوز انجام نشده است'), 'school shelf discloses the remaining listening review');
+console.log('PASS: 9 chapter-one films wired with an honest listening-review disclosure');

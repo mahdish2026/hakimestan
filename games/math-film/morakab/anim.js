@@ -93,7 +93,13 @@ MATHFILM.anims(function (K) {
       var boxes=values.map(function(v,i){return K.chip(sv,layer,v,{size:n===4?24:18,ltr:true,bg:'#fff',fill:C.ink,stroke:'#91a7ff'});});
       var arrows=values.slice(1).map(function(v,i){return K.flow(sv,layer,{x1:x0+gap*i+34,y1:y-24,x2:x0+gap*(i+1)-34,y2:y-24,bend:-.38,col:'#1971c2',label:step,ls:13});});
       var fly=arrows.map(function(){return K.fly(sv,layer,step,{size:13,bg:'#fff3bf'});});
-      return function(progress){boxes.forEach(function(b,i){pop(b,x0+gap*i,y,progress[i]);if(i){arrows[i-1].set(progress[i]);fly[i-1].set(progress[i],x0+gap*(i-1)+34,y-24,x0+gap*i-34,y-24,22);}});};
+      return function(progress){boxes.forEach(function(b,i){pop(b,x0+gap*i,y,progress[i]);if(i){
+        var value=progress[i], arrow=arrows[i-1];
+        arrow.set(value);
+        // برچسب ثابت و برچسب در حال پرواز یک متن دارند؛ هم‌زمان روی هم نیفتند.
+        if(arrow.label && value>0 && value<1) op(arrow.label,0);
+        fly[i-1].set(value,x0+gap*(i-1)+34,y-24,x0+gap*i-34,y-24,22);
+      }});};
     }
     var minute=sequence(layer0,['۱:۳۰','۲:۰۰','۲:۳۰','۳:۰۰'],245,'۳۰ دقیقه');
     var sec=sequence(layer1,['۰:۴۰','۰:۵۰','۱:۰۰','۱:۱۰','۱:۲۰','۱:۳۰','۱:۴۰'],205,'۱۰ ثانیه');

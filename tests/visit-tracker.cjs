@@ -29,9 +29,20 @@ const filterOpts = new Set([...teacher.match(/<select id="fGame">([\s\S]*?)<\/se
 
 function sources(rel) {
   let src = read(rel);
+  const loaded = new Set();
+  const append = (r) => {
+    if (!r.endsWith('.js') || loaded.has(r) || !fs.existsSync(path.join(root, r))) return;
+    loaded.add(r);
+    src += '\n' + read(r);
+  };
   const dir = rel.replace(/\.html$/, '');
-  const walk = (d) => { for (const e of fs.readdirSync(path.join(root, d), { withFileTypes: true })) { const r = d + '/' + e.name; if (e.isDirectory()) walk(r); else if (r.endsWith('.js')) src += '\n' + read(r); } };
+  const walk = (d) => { for (const e of fs.readdirSync(path.join(root, d), { withFileTypes: true })) { const r = d + '/' + e.name; if (e.isDirectory()) walk(r); else append(r); } };
   if (fs.existsSync(path.join(root, dir))) walk(dir);
+  for (const [, raw] of read(rel).matchAll(/<script\b[^>]*\bsrc=["']([^"']+\.js)(?:[?#][^"']*)?["']/gi)) {
+    if (/^(?:[a-z]+:)?\/\//i.test(raw)) continue;
+    const r = path.posix.normalize(raw.startsWith('/') ? raw.slice(1) : path.posix.join(path.posix.dirname(rel), raw));
+    if (!r.startsWith('../')) append(r);
+  }
   return src;
 }
 
@@ -40,8 +51,15 @@ for (const rel of files) {
   const src = sources(rel);
   const tracked = html.includes('../js/hakim-visit.js') || /action:\s*'logVisit'/.test(src);
   assert.ok(tracked, `${rel}: no site visit tracker (load ../js/hakim-visit.js)`);
-  const reports = /HakimCompanion|HC\(\)\?\.report|Hakim\.saveAnswer|\.saveAnswer\(|enqueue\('answer'/.test(src) && /reportStage|saveSession|enqueue\('session'/.test(src);
-  assert.ok(reports, `${rel}: results (answer + session) are not reported to the teacher panel`);
+  const filmOnly = /\bfilmOnly:\s*true\b/.test(html);
+  const reportsSession = /reportStage|saveSession|enqueue\('session'/.test(src);
+  if (filmOnly) {
+    const engine = read('games/riazi5/engine.js');
+    assert.ok(engine.includes('if (FILM_ONLY && n === NSC)') && engine.includes('reportStage({ stage: (BOOK ?'), `${rel}: completed film view is not reported to the teacher panel`);
+  } else {
+    const reportsAnswer = /HakimCompanion|HC\(\)\?\.report|Hakim\.saveAnswer|\.saveAnswer\(|enqueue\('answer'/.test(src);
+    assert.ok(reportsAnswer && reportsSession, `${rel}: results (answer + session) are not reported to the teacher panel`);
+  }
   const ids = [...new Set([...src.matchAll(/(?:game_?[iI]d|GAME_ID|GAME|gameId)\s*[:=]\s*['"]([a-z0-9_-]+)['"]/g)].map((m) => m[1]))];
   assert.ok(ids.length, `${rel}: no game id found`);
   for (const id of ids) {

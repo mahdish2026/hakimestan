@@ -446,7 +446,7 @@
     try { HC() && HC().mount({ gameId: GAME_ID, intro: 'سلام! من حکیمم. هر جا فیلم ایستاد، اول خودت فکر کن و جوابت را در دفترت بنویس؛ بعد «ادامه» را بزن.' }); } catch (e) {}
 
     var main = $('#main');
-    main.innerHTML = '<section class="ol-pane on" id="p-lesson" aria-label="فیلم حل تمرین">' + (['yadavari','miliard','morakab','morakab27','morakab28','morakab29','olgo30','olgo32','olgo34','morur135','morur137'].indexOf(D.id) !== -1 ? '<div class="ol-sw"><button type="button" id="mfBoardFocus" aria-pressed="false" disabled>🔍 بزرگ‌نمایی تابلو</button></div>' : '') + '<div id="olHolder"><div id="olStage" aria-hidden="true"></div>' +
+    main.innerHTML = '<section class="ol-pane on" id="p-lesson" aria-label="فیلم حل تمرین">' + ((['yadavari','miliard','morakab','morakab27','morakab28','morakab29','olgo30','olgo32','olgo34','morur135','morur137'].indexOf(D.id) !== -1 || /-preview$/.test(D.id)) ? '<div class="ol-sw"><button type="button" id="mfBoardFocus" aria-pressed="false" disabled>🔍 بزرگ‌نمایی تابلو</button></div>' : '') + '<div id="olHolder"><div id="olStage" aria-hidden="true"></div>' +
       '<div class="ol-cover" id="olCover"><span class="cv-n">' + esc(COURSE) + '</span><span class="cv-t">' + esc(TITLE) + '</span>' +
       '<button type="button" class="cv-play" id="olCvPlay" aria-label="پخش فیلم حل تمرین">▶</button><span class="cv-p" id="olCvSub"></span><div class="cv-res" id="olCvRes" hidden></div></div>' +
       '<div class="ol-note" id="olNote" role="status"></div>' +
@@ -710,6 +710,12 @@
       var mm = function (x) { return fa(Math.floor(x / 60) + ':' + ('0' + Math.floor(x % 60)).slice(-2)); };
       $('#olTime').textContent = mm(g) + ' / ' + mm(TOTAL);
       var kk = sc.bism ? 0 : curK(t, tl), sub = kk > 0 ? fa(sentence(sc, kk - 1)) : '';
+      // Optional short subtitle cues are independent of the animation beat clock.
+      // Existing films without these cues retain their original sentence display.
+      if (!sc.bism && tl.subtitles && tl.subtitles.length) {
+        sub = '';
+        for (var si = 0; si < tl.subtitles.length && tl.subtitles[si].t <= t + .02; si++) sub = fa(tl.subtitles[si].s);
+      }
       if (sub !== lastSub) { $('#olSub').textContent = sub || '…'; lastSub = sub; }
       var lkey = cur + ':' + Object.keys(rec.seen).length;
       if (lkey !== lastList) {

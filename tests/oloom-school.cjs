@@ -222,7 +222,9 @@ for (const n of built) {
   const gs = read('server/secure-answers/Code.gs');
   assert.ok(gs.includes("if (u.role !== 'teacher')") && gs.includes("error: 'attempt'") && gs.includes('LockService') && gs.includes("function makeCodes()"), 'secure server: teacher-only key, attempt first, rate limit, code maker');
   assert.ok(!/\b(correct|answer)\s*:\s*'[^']{12,}'/.test(gs), 'server code holds no answers (they live only in the private sheet)');
-  assert.ok(read('panels/teacher.html').includes("Object.keys(GAME_NAMES).filter(id=>/^(oloom5-d|riazi5-p)\\d\\d$/.test(id)&&!have.has(id))"), 'panel lists every oloom lesson for questions');
+  const teacherPanel = read('panels/teacher.html');
+  assert.ok(teacherPanel.includes("Object.keys(GAME_NAMES).filter(id=>/^oloom5-d\\d\\d$/.test(id)&&!have.has(id))"), 'panel adds every missing oloom lesson for questions');
+  assert.ok(teacherPanel.includes("!/^riazi5-p(?:86|88|90)$/.test(String(g.id))"), 'film-only math pages are excluded from teacher question authoring');
   // آزمایشگاه ← بازگشت به همان درس
   assert.ok(eng.includes("'&amp;from=d' + D.nn"), 'lab links carry the lesson');
   assert.ok(read('games/lab2d.html').includes('<script src="lab2d-from-lesson.js"></script>\n</head>') && read('sw.js').includes("'./games/lab2d-from-lesson.js'"), 'lab loads back-to-lesson script');

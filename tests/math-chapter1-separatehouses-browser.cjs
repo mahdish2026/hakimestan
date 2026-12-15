@@ -34,6 +34,16 @@ const assert = require('node:assert/strict');
   assert.equal(await visible(48,'هر عدد: چوب‌های همهٔ خانه‌ها تا آنجا'),true);
   assert.equal(await visible(66.4,'۱۲'),true);assert.equal(await visible(66.4,'۱۸'),false);
   assert.equal(await visible(80,'۷ × ۶ = ۴۲'),true);
+  // The closing comparison appears late in the narration and must fit inside the board.
+  await page.evaluate(i=>MATHFILM._debug.at(i, 92),index);
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  const bounds=await page.evaluate(()=>{
+   const board=document.querySelector('.mf-an').getBoundingClientRect();
+   const text=Array.from(document.querySelectorAll('.mf-an text')).find(e=>e.textContent==='دو روش، یک پاسخ');
+   if(!text) return null;
+   const b=text.getBoundingClientRect();return {bottom:b.bottom,top:b.top,boardBottom:board.bottom,boardTop:board.top,opacity:Number(getComputedStyle(text.parentElement).opacity)};
+  });
+  assert.ok(bounds && bounds.opacity > .1 && bounds.top >= bounds.boardTop && bounds.bottom <= bounds.boardBottom, 'closing comparison is visible within animation board');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);assert.deepEqual(errors,[]);
   console.log('PASS: p31 separate houses, two pauses, progressive cumulative counts and multiplication (not human AV review)');
  }finally{await browser.close();}

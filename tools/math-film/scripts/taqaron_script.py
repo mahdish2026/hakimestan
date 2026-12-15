@@ -2,9 +2,12 @@
 """متن تازهٔ فیلم «تقارن محوری» (سبک آموزشی پویا، مثل «درصد» و «مرور فصل ۳»).
 هر پرسش = معرفی، مکث، آموزش مفهوم با شکل، قدم‌ها با «چرا»، امتحان/اشتباه رایج.
 مختصات همهٔ شکل‌ها از روی کتاب (صفحه‌های ۱۰۳ تا ۱۰۹) خوانده شده و در anim.js همان‌ها رسم می‌شوند.
-python3 tools/math-film/scripts/taqaron_script.py  → tools/math-film/taqaron.json را بازنویسی می‌کند (متادیتا حفظ می‌شود)."""
-import json, os
-HERE = os.path.dirname(os.path.abspath(__file__)); P = os.path.join(HERE, '..', 'taqaron.json')
+python3 tools/math-film/scripts/taqaron_script.py  → بازنویسی فیلم‌نامه و scene metadata در JSON و data.js؛ صوت و timeline دست‌نخورده می‌مانند."""
+import hashlib, json, os
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+P = os.path.join(HERE, '..', 'taqaron.json')
+CALIBRATION = os.path.join(HERE, '..', 'review', 'chapter4-taqaron-motion-calibration.json')
+GAME_DATA = os.path.join(ROOT, 'games', 'math-film', 'taqaron', 'data.js')
 S = lambda s, **k: dict(s=s, **k)
 Z = lambda q: {'pause': q}
 
@@ -113,14 +116,15 @@ scenes = [
   S('مستطیل صورتی هم دو خط تقارن دارد: خط‌هایی که از وسط ضلع‌های روبه‌رو می‌گذرند.', b='مستطیل: ۲', a='صفر ، ۱ ، ۲ ، ۲'),
   S('یک اشتباه رایج: خیلی‌ها فکر می‌کنند قطر مستطیل هم خط تقارن است. امتحان کن: اگر مستطیل را از روی قطر تا کنی، گوشه‌ها بیرون می‌زنند و دو نیمه روی هم نمی‌افتند. پس قطر مستطیل، خط تقارن نیست.')]),
 
- dict(id='s12', name='کار در کلاس: همهٔ خط‌های تقارن', page=107, img='q12', an='alllines', art='a12', beats=[
+ dict(id='s12', name='کار در کلاس: همهٔ خط‌های تقارن', page=107, img='q12', an='alllines', art='a12',
+      motionTimes={'5': {'شش‌ضلعیِ منتظم': 0.3086, 'شش خط تقارن': 0.6509}}, beats=[
   S('صفحهٔ صد و هفت، بالای صفحه: در شکل‌های زیر، همهٔ خط‌های تقارن را رسم کنید.'),
   Z('برای هر شکل، همهٔ خط‌ها را پیدا کن: عمودی، افقی، و حتی مورب.'),
   S('برای پیدا کردن همهٔ خط‌ها، چهار جهت را امتحان می‌کنیم: عمودی، افقی، و دو جهتِ مورب. هر کدام که دو نیمه را روی هم انداخت، یک خط تقارن است.', v='s', b='امتحان: عمودی، افقی، دو مورب'),
   S('ستارهٔ آبی هشت نوک دارد. از وسطِ عمودی و از وسطِ افقی که تا کنیم، دو نیمه روی هم می‌افتند. از دو قطر مورب هم همین‌طور؛ چون نوک‌های مورب هم مثل هم‌اند. پس ستاره چهار خط تقارن دارد.', b='ستاره: ۴'),
   S('شش‌ضلعی زرد: خط عمودی از وسط و خط افقی از وسط، آن را به دو نیمهٔ برابر تقسیم می‌کنند. ولی مورب‌ها نه؛ چون ضلع‌های بالا و پایینش با ضلع‌های کج، هم‌اندازه نیستند. پس دو خط تقارن.', b='شش‌ضلعی: ۲'),
   S('مربع بنفش، که مثل لوزی چرخیده است، چهار خط تقارن دارد: دو قطرش که این‌جا عمودی و افقی‌اند، و دو خطی که از وسط ضلع‌های روبه‌رو می‌گذرند.', b='مربع: ۴', a='۴ ، ۲ ، ۴'),
-  S('یک نکتهٔ جالب: اگر همهٔ ضلع‌های شش‌ضلعی کاملاً برابر بود، یعنی منتظم بود، شش خط تقارن داشت. هر چه شکل منظم‌تر باشد، خط تقارن بیشتری دارد.')]),
+  S('یک نکتهٔ جالب: شش‌ضلعیِ زرد فقط دو خط تقارن دارد. شش‌ضلعیِ منتظم، یعنی شش‌ضلعی‌ای که همهٔ ضلع‌ها و همهٔ زاویه‌هایش برابرند، شش خط تقارن دارد: سه خط از گوشه‌های روبه‌رو و سه خط از وسط ضلع‌های روبه‌رو.')]),
 
  dict(id='s13', name='فعالیت ۱: روش آموزگار با گونیا و خط‌کش', page=107, img='q13', an='ruler', art='a13', beats=[
   S('فعالیت یک: آموزگار برای پیدا کردن قرینهٔ نقطهٔ آ نسبت به خط تقارن داده شده، مانند شکل‌های زیر عمل کرد. توضیح دهید که او قرینهٔ نقطهٔ آ را چگونه پیدا کرده است.'),
@@ -236,10 +240,48 @@ scenes = [
   S('خسته نباشی! آموزگارت، مهدی شریفیان.')]),
 ]
 
+# Approximate, exact-word Vosk anchors are data with provenance, not human AV approval.
+calibration = json.load(open(CALIBRATION, encoding='utf-8'))
+if 'not human listening' not in calibration.get('warning', '').lower():
+  raise ValueError('The taqaron motion calibration must retain its ASR-only warning')
+for scene_id, evidence in calibration.get('sceneAudio', {}).items():
+  audio_path = os.path.join(ROOT, 'games', 'math-film', 'taqaron', 'a', scene_id + '.mp3')
+  if os.path.isfile(audio_path):
+    digest = hashlib.sha256(open(audio_path, 'rb').read()).hexdigest()
+    if digest != evidence.get('sha256'):
+      raise ValueError(f'{scene_id}: audio changed since the motion calibration; rerun ASR review first')
+for scene in scenes:
+  anchors = calibration.get('motionTimes', {}).get(scene['id'], {})
+  spoken = [beat['s'] for beat in scene['beats'] if 's' in beat]
+  for beat_index, phrases in anchors.items():
+    beat_index = int(beat_index)
+    if not 0 <= beat_index < len(spoken):
+      raise ValueError(f'{scene["id"]}: calibrated spoken beat {beat_index} is out of range')
+    target = scene.setdefault('motionTimes', {}).setdefault(str(beat_index), {})
+    for phrase, fraction in phrases.items():
+      if phrase not in spoken[beat_index]:
+        raise ValueError(f'{scene["id"]}/{beat_index}: stale animation phrase {phrase!r}')
+      if not isinstance(fraction, (int, float)) or not 0 <= fraction <= 1:
+        raise ValueError(f'{scene["id"]}/{beat_index}: invalid ASR fraction for {phrase!r}')
+      if phrase in target and abs(target[phrase] - fraction) > 1e-6:
+        raise ValueError(f'{scene["id"]}/{beat_index}: conflicting existing anchor for {phrase!r}')
+      target[phrase] = fraction
+
+# Keep the build's audio/timeline untouched while syncing the canonical scene source.
 d = json.load(open(P, encoding='utf-8'))
 d['anim'] = True
 d['summary'] = 'آموزش و حل قدم‌به‌قدم همهٔ پرسش‌های درس «تقارن محوری» (صفحه‌های ۱۰۳ تا ۱۰۹ ریاضی پنجم) به ترتیب کتاب؛ با پویانمایی تا کردن، شمردن خانه‌ها و رسم قرینه، تصویر رنگی برای هر پرسش و مکث برای فکر کردن.'
 d['scenes'] = scenes
 json.dump(d, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); open(P, 'a').write('\n')
+if os.path.isfile(GAME_DATA):
+  source = open(GAME_DATA, encoding='utf-8').read()
+  prefix, payload = source.split('MATHFILM.data(', 1)
+  built = json.loads(payload.rsplit(');', 1)[0])
+  for key in ('id', 'gameId', 'title', 'chapter', 'pages', 'summary'):
+    if key in d:
+      built[key] = d[key]
+  built['scenes'] = scenes
+  with open(GAME_DATA, 'w', encoding='utf-8') as output:
+    output.write(prefix + 'MATHFILM.data(' + json.dumps(built, ensure_ascii=False, separators=(',', ':')) + ');\n')
 n = sum(len(b['s']) for s in scenes for b in s['beats'] if 's' in b)
 print('scenes', len(scenes), 'chars', n)

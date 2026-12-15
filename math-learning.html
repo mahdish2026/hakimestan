@@ -23,27 +23,27 @@
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 
-<!-- Google Fonts -->
 <!-- CSS -->
 <style>
 :root {
   color-scheme: light;
   --page: #f4f6ff;
-  --surface: #fff;
-  --surface-soft: #f8f8ff;
-  --surface-line: #e5e8f5;
-  --ink: #202943;
-  --muted: #67718a;
-  --purple: #6654e8;
-  --purple-dark: #4c3cc7;
-  --teal: #18a99d;
+  --surface: #ffffff;
+  --surface-soft: #f7f8fd;
+  --surface-line: #e4e8f4;
+  --ink: #1e293b;
+  --muted: #5d6a82;
+  --purple: #5b4ce2;
+  --purple-dark: #4334bf;
+  --teal: #0f766e;
   --yellow: #ffd45d;
   --coral: #ff776f;
-  --green: #27a66e;
-  --shadow: 0 14px 36px rgba(37,43,95,.10);
+  --green: #15803d;
+  --shadow: 0 10px 28px rgba(15, 23, 42, .07), 0 2px 6px rgba(15, 23, 42, .04);
+  --shadow-lg: 0 20px 44px rgba(15, 23, 42, .12), 0 4px 12px rgba(15, 23, 42, .05);
   --soft-purple: #f1f0ff;
-  --soft-green: #edfff4;
-  --transition: all .3s cubic-bezier(.4,0,.2,1);
+  --soft-green: #ecfdf5;
+  --transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .18s ease, box-shadow .22s ease;
 }
 
 * { box-sizing: border-box; }
@@ -51,219 +51,489 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at 9% 8%, rgba(255,212,93,.16), transparent 25rem),
-              radial-gradient(circle at 95% 26%, rgba(117,201,244,.15), transparent 27rem),
-              var(--page);
+  background:
+    radial-gradient(circle at 9% 8%, rgba(255, 212, 93, .16), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(117, 201, 244, .15), transparent 27rem),
+    var(--page);
   color: var(--ink);
   font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
-  line-height: 1.65;
-  transition: background .2s, color .2s;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
 }
 
 .app-shell {
   width: min(1160px, 100%);
   margin: 0 auto;
-  padding: clamp(12px, 3vw, 28px);
+  padding: clamp(14px, 3vw, 28px);
 }
 
-/* Header */
+/* ══════════════════════════════════════════════════
+   هدر تخته‌سیاه کلاس
+   ══════════════════════════════════════════════════ */
 .page-header {
-  text-align: center;
-  padding: clamp(20px, 5vw, 40px) 0;
   position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, .2fr) 1fr;
+  align-items: center;
+  gap: 10px 18px;
+  padding: clamp(18px, 3vw, 32px) clamp(18px, 3.4vw, 36px);
+  border-radius: 24px;
+  color: #fffaf0;
+  border: 5px solid #a78054;
+  border-bottom: 10px solid #8f6942;
+  background-color: #174941;
+  background-image:
+    radial-gradient(circle at 82% 24%, rgba(255, 224, 150, .13), transparent 46%),
+    linear-gradient(#ffffff09 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px;
+  box-shadow: inset 0 0 0 2px #103a33, 0 18px 40px rgba(20, 35, 30, .18);
+  z-index: 5;
+}
+.page-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 12%;
+  width: 34px;
+  height: 5px;
+  background: #fff3cb;
+  border-radius: 3px;
+  box-shadow: 40px 0 #edb6ae;
+}
+.page-header .theme-btn,
+.page-header .back-link {
+  position: relative;
+  inset: auto;
+  transform: none;
+  margin: 0;
+  grid-row: 1;
 }
 
 .back-link {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 40; /* بالای عنوان/زیرعنوان بماند؛ انیمیشن .reveal آن‌ها را
-                  لایهٔ رنگ‌شدگی بالاتر می‌دهد و بدون z-index صریح، جعبهٔ
-                  نامرئیِ تمام‌عرضِ h1 وسط دکمه را در عرض‌های بالای ۶۰۰px
-                  (مثل گوشیِ چرخانده) می‌پوشاند */
+  grid-column: 3;
+  justify-self: end;
+  z-index: 40;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: var(--surface);
-  border: 1px solid var(--surface-line);
-  border-radius: 12px;
-  padding: 8px 14px;
-  color: var(--ink);
+  gap: 7px;
+  background: rgba(255, 255, 255, .95);
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 13px;
+  padding: 8px 15px;
+  color: #163732;
   text-decoration: none;
-  font-size: .85rem;
-  font-weight: 600;
+  font-size: .86rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
   transition: var(--transition);
 }
-
 .back-link:hover {
-  background: var(--surface-soft);
-  border-color: var(--purple);
-  transform: translateY(-50%) translateX(-3px);
+  background: #ffffff;
+  transform: translateX(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .2);
 }
 
-.back-link:active {
-  transform: translateY(-50%) translateX(0);
-}
-
-.page-title {
-  margin: 0;
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  font-weight: 800;
+.theme-btn {
+  grid-column: 1;
+  justify-self: start;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .95);
+  border: 1px solid rgba(255, 255, 255, .35);
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
+  transition: var(--transition);
+  z-index: 30;
+}
+.theme-btn:hover { transform: scale(1.06); }
+.theme-btn:active { transform: scale(.95); }
+.theme-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; color: #0f766e; }
+
+.board-copy {
+  grid-row: 2;
+  grid-column: 1 / 3;
+  text-align: start;
+  padding-block: 6px 10px;
+}
+.board-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffe3a3;
+  background: rgba(255, 227, 163, .12);
+  border: 1px solid rgba(255, 227, 163, .30);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .82rem;
+  padding: 4px 13px;
+}
+.page-title {
+  margin: 10px 0 6px;
+  font-size: clamp(2rem, 4.8vw, 3.45rem);
+  font-weight: 900;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   gap: 12px;
+  color: #fffdf7;
 }
-
-.page-title-icon {
-  width: clamp(38px,5vw,50px);
-  height: clamp(38px,5vw,50px);
-  flex: 0 0 auto;
-  color: var(--teal);
+.board-title-ink {
+  display: inline-block;
+  position: relative;
+  padding-bottom: .12em;
 }
-
+.board-title-ink::after {
+  content: "";
+  position: absolute;
+  inset: auto 2% 0 1%;
+  height: 4px;
+  border-radius: 75% 30%;
+  background: #f4cb79;
+  transform: rotate(-1.5deg);
+}
 .page-subtitle {
-  color: var(--muted);
-  margin-top: 8px;
-  font-size: .95rem;
+  color: #d9eee4;
+  margin: 6px 0 0;
+  font-size: clamp(.92rem, 1.8vw, 1.02rem);
+  max-width: 44ch;
+  line-height: 1.85;
 }
+.atlas-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 226, 161, .16);
+  border: 1px solid rgba(255, 226, 161, .35);
+  color: #ffe6ae;
+  font-weight: 800;
+  font-size: .86rem;
+}
+.atlas-total[hidden] { display: none; }
+.board-axis { display: block; width: min(190px, 72%); height: auto; margin-top: 12px; opacity: .92; }
+.school-drawing { grid-row: 2; grid-column: 3; width: min(100%, 380px); height: auto; justify-self: center; overflow: visible; }
+.page-header .theme-panel { color: var(--ink); }
 
-/* Games Grid */
+/* ══════════════════════════════════════════════════
+   نوار ناوبری سریع بخش‌های مدرسه (Wayfinding Dock)
+   ══════════════════════════════════════════════════ */
+.school-dock {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.dock-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, .05);
+  transition: var(--transition);
+}
+.dock-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--dock-accent, var(--teal));
+  box-shadow: 0 12px 26px rgba(15, 23, 42, .09);
+}
+.dock-item:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+.dock-ic {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--dock-accent, #0f766e) 13%, var(--surface));
+  color: var(--dock-accent, #0f766e);
+  border: 1px solid color-mix(in srgb, var(--dock-accent, #0f766e) 22%, transparent);
+}
+.dock-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.dock-copy { min-width: 0; flex: 1; }
+.dock-copy b { display: block; font-size: .95rem; font-weight: 800; line-height: 1.35; }
+.dock-copy small { display: block; color: var(--muted); font-size: .78rem; margin-top: 2px; }
+.dock-count {
+  flex: none;
+  font-size: .76rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--dock-accent, #0f766e);
+  background: color-mix(in srgb, var(--dock-accent, #0f766e) 11%, var(--surface));
+  white-space: nowrap;
+}
+.dock-item--games { --dock-accent: #1d4fa8; }
+.dock-item--films { --dock-accent: #0f766e; }
+
+/* ══════════════════════════════════════════════════
+   شبکهٔ ده بازی تعاملی (۵ ردیفِ ۲تایی متوازن در دسکتاپ)
+   ══════════════════════════════════════════════════ */
 .games-grid {
   display: grid;
   grid-auto-rows: 1fr;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: clamp(16px, 3vw, 24px);
-  margin-top: clamp(20px, 4vw, 32px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 22px);
+  margin-top: clamp(22px, 3.5vw, 30px);
 }
+.games-grid.has-heading {
+  grid-template-rows: auto auto;
+  margin-top: clamp(24px, 3.8vw, 32px);
+}
+.games-grid > .lesson-heading {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.lesson-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--ink);
+  font-size: clamp(1.08rem, 2.2vw, 1.24rem);
+  font-weight: 900;
+}
+.lesson-heading::after {
+  content: "";
+  flex: 1 1 80px;
+  height: 8px;
+  border-bottom: 1px solid var(--surface-line);
+  background: repeating-linear-gradient(90deg, var(--surface-line) 0 1px, transparent 1px 12px);
+}
+.lesson-heading-sub {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+}
+.class-register {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--teal) 24%, var(--surface-line));
+}
+.class-register svg { width: 22px; height: 22px; }
+
+/* نوار فیلتر فصلی برای ۱۰ بازی */
+.games-filter {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
+}
+.filter-pill {
+  appearance: none;
+  border: 1px solid var(--surface-line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 6px 13px;
+  min-height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.filter-pill:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.filter-pill.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, .24);
+}
+.filter-pill:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.game-card.is-filtered-out { display: none; }
+
+/* پالت رنگی هر بازی (فصل ۱ تا ۷) */
+.adad-card { --chalk: #1d4fa8; --pastel: #b9d3ff; }
+.division-card { --chalk: #6856ac; --pastel: #d6c7ff; }
+.time-card { --chalk: #2e6390; --pastel: #a8d6ff; }
+.pattern-card { --chalk: #8c4675; --pastel: #ffc0e2; }
+.kasrestan-card { --chalk: #9a5216; --pastel: #ffd485; }
+.nesbat-card { --chalk: #0f766e; --pastel: #89dfd0; }
+.geometry-card { --chalk: #335d94; --pastel: #a9c6ff; }
+.decimals-card { --chalk: #4d6b26; --pastel: #d0e998; }
+.measurement-card { --chalk: #0b6b78; --pastel: #93e5db; }
+.stats-card { --chalk: #5b3da8; --pastel: #d5c4ff; }
 
 .game-card {
+  --card-pad: clamp(18px, 2.8vw, 24px);
+  --lesson-ink: var(--chalk);
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  background: var(--surface);
-  border: 1px solid var(--surface-line);
-  border-radius: 20px;
-  padding: clamp(18px, 4vw, 26px);
+  background:
+    radial-gradient(ellipse at 6% 0%, color-mix(in srgb, var(--pastel) 22%, transparent), transparent 60%),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--chalk) 24%, var(--surface-line));
+  border-radius: 22px;
+  padding: var(--card-pad);
   box-shadow: var(--shadow);
-  transition: var(--transition);
-}
-
-.game-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 48px rgba(77,61,196,.18);
-  border-color: var(--purple);
-}
-
-.game-card:active {
-  transform: translateY(0);
-}
-
-
-/* One lesson-card design; each subject supplies its chalk colours. */
-.division-card { --chalk:#6856ac; --pastel:#d6c7ff; }
-.time-card { --chalk:#326590; --pastel:#a8d6ff; }
-.pattern-card { --chalk:#8c4675; --pastel:#ffc0e2; }
-.kasrestan-card { --chalk:#985116; --pastel:#ffd485; }
-.nesbat-card { --chalk:#106e65; --pastel:#89dfd0; }
-.geometry-card { --chalk:#335d94; --pastel:#a9c6ff; }
-.decimals-card { --chalk:#536b2e; --pastel:#d0e998; }
-.measurement-card { --chalk:#0b6460; --pastel:#93e5db; }
-.stats-card { --chalk:#51389e; --pastel:#d5c4ff; }
-.adad-card { --chalk:#1d4fa8; --pastel:#b9d3ff; }
-/* پیشرفت هر بازی از ذخیرهٔ همین دستگاه (هم‌شکل مدرسهٔ فارسی و مطالعات) */
-.atlas-total { grid-column:1 / -1; margin:10px 0 0; color:#ffe2a1; font-weight:700; font-size:.9rem; }
-.atlas-total[hidden] { display:none; }
-.trip-progress { flex-basis:100%; display:flex; align-items:center; gap:10px; margin:4px 0 6px; font-size:.8rem; font-weight:700; color:var(--muted); }
-.tp-bar { position:relative; flex:0 0 30%; height:10px; border-radius:99px; overflow:hidden;
-  background:color-mix(in srgb,var(--pastel) 22%,var(--surface)); border:1px solid color-mix(in srgb,var(--chalk) 28%,var(--surface)); }
-.tp-bar i { position:absolute; inset:0 0 0 auto; width:0; border-radius:inherit;
-  background:linear-gradient(270deg,var(--chalk),color-mix(in srgb,var(--chalk) 50%,var(--pastel)));
-  transition:width 1s cubic-bezier(.2,.8,.2,1) .35s; }
-.tp-bar i::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,#ffffff70 50%,transparent 70%); transform:translateX(120%); }
-.trip-progress.is-done .tp-txt { color:var(--lesson-ink); }
-body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt { color:var(--ink); }
-@media (prefers-reduced-motion:no-preference) {
-  .tp-bar i::after { animation:tp-shine 2.8s 1.4s ease-in-out infinite; }
-  @keyframes tp-shine { 0% { transform:translateX(120%); } 45%,100% { transform:translateX(-120%); } }
-}
-.game-card {
-  position:relative; overflow:hidden; --lesson-ink:var(--chalk);
-  background:radial-gradient(ellipse at 5% 0%,color-mix(in srgb,var(--pastel) 23%,transparent),transparent 65%),var(--surface);
-  border-color:color-mix(in srgb,var(--chalk) 32%,var(--surface));
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .game-card::before {
-  content:""; position:absolute; inset:0 0 auto; height:4px;
-  background:linear-gradient(90deg,var(--pastel),var(--chalk));
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--pastel), var(--chalk));
+  z-index: 2;
+  pointer-events: none;
 }
-.game-card:hover { border-color:var(--lesson-ink); }
-.game-card .card-icon {
-  background:linear-gradient(140deg,color-mix(in srgb,var(--chalk) 78%,white),var(--chalk));
-  box-shadow:0 5px 12px color-mix(in srgb,var(--chalk) 22%,transparent);
+.game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--lesson-ink);
 }
-.game-card .card-cta { color:var(--lesson-ink); }
-.game-card .tag {
-  color:var(--lesson-ink); background:color-mix(in srgb,var(--pastel) 18%,var(--surface));
-  border-color:color-mix(in srgb,var(--chalk) 28%,var(--surface));
-}
-body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .game-card { --lesson-ink:var(--pastel); }
+.game-card:active { transform: translateY(-1px); }
+.game-card:focus-visible,
+.page-header :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 
 .card-top {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px 14px;
   margin-bottom: 14px;
 }
+.card-info { display: contents; }
+
+.lesson-cover {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  height: 62px;
+  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 4px;
+  padding-inline: var(--card-pad);
+  color: var(--lesson-ink);
+  background-color: color-mix(in srgb, var(--pastel) 22%, var(--surface));
+  background-image:
+    linear-gradient(90deg, transparent 94%, color-mix(in srgb, currentColor 11%, transparent) 94%),
+    linear-gradient(transparent 94%, color-mix(in srgb, currentColor 11%, transparent) 94%);
+  background-size: 16px 16px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+.lesson-cover::before {
+  content: attr(data-ch);
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .74rem;
+  font-weight: 800;
+  color: var(--lesson-ink);
+  background: color-mix(in srgb, var(--surface) 88%, var(--pastel));
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .05);
+}
+.lesson-cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, transparent 0 7px, currentColor 7px 10px);
+  opacity: .16;
+  pointer-events: none;
+}
+.lesson-cover svg { width: 74px; height: 42px; flex: none; }
+
+.lesson-stamp {
+  position: absolute;
+  top: calc(16px - var(--card-pad));
+  left: 0;
+  padding: 2px 10px;
+  color: var(--lesson-ink);
+  background: var(--surface);
+  border: 1px dashed currentColor;
+  border-radius: 6px;
+  transform: rotate(-3.5deg);
+  font-size: .82rem;
+  font-weight: 800;
+  direction: ltr;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, .06);
+}
+.lesson-stamp::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 18px;
+  height: 6px;
+  transform: translateX(-50%) rotate(5deg);
+  background: color-mix(in srgb, var(--pastel) 72%, var(--surface));
+  border-inline: 1px dashed var(--lesson-ink);
+}
+.lesson-stamp--rtl { direction: rtl; }
 
 .card-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
   display: grid;
   place-items: center;
-  font-size: 1.8rem;
   flex: 0 0 auto;
-  box-shadow: 0 8px 20px rgba(102,84,232,.25);
 }
-
+.game-card .card-icon {
+  background: linear-gradient(140deg, color-mix(in srgb, var(--chalk) 78%, white), var(--chalk));
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--chalk) 26%, transparent);
+}
 .card-icon svg {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   color: #fff;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.4;
+  stroke-width: 2.3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
-.card-info {
-  flex: 1;
-}
-
 .card-name {
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin: 0 0 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  font-size: 1.18rem;
+  font-weight: 900;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -.01em;
 }
-
-.card-name .badge {
-  font-size: .7rem;
-  padding: 2px 6px;
-  background: var(--soft-purple);
-  color: var(--purple);
-  border-radius: 6px;
-  font-weight: 700;
-}
-
 .card-desc {
-  font-size: .94rem;
+  grid-column: 1 / -1;
+  font-size: .92rem;
   color: var(--muted);
   margin: 0;
   line-height: 1.85;
@@ -272,389 +542,912 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .game-c
 .card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 7px;
   margin-top: auto;
+}
+.topic-row {
+  flex-basis: 100%;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+.topic {
+  color: var(--lesson-ink);
+  font-weight: 800;
+  font-size: .8rem;
+}
+.topic::before {
+  content: "";
+  display: inline-block;
+  width: .38em;
+  height: .38em;
+  margin-inline-end: .42em;
+  background: currentColor;
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+
+.trip-progress {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 8px;
+  font-size: .79rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.tp-bar {
+  position: relative;
+  flex: 0 0 32%;
+  height: 9px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--pastel) 22%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--chalk) 26%, var(--surface-line));
+}
+.tp-bar i {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(270deg, var(--chalk), color-mix(in srgb, var(--chalk) 52%, var(--pastel)));
+  transition: width 1s cubic-bezier(.2, .8, .2, 1) .35s;
+}
+.tp-bar i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, #ffffff70 50%, transparent 70%);
+  transform: translateX(120%);
+}
+.trip-progress.is-done .tp-txt { color: var(--lesson-ink); }
+@media (prefers-reduced-motion:no-preference) {
+  .tp-bar i::after { animation:tp-shine 2.8s 1.4s ease-in-out infinite; }
+  @keyframes tp-shine { 0% { transform:translateX(120%); } 45%,100% { transform:translateX(-120%); } }
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  background: var(--surface-soft);
-  border: 1px solid var(--surface-line);
-  border-radius: 8px;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
   font-size: .75rem;
-  font-weight: 600;
-  color: var(--muted);
+  font-weight: 700;
+  border: 1px solid var(--surface-line);
 }
-
-.tag.new {
-  background: #fff4c6;
-  color: #73550b;
-  border-color: #f1df9a;
-}
-
-.tag.math {
-  background: #edfff4;
-  color: #18a66e;
-  border-color: #a6e8c8;
-}
-
-.tag.educational {
-  background: #f1f0ff;
-  color: #4c3cc7;
-  border-color: #d1cfff;
+.game-card .tag {
+  color: var(--lesson-ink);
+  background: color-mix(in srgb, var(--pastel) 18%, var(--surface));
+  border-color: color-mix(in srgb, var(--chalk) 24%, var(--surface-line));
 }
 
 .card-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  margin-top: 16px;
-  color: var(--purple);
-  font-weight: 700;
-  font-size: .9rem;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed color-mix(in srgb, var(--chalk) 24%, var(--surface-line));
+  font-weight: 800;
+  font-size: .88rem;
 }
-
+.game-card .card-cta { color: var(--lesson-ink); }
 .card-cta .arrow {
-  transition: transform .2s;
+  display: inline-grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+  background: var(--lesson-ink);
+  color: var(--surface);
+  transition: transform .2s ease;
 }
-
-.game-card:hover .card-cta .arrow {
-  transform: translateX(-4px);
-}
-
-/* فیلم‌های حل تمرین کتاب (games/math-film-*.html) — جدا از ده بازی مدرسه */
-.film-shelf { margin: clamp(22px, 4vw, 34px) 0 0; background: var(--surface); border: 1px solid var(--surface-line); border-radius: 22px; padding: clamp(16px, 3vw, 24px); }
-.film-shelf h2 { margin: 0 0 6px; font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--ink); }
-.film-shelf > p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; line-height: 1.9; }
-.film-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
-.film-card { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); background: var(--surface-soft, #f7f8fd); border: 1px solid var(--surface-line); border-radius: 16px; padding: 12px 14px; min-height: 64px; transition: transform .16s ease, border-color .16s ease; }
-.film-card:hover { border-color: #0f766e; transform: translateY(-2px); }
-.film-card:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
-.film-ic { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #0f766e, #2b59c3); color: #fff; font-size: 1.4rem; font-weight: 900; }
-.film-card b { display: block; font-size: 1rem; }
-.film-card small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.7; }
-.film-prog { margin-inline-start: auto; flex: none; font-size: .75rem; font-weight: 800; color: #0f766e; }
-
-/* Footer */
-.page-footer {
-  text-align: center;
-  padding: clamp(24px, 5vw, 40px) 0;
-  color: var(--muted);
-  font-size: .85rem;
-}
-
-.page-footer a {
-  color: var(--purple);
-  text-decoration: none;
-}
-
-.page-footer a:hover {
-  text-decoration: underline;
-}
-
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
+.game-card:hover .card-cta .arrow { transform: translateX(-4px); }
 
 /* ══════════════════════════════════════════════════
-   انتخاب‌گر تم — دکمه و پنل
+   قفسهٔ برنامه‌های کامل تمرین (فصل ۳)
    ══════════════════════════════════════════════════ */
-.theme-btn{
-  position:absolute; right:0; top:50%; transform:translateY(-50%);
-  width:46px;height:46px;border-radius:50%;
-  background:var(--surface);border:1px solid var(--surface-line);
-  font-size:1.2rem;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:var(--shadow);transition:var(--transition);z-index:30;
+.film-shelf {
+  margin: clamp(26px, 4vw, 38px) 0 0;
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  border-radius: 26px;
+  padding: clamp(18px, 3vw, 28px);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 18px;
 }
-.theme-btn:hover{transform:translateY(-50%) scale(1.08)}
-.theme-btn:active{transform:translateY(-50%) scale(.94)}
-
-.theme-panel{
-  position:absolute; top:calc(100% + 10px); right:0; z-index:60;
-  width:min(310px, calc(100vw - 40px));
-  background:var(--surface);border:1px solid var(--surface-line);border-radius:18px;
-  box-shadow:var(--shadow);padding:14px;
-  display:none; flex-direction:column; gap:6px; text-align:right;
+.shelf-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-bottom: 16px;
 }
-.theme-panel.open{display:flex;animation:fadeIn .18s ease}
-.theme-title{font-weight:800;font-size:.95rem;margin-bottom:2px}
-.theme-group{font-size:.72rem;color:var(--muted);margin:7px 2px 2px;font-weight:800;letter-spacing:.3px}
-.theme-opt{
-  display:flex;align-items:center;gap:10px;width:100%;text-align:right;
-  background:var(--surface-soft);border:1.5px solid var(--surface-line);
-  border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;color:var(--ink);
-  transition:var(--transition);
+.shelf-head-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 320px;
 }
-.theme-opt:hover{border-color:var(--purple);transform:translateX(-2px)}
-.theme-opt.active{border-color:var(--purple);background:var(--soft-purple)}
-.theme-dot{width:22px;height:22px;border-radius:50%;background:var(--sw);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);flex-shrink:0}
-.theme-name{font-weight:700;font-size:.88rem;flex:1}
-.theme-check{opacity:0;color:var(--purple);font-weight:900;font-size:1rem}
-.theme-opt.active .theme-check{opacity:1}
-@media(max-width:600px){
-  .theme-btn{width:40px;height:40px;font-size:1.05rem}
-  /* position:relative (نه static) تا هم z-index اثر کند و هم ناحیهٔ
-     لمسِ .a11y-hit::after به خودِ دکمه لنگر شود، نه به کل هدر */
-  .back-link{position:relative;transform:none;margin-bottom:10px;z-index:40}
-  .back-link:hover{transform:translateX(-3px)}
-}
-
-/* ══════════════════════════════════════════════════
-   پالت تم‌ها — هم‌نام با تم‌های لابی حکیمستان
-   (ذخیرهٔ انتخاب کاربر بین لابی و این صفحه مشترک است)
-   ══════════════════════════════════════════════════ */
-
-/* شب عرفانی — بنفش تیره و طلایی */
-body[data-theme="night"]{
-  color-scheme:dark;
-  --page:#171233;--surface:#211a44;--surface-soft:#1a1538;--surface-line:#342a60;
-  --ink:#f3edff;--muted:#a99fd6;
-  --purple:#9d8ff5;--purple-dark:#7a68c9;
-  --shadow:0 14px 36px rgba(0,0,0,.45);
-  --soft-purple:#2a2153;--soft-green:#152c22;
-  background:
-    radial-gradient(circle at 9% 8%, rgba(245,199,106,.14), transparent 25rem),
-    radial-gradient(circle at 95% 26%, rgba(122,104,201,.20), transparent 27rem),
-    var(--page);
-}
-
-/* اقیانوس نیمه‌شب — آبی تیره */
-body[data-theme="ocean"]{
-  color-scheme:dark;
-  --page:#07202f;--surface:#0d2c41;--surface-soft:#0a2436;--surface-line:#1c4259;
-  --ink:#eaf6ff;--muted:#8fb8d0;
-  --purple:#38bdf8;--purple-dark:#0ea5e9;
-  --shadow:0 14px 36px rgba(0,0,0,.45);
-  --soft-purple:#10314a;--soft-green:#0e2f26;
-  background:
-    radial-gradient(circle at 9% 8%, rgba(56,189,248,.16), transparent 25rem),
-    radial-gradient(circle at 95% 26%, rgba(14,165,233,.12), transparent 27rem),
-    var(--page);
-}
-
-/* جنگل اسرارآمیز — سبز تیره */
-body[data-theme="forest"]{
-  color-scheme:dark;
-  --page:#0b221a;--surface:#122e21;--surface-soft:#0e261b;--surface-line:#24503a;
-  --ink:#ecfdf5;--muted:#93bfa8;
-  --purple:#34d399;--purple-dark:#10b981;
-  --shadow:0 14px 36px rgba(0,0,0,.45);
-  --soft-purple:#16342a;--soft-green:#163a28;
-  background:
-    radial-gradient(circle at 9% 8%, rgba(52,211,153,.14), transparent 25rem),
-    radial-gradient(circle at 95% 26%, rgba(16,185,129,.10), transparent 27rem),
-    var(--page);
-}
-
-/* صبح روشن — گرم و روشن */
-body[data-theme="sunny"]{
-  --page:#fff8ec;--surface:#fffdf8;--surface-soft:#fdf3e3;--surface-line:#f3e3c8;
-  --ink:#43320f;--muted:#8a744c;
-  --purple:#f59e0b;--purple-dark:#d97706;
-  --shadow:0 14px 36px rgba(146,64,14,.12);
-  --soft-purple:#fdf0dc;--soft-green:#effaf0;
-  background:
-    radial-gradient(circle at 9% 8%, rgba(245,158,11,.18), transparent 25rem),
-    radial-gradient(circle at 95% 26%, rgba(251,191,36,.14), transparent 27rem),
-    var(--page);
-}
-
-/* آسمان آبی — روشن و آبی */
-body[data-theme="sky"]{
-  --page:#f0f9ff;--surface:#ffffff;--surface-soft:#e8f4fd;--surface-line:#d3e9f8;
-  --ink:#16324f;--muted:#5b7a9e;
-  --purple:#0ea5e9;--purple-dark:#0369a1;
-  --shadow:0 14px 36px rgba(2,100,160,.14);
-  --soft-purple:#e0f2fe;--soft-green:#e8f7f0;
-  background:
-    radial-gradient(circle at 9% 8%, rgba(56,189,248,.22), transparent 25rem),
-    radial-gradient(circle at 95% 26%, rgba(99,102,241,.12), transparent 27rem),
-    var(--page);
-}
-
-/* آب‌نباتی — پاستلی */
-body[data-theme="candy"]{
-  --page:#fdf2fb;--surface:#ffffff;--surface-soft:#faeaf8;--surface-line:#f2d8ef;
-  --ink:#45243e;--muted:#93648a;
-  --purple:#d946ef;--purple-dark:#c026d3;
-  --shadow:0 14px 36px rgba(157,23,77,.12);
-  --soft-purple:#fae8fb;--soft-green:#e9faf1;
-  background:
-    radial-gradient(circle at 9% 8%, rgba(217,70,239,.14), transparent 25rem),
-    radial-gradient(circle at 95% 26%, rgba(167,139,250,.16), transparent 27rem),
-    var(--page);
-}
-
-/* حکیمستان شاد — نارنجی و آبی */
-body[data-theme="shad"]{
-  --page:#fff4ed;--surface:#ffffff;--surface-soft:#ffeadd;--surface-line:#f8dcc8;
-  --ink:#3b2412;--muted:#94715a;
-  --purple:#ff7d3b;--purple-dark:#ea580c;
-  --shadow:0 14px 36px rgba(120,53,15,.14);
-  --soft-purple:#ffedd9;--soft-green:#eafaf0;
-  background:
-    radial-gradient(circle at 9% 8%, rgba(255,125,59,.16), transparent 25rem),
-    radial-gradient(circle at 95% 26%, rgba(61,139,255,.16), transparent 27rem),
-    var(--page);
-}
-
-/* کاشی — گنبد فیروزه‌ای روشن، هم‌پالت با لابی حکیمستان */
-body[data-theme="kashi"]{
-  color-scheme:light;
-  --page:#fbf8f1;--surface:#ffffff;--surface-soft:#fffdf7;--surface-line:rgba(0,128,128,.20);
-  --ink:#1a2a3a;--muted:#4f6274;--purple:#008080;--purple-dark:#00696a;
-  --teal:#008080;--yellow:#d4af37;--coral:#c25a48;--green:#0b7a5e;
-  --shadow:0 14px 36px rgba(26,42,58,.12);--soft-purple:#eaf5f2;--soft-green:#e9f6ef;
-  background-color:#fbf8f1;
-  background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22350%22%20height=%22350%22%20viewBox=%220%200%20350%20350%22%3E%20%3Cdefs%3E%20%3Cg%20id=%22petal%22%3E%20%3Cpath%20d=%22M0%20-14%20C%2015%20-27%2015%20-45%200%20-60%20C%20-15%20-45%20-15%20-27%200%20-14%20Z%22/%3E%20%3C/g%3E%20%3Cg%20id=%22rosette%22%3E%20%3Ccircle%20r=%2260%22/%3E%20%3Ccircle%20r=%2245%22%20stroke-dasharray=%223%206%22/%3E%20%3Cuse%20href=%22%23petal%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(45)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(90)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(135)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(180)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(225)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(270)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(315)%22/%3E%20%3Ccircle%20r=%2216%22/%3E%20%3Cpath%20d=%22M0%20-16%20L%209%20-6%20L%200%204%20L%20-9%20-6%20Z%22/%3E%20%3Cpath%20d=%22M0%2016%20L%209%206%20L%200%20-4%20L%20-9%206%20Z%22/%3E%20%3Cpath%20d=%22M-16%200%20L%20-6%20-9%20L%204%200%20L%20-6%209%20Z%22/%3E%20%3Cpath%20d=%22M16%200%20L%206%20-9%20L%20-4%200%20L%206%209%20Z%22/%3E%20%3C/g%3E%20%3Cg%20id=%22corner-rosette%22%3E%20%3Ccircle%20r=%2246%22/%3E%20%3Ccircle%20r=%2233%22%20stroke-dasharray=%223%206%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(45)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(90)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(135)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(180)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(225)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(270)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(315)%22/%3E%20%3Ccircle%20r=%2212%22/%3E%20%3C/g%3E%20%3Cg%20id=%22star%22%3E%20%3Cpath%20d=%22M0%20-24%20L%206%20-6%20L%2024%200%20L%206%206%20L%200%2024%20L%20-6%206%20L%20-24%200%20L%20-6%20-6%20Z%22/%3E%20%3Ccircle%20r=%225%22/%3E%20%3C/g%3E%20%3C/defs%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23008080%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.20%22%3E%20%3Cpath%20d=%22M175%200%20C%20222%2070%20280%20128%20350%20175%20C%20280%20222%20222%20280%20175%20350%20C%20128%20280%2070%20222%200%20175%20C%2070%20128%20128%2070%20175%200%20Z%22%20stroke=%22%23d4af37%22%20stroke-width=%221%22/%3E%20%3Cpath%20d=%22M0%200%20C%2055%2055%20120%2055%20175%200%20C%20230%2055%20295%2055%20350%200%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M0%20350%20C%2055%20295%20120%20295%20175%20350%20C%20230%20295%20295%20295%20350%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M0%200%20C%2055%2055%2055%20120%200%20175%20C%2055%20230%2055%20295%200%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M350%200%20C%20295%2055%20295%20120%20350%20175%20C%20295%20230%20295%20295%20350%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cuse%20href=%22%23rosette%22%20transform=%22translate(175%20175)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(0%200)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(350%200)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(0%20350)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(350%20350)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(175%200)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(0%20175)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(350%20175)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(175%20350)%22/%3E%20%3C/g%3E%20%3C/svg%3E"),
-    radial-gradient(circle at 9% 8%,rgba(212,175,55,.10),transparent 25rem),
-    radial-gradient(circle at 95% 26%,rgba(0,128,128,.08),transparent 27rem);
-  background-size:350px 350px, auto, auto;
-  background-repeat:repeat, no-repeat, no-repeat;
-}
-
-body[data-theme="kashi"] .tag.new{
-  background:#fff8e6;
-  color:#71591c;
-  border-color:rgba(212,175,55,.38);
-}
-
-body[data-theme="kashi"] .tag.math{
-  background:#e9f6ef;
-  color:#0b7a5e;
-  border-color:rgba(11,122,94,.28);
-}
-
-body[data-theme="kashi"] .tag.educational{
-  background:#eaf5f2;
-  color:#00696a;
-  border-color:rgba(0,128,128,.25);
-}
-
-/* مدرن = پالت پیش‌فرض صفحه (:root) — نیازی به بازنویسی نیست */
-
-
-.theme-btn svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; color: var(--purple); }
-/* Classroom chalkboard with a wooden chalk ledge. */
-.page-header {
+.shelf-emblem {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
   display: grid;
-  grid-template-columns: 1fr minmax(0, .25fr) 1fr;
+  place-items: center;
+  background: linear-gradient(140deg, #14968c, #0f766e);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(15, 118, 110, .24);
+}
+.shelf-emblem svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.shelf-kicker {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 800;
+  color: var(--teal);
+  margin-bottom: 3px;
+}
+.film-shelf h2 {
+  margin: 0;
+  font-size: clamp(1.12rem, 2.4vw, 1.38rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.shelf-desc {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.85;
+  max-width: 66ch;
+}
+.shelf-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.shelf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: .77rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px solid var(--surface-line);
+}
+.shelf-pill i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* ══════════════════════════════════════════════════
+   قفسهٔ ۷ فصلی درس‌ها و فیلم‌های حل تمرین کتاب
+   ══════════════════════════════════════════════════ */
+.film-shelf--chapters {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+}
+.film-shelf--chapters .shelf-emblem {
+  background: linear-gradient(140deg, #14968c, #0f766e);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, .24);
+}
+.film-shelf-intro { max-width: 100%; }
+.film-eyebrow {
+  color: var(--teal);
+  font-size: .76rem;
+  font-weight: 800;
+}
+.film-chapter-label {
+  color: var(--ch, #0f766e);
+  font-size: .76rem;
+  font-weight: 800;
+}
+
+/* ناوبری ۷ فصل کتاب */
+.film-chapter-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 9px;
+  margin: 18px 0 26px;
+  padding: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--surface-line);
+  border-radius: 18px;
+}
+.film-chapter-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 7px 11px;
+  border: 1px solid var(--surface-line);
+  border-radius: 13px;
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: .82rem;
+  transition: var(--transition);
+}
+.film-chapter-nav a:hover,
+.film-chapter-nav a.is-active {
+  border-color: var(--ch, #0f766e);
+  background: color-mix(in srgb, var(--ch, #0f766e) 9%, var(--surface));
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, .06);
+}
+.film-chapter-nav a:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.nav-ch-num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--ch, #0f766e);
+  color: #ffffff;
+  font-size: .82rem;
+  font-weight: 900;
+}
+.nav-ch-name {
+  min-width: 0;
+  flex: 1;
+  line-height: 1.25;
+}
+.nav-ch-name small {
+  display: block;
+  font-size: .69rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.nav-ch-count {
+  flex: none;
+  font-size: .71rem;
+  font-weight: 800;
+  color: var(--ch, #0f766e);
+  background: color-mix(in srgb, var(--ch, #0f766e) 11%, var(--surface));
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* رنگ اختصاصی هر فصل (هم‌خانواده با کارت بازی همان فصل) */
+.film-chapter-nav a.ch-1, #film-chapter-1 { --ch: #1d4fa8; --ch-soft: #b9d3ff; }
+.film-chapter-nav a.ch-2, #film-chapter-2 { --ch: #9a5216; --ch-soft: #ffd485; }
+.film-chapter-nav a.ch-3, #film-chapter-3 { --ch: #0f766e; --ch-soft: #89dfd0; }
+.film-chapter-nav a.ch-4, #film-chapter-4 { --ch: #36599c; --ch-soft: #a9c6ff; }
+.film-chapter-nav a.ch-5, #film-chapter-5 { --ch: #4d6b26; --ch-soft: #d0e998; }
+.film-chapter-nav a.ch-6, #film-chapter-6 { --ch: #0b6b78; --ch-soft: #93e5db; }
+.film-chapter-nav a.ch-7, #film-chapter-7 { --ch: #5b3da8; --ch-soft: #d5c4ff; }
+
+/* پنل هر فصل */
+.film-chapter {
+  scroll-margin-top: 20px;
+  margin-top: 18px;
+  padding: clamp(16px, 2.4vw, 22px);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--ch) 20%, var(--surface-line));
+  border-inline-start: 5px solid var(--ch);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, .04);
+}
+.film-chapter:first-of-type { margin-top: 0; }
+
+.film-chapter-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  margin-bottom: 16px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ch) 14%, var(--surface-line));
+}
+.film-chapter-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ch) 80%, white), var(--ch));
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 1.2rem;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--ch) 26%, transparent);
+}
+.film-chapter-heading h3 {
+  margin: 1px 0 0;
+  font-size: clamp(1.04rem, 2vw, 1.18rem);
+  font-weight: 900;
+  color: var(--ink);
+}
+.film-chapter-meta {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.film-chapter-pages {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ch-soft) 24%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--ch) 20%, var(--surface-line));
+  color: var(--ch);
+  font-size: .78rem;
+  font-weight: 800;
+}
+.film-chapter-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--surface-line);
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 800;
+}
+.film-chapter-done {
+  display: none;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--soft-green);
+  border: 1px solid rgba(21, 128, 61, .26);
+  color: #15803d;
+  font-size: .76rem;
+  font-weight: 800;
+}
+.film-chapter-done.is-shown { display: inline-flex; }
+
+/* شبکهٔ کارت‌های فیلم */
+.film-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 305px), 1fr));
+  gap: 11px;
+}
+.film-list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.film-list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.film-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px solid var(--surface-line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  min-height: 70px;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.film-chapter .film-card {
+  background: color-mix(in srgb, var(--ch-soft) 7%, var(--surface));
+  border-color: color-mix(in srgb, var(--ch) 16%, var(--surface-line));
+}
+.film-card:hover {
+  border-color: var(--ch, #0f766e);
+  background: var(--surface);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, .08);
+}
+.film-card:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+.film-ic {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--ch, #0f766e) 76%, white), var(--ch, #0f766e));
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 900;
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--ch, #0f766e) 24%, transparent);
+  transition: transform .18s ease;
+}
+.film-card:hover .film-ic { transform: scale(1.06); }
+/* علامت پخش به فونت شکلک دستگاه وابسته نباشد. */
+.film-chapter .film-ic { font-size: 0; }
+.film-chapter .film-ic::after { content: "▶"; font: 700 18px sans-serif; }
+.film-chapter .film-ic.film-ic--bundle::after { content: none; }
+.film-chapter .film-ic.film-ic--bundle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* بنر ایستگاه پایان فصل (بازی‌های کوتاه + آزمون جامع + گواهی‌نامه) */
+.ch-end-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 15px 18px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--ink);
+  background: linear-gradient(125deg,
+    color-mix(in srgb, var(--ch, #1d4fa8) 12%, var(--surface)) 0%,
+    var(--surface) 60%,
+    color-mix(in srgb, #0f766e 10%, var(--surface)) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--ch, #1d4fa8) 38%, var(--surface-line));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--ch, #1d4fa8) 10%, transparent);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.ch-end-banner:hover {
+  transform: translateY(-2px);
+  border-color: var(--ch, #1d4fa8);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--ch, #1d4fa8) 18%, transparent);
+}
+.ch-end-banner:focus-visible { outline: 3px solid var(--ch, #1d4fa8); outline-offset: 2px; }
+.ch-end-main { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1 1 300px; }
+.ch-end-ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--ch, #1d4fa8), #0f766e);
+  color: #ffffff;
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--ch, #1d4fa8) 28%, transparent);
+}
+.ch-end-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ch-end-text { min-width: 0; }
+.ch-end-kicker {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 800;
+  color: var(--ch, #1d4fa8);
+  margin-bottom: 2px;
+}
+.ch-end-text b { display: block; font-size: .98rem; font-weight: 900; line-height: 1.4; color: var(--ink); }
+.ch-end-text small { display: block; margin-top: 2px; font-size: .79rem; color: var(--muted); line-height: 1.55; }
+.ch-end-side { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ch-end-prog {
+  font-size: .76rem;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ch, #1d4fa8) 12%, var(--surface));
+  color: var(--ch, #1d4fa8);
+}
+.ch-end-banner.is-cert .ch-end-prog {
+  background: rgba(21, 128, 61, .14);
+  color: #15803d;
+}
+.ch-end-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--ch, #1d4fa8);
+  color: #ffffff;
+  font-size: .82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+body[data-theme="night"] .ch-end-kicker,
+body[data-theme="ocean"] .ch-end-kicker,
+body[data-theme="forest"] .ch-end-kicker { color: #93c5fd; }
+body[data-theme="night"] .ch-end-prog,
+body[data-theme="ocean"] .ch-end-prog,
+body[data-theme="forest"] .ch-end-prog { background: rgba(147, 197, 253, .16); color: #bfdbfe; }
+body[data-theme="night"] .ch-end-banner.is-cert .ch-end-prog,
+body[data-theme="ocean"] .ch-end-banner.is-cert .ch-end-prog,
+body[data-theme="forest"] .ch-end-banner.is-cert .ch-end-prog { background: rgba(74, 222, 128, .18); color: #86efac; }
+
+.film-card > span:nth-child(2) { min-width: 0; flex: 1; }
+.film-card b {
+  display: block;
+  font-size: .94rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.film-card small {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.film-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: .69rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.film-badge--draft {
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #f5d08a;
+}
+.film-badge--review {
+  color: #065f46;
+  background: #d1fae5;
+  border: 1px solid #86efac;
+}
+.film-badge--bundle {
+  color: #0f766e;
+  background: #ccfbf1;
+  border: 1px solid #5eead4;
+}
+.film-card[data-kind="bundle"] {
+  background: color-mix(in srgb, var(--ch-soft) 18%, var(--surface));
+  border-color: color-mix(in srgb, var(--ch) 32%, var(--surface-line));
+}
+.film-card[data-kind="draft"] {
+  border-style: dashed;
+  background: var(--surface);
+}
+.film-card[data-kind="draft"] .film-ic {
+  opacity: .84;
+}
+.film-card[data-kind="review"] {
+  background: color-mix(in srgb, var(--ch-soft) 16%, var(--surface));
+  border-color: color-mix(in srgb, var(--ch) 30%, var(--surface-line));
+}
+
+.film-prog {
+  margin-inline-start: auto;
+  flex: none;
+  font-size: .74rem;
+  font-weight: 800;
+  color: #0f766e;
+  white-space: nowrap;
+}
+.film-prog:not(:empty) {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #0f766e 11%, var(--surface));
+  border: 1px solid color-mix(in srgb, #0f766e 24%, transparent);
+}
+.film-card.is-seen .film-prog {
+  color: #15803d;
+  background: #ecfdf5;
+  border-color: rgba(21, 128, 61, .28);
+}
+
+.film-chapter-note {
+  margin: 0;
+  padding: 14px 16px;
+  display: flex;
   align-items: center;
   gap: 10px;
-  padding: clamp(18px, 3vw, 32px);
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px dashed color-mix(in srgb, var(--ch) 28%, var(--surface-line));
+  border-radius: 16px;
+  font-size: .84rem;
+  line-height: 1.75;
+}
+
+/* ══════════════════════════════════════════════════
+   انتخاب‌گر تم — پنل
+   ══════════════════════════════════════════════════ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.theme-panel {
+  position: absolute;
+  top: 4.6rem;
+  right: 1rem;
+  z-index: 60;
+  width: min(310px, calc(100vw - 40px));
+  background: var(--surface);
   border: 1px solid var(--surface-line);
-  border-radius: 20px;
-  color: #fffaf0;
-  border: 5px solid #a78054;
-  border-bottom: 9px solid #936d46;
-  background-color: #194b43;
-  background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg,#ffffff09 1px,transparent 1px);
-  background-size: 24px 24px;
-  box-shadow: inset 0 0 0 2px #123e36, 0 5px 14px #34291a1a;
-  z-index: 2;
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  padding: 14px;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
 }
-.page-header .theme-btn, .page-header .back-link {
-  position: relative; inset: auto; transform: none; margin: 0; grid-row: 1;
+.theme-panel.open { display: flex; animation: fadeIn .18s ease; }
+.theme-title { font-weight: 800; font-size: .95rem; margin-bottom: 2px; }
+.theme-group { font-size: .72rem; color: var(--muted); margin: 7px 2px 2px; font-weight: 800; letter-spacing: .3px; }
+.theme-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: right;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--surface-line);
+  border-radius: 12px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  transition: var(--transition);
 }
-.theme-btn { grid-column: 1; justify-self: start; }
-.back-link { grid-column: 3; justify-self: end; }
-.board-copy { grid-row:2; grid-column:1 / 3; text-align:start; padding-block:8px 14px; }
-.board-label { display:inline-block; color:#ffe2a1; font-weight:700; font-size:.85rem; border-bottom:1px dashed #d1bc86; padding-bottom:4px; }
-.board-copy .page-title { justify-content:start; font-size:clamp(2.1rem,5vw,3.7rem); line-height:1.45; margin-block:5px; }
-.school-drawing { grid-row:2; grid-column:3; width:min(100%,360px); height:auto; justify-self:center; }
-.lesson-heading { display:flex; align-items:center; gap:12px; margin-top:28px; color:var(--ink); font-size:1.08rem; font-weight:800; }
-.lesson-heading::after { content:""; flex:1; height:8px; border-bottom:1px solid var(--surface-line); background:repeating-linear-gradient(90deg,var(--surface-line) 0 1px,transparent 1px 10px); }
-.games-grid.has-heading { grid-template-rows:auto; margin-top:28px; }
-.games-grid > .lesson-heading { grid-column:1 / -1; margin-top:0; }
-.page-header::after { content:""; position:absolute; bottom:0; left:12%; width:32px; height:5px; background:#fff3cb; border-radius:3px; box-shadow:38px 0 #edb6ae; }
-.page-header .page-title-icon { color:#f6d591; }
-.page-header .theme-panel { color:var(--ink); }
-.page-subtitle { color:#e0efe8; grid-column: 1 / -1; margin: 0; }
-.theme-panel { top: 4.6rem; right: 1rem; }
-.card-top { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
-.card-info { display: contents; }
-.card-name { margin: 0; }
-.card-desc { grid-column: 1 / -1; }
-.card-cta { padding-top: 12px; border-top: 1px solid var(--surface-line); justify-content: space-between; }
-.game-card { transition: transform .16s ease, border-color .16s ease; }
-.game-card:focus-visible, .page-header :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+.theme-opt:hover { border-color: var(--purple); transform: translateX(-2px); }
+.theme-opt.active { border-color: var(--purple); background: var(--soft-purple); }
+.theme-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--sw); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); flex-shrink: 0; }
+.theme-name { font-weight: 700; font-size: .88rem; flex: 1; }
+.theme-check { opacity: 0; color: var(--purple); font-weight: 900; font-size: 1rem; }
+.theme-opt.active .theme-check { opacity: 1; }
+
+/* ══════════════════════════════════════════════════
+   پالت ۹ تم حکیمستان (روشن و تیره)
+   ══════════════════════════════════════════════════ */
+body[data-theme="night"] {
+  color-scheme: dark;
+  --page: #171233; --surface: #211a44; --surface-soft: #1a1538; --surface-line: #342a60;
+  --ink: #f3edff; --muted: #b3a9dd;
+  --purple: #9d8ff5; --purple-dark: #7a68c9; --teal: #5eead4;
+  --shadow: 0 14px 36px rgba(0, 0, 0, .42);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, .55);
+  --soft-purple: #2a2153; --soft-green: #133226;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(245, 199, 106, .14), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(122, 104, 201, .20), transparent 27rem),
+    var(--page);
+}
+
+body[data-theme="ocean"] {
+  color-scheme: dark;
+  --page: #07202f; --surface: #0d2c41; --surface-soft: #0a2436; --surface-line: #1c4259;
+  --ink: #eaf6ff; --muted: #98c0d8;
+  --purple: #38bdf8; --purple-dark: #0ea5e9; --teal: #5eead4;
+  --shadow: 0 14px 36px rgba(0, 0, 0, .42);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, .55);
+  --soft-purple: #10314a; --soft-green: #0e2f26;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(56, 189, 248, .16), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(14, 165, 233, .12), transparent 27rem),
+    var(--page);
+}
+
+body[data-theme="forest"] {
+  color-scheme: dark;
+  --page: #0b221a; --surface: #122e21; --surface-soft: #0e261b; --surface-line: #24503a;
+  --ink: #ecfdf5; --muted: #9cc7b1;
+  --purple: #34d399; --purple-dark: #10b981; --teal: #5eead4;
+  --shadow: 0 14px 36px rgba(0, 0, 0, .42);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, .55);
+  --soft-purple: #16342a; --soft-green: #163a28;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(52, 211, 153, .14), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(16, 185, 129, .10), transparent 27rem),
+    var(--page);
+}
+
+body[data-theme="sunny"] {
+  --page: #fff8ec; --surface: #fffdf8; --surface-soft: #fdf3e3; --surface-line: #f0dec0;
+  --ink: #43320f; --muted: #7c6742;
+  --purple: #d97706; --purple-dark: #b45309; --teal: #0f766e;
+  --shadow: 0 12px 30px rgba(146, 64, 14, .10);
+  --soft-purple: #fdf0dc; --soft-green: #effaf0;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(245, 158, 11, .18), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(251, 191, 36, .14), transparent 27rem),
+    var(--page);
+}
+
+body[data-theme="sky"] {
+  --page: #f0f9ff; --surface: #ffffff; --surface-soft: #e8f4fd; --surface-line: #cde4f7;
+  --ink: #16324f; --muted: #527093;
+  --purple: #0284c7; --purple-dark: #0369a1; --teal: #0f766e;
+  --shadow: 0 12px 30px rgba(2, 100, 160, .11);
+  --soft-purple: #e0f2fe; --soft-green: #e8f7f0;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(56, 189, 248, .22), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(99, 102, 241, .12), transparent 27rem),
+    var(--page);
+}
+
+body[data-theme="candy"] {
+  --page: #fdf2fb; --surface: #ffffff; --surface-soft: #faeaf8; --surface-line: #eed2eb;
+  --ink: #45243e; --muted: #84597c;
+  --purple: #c026d3; --purple-dark: #a21caf; --teal: #0f766e;
+  --shadow: 0 12px 30px rgba(157, 23, 77, .10);
+  --soft-purple: #fae8fb; --soft-green: #e9faf1;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(217, 70, 239, .14), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(167, 139, 250, .16), transparent 27rem),
+    var(--page);
+}
+
+body[data-theme="shad"] {
+  --page: #fff4ed; --surface: #ffffff; --surface-soft: #ffeadd; --surface-line: #f5d5be;
+  --ink: #3b2412; --muted: #866550;
+  --purple: #ea580c; --purple-dark: #c2410c; --teal: #0f766e;
+  --shadow: 0 12px 30px rgba(120, 53, 15, .11);
+  --soft-purple: #ffedd9; --soft-green: #eafaf0;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(255, 125, 59, .16), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(61, 139, 255, .16), transparent 27rem),
+    var(--page);
+}
+
+body[data-theme="kashi"] {
+  color-scheme: light;
+  --page: #fbf8f1; --surface: #ffffff; --surface-soft: #fcfaf4; --surface-line: rgba(0, 128, 128, .18);
+  --ink: #1a2a3a; --muted: #4f6274; --purple: #008080; --purple-dark: #006666;
+  --teal: #007979; --yellow: #d4af37; --coral: #c25a48; --green: #0b7a5e;
+  --shadow: 0 10px 28px rgba(26, 42, 58, .08), 0 2px 6px rgba(26, 42, 58, .04);
+  --shadow-lg: 0 20px 44px rgba(26, 42, 58, .13);
+  --soft-purple: #eaf5f2; --soft-green: #e9f6ef;
+  background-color: #fbf8f1;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22350%22%20height=%22350%22%20viewBox=%220%200%20350%20350%22%3E%20%3Cdefs%3E%20%3Cg%20id=%22petal%22%3E%20%3Cpath%20d=%22M0%20-14%20C%2015%20-27%2015%20-45%200%20-60%20C%20-15%20-45%20-15%20-27%200%20-14%20Z%22/%3E%20%3C/g%3E%20%3Cg%20id=%22rosette%22%3E%20%3Ccircle%20r=%2260%22/%3E%20%3Ccircle%20r=%2245%22%20stroke-dasharray=%223%206%22/%3E%20%3Cuse%20href=%22%23petal%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(45)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(90)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(135)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(180)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(225)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(270)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22rotate(315)%22/%3E%20%3Ccircle%20r=%2216%22/%3E%20%3Cpath%20d=%22M0%20-16%20L%209%20-6%20L%200%204%20L%20-9%20-6%20Z%22/%3E%20%3Cpath%20d=%22M0%2016%20L%209%206%20L%200%20-4%20L%20-9%206%20Z%22/%3E%20%3Cpath%20d=%22M-16%200%20L%20-6%20-9%20L%204%200%20L%20-6%209%20Z%22/%3E%20%3Cpath%20d=%22M16%200%20L%206%20-9%20L%20-4%200%20L%206%209%20Z%22/%3E%20%3C/g%3E%20%3Cg%20id=%22corner-rosette%22%3E%20%3Ccircle%20r=%2246%22/%3E%20%3Ccircle%20r=%2233%22%20stroke-dasharray=%223%206%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(45)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(90)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(135)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(180)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(225)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(270)%22/%3E%20%3Cuse%20href=%22%23petal%22%20transform=%22scale(.72)%20rotate(315)%22/%3E%20%3Ccircle%20r=%2212%22/%3E%20%3C/g%3E%20%3Cg%20id=%22star%22%3E%20%3Cpath%20d=%22M0%20-24%20L%206%20-6%20L%2024%200%20L%206%206%20L%200%2024%20L%20-6%206%20L%20-24%200%20L%20-6%20-6%20Z%22/%3E%20%3Ccircle%20r=%225%22/%3E%20%3C/g%3E%20%3C/defs%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23008080%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.16%22%3E%20%3Cpath%20d=%22M175%200%20C%20222%2070%20280%20128%20350%20175%20C%20280%20222%20222%20280%20175%20350%20C%20128%20280%2070%20222%200%20175%20C%2070%20128%20128%2070%20175%200%20Z%22%20stroke=%22%23d4af37%22%20stroke-width=%221%22/%3E%20%3Cpath%20d=%22M0%200%20C%2055%2055%20120%2055%20175%200%20C%20230%2055%20295%2055%20350%200%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M0%20350%20C%2055%20295%20120%20295%20175%20350%20C%20230%20295%20295%20295%20350%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M0%200%20C%2055%2055%2055%20120%200%20175%20C%2055%20230%2055%20295%200%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cpath%20d=%22M350%200%20C%20295%2055%20295%20120%20350%20175%20C%20295%20230%20295%20295%20350%20350%22%20stroke=%22%23d4af37%22%20stroke-width=%22.9%22/%3E%20%3Cuse%20href=%22%23rosette%22%20transform=%22translate(175%20175)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(0%200)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(350%200)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(0%20350)%22/%3E%20%3Cuse%20href=%22%23corner-rosette%22%20transform=%22translate(350%20350)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(175%200)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(0%20175)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(350%20175)%22/%3E%20%3Cuse%20href=%22%23star%22%20transform=%22translate(175%20350)%22/%3E%20%3C/g%3E%20%3C/svg%3E"),
+    radial-gradient(circle at 9% 8%, rgba(212, 175, 55, .10), transparent 25rem),
+    radial-gradient(circle at 95% 26%, rgba(0, 128, 128, .08), transparent 27rem);
+  background-size: 350px 350px, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
+}
+
+/* تطبیق تم‌های تیره برای همهٔ کارت‌ها و نشان‌ها */
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .game-card { --lesson-ink: var(--pastel); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt { color: var(--ink); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .dock-item--games { --dock-accent: #93c5fd; }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .dock-item--films { --dock-accent: #5eead4; }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-chapter-pages,
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-chapter-label,
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .nav-ch-count {
+  color: var(--ch-soft, #93c5fd);
+}
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-chapter-pages {
+  background: color-mix(in srgb, var(--ch) 26%, var(--surface));
+  border-color: color-mix(in srgb, var(--ch-soft) 28%, transparent);
+}
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-badge--draft {
+  color: #fde68a;
+  background: rgba(245, 158, 11, .16);
+  border-color: rgba(251, 191, 36, .34);
+}
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-badge--review {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, .16);
+  border-color: rgba(52, 211, 153, .34);
+}
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-badge--bundle {
+  color: #5eead4;
+  background: rgba(20, 184, 166, .18);
+  border-color: rgba(94, 234, 212, .36);
+}
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-prog { color: #5eead4; }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-card.is-seen .film-prog,
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-chapter-done {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, .18);
+  border-color: rgba(52, 211, 153, .36);
+}
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter-pill.is-active {
+  color: #06211e;
+}
+
+/* ══════════════════════════════════════════════════
+   پاورقی
+   ══════════════════════════════════════════════════ */
+.page-footer {
+  text-align: center;
+  margin-top: clamp(28px, 4.5vw, 42px);
+  padding: 20px 16px 28px;
+  border-top: 1px solid var(--surface-line);
+  color: var(--muted);
+  font-size: .86rem;
+}
+.page-footer p { margin: 4px 0; }
+.page-footer a { color: var(--teal); font-weight: 700; text-decoration: none; }
+.page-footer a:hover { text-decoration: underline; }
+
+/* ══════════════════════════════════════════════════
+   انیمیشن‌های ظریف مدرسه و واکنش‌گرایی
+   ══════════════════════════════════════════════════ */
+.class-bell { width: 1.15em; height: 1.15em; vertical-align: middle; transform-origin: 50% 15%; }
+@media (prefers-reduced-motion:no-preference) {
+  .lesson-cover svg { transition: transform .22s ease-out; }
+  .game-card:focus-visible .lesson-cover svg { transform: rotate(-4deg) scale(1.06); }
+  @media (hover:hover) { .game-card:hover .lesson-cover svg { transform: rotate(-4deg) scale(1.06); } }
+  .paper-book, .paper-school { transform-box: fill-box; transform-origin: center bottom; }
+  .paper-book { animation: open-spread .55s ease-out both; }
+  .paper-school { animation: unfold-school .85s .25s cubic-bezier(.2, .8, .25, 1) both; }
+  @keyframes open-spread { from { transform: scale(.83, .65); opacity: .3; } }
+  @keyframes unfold-school { from { transform: skewX(-8deg) scaleY(.08); } 75% { transform: skewX(1deg) scaleY(1.03); } to { transform: none; } }
+  .flight-line { animation: chalk-flight 1.4s .8s ease-out both; }
+  .paper-plane { animation: plane-arrival 1.4s .8s ease-out both; }
+  .yard-pupil { animation: yard-hop .55s 1.2s ease-out 2; }
+  @keyframes chalk-flight { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes plane-arrival { from { transform: translate(-74px, 17px) rotate(-4deg); opacity: 0; } 35% { opacity: 1; } to { transform: none; } }
+  @keyframes yard-hop { 50% { transform: translateY(-4px); } }
+  .class-bell { animation: class-ring .75s ease-out 1; }
+  @keyframes class-ring { 25% { transform: rotate(15deg); } 55% { transform: rotate(-10deg); } 80% { transform: rotate(5deg); } }
+}
+
+@media (max-width: 960px) {
+  .school-dock { grid-template-columns: 1fr; }
+  .film-list--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+  .games-grid { grid-template-columns: 1fr; }
+  .film-list--2,
+  .film-list--3 { grid-template-columns: 1fr; }
+}
 @media (max-width: 600px) {
-  .page-header { grid-template-columns: 1fr 1fr; }
+  .page-header { grid-template-columns: 1fr 1fr; padding: 18px; }
   .back-link { grid-column: 2; }
-  .board-copy { grid-column:1 / -1; text-align:center; padding-bottom:0; }
-  .board-copy .page-title { justify-content:center; }
-  .school-drawing { grid-column:1 / -1; grid-row:3; width:180px; }
+  .board-copy { grid-column: 1 / -1; text-align: center; padding-bottom: 0; }
+  .board-copy .page-title { justify-content: center; }
+  .page-subtitle { margin-inline: auto; }
+  .board-axis { margin-inline: auto; }
+  .school-drawing { grid-column: 1 / -1; grid-row: 3; width: min(100%, 230px); }
+  .theme-btn { width: 40px; height: 40px; }
   .card-icon { width: 46px; height: 46px; }
+  .film-chapter-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .film-chapter-nav a:last-child { grid-column: 1 / -1; }
 }
-.board-axis { display:block; width:min(180px,70%); height:auto; margin-top:10px; }
-.class-register { display:inline-grid; place-items:center; flex:none; width:36px; height:36px; border-radius:10px; color:var(--ink); background:var(--surface-soft); border:1px solid var(--surface-line); }
-.class-register svg { width:24px; height:24px; }
-.card-cta .arrow { display:inline-grid; place-items:center; width:1.8em; height:1.8em; border-radius:50%; background:color-mix(in srgb,var(--pastel) 24%,var(--surface)); }
-@media (max-width:600px) { .board-axis { margin-inline:auto; } }
-.topic-row { flex-basis:100%; display:flex; gap:8px; flex-wrap:wrap; margin-bottom:3px; }
-.topic { color:var(--lesson-ink); font-weight:700; font-size:.82rem; }
-.topic::before { content:""; display:inline-block; width:.4em; height:.4em; margin-inline-end:.38em; background:currentColor; transform:rotate(45deg); vertical-align:middle; }
-/* A chalk underline and subject stamps, like sketches in a maths notebook. */
-.board-title-ink { display:inline-block; position:relative; padding-bottom:.12em; }
-.board-title-ink::after { content:""; position:absolute; inset:auto 3% 0 1%; height:4px; border-radius:75% 30%; background:#f4cb79; transform:rotate(-2deg); }
-/* Each lesson opens like a colour-coded graph-paper exercise book. */
-.game-card { --card-pad:clamp(18px,4vw,26px); }
-.game-card .card-top { position:relative; }
-.lesson-cover {
-  grid-column:1/-1; display:flex; align-items:center; justify-content:flex-start;
-  height:64px; margin:calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 3px;
-  padding-inline:var(--card-pad); color:var(--lesson-ink);
-  background-color:color-mix(in srgb,var(--pastel) 23%,var(--surface));
-  background-image:linear-gradient(90deg,transparent 95%,color-mix(in srgb,currentColor 12%,transparent) 95%),linear-gradient(transparent 95%,color-mix(in srgb,currentColor 12%,transparent) 95%);
-  background-size:16px 16px; border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);
+@media (max-width: 420px) {
+  .film-chapter-nav { padding: 8px; gap: 7px; }
+  .film-chapter-nav a { padding: 6px 8px; font-size: .78rem; gap: 6px; }
+  .film-chapter-meta { width: 100%; margin-inline-start: 0; }
+  .lesson-cover::before { font-size: .7rem; padding: 2px 8px; }
 }
-/* The perforated tear line and folded tab belong to the paper, not the link. */
-.lesson-cover { position:relative; }
-.lesson-cover::after { content:""; position:absolute; inset:auto 0 0; height:3px; background:repeating-linear-gradient(90deg,transparent 0 7px,currentColor 7px 10px); opacity:.18; pointer-events:none; }
-.lesson-stamp::before { content:""; position:absolute; top:-4px; left:50%; width:18px; height:7px; transform:translateX(-50%) rotate(6deg); background:color-mix(in srgb,var(--pastel) 70%,var(--surface)); border-inline:1px dashed var(--lesson-ink); }
-.game-card .card-cta { border-top-style:dashed; }
-.game-card .card-cta .arrow { background:var(--lesson-ink); color:var(--surface); }
-.lesson-cover svg { width:80px; height:46px; }
-.lesson-stamp { position:absolute; top:calc(17px - var(--card-pad)); left:0; padding:2px 10px; color:var(--lesson-ink); background:var(--surface); border:1px dashed currentColor; border-radius:4px; transform:rotate(-4deg); font-weight:700; direction:ltr; }
-.game-card::before { z-index:1; pointer-events:none; }
-@media (prefers-reduced-motion:no-preference) {
-  .lesson-cover svg { transition:transform .22s ease-out; }
-  .game-card:focus-visible .lesson-cover svg { transform:rotate(-4deg) scale(1.06); }
-  @media (hover:hover) { .game-card:hover .lesson-cover svg { transform:rotate(-4deg) scale(1.06); } }
-}
-.school-drawing { overflow:visible; }
-@media (min-width:601px) { .school-drawing { width:min(100%,400px); } }
-@media (max-width:600px) { .school-drawing { width:min(100%,240px); } }
-@media (prefers-reduced-motion:no-preference) {
-  .paper-book, .paper-school { transform-box:fill-box; transform-origin:center bottom; }
-  .paper-book { animation:open-spread .55s ease-out both; }
-  .paper-school { animation:unfold-school .85s .25s cubic-bezier(.2,.8,.25,1) both; }
-  @keyframes open-spread { from { transform:scale(.83,.65); opacity:.3; } }
-  @keyframes unfold-school { from { transform:skewX(-8deg) scaleY(.08); } 75% { transform:skewX(1deg) scaleY(1.03); } to { transform:none; } }
-  .flight-line { animation:chalk-flight 1.4s .8s ease-out both; }
-  .paper-plane { animation:plane-arrival 1.4s .8s ease-out both; }
-  .yard-pupil { animation:yard-hop .55s 1.2s ease-out 2; }
-  @keyframes chalk-flight { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
-  @keyframes plane-arrival { from { transform:translate(-74px,17px) rotate(-4deg); opacity:0; } 35% { opacity:1; } to { transform:none; } }
-  @keyframes yard-hop { 50% { transform:translateY(-4px); } }
-}
-.class-bell { width:1.25em; height:1.25em; vertical-align:middle; margin-inline-end:.25em; transform-origin:50% 15%; }
-@media (prefers-reduced-motion:no-preference) {
-  .class-bell { animation:class-ring .75s ease-out 1; }
-  @keyframes class-ring { 25% { transform:rotate(15deg); } 55% { transform:rotate(-10deg); } 80% { transform:rotate(5deg); } }
+@media (max-width: 340px) {
+  .film-chapter-nav { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .game-card, .card-cta .arrow, .page-header * { transition: none; animation: none; }
-  .game-card:hover, .game-card:hover .arrow { transform: none; }
+  .game-card, .card-cta .arrow, .page-header *, .film-card, .dock-item, .film-chapter-nav a { transition: none; animation: none; }
+  .game-card:hover, .game-card:hover .arrow, .film-card:hover, .dock-item:hover { transform: none; }
 }
+
+/* نقشهٔ فصل‌ها: دسترسی مستقیم بدون تغییر آدرس‌ها و ذخیره‌های پیشین */
+.learning-route { margin-top: 24px; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--surface-line); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
+.route-heading { display:flex; justify-content:space-between; align-items:end; gap:22px; }
+.route-heading h2 { margin: 3px 0 4px; font-size:clamp(1.3rem,2.5vw,1.75rem); line-height:1.5; color:var(--ink); }
+.route-heading p { margin:0; color:var(--muted); font-size:.88rem; max-width:60ch; }
+.route-eyebrow { color:var(--teal); font-size:.78rem; font-weight:900; }
+.route-facts { display:flex; gap:8px; flex-wrap:wrap; flex-shrink:0; }
+.route-facts span { border:1px solid var(--surface-line); background:var(--surface-soft); border-radius:12px; padding:8px 12px; color:var(--muted); font-size:.74rem; font-weight:800; white-space:nowrap; }
+.route-facts b { color:var(--ink); font-size:1.05rem; margin-inline-end:3px; }
+.route-steps { margin:22px 0 15px; padding:11px 14px; display:flex; flex-wrap:wrap; gap:9px 14px; align-items:center; border-radius:14px; background:var(--surface-soft); color:var(--muted); font-size:.8rem; font-weight:800; }
+.route-steps span { display:inline-flex; align-items:center; gap:7px; }.route-steps b { display:grid; place-items:center; width:24px; height:24px; border-radius:8px; background:var(--surface); color:var(--ink); border:1px solid var(--surface-line); }.route-steps i {font-style:normal; opacity:.65;}
+.route-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; }
+.route-card { min-width:0; display:flex; flex-direction:column; border:1px solid var(--surface-line); border-radius:16px; background:var(--surface); overflow:hidden; transition:var(--transition); }
+.route-card:hover { border-color:var(--route-color); box-shadow:var(--shadow); transform:translateY(-2px); }
+.route-main { color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:11px; padding:15px 13px 12px; min-height:96px; flex:1; }
+.route-main > span:nth-child(2) { min-width:0; flex:1; display:grid; gap:2px; line-height:1.45; }.route-main small {color:var(--muted); font-size:.68rem; font-weight:800}.route-main strong {font-size:.86rem}.route-main em {color:var(--muted);font-style:normal;font-size:.7rem}
+.route-number { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:var(--route-color); color:white; font-size:1.05rem; font-weight:900; }
+.route-arrow {color:var(--muted); font-size:1rem;}.route-exam { display:flex; justify-content:space-between; gap:8px; padding:9px 14px; border-top:1px solid var(--surface-line); color:var(--ink); background:var(--surface-soft); font-size:.72rem; font-weight:800; text-decoration:none; }.route-exam:hover {color:var(--teal);}
+.route-main:focus-visible,.route-exam:focus-visible {outline:3px solid var(--purple);outline-offset:-3px;}
+.route-note {margin:13px 0 0;color:var(--muted);font-size:.75rem;}
+.games-grid {grid-auto-rows:auto;}.game-card {min-width:0;}.film-chapter {scroll-margin-top:24px;}
+@media(max-width:900px){.route-heading {align-items:start;flex-direction:column;}.route-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:480px){.learning-route{padding:18px 14px}.route-grid{grid-template-columns:1fr}.route-main{min-height:74px}.route-steps{gap:8px;font-size:.74rem}.route-facts span{padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.route-card{transition:none}.route-card:hover{transform:none}}
+
 </style>
 
   <!-- Hakim Character -->
@@ -683,31 +1476,31 @@ body[data-theme="kashi"] .tag.educational{
     <!-- Header -->
     <header class="page-header">
       <button type="button" class="theme-btn" id="themeBtn" aria-label="انتخاب تم صفحه" title="تم صفحه" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18h1.4a1.8 1.8 0 0 0 1.1-3.2 1.8 1.8 0 0 1 1.1-3.2H18a3 3 0 0 0 3-3A8.6 8.6 0 0 0 12 3Z"/><circle cx="7.6" cy="10" r="1.1"/><circle cx="10.4" cy="6.9" r="1.1"/><circle cx="15" cy="7.2" r="1.1"/></svg></button>
-<div class="theme-panel" id="themePanel" role="dialog" aria-label="انتخاب تم صفحه">
-  <div class="theme-title">🎨 تم صفحه رو انتخاب کن</div>
-  <div class="theme-group">✨ تم اصلی حکیمستان</div>
-  <button type="button" class="theme-opt" data-theme="kashi"><span class="theme-dot" style="--sw:linear-gradient(135deg,#fbf8f1,#008080 55%,#d4af37)"></span><span class="theme-name">کاشی <small>(گنبد فیروزه‌ای — روشن)</small></span><span class="theme-check">✓</span></button>
-  <div class="theme-group">تیره</div>
-  <button type="button" class="theme-opt" data-theme="night"><span class="theme-dot" style="--sw:linear-gradient(135deg,#2a1a4a,#f5c76a)"></span><span class="theme-name">شب عرفانی</span><span class="theme-check">✓</span></button>
-  <button type="button" class="theme-opt" data-theme="ocean"><span class="theme-dot" style="--sw:linear-gradient(135deg,#0a2740,#38bdf8)"></span><span class="theme-name">اقیانوس نیمه‌شب</span><span class="theme-check">✓</span></button>
-  <button type="button" class="theme-opt" data-theme="forest"><span class="theme-dot" style="--sw:linear-gradient(135deg,#0a2e1f,#34d399)"></span><span class="theme-name">جنگل اسرارآمیز</span><span class="theme-check">✓</span></button>
-  <div class="theme-group">روشن</div>
-  <button type="button" class="theme-opt" data-theme="sunny"><span class="theme-dot" style="--sw:linear-gradient(135deg,#fff8ec,#f59e0b)"></span><span class="theme-name">صبح روشن</span><span class="theme-check">✓</span></button>
-  <button type="button" class="theme-opt" data-theme="sky"><span class="theme-dot" style="--sw:linear-gradient(135deg,#e0f2fe,#0ea5e9)"></span><span class="theme-name">آسمان آبی</span><span class="theme-check">✓</span></button>
-  <div class="theme-group">کارتونی</div>
-  <button type="button" class="theme-opt" data-theme="candy"><span class="theme-dot" style="--sw:linear-gradient(135deg,#f9a8d4,#a78bfa,#6ee7b7)"></span><span class="theme-name">آب‌نباتی</span><span class="theme-check">✓</span></button>
-  <button type="button" class="theme-opt" data-theme="shad"><span class="theme-dot" style="--sw:linear-gradient(135deg,#ff7d3b,#3d8bff)"></span><span class="theme-name">حکیمستان شاد</span><span class="theme-check">✓</span></button>
-  <div class="theme-group">✨ حالت ویژه</div>
-  <button type="button" class="theme-opt" data-theme="modern"><span class="theme-dot" style="--sw:linear-gradient(135deg,#ff7d3b,#3ba7ff)"></span><span class="theme-name">مدرن</span><span class="theme-check">✓</span></button>
-</div>
+      <div class="theme-panel" id="themePanel" role="dialog" aria-label="انتخاب تم صفحه">
+        <div class="theme-title">تم صفحه را انتخاب کن</div>
+        <div class="theme-group">تم اصلی حکیمستان</div>
+        <button type="button" class="theme-opt" data-theme="kashi"><span class="theme-dot" style="--sw:linear-gradient(135deg,#fbf8f1,#008080 55%,#d4af37)"></span><span class="theme-name">کاشی <small>(گنبد فیروزه‌ای — روشن)</small></span><span class="theme-check">✓</span></button>
+        <div class="theme-group">تیره</div>
+        <button type="button" class="theme-opt" data-theme="night"><span class="theme-dot" style="--sw:linear-gradient(135deg,#2a1a4a,#f5c76a)"></span><span class="theme-name">شب عرفانی</span><span class="theme-check">✓</span></button>
+        <button type="button" class="theme-opt" data-theme="ocean"><span class="theme-dot" style="--sw:linear-gradient(135deg,#0a2740,#38bdf8)"></span><span class="theme-name">اقیانوس نیمه‌شب</span><span class="theme-check">✓</span></button>
+        <button type="button" class="theme-opt" data-theme="forest"><span class="theme-dot" style="--sw:linear-gradient(135deg,#0a2e1f,#34d399)"></span><span class="theme-name">جنگل اسرارآمیز</span><span class="theme-check">✓</span></button>
+        <div class="theme-group">روشن</div>
+        <button type="button" class="theme-opt" data-theme="sunny"><span class="theme-dot" style="--sw:linear-gradient(135deg,#fff8ec,#f59e0b)"></span><span class="theme-name">صبح روشن</span><span class="theme-check">✓</span></button>
+        <button type="button" class="theme-opt" data-theme="sky"><span class="theme-dot" style="--sw:linear-gradient(135deg,#e0f2fe,#0ea5e9)"></span><span class="theme-name">آسمان آبی</span><span class="theme-check">✓</span></button>
+        <div class="theme-group">کارتونی</div>
+        <button type="button" class="theme-opt" data-theme="candy"><span class="theme-dot" style="--sw:linear-gradient(135deg,#f9a8d4,#a78bfa,#6ee7b7)"></span><span class="theme-name">آب‌نباتی</span><span class="theme-check">✓</span></button>
+        <button type="button" class="theme-opt" data-theme="shad"><span class="theme-dot" style="--sw:linear-gradient(135deg,#ff7d3b,#3d8bff)"></span><span class="theme-name">حکیمستان شاد</span><span class="theme-check">✓</span></button>
+        <div class="theme-group">حالت ویژه</div>
+        <button type="button" class="theme-opt" data-theme="modern"><span class="theme-dot" style="--sw:linear-gradient(135deg,#ff7d3b,#3ba7ff)"></span><span class="theme-name">مدرن</span><span class="theme-check">✓</span></button>
+      </div>
       <a href="index.html" class="back-link">
-        <span>←</span>
+        <span aria-hidden="true">←</span>
         <span>بازگشت به لابی</span>
       </a>
       <div class="board-copy">
-        <span class="board-label"><svg class="class-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-4v-3a5 5 0 0 0-10 0v3zm5 2a2 2 0 0 0 4 0M12 3V1M3 6l-2-2m20 2 2-2"/></svg> زنگ بازی · پایهٔ پنجم</span>
+        <span class="board-label"><svg class="class-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-4v-3a5 5 0 0 0-10 0v3zm5 2a2 2 0 0 0 4 0M12 3V1M3 6l-2-2m20 2 2-2"/></svg> زنگ ریاضی · پایهٔ پنجم</span>
         <h1 class="page-title"><span class="board-title-ink">مدرسه ریاضی</span></h1>
-        <p class="page-subtitle">زنگ ریاضی است! از میان ده بازی و هر هفت فصل کتاب پنجم، درس امروزت را انتخاب کن.</p>
+        <p class="page-subtitle">فصل دلخواهت را انتخاب کن؛ با فیلم و تمرین یاد بگیر، بازی کن و در ایستگاه پایان فصل آموخته‌هایت را بسنج.</p>
         <p class="atlas-total" id="atlasTotal" hidden></p>
         <svg class="board-axis" viewBox="0 0 182 25" fill="none" aria-hidden="true" focusable="false">
           <path d="M5 17h170l-5-3m5 3-5 3M13 13v8m32-8v8m32-8v8m32-8v8m32-8v8" stroke="#a5daca" stroke-width="1.5" stroke-linecap="round"/>
@@ -715,7 +1508,6 @@ body[data-theme="kashi"] .tag.educational{
         </svg>
       </div>
       <svg class="school-drawing" viewBox="0 -4 360 198" fill="none" aria-hidden="true" focusable="false">
-        <!-- The school is a paper model unfolding from a graph-paper book. -->
         <defs>
           <linearGradient id="paper-fold"><stop stop-color="#f7dfac"/><stop offset=".47" stop-color="#fff4d5"/><stop offset=".50" stop-color="#cda980"/><stop offset=".55" stop-color="#f0d9ab"/><stop offset="1" stop-color="#ffedc5"/></linearGradient>
           <pattern id="page-squares" width="12" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(-15)"><path d="M12 0H0V9" stroke="#517e79" opacity=".27"/></pattern>
@@ -727,28 +1519,24 @@ body[data-theme="kashi"] .tag.educational{
           <use href="#spread" fill="url(#paper-fold)"/><use href="#spread" fill="url(#page-squares)"/>
           <path d="m260 167 9 13 3-7 7 2-9-10" fill="#328d89"/>
         </g>
-        <!-- A paper plane traces a chalk arc above the classroom. -->
         <path class="flight-line" pathLength="1" stroke-dasharray="1" d="M222 30q22-24 39-10c12 9-2 17-7 8s16-21 41-18" stroke="#96d9cb" stroke-width="1.5"/>
         <g class="paper-plane" stroke="#fff1c2" stroke-width="1.4" stroke-linejoin="round"><path d="m292 9 28-8-13 18-5-7-10-3Z" fill="#e9bc73"/><path d="m302 12 18-11-14 13-2 5z" fill="#ffe6b0"/></g>
-        <!-- Bunting across the yard and warm light behind the chalk windows. -->
         <path d="M8 11Q78 44 148 12" stroke="#eef0c6" stroke-width="1.5"/>
         <path d="m26 19 6 13 8-9" fill="#f6bc92"/><path d="m53 26 7 12 8-11" fill="#99daca"/><path d="m82 27 8 11 6-13" fill="#ffdb80"/><path d="m110 24 9 8 4-12" fill="#eaaec4"/>
         <g class="paper-school">
           <path d="M82 80h196v45H82z" fill="#568e80"/><path d="m75 80 15-19h180l15 19z" fill="#c98167"/>
           <path d="m138 68 42-37 42 37v57h-84z" fill="#46786e"/><path d="m130 69 50-46 51 46-9 2-42-36-42 36z" fill="#eca783"/>
           <path d="M168 125V98a12 12 0 0 1 24 0v27" fill="#244e50"/>
-        <path d="M94 91h14v17H94zm23 0h13v17h-13zm114 0h13v17h-13zm23 0h13v17h-13z" fill="#ffda84" opacity=".58"/>
-        <!-- A school drawn from the shapes of a geometry lesson. -->
-        <g stroke="#ecf4db" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M35 128h291m-244-4V80h56m84 0h56v44M75 80l15-19h49m83 0h48l15 19"/>
-          <path d="M138 125V68l42-37 42 37v57m-92-56 50-45 51 45"/>
-          <path d="M168 125V98a12 12 0 0 1 24 0v27m-12-37v37M94 91h14v17H94zm23 0h13v17h-13zm114 0h13v17h-13zm23 0h13v17h-13z"/>
-          <circle cx="180" cy="63" r="11"/><path d="M180 56v7l6 3M180 23V5l22 5-22 5" stroke="#ffda84"/>
-        </g>
+          <path d="M94 91h14v17H94zm23 0h13v17h-13zm114 0h13v17h-13zm23 0h13v17h-13z" fill="#ffda84" opacity=".58"/>
+          <g stroke="#ecf4db" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M35 128h291m-244-4V80h56m84 0h56v44M75 80l15-19h49m83 0h48l15 19"/>
+            <path d="M138 125V68l42-37 42 37v57m-92-56 50-45 51 45"/>
+            <path d="M168 125V98a12 12 0 0 1 24 0v27m-12-37v37M94 91h14v17H94zm23 0h13v17h-13zm114 0h13v17h-13zm23 0h13v17h-13z"/>
+            <circle cx="180" cy="63" r="11"/><path d="M180 56v7l6 3M180 23V5l22 5-22 5" stroke="#ffda84"/>
+          </g>
         </g>
         <g stroke="#9ddac8" stroke-width="1.8" stroke-linejoin="round"><path d="m19 97 29-38 18 36zM44 66l7 6"/><circle cx="309" cy="42" r="17"/><path d="m296 53 26-22m-12-3v29" stroke-dasharray="3 4"/></g>
         <g stroke="#ffda84" stroke-width="2"><path d="M79 38h13m-6-7v14m206 56 8 8m0-8-8 8M48 136h45m175 0h35"/></g>
-        <!-- Two pupils and a perspective hopscotch path made of polygons. -->
         <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
           <g class="yard-pupil" stroke="#80502f"><circle cx="98" cy="132" r="4"/><path d="m98 137-1 10-5 7m5-7 6 6m-6-14-7-4m7 5 8-4"/></g>
           <g stroke="#425e78"><circle cx="260" cy="131" r="4"/><path d="m260 136 1 10 6 6m-6-6-6 8m5-15-7-6m7 7 8-3"/></g>
@@ -757,12 +1545,60 @@ body[data-theme="kashi"] .tag.educational{
       </svg>
     </header>
 
-    <!-- Games Grid -->
+    <section class="learning-route" aria-labelledby="routeTitle">
+      <div class="route-heading">
+        <div><span class="route-eyebrow">نقشهٔ یادگیری تو</span><h2 id="routeTitle">از کدام فصل شروع می‌کنی؟</h2><p>هر فصل یک مسیر مستقل دارد؛ فیلم‌ها و تمرین‌های موجود را ببین یا مستقیم به ایستگاه پایان فصل برو.</p></div>
+        <div class="route-facts" aria-label="امکانات مدرسه"><span><b>۷</b> فصل کتاب</span><span><b>۱۰</b> بازی اصلی</span><span><b>۷</b> آزمون فصل</span></div>
+      </div>
+      <div class="route-steps" aria-label="مراحل پیشنهادی یادگیری"><span><b>۱</b> یادگیری و تمرین</span><i aria-hidden="true">←</i><span><b>۲</b> بازی کوتاه</span><i aria-hidden="true">←</i><span><b>۳</b> آزمون و گواهی</span></div>
+      <div class="route-grid">
+        <article class="route-card" style="--route-color:#1d4fa8"><a class="route-main" href="#film-chapter-1"><span class="route-number">۱</span><span><small>فصل ۱</small><strong>عددنویسی و الگوها</strong><em>عدد، زمان و الگو</em></span><span class="route-arrow" aria-hidden="true">←</span></a><a class="route-exam" href="games/math-ch1-end.html">ایستگاه پایان فصل <span aria-hidden="true">←</span></a></article>
+        <article class="route-card" style="--route-color:#9a5216"><a class="route-main" href="#film-chapter-2"><span class="route-number">۲</span><span><small>فصل ۲</small><strong>کسر</strong><em>عدد مخلوط و کسرها</em></span><span class="route-arrow" aria-hidden="true">←</span></a><a class="route-exam" href="games/math-ch2-end.html">ایستگاه پایان فصل <span aria-hidden="true">←</span></a></article>
+        <article class="route-card" style="--route-color:#0f766e"><a class="route-main" href="#film-chapter-3"><span class="route-number">۳</span><span><small>فصل ۳</small><strong>نسبت، تناسب و درصد</strong><em>نسبت و درصد</em></span><span class="route-arrow" aria-hidden="true">←</span></a><a class="route-exam" href="games/math-ch3-end.html">ایستگاه پایان فصل <span aria-hidden="true">←</span></a></article>
+        <article class="route-card" style="--route-color:#36599c"><a class="route-main" href="#film-chapter-4"><span class="route-number">۴</span><span><small>فصل ۴</small><strong>تقارن و چندضلعی‌ها</strong><em>تقارن و نیمساز</em></span><span class="route-arrow" aria-hidden="true">←</span></a><a class="route-exam" href="games/math-ch4-end.html">ایستگاه پایان فصل <span aria-hidden="true">←</span></a></article>
+        <article class="route-card" style="--route-color:#4d6b26"><a class="route-main" href="#film-chapter-5"><span class="route-number">۵</span><span><small>فصل ۵</small><strong>عددهای اعشاری</strong><em>عدد و محاسبه</em></span><span class="route-arrow" aria-hidden="true">←</span></a><a class="route-exam" href="games/math-ch5-end.html">ایستگاه پایان فصل <span aria-hidden="true">←</span></a></article>
+        <article class="route-card" style="--route-color:#0b6b78"><a class="route-main" href="#film-chapter-6"><span class="route-number">۶</span><span><small>فصل ۶</small><strong>اندازه‌گیری</strong><em>مساحت، حجم و گنجایش</em></span><span class="route-arrow" aria-hidden="true">←</span></a><a class="route-exam" href="games/math-ch6-end.html">ایستگاه پایان فصل <span aria-hidden="true">←</span></a></article>
+        <article class="route-card" style="--route-color:#5b3da8"><a class="route-main" href="#film-chapter-7"><span class="route-number">۷</span><span><small>فصل ۷</small><strong>آمار و احتمال</strong><em>نمودار و احتمال</em></span><span class="route-arrow" aria-hidden="true">←</span></a><a class="route-exam" href="games/math-ch7-end.html">ایستگاه پایان فصل <span aria-hidden="true">←</span></a></article>
+      </div>
+      <p class="route-note">وضعیت فیلم‌ها در هر فصل مشخص است؛ پیشرفت روی همین دستگاه نگه‌داری می‌شود.</p>
+    </section>
+
+    <!-- Quick Wayfinding Dock -->
+    <nav class="school-dock" aria-label="بخش‌های مدرسه ریاضی">
+      <a href="#main" class="dock-item dock-item--games">
+        <span class="dock-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10h4M9 8v4M14 10h3M14 14h3M7 15h4"/></svg></span>
+        <span class="dock-copy"><b>بازی‌های تعاملی فصل به فصل</b><small>از فصل ۱ تا فصل ۷ به‌ترتیب کتاب</small></span>
+        <span class="dock-count">۱۰ بازی</span>
+      </a>
+      <a href="#films-section" class="dock-item dock-item--films">
+        <span class="dock-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg></span>
+        <span class="dock-copy"><b>فیلم‌های حل تمرین کتاب</b><small>هر ۷ فصل به ترتیب دقیق صفحه‌های کتاب</small></span>
+        <span class="dock-count">۷ فصل</span>
+      </a>
+    </nav>
+
+    <!-- Games Grid: 10 interactive games ordered Chapter 1 -> Chapter 7 -->
     <main class="games-grid has-heading" id="main" aria-labelledby="lessonList">
-    <div class="lesson-heading" id="lessonList"><span class="class-register" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="m5 8 4 1m6 0 4-1m-14 4 4 1m6 0 4-1"/></svg></span>کلاس امروزت را انتخاب کن</div>
-      <!-- Game 0: عددستان — جدول ارزش مکانی و معرفی میلیارد (فصل اول) -->
-      <a href="games/math-adad.html" class="game-card adad-card" data-prog="adad" data-game="math-adad" aria-label="ورود به عددستان؛ جدول ارزش مکانی، ماشین ضرب در ده و معرفی میلیارد در ده ایستگاه">
-        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="22" height="22" rx="4"/><rect x="29" y="12" width="22" height="22" rx="4"/><rect x="54" y="12" width="22" height="22" rx="4"/><path d="M4 7h72" stroke-dasharray="2 4"/><path d="M10 40h60" /><path d="m64 36 6 4-6 4"/></svg></div><span class="lesson-stamp" aria-hidden="true">۱٬۰۰۰٬۰۰۰٬۰۰۰</span>
+      <div class="lesson-heading" id="lessonList">
+        <span class="class-register" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="m5 8 4 1m6 0 4-1m-14 4 4 1m6 0 4-1"/></svg></span>
+        <span>بازی‌های تعاملی فصل به فصل</span>
+        <span class="lesson-heading-sub">فصل ۱ تا ۷ · ۱۰ بازی</span>
+      </div>
+
+      <div class="games-filter" id="gamesFilter" role="toolbar" aria-label="انتخاب فصل بازی‌ها">
+        <button type="button" class="filter-pill is-active" data-ch-filter="all" aria-pressed="true">همهٔ فصل‌ها (۱۰)</button>
+        <button type="button" class="filter-pill" data-ch-filter="1" aria-pressed="false">فصل ۱ · عددنویسی</button>
+        <button type="button" class="filter-pill" data-ch-filter="2" aria-pressed="false">فصل ۲ · کسر</button>
+        <button type="button" class="filter-pill" data-ch-filter="3" aria-pressed="false">فصل ۳ · نسبت و درصد</button>
+        <button type="button" class="filter-pill" data-ch-filter="4" aria-pressed="false">فصل ۴ · تقارن</button>
+        <button type="button" class="filter-pill" data-ch-filter="5" aria-pressed="false">فصل ۵ · اعشاری</button>
+        <button type="button" class="filter-pill" data-ch-filter="6" aria-pressed="false">فصل ۶ · اندازه‌گیری</button>
+        <button type="button" class="filter-pill" data-ch-filter="7" aria-pressed="false">فصل ۷ · آمار</button>
+      </div>
+
+      <!-- فصل ۱ — Game 1: عددستان -->
+      <a href="games/math-adad.html" class="game-card adad-card" data-prog="adad" data-game="math-adad" data-chapter="1" aria-label="ورود به عددستان؛ جدول ارزش مکانی، ماشین ضرب در ده و معرفی میلیارد در ده ایستگاه">
+        <div class="card-top"><div class="lesson-cover" data-ch="فصل ۱" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="22" height="22" rx="4"/><rect x="29" y="12" width="22" height="22" rx="4"/><rect x="54" y="12" width="22" height="22" rx="4"/><path d="M4 7h72" stroke-dasharray="2 4"/><path d="M10 40h60"/><path d="m64 36 6 4-6 4"/></svg></div><span class="lesson-stamp" aria-hidden="true">۱٬۰۰۰٬۰۰۰٬۰۰۰</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
               <rect x="5" y="14" width="11" height="20" rx="3"/>
@@ -779,15 +1615,14 @@ body[data-theme="kashi"] .tag.educational{
         <div class="card-tags">
           <div class="topic-row"><span class="topic">ارزش مکانی</span><span class="topic">میلیارد</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ جدول ارزش مکانی منتظر توست!</span></div>
-          <span class="tag">۱۰ ایستگاه، ۵۹ تمرین</span>
+          <span class="tag">۱۰ ایستگاه · ۵۹ تمرین</span>
         </div>
-        <span class="card-cta"><span class="cta-text">ورود به عددستان</span> <span class="arrow" aria-hidden="true">←</span>
-        </span>
+        <span class="card-cta"><span class="cta-text">ورود به عددستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
 
-      <!-- Game 1: تقسیم چکشی -->
-      <a href="games/math-learning-1.html" class="game-card division-card" data-prog="learning-1">
-        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h25m9 0h25" stroke-dasharray="3 4"/><g fill="currentColor" stroke="none"><circle cx="15" cy="16" r="2.5"/><circle cx="15" cy="30" r="2.5"/><circle cx="26" cy="16" r="2.5"/><circle cx="26" cy="30" r="2.5"/><circle cx="49" cy="16" r="2.5"/><circle cx="49" cy="30" r="2.5"/><circle cx="60" cy="16" r="2.5"/><circle cx="60" cy="30" r="2.5"/></g><rect x="7" y="8" width="27" height="30" rx="5"/><rect x="41" y="8" width="27" height="30" rx="5"/></svg></div><span class="lesson-stamp" aria-hidden="true">۸ ÷ ۲</span>
+      <!-- فصل ۱ — Game 2: تقسیم چکشی -->
+      <a href="games/math-learning-1.html" class="game-card division-card" data-prog="learning-1" data-chapter="1">
+        <div class="card-top"><div class="lesson-cover" data-ch="فصل ۱" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h25m9 0h25" stroke-dasharray="3 4"/><g fill="currentColor" stroke="none"><circle cx="15" cy="16" r="2.5"/><circle cx="15" cy="30" r="2.5"/><circle cx="26" cy="16" r="2.5"/><circle cx="26" cy="30" r="2.5"/><circle cx="49" cy="16" r="2.5"/><circle cx="49" cy="30" r="2.5"/><circle cx="60" cy="16" r="2.5"/><circle cx="60" cy="30" r="2.5"/></g><rect x="7" y="8" width="27" height="30" rx="5"/><rect x="41" y="8" width="27" height="30" rx="5"/></svg></div><span class="lesson-stamp" aria-hidden="true">۸ ÷ ۲</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
               <path d="m11 11 9-7 14 14-8 9L11 11Z"/>
@@ -802,15 +1637,14 @@ body[data-theme="kashi"] .tag.educational{
         <div class="card-tags">
           <div class="topic-row"><span class="topic">تقسیم</span><span class="topic">باقی‌مانده</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ چکش تقسیم منتظر توست!</span></div>
-          <span class="tag">✨ ۵ مرحله</span>
+          <span class="tag">۵ مرحله</span>
         </div>
-        <span class="card-cta"><span class="cta-text">ورود به تقسیم چکشی</span> <span class="arrow" aria-hidden="true">←</span>
-        </span>
+        <span class="card-cta"><span class="cta-text">ورود به تقسیم چکشی</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
 
-      <!-- Game 2: مأموریت زمان -->
-      <a href="games/math-time-mission.html" class="game-card time-card" data-prog="time-mission">
-        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="23" r="18"/><path d="M40 8v3m15 12h-3m-12 15v-3m-15-12h3M40 23l2-9m-2 9v12"/><circle cx="40" cy="23" r="2" fill="currentColor"/></svg></div><span class="lesson-stamp" aria-hidden="true">۱۲:۳۰</span>
+      <!-- فصل ۱ — Game 3: مأموریت زمان -->
+      <a href="games/math-time-mission.html" class="game-card time-card" data-prog="time-mission" data-chapter="1">
+        <div class="card-top"><div class="lesson-cover" data-ch="فصل ۱" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="23" r="18"/><path d="M40 8v3m15 12h-3m-12 15v-3m-15-12h3M40 23l2-9m-2 9v12"/><circle cx="40" cy="23" r="2" fill="currentColor"/></svg></div><span class="lesson-stamp" aria-hidden="true">۱۲:۳۰</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
               <circle cx="24" cy="26" r="16"/>
@@ -825,15 +1659,14 @@ body[data-theme="kashi"] .tag.educational{
         <div class="card-tags">
           <div class="topic-row"><span class="topic">ساعت</span><span class="topic">گذر زمان</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ ساعت‌های رصدخانه منتظر تواند!</span></div>
-          <span class="tag">⏱️ ۸ مرحله</span>
+          <span class="tag">۸ مرحله</span>
         </div>
-        <span class="card-cta"><span class="cta-text">ورود به مأموریت زمان</span> <span class="arrow" aria-hidden="true">←</span>
-        </span>
+        <span class="card-cta"><span class="cta-text">ورود به مأموریت زمان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
 
-      <!-- Game 3: الگوستان -->
-      <a href="games/math-olgoha.html" class="game-card pattern-card" data-prog="olgoha">
-        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 34 10-18 10 18zm25 0 10-18 10 18zm0-15L39 2l10 17zm24 15 10-18 10 18z"/><path d="M52 10h22" stroke-dasharray="2 4"/></svg></div><span class="lesson-stamp" aria-hidden="true">۲، ۴، ۶</span>
+      <!-- فصل ۱ — Game 4: الگوستان -->
+      <a href="games/math-olgoha.html" class="game-card pattern-card" data-prog="olgoha" data-chapter="1">
+        <div class="card-top"><div class="lesson-cover" data-ch="فصل ۱" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 34 10-18 10 18zm25 0 10-18 10 18zm0-15L39 2l10 17zm24 15 10-18 10 18z"/><path d="M52 10h22" stroke-dasharray="2 4"/></svg></div><span class="lesson-stamp lesson-stamp--rtl" aria-hidden="true">۲، ۴، ۶</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
               <path d="m24 4 18 20-18 20L6 24 24 4Z"/>
@@ -848,15 +1681,14 @@ body[data-theme="kashi"] .tag.educational{
         <div class="card-tags">
           <div class="topic-row"><span class="topic">الگوی عددی</span><span class="topic">الگوی شکلی</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ اولین الگو منتظر توست!</span></div>
-          <span class="tag">✨ ۵ سرزمین</span>
+          <span class="tag">۵ سرزمین</span>
         </div>
-        <span class="card-cta"><span class="cta-text">ورود به الگوستان</span> <span class="arrow" aria-hidden="true">←</span>
-        </span>
+        <span class="card-cta"><span class="cta-text">ورود به الگوستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
 
-      <!-- Game 4: کسرستان — کارت با هویت رنگی کسرستان -->
-      <a href="games/math-fasl2.html" class="game-card kasrestan-card" data-prog="fasl2" data-game="math-fasl2" aria-label="ورود به کسرستان؛ کسر‌ها و چهار عمل در شش جزیره و ۵۸ فعالیت">
-        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="23" r="18"/><path d="M40 5a18 18 0 1 0 18 18H40Z" fill="currentColor" opacity=".3"/><path d="M22 23h36M40 5v36"/></svg></div><span class="lesson-stamp" aria-hidden="true">¾</span>
+      <!-- فصل ۲ — Game 5: کسرستان -->
+      <a href="games/math-fasl2.html" class="game-card kasrestan-card" data-prog="fasl2" data-game="math-fasl2" data-chapter="2" aria-label="ورود به کسرستان؛ کسرها و چهار عمل در شش جزیره و ۵۸ فعالیت">
+        <div class="card-top"><div class="lesson-cover" data-ch="فصل ۲" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="23" r="18"/><path d="M40 5a18 18 0 1 0 18 18H40Z" fill="currentColor" opacity=".3"/><path d="M22 23h36M40 5v36"/></svg></div><span class="lesson-stamp" aria-hidden="true">¾</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
               <circle cx="24" cy="24" r="17"/>
@@ -872,15 +1704,15 @@ body[data-theme="kashi"] .tag.educational{
         <div class="card-tags">
           <div class="topic-row"><span class="topic">کسر</span><span class="topic">عدد مخلوط</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ قایق‌های کسرستان منتظر تواند!</span></div>
-          <span class="tag ks">✨ ۶ جزیره · ۵۸ فعالیت</span>
-          <span class="tag ks">🔗 پنل معلم</span>
+          <span class="tag ks">۶ جزیره · ۵۸ فعالیت</span>
+          <span class="tag ks">پنل معلم</span>
         </div>
-        <span class="card-cta"><span class="cta-text">ورود به کسرستان</span> <span class="arrow" aria-hidden="true">←</span>
-        </span>
+        <span class="card-cta"><span class="cta-text">ورود به کسرستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
-      <!-- Game 5: نسبتستان — کارت اختصاصی نسبت، تناسب و درصد -->
-      <a href="games/math-nesbat.html" class="game-card nesbat-card" data-prog="nesbat" data-game="math-nesbat" aria-label="ورود به نسبتستان؛ نسبت، تناسب و درصد در پنج سرزمین">
-        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="15" width="68" height="16" rx="3"/><path d="M7 17h15v12H7z" fill="currentColor" opacity=".5"/><path d="M22 15v16m17-16v16m17-16v16"/></svg></div><span class="lesson-stamp" aria-hidden="true">۲۵٪</span>
+
+      <!-- فصل ۳ — Game 6: نسبتستان -->
+      <a href="games/math-nesbat.html" class="game-card nesbat-card" data-prog="nesbat" data-game="math-nesbat" data-chapter="3" aria-label="ورود به نسبتستان؛ نسبت، تناسب و درصد در پنج سرزمین">
+        <div class="card-top"><div class="lesson-cover" data-ch="فصل ۳" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="15" width="68" height="16" rx="3"/><path d="M7 17h15v12H7z" fill="currentColor" opacity=".5"/><path d="M22 15v16m17-16v16m17-16v16"/></svg></div><span class="lesson-stamp lesson-stamp--rtl" aria-hidden="true">۲۵٪</span>
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
               <circle cx="24" cy="24" r="17"/>
@@ -896,268 +1728,513 @@ body[data-theme="kashi"] .tag.educational{
         <div class="card-tags">
           <div class="topic-row"><span class="topic">تناسب</span><span class="topic">درصد</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ اولین سرزمین منتظر توست!</span></div>
-          <span class="tag ns">✨ ۵ سرزمین · ۶۷ فعالیت</span>
-          <span class="tag ns">🔗 پنل معلم</span>
+          <span class="tag ns">۵ سرزمین · ۶۷ فعالیت</span>
+          <span class="tag ns">پنل معلم</span>
         </div>
-        <span class="card-cta"><span class="cta-text">ورود به نسبتستان</span> <span class="arrow" aria-hidden="true">←</span>
-        </span>
+        <span class="card-cta"><span class="cta-text">ورود به نسبتستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
-      <!-- Game 6: نقشستان -->
-      <a href="games/math-geometry.html" class="game-card geometry-card" data-prog="geometry" data-game="math-geometry" aria-label="ورود به نقشستان؛ تقارن و چندضلعی‌ها در دوازده ایستگاه">
-        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 35 26-28 26 28z"/><path d="M40 3v39" stroke-dasharray="3 3"/><path d="M40 29h6v6"/></svg></div><span class="lesson-stamp" aria-hidden="true">۹۰°</span><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m24 5 6 13 13 6-13 6-6 13-6-13-13-6 13-6Z"/><path d="M24 5v38M5 24h38"/></svg></div>
-          <div class="card-info"><h2 class="card-name">نقشستان</h2><p class="card-desc">تقارن، زاویه و چندضلعی‌ها را با ساختن یاد بگیر؛ نقطه‌ها را قرینه کن، نیمساز بساز و راز قطرها را کشف کن. همراه حکیم، تمرین‌ها را انجام بده و گواهیِ فهرست‌دار پیشرفتت را بگیر.</p></div>
+
+      <!-- فصل ۴ — Game 7: نقشستان -->
+      <a href="games/math-geometry.html" class="game-card geometry-card" data-prog="geometry" data-game="math-geometry" data-chapter="4" aria-label="ورود به نقشستان؛ تقارن و چندضلعی‌ها در دوازده ایستگاه">
+        <div class="card-top"><div class="lesson-cover" data-ch="فصل ۴" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 35 26-28 26 28z"/><path d="M40 3v39" stroke-dasharray="3 3"/><path d="M40 29h6v6"/></svg></div><span class="lesson-stamp lesson-stamp--rtl" aria-hidden="true">۹۰°</span>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m24 5 6 13 13 6-13 6-6 13-6-13-13-6 13-6Z"/><path d="M24 5v38M5 24h38"/></svg></div>
+          <div class="card-info">
+            <h2 class="card-name">نقشستان</h2>
+            <p class="card-desc">تقارن، زاویه و چندضلعی‌ها را با ساختن یاد بگیر؛ نقطه‌ها را قرینه کن، نیمساز بساز و راز قطرها را کشف کن. همراه حکیم، تمرین‌ها را انجام بده و گواهیِ فهرست‌دار پیشرفتت را بگیر.</p>
+          </div>
         </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">تقارن</span><span class="topic">چندضلعی</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ آینهٔ تقارن منتظر توست!</span></div>
-          <span class="tag">✨ ۱۲ ایستگاه · ۴۸ تمرین</span><span class="tag">🔗 پنل معلم</span></div>
+          <span class="tag">۱۲ ایستگاه · ۴۸ تمرین</span>
+          <span class="tag">پنل معلم</span>
+        </div>
         <span class="card-cta"><span class="cta-text">ورود به نقشستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
-      <a href="games/math-decimals.html" class="game-card decimals-card" data-prog="decimals" data-game="math-decimals" aria-label="ورود به ممیزستان؛ عددهای اعشاری ریاضی پنجم">
-        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28h70m-4-4 4 4-4 4M7 22v12m6-9v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-9v12"/><circle cx="49" cy="28" r="4" fill="currentColor"/><path d="M49 11v9"/></svg></div><span class="lesson-stamp" aria-hidden="true">۰٫۷</span><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="6"/><path d="M18 8v32M30 8v32M6 24h36"/></svg></div><div class="card-info"><h2 class="card-name">ممیزستان</h2><p class="card-desc">بین صفر و یک چه عددهایی پنهان شده‌اند؟ با دهم‌ها و صدم‌ها عدد بساز، جایش را روی محور پیدا کن و با شکل‌ها نشان بده وقتی دو عدد اعشاری را جمع می‌کنی چه اتفاقی می‌افتد.</p></div></div>
+
+      <!-- فصل ۵ — Game 8: ممیزستان -->
+      <a href="games/math-decimals.html" class="game-card decimals-card" data-prog="decimals" data-game="math-decimals" data-chapter="5" aria-label="ورود به ممیزستان؛ عددهای اعشاری ریاضی پنجم">
+        <div class="card-top"><div class="lesson-cover" data-ch="فصل ۵" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28h70m-4-4 4 4-4 4M7 22v12m6-9v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-6v6m6-9v12"/><circle cx="49" cy="28" r="4" fill="currentColor"/><path d="M49 11v9"/></svg></div><span class="lesson-stamp" aria-hidden="true">۰٫۷</span>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="6"/><path d="M18 8v32M30 8v32M6 24h36"/></svg></div>
+          <div class="card-info">
+            <h2 class="card-name">ممیزستان</h2>
+            <p class="card-desc">بین صفر و یک چه عددهایی پنهان شده‌اند؟ با دهم‌ها و صدم‌ها عدد بساز، جایش را روی محور پیدا کن و با شکل‌ها نشان بده وقتی دو عدد اعشاری را جمع می‌کنی چه اتفاقی می‌افتد.</p>
+          </div>
+        </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">اعشار</span><span class="topic">محور اعداد</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ اولین ممیز منتظر توست!</span></div>
-          <span class="tag">۱۱ ایستگاه · ۷۶ تمرین</span><span class="tag">🔗 پنل معلم</span></div>
+          <span class="tag">۱۱ ایستگاه · ۷۶ تمرین</span>
+          <span class="tag">پنل معلم</span>
+        </div>
         <span class="card-cta"><span class="cta-text">ورود به ممیزستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
-      <!-- Game 8: پیمانه‌ستان — فصل ششم (اندازه‌گیری: مساحت، محیط دایره، حجم و گنجایش) -->
-      <a href="games/math-measurement.html" class="game-card measurement-card" data-prog="measurement" data-game="math-measurement" aria-label="ورود به پیمانه‌ستان؛ مساحت، محیط دایره، حجم و گنجایش ریاضی پنجم">
-        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="24,8 42,23 24,38 6,23"/><rect x="49" y="10" width="22" height="28" rx="3"/><path d="M49 24h22"/><path d="M53 17h6M53 31h6"/></svg></div><span class="lesson-stamp" aria-hidden="true">۱ L</span><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><polygon points="24,6 40,20 24,34 8,20"/><path d="M14 38h20M18 43h12"/></svg></div><div class="card-info"><h2 class="card-name">پیمانه‌ستان</h2><p class="card-desc">مساحت لوزی و ذوزنقه را با برش و چسباندن شکل‌ها کشف کن، محیط دایره را با عدد پی اندازه بگیر و در کارگاه سه‌بعدی حجم مکعب‌مستطیل و گنجایش لیتر و سی‌سی را بساز.</p></div></div>
+
+      <!-- فصل ۶ — Game 9: پیمانه‌ستان -->
+      <a href="games/math-measurement.html" class="game-card measurement-card" data-prog="measurement" data-game="math-measurement" data-chapter="6" aria-label="ورود به پیمانه‌ستان؛ مساحت، محیط دایره، حجم و گنجایش ریاضی پنجم">
+        <div class="card-top"><div class="lesson-cover" data-ch="فصل ۶" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="24,8 42,23 24,38 6,23"/><rect x="49" y="10" width="22" height="28" rx="3"/><path d="M49 24h22"/><path d="M53 17h6M53 31h6"/></svg></div><span class="lesson-stamp lesson-stamp--rtl" aria-hidden="true">۱ لیتر</span>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><polygon points="24,6 40,20 24,34 8,20"/><path d="M14 38h20M18 43h12"/></svg></div>
+          <div class="card-info">
+            <h2 class="card-name">پیمانه‌ستان</h2>
+            <p class="card-desc">مساحت لوزی و ذوزنقه را با برش و چسباندن شکل‌ها کشف کن، محیط دایره را با عدد پی اندازه بگیر و در کارگاه سه‌بعدی حجم مکعب‌مستطیل و گنجایش لیتر و سی‌سی را بساز.</p>
+          </div>
+        </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">مساحت و حجم</span><span class="topic">گنجایش</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ خط‌کش و پیمانه منتظر تواند!</span></div>
-          <span class="tag">✨ ۱۰ ایستگاه · ۵۰ تمرین</span><span class="tag">🔗 پنل معلم</span></div>
+          <span class="tag">۱۰ ایستگاه · ۵۰ تمرین</span>
+          <span class="tag">پنل معلم</span>
+        </div>
         <span class="card-cta"><span class="cta-text">ورود به پیمانه‌ستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
-      <!-- Game 9: آمارستان — فصل هفتم (آمار، نمودار خط شکسته، میانگین و احتمال) -->
-      <a href="games/math-stats.html" class="game-card stats-card" data-prog="stats" data-game="math-stats" aria-label="ورود به آمارستان؛ نمودار خط شکسته، میانگین و احتمال ریاضی پنجم">
-        <div class="card-top"><div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38V10M10 38h60"/><polyline points="16,32 30,20 44,20 62,11"/><circle cx="16" cy="32" r="2.5" fill="currentColor"/><circle cx="30" cy="20" r="2.5" fill="currentColor"/><circle cx="44" cy="20" r="2.5" fill="currentColor"/><circle cx="62" cy="11" r="2.5" fill="currentColor"/></svg></div><span class="lesson-stamp" aria-hidden="true">میانگین</span><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40V10M8 40h32"/><polyline points="14,32 23,21 31,25 39,13"/><circle cx="39" cy="13" r="3"/></svg></div><div class="card-info"><h2 class="card-name">آمارستان</h2><p class="card-desc">جدول داده‌ها و نمودار خط شکسته را گام‌به‌گام رسم کن، برج‌های نابرابر را هم‌قد کن تا راز میانگین را بیابی و با چرخندهٔ شانس و دو تاس احتمال را آزمایش کن.</p></div></div>
+
+      <!-- فصل ۷ — Game 10: آمارستان -->
+      <a href="games/math-stats.html" class="game-card stats-card" data-prog="stats" data-game="math-stats" data-chapter="7" aria-label="ورود به آمارستان؛ نمودار خط شکسته، میانگین و احتمال ریاضی پنجم">
+        <div class="card-top"><div class="lesson-cover" data-ch="فصل ۷" aria-hidden="true"><svg viewBox="0 0 80 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38V10M10 38h60"/><polyline points="16,32 30,20 44,20 62,11"/><circle cx="16" cy="32" r="2.5" fill="currentColor"/><circle cx="30" cy="20" r="2.5" fill="currentColor"/><circle cx="44" cy="20" r="2.5" fill="currentColor"/><circle cx="62" cy="11" r="2.5" fill="currentColor"/></svg></div><span class="lesson-stamp lesson-stamp--rtl" aria-hidden="true">میانگین</span>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40V10M8 40h32"/><polyline points="14,32 23,21 31,25 39,13"/><circle cx="39" cy="13" r="3"/></svg></div>
+          <div class="card-info">
+            <h2 class="card-name">آمارستان</h2>
+            <p class="card-desc">جدول داده‌ها و نمودار خط شکسته را گام‌به‌گام رسم کن، برج‌های نابرابر را هم‌قد کن تا راز میانگین را بیابی و با چرخندهٔ شانس و دو تاس احتمال را آزمایش کن.</p>
+          </div>
+        </div>
         <div class="card-tags">
           <div class="topic-row"><span class="topic">میانگین</span><span class="topic">نمودار و احتمال</span></div>
           <div class="trip-progress" aria-hidden="true"><span class="tp-bar"><i></i></span><span class="tp-txt">هنوز شروع نکرده‌ای؛ اولین نمودار منتظر توست!</span></div>
-          <span class="tag">✨ ۹ ایستگاه · ۴۵ تمرین</span><span class="tag">🔗 پنل معلم</span></div>
+          <span class="tag">۹ ایستگاه · ۴۵ تمرین</span>
+          <span class="tag">پنل معلم</span>
+        </div>
         <span class="card-cta"><span class="cta-text">ورود به آمارستان</span> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
     </main>
 
-    <!-- برنامه‌های تمرین کتاب (games/riazi5-pNN.html): فیلم، بازی، پاسخ‌ها و آزمون پایانی؛ پیشرفت در hakim.riazi5.v1 -->
-    <section class="film-shelf" aria-labelledby="progShelfTitle">
-      <h2 id="progShelfTitle">📘 برنامه‌های تمرین کتاب (فصل ۳)</h2>
-      <p>هر برنامه یک فیلم حل تمرین با صدای حکیم دارد، به‌همراه بازی‌های همان صفحه‌ها، پاسخ همهٔ پرسش‌های کتاب و آزمون پایانی با گواهی‌نامه. نتیجهٔ آزمون برای آموزگار فرستاده می‌شود.</p>
-      <div class="film-list">
-        <a href="games/riazi5-p86.html" class="film-card" data-prog-lesson="86" aria-label="برنامهٔ تمرین نسبت‌های مساوی، صفحه‌های ۸۶ و ۸۷">
-          <span class="film-ic" aria-hidden="true">➗</span>
-          <span><b>نسبت‌های مساوی</b><small>صفحه‌های ۸۶ و ۸۷ · فیلم، ۵ بازی، پاسخ‌ها و آزمون</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/riazi5-p88.html" class="film-card" data-prog-lesson="88" aria-label="برنامهٔ تمرین تناسب، صفحه‌های ۸۸ تا ۹۰">
-          <span class="film-ic" aria-hidden="true">🥛</span>
-          <span><b>تناسب (۱)</b><small>صفحه‌های ۸۸ تا ۹۰ · فیلم، صفحه‌های کتاب، ۴ بازی، پاسخ‌ها و آزمون</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/riazi5-p90.html" class="film-card" data-prog-lesson="90" aria-label="برنامهٔ تمرین تناسب، صفحه‌های ۹۰ تا ۹۲">
-          <span class="film-ic" aria-hidden="true">🧩</span>
-          <span><b>تناسب (۲)</b><small>صفحه‌های ۹۰ تا ۹۲ · فیلم، ۴ بازی، پاسخ‌ها و آزمون</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
+    <!-- فیلم‌های حل تمرین کتاب: ۷ فصل به ترتیب دقیق کتاب ریاضی پنجم -->
+    <section class="film-shelf film-shelf--chapters" id="films-section" aria-labelledby="filmShelfTitle">
+      <div class="film-shelf-intro">
+        <div class="shelf-head">
+          <div class="shelf-head-main">
+            <span class="shelf-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10,9 16,12 10,15" fill="#fff" stroke="none"/></svg>
+            </span>
+            <div>
+              <span class="film-eyebrow">مسیر فصل‌به‌فصل ریاضی پنجم · فصل ۱ تا ۷</span>
+              <h2 id="filmShelfTitle">فیلم‌های حل تمرین کتاب</h2>
+              <p class="shelf-desc">منابع هر فصل را به ترتیب کتاب ببین؛ تکمیل فیلم‌های فصل ۲ هنوز ادامه دارد. فیلم‌های صفحه‌های ۲۵ تا ۳۷ بررسی فنی شده‌اند، اما بازبینی شنیداری کامل آن‌ها هنوز انجام نشده است.</p>
+            </div>
+          </div>
+          <div class="shelf-stats">
+            <span class="shelf-pill"><i style="background:#0f766e"></i>فیلم حل تمرین</span>
+            <span class="shelf-pill"><i style="background:#10b981"></i>مرور فصل</span>
+          </div>
+        </div>
       </div>
-    </section>
-    <script>
-    /* پیشرفت برنامه‌ها از کلید موتور (hakim.riazi5.v1 ← lessons[صفحهٔ آغاز]) */
-    (function () {
-      var st = {}; try { st = (JSON.parse(localStorage.getItem('hakim.riazi5.v1') || '{}') || {}).lessons || {}; } catch (e) {}
-      var fa = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
-      Array.prototype.forEach.call(document.querySelectorAll('.film-card[data-prog-lesson]'), function (a) {
-        var r = st[a.getAttribute('data-prog-lesson')], box = a.querySelector('.film-prog');
-        if (!r || !box) return;
-        if (r.cert || r.quiz) box.textContent = '🏆 آزمون داده شد';
-        else if (r.pct > 0) box.textContent = fa(Math.round(r.pct)) + '٪';
-      });
-    })();
-    </script>
 
-    <!-- فیلم‌های حل تمرین کتاب: همهٔ پرسش‌های کتاب به ترتیب، با صدا و تخته (tools/math-film) -->
-    <section class="film-shelf" aria-labelledby="filmShelfTitle">
-      <h2 id="filmShelfTitle">🎬 فیلم‌های حل تمرین کتاب</h2>
-      <p>همهٔ پرسش‌های کتاب، به ترتیب کتاب و قدم‌به‌قدم روی تخته حل می‌شوند. سر هر پرسش فیلم می‌ایستد تا اول خودت فکر کنی.</p>
-      <div class="film-list">
-        <a href="games/math-film-morakab.html" class="film-card" data-film="morakab" data-total="5" aria-label="پیش‌نویس فیلم ریاضی عددهای مرکب: صفحه‌های ۲۵ و ۲۶">
-          <span class="film-ic" aria-hidden="true">🎬</span>
-          <span><b>پیش‌نویس: عددهای مرکب: صفحه‌های ۲۵ و ۲۶</b><small>فصل ۱ · صفحه‌های ۲۵–۲۶ · نیازمند بازبینی</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
+      <nav class="film-chapter-nav" aria-label="رفتن به فصل فیلم‌های ریاضی">
+        <a href="#film-chapter-1" class="ch-1"><span class="nav-ch-num" aria-hidden="true">۱</span><span class="nav-ch-name">فصل ۱<small>عددنویسی و الگوها</small></span><span class="nav-ch-count">۱۱</span></a>
+        <a href="#film-chapter-2" class="ch-2"><span class="nav-ch-num" aria-hidden="true">۲</span><span class="nav-ch-name">فصل ۲<small>کسر</small></span><span class="nav-ch-count">۱</span></a>
+        <a href="#film-chapter-3" class="ch-3"><span class="nav-ch-num" aria-hidden="true">۳</span><span class="nav-ch-name">فصل ۳<small>نسبت و درصد</small></span><span class="nav-ch-count">۶</span></a>
+        <a href="#film-chapter-4" class="ch-4"><span class="nav-ch-num" aria-hidden="true">۴</span><span class="nav-ch-name">فصل ۴<small>تقارن و چندضلعی</small></span><span class="nav-ch-count">۵</span></a>
+        <a href="#film-chapter-5" class="ch-5"><span class="nav-ch-num" aria-hidden="true">۵</span><span class="nav-ch-name">فصل ۵<small>عددهای اعشاری</small></span><span class="nav-ch-count">۵</span></a>
+        <a href="#film-chapter-6" class="ch-6"><span class="nav-ch-num" aria-hidden="true">۶</span><span class="nav-ch-name">فصل ۶<small>اندازه‌گیری</small></span><span class="nav-ch-count">۵</span></a>
+        <a href="#film-chapter-7" class="ch-7"><span class="nav-ch-num" aria-hidden="true">۷</span><span class="nav-ch-name">فصل ۷<small>آمار و احتمال</small></span><span class="nav-ch-count">۴</span></a>
+      </nav>
+
+      <!-- فصل ۱ -->
+      <section class="film-chapter" id="film-chapter-1" aria-labelledby="film-chapter-title-1">
+        <div class="film-chapter-heading">
+          <span class="film-chapter-number" aria-hidden="true">۱</span>
+          <div><span class="film-chapter-label">فصل ۱</span><h3 id="film-chapter-title-1">عددنویسی و الگوها</h3></div>
+          <div class="film-chapter-meta">
+            <span class="film-chapter-done" data-chapter-done="1"></span>
+            <span class="film-chapter-count">۱۱ فیلم</span>
+            <span class="film-chapter-pages">صفحه‌های ۱۲ تا ۳۷</span>
+          </div>
+        </div>
+        <div class="film-list">
+          <a href="games/math-film-yadavari.html" class="film-card" data-film="yadavari" data-total="20" aria-label="فیلم یادآوری عددنویسی و محاسبات عددی، صفحه‌های ۱۲ تا ۱۷">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>یادآوری عددنویسی و محاسبات عددی</b><small>صفحه‌های ۱۲ تا ۱۷ · ۲۰ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-miliard.html" class="film-card" data-film="miliard" data-total="18" aria-label="فیلم معرفی میلیارد، صفحه‌های ۱۸ تا ۲۴">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>معرفی میلیارد</b><small>صفحه‌های ۱۸ تا ۲۴ · ۱۸ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morakab.html" class="film-card" data-film="morakab" data-total="5" aria-label="فیلم ریاضی عددهای مرکب: صفحه‌های ۲۵ و ۲۶">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>عددهای مرکب (بخش ۱)</b><small>صفحه‌های ۲۵ و ۲۶</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morakab27.html" class="film-card" data-film="morakab27" data-total="5" aria-label="فیلم ریاضی عددهای مرکب: صفحهٔ ۲۷">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>عددهای مرکب (بخش ۲)</b><small>صفحهٔ ۲۷</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morakab28.html" class="film-card" data-film="morakab28" data-total="4" aria-label="فیلم ریاضی عددهای مرکب: صفحهٔ ۲۸">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>عددهای مرکب (بخش ۳)</b><small>صفحهٔ ۲۸</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morakab29.html" class="film-card" data-film="morakab29" data-total="5" aria-label="فیلم ریاضی عددهای مرکب: صفحهٔ ۲۹">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>عددهای مرکب (بخش ۴)</b><small>صفحهٔ ۲۹</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-olgo30.html" class="film-card" data-film="olgo30" data-total="5" aria-label="فیلم ریاضی الگوها: صفحه‌های ۳۰ و ۳۱">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>الگوها (بخش ۱)</b><small>صفحه‌های ۳۰ و ۳۱</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-olgo32.html" class="film-card" data-film="olgo32" data-total="5" aria-label="فیلم ریاضی الگوها: صفحه‌های ۳۲ تا ۳۴">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>الگوها (بخش ۲)</b><small>صفحه‌های ۳۲ تا ۳۴</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-olgo34.html" class="film-card" data-film="olgo34" data-total="5" aria-label="فیلم ریاضی الگوها و مرور: صفحه‌های ۳۴ و ۳۵">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>الگوها و مرور (بخش ۳)</b><small>صفحه‌های ۳۴ و ۳۵</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morur135.html" class="film-card" data-film="morur135" data-total="5" aria-label="فیلم ریاضی مرور فصل: صفحه‌های ۳۵ و ۳۶">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>مرور فصل ۱ (بخش ۱)</b><small>صفحه‌های ۳۵ و ۳۶</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morur137.html" class="film-card" data-film="morur137" data-total="3" aria-label="فیلم ریاضی مرور فصل: صفحهٔ ۳۷">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>مرور فصل ۱ (بخش ۲)</b><small>صفحهٔ ۳۷</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+        </div>
+        <a href="games/math-ch1-end.html" class="ch-end-banner" data-chapter-end="ch1" aria-label="ایستگاه پایان فصل ۱: بازی‌های کوتاه، آزمون جامع ۲۰ سؤالی و گواهی‌نامه">
+          <span class="ch-end-main">
+            <span class="ch-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/></svg></span>
+            <span class="ch-end-text">
+              <span class="ch-end-kicker">ایستگاه پایان فصل ۱ · پس از تماشای فیلم‌ها</span>
+              <b>بازی‌های کوتاه، آزمون جامع و گواهی‌نامهٔ فصل ۱</b>
+              <small>۴ بازی کوتاه تعاملی (کارگاه میلیارد، محاسبهٔ عددهای بزرگ، ساعت مرکب، الگوها) · آزمون ۲۰ سؤالی · گواهی‌نامهٔ چاپی A4</small>
+            </span>
+          </span>
+          <span class="ch-end-side">
+            <span class="ch-end-prog" data-ch-end-prog>۴ بازی · ۲۰ سؤال · گواهی</span>
+            <span class="ch-end-cta">شروع ایستگاه ←</span>
+          </span>
         </a>
-        <a href="games/math-film-morakab27.html" class="film-card" data-film="morakab27" data-total="5" aria-label="پیش‌نویس فیلم ریاضی عددهای مرکب: صفحهٔ ۲۷">
-          <span class="film-ic" aria-hidden="true">🎬</span>
-          <span><b>پیش‌نویس: عددهای مرکب: صفحهٔ ۲۷</b><small>فصل ۱ · صفحه‌های ۲۷ · نیازمند بازبینی</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
+      </section>
+
+      <!-- فصل ۲ -->
+      <section class="film-chapter" id="film-chapter-2" aria-labelledby="film-chapter-title-2">
+        <div class="film-chapter-heading">
+          <span class="film-chapter-number" aria-hidden="true">۲</span>
+          <div><span class="film-chapter-label">فصل ۲</span><h3 id="film-chapter-title-2">کسر</h3></div>
+          <div class="film-chapter-meta">
+            <span class="film-chapter-done" data-chapter-done="2"></span>
+            <span class="film-chapter-count">۱ فیلم منتشرشده</span>
+            <span class="film-chapter-pages">صفحه‌های ۴۰ تا ۷۶</span>
+          </div>
+        </div>
+        <div class="film-list film-list--2">
+          <a href="games/math-film-markab.html" class="film-card" data-film="markab" data-total="9" aria-label="فیلم جمع و تفریق عددهای مخلوط، صفحه‌های ۴۶ تا ۵۰">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>جمع و تفریق عددهای مخلوط</b><small>فصل ۲ · صفحه‌های ۴۶ تا ۵۰ · ۹ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <p class="film-chapter-note">سایر درس‌های فصل ۲ (صفحه‌های ۴۰ تا ۷۶) در حال بازبینی نهایی هستند و پس از تأیید به این فهرست اضافه می‌شوند.</p>
+        </div>
+        <a href="games/math-ch2-end.html" class="ch-end-banner" data-chapter-end="ch2" aria-label="ایستگاه پایان فصل ۲: بازی‌های کوتاه، آزمون جامع ۲۰ سؤالی و گواهی‌نامه">
+          <span class="ch-end-main">
+            <span class="ch-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/></svg></span>
+            <span class="ch-end-text">
+              <span class="ch-end-kicker">ایستگاه پایان فصل ۲ · پس از تماشای فیلم‌ها</span>
+              <b>بازی‌های کوتاه، آزمون جامع و گواهی‌نامهٔ فصل ۲</b>
+              <small>۴ بازی کوتاه تعاملی (کسر مساوی، جمع و تفریق مخلوط، ضرب مساحتی، تقسیم کسرها) · آزمون ۲۰ سؤالی · گواهی‌نامهٔ چاپی A4</small>
+            </span>
+          </span>
+          <span class="ch-end-side">
+            <span class="ch-end-prog" data-ch-end-prog>۴ بازی · ۲۰ سؤال · گواهی</span>
+            <span class="ch-end-cta">شروع ایستگاه ←</span>
+          </span>
         </a>
-        <a href="games/math-film-morakab28.html" class="film-card" data-film="morakab28" data-total="4" aria-label="پیش‌نویس فیلم ریاضی عددهای مرکب: صفحهٔ ۲۸">
-          <span class="film-ic" aria-hidden="true">🎬</span>
-          <span><b>پیش‌نویس: عددهای مرکب: صفحهٔ ۲۸</b><small>فصل ۱ · صفحه‌های ۲۸ · نیازمند بازبینی</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
+      </section>
+
+      <!-- فصل ۳ -->
+      <section class="film-chapter" id="film-chapter-3" aria-labelledby="film-chapter-title-3">
+        <div class="film-chapter-heading">
+          <span class="film-chapter-number" aria-hidden="true">۳</span>
+          <div><span class="film-chapter-label">فصل ۳</span><h3 id="film-chapter-title-3">نسبت، تناسب و درصد</h3></div>
+          <div class="film-chapter-meta">
+            <span class="film-chapter-done" data-chapter-done="3"></span>
+            <span class="film-chapter-count">۶ فیلم</span>
+            <span class="film-chapter-pages">صفحه‌های ۷۸ تا ۱۰۱</span>
+          </div>
+        </div>
+        <div class="film-list film-list--3">
+          <a href="games/riazi5-p86.html" class="film-card" data-prog-lesson="86" data-total="11" aria-label="فیلم حل تمرین نسبت‌های مساوی، صفحه‌های ۸۶ و ۸۷">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>نسبت‌های مساوی</b><small>صفحه‌های ۸۶ و ۸۷ · فیلم حل تمرین</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/riazi5-p88.html" class="film-card" data-prog-lesson="88" data-total="9" aria-label="فیلم حل تمرین تناسب، صفحه‌های ۸۸ تا ۹۰">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>تناسب (۱)</b><small>صفحه‌های ۸۸ تا ۹۰ · فیلم حل تمرین</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/riazi5-p90.html" class="film-card" data-prog-lesson="90" data-total="16" aria-label="فیلم حل تمرین تناسب، صفحه‌های ۹۰ تا ۹۲">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>تناسب (۲)</b><small>صفحه‌های ۹۰ تا ۹۲ · فیلم حل تمرین</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-darsad.html" class="film-card" data-film="darsad" data-total="20" aria-label="فیلم حل تمرین درس درصد، صفحه‌های ۹۳ تا ۹۷">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>درصد (درس اصلی)</b><small>صفحه‌های ۹۳ تا ۹۷ · ۲۰ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-tarkib95.html" class="film-card" data-film="tarkib95" data-total="9" aria-label="فیلم درصدها جلسه دوم، صفحه‌های ۹۵ و ۹۶">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>درصدها · جلسهٔ دوم (تکمیلی)</b><small>فصل ۳ · صفحه‌های ۹۵ و ۹۶ · ۹ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morur3.html" class="film-card" data-film="morur3" data-total="20" data-kind="review" aria-label="فیلم حل تمرین مرور فصل ۳، صفحه‌های ۹۸ تا ۱۰۱">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>مرور فصل ۳</b><small>صفحه‌های ۹۸ تا ۱۰۱ · ۲۰ پرسش <span class="film-badge film-badge--review">مرور فصل</span></small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <p class="film-chapter-note">برای صفحه‌های ۷۸ تا ۸۵ هنوز فیلم حل تمرین در این فهرست قرار ندارد؛ پوشش کامل سؤال‌های فصل نیز در حال بررسی است.</p>
+        </div>
+        <a href="games/math-ch3-end.html" class="ch-end-banner" data-chapter-end="ch3" aria-label="ایستگاه پایان فصل ۳: بازی‌های کوتاه، آزمون جامع ۲۰ سؤالی و گواهی‌نامه">
+          <span class="ch-end-main">
+            <span class="ch-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/></svg></span>
+            <span class="ch-end-text">
+              <span class="ch-end-kicker">ایستگاه پایان فصل ۳ · پس از تماشای فیلم‌ها</span>
+              <b>بازی‌های کوتاه، آزمون جامع و گواهی‌نامهٔ فصل ۳</b>
+              <small>۴ بازی کوتاه تعاملی (نسبت‌های مساوی، تناسب روزمره، رنگ‌آمیزی درصد، تخفیف) · آزمون ۲۰ سؤالی · گواهی‌نامهٔ چاپی A4</small>
+            </span>
+          </span>
+          <span class="ch-end-side">
+            <span class="ch-end-prog" data-ch-end-prog>۴ بازی · ۲۰ سؤال · گواهی</span>
+            <span class="ch-end-cta">شروع ایستگاه ←</span>
+          </span>
         </a>
-        <a href="games/math-film-morakab29.html" class="film-card" data-film="morakab29" data-total="5" aria-label="پیش‌نویس فیلم ریاضی عددهای مرکب: صفحهٔ ۲۹">
-          <span class="film-ic" aria-hidden="true">🎬</span>
-          <span><b>پیش‌نویس: عددهای مرکب: صفحهٔ ۲۹</b><small>فصل ۱ · صفحه‌های ۲۹ · نیازمند بازبینی</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
+      </section>
+
+      <!-- فصل ۴ -->
+      <section class="film-chapter" id="film-chapter-4" aria-labelledby="film-chapter-title-4">
+        <div class="film-chapter-heading">
+          <span class="film-chapter-number" aria-hidden="true">۴</span>
+          <div><span class="film-chapter-label">فصل ۴</span><h3 id="film-chapter-title-4">تقارن و چندضلعی‌ها</h3></div>
+          <div class="film-chapter-meta">
+            <span class="film-chapter-done" data-chapter-done="4"></span>
+            <span class="film-chapter-count">۵ فیلم</span>
+            <span class="film-chapter-pages">صفحه‌های ۱۰۳ تا ۱۲۸</span>
+          </div>
+        </div>
+        <div class="film-list">
+          <a href="games/math-film-taqaron.html" class="film-card" data-film="taqaron" data-total="24" aria-label="فیلم حل تمرین درس تقارن محوری، صفحه‌های ۱۰۳ تا ۱۰۹">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>تقارن محوری</b><small>صفحه‌های ۱۰۳ تا ۱۰۹ · ۲۴ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-markazi.html" class="film-card" data-film="markazi" data-total="12" aria-label="فیلم حل تمرین درس تقارن مرکزی، صفحه‌های ۱۱۰ تا ۱۱۲">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>تقارن مرکزی</b><small>صفحه‌های ۱۱۰ تا ۱۱۲ · ۱۲ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-zavieh.html" class="film-card" data-film="zavieh" data-total="15" aria-label="فیلم حل تمرین درس زاویه و نیمساز، صفحه‌های ۱۱۳ تا ۱۱۷">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>زاویه و نیمساز</b><small>صفحه‌های ۱۱۳ تا ۱۱۷ · ۱۵ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-chandzeli.html" class="film-card" data-film="chandzeli" data-total="18" aria-label="فیلم حل تمرین درس چندضلعی‌ها و مجموع زاویه‌های آنها، صفحه‌های ۱۱۸ تا ۱۲۳">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>چندضلعی‌ها و مجموع زاویه‌ها</b><small>صفحه‌های ۱۱۸ تا ۱۲۳ · ۱۸ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morur4.html" class="film-card" data-film="morur4" data-total="16" data-kind="review" aria-label="فیلم حل تمرین مرور فصل ۴، صفحه‌های ۱۲۴ تا ۱۲۸">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>مرور فصل ۴</b><small>صفحه‌های ۱۲۴ تا ۱۲۸ · ۱۶ پرسش <span class="film-badge film-badge--review">مرور فصل</span></small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+        </div>
+        <a href="games/math-ch4-end.html" class="ch-end-banner" data-chapter-end="ch4" aria-label="ایستگاه پایان فصل ۴: بازی‌های کوتاه، آزمون جامع ۲۰ سؤالی و گواهی‌نامه">
+          <span class="ch-end-main">
+            <span class="ch-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/></svg></span>
+            <span class="ch-end-text">
+              <span class="ch-end-kicker">ایستگاه پایان فصل ۴ · پس از تماشای فیلم‌ها</span>
+              <b>بازی‌های کوتاه، آزمون جامع و گواهی‌نامهٔ فصل ۴</b>
+              <small>۴ بازی کوتاه تعاملی (محور تقارن، کارگاه نیمساز زاویه، زاویه‌های مثلث، چهارضلعی‌ها) · آزمون ۲۰ سؤالی · گواهی‌نامهٔ چاپی A4</small>
+            </span>
+          </span>
+          <span class="ch-end-side">
+            <span class="ch-end-prog" data-ch-end-prog>۴ بازی · ۲۰ سؤال · گواهی</span>
+            <span class="ch-end-cta">شروع ایستگاه ←</span>
+          </span>
         </a>
-        <a href="games/math-film-olgo30.html" class="film-card" data-film="olgo30" data-total="5" aria-label="پیش‌نویس فیلم ریاضی الگوها: صفحه‌های ۳۰ و ۳۱">
-          <span class="film-ic" aria-hidden="true">🎬</span>
-          <span><b>پیش‌نویس: الگوها: صفحه‌های ۳۰ و ۳۱</b><small>فصل ۱ · صفحه‌های ۳۰–۳۱ · نیازمند بازبینی</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
+      </section>
+
+      <!-- فصل ۵ -->
+      <section class="film-chapter" id="film-chapter-5" aria-labelledby="film-chapter-title-5">
+        <div class="film-chapter-heading">
+          <span class="film-chapter-number" aria-hidden="true">۵</span>
+          <div><span class="film-chapter-label">فصل ۵</span><h3 id="film-chapter-title-5">عددهای اعشاری</h3></div>
+          <div class="film-chapter-meta">
+            <span class="film-chapter-done" data-chapter-done="5"></span>
+            <span class="film-chapter-count">۵ فیلم</span>
+            <span class="film-chapter-pages">صفحه‌های ۱۳۰ تا ۱۵۵</span>
+          </div>
+        </div>
+        <div class="film-list">
+          <a href="games/math-film-ashari.html" class="film-card" data-film="ashari" data-total="20" aria-label="فیلم حل تمرین درس عددهای اعشاری، صفحه‌های ۱۳۰ تا ۱۳۸">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>عددهای اعشاری</b><small>صفحه‌های ۱۳۰ تا ۱۳۸ · ۲۰ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-jamashari.html" class="film-card" data-film="jamashari" data-total="14" aria-label="فیلم حل تمرین درس جمع عددهای اعشاری، صفحه‌های ۱۳۹ تا ۱۴۲">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>جمع عددهای اعشاری</b><small>صفحه‌های ۱۳۹ تا ۱۴۲ · ۱۴ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-tafriq.html" class="film-card" data-film="tafriq" data-total="15" aria-label="فیلم حل تمرین درس تفریق عددهای اعشاری، صفحه‌های ۱۴۳ تا ۱۴۶">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>تفریق عددهای اعشاری</b><small>صفحه‌های ۱۴۳ تا ۱۴۶ · ۱۵ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-zarbashari.html" class="film-card" data-film="zarbashari" data-total="16" aria-label="فیلم حل تمرین درس ضرب عددهای اعشاری، صفحه‌های ۱۴۷ تا ۱۵۲">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>ضرب عددهای اعشاری</b><small>صفحه‌های ۱۴۷ تا ۱۵۲ · ۱۶ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morur5.html" class="film-card" data-film="morur5" data-total="16" data-kind="review" aria-label="فیلم حل تمرین مرور فصل ۵، صفحه‌های ۱۵۳ تا ۱۵۵">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>مرور فصل ۵</b><small>صفحه‌های ۱۵۳ تا ۱۵۵ · ۱۶ پرسش <span class="film-badge film-badge--review">مرور فصل</span></small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+        </div>
+        <a href="games/math-ch5-end.html" class="ch-end-banner" data-chapter-end="ch5" aria-label="ایستگاه پایان فصل ۵: بازی‌های کوتاه، آزمون جامع ۲۰ سؤالی و گواهی‌نامه">
+          <span class="ch-end-main">
+            <span class="ch-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/></svg></span>
+            <span class="ch-end-text">
+              <span class="ch-end-kicker">ایستگاه پایان فصل ۵ · پس از تماشای فیلم‌ها</span>
+              <b>بازی‌های کوتاه، آزمون جامع و گواهی‌نامهٔ فصل ۵</b>
+              <small>۴ بازی کوتاه تعاملی (جدول اعشاری، مقایسهٔ صدتایی، نمایش روی محور، جمع و ضرب اعشاری) · آزمون ۲۰ سؤالی · گواهی‌نامهٔ چاپی A4</small>
+            </span>
+          </span>
+          <span class="ch-end-side">
+            <span class="ch-end-prog" data-ch-end-prog>۴ بازی · ۲۰ سؤال · گواهی</span>
+            <span class="ch-end-cta">شروع ایستگاه ←</span>
+          </span>
         </a>
-        <a href="games/math-film-olgo32.html" class="film-card" data-film="olgo32" data-total="5" aria-label="پیش‌نویس فیلم ریاضی الگوها: صفحه‌های ۳۲ تا ۳۴">
-          <span class="film-ic" aria-hidden="true">🎬</span>
-          <span><b>پیش‌نویس: الگوها: صفحه‌های ۳۲ تا ۳۴</b><small>فصل ۱ · صفحه‌های ۳۲–۳۴ · نیازمند بازبینی</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
+      </section>
+
+      <!-- فصل ۶ -->
+      <section class="film-chapter" id="film-chapter-6" aria-labelledby="film-chapter-title-6">
+        <div class="film-chapter-heading">
+          <span class="film-chapter-number" aria-hidden="true">۶</span>
+          <div><span class="film-chapter-label">فصل ۶</span><h3 id="film-chapter-title-6">اندازه‌گیری</h3></div>
+          <div class="film-chapter-meta">
+            <span class="film-chapter-done" data-chapter-done="6"></span>
+            <span class="film-chapter-count">۵ فیلم</span>
+            <span class="film-chapter-pages">صفحه‌های ۱۵۸ تا ۱۸۴</span>
+          </div>
+        </div>
+        <div class="film-list">
+          <a href="games/math-film-lozi.html" class="film-card" data-film="lozi" data-total="16" aria-label="فیلم حل تمرین مساحت لوزی و ذوزنقه، صفحه‌های ۱۵۸ تا ۱۶۴">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>مساحت لوزی و ذوزنقه</b><small>صفحه‌های ۱۵۸ تا ۱۶۴ · ۱۶ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-mohit.html" class="film-card" data-film="mohit" data-total="18" aria-label="فیلم حل تمرین محیط دایره، صفحه‌های ۱۶۵ تا ۱۶۹">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>محیط دایره</b><small>صفحه‌های ۱۶۵ تا ۱۶۹ · ۱۸ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-hajm.html" class="film-card" data-film="hajm" data-total="22" aria-label="فیلم حل تمرین حجم، صفحه‌های ۱۷۰ تا ۱۷۶">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>حجم</b><small>صفحه‌های ۱۷۰ تا ۱۷۶ · ۲۲ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-ganjayesh.html" class="film-card" data-film="ganjayesh" data-total="20" aria-label="فیلم حل تمرین گنجایش، صفحه‌های ۱۷۷ تا ۱۸۱">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>گنجایش</b><small>صفحه‌های ۱۷۷ تا ۱۸۱ · ۲۰ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morur6.html" class="film-card" data-film="morur6" data-total="11" data-kind="review" aria-label="فیلم حل تمرین مرور فصل ۶، صفحه‌های ۱۸۲ تا ۱۸۴">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>مرور فصل ۶</b><small>صفحه‌های ۱۸۲ تا ۱۸۴ · ۱۱ پرسش <span class="film-badge film-badge--review">مرور فصل</span></small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+        </div>
+        <a href="games/math-ch6-end.html" class="ch-end-banner" data-chapter-end="ch6" aria-label="ایستگاه پایان فصل ۶: بازی‌های کوتاه، آزمون جامع ۲۰ سؤالی و گواهی‌نامه">
+          <span class="ch-end-main">
+            <span class="ch-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/></svg></span>
+            <span class="ch-end-text">
+              <span class="ch-end-kicker">ایستگاه پایان فصل ۶ · پس از تماشای فیلم‌ها</span>
+              <b>بازی‌های کوتاه، آزمون جامع و گواهی‌نامهٔ فصل ۶</b>
+              <small>۴ بازی کوتاه تعاملی (مساحت لوزی و ذوزنقه، محیط دایره با ۳٫۱۴، حجم مکعب، گنجایش) · آزمون ۲۰ سؤالی · گواهی‌نامهٔ چاپی A4</small>
+            </span>
+          </span>
+          <span class="ch-end-side">
+            <span class="ch-end-prog" data-ch-end-prog>۴ بازی · ۲۰ سؤال · گواهی</span>
+            <span class="ch-end-cta">شروع ایستگاه ←</span>
+          </span>
         </a>
-        <a href="games/math-film-olgo34.html" class="film-card" data-film="olgo34" data-total="5" aria-label="پیش‌نویس فیلم ریاضی الگوها و مرور: صفحه‌های ۳۴ و ۳۵">
-          <span class="film-ic" aria-hidden="true">🎬</span>
-          <span><b>پیش‌نویس: الگوها و مرور: صفحه‌های ۳۴ و ۳۵</b><small>فصل ۱ · صفحه‌های ۳۴–۳۵ · نیازمند بازبینی</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
+      </section>
+
+      <!-- فصل ۷ -->
+      <section class="film-chapter" id="film-chapter-7" aria-labelledby="film-chapter-title-7">
+        <div class="film-chapter-heading">
+          <span class="film-chapter-number" aria-hidden="true">۷</span>
+          <div><span class="film-chapter-label">فصل ۷</span><h3 id="film-chapter-title-7">آمار و احتمال</h3></div>
+          <div class="film-chapter-meta">
+            <span class="film-chapter-done" data-chapter-done="7"></span>
+            <span class="film-chapter-count">۴ فیلم</span>
+            <span class="film-chapter-pages">صفحه‌های ۱۸۶ تا ۲۰۷</span>
+          </div>
+        </div>
+        <div class="film-list film-list--2">
+          <a href="games/math-film-dadasara.html" class="film-card" data-film="dadasara" data-total="11" aria-label="فیلم حل تمرین جمع‌آوری و نمایش داده‌ها، صفحه‌های ۱۸۶ تا ۱۹۲">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>جمع‌آوری و نمایش داده‌ها</b><small>صفحه‌های ۱۸۶ تا ۱۹۲ · ۱۱ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-miangin.html" class="film-card" data-film="miangin" data-total="12" aria-label="فیلم حل تمرین میانگین، صفحه‌های ۱۹۳ تا ۱۹۶">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>میانگین</b><small>صفحه‌های ۱۹۳ تا ۱۹۶ · ۱۲ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-ehtemal.html" class="film-card" data-film="ehtemal" data-total="13" aria-label="فیلم حل تمرین احتمال، صفحه‌های ۱۹۷ تا ۲۰۲">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>احتمال</b><small>صفحه‌های ۱۹۷ تا ۲۰۲ · ۱۳ پرسش</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morur7.html" class="film-card" data-film="morur7" data-total="13" data-kind="review" aria-label="فیلم مرور فصل ۷، صفحه‌های ۲۰۳ تا ۲۰۷">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>مرور فصل ۷</b><small>صفحه‌های ۲۰۳ تا ۲۰۷ · ۱۳ پرسش <span class="film-badge film-badge--review">مرور فصل</span></small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+        </div>
+        <a href="games/math-ch7-end.html" class="ch-end-banner" data-chapter-end="ch7" aria-label="ایستگاه پایان فصل ۷: بازی‌های کوتاه، آزمون جامع ۲۰ سؤالی و گواهی‌نامه">
+          <span class="ch-end-main">
+            <span class="ch-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/></svg></span>
+            <span class="ch-end-text">
+              <span class="ch-end-kicker">ایستگاه پایان فصل ۷ · پایان کتاب ریاضی پنجم</span>
+              <b>بازی‌های کوتاه، آزمون جامع و گواهی‌نامهٔ فصل ۷</b>
+              <small>۴ بازی کوتاه تعاملی (تحلیلگر نمودار، ترازوی میانگین، چرخندهٔ احتمال، تاس و سکه) · آزمون ۲۰ سؤالی · گواهی‌نامهٔ چاپی A4</small>
+            </span>
+          </span>
+          <span class="ch-end-side">
+            <span class="ch-end-prog" data-ch-end-prog>۴ بازی · ۲۰ سؤال · گواهی</span>
+            <span class="ch-end-cta">شروع ایستگاه ←</span>
+          </span>
         </a>
-        <a href="games/math-film-morur135.html" class="film-card" data-film="morur135" data-total="5" aria-label="پیش‌نویس فیلم ریاضی مرور فصل: صفحه‌های ۳۵ و ۳۶">
-          <span class="film-ic" aria-hidden="true">🎬</span>
-          <span><b>پیش‌نویس: مرور فصل: صفحه‌های ۳۵ و ۳۶</b><small>فصل ۱ · صفحه‌های ۳۵–۳۶ · نیازمند بازبینی</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-morur137.html" class="film-card" data-film="morur137" data-total="3" aria-label="پیش‌نویس فیلم ریاضی مرور فصل: صفحهٔ ۳۷">
-          <span class="film-ic" aria-hidden="true">🎬</span>
-          <span><b>پیش‌نویس: مرور فصل: صفحهٔ ۳۷</b><small>فصل ۱ · صفحه‌های ۳۷ · نیازمند بازبینی</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-darsad.html" class="film-card" data-film="darsad" data-total="20" aria-label="فیلم حل تمرین درس درصد، صفحه‌های ۹۳ تا ۹۷">
-          <span class="film-ic" aria-hidden="true">٪</span>
-          <span><b>درس «درصد»</b><small>فصل ۳ · صفحه‌های ۹۳ تا ۹۷ · ۲۰ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-morur3.html" class="film-card" data-film="morur3" data-total="20" aria-label="فیلم حل تمرین مرور فصل ۳، صفحه‌های ۹۸ تا ۱۰۱">
-          <span class="film-ic" aria-hidden="true">🔁</span>
-          <span><b>«مرور فصل ۳»</b><small>فصل ۳ · صفحه‌های ۹۸ تا ۱۰۱ · ۲۰ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-taqaron.html" class="film-card" data-film="taqaron" data-total="24" aria-label="فیلم حل تمرین درس تقارن محوری، صفحه‌های ۱۰۳ تا ۱۰۹">
-          <span class="film-ic" aria-hidden="true">🦋</span>
-          <span><b>درس «تقارن محوری»</b><small>فصل ۴ · صفحه‌های ۱۰۳ تا ۱۰۹ · ۲۴ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-markazi.html" class="film-card" data-film="markazi" data-total="12" aria-label="فیلم حل تمرین درس تقارن مرکزی، صفحه‌های ۱۱۰ تا ۱۱۲">
-          <span class="film-ic" aria-hidden="true">🎡</span>
-          <span><b>درس «تقارن مرکزی»</b><small>فصل ۴ · صفحه‌های ۱۱۰ تا ۱۱۲ · ۱۲ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-zavieh.html" class="film-card" data-film="zavieh" data-total="15" aria-label="فیلم حل تمرین درس زاویه و نیمساز، صفحه‌های ۱۱۳ تا ۱۱۷">
-          <span class="film-ic" aria-hidden="true">📐</span>
-          <span><b>درس «زاویه و نیمساز»</b><small>فصل ۴ · صفحه‌های ۱۱۳ تا ۱۱۷ · ۱۵ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-chandzeli.html" class="film-card" data-film="chandzeli" data-total="18" aria-label="فیلم حل تمرین درس چندضلعی‌ها و مجموع زاویه‌های آنها، صفحه‌های ۱۱۸ تا ۱۲۳">
-          <span class="film-ic" aria-hidden="true">🔷</span>
-          <span><b>درس «چندضلعی‌ها و مجموع زاویه‌های آنها»</b><small>فصل ۴ · صفحه‌های ۱۱۸ تا ۱۲۳ · ۱۷ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-morur4.html" class="film-card" data-film="morur4" data-total="16" aria-label="فیلم حل تمرین مرور فصل ۴، صفحه‌های ۱۲۴ تا ۱۲۸">
-          <span class="film-ic" aria-hidden="true">🔁</span>
-          <span><b>«مرور فصل ۴»</b><small>فصل ۴ · صفحه‌های ۱۲۴ تا ۱۲۸ · ۱۶ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-ashari.html" class="film-card" data-film="ashari" data-total="20" aria-label="فیلم حل تمرین درس عددهای اعشاری، صفحه‌های ۱۳۰ تا ۱۳۸">
-          <span class="film-ic" aria-hidden="true">🔢</span>
-          <span><b>درس «عددهای اعشاری»</b><small>فصل ۵ · صفحه‌های ۱۳۰ تا ۱۳۸ · ۲۰ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-jamashari.html" class="film-card" data-film="jamashari" data-total="14" aria-label="فیلم حل تمرین درس جمع عددهای اعشاری، صفحه‌های ۱۳۹ تا ۱۴۲">
-          <span class="film-ic" aria-hidden="true">➕</span>
-          <span><b>درس «جمع عددهای اعشاری»</b><small>فصل ۵ · صفحه‌های ۱۳۹ تا ۱۴۲ · ۱۴ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-tafriq.html" class="film-card" data-film="tafriq" data-total="15" aria-label="فیلم حل تمرین درس تفریق عددهای اعشاری، صفحه‌های ۱۴۳ تا ۱۴۶">
-          <span class="film-ic" aria-hidden="true">➖</span>
-          <span><b>درس «تفریق عددهای اعشاری»</b><small>فصل ۵ · صفحه‌های ۱۴۳ تا ۱۴۶ · ۱۵ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-zarbashari.html" class="film-card" data-film="zarbashari" data-total="16" aria-label="فیلم حل تمرین درس ضرب عددهای اعشاری، صفحه‌های ۱۴۷ تا ۱۵۲">
-          <span class="film-ic" aria-hidden="true">✖️</span>
-          <span><b>درس «ضرب عددهای اعشاری»</b><small>فصل ۵ · صفحه‌های ۱۴۷ تا ۱۵۲ · ۱۶ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-morur5.html" class="film-card" data-film="morur5" data-total="16" aria-label="فیلم حل تمرین مرور فصل ۵، صفحه‌های ۱۵۳ تا ۱۵۵">
-          <span class="film-ic" aria-hidden="true">🔁</span>
-          <span><b>«مرور فصل ۵»</b><small>فصل ۵ · صفحه‌های ۱۵۳ تا ۱۵۵ · ۱۶ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-lozi.html" class="film-card" data-film="lozi" data-total="16" aria-label="فیلم حل تمرین مساحت لوزی و ذوزنقه، صفحه‌های ۱۵۸ تا ۱۶۴">
-          <span class="film-ic" aria-hidden="true">🔷</span>
-          <span><b>درس «مساحت لوزی و ذوزنقه»</b><small>فصل ۶ · صفحه‌های ۱۵۸ تا ۱۶۴ · ۱۶ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-mohit.html" class="film-card" data-film="mohit" data-total="18" aria-label="فیلم حل تمرین محیط دایره، صفحه‌های ۱۶۵ تا ۱۶۹">
-          <span class="film-ic" aria-hidden="true">⭕</span>
-          <span><b>درس «محیط دایره»</b><small>فصل ۶ · صفحه‌های ۱۶۵ تا ۱۶۹ · ۱۸ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-hajm.html" class="film-card" data-film="hajm" data-total="22" aria-label="فیلم حل تمرین حجم، صفحه‌های ۱۷۰ تا ۱۷۶">
-          <span class="film-ic" aria-hidden="true">🧊</span>
-          <span><b>درس «حجم»</b><small>فصل ۶ · صفحه‌های ۱۷۰ تا ۱۷۶ · ۲۲ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-ganjayesh.html" class="film-card" data-film="ganjayesh" data-total="20" aria-label="فیلم حل تمرین گنجایش، صفحه‌های ۱۷۷ تا ۱۸۱">
-          <span class="film-ic" aria-hidden="true">🥛</span>
-          <span><b>درس «گنجایش»</b><small>فصل ۶ · صفحه‌های ۱۷۷ تا ۱۸۱ · ۲۲ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-morur6.html" class="film-card" data-film="morur6" data-total="11" aria-label="فیلم حل تمرین مرور فصل ۶، صفحه‌های ۱۸۲ تا ۱۸۴">
-          <span class="film-ic" aria-hidden="true">📖</span>
-          <span><b>مرور فصل ۶</b><small>فصل ۶ · صفحه‌های ۱۸۲ تا ۱۸۴ · ۱۱ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-dadasara.html" class="film-card" data-film="dadasara" data-total="11" aria-label="فیلم حل تمرین جمع‌آوری و نمایش داده‌ها، صفحه‌های ۱۸۶ تا ۱۹۲">
-          <span class="film-ic" aria-hidden="true">📊</span>
-          <span><b>درس «جمع‌آوری و نمایش داده‌ها»</b><small>فصل ۷ · صفحه‌های ۱۸۶ تا ۱۹۲ · ۱۱ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-miangin.html" class="film-card" data-film="miangin" data-total="12" aria-label="فیلم حل تمرین میانگین، صفحه‌های ۱۹۳ تا ۱۹۶">
-          <span class="film-ic" aria-hidden="true">⚖️</span>
-          <span><b>درس «میانگین»</b><small>فصل ۷ · صفحه‌های ۱۹۳ تا ۱۹۶ · ۱۲ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-ehtemal.html" class="film-card" data-film="ehtemal" data-total="13" aria-label="فیلم حل تمرین احتمال، صفحه‌های ۱۹۷ تا ۲۰۲">
-          <span class="film-ic" aria-hidden="true">🎲</span>
-          <span><b>درس «احتمال»</b><small>فصل ۷ · صفحه‌های ۱۹۷ تا ۲۰۲ · ۱۳ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-morur7.html" class="film-card" data-film="morur7" data-total="13" aria-label="فیلم مرور فصل ۷، صفحه‌های ۲۰۳ تا ۲۰۷">
-          <span class="film-ic" aria-hidden="true">📊</span>
-          <span><b>مرور فصل ۷</b><small>فصل ۷ · صفحه‌های ۲۰۳ تا ۲۰۷ · ۱۳ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-yadavari.html" class="film-card" data-film="yadavari" data-total="20" aria-label="فیلم یادآوری عددنویسی و محاسبات عددی، صفحه‌های ۱۲ تا ۱۷">
-          <span class="film-ic" aria-hidden="true">🔢</span>
-          <span><b>یادآوری عددنویسی و محاسبات عددی</b><small>فصل ۱ · صفحه‌های ۱۲ تا ۱۷ · ۱۹ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-miliard.html" class="film-card" data-film="miliard" data-total="18" aria-label="فیلم معرفی میلیارد، صفحه‌های ۱۸ تا ۲۴">
-          <span class="film-ic" aria-hidden="true">🧊</span>
-          <span><b>معرفی میلیارد</b><small>فصل ۱ · صفحه‌های ۱۸ تا ۲۴ · ۱۸ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-markab.html" class="film-card" data-film="markab" data-total="9" aria-label="فیلم جمع و تفریق عددهای مخلوط، صفحه‌های ۴۶ تا ۵۰">
-          <span class="film-ic" aria-hidden="true">🧮</span>
-          <span><b>«جمع و تفریق عددهای مخلوط»</b><small>فصل ۲ · صفحه‌های ۴۶ تا ۵۰ · ۹ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-        <a href="games/math-film-tarkib95.html" class="film-card" data-film="tarkib95" data-total="9" aria-label="فیلم درصدها جلسه دوم، صفحه‌های ۹۵ و ۹۶">
-          <span class="film-ic" aria-hidden="true">٪</span>
-          <span><b>«درصدها، جلسهٔ دوم»</b><small>فصل ۳ · صفحه‌های ۹۵ و ۹۶ · ۹ پرسش</small></span>
-          <span class="film-prog" aria-hidden="true"></span>
-        </a>
-      </div>
+      </section>
     </section>
+
     <script>
-    /* پیشرفت فیلم‌ها از همان کلید موتور فیلم (hakim.mathfilm.v1) */
+    /* پیشرفت فیلم‌ها (hakim.mathfilm.v1)، فیلم‌های فصل سوم (hakim.riazi5.v1) و ایستگاه‌های پایان فصل (hakim.mathch.v1) */
     (function () {
       var st = {}; try { st = JSON.parse(localStorage.getItem('hakim.mathfilm.v1') || '{}') || {}; } catch (e) {}
+      var pst = {}; try { pst = (JSON.parse(localStorage.getItem('hakim.riazi5.v1') || '{}') || {}).lessons || {}; } catch (e) {}
+      var cst = {}; try { cst = (JSON.parse(localStorage.getItem('hakim.mathch.v1') || '{}') || {}).lessons || {}; } catch (e) {}
       var fa = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
       Array.prototype.forEach.call(document.querySelectorAll('.film-card[data-film]'), function (a) {
         var r = st[a.getAttribute('data-film')], tot = +a.getAttribute('data-total') || 0, box = a.querySelector('.film-prog');
@@ -1165,6 +2242,41 @@ body[data-theme="kashi"] .tag.educational{
         var n = +r.n || 0;
         if (!n && !r.done) return;
         box.textContent = r.done ? '✓ دیده شد' : fa(Math.min(n, tot)) + ' از ' + fa(tot);
+        if (r.done) a.classList.add('is-seen');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.film-card[data-prog-lesson]'), function (a) {
+        var r = pst[a.getAttribute('data-prog-lesson')], box = a.querySelector('.film-prog');
+        if (!r || !box) return;
+        var seen = r.seen && typeof r.seen === 'object' ? Object.keys(r.seen).filter(function (key) { return r.seen[key]; }).length : 0;
+        var total = +a.getAttribute('data-total') || 0;
+        if (total && seen >= total) { box.textContent = '✓ دیده شد'; a.classList.add('is-seen'); }
+        else if (seen && total) box.textContent = fa(Math.min(seen, total)) + ' از ' + fa(total) + ' بخش';
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.ch-end-banner[data-chapter-end]'), function (a) {
+        var r = cst[a.getAttribute('data-chapter-end')], box = a.querySelector('[data-ch-end-prog]');
+        if (!r || !box) return;
+        var gDone = r.games ? Object.keys(r.games).filter(function (k) { return +r.games[k] > 0; }).length : 0;
+        if (r.cert && r.quiz) {
+          a.classList.add('is-cert');
+          box.textContent = '✓ گواهی آماده · آزمون ' + fa(r.quiz.score) + ' از ' + fa(r.quiz.total);
+        } else if (r.quiz) {
+          box.textContent = 'آزمون ' + fa(r.quiz.score) + ' از ' + fa(r.quiz.total) + (gDone ? ' · ' + fa(gDone) + ' بازی' : '');
+        } else if (gDone > 0) {
+          box.textContent = fa(gDone) + ' از ۴ بازی کامل شد';
+        }
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.film-chapter'), function (sec) {
+        var cards = sec.querySelectorAll('.film-card[data-film], .film-card[data-prog-lesson]'), done = 0;
+        Array.prototype.forEach.call(cards, function (c) {
+          var fid = c.getAttribute('data-film'), pid = c.getAttribute('data-prog-lesson');
+          if (fid && st[fid] && st[fid].done) done++;
+          else if (pid && pst[pid] && pst[pid].seen && Object.keys(pst[pid].seen).filter(function (key) { return pst[pid].seen[key]; }).length >= (+c.getAttribute('data-total') || Infinity)) done++;
+        });
+        var badge = sec.querySelector('[data-chapter-done]');
+        if (badge && done > 0) {
+          badge.textContent = '✓ ' + fa(done) + ' از ' + fa(cards.length) + ' کامل شد';
+          badge.classList.add('is-shown');
+        }
       });
     })();
     </script>
@@ -1172,7 +2284,7 @@ body[data-theme="kashi"] .tag.educational{
     <!-- Footer -->
     <footer class="page-footer">
       <p>طراح و توسعه‌دهنده: <strong>مهدی شریفیان</strong></p>
-      <p><a href="index.html">حکیمستان</a> | بازی‌های آموزشی هوشمند</p>
+      <p><a href="index.html">حکیمستان</a> · بازی‌ها و فیلم‌های آموزشی هوشمند</p>
     </footer>
   </div>
 
@@ -1180,6 +2292,43 @@ body[data-theme="kashi"] .tag.educational{
   <div id="hakimPanelMount"></div>
 
   <!-- JS -->
+<script>
+/* ── فیلتر فصلی بازی‌ها + ردیابی فصل فعال در قفسهٔ فیلم ── */
+(function () {
+  'use strict';
+  var bar = document.getElementById('gamesFilter');
+  if (bar) {
+    var btns = bar.querySelectorAll('[data-ch-filter]');
+    var cards = document.querySelectorAll('main.games-grid > a.game-card');
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-ch-filter]') : null;
+      if (!b) return;
+      var ch = b.getAttribute('data-ch-filter');
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i] === b;
+        btns[i].classList.toggle('is-active', on);
+        btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      for (var j = 0; j < cards.length; j++) {
+        var show = ch === 'all' || cards[j].getAttribute('data-chapter') === ch;
+        cards[j].classList.toggle('is-filtered-out', !show);
+      }
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var navLinks = document.querySelectorAll('.film-chapter-nav a');
+    var linkById = {};
+    for (var k = 0; k < navLinks.length; k++) linkById[navLinks[k].getAttribute('href').slice(1)] = navLinks[k];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (ent) {
+        if (!ent.isIntersecting) return;
+        for (var id in linkById) linkById[id].classList.toggle('is-active', id === ent.target.id);
+      });
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+    Array.prototype.forEach.call(document.querySelectorAll('.film-chapter'), function (el) { io.observe(el); });
+  }
+})();
+</script>
 <script>
 /* ── انتخاب‌گر تم مدرسهٔ ریاضی ──
    هم‌نام و هم‌کلید با لابی (hakimestan_lobby_theme) تا انتخاب
@@ -1259,7 +2408,6 @@ body[data-theme="kashi"] .tag.educational{
   function list(v, n) { var out = []; for (var i = 0; i < n; i++) out.push(Array.isArray(v) ? v[i] : 0); return out; }
   function stars3(v) { return Math.max(0, Math.min(3, Math.floor(Number(v) || 0))); }
   function student() { try { return window.HakimStudent ? String(HakimStudent.get() || '') : ''; } catch (e) { return ''; } }
-  // per-name saves: the current student first, otherwise the furthest save on this device
   function profile(keyOf, names, prefix, score) {
     for (var i = 0; i < names.length; i++) if (String(names[i] || '').trim()) { var p = read(keyOf(names[i])); if (p) return p; }
     var best = {}, top = 0;
@@ -1271,7 +2419,6 @@ body[data-theme="kashi"] .tag.educational{
     } catch (e) {}
     return best;
   }
-  // solved tasks per station; task ids start with the station prefix («pv-num-1», «tr2»)
   function tally(done, flag) {
     var d = obj(done), c = {};
     for (var id in d) if (obj(d[id])[flag] === true) { var m = /^[a-z]+/.exec(id); if (m) c[m[0]] = (c[m[0]] || 0) + 1; }
@@ -1284,7 +2431,6 @@ body[data-theme="kashi"] .tag.educational{
     return { pct: solved / total, label: full === all ? 'همهٔ ' + fa(all) + ' ایستگاه، ' + fa(total) + ' تمرین'
       : solved ? fa(full) + ' از ' + fa(all) + ' ایستگاه کامل، ' + fa(solved) + ' از ' + fa(total) + ' تمرین' : '' };
   }
-  // question-based lands (الگوستان، نسبتستان): best score per answered question, land index from the key
   function lands(save, q, landOf, word) {
     var s = obj(save), best = obj(s.maxByQ), cleared = obj(s.landCleared), per = q.map(function () { return 0; }), answered = 0, full = 0, total = 0;
     for (var k in best) { var l = landOf(k); if (l >= 0 && l < q.length) per[l]++; }
@@ -1381,7 +2527,7 @@ body[data-theme="kashi"] .tag.educational{
 (function(){
   try {
     var API = 'https://script.google.com/macros/s/AKfycbztmPYCnyvlIpAlwC68yp6mLbUHbGKy6TA0875h_RK3CIN9h1lG5Uk_vrG28P1LbYgE/exec';
-    if (localStorage.getItem('hk_no_stats') === '1') return; // انصراف از آمار بازدید (صفحهٔ حریم خصوصی)
+    if (localStorage.getItem('hk_no_stats') === '1') return;
     var userId = localStorage.getItem('hk_uid');
     var isNew = false;
     if (!userId) {

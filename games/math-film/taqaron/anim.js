@@ -661,7 +661,7 @@ MATHFILM.anims(function (K) {
     var wheel = g(L); S(wheel, 'circle', { r: 46, fill: '#fff', stroke: '#ced4da', 'stroke-width': 2 }); ANG.forEach(function (a, k) { var r = a * Math.PI / 180; S(wheel, 'line', { x1: -Math.cos(r) * 40, y1: Math.sin(r) * 40, x2: Math.cos(r) * 40, y2: -Math.sin(r) * 40, stroke: [C.red, C.blue, C.green, C.orange][k], 'stroke-width': 4, 'stroke-linecap': 'round' }); });
     var wl = lab(sv, L, 'عمودی، افقی، دو مورب', { size: 17, bg: '#fff9db', fill: '#7a4b00' });
     var thk = think(sv, L), bs = K.burst(L, 16);
-    var f = { w: W(1, 'چهار جهت'), s: W(2, 'از وسطِ عمودی'), sh: W(2, 'از وسطِ افقی'), sd: W(2, 'از دو قطر'), s4: W(2, 'چهار خط تقارن دارد'), h: W(3, 'خط عمودی از وسط'), hd: W(3, 'ولی مورب‌ها نه'), h2: W(3, 'پس دو خط'), d: W(4, 'چهار خط تقارن'), dd: W(4, 'دو قطرش'), dm: W(4, 'دو خطی که'), r: W(5, 'منتظم بود'), r6: W(5, 'شش خط تقارن') };
+    var f = { w: W(1, 'چهار جهت'), s: W(2, 'از وسطِ عمودی'), sh: W(2, 'از وسطِ افقی'), sd: W(2, 'از دو قطر'), s4: W(2, 'چهار خط تقارن دارد'), h: W(3, 'خط عمودی از وسط'), hd: W(3, 'ولی مورب‌ها نه'), h2: W(3, 'پس دو خط'), d: W(4, 'چهار خط تقارن'), dd: W(4, 'دو قطرش'), dm: W(4, 'دو خطی که'), r: W(5, 'شش‌ضلعیِ منتظم'), r6: W(5, 'شش خط تقارن') };
     var TM = [[[2, f.s], [2, f.sh], [2, f.sd], [2, f.sd + .06]], [[3, f.h], [3, f.h + .1], [3, f.hd - .03], [3, f.hd + .03]], [[4, f.dd], [4, f.dd + .06], [4, f.dm], [4, f.dm + .06]]];
     return function (t, P, x) {
       var sh = Q.draw(t, P, x);

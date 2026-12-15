@@ -943,7 +943,7 @@
       return c;
     }
     var ic = [icon(0, ['#e8eaf6', '#7986cb']), icon(1, ['#e8f5e9', '#81c784']), icon(2, ['#fff8e1', '#ffca28'])];
-    var lb = ['بازی‌ها', 'آزمون', 'گواهی‌نامه'].map(function (s) { return pill(sv, g, s, { size: 24, stroke: C.blue, fill: C.blueD }); });
+    var lb = ['مرور فصل', 'بازی‌ها', 'آزمون جامع'].map(function (s) { return pill(sv, g, s, { size: 24, stroke: C.blue, fill: C.blueD }); });
     var ar = [0, 1].map(function () { return S(g, 'path', { d: 'M0 0 L40 0 M28 -10 L42 0 L28 10', stroke: '#90a4ae', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }); });
     return function (u, sp) {
       var P = clock(u, sp); cf(u);
