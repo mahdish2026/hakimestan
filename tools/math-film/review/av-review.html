@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#123f3b">
+  <title>ایستگاه بازبینی انسانی صوت‌و‌تصویر | حکیمستان</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f6f5;
+      --surface: #fff;
+      --ink: #172b2a;
+      --muted: #526765;
+      --line: #d8e4e1;
+      --teal: #12665d;
+      --teal-soft: #e9f6f3;
+      --amber: #8a5100;
+      --amber-soft: #fff4d6;
+      --green: #176b3a;
+      --green-soft: #e9f7ed;
+      --red: #9b2d22;
+      --red-soft: #fff0ed;
+      --blue: #24548a;
+      --blue-soft: #edf4ff;
+      --shadow: 0 12px 32px rgba(18, 49, 45, .08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(circle at 90% 0, #dcefe9 0, transparent 26rem), var(--page); color: var(--ink); font: 16px/1.75 Tahoma, Arial, sans-serif; }
+    button, select, textarea { font: inherit; }
+    button, select { min-height: 42px; }
+    button { cursor: pointer; }
+    a { color: var(--blue); }
+    .wrap { width: min(1440px, 100%); margin: 0 auto; padding: clamp(14px, 3vw, 30px); }
+    .hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: clamp(18px, 3vw, 30px); color: #f3fffc; background: linear-gradient(125deg, #103d39, #176b61); border: 1px solid #0b4b43; border-radius: 24px; box-shadow: var(--shadow); }
+    .hero-mark { display: grid; place-items: center; flex: none; width: 58px; height: 58px; border-radius: 18px; color: #073a34; background: #f6d777; font-size: 1.25rem; font-weight: 900; }
+    .hero-copy { min-width: 220px; flex: 1; }
+    h1 { margin: 0; font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.45; }
+    .hero-copy p { max-width: 74ch; margin: 5px 0 0; color: #d6eee8; }
+    .pending-badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid #f6d77788; border-radius: 999px; color: #fff3ca; background: #082f2b66; font-size: .85rem; font-weight: 800; }
+    .warning { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin: 16px 0; padding: 14px 16px; border: 1px solid #e9ca78; border-radius: 16px; color: #624300; background: var(--amber-soft); }
+    .warning strong { display: block; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .metric { padding: 12px 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 4px 12px #12312d08; }
+    .metric b { display: block; font-size: 1.3rem; line-height: 1.4; color: var(--teal); }
+    .metric span { color: var(--muted); font-size: .86rem; }
+    .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0 0 16px; }
+    .toolbar button { padding: 8px 13px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--surface); font-weight: 800; }
+    .toolbar button.primary { border-color: var(--teal); color: #fff; background: var(--teal); }
+    .toolbar button:hover:not(:disabled) { filter: brightness(.97); transform: translateY(-1px); }
+    .toolbar button:disabled { opacity: .5; cursor: not-allowed; }
+    .save-note { margin-inline-start: auto; color: var(--muted); font-size: .82rem; }
+    .workbench { display: grid; grid-template-columns: minmax(360px, 1.05fr) minmax(340px, .95fr); align-items: start; gap: 16px; }
+    .panel { min-width: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 17px; border-bottom: 1px solid var(--line); background: linear-gradient(110deg, #f1f8f5, #fff); }
+    .panel-head h2 { margin: 0; font-size: 1.05rem; }
+    .panel-head small { color: var(--muted); }
+    .player-wrap { padding: 12px; }
+    .player-frame { display: block; width: 100%; height: min(68vh, 700px); min-height: 430px; border: 1px solid #ccd9d6; border-radius: 13px; background: #e7eeec; }
+    .player-status { min-height: 30px; margin: 8px 3px 0; color: var(--muted); font-size: .88rem; }
+    .player-links { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 15px 14px; }
+    .player-links a { display: inline-flex; align-items: center; min-height: 36px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-size: .82rem; font-weight: 700; }
+    .queue { max-height: 86vh; overflow: auto; }
+    .queue-head { padding: 14px 16px 8px; }
+    .queue-head h2 { margin: 0; font-size: 1.08rem; }
+    .queue-head p { margin: 4px 0 0; color: var(--muted); font-size: .84rem; }
+    .group { margin: 0 12px 14px; border: 1px solid var(--line); border-radius: 15px; overflow: hidden; }
+    .group-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #f3f8f6; }
+    .group-title h3 { margin: 0; font-size: .94rem; }
+    .group-title span { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+    .cue-list { display: grid; gap: 0; }
+    .cue-card { padding: 12px; border-top: 1px solid #e7eeec; }
+    .cue-card:first-child { border-top: 0; }
+    .cue-card.is-active { background: #f5fbf9; box-shadow: inset -3px 0 var(--teal); }
+    .cue-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--muted); font-size: .78rem; }
+    .cue-tag { display: inline-flex; padding: 2px 8px; border-radius: 999px; color: var(--blue); background: var(--blue-soft); font-weight: 700; }
+    .cue-copy { margin: 5px 0 8px; font-weight: 800; line-height: 1.6; }
+    .cue-note { margin: 0 0 9px; color: var(--muted); font-size: .81rem; }
+    .cue-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .cue-open { min-height: 36px; padding: 5px 10px; border: 1px solid var(--teal); border-radius: 10px; color: #fff; background: var(--teal); font-size: .82rem; font-weight: 800; }
+    .cue-state { width: min(100%, 180px); min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #fff; font-size: .82rem; }
+    .cue-feedback { display: grid; grid-template-columns: minmax(105px, 150px) 1fr; gap: 8px; margin-top: 8px; }
+    .cue-feedback textarea { width: 100%; min-height: 40px; max-height: 120px; resize: vertical; padding: 7px 9px; border: 1px solid var(--line); border-radius: 9px; font-size: .82rem; }
+    .cue-feedback textarea:focus, .cue-state:focus, button:focus-visible, a:focus-visible { outline: 3px solid #65b5a6; outline-offset: 2px; }
+    .status-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: .76rem; font-weight: 800; }
+    .status-pending { color: #685000; background: #fff3ca; }
+    .status-pass { color: var(--green); background: var(--green-soft); }
+    .status-fix { color: var(--red); background: var(--red-soft); }
+    .status-unclear { color: #514080; background: #f2efff; }
+    .empty { padding: 18px; color: var(--muted); }
+    .footer-note { margin: 16px 2px 0; color: var(--muted); font-size: .82rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 980px) {
+      .workbench { grid-template-columns: 1fr; }
+      .queue { max-height: none; }
+      .player-frame { height: min(72vw, 650px); min-height: 360px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 10px; }
+      .hero { border-radius: 18px; }
+      .metrics { gap: 6px; }
+      .metric { padding: 9px 10px; }
+      .metric b { font-size: 1.1rem; }
+      .metric span { font-size: .74rem; }
+      .save-note { flex-basis: 100%; margin: 0; }
+      .player-wrap { padding: 8px; }
+      .player-frame { min-height: 310px; height: 86vw; }
+      .cue-feedback { grid-template-columns: 1fr; }
+      .cue-state { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-mark" aria-hidden="true">AV</div>
+      <div class="hero-copy">
+        <h1>ایستگاه بازبینی نهایی صوت‌و‌تصویر</h1>
+        <p>پخشِ سرنخ‌های دقیق، دیدن تصویر همان لحظه و ثبت نتیجهٔ بازبین در یک جا.</p>
+      </div>
+      <span class="pending-badge"><span aria-hidden="true">●</span> تأیید انسانی هنوز لازم است</span>
+    </header>
+
+    <aside class="warning" role="note">
+      <span aria-hidden="true">⚠</span>
+      <div><strong>این صفحه ابزارِ بازبینی است، نه گواهیِ خودکار.</strong> هر مورد را با گوش‌دادن واقعی و دیدن هم‌زمان تصویر بررسی کنید. نتیجه فقط در همین مرورگر ذخیره می‌شود؛ هیچ اطلاعاتی به سرور فرستاده نمی‌شود و وضعیت «درست» را باید خودِ بازبین انتخاب کند.</div>
+    </aside>
+
+    <section class="metrics" aria-label="پیشرفت بازبینی">
+      <div class="metric"><b id="count-total">—</b><span>مورد برای بازبینی</span></div>
+      <div class="metric"><b id="count-reviewed">—</b><span>موردی که نتیجه گرفته</span></div>
+      <div class="metric"><b id="count-pending">—</b><span>هنوز بررسی‌نشده</span></div>
+    </section>
+
+    <div class="toolbar" role="group" aria-label="ابزارهای نتیجهٔ بازبینی">
+      <button class="primary" id="export-results" type="button" disabled>دریافت نتیجه‌ها به JSON</button>
+      <button id="reset-results" type="button" disabled>پاک‌کردن نتیجه‌های همین مرورگر</button>
+      <span class="save-note" id="save-status" role="status" aria-live="polite">در حال بارگذاری فهرست سرنخ‌ها…</span>
+    </div>
+
+    <div class="workbench">
+      <section class="panel" aria-labelledby="player-title">
+        <div class="panel-head">
+          <h2 id="player-title">پخش‌کنندهٔ فیلم</h2>
+          <small id="active-label">یک سرنخ را از فهرست انتخاب کنید</small>
+        </div>
+        <div class="player-wrap">
+          <iframe class="player-frame" id="film-player" title="پخش فیلم و نمایش تصویر هم‌زمان با صدا" src="about:blank" referrerpolicy="no-referrer"></iframe>
+          <p class="player-status" id="player-status" role="status" aria-live="polite">پخش خودکار انجام نمی‌شود؛ پس از بارگیری، کنترل پخش را در خود فیلم بزنید.</p>
+        </div>
+        <div class="player-links">
+          <a id="open-player-tab" href="#" target="_blank" rel="noopener" hidden>بازکردن فیلم در زبانهٔ جدا</a>
+          <a href="../../../docs/math-film-av-review-handoff.md" target="_blank" rel="noopener">راهنمای کامل بازبینی</a>
+        </div>
+      </section>
+
+      <section class="panel queue" aria-labelledby="queue-title">
+        <div class="queue-head">
+          <h2 id="queue-title">فهرست موارد انسانی</h2>
+          <p>پس از شنیدن و دیدن، برای هر مورد یکی از وضعیت‌ها را ثبت کنید. سرنخ‌های ASR و سیگنال فقط برای یافتن برش‌اند، نه اثبات خطا.</p>
+        </div>
+        <div id="cue-groups" aria-live="polite"><p class="empty">در حال بارگیری گزارش‌های بازبینی…</p></div>
+      </section>
+    </div>
+
+    <p class="footer-note">ذخیره‌سازی محلی با کلید <code>hakim.mathfilm.av-review.v1</code> انجام می‌شود. برای انتقال نتیجه‌ها، فایل JSON را دریافت و در اختیار توسعه‌دهنده بگذارید؛ فایل به‌طور خودکار بارگذاری یا ارسال نمی‌شود.</p>
+  </main>
+  <script src="av-review.js" defer></script>
+</body>
+</html>

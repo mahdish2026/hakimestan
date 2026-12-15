@@ -6,9 +6,11 @@ const {JSDOM} = require('jsdom');
 const html = fs.readFileSync('math-learning.html', 'utf8');
 const d = new JSDOM(html).window.document;
 const expected = [
- ['yadavari','miliard','morakab','morakab27','morakab28','morakab29','olgo30','olgo32','olgo34','morur135','morur137'],
- ['markab'], ['darsad','tarkib95','morur3'], ['taqaron','markazi','zavieh','chandzeli','morur4'],
- ['ashari','jamashari','tafriq','zarbashari','morur5'], ['lozi','mohit','hajm','ganjayesh','morur6'],
+ ['yadavari','miliard','morakab','morakab27','morakab28','morakab29','olgo30','olgo32','olgo34','morur135','morur137','reading38'],
+ ['kasr40','markab','jam51','zarb53','taqsim59','makhlut66','morur2'],
+ ['nesbat78','nesbat80','nesbat82','nesbat84','darsad','tarkib95','morur3','reading102'],
+ ['taqaron','markazi','zavieh','chandzeli','morur4'],
+ ['ashari','jamashari','tafriq','zarbashari','morur5','reading156'], ['lozi','mohit','hajm','ganjayesh','morur6'],
  ['dadasara','miangin','ehtemal','morur7']
 ];
 const chapters = [...d.querySelectorAll('.film-shelf--chapters .film-chapter')];
@@ -22,14 +24,22 @@ for (let i=0; i<7; i++) {
  assert.deepEqual([...chapters[i].querySelectorAll('a[data-film]')].map(a=>a.dataset.film), expected[i]);
 }
 const cards = [...d.querySelectorAll('.film-shelf--chapters a[data-film]')];
-assert.equal(new Set(cards.map(a=>a.dataset.film)).size, 34);
+assert.equal(new Set(cards.map(a=>a.dataset.film)).size, 47);
 for (const a of cards) {
  assert.ok(fs.existsSync(a.getAttribute('href')), `missing ${a.href}`);
  assert.ok(a.querySelector('.film-prog') && Number(a.dataset.total)>0);
 }
 assert.equal(d.querySelectorAll('a[data-prog-lesson]').length,3);
-assert.match(d.querySelector('#film-chapter-3 .film-chapter-note').textContent, /۷۸ تا ۸۵/);
-assert.match(d.querySelector('#film-chapter-2 .film-chapter-note').textContent, /بازبینی/);
+assert.equal(d.querySelector('#film-chapter-3 .film-chapter-note'), null, 'p78-85 films are published in the shelf');
+assert.equal(d.querySelector('#film-chapter-2 .film-chapter-note'), null, 'chapter 2 preview films are published in the shelf');
+const p185Note = d.querySelector('#film-chapter-7 [data-open-question="185"]');
+assert.ok(p185Note, 'the p185 open-ended forest question and sample answer stay visible in chapter 7');
+assert.ok(p185Note.textContent.includes('پوشش جنگلی') && p185Note.textContent.includes('حفظ جنگل‌ها'));
+assert.ok(p185Note.textContent.includes('پاسخ کامل') && p185Note.querySelector('a[href="games/math-film-miangin.html"]'), 'p196 is a related example, not the answer to p185');
+assert.ok(p185Note.querySelector('details.film-open-answer summary')?.textContent.includes('پاسخ نمونه'));
+assert.ok(p185Note.querySelector('details.film-open-answer')?.textContent.includes('آتش‌سوزی'));
+assert.equal(p185Note.querySelector('a.film-open-answer__video')?.getAttribute('href'), 'games/math-film-p185-forest.html');
+for(const id of ['reading38','reading102','reading156']) assert.equal(d.querySelectorAll(`a[data-film="${id}"]`).length, 1, `${id} reading card`);
 console.log('PASS: film shelf chapters, order, links and progress hooks');
 // Execute the actual progress updater independently of unrelated page scripts.
 const updater = [...d.querySelectorAll('script')].map(s=>s.textContent).find(s=>s.includes("localStorage.getItem('hakim.mathfilm.v1')"));

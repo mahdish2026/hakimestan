@@ -1149,6 +1149,17 @@ body[data-theme="forest"] .ch-end-banner.is-cert .ch-end-prog { background: rgba
   font-size: .84rem;
   line-height: 1.75;
 }
+.film-chapter-note--open { display: block; }
+.film-open-answer {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--ch) 20%, var(--surface-line));
+}
+.film-open-answer summary { color: var(--ch); font-weight: 800; cursor: pointer; }
+.film-open-answer p { margin: 7px 0 0; }
+.film-open-answer__note { font-size: .78rem; }
+.film-open-answer__video { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 11px; border-radius: 999px; color: #fff; background: var(--teal); text-decoration: none; font-size: .8rem; font-weight: 800; }
+.film-open-answer__video:hover { background: var(--purple-dark); }
 
 /* ══════════════════════════════════════════════════
    انتخاب‌گر تم — پنل
@@ -1818,7 +1829,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
             <div>
               <span class="film-eyebrow">مسیر فصل‌به‌فصل ریاضی پنجم · فصل ۱ تا ۷</span>
               <h2 id="filmShelfTitle">فیلم‌های حل تمرین کتاب</h2>
-              <p class="shelf-desc">منابع هر فصل را به ترتیب کتاب ببین؛ تکمیل فیلم‌های فصل ۲ هنوز ادامه دارد. فیلم‌های صفحه‌های ۲۵ تا ۳۷ بررسی فنی شده‌اند، اما بازبینی شنیداری کامل آن‌ها هنوز انجام نشده است.</p>
+              <p class="shelf-desc">منابع هر فصل را به ترتیب کتاب ببین. فیلم‌های صفحه‌های ۴۰ تا ۸۵ و سه فرهنگ خواندن نیز از همین قفسه قابل دسترسی‌اند؛ انتشار مسیر عمومی به‌تنهایی تأیید انسانیِ گفتار یا همگامی صدا و تصویر نیست.</p>
             </div>
           </div>
           <div class="shelf-stats">
@@ -1829,9 +1840,9 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
       </div>
 
       <nav class="film-chapter-nav" aria-label="رفتن به فصل فیلم‌های ریاضی">
-        <a href="#film-chapter-1" class="ch-1"><span class="nav-ch-num" aria-hidden="true">۱</span><span class="nav-ch-name">فصل ۱<small>عددنویسی و الگوها</small></span><span class="nav-ch-count">۱۱</span></a>
-        <a href="#film-chapter-2" class="ch-2"><span class="nav-ch-num" aria-hidden="true">۲</span><span class="nav-ch-name">فصل ۲<small>کسر</small></span><span class="nav-ch-count">۱</span></a>
-        <a href="#film-chapter-3" class="ch-3"><span class="nav-ch-num" aria-hidden="true">۳</span><span class="nav-ch-name">فصل ۳<small>نسبت و درصد</small></span><span class="nav-ch-count">۶</span></a>
+        <a href="#film-chapter-1" class="ch-1"><span class="nav-ch-num" aria-hidden="true">۱</span><span class="nav-ch-name">فصل ۱<small>عددنویسی و الگوها</small></span><span class="nav-ch-count">۱۲</span></a>
+        <a href="#film-chapter-2" class="ch-2"><span class="nav-ch-num" aria-hidden="true">۲</span><span class="nav-ch-name">فصل ۲<small>کسر</small></span><span class="nav-ch-count">۷</span></a>
+        <a href="#film-chapter-3" class="ch-3"><span class="nav-ch-num" aria-hidden="true">۳</span><span class="nav-ch-name">فصل ۳<small>نسبت و درصد</small></span><span class="nav-ch-count">۱۱</span></a>
         <a href="#film-chapter-4" class="ch-4"><span class="nav-ch-num" aria-hidden="true">۴</span><span class="nav-ch-name">فصل ۴<small>تقارن و چندضلعی</small></span><span class="nav-ch-count">۵</span></a>
         <a href="#film-chapter-5" class="ch-5"><span class="nav-ch-num" aria-hidden="true">۵</span><span class="nav-ch-name">فصل ۵<small>عددهای اعشاری</small></span><span class="nav-ch-count">۵</span></a>
         <a href="#film-chapter-6" class="ch-6"><span class="nav-ch-num" aria-hidden="true">۶</span><span class="nav-ch-name">فصل ۶<small>اندازه‌گیری</small></span><span class="nav-ch-count">۵</span></a>
@@ -1845,7 +1856,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
           <div><span class="film-chapter-label">فصل ۱</span><h3 id="film-chapter-title-1">عددنویسی و الگوها</h3></div>
           <div class="film-chapter-meta">
             <span class="film-chapter-done" data-chapter-done="1"></span>
-            <span class="film-chapter-count">۱۱ فیلم</span>
+            <span class="film-chapter-count">۱۱ فیلم + ۱ خواندنی</span>
             <span class="film-chapter-pages">صفحه‌های ۱۲ تا ۳۷</span>
           </div>
         </div>
@@ -1905,6 +1916,11 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
             <span><b>مرور فصل ۱ (بخش ۲)</b><small>صفحهٔ ۳۷</small></span>
             <span class="film-prog" aria-hidden="true"></span>
           </a>
+          <a href="games/math-film-reading38.html" class="film-card" data-film="reading38" data-total="1" data-kind="reading" aria-label="فرهنگ خواندن: خیام و زمان، صفحهٔ ۳۸">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>فرهنگ خواندن: خیام و زمان</b><small>صفحهٔ ۳۸ · پرسش و توضیح</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
         </div>
         <a href="games/math-ch1-end.html" class="ch-end-banner" data-chapter-end="ch1" aria-label="ایستگاه پایان فصل ۱: بازی‌های کوتاه، آزمون جامع ۲۰ سؤالی و گواهی‌نامه">
           <span class="ch-end-main">
@@ -1929,17 +1945,52 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
           <div><span class="film-chapter-label">فصل ۲</span><h3 id="film-chapter-title-2">کسر</h3></div>
           <div class="film-chapter-meta">
             <span class="film-chapter-done" data-chapter-done="2"></span>
-            <span class="film-chapter-count">۱ فیلم منتشرشده</span>
+            <span class="film-chapter-count">۷ فیلم</span>
             <span class="film-chapter-pages">صفحه‌های ۴۰ تا ۷۶</span>
           </div>
         </div>
         <div class="film-list film-list--2">
+          <a href="games/math-film-kasr40.html" class="film-card" data-film="kasr40" data-total="19" aria-label="کسرهای بزرگ‌تر از واحد، صفحه‌های ۴۰ تا ۴۵">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>کسرهای بزرگ‌تر از واحد</b><small>صفحه‌های ۴۰ تا ۴۵ · درس ۱ · ۱۹ بخش فیلم</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
           <a href="games/math-film-markab.html" class="film-card" data-film="markab" data-total="9" aria-label="فیلم جمع و تفریق عددهای مخلوط، صفحه‌های ۴۶ تا ۵۰">
             <span class="film-ic" aria-hidden="true"></span>
             <span><b>جمع و تفریق عددهای مخلوط</b><small>فصل ۲ · صفحه‌های ۴۶ تا ۵۰ · ۹ پرسش</small></span>
             <span class="film-prog" aria-hidden="true"></span>
           </a>
-          <p class="film-chapter-note">سایر درس‌های فصل ۲ (صفحه‌های ۴۰ تا ۷۶) در حال بازبینی نهایی هستند و پس از تأیید به این فهرست اضافه می‌شوند.</p>
+          <a href="games/math-film-jam51.html" class="film-card" data-film="jam51" data-total="10" aria-label="جمع و تفریق عددهای مخلوط — ادامه، صفحه‌های ۵۱ تا ۵۲">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>جمع و تفریق عددهای مخلوط — ادامه</b><small>صفحه‌های ۵۱ و ۵۲ · تمرین‌های درس ۲ · ۱۰ بخش فیلم</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-zarb53.html" class="film-card" data-film="zarb53" data-total="11" aria-label="ضرب کسرها، صفحه‌های ۵۳ تا ۵۸">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>ضرب کسرها</b><small>صفحه‌های ۵۳ تا ۵۸ · پاسخ پرسش زنبورها در ص ۳۹ · ۱۱ بخش فیلم</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-taqsim59.html" class="film-card" data-film="taqsim59" data-total="10" aria-label="تقسیم کسرها، صفحه‌های ۵۹ تا ۶۵">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>تقسیم کسرها</b><small>صفحه‌های ۵۹ تا ۶۵ · درس ۴ · ۱۰ بخش فیلم</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-makhlut66.html" class="film-card" data-film="makhlut66" data-total="10" aria-label="ضرب عددهای مخلوط و ساده‌کردن، صفحه‌های ۶۶ تا ۷۱">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>ضرب عددهای مخلوط و ساده‌کردن</b><small>صفحه‌های ۶۶ تا ۷۱ · درس ۵ · ۱۰ بخش فیلم</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-morur2.html" class="film-card" data-film="morur2" data-total="9" data-kind="review" aria-label="مرور فصل ۲: کسرها، صفحه‌های ۷۲ تا ۷۶">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>مرور فصل ۲: کسرها</b><small>صفحه‌های ۷۲ تا ۷۶ · ۹ بخش فیلم</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+
+
+
+
+
+
         </div>
         <a href="games/math-ch2-end.html" class="ch-end-banner" data-chapter-end="ch2" aria-label="ایستگاه پایان فصل ۲: بازی‌های کوتاه، آزمون جامع ۲۰ سؤالی و گواهی‌نامه">
           <span class="ch-end-main">
@@ -1964,11 +2015,31 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
           <div><span class="film-chapter-label">فصل ۳</span><h3 id="film-chapter-title-3">نسبت، تناسب و درصد</h3></div>
           <div class="film-chapter-meta">
             <span class="film-chapter-done" data-chapter-done="3"></span>
-            <span class="film-chapter-count">۶ فیلم</span>
+            <span class="film-chapter-count">۱۰ فیلم + ۱ خواندنی</span>
             <span class="film-chapter-pages">صفحه‌های ۷۸ تا ۱۰۱</span>
           </div>
         </div>
         <div class="film-list film-list--3">
+          <a href="games/math-film-nesbat78.html" class="film-card" data-film="nesbat78" data-total="5" aria-label="نسبت — فعالیت‌های آغاز فصل، صفحه‌های ۷۸ تا ۷۹">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>نسبت — فعالیت‌های آغاز فصل</b><small>صفحه‌های ۷۸ و ۷۹ · ادامهٔ معرفی فصل · ۵ بخش فیلم</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-nesbat80.html" class="film-card" data-film="nesbat80" data-total="5" aria-label="نسبت — کار در کلاس و تمرین، صفحه‌های ۸۰ تا ۸۱">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>نسبت — کار در کلاس و تمرین</b><small>صفحه‌های ۸۰ و ۸۱ · ۵ بخش فیلم</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-nesbat82.html" class="film-card" data-film="nesbat82" data-total="5" aria-label="نسبت و نسبت‌های مساوی، صفحه‌های ۸۲ تا ۸۳">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>نسبت و نسبت‌های مساوی</b><small>صفحه‌های ۸۲ و ۸۳ · ۵ بخش فیلم</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-nesbat84.html" class="film-card" data-film="nesbat84" data-total="5" aria-label="نسبت‌های مساوی، صفحه‌های ۸۴ تا ۸۵">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>نسبت‌های مساوی</b><small>صفحه‌های ۸۴ و ۸۵ · ۵ بخش فیلم</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
           <a href="games/riazi5-p86.html" class="film-card" data-prog-lesson="86" data-total="11" aria-label="فیلم حل تمرین نسبت‌های مساوی، صفحه‌های ۸۶ و ۸۷">
             <span class="film-ic" aria-hidden="true"></span>
             <span><b>نسبت‌های مساوی</b><small>صفحه‌های ۸۶ و ۸۷ · فیلم حل تمرین</small></span>
@@ -1999,7 +2070,11 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
             <span><b>مرور فصل ۳</b><small>صفحه‌های ۹۸ تا ۱۰۱ · ۲۰ پرسش <span class="film-badge film-badge--review">مرور فصل</span></small></span>
             <span class="film-prog" aria-hidden="true"></span>
           </a>
-          <p class="film-chapter-note">برای صفحه‌های ۷۸ تا ۸۵ هنوز فیلم حل تمرین در این فهرست قرار ندارد؛ پوشش کامل سؤال‌های فصل نیز در حال بررسی است.</p>
+          <a href="games/math-film-reading102.html" class="film-card" data-film="reading102" data-total="1" data-kind="reading" aria-label="فرهنگ خواندن: نسبت طلایی، صفحهٔ ۱۰۲">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>فرهنگ خواندن: نسبت طلایی</b><small>صفحهٔ ۱۰۲ · پرسش و توضیح</small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
         </div>
         <a href="games/math-ch3-end.html" class="ch-end-banner" data-chapter-end="ch3" aria-label="ایستگاه پایان فصل ۳: بازی‌های کوتاه، آزمون جامع ۲۰ سؤالی و گواهی‌نامه">
           <span class="ch-end-main">
@@ -2078,7 +2153,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
           <div><span class="film-chapter-label">فصل ۵</span><h3 id="film-chapter-title-5">عددهای اعشاری</h3></div>
           <div class="film-chapter-meta">
             <span class="film-chapter-done" data-chapter-done="5"></span>
-            <span class="film-chapter-count">۵ فیلم</span>
+            <span class="film-chapter-count">۵ فیلم + ۱ خواندنی</span>
             <span class="film-chapter-pages">صفحه‌های ۱۳۰ تا ۱۵۵</span>
           </div>
         </div>
@@ -2106,6 +2181,11 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
           <a href="games/math-film-morur5.html" class="film-card" data-film="morur5" data-total="16" data-kind="review" aria-label="فیلم حل تمرین مرور فصل ۵، صفحه‌های ۱۵۳ تا ۱۵۵">
             <span class="film-ic" aria-hidden="true"></span>
             <span><b>مرور فصل ۵</b><small>صفحه‌های ۱۵۳ تا ۱۵۵ · ۱۶ پرسش <span class="film-badge film-badge--review">مرور فصل</span></small></span>
+            <span class="film-prog" aria-hidden="true"></span>
+          </a>
+          <a href="games/math-film-reading156.html" class="film-card" data-film="reading156" data-total="1" data-kind="reading" aria-label="فرهنگ خواندن: تقسیم شصت‌تایی و ده‌دهی، صفحهٔ ۱۵۶">
+            <span class="film-ic" aria-hidden="true"></span>
+            <span><b>فرهنگ خواندن: تقسیم شصت‌تایی و ده‌دهی</b><small>صفحهٔ ۱۵۶ · پرسش و توضیح</small></span>
             <span class="film-prog" aria-hidden="true"></span>
           </a>
         </div>
@@ -2190,6 +2270,15 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
             <span class="film-chapter-pages">صفحه‌های ۱۸۶ تا ۲۰۷</span>
           </div>
         </div>
+        <aside class="film-chapter-note film-chapter-note--open" data-open-question="185">
+          <div>صفحهٔ ۱۸۵ می‌گوید پوشش جنگلی کشور کم می‌شود و می‌پرسد: «چگونه می‌توانیم به حفظ جنگل‌ها کمک کنیم؟» این پرسش باز است و پاسخ یگانه ندارد. تمرین عددیِ بازیافت کاغذ در <a href="games/math-film-miangin.html">فیلم میانگین، صفحهٔ ۱۹۶</a> فقط نمونه‌ای مرتبط است، نه پاسخ کامل این پرسش.</div>
+          <details class="film-open-answer">
+            <summary>یک پاسخ نمونه</summary>
+            <p>می‌توانیم از آتش‌سوزی جلوگیری کنیم، زباله در جنگل نریزیم و به گیاهان و جانوران آسیب نزنیم. کاغذ را کمتر مصرف کنیم و دوباره به‌کار ببریم یا بازیافت کنیم. در برنامه‌های رسمیِ حفاظت و درخت‌کاری با گونه‌های بومی و راهنمایی کارشناسان شرکت کنیم؛ اگر دود، آتش یا قطع غیرمجاز دیدیم، به بزرگ‌ترها یا مسئولان خبر بدهیم.</p>
+            <p class="film-open-answer__note">این فقط یک پاسخ نمونه است؛ برای هر منطقه باید به توصیهٔ مسئولان و کارشناسان محلی هم توجه کرد.</p>
+            <p><a class="film-open-answer__video" href="games/math-film-p185-forest.html">▶ دیدن فیلم کوتاهِ پاسخ نمونه</a></p>
+          </details>
+        </aside>
         <div class="film-list film-list--2">
           <a href="games/math-film-dadasara.html" class="film-card" data-film="dadasara" data-total="11" aria-label="فیلم حل تمرین جمع‌آوری و نمایش داده‌ها، صفحه‌های ۱۸۶ تا ۱۹۲">
             <span class="film-ic" aria-hidden="true"></span>

@@ -4,8 +4,8 @@ const fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync('math-learning.html','utf8');
 const films=[...html.matchAll(/<a\b[^>]*\bdata-film="([^"]+)"[^>]*>/g)].map(x=>x[1]);
 const ids=[...new Set(films)];
-if(ids.length!==34)throw Error(`Expected 34 school math-film cards, got ${ids.length}`);
-const groups=[[12,37],[40,76],[78,101],[103,128],[130,155],[158,184],[186,207]];
+if(ids.length!==47)throw Error(`Expected 47 school math-film cards, got ${ids.length}`);
+const groups=[[12,38],[40,76],[78,102],[103,128],[130,156],[158,184],[186,207]];
 const pages=new Map();const add=(p,desc)=>{if(!pages.has(p))pages.set(p,[]);pages.get(p).push(desc)};
 for(const id of ids){
  let d;vm.runInNewContext(fs.readFileSync(`games/math-film/${id}/data.js`,'utf8'),{MATHFILM:{data:v=>d=v}});
@@ -22,4 +22,4 @@ let count=0;for(const [idx,[start,end]] of groups.entries()){
  out+='\n';
 }
 out=out.trimEnd()+'\n';
-const path='docs/math-film-page-index.md';if(process.argv.includes('--check')){if(!fs.existsSync(path)||fs.readFileSync(path,'utf8')!==out)throw Error('Run node tools/math-film/coverage-index.cjs');console.log(`PASS: ${count} pages indexed against 37 school films (metadata only)`)}else{fs.writeFileSync(path,out);console.log(`Wrote ${path}: ${count} pages (metadata only)`)}
+const path='docs/math-film-page-index.md';if(process.argv.includes('--check')){if(!fs.existsSync(path)||fs.readFileSync(path,'utf8')!==out)throw Error('Run node tools/math-film/coverage-index.cjs');console.log(`PASS: ${count} pages indexed against 50 school-shelf cards (metadata only)`)}else{fs.writeFileSync(path,out);console.log(`Wrote ${path}: ${count} pages (metadata only)`)}
