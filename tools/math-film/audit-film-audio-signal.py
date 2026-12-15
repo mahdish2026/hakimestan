@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Decode and measure scene audio for taqaron and makhlut66-preview.
+"""Decode and measure scene audio for current math-film bundles.
 
 This measures PCM signal properties and silence overlap only. It cannot verify
 words, pronunciation, voice quality, or audiovisual synchronization.
 Example:
-  python tools/math-film/audit-film-audio-signal.py --ffmpeg /path/to/ffmpeg \
-    --output tools/math-film/review/chapter2-4-audio-signal.json
+  python tools/math-film/audit-film-audio-signal.py --film tarkib95 \
+    --ffmpeg /path/to/ffmpeg --output tools/math-film/review/tarkib95-audio-signal.json
 """
 import argparse
 from array import array
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-FILMS = ('taqaron', 'makhlut66-preview')
+FILMS = ('taqaron', 'makhlut66-preview', 'tarkib95')
 SAMPLE_RATE = 24_000
 FRAME_MS = 20
 LOW_LEVEL_DBFS = -45.0
@@ -52,6 +53,19 @@ def decode_float_pcm(path, ffmpeg, sample_rate=SAMPLE_RATE):
 
 def dbfs(value):
     return 20 * math.log10(value) if value > 0 else float('-inf')
+
+
+def measure_true_peak(path, ffmpeg):
+    """Use ffmpeg's EBU-R128 oversampled true-peak meter for a scene."""
+    command = [ffmpeg, '-hide_banner', '-nostats', '-loglevel', 'info', '-i', str(path),
+               '-map', '0:a:0', '-vn', '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-']
+    process = subprocess.run(command, capture_output=True, text=True)
+    if process.returncode:
+        raise RuntimeError(process.stderr.strip() or 'ffmpeg could not measure true peak')
+    match = re.search(r'True peak:\s*Peak:\s*(-?(?:\d+(?:\.\d*)?|\.\d+)|-inf)\s*dBFS', process.stderr)
+    if not match:
+        raise RuntimeError('ffmpeg true-peak summary missing')
+    return float(match.group(1)) if match.group(1) != '-inf' else float('-inf')
 
 
 def low_level_runs(samples, sample_rate=SAMPLE_RATE, frame_ms=FRAME_MS, threshold_dbfs=LOW_LEVEL_DBFS):
@@ -91,6 +105,7 @@ def measure_scene(film, scene, timeline, ffmpeg, speech_silence_seconds=DEFAULT_
         return {'film': film, 'scene': scene['id'], 'error': f'missing audio: {audio_path.relative_to(ROOT)}'}
     try:
         samples = decode_float_pcm(audio_path, ffmpeg)
+        true_peak = measure_true_peak(audio_path, ffmpeg)
     except (OSError, RuntimeError) as error:
         return {'film': film, 'scene': scene['id'], 'error': str(error)}
 
@@ -115,6 +130,7 @@ def measure_scene(film, scene, timeline, ffmpeg, speech_silence_seconds=DEFAULT_
         'declaredAudioDurationSeconds': timeline['adur'],
         'durationDeltaSeconds': round(delta, 3),
         'samplePeakDbfs': round(dbfs(peak), 2) if peak else None,
+        'truePeakDbfs': round(true_peak, 2) if math.isfinite(true_peak) else None,
         'peakSampleSeconds': round(peak_index / SAMPLE_RATE, 4),
         'wholeFileRmsDbfs': round(dbfs(rms), 2) if rms else None,
         'samplesAtOrAbove0_999': near_full_scale_count,
@@ -150,22 +166,25 @@ def audit(films, ffmpeg, speech_silence_seconds=DEFAULT_SPEECH_SILENCE_SECONDS):
         'speechSilenceFlags': sum(len(row.get('lowLevelSilence', {}).get('speechOverlapFlagsAtOrAboveThreshold', []))
                                   for row in results),
         'scenesWithSamplesAtOrAbove0_999': sum(row.get('samplesAtOrAbove0_999', 0) > 0 for row in results),
+        'scenesWithTruePeakAtOrAbove0dBfs': sum(row.get('truePeakDbfs') is not None and row['truePeakDbfs'] >= 0 for row in results),
         'durationToleranceSeconds': DURATION_TOLERANCE_SECONDS,
         'speechSilenceThresholdSeconds': speech_silence_seconds
     }
     signal_review_cues = [
         {'film': row['film'], 'scene': row['scene'], 'audioPath': row['audioPath'],
          'peakSampleSeconds': row['peakSampleSeconds'], 'samplePeakDbfs': row['samplePeakDbfs'],
-         'samplesAtOrAbove0_999': row['samplesAtOrAbove0_999'],
-         'purpose': 'listen for possible audible distortion; decoded sample peaks alone do not prove clipping'}
-        for row in results if row.get('samplesAtOrAbove0_999', 0) > 0
+         'truePeakDbfs': row.get('truePeakDbfs'), 'samplesAtOrAbove0_999': row['samplesAtOrAbove0_999'],
+         'purpose': 'listen for possible audible distortion; decoded sample and true peaks alone do not prove clipping'}
+        for row in results if row.get('samplesAtOrAbove0_999', 0) > 0 or
+        (row.get('truePeakDbfs') is not None and row['truePeakDbfs'] >= 0)
     ]
     return {
         'warning': ('Decoded-signal diagnostics only; they do not confirm spoken words, pronunciation, '
                     'voice quality, or audiovisual synchronization.'),
-        'method': 'ffmpeg decode to mono float32 PCM at 24 kHz; sample peak (not true peak), whole-file RMS and 20 ms low-level runs',
+        'method': 'ffmpeg decode to mono float32 PCM at 24 kHz; sample peak, EBU-R128 oversampled true peak, whole-file RMS and 20 ms low-level runs',
         'thresholds': {'lowLevelDbfs': LOW_LEVEL_DBFS,
-                      'nearFullScaleSampleThreshold': NEAR_FULL_SCALE_SAMPLE_THRESHOLD},
+                      'nearFullScaleSampleThreshold': NEAR_FULL_SCALE_SAMPLE_THRESHOLD,
+                      'truePeakReviewThresholdDbfs': 0.0},
         'summary': summary,
         'signalReviewCues': signal_review_cues,
         'scenes': results
@@ -175,7 +194,7 @@ def audit(films, ffmpeg, speech_silence_seconds=DEFAULT_SPEECH_SILENCE_SECONDS):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--film', action='append', choices=FILMS,
-                        help='film to audit (repeatable; default: both supported films)')
+                        help='film to audit (repeatable; default: all supported films)')
     parser.add_argument('--ffmpeg', default='ffmpeg', help='ffmpeg executable or imageio-ffmpeg binary path')
     parser.add_argument('--output', required=True, help='JSON output path')
     parser.add_argument('--speech-silence-threshold', type=float, default=DEFAULT_SPEECH_SILENCE_SECONDS)
@@ -189,7 +208,8 @@ def main():
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     print(json.dumps({'summary': report['summary'], 'warning': report['warning']}, ensure_ascii=False, indent=2))
     if (report['summary']['decodeErrors'] or report['summary']['durationMismatches'] or
-            report['summary']['speechSilenceFlags'] or report['summary']['scenesWithSamplesAtOrAbove0_999']):
+            report['summary']['speechSilenceFlags'] or report['summary']['scenesWithSamplesAtOrAbove0_999'] or
+            report['summary']['scenesWithTruePeakAtOrAbove0dBfs']):
         raise SystemExit(1)
 
 

@@ -48,8 +48,8 @@ MATHFILM.anims(function (K) {
       show: function (a) { if (a <= 0) { op(c, 0); return; } op(c, 1); cells.forEach(function (e, i) { pop(e, x0 + (i % 10) * cs + r + 2, y0 + Math.floor(i / 10) * cs + r + 2, cl(a * 20 - i * .05), .9); }); },
       fly: function (list, a) { list.forEach(function (idx, k) { var e = cells[idx], u = cl(a * 14 - k * 1); if (u <= 0) { op(e, 0); return; } op(e, u); var f = eo(cl(u)); at(e, x0 + (idx % 10) * cs + r + 2, y0 + Math.floor(idx / 10) * cs + r + 2 - f * 55, 1, f * 120); e.setAttribute('opacity', (u * .85).toFixed(2)); }); } };
   }
-  /* نوار درصد عمودی/افقی سه‌بخشی */
-  function bar3(sv, p, x0, y, w, h, parts) {
+  /* نوار درصد افقی با تعداد بخش‌های دلخواه */
+  function barParts(sv, p, x0, y, w, h, parts) {
     var c = g(sv); p.appendChild(c); var segs = [], tot = 0;
     parts.forEach(function (q) { tot += q[0]; });
     var xx = x0;
@@ -194,19 +194,15 @@ MATHFILM.anims(function (K) {
     op(map, 0);
     var msz = ch(sv, sv, '۵۰٬۰۰۰ کیلومتر مربّع', { size: 19, bg: '#fff', fill: INK, stroke: '#adb5bd' });
     var lg1 = lab(sv, sv, '۱۶٪ جنگل', { size: 16, bg: '#ebfbee', fill: GRN, stroke: 'none' });
-    var lg2 = lab(sv, sv, '۳۲٪ کشاورزی', { size: 16, bg: '#fff4e6', fill: ORA, stroke: 'none' });
+    var lg2 = lab(sv, sv, '۴۲٪ کشاورزی', { size: 16, bg: '#fff4e6', fill: ORA, stroke: 'none' });
     var gr = grid10(sv, sv, 520, 130, 19, { tag: '۱۰۰ تکهٔ استان؛ هر تکه = ۵۰۰' });
     var c1 = ch(sv, sv, '۵۰٬۰۰۰ ÷ ۱۰۰ = ۵۰۰', { size: 21, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
     var c2 = ch(sv, sv, '۱۶ × ۵۰۰ = ۸٬۰۰۰ جنگل', { size: 20, bg: '#ebfbee', fill: GRN, stroke: 'none' });
-    var c3 = ch(sv, sv, '۳۲ × ۵۰۰ = ۱۶٬۰۰۰ کشاورزی', { size: 20, bg: '#fff4e6', fill: ORA, stroke: 'none' });
-    var dbl = pc(sv, sv, '۳۲٪ دقیقاً دو برابرِ ۱۶٪ است', SKY, '#e3fafc', 15);
-    var ok = ch(sv, sv, '۱۶ + ۳۲ + ۵۲ = ۱۰۰', { size: 19, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
-    var gIdx = []; for (var i = 0; i < 16; i++) gIdx.push([2 + Math.floor(i / 10), i % 10]);
-    var oIdx = []; for (var j = 0; j < 32; j++) oIdx.push([5 + Math.floor(j / 10), j % 10]);
-    function idx(r, q) { return r * 10 + q; }
+    var c3 = ch(sv, sv, '۴۲ × ۵۰۰ = ۲۱٬۰۰۰ کشاورزی', { size: 20, bg: '#fff4e6', fill: ORA, stroke: 'none' });
+    var ck = tick(sv, 1);
     var gl = [], ol = [];
-    for (var r2 = 2; r2 < 4; r2++) for (var q2 = 0; q2 < 10 && gl.length < 16; q2++) gl.push(idx(r2, q2));
-    for (var r3 = 5; r3 < 8 && ol.length < 32; r3++) for (var q3 = 0; q3 < 10 && ol.length < 32; q3++) ol.push(idx(r3, q3));
+    for (var i = 0; i < 16; i++) gl.push(i);
+    for (var j = 16; j < 58; j++) ol.push(j);
     return function (t, P, x) {
       var p = PPf(P, W); bd.set(x.clk); art.set(0, t);
       pop(map, 190, 200, p(0, 'مساحت یکی از', .7));
@@ -214,42 +210,43 @@ MATHFILM.anims(function (K) {
       chipAt(lg1, 120, 350, p(0, 'جنگله', .6)); chipAt(lg2, 265, 350, p(0, 'کشاورزیه', .6, .15));
       gr.show(p(1, 'صد تا تکهٔ مساوی', .7), .04);
       chipAt(c1, 240, 410, p(1, 'تقسیم بر صد می‌شه پانصد', .7));
-      gr.fill(gl, GRN, p(1, 'شونزده تا تکه', .8), .07);
+      gr.fill(gl, GRN, p(1, 'شونزده تا تکه', .8), 1);
       chipAt(c2, 240, 460, p(1, 'شونزده ضربدر پانصد', .8));
-      gr.fill(ol, ORA, p(2, 'سی‌ودو تا تکه', .8), .045);
-      chipAt(c3, 240, 510, p(2, 'سی‌ودو ضربدر پانصد', .8));
-      pcoT(dbl, 610, 385, p(2, 'دو برابرِ شونزده درصده', .7));
-      chipAt(ok, 610, 440, p(2, 'دو تا راه، یک جواب', .8));
+      gr.fill(ol, ORA, p(2, 'چهل‌ودو تا تکه', .8), 1);
+      chipAt(c3, 240, 510, p(2, 'چهل‌ودو ضربدر پانصد', .8));
+      chipAt(ck, 640, 510, p(2, '۲۱٬۰۰۰ کیلومتر مربّعه', .8));
     };
   };
 
   /* ───────── s04: فعالیت ۲ ص۹۵ — پول مریم ───────── */
   A.mar = function (sv, cx) {
     var W = Wm(cx), bd = K.board(sv), art = K.art(sv, artSrc(cx.art), { book: 1, small: { x: 14, y: 424, w: 150 } });
-    var bar = bar3(sv, sv, 130, 150, 500, 44, [[60, 'خیریه', GRN], [10, 'قلّک', BLUE], [30, 'باقی', GOLD]]);
-    var l1 = lab(sv, sv, 'خیریه ۶۰٪', { size: 16, bg: '#ebfbee', fill: GRN, stroke: 'none' });
-    var l2 = lab(sv, sv, 'قلّک ۱۰٪', { size: 16, bg: '#e7f5ff', fill: BLUE, stroke: 'none' });
-    var l3 = lab(sv, sv, 'باقی ۳۰٪', { size: 16, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
+    var bar = barParts(sv, sv, 100, 150, 560, 44, [[60, 'خیریه', GRN], [10, 'قلّک', BLUE], [20, 'کتاب', ORA], [10, 'باقی', GOLD]]);
+    var l1 = lab(sv, sv, 'خیریه ۶۰٪', { size: 14, bg: '#ebfbee', fill: GRN, stroke: 'none' });
+    var l2 = lab(sv, sv, 'قلّک ۱۰٪', { size: 14, bg: '#e7f5ff', fill: BLUE, stroke: 'none' });
+    var l3 = lab(sv, sv, 'کتاب ۲۰٪', { size: 14, bg: '#fff4e6', fill: ORA, stroke: 'none' });
+    var l4 = lab(sv, sv, 'باقی ۱۰٪', { size: 14, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var c0 = ch(sv, sv, '۵۰۰٬۰۰۰ ÷ ۱۰۰ = ۵٬۰۰۰', { size: 21, bg: '#e7f5ff', fill: '#1864ab', stroke: 'none' });
     var c1 = ch(sv, sv, '۶۰ × ۵٬۰۰۰ = ۳۰۰٬۰۰۰ ریال', { size: 20, bg: '#ebfbee', fill: GRN, stroke: 'none' });
     var c2 = ch(sv, sv, '۱۰ × ۵٬۰۰۰ = ۵۰٬۰۰۰ ریال', { size: 20, bg: '#e7f5ff', fill: BLUE, stroke: 'none' });
-    var c3 = ch(sv, sv, '۱۰۰ − ۶۰ − ۱۰ = ۳۰٪', { size: 20, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
-    var c4 = ch(sv, sv, '۳۰ × ۵٬۰۰۰ = ۱۵۰٬۰۰۰ ریال', { size: 20, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
+    var c3 = ch(sv, sv, '۱۰۰٬۰۰۰ ÷ ۵٬۰۰۰ = ۲۰٪ کتاب', { size: 18, bg: '#fff4e6', fill: ORA, stroke: 'none' });
+    var c4 = ch(sv, sv, '۱۰۰ − ۶۰ − ۱۰ − ۲۰ = ۱۰٪؛ ۱۰ × ۵٬۰۰۰ = ۵۰٬۰۰۰ ریال', { size: 17, bg: '#fff9db', fill: '#87510d', stroke: 'none' });
     var pg = piggy(sv, sv, 0, 0, .9); at(pg, 660, 350);
-    var sum = ch(sv, sv, '۳۰۰ + ۵۰ + ۱۰ + ۱۵۰ = ۵۰۰ هزار ریال', { size: 21, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
+    var sum = ch(sv, sv, '۳۰۰ + ۵۰ + ۱۰۰ + ۵۰ = ۵۰۰ هزار ریال', { size: 20, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
     var ck = tick(sv, 1.2);
     return function (t, P, x) {
       var p = PPf(P, W); bd.set(x.clk); art.set(0, t);
       bar.show(p(0, 'پانصد هزار ریال', .7));
-      chipAt(l1, 200, 215, p(0, 'خیریه بخشیده', .6)); chipAt(l2, 390, 215, p(0, 'قلّکش پس‌انداز', .6)); chipAt(l3, 545, 215, p(0, 'برای کتاب خریده', .6));
+      chipAt(l1, 268, 215, p(0, 'خیریه بخشیده', .6)); chipAt(l2, 464, 215, p(0, 'قلّکش پس‌انداز', .6));
+      chipAt(l3, 548, 215, p(0, 'برای کتاب خریده', .6)); chipAt(l4, 632, 215, p(2, 'می‌شود ده درصد', .6));
       chipAt(c0, 380, 275, p(1, 'تقسیم بر صد می‌شه پنج هزار', .7));
       chipAt(c1, 240, 335, p(1, 'شصت ضربدر پنج هزار', .8));
       chipAt(c2, 240, 395, p(2, 'ده ضربدر پنج هزار', .7));
-      chipAt(c3, 540, 395, p(2, 'صد منهای شصت منهای ده', .7));
-      chipAt(c4, 380, 450, p(2, 'سی ضربدر پنج هزار', .8));
-      pop(pg, 660, 350, p(2, 'ده ضربدر پنج هزار', .6));
-      chipAt(sum, 380, 505, p(3, 'پول‌هاش رو جمع بزنیم', .8));
-      chipAt(ck, 640, 505, p(3, 'دقیقاً پانصد هزار ریال', .8));
+      chipAt(c3, 540, 395, p(2, 'می‌شود بیست درصد', .7));
+      chipAt(c4, 380, 450, p(2, 'پولِ باقی‌مانده', .8));
+      pop(pg, 660, 350, p(2, 'پنجاه هزار ریال تو قلّک', .6));
+      chipAt(sum, 380, 505, p(3, 'را جمع می‌کنیم', .8));
+      chipAt(ck, 640, 505, p(3, 'همان پول پدر', .8));
     };
   };
 
@@ -278,9 +275,9 @@ MATHFILM.anims(function (K) {
       chipAt(s2, 200, 345, p(1, 'سی ضربدر شونزده هزار', .8));
       chipAt(s3, 560, 300, p(2, 'تقسیم بر صد می‌شه بیست‌وهفت هزار', .7));
       chipAt(s4, 560, 345, p(2, 'سی ضربدر بیست‌وهفت‌هزار', .8));
-      chipAt(p1, 200, 415, p(3, 'منهای چهارصد‌وهشتاد', .7));
-      chipAt(p2, 560, 415, p(3, 'منهای هشتصد‌وده', .7));
-      pcoT(chk, 380, 470, p(3, 'هفتاد درصدِ قیمت', .7));
+      chipAt(p1, 200, 415, p(3, 'چهارصد و هشتاد هزار', .7));
+      chipAt(p2, 560, 415, p(3, 'هشتصد و ده هزار', .7));
+      pcoT(chk, 380, 470, p(3, 'هفتاد درصد قیمت', .7));
       chipAt(ck, 380, 505, p(3, 'دو راه، یک جواب', .8));
     };
   };
@@ -350,7 +347,7 @@ MATHFILM.anims(function (K) {
       chipAt(rt, 380, 510, p(3, 'بر دویست تقسیم کنیم', .8));
       chipAt(k1, 240, 190, p(4, 'شیش ضربدر چهل', .7));
       chipAt(k2, 520, 190, p(4, 'چهار ضربدر هفتاد', .7));
-      chipAt(ck, 380, 310, p(4, 'جواب‌هایمون مطمئنه', .8));
+      chipAt(ck, 380, 310, p(4, 'جواب‌هایمون درسته', .8));
     };
   };
 
@@ -365,7 +362,7 @@ MATHFILM.anims(function (K) {
     op(city, 0);
     var c1 = ch(sv, sv, 'شهر: ۲۵ کیلومتر مربّع', { size: 19, bg: '#fff', fill: INK, stroke: '#adb5bd' });
     var c2 = ch(sv, sv, 'فضای سبز: ۳ کیلومتر مربّع', { size: 19, bg: '#ebfbee', fill: GRN, stroke: 'none' });
-    var same = ch(sv, sv, 'همان فعالیت ۲ ص۹۵!', { size: 19, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
+    var same = ch(sv, sv, 'این سؤال در فیلم «درصد» حل شد!', { size: 18, bg: GOLD, fill: '#5c3d00', stroke: 'none' });
     var gr = grid10(sv, sv, 525, 130, 19, { tag: 'صد تکهٔ شهر' });
     var gv = []; for (var r = 3; r < 5; r++) for (var q = 0; q < 10 && gv.length < 12; q++) gv.push(r * 10 + q);
     for (var q2 = 0; q2 < 2; q2++) gv.push(5 * 10 + q2);
@@ -382,7 +379,7 @@ MATHFILM.anims(function (K) {
       pop(city, 190, 190, p(0, 'بیست‌وپنج کیلومتر مربّع', .7));
       chipAt(c1, 190, 275, p(0, 'بیست‌وپنج کیلومتر مربّع', .7));
       chipAt(c2, 200, 325, p(0, 'سه کیلومتر مربّع فضای سبزه', .7));
-      chipAt(same, 190, 380, p(0, 'همون فعالیت دوئه', .7));
+      chipAt(same, 190, 380, p(0, 'فیلم درصدِ جلسهٔ قبل', .7));
       gr.show(p(1, 'راه صدتایی', .7), .04);
       gr.fill(gv, GRN, p(1, 'فضای سبز دوازده تا تکه', .8), .09);
       chipAt(c3, 200, 440, p(1, 'سه تقسیم بر یک‌چهارم', .7));
@@ -421,7 +418,7 @@ MATHFILM.anims(function (K) {
       gr.fill(hv, PNK, p(1, 'بیست‌وچهار قسمت رو رنگی می‌کنم', .8), .06);
       chipAt(f1, 190, 420, p(1, 'بیست‌وچهار صدوم', .7));
       pcoT(f2, 190, 465, p(1, 'تقسیم بر چهار می‌شه شیش', .7));
-      chipAt(f3, 330, 420, p(1, 'شش‌بیست‌وپنجم ساده‌ست', .8));
+      chipAt(f3, 330, 420, p(1, 'شش‌بیست‌وپنجم است', .8));
       chipAt(big, 520, 420, p(2, 'دقیقاً ۲۴ درصد', .8));
       pcoT(law, 240, 510, p(2, 'مخرج رو بیار صد', .7));
       pop(pl2, 620, 470, p(2, 'هر طرحی که دوست داری', .7));
@@ -436,7 +433,7 @@ MATHFILM.anims(function (K) {
     var n2 = pc(sv, sv, '۲: کل ÷ ۱۰۰ × تعدادِ درصد — و برعکسش', BLUE, '#e7f5ff', 15);
     var n3 = pc(sv, sv, '۳: مخرجِ نسبت را صد بیاور؛ صورت = درصد', PUR, '#f3f0ff', 15);
     var J = [
-      ['استان: ۸٬۰۰۰ و ۱۶٬۰۰۰', '#ebfbee', GRN], ['مریم: ۵۰۰٬۰۰۰ ریال', '#e7f5ff', '#1864ab'],
+      ['استان: ۸٬۰۰۰ و ۲۱٬۰۰۰', '#ebfbee', GRN], ['مریم: باقی ۵۰٬۰۰۰ ریال', '#e7f5ff', '#1864ab'],
       ['دو عدد: ۶۰۰ و ۴۰۰؛ ۳:۲', '#fff4e6', '#e8590c'], ['فضای سبز: ۱۲٪', '#ebfbee', GRN],
       ['تخفیف دو مدرسه', '#fff9db', '#87510d'], ['نفت: ۲٬۰۰۰٬۰۰۰ لیتر', '#e3fafc', '#0b7285']
     ];
@@ -451,7 +448,7 @@ MATHFILM.anims(function (K) {
       chipAt(n2, 380, 270, p(0, 'دوی،', .6) * oB);
       chipAt(n3, 380, 315, p(0, 'سه‌می،', .6) * oB);
       js.forEach(function (e, i) { chipAt(e, 190 + (i % 2) * 380, 370 + Math.floor(i / 2) * 44, p(1, ['جنگل و کشاورزی استان', 'پول مریم رو تقسیم', 'دو عدد رو از روی درصدهاشون', 'فضای سبز شهر رو درصد', 'تخفیفِ دو مدرسه', 'برای بنزین چند برابر'][i], .55) * oB); });
-      chipAt(core, 380, 520, p(1, 'صد تکه!', .8) * oB);
+      chipAt(core, 380, 500, p(1, 'صد تکه!', .8) * oB);
       pop(end, 380, 265, p(2, 'تا جلسهٔ سوم', .8));
     };
   };

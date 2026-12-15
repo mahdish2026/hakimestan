@@ -7,7 +7,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const exists = (f) => fs.existsSync(path.join(root, f));
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const ids = fs.readdirSync(path.join(root, 'tools/math-film')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
+const ids = fs.readdirSync(path.join(root, 'tools/math-film')).filter((f) => f.endsWith('.json') && f !== 'book-film-publications.json').map((f) => f.slice(0, -5)).sort();
 assert.ok(ids.length >= 4, 'math films found');
 
 // سرویس‌ورکر را در یک جعبهٔ شنی بار می‌کنیم تا الگوی صدای کش‌دار (Range) را واقعاً بسنجیم.
