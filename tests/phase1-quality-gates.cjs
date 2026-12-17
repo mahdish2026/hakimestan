@@ -68,7 +68,8 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   assert(vocabDom.window.document.getElementById('btnLoadMoreSearch'), 'search tab exposes load-more button');
   vocabDom.window.close();
 
-  const htmlFiles = execFileSync('git', ['ls-files', '*.html'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
+  // The 6.2 MB self-contained Drive sample is a reference artifact, not a site page.
+  const htmlFiles = execFileSync('git', ['-c', 'core.quotepath=false', 'ls-files', '-z', '*.html'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean).filter((f) => f !== 'برنامهٔ درس — دفاع از میهن، صفحه\u200cهای ۶۲ و ۶۳ (1).html');
   for (const f of htmlFiles) {
     const bytes = statSync(path.join(root, f)).size;
     assert(bytes < 700 * 1024, `${f} exceeds 700 KB budget (${bytes} bytes)`);
@@ -118,7 +119,7 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
 
 // 5. Mission 5: Semantic <h1> Across All 50 Pages, Sitemap & SW Offline Coverage
 {
-  const htmlFiles = execFileSync('git', ['ls-files', '*.html'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
+  const htmlFiles = execFileSync('git', ['-c', 'core.quotepath=false', 'ls-files', '-z', '*.html'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean).filter((f) => f !== 'برنامهٔ درس — دفاع از میهن، صفحه\u200cهای ۶۲ و ۶۳ (1).html');
   // مدرسهٔ علوم: oloom.html + یک صفحه برای هر درس ساخته‌شده (games/oloom5-dNN.html)
   const oloomLessons = htmlFiles.filter((f) => /^games\/oloom5-d\d\d\.html$/.test(f)).length;
   assert.ok(oloomLessons >= 1 && oloomLessons <= 12, 'science-school lesson pages');
@@ -137,7 +138,7 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   const unlistedMathPreviews = htmlFiles.filter((f) => /^tools\/math-film\/(?:chapter[23]|reading-pages)\/.+\/index\.html$/.test(f)).length;
   assert.equal(chapterEndStations, 7, 'one end-of-chapter station per mathematics chapter');
   assert.equal(unlistedMathPreviews, 13, 'all chapter-two, chapter-three and reading-page previews remain unlisted');
-  assert.equal(htmlFiles.length, 61 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms + chapterEndStations + unlistedMathPreviews, 'expected the existing pages, seven chapter-end stations and thirteen unlisted math previews');
+  assert.equal(htmlFiles.length, 62 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms + chapterEndStations + unlistedMathPreviews, 'expected the existing pages, seven chapter-end stations and thirteen unlisted math previews');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;

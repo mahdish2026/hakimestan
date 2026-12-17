@@ -6,7 +6,7 @@ const {existsSync, readFileSync} = require('node:fs');
 const path = require('node:path');
 const pup = require('puppeteer-core');
 const root = path.resolve(__dirname, '..');
-const base = 'http://localhost:8000/';
+const base = process.env.SITE_BASE || process.env.BASE_URL || 'http://localhost:8000/';
 async function run() {
   // The local preview is independent of external servers and supports browser assets/media.
   const pageResponse = await fetch(base);
@@ -29,11 +29,13 @@ async function run() {
   const chrome = pkg?.default || pkg;
   const b = await pup.launch({executablePath:process.env.CHROME_PATH || await chrome.executablePath(),args:chrome?.args || ['--no-sandbox']});
   const errors = [], timings = [];
-  const files = execFileSync('git', ['ls-files','*.html'], {cwd:root,encoding:'utf8'}).trim().split('\n');
+  const DRIVE_REFERENCE = 'برنامهٔ درس — دفاع از میهن، صفحه\u200cهای ۶۲ و ۶۳ (1).html';
+  const files = execFileSync('git', ['-c','core.quotePath=false','ls-files','-z','--','*.html'], {cwd:root,encoding:'utf8'}).split('\0').filter(Boolean).filter(f=>f!==DRIVE_REFERENCE);
   try {
     for (const f of files) {
       const p = await b.newPage();
       try {
+        await p.setBypassCSP(true); // allow the test-only axe helper; CSP is covered separately
         await p.setBypassServiceWorker(true);
         await p.setRequestInterception(true);
         p.on('request', r => !/^https?:/.test(r.url()) || r.url().startsWith(base) ? r.continue() : r.abort());

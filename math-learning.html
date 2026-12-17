@@ -1158,6 +1158,8 @@ body[data-theme="forest"] .ch-end-banner.is-cert .ch-end-prog { background: rgba
 .film-open-answer summary { color: var(--ch); font-weight: 800; cursor: pointer; }
 .film-open-answer p { margin: 7px 0 0; }
 .film-open-answer__note { font-size: .78rem; }
+.film-open-answer__progress { min-height: 0; color: var(--ch); font-size: .78rem; font-weight: 800; }
+.film-open-answer__progress:empty { display: none; }
 .film-open-answer__video { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 11px; border-radius: 999px; color: #fff; background: var(--teal); text-decoration: none; font-size: .8rem; font-weight: 800; }
 .film-open-answer__video:hover { background: var(--purple-dark); }
 
@@ -1858,6 +1860,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
             <span class="film-chapter-done" data-chapter-done="1"></span>
             <span class="film-chapter-count">۱۱ فیلم + ۱ خواندنی</span>
             <span class="film-chapter-pages">صفحه‌های ۱۲ تا ۳۷</span>
+            <span class="film-chapter-count">بازبینی شنیداری کامل آن‌ها هنوز انجام نشده است</span>
           </div>
         </div>
         <div class="film-list">
@@ -2276,6 +2279,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
             <summary>یک پاسخ نمونه</summary>
             <p>می‌توانیم از آتش‌سوزی جلوگیری کنیم، زباله در جنگل نریزیم و به گیاهان و جانوران آسیب نزنیم. کاغذ را کمتر مصرف کنیم و دوباره به‌کار ببریم یا بازیافت کنیم. در برنامه‌های رسمیِ حفاظت و درخت‌کاری با گونه‌های بومی و راهنمایی کارشناسان شرکت کنیم؛ اگر دود، آتش یا قطع غیرمجاز دیدیم، به بزرگ‌ترها یا مسئولان خبر بدهیم.</p>
             <p class="film-open-answer__note">این فقط یک پاسخ نمونه است؛ برای هر منطقه باید به توصیهٔ مسئولان و کارشناسان محلی هم توجه کرد.</p>
+            <p class="film-open-answer__progress" data-p185-progress aria-live="polite"></p>
             <p><a class="film-open-answer__video" href="games/math-film-p185-forest.html">▶ دیدن فیلم کوتاهِ پاسخ نمونه</a></p>
           </details>
         </aside>
@@ -2325,6 +2329,11 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .filter
       var pst = {}; try { pst = (JSON.parse(localStorage.getItem('hakim.riazi5.v1') || '{}') || {}).lessons || {}; } catch (e) {}
       var cst = {}; try { cst = (JSON.parse(localStorage.getItem('hakim.mathch.v1') || '{}') || {}).lessons || {}; } catch (e) {}
       var fa = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+      var p185 = st['p185-forest'], p185Box = document.querySelector('[data-p185-progress]');
+      if (p185Box && p185 && p185.seen && typeof p185.seen === 'object') {
+        var p185Seen = Object.keys(p185.seen).filter(function (id) { return /^s0[0-4]$/.test(id) && p185.seen[id]; }).length;
+        if (p185Seen) p185Box.textContent = (p185.done || p185Seen >= 5) ? '✓ هر پنج بخش پاسخ نمونه دیده شد' : 'پیشرفت پاسخ نمونه: ' + fa(Math.min(p185Seen, 5)) + ' از ۵ بخش';
+      }
       Array.prototype.forEach.call(document.querySelectorAll('.film-card[data-film]'), function (a) {
         var r = st[a.getAttribute('data-film')], tot = +a.getAttribute('data-total') || 0, box = a.querySelector('.film-prog');
         if (!r || !r.seen || !box) return;

@@ -9,9 +9,27 @@
   <meta name="theme-color" content="#16463b">
   <meta name="description" content="پاسخ نمونهٔ کوتاه و غیرانحصاری به پرسش باز صفحهٔ ۱۸۵ دربارهٔ راه‌های کمک به حفظ جنگل‌ها؛ با روایت فارسی و پنج صحنهٔ تصویری.">
   <meta name="robots" content="index,follow">
+  <!-- hakim-meta:start -->
   <link rel="canonical" href="https://hakimistan.ir/games/math-film-p185-forest.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="حکیمستان">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="پاسخ نمونهٔ فیلمی: چگونه به حفظ جنگل‌ها کمک کنیم؟ | ص۱۸۵">
+  <meta property="og:description" content="پاسخ نمونهٔ کوتاه و غیرانحصاری به پرسش باز صفحهٔ ۱۸۵ دربارهٔ راه‌های کمک به حفظ جنگل‌ها؛ با روایت فارسی و پنج صحنهٔ تصویری.">
+  <meta property="og:url" content="https://hakimistan.ir/games/math-film-p185-forest.html">
+  <meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="پاسخ نمونهٔ فیلمی: چگونه به حفظ جنگل‌ها کمک کنیم؟ | ص۱۸۵">
+  <meta name="twitter:description" content="پاسخ نمونهٔ کوتاه و غیرانحصاری به پرسش باز صفحهٔ ۱۸۵ دربارهٔ راه‌های کمک به حفظ جنگل‌ها؛ با روایت فارسی و پنج صحنهٔ تصویری.">
+  <meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
+<!-- hakim-meta:end -->
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <!-- hakim-core:start -->
   <link rel="stylesheet" href="../css/a11y.css">
+<!-- hakim-core:end -->
   <link rel="stylesheet" href="../css/fonts.css">
   <title>پاسخ نمونهٔ فیلمی: چگونه به حفظ جنگل‌ها کمک کنیم؟ | ص۱۸۵</title>
   <style>
@@ -59,6 +77,19 @@
     .visual-icon svg { width: 74%; height: 74%; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
     .visual-copy b { display: block; font-size: clamp(1rem, 2.3vw, 1.32rem); line-height: 1.5; }
     .visual-copy span { display: block; margin-top: 4px; color: var(--muted); font-size: clamp(.78rem, 1.6vw, .95rem); }
+    .paper-sequence { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-items: start; min-height: 49px; margin-top: -2px; padding: 3px 0 14px; direction: rtl; }
+    .paper-sequence[hidden] { display: none; }
+    .paper-route { position: absolute; z-index: 0; inset-inline: 12.5%; bottom: 7px; height: 2px; border-radius: 99px; background: linear-gradient(90deg, #d2e8d4, #82be91, #d2e8d4); }
+    .paper-token { position: absolute; z-index: 2; right: calc(12.5% - 7px); bottom: 0; width: 14px; height: 14px; border: 1.5px solid #317650; border-radius: 3px 3px 3px 1px; color: #317650; background: #fffdf4; box-shadow: 0 1px 4px #17483b30; opacity: 0; transition: right .62s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
+    .paper-token::before { content: ""; position: absolute; top: 4px; left: 3px; right: 3px; height: 1px; background: currentColor; box-shadow: 0 3px 0 currentColor; }
+    .paper-sequence[data-beat]:not([data-beat="static"]) .paper-token { opacity: 1; }
+    .paper-sequence[data-beat="1"] .paper-token { right: calc(37.5% - 7px); }
+    .paper-sequence[data-beat="2"] .paper-token { right: calc(62.5% - 7px); }
+    .paper-sequence[data-beat="3"] .paper-token { right: calc(87.5% - 7px); }
+    .paper-step { position: relative; z-index: 1; display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 2px; color: #63796d; text-align: center; opacity: .78; transition: color .3s ease, opacity .3s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
+    .paper-step svg { display: block; flex: none; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .paper-step small { display: block; max-width: 100%; font-size: clamp(.58rem, 1.25vw, .7rem); line-height: 1.2; font-weight: 800; }
+    .paper-sequence[data-beat="0"] .paper-step[data-step="0"], .paper-sequence[data-beat="1"] .paper-step[data-step="1"], .paper-sequence[data-beat="2"] .paper-step[data-step="2"], .paper-sequence[data-beat="3"] .paper-step[data-step="3"] { color: #236b43; opacity: 1; transform: translateY(-2px) scale(1.04); }
     .visual-symbol { display: none; }
     .visual-symbol.is-shown { display: block; }
     .visual-icon--fire { color: #a33522; background: #fff0e9; }
@@ -98,6 +129,9 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .paper-step, .paper-token { animation: none !important; transition: none !important; transform: none !important; }
+      .paper-step { opacity: 1 !important; }
+      .paper-token { display: none !important; }
     }
   </style>
 </head>
@@ -112,7 +146,7 @@
           <small>پرسش باز صفحهٔ ۱۸۵ · ریاضی پنجم، فصل ۷</small>
         </span>
       </a>
-      <a class="top-link" href="../math-learning.html#film-chapter-7">بازگشت به پاسخ نمونهٔ متنی</a>
+      <a class="top-link" href="../math-learning.html">← مدرسهٔ ریاضی</a>
     </div>
   </header>
 
@@ -171,6 +205,14 @@
             <svg class="visual-symbol" data-art="summary" viewBox="0 0 100 100"><path d="m20 52 19 19 42-45"/><path d="M25 24h18M25 82h50M55 24h20"/></svg>
           </div>
           <div class="visual-copy"><b id="stage-title">جنگل، خانهٔ زندگی</b><span id="stage-summary">پناهگاه جانوران و رویشگاه گیاهان</span></div>
+          <div class="paper-sequence" id="paper-sequence" aria-hidden="true" hidden data-beat="static">
+            <span class="paper-route"></span>
+            <span class="paper-token"></span>
+            <span class="paper-step" data-step="0"><svg viewBox="0 0 32 32"><path d="M10 4h13l4 4v18H10zM23 4v5h4M14 13h9M14 17h7"/><path d="M7 8v19h15M15 23c2 2 5 2 7 0"/></svg><small>دو روی برگه</small></span>
+            <span class="paper-step" data-step="1"><svg viewBox="0 0 32 32"><path d="M16 4a11 11 0 0 1 9 7M25 11l1-4m-1 4-4-1M26 16a11 11 0 0 1-8 10M18 26l4 1m-4-1 1-4M13 26a11 11 0 0 1-8-9M5 17l0 4m0-4 4 1"/><path d="M12 10h8l2 2v10H12zM20 10v3h2M14 16h6"/></svg><small>بازیافت</small></span>
+            <span class="paper-step" data-step="2"><svg viewBox="0 0 32 32"><path d="M16 8C12 5 8 5 4 7v17c4-2 8-2 12 1 4-3 8-3 12-1V7c-4-2-8-2-12 1ZM16 8v17M8 12c2-.5 4-.3 6 1M24 12c-2-.5-4-.3-6 1"/></svg><small>کتاب دوباره</small></span>
+            <span class="paper-step" data-step="3"><svg viewBox="0 0 32 32"><path d="M16 3 8 14h5L6 22h7v6h6v-6h7l-7-8h5Z"/><path d="M4 29h24"/></svg><small>فشار کمتر</small></span>
+          </div>
         </div>
       </div>
 
@@ -194,7 +236,15 @@
       <a href="../math-learning.html#film-chapter-7">مشاهدهٔ پاسخ نمونهٔ متنی در قفسه</a>
     </footer>
   </main>
+  <script src="../hakim-core.js"></script>
+  <script src="../js/hakim-companion.js"></script>
   <script src="math-film/p185-forest/data.js"></script>
   <script src="math-film/p185-forest/player.js"></script>
+  <!-- hakim-core:start -->
+  <script src="../js/hakim-security.js" defer></script>
+  <script src="../js/hakim-a11y.js" defer></script>
+  <script src="../js/hakim-sw-register.js" defer></script>
+<!-- hakim-core:end -->
+  <script src="../js/hakim-visit.js" defer></script>
 </body>
 </html>

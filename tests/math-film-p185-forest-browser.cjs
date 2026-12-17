@@ -5,8 +5,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const crypto = require('node:crypto');
 const puppeteer = require('puppeteer-core');
-const chromiumModule = require('@sparticuz/chromium');
-const Chromium = chromiumModule.default || chromiumModule;
+const chromiumModule = process.env.CHROME_PATH ? null : require('@sparticuz/chromium');
+const Chromium = chromiumModule && (chromiumModule.default || chromiumModule);
 const base = process.env.BASE_URL || 'http://localhost:8000/';
 const filmUrl = new URL('games/math-film-p185-forest.html', base).href;
 const origin = new URL(base).origin;
@@ -45,6 +45,11 @@ const signalReport = JSON.parse(fs.readFileSync('tools/math-film/review/p185-for
       const response = await page.goto(filmUrl, { waitUntil: 'domcontentloaded' });
       assert.equal(response.status(), 200, `page loads at ${width}px`);
       await page.waitForFunction(() => window.P185FOREST_REVIEW && window.P185ForestData?.scenes?.length === 5, { timeout: 15000 });
+      if (await page.$('#hk-name-gate')) {
+        await page.type('#hkngInput', 'آزمایش');
+        await page.$eval('#hk-name-gate form', form => form.requestSubmit());
+        await page.waitForFunction(() => !document.querySelector('#hk-name-gate'));
+      }
       await page.waitForFunction(() => {
         const audio = document.querySelector('#forest-audio');
         return audio && audio.readyState >= 1 && Number.isFinite(audio.duration) && audio.duration > 0;
@@ -131,6 +136,91 @@ const signalReport = JSON.parse(fs.readFileSync('tools/math-film/review/p185-for
       assert.ok(await page.$eval('#scene-title', el => el.textContent.includes('زیستگاه')));
       console.log(`PASS ${width}px: all five clips decode, sequential playback advances, reviewer scene selection works; total ${signalReport.totalDurationSeconds.toFixed(2)}s`);
     }
+
+    // Scene s02's paper story is a four-beat motion tied to the narration playhead.
+    // Under reduced motion, keep the complete diagram visible and stop the moving paper marker.
+    await page.setViewport({ width: 320, height: 900, isMobile: true, hasTouch: true });
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
+    await page.evaluate(() => window.P185FOREST_REVIEW.seek('s02', 0));
+    await page.waitForFunction(() => {
+      const sequence = document.querySelector('#paper-sequence');
+      return sequence && !sequence.hidden && sequence.dataset.beat === 'static' && window.P185FOREST_REVIEW.state().id === 's02';
+    }, { timeout: 15000 });
+    const paperLayout = await page.evaluate(() => {
+      const stage = document.querySelector('#forest-stage').getBoundingClientRect();
+      const card = document.querySelector('#visual-card').getBoundingClientRect();
+      const sequence = document.querySelector('#paper-sequence').getBoundingClientRect();
+      return { cardBottom: card.bottom, stageBottom: stage.bottom, sequenceBottom: sequence.bottom, steps: document.querySelectorAll('#paper-sequence .paper-step').length };
+    });
+    assert.equal(paperLayout.steps, 4, 'the paper story shows both sides, recycling, reuse and reduced resource pressure');
+    assert.ok(paperLayout.cardBottom <= paperLayout.stageBottom + 1 && paperLayout.sequenceBottom <= paperLayout.stageBottom + 1, `paper story fits the 320px stage: ${JSON.stringify(paperLayout)}`);
+    await page.$eval('#forest-audio', audio => audio.play());
+    await page.waitForFunction(() => document.querySelector('#paper-sequence')?.dataset.beat === '0' && document.querySelector('#forest-stage')?.classList.contains('is-playing'), { timeout: 8000 });
+    const markerPositions = [];
+    for (const [ratio, beat] of [[0.1, '0'], [0.45, '1'], [0.68, '2'], [0.9, '3']]) {
+      await page.$eval('#forest-audio', (audio, fraction) => { audio.currentTime = audio.duration * fraction; audio.dispatchEvent(new Event('timeupdate')); }, ratio);
+      await page.waitForFunction(expected => document.querySelector('#paper-sequence')?.dataset.beat === expected, { timeout: 8000 }, beat);
+      await new Promise(resolve => setTimeout(resolve, 700));
+      markerPositions.push(await page.$eval('#paper-sequence .paper-token', token => token.getBoundingClientRect().left));
+    }
+    assert.ok(markerPositions[0] > markerPositions[1] && markerPositions[1] > markerPositions[2] && markerPositions[2] > markerPositions[3], `paper marker travels through the four beats in RTL order: ${markerPositions}`);
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    await page.$eval('#forest-audio', audio => { audio.currentTime = audio.duration * 0.9; audio.dispatchEvent(new Event('timeupdate')); });
+    await page.waitForFunction(() => document.querySelector('#paper-sequence')?.dataset.beat === 'static');
+    const reducedMotionStyles = await page.$eval('#paper-sequence', sequence => {
+      const token = getComputedStyle(sequence.querySelector('.paper-token'));
+      const step = getComputedStyle(sequence.querySelector('.paper-step'));
+      return { tokenDisplay: token.display, tokenTransition: token.transitionProperty, tokenTransitionDuration: token.transitionDuration, stepTransition: step.transitionProperty, stepTransform: step.transform, visibleSteps: [...sequence.querySelectorAll('.paper-step')].every(node => Number(getComputedStyle(node).opacity) === 1) };
+    });
+    assert.deepEqual(reducedMotionStyles, { tokenDisplay: 'none', tokenTransition: 'none', tokenTransitionDuration: '0s', stepTransition: 'none', stepTransform: 'none', visibleSteps: true }, 'reduced motion leaves a still, fully visible paper diagram');
+    await page.$eval('#forest-audio', audio => audio.pause());
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
+    console.log('PASS p185 paper-motion: four narration beats move the page marker; reduced motion freezes the marker and keeps every step visible.');
+
+    await page.evaluate(() => localStorage.removeItem('hakim.mathfilm.v1'));
+    await page.goto(filmUrl, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.P185FOREST_REVIEW && window.HakimCompanion?.reportStage, { timeout: 15000 });
+    await page.evaluate(() => {
+      window.__p185Reports = [];
+      const companion = window.HakimCompanion;
+      const original = companion.reportStage;
+      companion.reportStage = function (details) {
+        window.__p185Reports.push(details);
+        return original.call(companion, details);
+      };
+    });
+    await page.click('#play-all');
+    for (let index = 0; index < 5; index++) {
+      const sceneId = `s0${index}`;
+      await page.waitForFunction(expected => {
+        const audio = document.querySelector('#forest-audio');
+        const state = window.P185FOREST_REVIEW.state();
+        return state.id === expected && state.playing && state.time > 0.25 && audio && !audio.paused;
+      }, { timeout: 10000 }, sceneId);
+      await page.$eval('#forest-audio', audio => audio.dispatchEvent(new Event('ended')));
+      if (index < 4) {
+        const nextId = `s0${index + 1}`;
+        await page.waitForFunction(expected => {
+          const state = window.P185FOREST_REVIEW.state();
+          return state.id === expected && state.playing && state.time > 0.15;
+        }, { timeout: 15000 }, nextId);
+      }
+    }
+    const p185Progress = await page.evaluate(() => JSON.parse(localStorage.getItem('hakim.mathfilm.v1') || '{}')['p185-forest']);
+    assert.equal(p185Progress.n, 5, 'all five completed scenes are counted in the shared math-film record');
+    assert.equal(p185Progress.total, 5);
+    assert.equal(p185Progress.done, 1, 'the sample is complete only after all five clips end');
+    assert.equal(Object.keys(p185Progress.seen).filter(id => /^s0[0-4]$/.test(id) && p185Progress.seen[id]).length, 5);
+    const progressReports = await page.evaluate(() => window.__p185Reports);
+    assert.deepEqual(progressReports.map(report => [report.gameId, report.solved, report.total]), [
+      ['math-film-p185-forest', 2, 5],
+      ['math-film-p185-forest', 3, 5],
+      ['math-film-p185-forest', 4, 5],
+      ['math-film-p185-forest', 5, 5]
+    ], 'the teacher companion receives the independent film id and four progress milestones');
+
+    // Leave the current document first so hash initialization runs on a fresh page load.
+    await page.goto('about:blank');
     await page.goto(`${filmUrl}#s03`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.P185FOREST_REVIEW?.state().id === 's03', { timeout: 15000 });
 
