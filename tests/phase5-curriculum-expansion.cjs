@@ -202,11 +202,38 @@ assert.ok(kelasyar.includes('getUserMedia'), 'کلاس‌یار calm meter uses 
 
 const masir = read('masir-yadgiri.html');
 const masirGames = [...masir.matchAll(/\{ id: '([a-z0-9-]+)', title: '[^']+', cat: '[^']+', icon: '[^']+', href: '([^']+)'/g)];
-assert.equal(masirGames.length, 91, 'passport must stamp all 30 student games, 12 Science School lessons, the 34 math solution films, the 4 social-studies films, the 3 math programs, 7 chapter-end stations and the Persian solution film');
+assert.equal(masirGames.length, 121, 'passport must stamp all 30 student games, 12 Science School lessons, 44 math solution films, 3 math reading films, the tracked nonexclusive p185 sample-answer film, 4 social-studies films, 3 math programs, 7 chapter-end stations and 17 Persian lesson films');
 for (const [, id, href] of masirGames) {
   assert.ok(exists(href), `passport links to a missing game: ${href}`);
   assert.equal(href, `games/${id}.html`, `passport id/href mismatch for ${id}`);
 }
+const passportIds = new Set(masirGames.map(([, id]) => id));
+const unregisteredMathFilmIds = ['math-film-kasr40','math-film-jam51','math-film-zarb53','math-film-taqsim59','math-film-makhlut66','math-film-morur2','math-film-nesbat78','math-film-nesbat80','math-film-nesbat82','math-film-nesbat84','math-film-reading102','math-film-reading156'];
+const calendarSource = masir.slice(masir.indexOf('const MONTHS = ['), masir.indexOf('let state = (function'));
+for (const id of unregisteredMathFilmIds) {
+  assert.ok(passportIds.has(id), `${id}: registered as one of the 121 passport stamps`);
+  assert.ok(calendarSource.includes(`href: 'games/${id}.html'`), `${id}: included in the learning calendar`);
+}
+assert.ok(passportIds.has('math-film-p185-forest'), 'the open-ended p185 sample has an independent passport stamp');
+assert.ok(passportIds.has('farsi-film-d11'), 'the D11 Persian lesson film has its own passport stamp');
+assert.ok(calendarSource.includes("href: 'games/farsi-film-d11.html'"), 'D11 is linked in the learning calendar');
+assert.ok(passportIds.has('farsi-film-d12'), 'the D12 Persian lesson film has its own passport stamp');
+assert.ok(calendarSource.includes("href: 'games/farsi-film-d12.html'"), 'D12 is linked in the learning calendar');
+assert.ok(passportIds.has('farsi-film-d13'), 'the D13 Persian lesson film has its own passport stamp');
+assert.ok(calendarSource.includes("href: 'games/farsi-film-d13.html'"), 'D13 is linked in the learning calendar');
+assert.ok(passportIds.has('farsi-film-d14'), 'the D14 Persian lesson film has its own passport stamp');
+assert.ok(calendarSource.includes("href: 'games/farsi-film-d14.html'"), 'D14 is linked in the learning calendar');
+assert.ok(passportIds.has('farsi-film-d15'), 'the D15 Persian lesson film has its own passport stamp');
+assert.ok(calendarSource.includes("href: 'games/farsi-film-d15.html'"), 'D15 is linked in the learning calendar');
+for (const id of ['d07', 'd16', 'd17']) {
+  assert.ok(passportIds.has(`farsi-film-${id}`), `${id.toUpperCase()} has its own Persian-film passport stamp`);
+  assert.ok(calendarSource.includes(`href: 'games/farsi-film-${id}.html'`), `${id.toUpperCase()} is linked in the learning calendar`);
+}
+assert.ok(calendarSource.includes("href: 'games/math-film-p185-forest.html'") && calendarSource.includes('پرسش باز صفحهٔ ۱۸۵'), 'the optional p185 sample remains linked in the learning calendar');
+const p185Player = read('games/math-film/p185-forest/player.js');
+assert.ok(p185Player.includes("const PROGRESS_KEY = 'hakim.mathfilm.v1'") && p185Player.includes('markSceneSeen(currentScene(), currentIndex)'), 'p185 stores completed scenes in the shared math-film progress record');
+assert.ok(p185Player.includes("const GAME_ID = 'math-film-p185-forest'") && p185Player.includes('companion.reportStage'), 'p185 reports progress using its independent teacher-panel game id');
+assert.ok(read('panels/teacher.html').includes("'math-film-p185-forest':'پاسخ نمونهٔ فیلمیِ غیرانحصاری: حفظ جنگل‌ها (ص ۱۸۵)'"), 'teacher panel has a display label for the p185 sample film');
 for (const g of GAMES) {
   assert.ok(masir.includes(`'${g.storage}'`), `passport must detect ${g.id} via ${g.storage}`);
 }

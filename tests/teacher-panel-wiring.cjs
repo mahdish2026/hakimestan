@@ -6,6 +6,7 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
+const root = require('node:path').resolve(__dirname, '..');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const game = fs.readFileSync('games/math-fasl2.html', 'utf8');
@@ -130,7 +131,7 @@ const settle = () => new Promise(resolve => setTimeout(resolve, 40));
     assert.equal(w.displayRecordedName('games/unknown-activity.html'), 'شناسهٔ ثبت‌شده: games/unknown-activity.html');
     assert.equal(w.displayRecordedName('https://hakimistan.ir/games/math-fasl2.html?v=1'), 'کسرستان');
     assert.equal(w.getCleanPageInfo('cert-studio').name, 'استودیو گواهی');
-    for(const page of execFileSync('git',['ls-files','*.html'],{encoding:'utf8'}).trim().split('\n')) {
+    for(const page of execFileSync('git',['-c','core.quotePath=false','ls-files','-z','--','*.html'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean)) {
       assert.match(w.getCleanPageInfo(page).name,/[\u0600-\u06ff]/,`${page}: every current page has a Persian label`);
       assert.equal(w.getCleanPageInfo(page).path,page,`${page}: correct destination`);
     }

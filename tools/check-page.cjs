@@ -17,7 +17,9 @@ const root = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const ALL = process.argv.includes('--all');
-const files = (ALL ? require('child_process').execFileSync('git', ['ls-files', '*.html'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter((f) => !/^(panels|assessment|tools)\//.test(f)) : args).map((f) => path.relative(root, path.resolve(f)).split(path.sep).join('/'));
+const REFERENCE_ARTIFACT = 'برنامهٔ درس — دفاع از میهن، صفحه\u200cهای ۶۲ و ۶۳ (1).html';
+const trackedHtml = ALL ? require('child_process').execFileSync('git', ['-c', 'core.quotePath=false', 'ls-files', '-z', '--', '*.html'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean).filter((f) => f !== REFERENCE_ARTIFACT) : args;
+const files = (ALL ? trackedHtml.filter((f) => !/^(panels|assessment|tools)\//.test(f)) : trackedHtml).map((f) => path.relative(root, path.resolve(f)).split(path.sep).join('/'));
 if (!files.length) { console.error('usage: node tools/check-page.cjs <page.html> [...] | --all'); process.exit(2); }
 
 /* استثناهای عمدی (فقط همین‌ها؛ صفحهٔ تازه استثنا ندارد مگر صاحب پروژه بخواهد):

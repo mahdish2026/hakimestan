@@ -6,6 +6,7 @@
   const audio = document.getElementById('forest-audio');
   const nav = document.getElementById('scene-nav');
   const stage = document.getElementById('forest-stage');
+  const paperSequence = document.getElementById('paper-sequence');
   const status = document.getElementById('film-status');
   const playAllButton = document.getElementById('play-all');
   let currentIndex = 0;
@@ -13,8 +14,89 @@
   let requestId = 0;
   let readySource = '';
 
+  const GAME_ID = 'math-film-p185-forest';
+  const PROGRESS_KEY = 'hakim.mathfilm.v1';
+  const progressStartedAt = Date.now();
+  const reportedMilestones = Object.create(null);
+  function readProgressStore() {
+    try {
+      const value = JSON.parse(window.localStorage.getItem(PROGRESS_KEY) || '{}');
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    } catch (_) { return {}; }
+  }
+  const savedRecord = readProgressStore()[data.id] || {};
+  const progress = {
+    seen: savedRecord.seen && typeof savedRecord.seen === 'object' && !Array.isArray(savedRecord.seen) ? Object.assign({}, savedRecord.seen) : {},
+    last: Number.isInteger(savedRecord.last) ? savedRecord.last : 0,
+    n: 0,
+    total: data.scenes.length,
+    done: 0
+  };
+  function saveProgress() {
+    try {
+      const store = readProgressStore();
+      const previous = store[data.id] && typeof store[data.id] === 'object' ? store[data.id] : {};
+      const seen = Object.assign({}, previous.seen && typeof previous.seen === 'object' ? previous.seen : {}, progress.seen);
+      const n = data.scenes.filter(scene => !!seen[scene.id]).length;
+      const updated = Object.assign({}, previous, {
+        seen,
+        last: progress.last,
+        n,
+        total: data.scenes.length,
+        done: n >= data.scenes.length ? 1 : 0
+      });
+      store[data.id] = updated;
+      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(store));
+      progress.seen = seen;
+      progress.n = n;
+      progress.total = data.scenes.length;
+      progress.done = updated.done;
+      return true;
+    } catch (_) { return false; }
+  }
+  function markSceneSeen(scene, index) {
+    if (progress.seen[scene.id]) return;
+    progress.seen[scene.id] = 1;
+    progress.last = index;
+    if (!saveProgress()) return;
+    [0.25, 0.5, 0.75, 1].forEach(milestone => {
+      const need = Math.ceil(milestone * progress.total);
+      if (progress.n < need || reportedMilestones[milestone] || (progress.n !== need && milestone < 1)) return;
+      reportedMilestones[milestone] = true;
+      const companion = window.HakimCompanion;
+      if (companion && typeof companion.reportStage === 'function') {
+        companion.reportStage({
+          gameId: GAME_ID,
+          stage: 'فیلم پاسخ نمونهٔ غیرانحصاری صفحهٔ ۱۸۵' + (milestone < 1 ? ' (' + toFa(Math.round(milestone * 100)) + '٪ دیده شد)' : ''),
+          stageId: 'film',
+          solved: progress.n,
+          total: progress.total,
+          stars: milestone === 1 ? 3 : Math.round(milestone * 3),
+          durationSec: (Date.now() - progressStartedAt) / 1000,
+          startedAt: progressStartedAt
+        });
+      }
+    });
+  }
+
   const toFa = value => String(value).replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
   const currentScene = () => data.scenes[currentIndex];
+  function prefersReducedMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; }
+  }
+  function updateNarrativeMotion() {
+    if (!paperSequence) return;
+    const motion = currentScene().motion;
+    const cues = motion && Array.isArray(motion.cues) ? motion.cues : [];
+    if (!motion || motion.type !== 'paper-stewardship' || !cues.length || prefersReducedMotion() || audio.paused || !Number.isFinite(audio.duration) || audio.duration <= 0) {
+      paperSequence.dataset.beat = 'static';
+      return;
+    }
+    const progress = Math.max(0, Math.min(1, audio.currentTime / audio.duration));
+    let beat = 0;
+    cues.forEach((cue, index) => { if (Number.isFinite(cue) && progress >= cue) beat = index; });
+    paperSequence.dataset.beat = String(beat);
+  }
 
   function setStatus(message) { status.textContent = message; }
 
@@ -45,6 +127,8 @@
     document.getElementById('stage-title').textContent = scene.title;
     document.getElementById('stage-summary').textContent = scene.summary;
     stage.setAttribute('aria-label', `${scene.title}. ${scene.summary}`);
+    paperSequence.hidden = !(scene.motion && scene.motion.type === 'paper-stewardship');
+    paperSequence.dataset.beat = 'static';
     document.querySelectorAll('.visual-symbol').forEach(symbol => {
       symbol.classList.toggle('is-shown', symbol.dataset.art === scene.art);
     });
@@ -166,6 +250,8 @@
 
   audio.addEventListener('ended', async () => {
     stage.classList.remove('is-playing');
+    updateNarrativeMotion();
+    markSceneSeen(currentScene(), currentIndex);
     if (!playSequence) {
       setStatus(`پایان بخش: ${currentScene().title}`);
       return;
@@ -184,18 +270,22 @@
 
   audio.addEventListener('play', () => {
     stage.classList.add('is-playing');
+    updateNarrativeMotion();
     if (playSequence) playAllButton.textContent = '❚❚ توقف روایت';
     setStatus(`در حال پخش: ${currentScene().title}`);
   });
   audio.addEventListener('pause', () => {
     stage.classList.remove('is-playing');
+    updateNarrativeMotion();
     if (playSequence) playAllButton.textContent = '▶ ادامهٔ روایت';
   });
   audio.addEventListener('error', () => setStatus('مرورگر نتوانست فایل صوتی این بخش را رمزگشایی کند.'));
   audio.addEventListener('timeupdate', () => {
     const progress = audio.duration > 0 ? audio.currentTime / audio.duration : 0;
     stage.style.setProperty('--clip-progress', String(Math.max(0, Math.min(1, progress))));
+    updateNarrativeMotion();
   });
+  audio.addEventListener('seeked', updateNarrativeMotion);
   playAllButton.addEventListener('click', startFullAnswer);
   document.getElementById('previous-scene').addEventListener('click', () => selectScene(Math.max(0, currentIndex - 1), 0));
   document.getElementById('next-scene').addEventListener('click', () => selectScene(Math.min(data.scenes.length - 1, currentIndex + 1), 0));

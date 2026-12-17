@@ -39,14 +39,16 @@ assert.ok(p185Note.textContent.includes('پاسخ کامل') && p185Note.querySe
 assert.ok(p185Note.querySelector('details.film-open-answer summary')?.textContent.includes('پاسخ نمونه'));
 assert.ok(p185Note.querySelector('details.film-open-answer')?.textContent.includes('آتش‌سوزی'));
 assert.equal(p185Note.querySelector('a.film-open-answer__video')?.getAttribute('href'), 'games/math-film-p185-forest.html');
+assert.ok(p185Note.querySelector('[data-p185-progress]'), 'the open-answer sample exposes its own progress state');
 for(const id of ['reading38','reading102','reading156']) assert.equal(d.querySelectorAll(`a[data-film="${id}"]`).length, 1, `${id} reading card`);
 console.log('PASS: film shelf chapters, order, links and progress hooks');
 // Execute the actual progress updater independently of unrelated page scripts.
 const updater = [...d.querySelectorAll('script')].map(s=>s.textContent).find(s=>s.includes("localStorage.getItem('hakim.mathfilm.v1')"));
 assert.ok(updater, 'film progress updater exists');
 const live = new JSDOM(html, {url:'https://example.test/math-learning.html', runScripts:'outside-only'});
-live.window.localStorage.setItem('hakim.mathfilm.v1', JSON.stringify({yadavari:{seen:true,n:3},markab:{seen:true,done:true}}));
+live.window.localStorage.setItem('hakim.mathfilm.v1', JSON.stringify({yadavari:{seen:true,n:3},markab:{seen:true,done:true},'p185-forest':{seen:{s00:1,s01:1},n:2,total:5}}));
 live.window.eval(updater);
 assert.equal(live.window.document.querySelector('[data-film="yadavari"] .film-prog').textContent, '۳ از ۲۰');
 assert.equal(live.window.document.querySelector('[data-film="markab"] .film-prog').textContent, '✓ دیده شد');
+assert.equal(live.window.document.querySelector('[data-p185-progress]').textContent, 'پیشرفت پاسخ نمونه: ۲ از ۵ بخش');
 console.log('PASS: grouped film cards retain saved progress');

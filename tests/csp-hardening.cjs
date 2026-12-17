@@ -2,10 +2,10 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { execSync } = require('node:child_process');
+const { execFileSync } = require('node:child_process');
 
 const root = path.join(__dirname, '..');
-const pages = execSync('git ls-files "*.html"', { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
+const pages = execFileSync('git', ['-c', 'core.quotePath=false', 'ls-files', '-z', '--', '*.html'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
 assert.ok(pages.length >= 40, `expected many pages, got ${pages.length}`);
 
 const cspRe = /<meta[^>]+http-equiv=["']Content-Security-Policy["'][^>]*content="([^"]+)"/i;
