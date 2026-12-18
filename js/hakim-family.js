@@ -80,6 +80,7 @@
     { id: 'farsi5-vocab', title: 'واژه‌ستان فارسی پنجم', cat: 'فارسی و نگارش', icon: '📖', href: 'games/farsi5-vocab.html', keys: ['hk_farsi5_student_state_v1'] },
     { id: 'farsi5-hamava', title: 'هم‌آواستان (هم‌آواها و درست‌نویسی)', cat: 'فارسی و نگارش', icon: '🖋️', href: 'games/farsi5-hamava.html', keys: ['hakim.hamava.v1'] },
     { id: 'negaresh5-dastan', title: 'داستان‌سرا (کارگاه نویسندگی نگارش)', cat: 'فارسی و نگارش', icon: '✍️', href: 'games/negaresh5-dastan.html', keys: ['hakim.dastan.v1'] },
+    { id: 'negaresh5-d01', title: 'فیلم تعاملی نگارش پنجم: تماشاخانه (صفحه‌های ۸ تا ۱۱)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d01.html', keys: ['hakim.negaresh5.film.v1'], lesson: 1, short: 'فیلم نگارش ۱: تماشاخانه' },
     { id: 'farsi-film-d01', title: 'فیلم حل تمرین فارسی: تماشاخانه (صفحه‌های ۸ تا ۱۷)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/farsi-film-d01.html', keys: ['hakim.farsifilm.v1'], film: 'd01' },
     { id: 'farsi-film-d02', title: 'فیلم حل تمرین فارسی: فضل خدا (صفحه‌های ۱۸ تا ۲۴)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/farsi-film-d02.html', keys: ['hakim.farsifilm.v1'], film: 'd02' },
     { id: 'farsi-film-d03', title: 'فیلم حل تمرین فارسی: رازی و ساخت بیمارستان (صفحه‌های ۲۶ تا ۳۳)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/farsi-film-d03.html', keys: ['hakim.farsifilm.v1'], film: 'd03' },
@@ -158,7 +159,7 @@
   function touched(g) {
     var s = store(); if (!s) return false;
     try {
-      if (g.lesson) { /* درس‌های مدرسهٔ علوم همه در یک کلید؛ هر درس جداگانه در lessons[n] */
+      if (g.lesson) { /* درس‌های مدرسه و فیلم‌های درسی با lesson: n؛ هر درس جداگانه در lessons[n] */
         var o = JSON.parse(s.getItem(g.keys[0]) || 'null'), r = o && o.lessons && o.lessons[g.lesson];
         return !!(r && (r.pct > 0 || (r.seen && Object.keys(r.seen).length) || r.quiz));
       }

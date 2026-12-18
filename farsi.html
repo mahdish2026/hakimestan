@@ -713,6 +713,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
 .film-shelf-count strong { color:#126c70; font-size:1.7rem; line-height:1.1; }
 .film-shelf-count span { margin-top:3px; font-size:.68rem; font-weight:800; white-space:nowrap; }
 .film-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.negaresh-film-shelf .film-card:only-child { grid-column:1 / -1; justify-self:center; width:min(100%,680px); }
 .film-card {
   --film-accent:#1b7777; --film-text-accent:var(--film-accent); --poster-a:#1b7777; --poster-b:#123c50; --poster-light:#d8f0df;
   display:grid; grid-template-columns:minmax(112px, .38fr) minmax(0,1fr); min-width:0; min-height:228px;
@@ -1558,6 +1559,39 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
       </a>
         </div>
       </section>
+
+      <!-- A separate shelf for the interactive Negaresh film lessons.
+           Lesson 1 is intentionally first; later lessons can be appended here. -->
+      <section class="film-shelf negaresh-film-shelf" id="negareshFilmShelf" aria-labelledby="negareshFilmShelfTitle">
+        <header class="film-shelf-head">
+          <span class="film-shelf-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><rect x="5" y="10" width="38" height="28" rx="6"/><path d="m20 17 13 7-13 7z"/><path d="M11 10v7m8-7v7m10-7v7m8-7v7M11 31v7m8-7v7m10-7v7m8-7v7"/></svg></span>
+          <div class="film-shelf-copy">
+            <span class="film-shelf-eyebrow">تماشای تعاملی · نگارش پنجم</span>
+            <h2 id="negareshFilmShelfTitle" tabindex="-1">فیلم‌های نگارش پنجم</h2>
+            <p>فیلم‌های درس نگارش در قاب ۱۶:۹ و به‌ترتیب پخش می‌شوند؛ توضیح، پاسخ نمونه و دلیل هر فعالیت داخل فیلم است. درس‌ها از اول کتاب مرتب می‌آیند.</p>
+          </div>
+          <span class="film-shelf-count"><strong>۱</strong><span>فیلم آموزشی</span></span>
+        </header>
+        <div class="film-grid" id="negareshLessonFilms">
+          <a href="games/negaresh5-d01.html" class="film-card negaresh-film-card" data-game="negaresh5-d01" data-book="negareshFilm" data-film="negaresh-d01" data-total="20" data-games="letters,pairs,connectors" data-pair-total="6" data-connector-total="7" data-quiz-total="10" style="--film-accent:#0f766e;--poster-a:#0f766e;--poster-b:#3f326d;--poster-light:#d9f3f0" aria-label="تماشای فیلم تعاملی نگارش پنجم، درس اول «تماشاخانه»، صفحه‌های ۸ تا ۱۱؛ بیست بخش فیلم، شش فعالیت، سه بازی، آزمون و گواهی‌نامه.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">فیلم تعاملی</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><rect x="7" y="13" width="58" height="45" rx="8"/><path d="M15 22h10m-10 9h10m-10 9h10m-10 9h10M47 22h10m-10 9h10m-10 9h10m-10 9h10"/><path d="m31 25 17 10-17 10z"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>درس اول</strong><span>صفحه‌های ۸ تا ۱۱</span></span>
+              <span class="film-poster-mark">۰۱</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>فیلم تعاملی درس · نگارش پنجم</span>
+              <h3 class="film-title">تماشاخانه</h3>
+              <span class="film-desc">املا و واژه‌آموزی، واژه‌های مخالف، نشانه‌های ربط و نگارش از تصویر و صدا؛ توضیح، پاسخ نمونه و دلیل هر فعالیت به‌ترتیب در قاب ۱۶:۹، همراه سه بازی و آزمون.</span>
+              <span class="film-tag-row"><span>۲۰ بخش فیلم و صدا</span><span>سه بازی و گواهی‌نامه</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
@@ -1633,6 +1667,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
   });
 })();
 </script>
+<script src="games/negaresh5/progress.js"></script>
 <script>
 /* ── مدرسهٔ فارسی: پیشرفت بازی‌ها و فیلم‌ها از ذخیرهٔ همین دستگاه ──
    بازی‌ها: شهر قصه‌ها، لغات فارسی، هم‌آواستان و داستان‌سرا · فیلم‌ها: پیشرفت مستقل هر درس در کلید hakim.farsifilm.v1 */
@@ -1682,6 +1717,22 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
       if (!n) return { pct: 0, label: '' };
       var unit = id === 'd01' ? 'پرسش فیلم' : 'بخش فیلم';
       return { pct: Math.min(1, n / total), label: f.done ? 'همهٔ ' + fa(total) + ' ' + unit + ' دیده شد' : fa(n) + ' از ' + fa(total) + ' ' + unit + ' دیده شد' };
+    },
+    negareshFilm: function (card) {
+      if (!window.NegareshProgress) return { pct: 0, label: '' };
+      var total = Number(card && card.getAttribute('data-total')) || 20;
+      var gameIds = String(card && card.getAttribute('data-games') || 'letters,pairs,connectors').split(',');
+      var options = {
+        sceneTotal: total, gameIds: gameIds,
+        pairTotal: Number(card && card.getAttribute('data-pair-total')) || 6,
+        connectorTotal: Number(card && card.getAttribute('data-connector-total')) || 7,
+        quizTotal: Number(card && card.getAttribute('data-quiz-total')) || 10
+      };
+      var store = read('hakim.negaresh5.film.v1'), hasLesson = !!(store.lessons && store.lessons[1]);
+      /* Match the player's one-time migration without modifying the old store. */
+      var lesson = hasLesson ? store.lessons[1] : window.NegareshProgress.legacyRecord(read('hakim.negaresh5.v1'), options);
+      var progress = window.NegareshProgress.snapshot(lesson, options);
+      return { pct: progress.pct / 100, label: window.NegareshProgress.label(progress) };
     }
   };
   var sum = 0, count = 0;
@@ -1701,11 +1752,12 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
   });
   /* Film cards live on their own shelf and deliberately do not share the
      interactive-game card classes or the games' .trip-progress DOM contract. */
-  Array.prototype.forEach.call(document.querySelectorAll('.film-card[data-book="farsiFilm"]'), function (card) {
-    var box = card.querySelector('.film-progress');
-    if (!box) return;
-    var p = BOOKS.farsiFilm(card), bar = box.querySelector('.film-progress-track i'), txt = box.querySelector('.film-progress-copy');
-    sum += p.pct; count++;
+  Array.prototype.forEach.call(document.querySelectorAll('.film-card[data-book="farsiFilm"], .film-card[data-book="negareshFilm"]'), function (card) {
+    var box = card.querySelector('.film-progress'), fn = BOOKS[card.getAttribute('data-book')];
+    if (!box || !fn) return;
+    var p = fn(card), bar = box.querySelector('.film-progress-track i'), txt = box.querySelector('.film-progress-copy');
+    /* Negaresh has its own shelf and must not change the Farsi path total. */
+    if (card.getAttribute('data-book') === 'farsiFilm') { sum += p.pct; count++; }
     if (p.label) {
       txt.textContent = p.label;
       card.setAttribute('aria-label', card.getAttribute('aria-label') + ' — ' + p.label);

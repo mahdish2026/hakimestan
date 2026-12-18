@@ -202,7 +202,7 @@ assert.ok(kelasyar.includes('getUserMedia'), 'کلاس‌یار calm meter uses 
 
 const masir = read('masir-yadgiri.html');
 const masirGames = [...masir.matchAll(/\{ id: '([a-z0-9-]+)', title: '[^']+', cat: '[^']+', icon: '[^']+', href: '([^']+)'/g)];
-assert.equal(masirGames.length, 121, 'passport must stamp all 30 student games, 12 Science School lessons, 44 math solution films, 3 math reading films, the tracked nonexclusive p185 sample-answer film, 4 social-studies films, 3 math programs, 7 chapter-end stations and 17 Persian lesson films');
+assert.equal(masirGames.length, 122, 'passport must stamp all 30 student games, 12 Science School lessons, 44 math solution films, 3 math reading films, the tracked nonexclusive p185 sample-answer film, 4 social-studies films, 3 math programs, 7 chapter-end stations and 17 Persian lesson films');
 for (const [, id, href] of masirGames) {
   assert.ok(exists(href), `passport links to a missing game: ${href}`);
   assert.equal(href, `games/${id}.html`, `passport id/href mismatch for ${id}`);
@@ -211,10 +211,12 @@ const passportIds = new Set(masirGames.map(([, id]) => id));
 const unregisteredMathFilmIds = ['math-film-kasr40','math-film-jam51','math-film-zarb53','math-film-taqsim59','math-film-makhlut66','math-film-morur2','math-film-nesbat78','math-film-nesbat80','math-film-nesbat82','math-film-nesbat84','math-film-reading102','math-film-reading156'];
 const calendarSource = masir.slice(masir.indexOf('const MONTHS = ['), masir.indexOf('let state = (function'));
 for (const id of unregisteredMathFilmIds) {
-  assert.ok(passportIds.has(id), `${id}: registered as one of the 121 passport stamps`);
+  assert.ok(passportIds.has(id), `${id}: registered as one of the 122 passport stamps`);
   assert.ok(calendarSource.includes(`href: 'games/${id}.html'`), `${id}: included in the learning calendar`);
 }
 assert.ok(passportIds.has('math-film-p185-forest'), 'the open-ended p185 sample has an independent passport stamp');
+assert.ok(passportIds.has('negaresh5-d01'), 'the Negaresh lesson-1 film has its own passport stamp');
+assert.ok(calendarSource.includes("href: 'games/negaresh5-d01.html'"), 'Negaresh lesson 1 is linked in the learning calendar');
 assert.ok(passportIds.has('farsi-film-d11'), 'the D11 Persian lesson film has its own passport stamp');
 assert.ok(calendarSource.includes("href: 'games/farsi-film-d11.html'"), 'D11 is linked in the learning calendar');
 assert.ok(passportIds.has('farsi-film-d12'), 'the D12 Persian lesson film has its own passport stamp');

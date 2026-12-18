@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.420';
+const VERSION = 'hakim-v1.5.425';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -879,6 +879,51 @@ const PREFETCH_PAGES = [
   './games/quran5-bagh/app.js',
   './games/quran5-bagh/trip.js',
   './games/quran5-bagh/tazhib.js',
+  // Negaresh 5, lesson 1: printed pp. 8–11, «تماشاخانه».
+  './games/negaresh5-d01.html',
+  './games/negaresh5/audio/ok.mp3',
+  './games/negaresh5/audio/no.mp3',
+  './games/negaresh5/engine.css',
+  './games/negaresh5/progress.js',
+  './games/negaresh5/engine.js',
+  './games/negaresh5/d01/film.css',
+  './games/negaresh5/d01/data.js',
+  './games/negaresh5/d01/data.json',
+  './games/negaresh5/d01/film-data.js',
+  './games/negaresh5/d01/film-lesson.js',
+  './games/negaresh5/d01/cert-final.pdf',
+  './games/negaresh5/d01/img/autumn-forest.jpg',
+  './games/negaresh5/d01/img/connecting-sentences.png',
+  './games/negaresh5/d01/img/day-night.png',
+  './games/negaresh5/d01/img/hakim-studio.png',
+  './games/negaresh5/d01/img/scattered-letters.png',
+  './games/negaresh5/d01/img/waterfall-garden.png',
+  './games/negaresh5/d01/img/book-p08.jpg',
+  './games/negaresh5/d01/img/book-p09.jpg',
+  './games/negaresh5/d01/img/book-p10.jpg',
+  './games/negaresh5/d01/img/book-p11.jpg',
+  './games/negaresh5/d01/img/snowy-mountain.jpg',
+  './games/negaresh5/d01/a/intro.mp3',
+  './games/negaresh5/d01/a/summary.mp3',
+  './games/negaresh5/d01/a/a1-concept.mp3',
+  './games/negaresh5/d01/a/a1-answer.mp3',
+  './games/negaresh5/d01/a/a1-reason.mp3',
+  './games/negaresh5/d01/a/a2-concept.mp3',
+  './games/negaresh5/d01/a/a2-answer.mp3',
+  './games/negaresh5/d01/a/a2-reason.mp3',
+  './games/negaresh5/d01/a/a3-concept.mp3',
+  './games/negaresh5/d01/a/a3-answer.mp3',
+  './games/negaresh5/d01/a/a3-reason.mp3',
+  './games/negaresh5/d01/a/a4-concept.mp3',
+  './games/negaresh5/d01/a/a4-answer.mp3',
+  './games/negaresh5/d01/a/a4-reason.mp3',
+  './games/negaresh5/d01/a/a5-concept.mp3',
+  './games/negaresh5/d01/a/a5-answer.mp3',
+  './games/negaresh5/d01/a/a5-reason.mp3',
+  './games/negaresh5/d01/a/a6-concept.mp3',
+  './games/negaresh5/d01/a/a6-answer.mp3',
+  './games/negaresh5/d01/a/a6-reason.mp3',
+  './games/quran5-bagh/audio/afasy/L01-0.mp3',
   './games/negaresh5-dastan.html',
   './games/negaresh5-dastan/style.css',
   './games/negaresh5-dastan/data.js',
@@ -1355,7 +1400,7 @@ function isPhase5Audio(url) {
   const scope = new URL(self.registration.scope);
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return false;
   const rel = url.pathname.slice(scope.pathname.length);
-  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/v-(?:ch[1-6]-p\d|f[1-6]-[1-9])\.mp3$/.test(rel) || /^games\/audio\/read\/[0-9a-f]{8}\.mp3$/.test(rel) || /^games\/audio\/read\/num\/(?:v?n\d{1,2}|v?h[1-9]|hz)\.mp3$/.test(rel) || /^games\/math-measurement\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-stats\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-adad\/audio\/(?:L\d\d-[sw]|t-[a-z]+-[a-z]+-\d|num-\d{6,12})\.mp3$/.test(rel) || /^games\/hediyeh5-mehr\/audio\/s(?:0\d|1[0-6])-\d\.mp3$/.test(rel) || /^games\/mahalle-hamdeli\/audio\/s(?:0\d|1[01])-(?:\d-\d|l-\d)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/s(?:0\d|1[0-7])-(?:learn|\d{1,2}-\d{1,2}|g\d-(?:b\d{1,2}(?:-2)?|about)|(?:t\d|g\dq\d)(?:-w)?)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/real\/(?:anthem|ey-iran)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/suno\/[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel) || /^games\/oloom5\/(?:audio\/(?:ok|no)|d(?:0[1-9]|1[0-2])\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/riazi5\/(?:audio\/(?:ok|no)|d(?:86|88|90)\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/math-film\/(?:kasr40|jam51|zarb53|taqsim59|makhlut66|morur2|nesbat78|nesbat80|nesbat82|nesbat84|reading38|reading102|reading156|darsad|morur3|taqaron|markazi|zavieh|chandzeli|morur4|ashari|jamashari|tafriq|zarbashari|morur5|lozi|mohit|hajm|ganjayesh|morur6|dadasara|miangin|ehtemal|morur7|yadavari|miliard|markab|tarkib95|p185-forest|morakab|morakab27|morakab28|morakab29|olgo30|olgo32|olgo34|morur135|morur137|ertebat|ehsasat|hamdeli|goruh)\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/farsi-film\/d\d{2}\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/audio\/suno\/(?:board-win|board-next|quest-win|game-end|bed-journey|bed-play|bed-kohan|hakimestan-anthem|lobby-bed|daily-stamp|year-end|hamdeli-song|mehr-song|treasure-win|oloom5-d(?:0[1-9]|1[0-2])-song)\.mp3$/.test(rel);
+  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/v-(?:ch[1-6]-p\d|f[1-6]-[1-9])\.mp3$/.test(rel) || /^games\/audio\/read\/[0-9a-f]{8}\.mp3$/.test(rel) || /^games\/audio\/read\/num\/(?:v?n\d{1,2}|v?h[1-9]|hz)\.mp3$/.test(rel) || /^games\/math-measurement\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-stats\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-adad\/audio\/(?:L\d\d-[sw]|t-[a-z]+-[a-z]+-\d|num-\d{6,12})\.mp3$/.test(rel) || /^games\/hediyeh5-mehr\/audio\/s(?:0\d|1[0-6])-\d\.mp3$/.test(rel) || /^games\/mahalle-hamdeli\/audio\/s(?:0\d|1[01])-(?:\d-\d|l-\d)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/s(?:0\d|1[0-7])-(?:learn|\d{1,2}-\d{1,2}|g\d-(?:b\d{1,2}(?:-2)?|about)|(?:t\d|g\dq\d)(?:-w)?)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/real\/(?:anthem|ey-iran)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/suno\/[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel) || /^games\/oloom5\/(?:audio\/(?:ok|no)|d(?:0[1-9]|1[0-2])\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/riazi5\/(?:audio\/(?:ok|no)|d(?:86|88|90)\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/math-film\/(?:kasr40|jam51|zarb53|taqsim59|makhlut66|morur2|nesbat78|nesbat80|nesbat82|nesbat84|reading38|reading102|reading156|darsad|morur3|taqaron|markazi|zavieh|chandzeli|morur4|ashari|jamashari|tafriq|zarbashari|morur5|lozi|mohit|hajm|ganjayesh|morur6|dadasara|miangin|ehtemal|morur7|yadavari|miliard|markab|tarkib95|p185-forest|morakab|morakab27|morakab28|morakab29|olgo30|olgo32|olgo34|morur135|morur137|ertebat|ehsasat|hamdeli|goruh)\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/farsi-film\/d\d{2}\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/negaresh5\/d01\/a\/(?:intro|summary|a[1-6]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/audio\/suno\/(?:board-win|board-next|quest-win|game-end|bed-journey|bed-play|bed-kohan|hakimestan-anthem|lobby-bed|daily-stamp|year-end|hamdeli-song|mehr-song|treasure-win|oloom5-d(?:0[1-9]|1[0-2])-song)\.mp3$/.test(rel);
 }
 // پرکردن کش صدا در پس‌زمینه (هر فایل فقط یک بار هم‌زمان دانلود می‌شود)
 const audioFills = new Map();

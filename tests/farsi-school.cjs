@@ -17,6 +17,9 @@ function load(seed) {
     runScripts: 'dangerously',
     pretendToBeVisual: true,
     beforeParse(w) {
+      // jsdom does not fetch external scripts; load the same browser module
+      // explicitly so the inline shelf progress code runs in this harness.
+      w.eval(read('games/negaresh5/progress.js'));
       for (const k in seed || {}) w.localStorage.setItem(k, typeof seed[k] === 'string' ? seed[k] : JSON.stringify(seed[k]));
       w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
       w.fetch = () => Promise.resolve({});
@@ -237,9 +240,26 @@ w = load({
 [...w.document.querySelectorAll('.game-card .tp-txt')].forEach((t) => assert.match(t.textContent, /هنوز/));
 [...w.document.querySelectorAll('.film-card .film-progress-copy')].forEach((t) => assert.match(t.textContent, /هنوز/));
 
+// The interactive Negaresh shelf shows the same combined lesson percentage as
+// the player, while retaining a separate film-only count for context.
+w = load({ 'hakim.negaresh5.film.v1': { lessons: { 1: {
+  seen: { s0: 1, intro: 1, 'a1-concept': 1, 'a1-answer': 1 },
+  games: { letters: 3, pairs: 3, connectors: 3 }, quiz: { best: 10, tot: 10 }
+} } } });
+const negareshCard = w.document.querySelector('#negareshFilmShelf .film-card');
+assert.equal(negareshCard.querySelector('.film-progress-copy').textContent, 'پیشرفت درس: ۶۶٪ · فیلم: ۳ از ۲۰ بخش');
+assert.ok(!negareshCard.querySelector('.film-progress').classList.contains('is-done'));
+w = load({ 'hakim.negaresh5.v1': {
+  seen: { s0: 1, intro: 1 },
+  games: { letters: ['word'], pairs: [0, 1, 2, 3, 4, 5], connectorSelections: { 0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1 } },
+  quiz: { completed: true, score: 8 }
+} });
+assert.equal(w.document.querySelector('#negareshFilmShelf .film-progress-copy').textContent, 'پیشرفت درس: ۵۶٪ · فیلم: ۱ از ۲۰ بخش');
+
 // ---- 4) site wiring --------------------------------------------------------
 assert.ok(read('index.html').includes('<a href="farsi.html" class="bento-card'), 'lobby card');
 assert.ok(read('sitemap.xml').includes('<loc>https://hakimistan.ir/farsi.html</loc>'));
+assert.ok(read('sitemap.xml').includes('<loc>https://hakimistan.ir/games/negaresh5-d01.html</loc>'), 'Negaresh lesson 1 is in sitemap.xml');
 assert.ok(read('sitemap.xml').includes('<loc>https://hakimistan.ir/games/farsi-film-d13.html</loc>'), 'D13 is in sitemap.xml');
 assert.ok(read('sitemap.xml').includes('<loc>https://hakimistan.ir/games/farsi-film-d14.html</loc>'), 'D14 is in sitemap.xml');
 assert.ok(read('sitemap.xml').includes('<loc>https://hakimistan.ir/games/farsi-film-d15.html</loc>'), 'D15 is in sitemap.xml');
@@ -248,8 +268,10 @@ assert.match(read('sw.js'), /'\.\/farsi\.html'/);
 assert.ok(read('README.md').includes('farsi.html'));
 assert.match(read('judges.html'), /بیست‌ویک کارت آموزشی/);
 assert.match(read('judges.html'), /هفده فیلم آموزش درسِ متصل به گذرنامه و تقویم/);
-assert.match(read('judges.html'), /۱۷ فیلم آموزش فارسی \(۱۲۱ مهر\)/);
-assert.match(read('README.md'), /۱۲۱ مورد/);
+assert.match(read('judges.html'), /۱۷ فیلم آموزش فارسی و یک فیلم تعاملی نگارش \(۱۲۲ مهر\)/);
+assert.match(read('README.md'), /۱۲۲ مورد/);
+assert.ok(read('sw.js').includes("'./games/negaresh5-d01.html',"));
+assert.ok(read('sw.js').includes("'./games/negaresh5/d01/a/a6-answer.mp3',"));
 assert.ok(read('sw.js').includes("'./games/farsi-film-d13.html',"));
 assert.ok(read('sw.js').includes("'./games/farsi-film-d14.html',"));
 assert.ok(read('sw.js').includes("'./games/farsi-film-d15.html',"));
