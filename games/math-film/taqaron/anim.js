@@ -533,15 +533,16 @@ MATHFILM.anims(function (K) {
   A.imagine = function (sv, cx) {
     var W = Wf(cx), Q = qs(sv, cx, { chips: [['اول تصور کن', 0, W(0, 'تصور کنید'), '#f3f0ff', C.violet], ['بعد رسم کن', 0, W(0, 'رسم کنید'), '#ebfbee', C.green]], gap: 220 }), L = Q.layer;
     var G1 = SG(sv, L, { x0: 556, y0: 150, cs: 28, nc: 6, nr: 6, v: 3 }), G2 = SG(sv, L, { x0: 346, y0: 150, cs: 28, nc: 6, nr: 6, h: 3 }), G3 = SG(sv, L, { x0: 40, y0: 164, cs: 26, nc: 10, nr: 5, v: 5 });
-    var S1 = [[3, 0], [2, 0], [0, 2], [0, 4], [2, 6], [3, 6]], S2 = [[1, 1], [5, 1], [5, 3], [1, 3]], S3 = [[0, 1], [3, 1], [4, 2], [4, 4], [0, 4]];
+    /* رأس‌های سبز و قرمز با خانه‌های تصویر q09 تطبیق داده شده‌اند؛ آبی از قبل با کتاب هم‌اندازه بود. */
+    var S1 = [[3, 1], [1, 1], [0, 2], [0, 4], [1, 5], [3, 5]], S2 = [[1, 1], [5, 1], [5, 3], [1, 3]], S3 = [[0, 4], [1, 3], [3, 3], [4, 4], [4, 5], [0, 5]];
     var D = [[G1, S1, C.green, 'rgba(105,219,124,.5)'], [G2, S2, C.blue, 'rgba(116,192,252,.5)'], [G3, S3, C.red, 'rgba(255,135,135,.5)']].map(function (o) {
       var Gx = o[0], org = poly(L, Gx.PP(o[1]), o[2], o[3]), fg = g(L); pth(fg, pd(Gx.PP(o[1])), o[3], o[2], 2); var mp = poly(L, Gx.MP(o[1]), o[2], o[3].replace('.5)', '.3)'));
       return { G: Gx, org: org, fg: fg, mp: mp };
     });
-    var on1 = [[3, 0], [3, 6]].map(function (q) { return dot(L, null, C.orange); });
+    var on1 = [[3, 1], [3, 5]].map(function (q) { return dot(L, null, C.orange); });
     var z0 = lab(sv, L, 'روی خط: فاصله صفر، قرینه خودش', { size: 15, bg: '#fff4e6', fill: C.orange });
     var oct = lab(sv, L, 'هشت‌ضلعی', { size: 16, bg: C.green, fill: '#fff' }), big = lab(sv, L, 'مستطیل بزرگ‌تر', { size: 16, bg: C.blue, fill: '#fff' }), dims = lab(sv, L, 'ارتفاع 2، پهنا 4', { size: 15, bg: '#e7f5ff', fill: C.blue });
-    var h3a = mir(sv, L, G3, 4, 2, C.red, null, true), h3b = mir(sv, L, G3, 4, 4, C.red, null, true), near = lab(sv, L, '1 خانه، 1 خانه', { size: 15, bg: '#fff5f5', fill: C.red });
+    var h3a = mir(sv, L, G3, 4, 4, C.red, null, true), h3b = mir(sv, L, G3, 4, 5, C.red, null, true), near = lab(sv, L, '1 خانه، 1 خانه', { size: 15, bg: '#fff5f5', fill: C.red });
     var n1 = lab(sv, L, 'چسبیده: یک شکل متقارنِ بزرگ‌تر', { size: 16, bg: '#ebfbee', fill: C.green }), n2 = lab(sv, L, 'فاصله‌دار: دو شکل جدا', { size: 16, bg: '#fff5f5', fill: C.red });
     var cloud = g(L); [[-30, 0, 26], [0, -12, 30], [32, 0, 24], [0, 12, 24]].forEach(function (q) { S(cloud, 'circle', { cx: q[0], cy: q[1], r: q[2], fill: '#f3f0ff', stroke: '#b197fc', 'stroke-width': 2 }); }); T(cloud, 0, 0, 'تصور کن', { size: 16, w: 900, fill: C.violet });
     var thk = think(sv, L), bs = K.burst(L, 16);
@@ -551,7 +552,7 @@ MATHFILM.anims(function (K) {
       D.forEach(function (o, k) { o.G.axis(P(0, .1 + k * .05, 1)); o.org.set(P(0, .2 + k * .08, 1.2)); });
       pop(cloud, 380, 92, P(0, .5, .6) * (1 - P(1, 0, .6)));
       /* سبز */
-      on1.forEach(function (d, k) { var q = G1.P(3, k * 6); pop(d, q[0], q[1], P(1, f.z, .5) * (1 - P(2, 0, .5))); });
+      on1.forEach(function (d, k) { var q = G1.P(3, k ? 5 : 1); pop(d, q[0], q[1], P(1, f.z, .5) * (1 - P(2, 0, .5))); });
       pop(z0, 642, 360, P(1, f.z, .6) * (1 - P(1, f.oct - .04, .4)));
       flip(D[0].fg, G1.ax, true, P(1, f.gm - .05, 1.4) * (1 - P(1, f.gm + .15, .5))); D[0].mp.set(P(1, f.gm + .08, 1.2));
       pop(oct, 640, 362, P(1, f.oct, .6));
