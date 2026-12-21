@@ -101,13 +101,13 @@ const sceneById=new Map(taqaronData.scenes.map(scene=>[scene.id,scene]));
     const s12Index=scenes.find(scene=>scene.id==='s12').index;
     await page.evaluate(index=>MATHFILM._debug.at(index,84.7),s12Index);
     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-    const regularHex=await page.$eval('.mf-an path[fill="rgba(255,224,102,.7)"]',path=>({
+    const regularHex=await page.$eval('.mf-an path[fill="rgba(255,194,74,.34)"]',path=>({
       d:path.getAttribute('d'),
       axes:[...path.parentElement.querySelectorAll('line')].filter(line=>
         Number(line.getAttribute('opacity'))>.9&&line.getAttribute('stroke-dasharray')==='9 6'&&line.getAttribute('stroke')==='#2b8a3e'
       ).length
     }));
-    assert.equal(regularHex.d,'M-52.0 -0.0 L-26.0 -45.0 L26.0 -45.0 L52.0 0.0 L26.0 45.0 L-26.0 45.0 Z','p107 hexagon morphs to a regular hexagon');
+    assert.equal(regularHex.d,'M-48.0 -0.0 L-24.0 -41.6 L24.0 -41.6 L48.0 0.0 L24.0 41.6 L-24.0 41.6 Z','p107 hexagon morphs to a regular hexagon');
     assert.equal(regularHex.axes,6,'p107 regular hexagon has all six axes visible');
     assert.deepEqual(localFailures,[]);
     assert.deepEqual(pageErrors,[]);
