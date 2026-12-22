@@ -18,7 +18,7 @@
     'a6-question': 6.440,
     'a7-question': 4.880,
     'a8-question': 11.800,
-    'a9-question': 5.793,
+    'a9-question': 5.680,
     'intro': 30.200,
     'summary': 38.600,
     'a1-concept': 13.720,
@@ -44,10 +44,10 @@
     'a7-reason': 9.480,
     'a8-concept': 35.320,
     'a8-answer': 33.120,
-    'a8-reason': 22.08,
-    'a9-concept': 11.60,
-    'a9-answer': 16.08,
-    'a9-reason': 14.60
+    'a8-reason': 21.040,
+    'a9-concept': 9.840,
+    'a9-answer': 15.880,
+    'a9-reason': 14.480
   };
   var PART_SYNC = {};
   var LEAD = .65, TAIL = 1.45, MAX = 178;
