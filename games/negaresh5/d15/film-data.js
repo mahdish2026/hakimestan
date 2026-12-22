@@ -13,14 +13,14 @@
   "intro": 23.120,
   "summary": 17.400,
   "a1-question": 17.840,
-  "a1-concept": 10.920,
-  "a1-answer": 50.920,
-  "a2-question": 26.480,
-  "a2-concept": 13.720,
-  "a2-answer": 52.120,
-  "a3-question": 21.120,
-  "a3-concept": 15.680,
-  "a3-answer": 90.320
+  "a1-concept": 11.000,
+  "a1-answer": 46.560,
+  "a2-question": 26.200,
+  "a2-concept": 12.360,
+  "a2-answer": 49.160,
+  "a3-question": 20.800,
+  "a3-concept": 15.520,
+  "a3-answer": 85.440
 };
   var PART_SYNC = {};
   var LEAD = .65, TAIL = 1.45, MAX = 178;
