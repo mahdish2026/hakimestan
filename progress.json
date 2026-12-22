@@ -746,5 +746,71 @@
       "تست مرورگری پخش صدای آزمون (انجام نشد)",
       "صدای ask/why فصل ۲ با voice-07 نیست؛ از Piper استفاده شد طبق دستور"
     ]
+  },
+  "phase16_item7": {
+    "status": "partial",
+    "browser_test": "skipped (blocker: puppeteer-core در محیط نصب نیست؛ به دستور کاربر skip)",
+    "1_animations": {
+      "status": "done_partial",
+      "done": "d01–d05: هر درس یک انیمیشن اختصاصی در visuals.js (کلیدهای d01…d05) و در data.json/data.js به جای summary نشانده شد؛ d05 یک مورد gardenSummary به d05 تبدیل شد",
+      "not_done": "ch2–ch4 انیمیشن اختصاصی ندارند و اضافه نشد؛ انیمیشن‌ها فقط تست ساختاری شده‌اند، نه بصری در مرورگر"
+    },
+    "2_hero_images": {
+      "status": "already_wired",
+      "note": "هر ۱۷ درس در intro.visual از art-hero-kids.jpg استفاده می‌کنند (بررسی data.json/data.js)؛ همهٔ تصاویر img هر درس در داده‌ها ارجاع دارند. ادعای قبلی «d06–d17 وصل نیست» اشتباه بود (جستجوی قبلی خروجی را کوتاه کرده بود)"
+    },
+    "3_certificates": {
+      "status": "checked_ok",
+      "note": "عنوان و صفحه‌های درس‌های ch2–ch6 با data.json هر درس مطابقت دارند؛ certQuote هر فصل موجود است؛ امتیاز و تاریخ در زمان اجرا ساخته می‌شوند، نه در داده‌ها"
+    },
+    "4_narration_onscreen": {
+      "status": "partial",
+      "d01_d09_lesson_quiz": "روی صفحهٔ درس نمایش داده نمی‌شود (lessonOnly در film-data.js)؛ نیازی به کلیپ نیست",
+      "d02_games": "pairGame و punctuationGame در درس‌های فقط‌فیلم نمایش داده نمی‌شوند؛ نیازی به کلیپ نیست",
+      "chapter_mini_games_ch1_ch6": "باز؛ متن بازی‌های ایستگاهی هنوز کلیپ ندارد و نیاز به اتصال صوت به هر بازی دارد"
+    },
+    "5_math_geometry_test": {
+      "status": "skipped_needs_source",
+      "note": "exports/naghshestan.html در مخزن نیست؛ تست با پیام SKIP و کد خروج 0 و برچسب «نیازمند منبع» خارج می‌شود"
+    },
+    "6_voice07": {
+      "status": "blocker",
+      "note": "voice-07 فقط از طریق ابزار generate_speech در دسترس است، نه خط Piper محلی. اعمال آن روی کلیپ‌های جدید صداهای یک درس را مخلوط می‌کند (کلیپ‌های موجود Piper هستند). اعمال کامل نیازمند بازتولید همهٔ روایت‌ها با voice-07 است که از سقف ۱۰ کلیپ در هر نوبت بیشتر است"
+    }
+  },
+  "phase16": {
+    "status": "partial",
+    "browser_test": "skipped (blocker: puppeteer-core در محیط نصب نیست؛ به دستور کاربر skip)",
+    "1_animations": {
+      "status": "done_partial",
+      "done": "d01–d05: هر درس یک انیمیشن اختصاصی در visuals.js (کلیدهای d01…d05) و در data.json/data.js به جای summary نشانده شد؛ d05 یک مورد gardenSummary به d05 تبدیل شد",
+      "not_done": "ch2–ch4 انیمیشن اختصاصی ندارند و اضافه نشد؛ انیمیشن‌ها فقط تست ساختاری شده‌اند، نه بصری در مرورگر"
+    },
+    "2_hero_images": {
+      "status": "already_wired",
+      "note": "هر ۱۷ درس در intro.visual از art-hero-kids.jpg استفاده می‌کنند (بررسی data.json/data.js)؛ همهٔ تصاویر img هر درس در داده‌ها ارجاع دارند. ادعای قبلی «d06–d17 وصل نیست» اشتباه بود (جستجوی قبلی خروجی را کوتاه کرده بود)"
+    },
+    "3_certificates": {
+      "status": "checked_ok",
+      "note": "عنوان و صفحه‌های درس‌های ch2–ch6 با data.json هر درس مطابقت دارند؛ certQuote هر فصل موجود است؛ امتیاز و تاریخ در زمان اجرا ساخته می‌شوند، نه در داده‌ها"
+    },
+    "4_narration_onscreen": {
+      "status": "partial",
+      "d01_d09_lesson_quiz": "روی صفحهٔ درس نمایش داده نمی‌شود (lessonOnly در film-data.js)؛ نیازی به کلیپ نیست",
+      "d02_games": "pairGame و punctuationGame در درس‌های فقط‌فیلم نمایش داده نمی‌شوند؛ نیازی به کلیپ نیست",
+      "chapter_mini_games_ch1_ch6": "باز؛ متن بازی‌های ایستگاهی هنوز کلیپ ندارد و نیاز به اتصال صوت به هر بازی دارد"
+    },
+    "5_math_geometry_test": {
+      "status": "skipped_needs_source",
+      "note": "exports/naghshestan.html در مخزن نیست؛ تست با پیام SKIP و کد خروج 0 و برچسب «نیازمند منبع» خارج می‌شود"
+    },
+    "6_voice07": {
+      "status": "blocker",
+      "note": "voice-07 فقط از طریق ابزار generate_speech در دسترس است، نه خط Piper محلی. اعمال آن روی کلیپ‌های جدید صداهای یک درس را مخلوط می‌کند (کلیپ‌های موجود Piper هستند). اعمال کامل نیازمند بازتولید همهٔ روایت‌ها با voice-07 است که از سقف ۱۰ کلیپ در هر نوبت بیشتر است"
+    }
+  },
+  "tests_phase16": {
+    "negaresh5_and_check_page": "all pass after sw VERSION hakim-v1.5.451 bump",
+    "all_tests": "99 pass؛ ۸۰+ تست که puppeteer-core می‌خواهند اجرا نشدند (محیط)؛ هیچ شکست غیر puppeteer"
   }
 }

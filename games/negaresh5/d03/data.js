@@ -17,7 +17,7 @@ window.NEGARESH_LESSON = {
     "title": "جمع‌بندی «رازی و ساخت بیمارستان»",
     "text": "امروز املا و واژه‌سازی را تمرین کردیم، متن زندگی روستایی را درک کردیم و برای نوشتن خاطره، زمان، مکان و شخصیت‌ها را مرور کردیم. حالا می‌توانی به قفسهٔ فیلم‌های نگارش برگردی و درس بعدی را انتخاب کنی.",
     "image": "book-p22.jpg",
-    "animation": "summary",
+    "animation": "d03",
     "emoji": "🏆",
     "visual": "lesson-art.jpg"
   },
@@ -56,7 +56,7 @@ window.NEGARESH_LESSON = {
         "a5"
       ],
       "image": "book-p22.jpg",
-      "animation": "summary",
+      "animation": "d03",
       "emoji": "✍️",
       "visual": "lesson-art.jpg"
     }
@@ -128,7 +128,7 @@ window.NEGARESH_LESSON = {
       "page": "۲۱ تا ۲۲",
       "title": "نگارش خاطره",
       "image": "book-p22.jpg",
-      "animation": "summary",
+      "animation": "d03",
       "emoji": "✍️",
       "label": "پاسخ باز؛ نمونه",
       "question": "یکی از موضوع‌های زیر را انتخاب کنید و خاطره‌ی خودتان را از آن بنویسید.",

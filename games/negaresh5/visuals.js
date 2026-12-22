@@ -22,7 +22,7 @@
     return S(parent, 'path', { d: 'M0 ' + (-r) + ' Q' + (r * .18) + ' ' + (-r * .18) + ' ' + r + ' 0 Q' + (r * .18) + ' ' + (r * .18) + ' 0 ' + r + ' Q' + (-r * .18) + ' ' + (r * .18) + ' ' + (-r) + ' 0 Q' + (-r * .18) + ' ' + (-r * .18) + ' 0 ' + (-r) + 'Z', fill: color, transform: 'translate(' + x + ' ' + y + ')' });
   }
   function makeAnimator(svg, kind) {
-    if (['letters', 'pen', 'opposites', 'connectors', 'images', 'sounds', 'summary', 'parrot', 'flame', 'pine', 'garden', 'prose', 'book', 'rain'].indexOf(kind) < 0) kind = 'summary';
+    if (['letters', 'pen', 'opposites', 'connectors', 'images', 'sounds', 'summary', 'parrot', 'flame', 'pine', 'garden', 'prose', 'book', 'rain', 'd01', 'd02', 'd03', 'd04', 'd05'].indexOf(kind) < 0) kind = 'summary';
     var custom = null;
     var items = [], paths = [], dots = [], waves = [], pencil = null, drawPath = null;
     var colors = ['#ffd166', '#ef8354', '#6ec6b8', '#8e7dbe', '#f4a261'];
@@ -177,6 +177,54 @@
       S(svg, 'path', { d: 'M135 142 L135 178 L158 178 L184 202 L184 118 L158 142 Z', fill: '#ef8354', stroke: '#fff', 'stroke-width': 3 });
       for (var i = 0; i < 3; i++) waves.push(S(svg, 'path', { d: 'M195 ' + (137 - i * 12) + ' Q' + (220 + i * 14) + ' 160 ' + (195) + ' ' + (183 + i * 12), fill: 'none', stroke: colors[i], 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .8 }));
       items.push({ g: S(svg, 'g', {}), x: 165, y: 160, phase: 0 });
+    } else if (kind === 'd01') {
+      /* درس ۱ «تماشاخانه»: حروف رنگی در حال جست‌وخیز روی کاغذ */
+      ['ت', 'ا', 'ش', 'ب', 'ه'].forEach(function (ch, i) {
+        var g = S(svg, 'g', {});
+        S(g, 'circle', { cx: 0, cy: 0, r: 22, fill: colors[i % colors.length], stroke: '#fff', 'stroke-width': 3, opacity: .95 });
+        S(g, 'text', { x: 0, y: 9, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 900, fill: '#285c52', 'font-family': 'Vazirmatn, Tahoma, sans-serif' }, ch);
+        items.push({ g: g, x: 52 + i * 56, y: 110 + (i % 2) * 70, phase: i * .9 });
+      });
+    } else if (kind === 'd02') {
+      /* درس ۲ «نشانه‌های نگارشی»: نقطه، ویرگول، پرسش و تعجب */
+      ['.', '،', '؟', '!'].forEach(function (mark, i) {
+        var g = S(svg, 'g', {});
+        S(g, 'rect', { x: -26, y: -26, width: 52, height: 52, rx: 14, fill: colors[i % colors.length], stroke: '#fff', 'stroke-width': 3 });
+        S(g, 'text', { x: 0, y: 14, 'text-anchor': 'middle', 'font-size': 38, 'font-weight': 900, fill: '#285c52', 'font-family': 'Vazirmatn, Tahoma, sans-serif' }, mark);
+        items.push({ g: g, x: 60 + i * 70, y: 150 + (i % 2 ? -30 : 20), phase: i * 1.1 });
+      });
+    } else if (kind === 'd03') {
+      /* درس ۳ «رازی و ساخت بیمارستان»: گنبد بیمارستان و صلیب سلامت */
+      for (var h = 0; h < 3; h++) {
+        var hg = S(svg, 'g', {});
+        S(hg, 'path', { d: 'M-30 24 L-30 -6 Q0 -40 30 -6 L30 24 Z', fill: colors[h], stroke: '#fff', 'stroke-width': 3 });
+        S(hg, 'rect', { x: -6, y: -22, width: 12, height: 12, fill: '#fff' });
+        S(hg, 'rect', { x: -3, y: -20, width: 6, height: 16, fill: '#e76f51' });
+        items.push({ g: hg, x: 62 + h * 100, y: 150, phase: h * .8 });
+      }
+    } else if (kind === 'd04') {
+      /* درس ۴ «بازرگان و پسران»: سکه‌ها و کیسهٔ بازار */
+      for (var c = 0; c < 6; c++) {
+        var cg = S(svg, 'g', {});
+        S(cg, 'circle', { cx: 0, cy: 0, r: 16, fill: '#ffd166', stroke: '#c9962f', 'stroke-width': 3 });
+        S(cg, 'circle', { cx: 0, cy: 0, r: 8, fill: 'none', stroke: '#c9962f', 'stroke-width': 2 });
+        items.push({ g: cg, x: 40 + c * 48, y: 70 + (c % 3) * 60, phase: c * .6 });
+      }
+      var bag = S(svg, 'g', {});
+      S(bag, 'path', { d: 'M-34 0 L34 0 L28 46 L-28 46 Z', fill: '#8e7dbe', stroke: '#fff', 'stroke-width': 3 });
+      S(bag, 'path', { d: 'M-16 0 Q0 -30 16 0', fill: 'none', stroke: '#fff', 'stroke-width': 4 });
+      items.push({ g: bag, x: 165, y: 230, phase: 2 });
+    } else if (kind === 'd05') {
+      /* درس ۵ «چنار و کدوبُن»: برگ‌های چنار و کدو */
+      for (var l = 0; l < 4; l++) {
+        var lg = S(svg, 'g', {});
+        S(lg, 'path', { d: 'M0 -26 L10 -8 L26 -12 L16 4 L24 20 L6 16 L0 30 L-6 16 L-24 20 L-16 4 L-26 -12 L-10 -8 Z', fill: colors[(l + 1) % colors.length], stroke: '#fff', 'stroke-width': 2 });
+        items.push({ g: lg, x: 60 + l * 70, y: 90 + (l % 2) * 90, phase: l * .9 });
+      }
+      var pk = S(svg, 'g', {});
+      S(pk, 'ellipse', { cx: 0, cy: 0, rx: 30, ry: 22, fill: '#ef8354', stroke: '#fff', 'stroke-width': 3 });
+      S(pk, 'path', { d: 'M0 -22 L0 -32', stroke: '#2d6a4f', 'stroke-width': 5, 'stroke-linecap': 'round' });
+      items.push({ g: pk, x: 180, y: 230, phase: 1.5 });
     } else {
       for (var j = 0; j < 8; j++) {
         var g = S(svg, 'g', {}); star(g, 0, 0, 13 + (j % 3) * 3, colors[j % colors.length]);

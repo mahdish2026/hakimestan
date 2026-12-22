@@ -17,7 +17,7 @@ window.NEGARESH_LESSON = {
     "title": "جمع‌بندی «بازرگان و پسران»",
     "text": "امروز جدول و جمله‌سازی را تمرین کردیم، واژه‌های گلبرگ را دسته‌بندی کردیم، پیوند «هم» و «نیز» را شناختیم و مفهوم حکایت را به زبان ساده نوشتیم. حالا می‌توانی به قفسهٔ فیلم‌های نگارش برگردی و درس بعدی را انتخاب کنی.",
     "image": "book-p26.jpg",
-    "animation": "summary",
+    "animation": "d04",
     "emoji": "🏆",
     "visual": "lesson-art.jpg"
   },
@@ -66,7 +66,7 @@ window.NEGARESH_LESSON = {
         "a4"
       ],
       "image": "book-p26.jpg",
-      "animation": "summary",
+      "animation": "d04",
       "emoji": "✍️",
       "visual": "lesson-art.jpg"
     }
@@ -138,7 +138,7 @@ window.NEGARESH_LESSON = {
       "page": "۲۶",
       "title": "درک مفهوم و نوشتن دو بند",
       "image": "book-p26.jpg",
-      "animation": "summary",
+      "animation": "d04",
       "emoji": "✍️",
       "label": "پاسخ باز؛ نمونهٔ دو بند",
       "filmStages": [

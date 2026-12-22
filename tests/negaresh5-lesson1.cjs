@@ -115,7 +115,7 @@ for (const rel of [
   ...film.audioAvailable.map(file => `games/negaresh5/d01/a/${file}`),
   ...[...images].map(image => `games/negaresh5/d01/img/${image}`)
 ]) assert.ok(sw.includes(`'./${rel}',`), `sw.js must precache ${rel}`);
-assert.match(sw, /hakim-v1\.5\.450/);
+assert.match(sw, /hakim-v1\.5\.451/);
 assert.match(sw, /negaresh5\\\/d01\\\/a/);
 const sitemap = read('sitemap.xml');
 assert.equal((sitemap.match(/https:\/\/hakimistan\.ir\/games\/negaresh5-d01\.html/g) || []).length, 1);

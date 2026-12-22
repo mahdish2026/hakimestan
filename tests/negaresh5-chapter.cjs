@@ -96,7 +96,7 @@ for (const rel of [
   'games/negaresh5-c01.html', 'games/negaresh5/ch1/data.js', 'games/negaresh5/ch1/activities.js',
   'games/negaresh5/engine.js', 'games/negaresh5/progress.js', 'games/negaresh5/d02/film.css'
 ]) assert.ok(sw.includes(`'./${rel}',`), `sw.js must precache ${rel}`);
-assert.match(sw, /hakim-v1\.5\.450/);
+assert.match(sw, /hakim-v1\.5\.451/);
 const sitemap = read('sitemap.xml');
 assert.equal((sitemap.match(/https:\/\/hakimistan\.ir\/games\/negaresh5-c01\.html/g) || []).length, 1);
 for (const rel of ['farsi.html', 'js/hakim-family.js', 'masir-yadgiri.html', 'panels/teacher.html', 'README.md', 'judges.html']) {
