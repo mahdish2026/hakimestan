@@ -10,15 +10,15 @@
   /* Measured from all 10 production MP3 files with the bundled ffmpeg.
      No cue boundary is inferred from silence or audio correlation. */
   var DUR = {
-    'a1-question': 8.533,
-    'a2-question': 10.182,
+    'a1-question': 12.480,
+    'a2-question': 12.160,
     'a3-question': 23.185,
     'a4-question': 21.908,
-    'intro': 34.12,
-    'summary': 33.16,
-    'a1-concept': 15.44,
-    'a1-answer': 51.80,
-    'a2-concept': 19.96,
+    'intro': 34.280,
+    'summary': 30.720,
+    'a1-concept': 19.080,
+    'a1-answer': 59.800,
+    'a2-concept': 18.280,
     'a2-answer': 59.44,
     'a3-concept': 64.84,
     'a3-answer': 60.68,
