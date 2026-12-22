@@ -28,6 +28,10 @@
       var question = meta.kind === 'activity' ? meta.question : (meta.kind === 'summary' ? 'حالا می‌توانی به ایستگاه پایان فصل بروی.' : 'با حکیم جمله بساز و از تصویر و صدا بنویس.');
       K.el('p', 'nz-film-question', panel, esc(question || ''));
       K.el('div', 'nz-stage-badge', panel, esc(meta.badge || meta.label || 'فیلم درس'));
+
+      var answerLive = meta.stage === 'answer' || meta.stage === 'reason';
+      if (answerLive) panel.classList.add('nz-answer-live');
+      var answerBanner = meta.stage === 'answer' ? K.el('div', 'nz-answer-banner', panel, '✨ پاسخ نمونه ✨') : null;
       var host = K.el('div', 'nz-chunks', panel);
       var layers = meta.text.map(function (text) { return K.el('div', 'nz-chunk', host, esc(text)); });
       var counter = K.el('div', 'nz-chunk-counter', panel, '');
@@ -48,6 +52,7 @@
         var still = false; try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
         if (visual) visual(t, still);
         else artImage.style.transform = still ? '' : 'scale(' + (1 + .018 * Math.sin(t * .55)).toFixed(4) + ')';
+        if (answerBanner) { var bv = K.ap(t, 0, .45); answerBanner.style.opacity = bv; answerBanner.style.transform = 'scale(' + (.6 + .4 * bv).toFixed(3) + ')'; }
         sound.style.opacity = 1;
       };
     };
