@@ -642,3 +642,12 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
   .ol-count, .ol-p, .ol-msg, .ol-opt, .ol-chip, .ol-q, .ol-blank, .ol-btext,
   .nz-game-message, .nz-game p, .nz-game-complete p, .nz-found-pair { font-size: 16px; }
 }
+
+/* Chapter-end station icons: each of chapters 2–4 has its own small, child-safe motion. */
+@keyframes chBookTurn { 0%,100% { transform: perspective(200px) rotateY(0deg); } 50% { transform: perspective(200px) rotateY(28deg); } }
+@keyframes chFlagSway { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes chStarTwinkle { 0%,100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.14) rotate(12deg); } }
+.ch-anim-c02 { animation: chBookTurn 2.6s ease-in-out infinite; }
+.ch-anim-c03 { animation: chFlagSway 2.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.ch-anim-c04 { animation: chStarTwinkle 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ch-anim-c02, .ch-anim-c03, .ch-anim-c04 { animation: none; } }

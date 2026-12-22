@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.451';
+const VERSION = 'hakim-v1.5.452';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -1457,6 +1457,27 @@ const PREFETCH_PAGES = [
   './games/negaresh5/quiz-audio/c06/q07-why.mp3',
   './games/negaresh5/quiz-audio/c06/q08-ask.mp3',
   './games/negaresh5/quiz-audio/c06/q08-why.mp3',
+  './games/negaresh5/game-audio/d01-letters.mp3',
+  './games/negaresh5/game-audio/d01-pairs.mp3',
+  './games/negaresh5/game-audio/d01-connectors.mp3',
+  './games/negaresh5/game-audio/d02-diagram.mp3',
+  './games/negaresh5/game-audio/d02-pairs.mp3',
+  './games/negaresh5/game-audio/d02-punctuation.mp3',
+  './games/negaresh5/game-audio/c02-order-memory.mp3',
+  './games/negaresh5/game-audio/c02-sort-mood.mp3',
+  './games/negaresh5/game-audio/c02-blanks-ha.mp3',
+  './games/negaresh5/game-audio/c03-sort-suffix.mp3',
+  './games/negaresh5/game-audio/c03-order-word.mp3',
+  './games/negaresh5/game-audio/c03-blanks-i.mp3',
+  './games/negaresh5/game-audio/c04-sort-words.mp3',
+  './games/negaresh5/game-audio/c04-blanks-bio.mp3',
+  './games/negaresh5/game-audio/c04-order-paragraph.mp3',
+  './games/negaresh5/game-audio/c05-sort-affixes.mp3',
+  './games/negaresh5/game-audio/c05-order-parrot.mp3',
+  './games/negaresh5/game-audio/c05-blanks-pine.mp3',
+  './games/negaresh5/game-audio/c06-grid-words.mp3',
+  './games/negaresh5/game-audio/c06-sort-connectors.mp3',
+  './games/negaresh5/game-audio/c06-connectors.mp3',
   './games/negaresh5/quiz-audio/phrase-no.mp3',
   './games/negaresh5/quiz-audio/phrase-ok.mp3',
   './games/negaresh5/quiz-audio/map.json',

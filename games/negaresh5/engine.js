@@ -345,6 +345,16 @@
     $$('.ol-tabs button').forEach(function (b) { b.onclick = function () { openTab(b.dataset.p); }; });
     paintTabStars();
   }
+  /* صدای بازی‌های ایستگاهی: عنوان، راهنما و متن‌های بازی یک‌بار بعد از باز شدن تب خوانده می‌شود */
+  var GMAP = null, GMAPp = null;
+  function gameMap() {
+    if (!GMAPp) GMAPp = fetch(BASE + 'game-audio/map.json').then(function (r) { return r.json(); })
+      .then(function (m) { GMAP = m; }).catch(function () { GMAP = {}; });
+    return GMAPp;
+  }
+  function gameSpeak(gid) {
+    gameMap().then(function () { var u = GMAP && GMAP[gid]; if (u && sfxOn) playSeq([u]); });
+  }
   function openTab(id) {
     var pane = $('#p-' + id); if (!pane) return;
     document.body.classList.toggle('negaresh-film-open', id === 'lesson');
@@ -353,6 +363,7 @@
     $$('.ol-tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x.dataset.p === id)); });
     $$('.ol-pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + id); });
     stopClip();
+    if (id.indexOf('g-') === 0) gameSpeak(id.slice(2));
     if (id !== 'lesson') lessonPause(); else if (!BOOK) fit();
     if (id === 'cert') renderCert(pane);
     var tb = $('#tab-' + id); if (tb && tb.scrollIntoView) try { tb.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
@@ -375,7 +386,7 @@
       var count = (D.scenes || []).filter(function (scene) { return scene.id.indexOf(lesson.id + ':') === 0 && rec.seen[scene.id]; }).length;
       return '<a class="ol-card" href="' + esc(lesson.href) + '" style="display:block;color:inherit;text-decoration:none"><div class="ol-h">🎬 درس ' + FA(lesson.n) + ': ' + esc(lesson.title) + '</div><p class="ol-p">' + esc(lesson.pages) + ' · ' + FA(count) + ' از ' + FA(lesson.sceneTotal || 0) + ' بخش فیلم دیده شده</p><span class="ol-btn ghost">بازگشت به فیلم درس ←</span></a>';
     }).join('');
-    p.innerHTML = '<div class="ol-card ol-qin"><div class="ic" aria-hidden="true">🏆</div><div class="ol-h">' + esc(info.title || D.title) + '</div><p class="ol-p">' + esc(info.subtitle || D.summary) + '</p><div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:16px 0">' + cards + '</div><div class="ol-row" style="justify-content:center">' + (games.length ? '<button type="button" class="ol-btn yel big" id="olChapterGames">🧩 شروع بازی‌های کوتاه ←</button>' : '') + '<button type="button" class="ol-btn ghost" id="olChapterQuiz">🏆 آزمون جامع فصل</button></div></div>';
+    p.innerHTML = '<div class="ol-card ol-qin"><div class="ic ch-anim' + (D.chapterId ? ' ch-anim-' + D.chapterId : '') + '" aria-hidden="true">🏆</div><div class="ol-h">' + esc(info.title || D.title) + '</div><p class="ol-p">' + esc(info.subtitle || D.summary) + '</p><div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:16px 0">' + cards + '</div><div class="ol-row" style="justify-content:center">' + (games.length ? '<button type="button" class="ol-btn yel big" id="olChapterGames">🧩 شروع بازی‌های کوتاه ←</button>' : '') + '<button type="button" class="ol-btn ghost" id="olChapterQuiz">🏆 آزمون جامع فصل</button></div></div>';
     var gb = $('#olChapterGames'); if (gb) gb.onclick = function () { if (games.length) openTab('g-' + games[0].id); };
     var qb = $('#olChapterQuiz'); if (qb) qb.onclick = function () { openTab('quiz'); };
   }
@@ -1563,7 +1574,7 @@
   }
   function qIntro() {
     var n = kidName(), best = rec.quiz;
-    qbox.innerHTML = '<div class="ol-qin"><div class="ic" aria-hidden="true">🏆</div><div class="ol-h">' + (D.chapterEnd ? 'آزمون جامع پایان فصل ' + FA(D.chapterInfo && D.chapterInfo.number || D.chapterNumber || '') + ': ' + esc(D.chapterInfo && D.chapterInfo.name || D.title) : 'آزمون پایانی درس ' + FA(D.n) + ': ' + esc(D.title)) + '</div>' +
+    qbox.innerHTML = '<div class="ol-qin"><div class="ic ch-anim' + (D.chapterId ? ' ch-anim-' + D.chapterId : '') + '" aria-hidden="true">🏆</div><div class="ol-h">' + (D.chapterEnd ? 'آزمون جامع پایان فصل ' + FA(D.chapterInfo && D.chapterInfo.number || D.chapterNumber || '') + ': ' + esc(D.chapterInfo && D.chapterInfo.name || D.title) : 'آزمون پایانی درس ' + FA(D.n) + ': ' + esc(D.title)) + '</div>' +
       '<p class="ol-p">' + FA(D.quiz.length + TQ.length) + (D.chapterEnd ? ' سؤال از درس‌های فصل' : ' سؤال از همهٔ صفحه‌های درس') + (TQ.length ? ' (همراه ' + FA(TQ.length) + ' سؤال از آموزگارت)' : '') + '. اگر جوابی اشتباه بود، دوباره امتحان کن؛ امّا فقط جواب‌های بار اول امتیاز دارند. در پایان، گواهی‌نامه‌ات ساخته می‌شود و نتیجه روی همین دستگاه ذخیره می‌ماند.</p>' +
       (n ? '<div class="ol-name">👤 ' + esc(n) + ' <button type="button" class="ol-btn ghost" id="olEditName" style="min-height:34px;padding:4px 10px;font-size:13px">تغییر نام</button></div>' : '<p class="ol-msg no" style="font-size:15px">پیش از شروع، نام و نام خانوادگی‌ات را ثبت کن.</p>') +
       (D.secure ? secBar() + '<p class="ol-count">🔐 جواب‌ها روی سرور امن بررسی می‌شود؛ برای آزمون، کد شخصی و اینترنت لازم است.</p>' : '') +

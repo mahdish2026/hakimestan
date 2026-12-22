@@ -67,7 +67,7 @@ for (const rel of [
   ...[...images].map(image => `games/negaresh5/d03/img/${image}`),
   ...(!skipAudio ? film.audioAvailable.map(file => `games/negaresh5/d03/a/${file}`) : [])
 ]) assert.ok(sw.includes(`'./${rel}',`), `sw.js must precache ${rel}`);
-assert.match(sw, /hakim-v1\.5\.451/);
+assert.match(sw, /hakim-v1\.5\.452/);
 assert.equal((read('sitemap.xml').match(/https:\/\/hakimistan\.ir\/games\/negaresh5-d03\.html/g) || []).length, 1);
 for (const rel of ['js/hakim-family.js', 'masir-yadgiri.html']) {
   assert.ok(read(rel).includes("id: 'negaresh5-d03'"), `${rel} must include the passport item`);
