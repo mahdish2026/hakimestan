@@ -10,11 +10,11 @@
   /* Measured from the production narration clips.
      No cue boundary is inferred from silence or audio correlation. */
   var DUR = {
-  "intro": 21.862,
-  "summary": 12.829,
-  "a1-question": 7.163,
-  "a1-concept": 9.927,
-  "a1-answer": 30.685
+  "intro": 23.040,
+  "summary": 17.840,
+  "a1-question": 12.080,
+  "a1-concept": 13.080,
+  "a1-answer": 36.720
 };
   var PART_SYNC = {};
   var LEAD = .65, TAIL = 1.45, MAX = 178;
