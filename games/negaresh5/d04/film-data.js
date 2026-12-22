@@ -22,8 +22,8 @@
     'a2-answer': 41.520,
     'a3-concept': 28.120,
     'a3-answer': 37.640,
-    'a4-concept': 26.40,
-    'a4-answer': 30.92
+    'a4-concept': 27.440,
+    'a4-answer': 27.880
   };
   var PART_SYNC = {};
   var LEAD = .65, TAIL = 1.45, MAX = 178;
