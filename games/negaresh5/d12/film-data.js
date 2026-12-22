@@ -10,12 +10,12 @@
   /* Measured from the production narration clips.
      No cue boundary is inferred from silence or audio correlation. */
   var DUR = {
-  "intro": 20.817,
-  "summary": 12.353,
-  "a1-question": 8.266,
-  "a1-concept": 8.487,
-  "a1-answer": 27.818,
-  "a2-question": 12.794,
+  "intro": 26.800,
+  "summary": 17.920,
+  "a1-question": 12.480,
+  "a1-concept": 11.240,
+  "a1-answer": 37.160,
+  "a2-question": 17.160,
   "a2-concept": 10.809,
   "a2-answer": 23.441
 };
