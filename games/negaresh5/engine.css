@@ -695,3 +695,19 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
   .ol-pane.on .ol-card > .ol-p { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .ol-pane.on .ol-card { transition: none; } }
+
+/* ── متن‌های روی صفحه: ظاهر تدریجی با محو به وضوح (فقط ظاهر؛ چیدمان ثابت) ── */
+@keyframes olTextIn { from { opacity: 0; filter: blur(5px); transform: translateY(8px); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes olWordGlow { 0%,100% { text-shadow: 0 0 0 rgba(255, 196, 80, 0); } 50% { text-shadow: 0 0 14px rgba(255, 196, 80, .45); } }
+.ol-pane.on .ol-q { animation: olTextIn .6s ease-out both, olWordGlow 3.6s ease-in-out 1s infinite; }
+.ol-pane.on .ol-p, .ol-pane.on .ol-blank, .ol-pane.on .ol-count { animation: olTextIn .55s ease-out .1s both; }
+.ol-pane.on .ol-msg:not(:empty) { animation: olTextIn .45s ease-out both; }
+.ol-pane.on .ol-opt, .ol-pane.on .ol-chip { animation: olTextIn .5s ease-out backwards; }
+.ol-pane.on .ol-opt:nth-child(2), .ol-pane.on .ol-chip:nth-child(2) { animation-delay: .06s; }
+.ol-pane.on .ol-opt:nth-child(3), .ol-pane.on .ol-chip:nth-child(3) { animation-delay: .12s; }
+.ol-pane.on .ol-opt:nth-child(4), .ol-pane.on .ol-chip:nth-child(4) { animation-delay: .18s; }
+.ol-pane.on .ol-opt:nth-child(n+5), .ol-pane.on .ol-chip:nth-child(n+5) { animation-delay: .24s; }
+@media (prefers-reduced-motion: reduce) {
+  .ol-pane.on .ol-q, .ol-pane.on .ol-p, .ol-pane.on .ol-blank, .ol-pane.on .ol-count,
+  .ol-pane.on .ol-msg:not(:empty), .ol-pane.on .ol-opt, .ol-pane.on .ol-chip { animation: none; }
+}
