@@ -11,16 +11,16 @@
      No cue boundary is inferred from silence or audio correlation. */
   var DUR = {
   "intro": 25.120,
-  "summary": 12.411,
-  "a1-question": 18.054,
-  "a1-concept": 11.401,
-  "a1-answer": 64.737,
-  "a2-question": 6.293,
-  "a2-concept": 7.976,
-  "a2-answer": 19.423,
-  "a3-question": 13.166,
-  "a3-concept": 10.728,
-  "a3-answer": 57.423
+  "summary": 19.880,
+  "a1-question": 21.320,
+  "a1-concept": 15.800,
+  "a1-answer": 101.120,
+  "a2-question": 11.160,
+  "a2-concept": 12.080,
+  "a2-answer": 31.440,
+  "a3-question": 17.360,
+  "a3-concept": 14.440,
+  "a3-answer": 69.400
 };
   var PART_SYNC = {};
   var LEAD = .65, TAIL = 1.45, MAX = 178;
