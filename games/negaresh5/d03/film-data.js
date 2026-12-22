@@ -13,8 +13,8 @@
     'a1-question': 8.600,
     'a2-question': 8.640,
     'a3-question': 9.680,
-    'a4-question': 2.995,
-    'a5-question': 5.979,
+    'a4-question': 5.080,
+    'a5-question': 6.000,
     'intro': 19.560,
     'summary': 20.280,
     'a1-concept': 13.920,
@@ -26,12 +26,12 @@
     'a3-concept': 16.680,
     'a3-answer': 15.880,
     'a3-reason': 9.440,
-    'a4-concept': 69.00,
-    'a4-answer': 32.64,
-    'a4-reason': 10.84,
-    'a5-concept': 61.12,
-    'a5-answer': 23.28,
-    'a5-reason': 11.92
+    'a4-concept': 68.680,
+    'a4-answer': 33.040,
+    'a4-reason': 11.560,
+    'a5-concept': 57.880,
+    'a5-answer': 21.160,
+    'a5-reason': 10.840
   };
   var PART_SYNC = {};
   var LEAD = .65, TAIL = 1.45, MAX = 178;
