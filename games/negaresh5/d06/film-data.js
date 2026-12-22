@@ -14,7 +14,7 @@
   "summary": 12.051,
   "a1-question": 11.215,
   "a1-concept": 9.88,
-  "a1-answer": 26.413,
+  "a1-answer": 31.777,
   "a2-question": 11.134,
   "a2-concept": 9.764,
   "a2-answer": 30.07,
