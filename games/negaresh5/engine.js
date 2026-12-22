@@ -387,6 +387,8 @@
     stopClip();
     if (!fbStarted) { fbStarted = true; fbWatch(); }
     if (id.indexOf('g-') === 0) gameSpeak(id.slice(2));
+    /* هر بازی فصل، نشان تصویری همان فصل را دارد (کتاب، پرچم، ستاره) */
+    if (D.chapterEnd && D.chapterId && id.indexOf('g-') === 0) pane.classList.add('ch-game-' + D.chapterId);
     if (id !== 'lesson') lessonPause(); else if (!BOOK) fit();
     if (id === 'cert') renderCert(pane);
     var tb = $('#tab-' + id); if (tb && tb.scrollIntoView) try { tb.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
