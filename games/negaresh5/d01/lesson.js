@@ -96,11 +96,10 @@
     for (var i = 0; i < beats.length; i++) if (beats[i].id === id + (stage ? '-' + stage : '')) return i;
     return -1;
   }
-  function isPlaying() { return !audio.paused || !!fallbackTimer || (window.speechSynthesis && window.speechSynthesis.speaking); }
+  function isPlaying() { return !audio.paused || !!fallbackTimer; }
   function stopPlayback() {
     playSeq++; autoPlay = false; clearTimeout(fallbackTimer); fallbackTimer = null;
     try { audio.onended = null; audio.onerror = null; audio.pause(); } catch (_) {}
-    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
   }
   function markSeen(b) {
     if (!b) return;
@@ -134,21 +133,10 @@
       beatFinished(seq);
     }
     /* A missing narration file must never skip the lesson. Keep the text on
-       screen for a readable interval; speech synthesis is only an enhancement. */
+       screen for a readable interval.  This fallback is intentionally
+       timer-only: the site uses prepared Persian clips, not browser speech. */
     fallbackTimer = setTimeout(finish, Math.max(4500, b.text.length * 95));
     paintFilmControls();
-    if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
-      try {
-        var u = new SpeechSynthesisUtterance(b.text); u.lang = 'fa-IR'; u.rate = .92; u.pitch = 1;
-        var voices = window.speechSynthesis.getVoices() || [];
-        var pv = voices.filter(function (v) { return /^fa/i.test(v.lang); })[0]; if (pv) u.voice = pv;
-        u.onend = finish;
-        /* Some headless browsers report an immediate synthesis error. The
-           watchdog above still preserves the reading time for this section. */
-        u.onerror = function () {};
-        window.speechSynthesis.speak(u);
-      } catch (_) {}
-    }
   }
   function playBeat(index, auto, endIndex) {
     if (index < 0 || index >= beats.length) return;
@@ -173,36 +161,36 @@
     if (type === 'letters') return open +
       '<path d="M90 350 Q40 300 105 260 Q70 190 160 180 Q180 90 275 135 Q340 55 420 130 Q510 65 575 145 Q690 105 730 200 Q825 220 780 305 Q840 370 750 390 Z" fill="rgba(255,255,255,.88)" stroke="#67e8f9" stroke-width="5"/>' +
       ['ل','ط','ی','ف','ص','ب','ر'].map(function (x,i) { return '<g class="nz-letter-float" transform="translate(' + (190 + i * 85) + ' ' + (210 + (i%2)*75) + ')"><rect x="-29" y="-29" width="58" height="58" rx="15" fill="#fff" stroke="#a78bfa" stroke-width="3"/><text x="0" y="13" text-anchor="middle" font-size="38" class="nz-svg-label" fill="#6d28d9">' + x + '</text></g>'; }).join('') +
-      '<text x="450" y="445" text-anchor="middle" font-size="42" class="nz-svg-label" fill="#9d174d">لطیف  •  صبر  •  خطر</text>' + end;
+      '<text x="۴۵۰" y="۴۴۵" text-anchor="middle" font-size="۴۲" class="nz-svg-label" fill="#9d174d">لطیف •  صبر •  خطر</text>' + end;
     if (type === 'opposites') return open +
       '<g class="nz-sun-rays" transform="translate(220 210)">' + Array.from({length:12},function(_,i){return '<path d="M0 -105 L0 -145" stroke="#fbbf24" stroke-width="9" stroke-linecap="round" transform="rotate(' + (i*30) + ')"/>';}).join('') + '</g>' +
       '<circle cx="220" cy="210" r="72" fill="#fde68a" stroke="#f59e0b" stroke-width="5"/><circle cx="195" cy="190" r="7" fill="#92400e"/><circle cx="245" cy="190" r="7" fill="#92400e"/><path d="M190 235 Q220 260 250 235" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>' +
       '<path class="nz-moon" d="M690 115 Q610 150 635 235 Q660 315 755 270 Q680 250 690 115Z" fill="#e0e7ff" stroke="#818cf8" stroke-width="5"/>' +
-      '<rect x="90" y="350" width="300" height="90" rx="22" fill="rgba(255,255,255,.9)"/><text x="240" y="408" text-anchor="middle" font-size="36" class="nz-svg-label" fill="#b45309">روشن ☀</text>' +
-      '<rect x="510" y="350" width="300" height="90" rx="22" fill="rgba(255,255,255,.9)"/><text x="660" y="408" text-anchor="middle" font-size="36" class="nz-svg-label" fill="#4338ca">تاریک 🌙</text>' + end;
+      '<rect x="۹۰" y="۳۵۰" width="۳۰۰" height="۹۰" rx="۲۲" fill="rgba(۲۵۵,۲۵۵,۲۵۵,.9)"/><text x="۲۴۰" y="۴۰۸" text-anchor="middle" font-size="۳۶" class="nz-svg-label" fill="#b45309">روشن ☀</text>' +
+      '<rect x="۵۱۰" y="۳۵۰" width="۳۰۰" height="۹۰" rx="۲۲" fill="rgba(۲۵۵,۲۵۵,۲۵۵,.9)"/><text x="۶۶۰" y="۴۰۸" text-anchor="middle" font-size="۳۶" class="nz-svg-label" fill="#4338ca">تاریک 🌙</text>' + end;
     if (type === 'connectors') return open +
-      '<rect x="65" y="110" width="310" height="150" rx="25" fill="rgba(255,255,255,.92)" stroke="#f9a8d4" stroke-width="4"/><text x="220" y="195" text-anchor="middle" font-size="30" class="nz-svg-label" fill="#9d174d">جملهٔ اول</text>' +
-      '<rect x="525" y="110" width="310" height="150" rx="25" fill="rgba(255,255,255,.92)" stroke="#67e8f9" stroke-width="4"/><text x="680" y="195" text-anchor="middle" font-size="30" class="nz-svg-label" fill="#155e75">جملهٔ دوم</text>' +
+      '<rect x="۶۵" y="۱۱۰" width="۳۱۰" height="۱۵۰" rx="۲۵" fill="rgba(۲۵۵,۲۵۵,۲۵۵,.92)" stroke="#f9a8d4" stroke-width="۴"/><text x="۲۲۰" y="۱۹۵" text-anchor="middle" font-size="۳۰" class="nz-svg-label" fill="#9d174d">جملهٔ اول</text>' +
+      '<rect x="۵۲۵" y="۱۱۰" width="۳۱۰" height="۱۵۰" rx="۲۵" fill="rgba(۲۵۵,۲۵۵,۲۵۵,.92)" stroke="#67e8f9" stroke-width="۴"/><text x="۶۸۰" y="۱۹۵" text-anchor="middle" font-size="۳۰" class="nz-svg-label" fill="#155e75">جملهٔ دوم</text>' +
       '<path class="nz-link-line" d="M375 185 C430 105 470 265 525 185" fill="none" stroke="#fbbf24" stroke-width="9" stroke-linecap="round"/>' +
-      '<circle cx="450" cy="185" r="58" fill="#fef3c7" stroke="#d99a22" stroke-width="4"/><text x="450" y="200" text-anchor="middle" font-size="34" class="nz-svg-label" fill="#9d174d">امّا</text>' +
-      '<text x="450" y="405" text-anchor="middle" font-size="32" class="nz-svg-label" fill="#fff">معنا را با نشانهٔ ربط وصل کن 🧵</text>' + end;
+      '<circle cx="۴۵۰" cy="۱۸۵" r="۵۸" fill="#fef3c7" stroke="#d99a22" stroke-width="۴"/><text x="۴۵۰" y="۲۰۰" text-anchor="middle" font-size="۳۴" class="nz-svg-label" fill="#9d174d">امّا</text>' +
+      '<text x="۴۵۰" y="۴۰۵" text-anchor="middle" font-size="۳۲" class="nz-svg-label" fill="#fff">معنا را با نشانهٔ ربط وصل کن 🧵</text>' + end;
     if (type === 'images') return open +
       '<path d="M0 390 Q180 250 350 385 T700 370 T900 390 V500 H0Z" fill="rgba(20,83,45,.55)"/>' +
       '<path class="nz-leaf" d="M180 80 Q250 105 220 175 Q150 150 180 80Z" fill="#f59e0b"/><path class="nz-leaf" d="M690 65 Q750 115 700 165 Q645 115 690 65Z" fill="#ef4444" style="animation-delay:1s"/>' +
       '<g fill="#fff"><circle class="nz-snow" cx="350" cy="80" r="9"/><circle class="nz-snow" cx="520" cy="40" r="7" style="animation-delay:1.2s"/><circle class="nz-snow" cx="780" cy="100" r="8" style="animation-delay:.6s"/></g>' +
-      '<text x="450" y="450" text-anchor="middle" font-size="34" class="nz-svg-label" fill="#fff">رنگ، نور و شکل را ببین 🍂</text>' + end;
+      '<text x="۴۵۰" y="۴۵۰" text-anchor="middle" font-size="۳۴" class="nz-svg-label" fill="#fff">رنگ، نور و شکل را ببین 🍂</text>' + end;
     if (type === 'sounds') return open +
       '<path d="M110 80 Q80 160 110 210 Q140 160 110 80Z" fill="#67e8f9"/><path d="M110 215 V390" stroke="#a5f3fc" stroke-width="18" stroke-linecap="round" opacity=".65"/>' +
       Array.from({length:18},function(_,i){return '<rect class="nz-wave-bar" x="' + (245 + i*25) + '" y="' + (250 - (i%4)*25) + '" width="12" height="' + (50 + (i%4)*50) + '" rx="6" fill="' + (i%2 ? '#c4b5fd' : '#67e8f9') + '"/>';}).join('') +
-      '<text x="450" y="440" text-anchor="middle" font-size="34" class="nz-svg-label" fill="#fff">آبشار 💧  برگ‌ها 🍂  زنبور 🐝</text>' + end;
+      '<text x="۴۵۰" y="۴۴۰" text-anchor="middle" font-size="۳۴" class="nz-svg-label" fill="#fff">آبشار 💧  برگ‌ها 🍂  زنبور 🐝</text>' + end;
     if (type === 'summary') return open +
       '<circle cx="450" cy="220" r="145" fill="rgba(254,243,199,.25)" stroke="#fbbf24" stroke-width="5" stroke-dasharray="8 12"/>' +
       '<path class="nz-star-pop" d="M450 85 L475 155 L550 160 L490 210 L510 285 L450 240 L390 285 L410 210 L350 160 L425 155Z" fill="#fbbf24" stroke="#fff7ed" stroke-width="5"/>' +
-      '<text x="450" y="405" text-anchor="middle" font-size="42" class="nz-svg-label" fill="#fff">تماشاخانه · یادگیریِ زنده ✦</text>' + end;
+      '<text x="۴۵۰" y="۴۰۵" text-anchor="middle" font-size="۴۲" class="nz-svg-label" fill="#fff">تماشاخانه · یادگیریِ زنده ✦</text>' + end;
     return open +
       '<g transform="translate(600 210) scale(.42)"><g class="nz-pen"><path d="M250 330 L570 90 Q610 65 630 105 L650 145 L390 385Z" fill="#fbbf24" stroke="#fff7ed" stroke-width="6"/><path d="M250 330 L390 385 L300 420Z" fill="#fb7185"/></g></g>' +
       ['ل','ط','ی','ف'].map(function(x,i){return '<g class="nz-letter-float" transform="translate(' + (160 + i*180) + ' ' + (120 + (i%2)*80) + ')"><circle r="42" fill="rgba(255,255,255,.9)"/><text x="0" y="15" text-anchor="middle" font-size="42" class="nz-svg-label" fill="#9d174d">' + x + '</text></g>';}).join('') +
-      '<text x="450" y="455" text-anchor="middle" font-size="32" class="nz-svg-label" fill="#fff">حروف را به کلمه و کلمه را به جمله تبدیل کن 🪶</text>' + end;
+      '<text x="۴۵۰" y="۴۵۵" text-anchor="middle" font-size="۳۲" class="nz-svg-label" fill="#fff">حروف را به کلمه و کلمه را به جمله تبدیل کن 🪶</text>' + end;
   }
 
   function paintFilmControls() {
@@ -397,7 +385,7 @@
   function renderCert() {
     var qz=state.quiz;if(!qz.completed){view.innerHTML=sectionHead('🏆 گواهی‌نامه','بعد از پایان آزمون، گواهی‌نامهٔ تماشاخانه ساخته می‌شود','در انتظار آزمون')+'<div class="nz-empty"><span class="nz-empty-emoji">🎓</span><h3>هنوز آزمون را تمام نکرده‌ای</h3><p>ده سؤال را پاسخ بده تا نام تو روی گواهی‌نامه قرار بگیرد.</p><button type="button" class="nz-primary" data-action="go-quiz">رفتن به آزمون</button></div>';return;}
     var name=getName(),score=qz.score||0;
-    view.innerHTML=sectionHead('🏆 گواهی‌نامهٔ تماشاخانه','یک یادگاری رنگی از جمله‌سازی و نگارش','آمادهٔ چاپ')+'<div class="nz-cert-intro"><label class="nz-name-field" for="certNameInput" style="display:inline-grid;text-align:right"><span>نام روی گواهی‌نامه</span><input id="certNameInput" type="text" maxlength="40" value="'+esc(name)+'" placeholder="نام دانش‌آموز"></label></div><div class="nz-cert-actions"><button type="button" class="nz-primary" data-action="print-cert">🖨 چاپ گواهی‌نامه</button><button type="button" class="nz-secondary" data-action="go-quiz">بازگشت به نتیجه</button></div><div class="nz-cert-host" id="certMount"></div><p class="nz-cert-preview-note">این گواهی بر پایهٔ پیشرفت همین دستگاه صادر شده و جنبهٔ تشویقی دارد؛ مدرک رسمی نیست.</p>';
+    view.innerHTML=sectionHead('🏆 گواهی‌نامهٔ تماشاخانه','یک یادگاری رنگی از جمله‌سازی و نگارش','آمادهٔ چاپ')+'<div class="nz-cert-intro"><label class="nz-name-field" for="certNameInput" style="display:inline-grid;text-align:right"><span>نام روی گواهی‌نامه</span><input id="certNameInput" type="text" maxlength="۴۰" value="'+esc(name)+'" placeholder="نام دانش‌آموز"></label></div><div class="nz-cert-actions"><button type="button" class="nz-primary" data-action="print-cert">🖨 چاپ گواهی‌نامه</button><button type="button" class="nz-secondary" data-action="go-quiz">بازگشت به نتیجه</button></div><div class="nz-cert-host" id="certMount"></div><p class="nz-cert-preview-note">این گواهی بر پایهٔ پیشرفت همین دستگاه صادر شده و جنبهٔ تشویقی دارد؛ مدرک رسمی نیست.</p>';
     var host=document.getElementById('certMount');if(!host)return;
     if(window.HakimCert&&typeof window.HakimCert.mount==='function'){
       try {window.HakimCert.mount(host,{world:'نگارش پنجم',course:'کارگاه تعاملی «تماشاخانه»',name:name||'دانش‌آموز مهمان',grade:D.grade,achievement:'شرکت در فیلم انیمیشنی، فعالیت‌های کتاب، سه بازی و آزمون پایانی تماشاخانه',stats:[{icon:'📖',value:'۴',label:'صفحهٔ کتاب'},{icon:'🎬',value:'۶',label:'بخش آموزشی'},{icon:'🎮',value:'۳',label:'بازی تعاملی'},{icon:'🏅',value:fa(score)+'/'+fa(D.quiz.length),label:'نتیجهٔ آزمون'}],skills:D.activities.map(function(a){return {title:a.title,sub:'پاسخ و دلیل دیده شد',done:!!(state.activitySeen[a.id]&&state.activitySeen[a.id].reason)};}),quote:'با واژه‌ها جمله بساز و با جزئیات، دنیای اطراف را بنویس.',accent:'#0f766e',accent2:'#d99a22',program:'نگارش پنجم · درس تماشاخانه'});return;}catch(_){}

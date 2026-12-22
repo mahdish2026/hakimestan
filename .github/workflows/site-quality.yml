@@ -57,6 +57,12 @@ jobs:
           run_test tests/shahr-ghesseha.cjs
           run_test tests/farsi-school.cjs
           run_test tests/negaresh5-lesson1.cjs
+          run_test tests/negaresh5-lesson2.cjs
+          run_test tests/negaresh5-lesson3.cjs
+          run_test tests/negaresh5-lesson4.cjs
+          run_test tests/negaresh5-lesson5.cjs
+          run_test tests/negaresh5-lessons6-17.cjs
+          run_test tests/negaresh5-chapter.cjs
           run_test tests/theme-readability.cjs
           run_test tests/farsi5-vocab-motion.cjs
           run_test tests/visit-tracker.cjs
@@ -150,6 +156,7 @@ jobs:
           node tests/oloom-secure-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/motaleat-film-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/oloom-game-review-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
+          node tests/negaresh5-lessons6-17-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/codes-panel-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/teacher-dashboard-security.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
   workspace-regression:

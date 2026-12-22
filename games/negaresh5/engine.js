@@ -4,7 +4,7 @@
             negaresh5/dNN/lesson.js ← OLOOM.lesson({ scenes:{s1:fn,...}, games:[{id,tab,title,intro,mount(root,G)}] })
             سپس OLOOM.start()
    فیلم درس: صحنهٔ ۱۲۸۰×۷۲۰ که هر قاب آن تابعی از (صحنه، زمان، زمان‌بندی جمله‌ها) است؛ سر هر پرسش صبر می‌کند.
-   پنل معلم: HakimCompanion.reportAnswer / reportStage (game_id = negaresh5-dNN) — گواهی: HakimCert
+   پنل معلم: HakimCompanion.reportAnswer / reportStage (game_id = negaresh5-dNN یا negaresh5-cNN) — گواهی: HakimCert
    پیشرفت: localStorage «hakim.negaresh5.film.v1» ← صفحهٔ مدرسهٔ فارسی (farsi.html) درصد هر درس را از همین‌جا می‌خواند.
    ═══════════════════════════════════════════════════════════════════════ */
 (function (G) {
@@ -201,17 +201,24 @@
   function loadAll() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function saveAll(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   var store = null, rec = null;
-  function progressScenes() { return D.scenes.filter(function (s) { return !s.bism && s.id !== 's0'; }); }
+  function progressScenes() { return (D.scenes || []).filter(function (s) { return !s.bism && s.id !== 's0'; }); }
   function pct() {
     return G.NegareshProgress.snapshot(rec, {
       sceneIds: progressScenes().map(function (s) { return s.id; }),
-      gameIds: (LS.games || []).map(function (g) { return g.id; }),
-      quizTotal: (D.quiz || []).length
+      gameIds: D.lessonOnly ? [] : (LS.games || []).map(function (g) { return g.id; }),
+      quizTotal: D.lessonOnly ? 0 : (D.quiz || []).length,
+      lessonOnly: !!D.lessonOnly, chapter: !!D.chapterEnd
     }).pct;
   }
   function persist() {
     rec.pct = pct(); rec.title = D.title; rec.t = Date.now();
-    store.lessons = store.lessons || {}; store.lessons[D.n] = rec; saveAll(store);
+    if (D.chapterEnd) {
+      store.chapters = store.chapters || {};
+      store.chapters[D.chapterId || D.nn] = rec;
+    } else {
+      store.lessons = store.lessons || {}; store.lessons[D.n] = rec;
+    }
+    saveAll(store);
   }
 
   /* ───────────── پنل معلم و حکیم ───────────── */
@@ -260,64 +267,94 @@
   function start(cfg) {
     cfg = cfg || {};
     if (!D || !LS) { console.error('OLOOM: data.js or lesson.js missing'); return; }
-    D.nn = (D.n < 10 ? '0' : '') + D.n; GAME_ID = cfg.gameId || ('negaresh5-d' + D.nn);
+    var chapter = !!D.chapterEnd;
+    D.nn = chapter ? (D.chapterId || D.nn || 'c01') : ((D.n < 10 ? '0' : '') + D.n);
+    GAME_ID = cfg.gameId || (chapter ? ('negaresh5-' + D.nn) : ('negaresh5-d' + D.nn));
     /* Keep the completed scroll-version progress, but use a separate store for
        the new film player so the historical version is not damaged. */
     var legacy = null;
     try { legacy = JSON.parse(localStorage.getItem('hakim.negaresh5.v1') || 'null'); } catch (e) {}
     store = loadAll(); store.lessons = store.lessons || {};
-    if (legacy && !store.lessons[D.n]) {
+    /* The historical scroll-player key belongs only to d01.  Never copy its
+       records into another lesson when a new film lesson is added. */
+    if (!chapter && D.n === 1 && legacy && !store.lessons[D.n]) {
       var migrated = G.NegareshProgress.legacyRecord(legacy, {
         gameIds: (LS.games || []).map(function (g) { return g.id; }),
         pairTotal: (D.pairGame || []).length,
-        connectorTotal: 7,
+        connectorTotal: (D.gameData && D.gameData.punctuation && D.gameData.punctuation.length) || 7,
         quizTotal: (D.quiz || []).length
       });
       migrated.name = legacy.name || '';
       if (migrated.quiz) migrated.quiz.name = migrated.name;
       store.lessons[D.n] = migrated; saveAll(store);
     }
-    rec = store.lessons[D.n] || {}; rec.seen = rec.seen || {}; rec.games = rec.games || {};
+    if (chapter) {
+      store.chapters = store.chapters || {};
+      rec = store.chapters[D.chapterId || D.nn] || {};
+      rec.seen = rec.seen || {}; rec.games = rec.games || {};
+      /* Film progress stays with its lesson, while the chapter station gets a
+         namespaced view of those same scenes.  Assessment results are not
+         silently merged from the old per-lesson quizzes. */
+      ((D.chapterInfo && D.chapterInfo.lessons) || []).forEach(function (lesson) {
+        var old = store.lessons[lesson.n];
+        if (!old || !old.seen) return;
+        Object.keys(old.seen).forEach(function (id) {
+          if (old.seen[id] && id !== 's0') rec.seen[lesson.id + ':' + id] = 1;
+        });
+      });
+    } else {
+      rec = store.lessons[D.n] || {}; rec.seen = rec.seen || {}; rec.games = rec.games || {};
+    }
     try { sfxOn = localStorage.getItem('hakim.negaresh5.film.sfx') !== '0'; } catch (e) {}
-    BOOK = !D.timeline;
+    BOOK = !D.timeline && !chapter;
     stIndex();
     buildShell();
-    if (BOOK) initBook(); else { initPlayer(); if (D.book) initBook(); }
-    initGames();
-    initSong();
-    initAnswers();
-    loadTeacherQs();
-    initQuiz();
+    if (chapter) initChapter();
+    else {
+      if (BOOK) initBook(); else { initPlayer(); if (D.book) initBook(); }
+      if (!D.lessonOnly) { initSong(); initAnswers(); }
+    }
+    /* Lesson pages deliberately have no game, quiz or certificate pane.  A
+       chapter page has all three, after both of its lesson films. */
+    if (!D.lessonOnly) { initGames(); loadTeacherQs(); initQuiz(); }
     initTop();
     if (STEPS) { stHash(); G.addEventListener('hashchange', stHash); }
-    try { HC() && HC().mount({ gameId: GAME_ID, name: kidName(), intro: BOOK ? 'سلام! من حکیمم. درس را صفحه به صفحه، مثل کتاب، بخوان و سر هر پرسش اول خودت فکر کن. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' : 'سلام! من حکیمم. اول فیلم درس را ببین؛ سر هر پرسش صبر می‌کنم تا فکر کنی. بعد بازی کن و در آخر آزمون پایانی را بده تا گواهی‌نامه‌ات ساخته شود.' }); } catch (e) {}
+    var intro = chapter ? 'سلام! من حکیمم. حالا بعد از فیلم‌های فصل، بازی‌های کوتاه، آزمون جامع و گواهی‌نامهٔ پایان فصل را انجام بده.' : (BOOK ? 'سلام! من حکیمم. درس را صفحه به صفحه، مثل کتاب، بخوان و سر هر پرسش اول خودت فکر کن.' : 'سلام! من حکیمم. اول فیلم درس و توضیح فعالیت‌ها را ببین؛ فعالیت‌های پایان فصل بعد از درس‌های فصل در صفحهٔ جداگانه است.');
+    try { HC() && HC().mount({ gameId: GAME_ID, name: kidName(), intro: intro }); } catch (e) {}
     persist();
   }
 
   var TABS = [], BOOK = false;
   function buildShell() {
-    var main = $('#main');
-    var games = LS.games || [];
-    TABS = [{ id: 'lesson', label: BOOK ? '📖 درس صفحه به صفحه' : '🎬 فیلم درس' }].concat(!BOOK && D.book ? [{ id: 'book', label: '📖 صفحه‌های کتاب' }] : []).concat(games.map(function (g) { return { id: 'g-' + g.id, label: g.tab, game: g }; }),
-      LS.song ? [{ id: 'song', label: '🎵 آهنگ درس' }] : [], [{ id: 'ans', label: '✍ پاسخ‌ها', hidden: true }, { id: 'quiz', label: '🏆 آزمون پایانی', cls: 'qt' }, { id: 'cert', label: '📜 گواهی‌نامه', hidden: true }]);
-    var tabs = '<nav class="ol-tabs" role="tablist" aria-label="بخش‌های درس">' + TABS.filter(function (t) { return !t.hidden; }).map(function (t, i) {
+    var main = $('#main'), chapter = !!D.chapterEnd, lessonOnly = !!D.lessonOnly;
+    var games = lessonOnly ? [] : (LS.games || []);
+    TABS = chapter ? [{ id: 'chapter', label: '🗺️ ' + (D.chapterInfo && D.chapterInfo.shortTitle || 'پایان فصل') }] : [{ id: 'lesson', label: BOOK ? '📖 درس صفحه به صفحه' : '🎬 فیلم درس' }];
+    if (!chapter && !BOOK && D.book) TABS.push({ id: 'book', label: '📖 صفحه‌های کتاب' });
+    TABS = TABS.concat(games.map(function (g) { return { id: 'g-' + g.id, label: g.tab, game: g }; }));
+    if (!chapter && !lessonOnly && LS.song) TABS.push({ id: 'song', label: '🎵 آهنگ درس' });
+    if (!chapter && !lessonOnly) TABS.push({ id: 'ans', label: '✍ پاسخ‌ها', hidden: true });
+    if (!lessonOnly) TABS = TABS.concat([{ id: 'quiz', label: chapter ? '🏆 آزمون جامع فصل' : '🏆 آزمون پایانی', cls: 'qt' }, { id: 'cert', label: chapter ? '📜 گواهی‌نامهٔ فصل' : '📜 گواهی‌نامه', hidden: true }]);
+    var tabs = '<nav class="ol-tabs" role="tablist" aria-label="بخش‌های ' + (chapter ? 'پایان فصل' : 'درس') + '">' + TABS.filter(function (t) { return !t.hidden; }).map(function (t, i) {
       return '<button type="button" role="tab" id="tab-' + t.id + '" aria-controls="p-' + t.id + '" aria-selected="' + (i === 0) + '" data-p="' + t.id + '"' + (t.cls ? ' class="' + t.cls + '"' : '') + '>' + FA(i + 1) + '. ' + t.label + (t.game ? ' <span class="st" aria-hidden="true"></span>' : '') + '</button>';
     }).join('') + '</nav>';
     var panes = TABS.map(function (t, i) { return '<section class="ol-pane' + (i === 0 ? ' on' : '') + '" id="p-' + t.id + '" role="tabpanel" aria-labelledby="tab-' + t.id + '"></section>'; }).join('');
     main.innerHTML = tabs + panes;
     document.body.classList.toggle('negaresh-film-open', TABS[0].id === 'lesson');
+    document.body.classList.toggle('negaresh-chapter-open', chapter);
     document.body.classList.toggle('negaresh-cert-open', TABS[0].id === 'cert');
     $$('.ol-tabs button').forEach(function (b) { b.onclick = function () { openTab(b.dataset.p); }; });
     paintTabStars();
   }
   function openTab(id) {
+    var pane = $('#p-' + id); if (!pane) return;
     document.body.classList.toggle('negaresh-film-open', id === 'lesson');
+    document.body.classList.toggle('negaresh-chapter-open', !!D.chapterEnd);
     document.body.classList.toggle('negaresh-cert-open', id === 'cert');
     $$('.ol-tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x.dataset.p === id)); });
     $$('.ol-pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + id); });
     stopClip();
     if (id !== 'lesson') lessonPause(); else if (!BOOK) fit();
-    if (id === 'cert') renderCert($('#p-cert'));
+    if (id === 'cert') renderCert(pane);
     var tb = $('#tab-' + id); if (tb && tb.scrollIntoView) try { tb.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
     G.scrollTo(0, 0);
   }
@@ -326,6 +363,21 @@
       var s = $('#tab-g-' + g.id + ' .st'), n = rec.games[g.id] || 0;
       if (s) s.textContent = n ? '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n) : '';
     });
+  }
+
+  /* The chapter station is intentionally separate from both lesson players.
+     Its home pane links back to the films, then leads to the short games,
+     the chapter quiz and the chapter certificate. */
+  function initChapter() {
+    var p = $('#p-chapter'); if (!p) return;
+    var info = D.chapterInfo || {}, lessons = info.lessons || [], games = LS.games || [];
+    var cards = lessons.map(function (lesson) {
+      var count = (D.scenes || []).filter(function (scene) { return scene.id.indexOf(lesson.id + ':') === 0 && rec.seen[scene.id]; }).length;
+      return '<a class="ol-card" href="' + esc(lesson.href) + '" style="display:block;color:inherit;text-decoration:none"><div class="ol-h">🎬 درس ' + FA(lesson.n) + ': ' + esc(lesson.title) + '</div><p class="ol-p">' + esc(lesson.pages) + ' · ' + FA(count) + ' از ' + FA(lesson.sceneTotal || 0) + ' بخش فیلم دیده شده</p><span class="ol-btn ghost">بازگشت به فیلم درس ←</span></a>';
+    }).join('');
+    p.innerHTML = '<div class="ol-card ol-qin"><div class="ic" aria-hidden="true">🏆</div><div class="ol-h">' + esc(info.title || D.title) + '</div><p class="ol-p">' + esc(info.subtitle || D.summary) + '</p><div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:16px 0">' + cards + '</div><div class="ol-row" style="justify-content:center">' + (games.length ? '<button type="button" class="ol-btn yel big" id="olChapterGames">🧩 شروع بازی‌های کوتاه ←</button>' : '') + '<button type="button" class="ol-btn ghost" id="olChapterQuiz">🏆 آزمون جامع فصل</button></div></div>';
+    var gb = $('#olChapterGames'); if (gb) gb.onclick = function () { if (games.length) openTab('g-' + games[0].id); };
+    var qb = $('#olChapterQuiz'); if (qb) qb.onclick = function () { openTab('quiz'); };
   }
 
   /* ═════════════════════════ فیلم درس ═════════════════════════ */
@@ -354,7 +406,7 @@
       '<span class="ol-time" id="olTime"></span></div>' +
       '<div class="ol-wait" id="olWait" role="status"><span>⏸ وقت فکر کردن! <b id="olWaitQ"></b> جوابت را بگو، بعد ادامه بده.</span><button type="button" class="ol-btn green" id="olGo">ادامه ←</button></div>' +
       '<div class="ol-sw" style="margin-top:8px"><button type="button" id="olStop" aria-pressed="true">⏸ سر هر پرسش صبر کن</button><button type="button" id="olSubBtn" aria-pressed="true">💬 زیرنویس</button><button type="button" id="olRate" aria-pressed="false"></button><button type="button" id="olFull" aria-pressed="false">⛶ تمام‌صفحه (برای ضبط فیلم)</button></div>' +
-      '<div class="ol-banner" style="margin:12px 0 0"><span>📽 فیلم درس را قبلاً دیده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b> و گواهی‌نامه‌ات را بگیر.</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>' +
+      (D.lessonOnly && D.chapterHref ? '<div class="ol-banner" style="margin:12px 0 0"><span>📽 فیلم و توضیح فعالیت‌های این درس را دیدی؟ حالا بعد از فیلم‌های فصل به <b>ایستگاه پایان فصل</b> برو.</span><a class="ol-btn yel" href="' + esc(D.chapterHref) + '">رفتن به ایستگاه فصل ←</a></div>' : D.lessonOnly ? '<div class="ol-banner" style="margin:12px 0 0"><span>📽 فیلم درس را دیدی؟ به قفسهٔ فیلم‌های نگارش برگرد و درس بعدی را انتخاب کن.</span><a class="ol-btn yel" href="../farsi.html#negareshFilmShelfTitle">بازگشت به فیلم‌ها ←</a></div>' : '<div class="ol-banner" style="margin:12px 0 0"><span>📽 فیلم درس را قبلاً دیده‌ای؟ مستقیم برو سراغ <b>آزمون پایانی</b> و گواهی‌نامه‌ات را بگیر.</span><button type="button" class="ol-btn yel" data-go="quiz">برو به آزمون ←</button></div>') +
       labBanner() + '<div class="ol-scenes" id="olScenes"></div>';
     TL = D.timeline; NSC = D.scenes.length;
     var t0 = 0; TL.scenes.forEach(function (s) { s.start = t0; t0 += s.dur; });
@@ -476,6 +528,12 @@
   function syncA(force) {
     var a = aud(), s = sc(), at = t - TL.lead;
     if (playing && at >= 0 && at < s.adur) {
+      /* Never seek past the end of a short clip.  The film clock can finish
+         the remaining tail while the narration has already ended. */
+      if (isFinite(a.duration) && a.duration > 0 && at >= a.duration - .05) {
+        if (!a.paused) { try { a.pause(); } catch (e) {} }
+        return;
+      }
       if (a.error) { if (!force && Date.now() - voErrAt < 6000) return; voErrAt = Date.now(); try { a.load(); } catch (e) {} }
       if (a.paused || force) { try { a.currentTime = at; a.playbackRate = RATE; } catch (e) {} playA(a); }
     }
@@ -513,15 +571,29 @@
     var dt = Math.min(.1, (now - last) / 1000); last = now;
     if (playing) {
       var s = sc(), a = aud(), at = t - TL.lead, inA = at >= 0 && at < s.adur;
-      if (inA && !a.paused && !a.error) {
+      var audioDone = a.ended || (a.paused && isFinite(a.duration) && a.duration > 0 && a.currentTime >= a.duration - .06);
+      if (inA && audioDone) {
+        /* A clip can be shorter than its timeline entry (or end while a seek
+           is pending).  Continue the film rather than seeking to the same
+           end of the audio forever. */
+        t += dt * RATE; voWait = 0;
+      }
+      else if (inA && !a.paused && !a.error) {
         if (a.readyState >= 3 && !a.seeking) {
           if (voFree) { voFree = false; if (Math.abs(a.currentTime - at) > .4) try { a.currentTime = at; } catch (e) {} }
+          else if (at > .75 && a.currentTime < .25) {
+            /* Seeking before the MP3 metadata is ready can leave currentTime
+               at zero.  Keep the film/subtitles moving instead of jumping
+               back to the beginning; the next sync retries the seek. */
+            voFree = true;
+            t += dt * RATE;
+          }
           else t = TL.lead + a.currentTime;
           voWait = 0;
         } else if ((voWait += dt) > VO_PATIENCE) { voFree = true; t += dt * RATE; }   /* صدا نرسیده: فیلم نایستد */
       } else t += dt * RATE;
       if ((posT += dt) > 5) { posT = 0; savePos(); }
-      if ((a.paused || a.error) && t - TL.lead >= 0 && t - TL.lead < s.adur - .05) syncA();
+      if ((a.paused || a.error) && !audioDone && t - TL.lead >= 0 && t - TL.lead < s.adur - .05) syncA();
       setNote(!playing ? '' : inA && a.error ? '🔇 صدا هنوز نرسیده؛ با زیرنویس ادامه می‌دهیم…' : inA && !a.paused && voWait > .6 ? '⏳ صدا در راه است…' : '');
       if (stopAtQ) s.pauses.forEach(function (p, k) {
         if (!doneP[k] && t >= p.s + .6) { doneP[k] = 1; t = p.s + .6; lessonPause(); waitFor = p; $('#olWaitQ').textContent = p.q; $('#olWait').classList.add('on'); }
@@ -670,8 +742,8 @@
             var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 760 528'); sv.setAttribute('aria-hidden', 'true'); L.appendChild(sv);
             if (v.cap) K.el('div', 'ly-cap', L, esc(v.cap));
             upd = LS.anims && LS.anims[v.anim] ? LS.anims[v.anim](sv, K) : null;
-          } else if (v.img) L.innerHTML = '<div class="ph"><img src="' + K.A(v.img) + '" alt=""><i class="shine"></i></div>' + (v.cap ? '<div class="ly-cap">' + esc(v.cap) + '</div>' : '');
-          else if (v.imgs) { L.classList.add('g' + Math.min(4, v.imgs.length)); L.innerHTML = v.imgs.map(function (f, i) { return '<figure><img src="' + K.A(f) + '" alt="">' + ((v.caps || [])[i] ? '<figcaption>' + esc(v.caps[i]) + '</figcaption>' : '') + '</figure>'; }).join(''); }
+          } else if (v.img) L.innerHTML = '<div class="ph"><img src="' + K.A(v.img) + '" alt="' + esc(v.cap || 'تصویر درس') + '"><i class="shine"></i></div>' + (v.cap ? '<div class="ly-cap">' + esc(v.cap) + '</div>' : '');
+          else if (v.imgs) { L.classList.add('g' + Math.min(4, v.imgs.length)); L.innerHTML = v.imgs.map(function (f, i) { return '<figure><img src="' + K.A(f) + '" alt="' + esc((v.caps || [])[i] || 'تصویر درس') + '">' + ((v.caps || [])[i] ? '<figcaption>' + esc(v.caps[i]) + '</figcaption>' : '') + '</figure>'; }).join(''); }
           else if (v.big) {
             L.classList.add('big', 'tone-' + (v.tone || 'blue'));
             L.innerHTML = (v.em ? '<div class="em">' + esc(v.em) + '</div>' : '') + '<div class="bt">' + String(v.big).split(' ').map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' ') + '</div>' + (v.sub ? '<div class="bs">' + esc(v.sub) + '</div>' : '');
@@ -1426,8 +1498,8 @@
   var qbox, order = [], qi = 0, qres = [], qStarted = 0, lastResult = null, QL = [];
 
   /* ── سؤال‌های آموزگار از پنل معلم (tpGetQuestions، game_id = negaresh5-dNN) ──
-     آموزگار در پنل معلم ← «سؤال‌ها» برای هر درس سؤال چندگزینه‌ای یا درست/نادرست می‌گذارد؛
-     همین‌جا گرفته می‌شود و با برچسب «سؤال آموزگار» به آزمون پایانی اضافه می‌شود (حداکثر ۱۰ سؤال).
+     آموزگار در پنل معلم ← «سؤال‌ها» برای هر درس یا ایستگاه فصل سؤال چندگزینه‌ای یا درست/نادرست می‌گذارد؛
+     همین‌جا گرفته می‌شود و با برچسب «سؤال آموزگار» به آزمون پایانی یا آزمون جامع فصل اضافه می‌شود (حداکثر ۱۰ سؤال).
      نسخهٔ آخر روی دستگاه می‌ماند تا بدون اینترنت هم همان سؤال‌ها بیاید. */
   var TQ = [], TQ_MAX = 10;
   var TQ_API = 'https://script.google.com/macros/s/AKfycbztmPYCnyvlIpAlwC68yp6mLbUHbGKy6TA0875h_RK3CIN9h1lG5Uk_vrG28P1LbYgE/exec';
@@ -1491,8 +1563,8 @@
   }
   function qIntro() {
     var n = kidName(), best = rec.quiz;
-    qbox.innerHTML = '<div class="ol-qin"><div class="ic" aria-hidden="true">🏆</div><div class="ol-h">آزمون پایانی درس ' + FA(D.n) + ': ' + esc(D.title) + '</div>' +
-      '<p class="ol-p">' + FA(D.quiz.length + TQ.length) + ' سؤال از همهٔ صفحه‌های درس' + (TQ.length ? ' (همراه ' + FA(TQ.length) + ' سؤال از آموزگارت)' : '') + '. اگر جوابی اشتباه بود، دوباره امتحان کن؛ امّا فقط جواب‌های بار اول امتیاز دارند. در پایان، گواهی‌نامه‌ات ساخته می‌شود و نتیجه روی همین دستگاه ذخیره می‌ماند.</p>' +
+    qbox.innerHTML = '<div class="ol-qin"><div class="ic" aria-hidden="true">🏆</div><div class="ol-h">' + (D.chapterEnd ? 'آزمون جامع پایان فصل ' + FA(D.chapterInfo && D.chapterInfo.number || D.chapterNumber || '') + ': ' + esc(D.chapterInfo && D.chapterInfo.name || D.title) : 'آزمون پایانی درس ' + FA(D.n) + ': ' + esc(D.title)) + '</div>' +
+      '<p class="ol-p">' + FA(D.quiz.length + TQ.length) + (D.chapterEnd ? ' سؤال از درس‌های فصل' : ' سؤال از همهٔ صفحه‌های درس') + (TQ.length ? ' (همراه ' + FA(TQ.length) + ' سؤال از آموزگارت)' : '') + '. اگر جوابی اشتباه بود، دوباره امتحان کن؛ امّا فقط جواب‌های بار اول امتیاز دارند. در پایان، گواهی‌نامه‌ات ساخته می‌شود و نتیجه روی همین دستگاه ذخیره می‌ماند.</p>' +
       (n ? '<div class="ol-name">👤 ' + esc(n) + ' <button type="button" class="ol-btn ghost" id="olEditName" style="min-height:34px;padding:4px 10px;font-size:13px">تغییر نام</button></div>' : '<p class="ol-msg no" style="font-size:15px">پیش از شروع، نام و نام خانوادگی‌ات را ثبت کن.</p>') +
       (D.secure ? secBar() + '<p class="ol-count">🔐 جواب‌ها روی سرور امن بررسی می‌شود؛ برای آزمون، کد شخصی و اینترنت لازم است.</p>' : '') +
       (best ? '<p class="ol-count">بهترین نتیجهٔ تو تا حالا: ' + FA(best.best) + ' از ' + FA(best.tot) + '</p>' : '') +
@@ -1556,8 +1628,8 @@
     if (n >= (prev.best || 0)) rec.quiz.res = qres.slice();
     persist();
     lastResult = { n: n, tot: tot };
-    reportStage({ stage: 'آزمون پایانی: ' + D.title, stageId: 'quiz', solved: n, total: tot, stars: stars, durationSec: (Date.now() - qStarted) / 1000, startedAt: qStarted });
-    var msg = n === tot ? 'عالی! همه را با تلاش اول درست جواب دادی.' : n >= tot * .7 ? 'خیلی خوب بود! یک بار دیگر بخش‌هایی را که اشتباه کردی در ' + (BOOK ? 'درس بخوان.' : 'فیلم ببین.') : 'خوب تلاش کردی! ' + (BOOK ? 'صفحه‌های درس' : 'فیلم درس') + ' را دوباره ببین و باز امتحان کن.';
+    reportStage({ stage: (D.chapterEnd ? 'آزمون جامع فصل: ' : 'آزمون پایانی: ') + D.title, stageId: 'quiz', solved: n, total: tot, stars: stars, durationSec: (Date.now() - qStarted) / 1000, startedAt: qStarted });
+    var msg = n === tot ? 'عالی! همه را با تلاش اول درست جواب دادی.' : n >= tot * .7 ? 'خیلی خوب بود! یک بار دیگر بخش‌هایی را که اشتباه کردی در ' + (D.chapterEnd ? 'فیلم‌های فصل ببین.' : (BOOK ? 'درس بخوان.' : 'فیلم ببین.')) : 'خوب تلاش کردی! ' + (D.chapterEnd ? 'فیلم‌های فصل' : (BOOK ? 'صفحه‌های درس' : 'فیلم درس')) + ' را دوباره ببین و باز امتحان کن.';
     qbox.innerHTML = '<div class="ol-end"><div class="big">' + FA(n) + ' از ' + FA(tot) + '</div><div style="font-size:34px;color:#e3a008" aria-label="' + FA(stars) + ' ستاره">' + '★★★'.slice(0, stars) + '<span style="color:#d6dbe6">' + '★★★'.slice(0, 3 - stars) + '</span></div>' +
       '<p class="ol-p" style="font-size:18px;font-weight:800;color:var(--ink)">' + msg + '</p><p class="ol-count">نتیجه روی همین دستگاه ذخیره شد. گواهی‌نامه‌ات این پایین است؛ می‌توانی آن را چاپ کنی یا PDF بگیری.</p>' +
       '<div class="ol-row no-print" style="justify-content:center"><button type="button" class="ol-btn green" id="olPrint">🖨️ چاپ / ذخیرهٔ PDF گواهی‌نامه</button><button type="button" class="ol-btn ghost" id="olQAgain">دوباره امتحان کن</button></div></div>' +
@@ -1570,15 +1642,58 @@
   }
   function HakimEndSongStop() { try { G.HakimEndSong && G.HakimEndSong.stop(); } catch (e) {} }
   function printCert() { if (G.HakimCert) G.HakimCert.print(); else G.print(); }
+  /* دانلود گواهی به‌صورت تصویر PNG: گواهی را در SVG/foreignObject می‌کشیم و روی canvas می‌ریزیم. */
+  var lastSheet = null;
+  function downloadCert(el) {
+    if (!el) return printCert();
+    var w = el.offsetWidth || 900, h = el.offsetHeight || 1200, scale = 2, css = '';
+    Array.prototype.forEach.call(document.styleSheets, function (ss) {
+      try { Array.prototype.forEach.call(ss.cssRules, function (r) { css += r.cssText + '\n'; }); } catch (e) {}
+    });
+    var xml = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" dir="rtl"><style>' + css.replace(/[<>]/g, '') + '</style>' + new XMLSerializer().serializeToString(el) + '</div></foreignObject></svg>';
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas'); c.width = w * scale; c.height = h * scale;
+      var ctx = c.getContext('2d'); ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.scale(scale, scale); ctx.drawImage(img, 0, 0, w, h);
+      c.toBlob(function (blob) {
+        if (!blob) return printCert();
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+        a.download = 'gavahi-negaresh5-' + D.nn + '.png'; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      }, 'image/png');
+    };
+    img.onerror = function () { printCert(); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+  }
+  /* جشن کوتاه در لحظهٔ دریافت گواهی: چند تکه‌کاغذ رنگی که می‌افتند و محو می‌شوند. */
+  function celebrate(host) {
+    if (!host || host.getAttribute('data-celebrated')) return;
+    host.setAttribute('data-celebrated', '1');
+    if (!document.getElementById('olConfettiCss')) {
+      var st = document.createElement('style'); st.id = 'olConfettiCss';
+      st.textContent = '@keyframes olFall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(340px) rotate(540deg);opacity:0}}.ol-confetti{position:absolute;top:0;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:olFall 1.8s ease-in forwards;z-index:5}@media (prefers-reduced-motion:reduce){.ol-confetti{display:none}}';
+      document.head.appendChild(st);
+    }
+    var colors = ['#ffd166', '#ef8354', '#6ec6b8', '#8e7dbe', '#f4a261', '#0d5546'];
+    for (var i = 0; i < 36; i++) {
+      var p = document.createElement('span'); p.className = 'ol-confetti';
+      p.style.left = (Math.random() * 100).toFixed(1) + '%'; p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * 0.6).toFixed(2) + 's';
+      host.appendChild(p);
+      setTimeout(function (el) { return function () { el.remove(); }; }(p), 2800);
+    }
+  }
 
   /* ═════════════════════════ گواهی‌نامه ═════════════════════════ */
   function renderCert(host, inline) {
-    var q = rec.quiz;
+    var q = rec.quiz, chapter = !!D.chapterEnd, info = D.chapterInfo || {};
     if (!inline) {
-      host.innerHTML = q ? '<div class="ol-row no-print" style="justify-content:space-between;margin-bottom:12px"><button type="button" class="ol-btn ghost" id="olCertBack">🎬 بازگشت به درس</button><button type="button" class="ol-btn green" id="olCertPrint">🖨️ چاپ استاندارد A4 / ذخیرهٔ PDF</button></div><div id="olCertMount"></div>'
-        : '<div class="ol-card ol-qin"><div class="ic" aria-hidden="true">📜</div><div class="ol-h">گواهی‌نامه هنوز آماده نیست</div><p class="ol-p">اول آزمون پایانی این درس را بده؛ بعد گواهی‌نامه‌ات این‌جا ساخته می‌شود.</p><p class="ol-count">نمونهٔ چاپی موجود با نام <b>علی احمدی</b>: <a href="negaresh5/d01/cert-final.pdf" target="_blank" rel="noopener">دیدن گواهی‌نامهٔ نمونه</a></p><button type="button" class="ol-btn yel" id="olCertQuiz">برو به آزمون ←</button></div>';
+      var sample = chapter ? '' : '<p class="ol-count">نمونهٔ چاپی موجود با نام <b>علی احمدی</b>: <a href="negaresh5/d' + D.nn + '/cert-final.pdf" target="_blank" rel="noopener">دیدن گواهی‌نامهٔ نمونه</a></p>';
+      host.innerHTML = q ? '<div class="ol-row no-print" style="justify-content:space-between;margin-bottom:12px"><button type="button" class="ol-btn ghost" id="olCertBack">' + (chapter ? '🗺️ بازگشت به ایستگاه فصل' : '🎬 بازگشت به درس') + '</button><button type="button" class="ol-btn green" id="olCertPrint">🖨️ چاپ استاندارد A4 / ذخیرهٔ PDF</button><button type="button" class="ol-btn yel" id="olCertDl">⬇️ دانلود تصویر گواهی (PNG)</button></div><div id="olCertMount"></div>'
+        : '<div class="ol-card ol-qin"><div class="ic" aria-hidden="true">📜</div><div class="ol-h">گواهی‌نامه هنوز آماده نیست</div><p class="ol-p">' + (chapter ? 'اول آزمون جامع پایان فصل را بده؛ بعد گواهی‌نامهٔ فصل این‌جا ساخته می‌شود.' : 'اول آزمون پایانی این درس را بده؛ بعد گواهی‌نامه‌ات این‌جا ساخته می‌شود.') + '</p>' + sample + '<button type="button" class="ol-btn yel" id="olCertQuiz">برو به آزمون ←</button></div>';
       if (!q) { $('#olCertQuiz').onclick = function () { openTab('quiz'); }; return; }
-      $('#olCertBack').onclick = function () { openTab('lesson'); };
+      $('#olCertBack').onclick = function () { openTab(chapter ? 'chapter' : 'lesson'); };
       $('#olCertPrint').onclick = printCert;
       host = $('#olCertMount');
     }
@@ -1587,30 +1702,40 @@
     var gDone = gs.filter(function (g) { return rec.games[g.id]; }).length, gStars = gs.reduce(function (a, g) { return a + (rec.games[g.id] || 0); }, 0);
     var full = q.best === q.tot;
     var name = kidName() || q.name || '';
+    var skills;
+    if (chapter) {
+      skills = ((info.lessons || []).map(function (lesson) {
+        var count = lessonScenes.filter(function (scene) { return scene.id.indexOf(lesson.id + ':') === 0 && rec.seen[scene.id]; }).length;
+        return { title: 'درس ' + FA(lesson.n) + ': ' + lesson.title, sub: FA(count) + ' از ' + FA(lesson.sceneTotal || 0) + ' بخش فیلم', done: count >= (lesson.sceneTotal || 0) };
+      })).concat(gs.map(function (g) { return { title: g.title, sub: rec.games[g.id] ? FA(rec.games[g.id]) + ' ستاره' : 'هنوز بازی نشده', done: !!rec.games[g.id] }; }));
+    } else {
+      skills = lessonScenes.map(function (s) { return { title: s.name, sub: 'صفحهٔ ' + s.page + ' کتاب', done: !!rec.seen[s.id] }; })
+        .concat(gs.map(function (g) { return { title: g.title, sub: rec.games[g.id] ? FA(rec.games[g.id]) + ' ستاره' : 'هنوز بازی نشده', done: !!rec.games[g.id] }; }));
+    }
     var TZ = null;
     var sheet = G.HakimCert.mount(host, {
       world: 'مدرسهٔ نگارش', program: 'مدرسهٔ نگارش پنجم — حکیمستان',
-      subtitle: 'نگارش پنجم · درس ' + FA(D.n) + ': ' + D.title,
+      subtitle: chapter ? 'نگارش پنجم · پایان فصل ' + FA(info.number || D.chapterNumber || '') + ': ' + (info.name || D.title) : 'نگارش پنجم · درس ' + FA(D.n) + ': ' + D.title,
       name: name, grade: 'پنجم دبستان',
       number: 'HK-NZ' + FA(D.nn) + '-' + FA(q.best) + FA(q.tot),
-      course: 'برنامهٔ تعاملی «درس ' + FA(D.n) + ': ' + D.title + '» — نگارش پنجم، صفحه‌های ' + D.pages + ' کتاب',
-      achievement: (full ? 'به همهٔ ' + FA(q.tot) + ' سؤال آزمون پایانی با تلاش اول پاسخ درست داده' : 'در آزمون پایانی به ' + FA(q.best) + ' سؤال از ' + FA(q.tot) + ' سؤال با تلاش اول پاسخ درست داده') + ' و ' + D.summary + ' را آموخته',
+      course: chapter ? 'برنامهٔ تعاملی «پایان فصل ' + FA(info.number || D.chapterNumber || '') + ': ' + (info.name || D.title) + '» — نگارش پنجم، صفحه‌های ' + D.pages + ' کتاب' : 'برنامهٔ تعاملی «درس ' + FA(D.n) + ': ' + D.title + '» — نگارش پنجم، صفحه‌های ' + D.pages + ' کتاب',
+      achievement: (full ? 'به همهٔ ' + FA(q.tot) + ' سؤال ' + (chapter ? 'آزمون جامع فصل' : 'آزمون پایانی') + ' با تلاش اول پاسخ درست داده' : 'در ' + (chapter ? 'آزمون جامع فصل' : 'آزمون پایانی') + ' به ' + FA(q.best) + ' سؤال از ' + FA(q.tot) + ' سؤال با تلاش اول پاسخ درست داده') + ' و ' + (chapter ? (info.certQuote || D.summary) : D.summary) + ' را آموخته',
       stats: [
-        { icon: '🏆', value: FA(q.best) + ' / ' + FA(q.tot), label: 'آزمون پایانی' },
-        { icon: BOOK ? '📖' : '🎬', value: FA(seen) + ' / ' + FA(lessonScenes.length), label: BOOK ? 'صفحهٔ درس' : 'بخش فیلم درس' },
+        { icon: '🏆', value: FA(q.best) + ' / ' + FA(q.tot), label: chapter ? 'آزمون جامع فصل' : 'آزمون پایانی' },
+        { icon: BOOK ? '📖' : '🎬', value: FA(seen) + ' / ' + FA(lessonScenes.length), label: chapter ? 'بخش‌های فیلم فصل' : (BOOK ? 'صفحهٔ درس' : 'بخش فیلم درس') },
         { icon: '🎮', value: FA(gDone) + ' / ' + FA(gs.length), label: 'بازی و تمرین' },
         { icon: '⭐', value: FA(gStars) + ' / ' + FA(gs.length * 3), label: 'ستارهٔ بازی‌ها' }
       ],
-      skillsTitle: 'کارنامهٔ بخش‌های درس',
-      skills: lessonScenes.map(function (s) { return { title: s.name, sub: 'صفحهٔ ' + s.page + ' کتاب', done: !!rec.seen[s.id] }; })
-        .concat(gs.map(function (g) { return { title: g.title, sub: rec.games[g.id] ? FA(rec.games[g.id]) + ' ستاره' : 'هنوز بازی نشده', done: !!rec.games[g.id] }; })),
-      quote: full ? 'مثل یک نویسنده فکر کن: بپرس، پیش‌بینی کن، آزمایش کن و نتیجه بگیر. آفرین!' : 'هر بار که دوباره امتحان کنی، نویسنده‌تر می‌شوی!',
-      seal: { label: 'مدرسهٔ نگارش', sub: full ? 'مهر نویسندهٔ کوچک' : 'مهر پیشرفت' },
+      skillsTitle: chapter ? 'کارنامهٔ فصل' : 'کارنامهٔ بخش‌های درس', skills: skills,
+      quote: chapter ? (info.certQuote || 'فصل را با دقت آموختی؛ آفرین!') : (full ? 'مثل یک نویسنده فکر کن: بپرس، پیش‌بینی کن، آزمایش کن و نتیجه بگیر. آفرین!' : 'هر بار که دوباره امتحان کنی، نویسنده‌تر می‌شوی!'),
+      seal: { label: chapter ? 'پایان فصل' : 'مدرسهٔ نگارش', sub: full ? 'مهر نویسندهٔ کوچک' : 'مهر پیشرفت' },
       accent: '#0d5546', accent2: '#c08a2c',
       /* تذهیب ویژهٔ علوم (negaresh5/tazhib.js): نوار زمرّدی با زنجیرهٔ مولکولی، شمسه‌های اتم/جوانه/ذرّه‌بین/ارلن و مهر حکیمستان */
       theme: TZ ? 'oloom' : '', artHtml: TZ ? TZ.sheet() : '',
       sealHtml: TZ ? TZ.seal(full) + TZ.stamp('', '۱۴۰۵–۱۴۰۶') : ''
     });
+    lastSheet = sheet; if (sheet) { celebrate(sheet); }
+    var dl = $('#olCertDl'); if (dl) dl.onclick = function () { downloadCert(lastSheet); };
     if (!TZ || !sheet) return;
     /* سخن حکیم با چهرهٔ خودش، مثل «لوح جامع حکیمِ جوان» */
     var qt = sheet.querySelector('.hk-a4-quote');

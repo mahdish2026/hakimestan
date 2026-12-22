@@ -81,6 +81,28 @@
     { id: 'farsi5-hamava', title: 'هم‌آواستان (هم‌آواها و درست‌نویسی)', cat: 'فارسی و نگارش', icon: '🖋️', href: 'games/farsi5-hamava.html', keys: ['hakim.hamava.v1'] },
     { id: 'negaresh5-dastan', title: 'داستان‌سرا (کارگاه نویسندگی نگارش)', cat: 'فارسی و نگارش', icon: '✍️', href: 'games/negaresh5-dastan.html', keys: ['hakim.dastan.v1'] },
     { id: 'negaresh5-d01', title: 'فیلم تعاملی نگارش پنجم: تماشاخانه (صفحه‌های ۸ تا ۱۱)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d01.html', keys: ['hakim.negaresh5.film.v1'], lesson: 1, short: 'فیلم نگارش ۱: تماشاخانه' },
+    { id: 'negaresh5-d02', title: 'فیلم تعاملی نگارش پنجم: فضلِ خدا (صفحه‌های ۱۲ تا ۱۶)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d02.html', keys: ['hakim.negaresh5.film.v1'], lesson: 2, short: 'فیلم نگارش ۲: فضلِ خدا' },
+    { id: 'negaresh5-d03', title: 'فیلم تعاملی نگارش پنجم: رازی و ساخت بیمارستان (صفحه‌های ۱۸ تا ۲۲)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d03.html', keys: ['hakim.negaresh5.film.v1'], lesson: 3, short: 'فیلم نگارش ۳: رازی و ساخت بیمارستان' },
+    { id: 'negaresh5-d04', title: 'فیلم تعاملی نگارش پنجم: بازرگان و پسران (صفحه‌های ۲۳ تا ۲۶)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d04.html', keys: ['hakim.negaresh5.film.v1'], lesson: 4, short: 'فیلم نگارش ۴: بازرگان و پسران' },
+    { id: 'negaresh5-d05', title: 'فیلم تعاملی نگارش پنجم: چنار و کدوبُن (صفحه‌های ۲۷ تا ۳۰)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d05.html', keys: ['hakim.negaresh5.film.v1'], lesson: 5, short: 'فیلم نگارش ۵: چنار و کدوبُن' },
+    { id: 'negaresh5-d06', title: 'فیلم تعاملی نگارش پنجم: سرود ملّی (صفحه‌های ۳۴ تا ۳۷)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d06.html', keys: ['hakim.negaresh5.film.v1'], lesson: 6, short: 'فیلم نگارش 6: سرود ملّی' },
+    { id: 'negaresh5-d07', title: 'فیلم تعاملی نگارش پنجم: درس آزاد: فرهنگ بومی ۱ (صفحه‌های ۳۸ و ۳۹)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d07.html', keys: ['hakim.negaresh5.film.v1'], lesson: 7, short: 'فیلم نگارش 7: درس آزاد: فرهنگ بومی ۱' },
+    { id: 'negaresh5-d08', title: 'فیلم تعاملی نگارش پنجم: دفاع از میهن (صفحه‌های ۴۰ تا ۴۶)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d08.html', keys: ['hakim.negaresh5.film.v1'], lesson: 8, short: 'فیلم نگارش 8: دفاع از میهن' },
+    { id: 'negaresh5-d09', title: 'فیلم تعاملی نگارش پنجم: نام‌آوران دیروز، امروز، فردا (صفحه‌های ۴۸ تا ۵۲)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d09.html', keys: ['hakim.negaresh5.film.v1'], lesson: 9, short: 'فیلم نگارش 9: نام‌آوران دیروز، امروز، فردا' },
+    { id: 'negaresh5-d10', title: 'فیلم تعاملی نگارش پنجم: نامِ نیکو (صفحه‌های ۵۳ تا ۵۶)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d10.html', keys: ['hakim.negaresh5.film.v1'], lesson: 10, short: 'فیلم نگارش 10: نامِ نیکو' },
+    { id: 'negaresh5-d11', title: 'فیلم تعاملی نگارش پنجم: نقشِ خردمندان (صفحه‌های ۵۷ تا ۶۱)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d11.html', keys: ['hakim.negaresh5.film.v1'], lesson: 11, short: 'فیلم نگارش 11: نقشِ خردمندان' },
+    { id: 'negaresh5-d12', title: 'فیلم تعاملی نگارش پنجم: درس آزاد: فرهنگ بومی ۲ (صفحه‌های ۶۲ تا ۶۶)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d12.html', keys: ['hakim.negaresh5.film.v1'], lesson: 12, short: 'فیلم نگارش 12: درس آزاد: فرهنگ بومی ۲' },
+    { id: 'negaresh5-d13', title: 'فیلم تعاملی نگارش پنجم: روزی که باران می‌بارید (صفحه‌های ۶۸ تا ۷۲)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d13.html', keys: ['hakim.negaresh5.film.v1'], lesson: 13, short: 'فیلم نگارش 13: روزی که باران می‌بارید' },
+    { id: 'negaresh5-d14', title: 'فیلم تعاملی نگارش پنجم: شجاعت (صفحه‌های ۷۳ تا ۷۶)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d14.html', keys: ['hakim.negaresh5.film.v1'], lesson: 14, short: 'فیلم نگارش 14: شجاعت' },
+    { id: 'negaresh5-d15', title: 'فیلم تعاملی نگارش پنجم: کاجِستان (صفحه‌های ۷۷ تا ۸۲)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d15.html', keys: ['hakim.negaresh5.film.v1'], lesson: 15, short: 'فیلم نگارش 15: کاجِستان' },
+    { id: 'negaresh5-d16', title: 'فیلم تعاملی نگارش پنجم: وقتی بوعلی کودک بود (صفحه‌های ۸۴ تا ۸۸)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d16.html', keys: ['hakim.negaresh5.film.v1'], lesson: 16, short: 'فیلم نگارش 16: وقتی بوعلی کودک بود' },
+    { id: 'negaresh5-d17', title: 'فیلم تعاملی نگارش پنجم: کار و تلاش (صفحه‌های ۸۹ تا ۹۶)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/negaresh5-d17.html', keys: ['hakim.negaresh5.film.v1'], lesson: 17, short: 'فیلم نگارش 17: کار و تلاش' },
+    { id: 'negaresh5-c01', title: 'ایستگاه پایان فصل ۱ نگارش: آفرینش (صفحه‌های ۸ تا ۱۶)', cat: 'فارسی و نگارش', icon: '🏆', href: 'games/negaresh5-c01.html', keys: ['hakim.negaresh5.film.v1'], chapter: 'c01', short: 'پایان فصل نگارش ۱' },
+    { id: 'negaresh5-c02', title: 'ایستگاه پایان فصل ۲ نگارش: دانایی و هوشیاری (صفحه‌های ۱۸ تا ۳۰)', cat: 'فارسی و نگارش', icon: '🏆', href: 'games/negaresh5-c02.html', keys: ['hakim.negaresh5.film.v1'], chapter: 'c02', short: 'پایان فصل نگارش 2' },
+    { id: 'negaresh5-c03', title: 'ایستگاه پایان فصل ۳ نگارش: ایرانِ من (صفحه‌های ۳۴ تا ۴۶)', cat: 'فارسی و نگارش', icon: '🏆', href: 'games/negaresh5-c03.html', keys: ['hakim.negaresh5.film.v1'], chapter: 'c03', short: 'پایان فصل نگارش 3' },
+    { id: 'negaresh5-c04', title: 'ایستگاه پایان فصل ۴ نگارش: نام‌آوران (صفحه‌های ۴۸ تا ۶۶)', cat: 'فارسی و نگارش', icon: '🏆', href: 'games/negaresh5-c04.html', keys: ['hakim.negaresh5.film.v1'], chapter: 'c04', short: 'پایان فصل نگارش 4' },
+    { id: 'negaresh5-c05', title: 'ایستگاه پایان فصل ۵ نگارش: راهِ زندگی (صفحه‌های ۶۸ تا ۸۲)', cat: 'فارسی و نگارش', icon: '🏆', href: 'games/negaresh5-c05.html', keys: ['hakim.negaresh5.film.v1'], chapter: 'c05', short: 'پایان فصل نگارش 5' },
+    { id: 'negaresh5-c06', title: 'ایستگاه پایان فصل ۶ نگارش: علم و عمل (صفحه‌های ۸۴ تا ۹۶)', cat: 'فارسی و نگارش', icon: '🏆', href: 'games/negaresh5-c06.html', keys: ['hakim.negaresh5.film.v1'], chapter: 'c06', short: 'پایان فصل نگارش 6' },
     { id: 'farsi-film-d01', title: 'فیلم حل تمرین فارسی: تماشاخانه (صفحه‌های ۸ تا ۱۷)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/farsi-film-d01.html', keys: ['hakim.farsifilm.v1'], film: 'd01' },
     { id: 'farsi-film-d02', title: 'فیلم حل تمرین فارسی: فضل خدا (صفحه‌های ۱۸ تا ۲۴)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/farsi-film-d02.html', keys: ['hakim.farsifilm.v1'], film: 'd02' },
     { id: 'farsi-film-d03', title: 'فیلم حل تمرین فارسی: رازی و ساخت بیمارستان (صفحه‌های ۲۶ تا ۳۳)', cat: 'فارسی و نگارش', icon: '🎬', href: 'games/farsi-film-d03.html', keys: ['hakim.farsifilm.v1'], film: 'd03' },
@@ -159,6 +181,10 @@
   function touched(g) {
     var s = store(); if (!s) return false;
     try {
+      if (g.chapter) {
+        var co = JSON.parse(s.getItem(g.keys[0]) || 'null'), cr = co && co.chapters && co.chapters[g.chapter];
+        return !!(cr && (cr.pct > 0 || (cr.seen && Object.keys(cr.seen).length) || cr.quiz));
+      }
       if (g.lesson) { /* درس‌های مدرسه و فیلم‌های درسی با lesson: n؛ هر درس جداگانه در lessons[n] */
         var o = JSON.parse(s.getItem(g.keys[0]) || 'null'), r = o && o.lessons && o.lessons[g.lesson];
         return !!(r && (r.pct > 0 || (r.seen && Object.keys(r.seen).length) || r.quiz));

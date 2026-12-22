@@ -7,7 +7,7 @@
 @font-face { font-family: olNotoNastaliq; src: url(../../assets/fonts/noto-nastaliq-urdu-700.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Vazirmatn; src: url(../../assets/fonts/vazirmatn-100-900.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 :root {
-  --b: #2b59c3; --b2: #3b6fd8; --bl: #eaf0fd; --g: #1f9d55; --gl: #e8f7ee; --r: #d9534f; --y: #e3a008; --yl: #fff8e1;
+  --b: #2b59c3; --b2: #3b6fd8; --bl: #eaf0fd; --g: #1b7f47; --gl: #e8f7ee; --r: #c2423e; --y: #e3a008; --yl: #fff8e1;
   --ink: #1f2a44; --mut: #55658a; --bg: #f3f7ff; --surface: #fff; --line: #dbe5f8; --shadow: 0 6px 22px rgba(30, 60, 120, .09);
   /* متغیرهای مشترک دنیاها (حباب حکیم در hakim-core.js از این‌ها رنگ می‌گیرد) */
   --surface-soft: #f2f6ff; --line2: #cfdcf5; --primary: var(--b); --hw-d1: #13285a; --hw-d2: #2a4a8f;
@@ -42,7 +42,7 @@ dialog::backdrop { background: rgba(15, 25, 50, .45); }
 .ol-tabs button[aria-selected=true] { background: var(--b); border-color: var(--b); color: #fff; }
 .ol-tabs button.qt { background: #ffd34d; border-color: #f4c84a; color: #5a3d00; }
 .ol-tabs button.qt[aria-selected=true] { background: var(--surface); color: #9a6c00; box-shadow: inset 0 0 0 2px #ffd34d; }
-.ol-tabs .st { font-size: .78rem; letter-spacing: -1px; color: #e3a008; }
+.ol-tabs .st { font-size: .78rem; letter-spacing: -1px; color: #8a5a00; }
 .ol-tabs button[aria-selected=true] .st { color: #ffe08a; }
 .ol-pane { display: none; }
 .ol-pane.on { display: block; }
@@ -421,7 +421,7 @@ dialog::backdrop { background: rgba(15, 25, 50, .45); }
 /* ======================= پوسته‌ها: روشن (پیش‌فرض) · کاغذی · شب =======================
    html[data-theme] را engine.js از انتخاب کاربر (hakim.oloom5.theme) می‌گذارد؛ صحنهٔ فیلم و تصویرها مثل یک «پرده» روشن می‌مانند. */
 html[data-theme="paper"] {
-  --b: #8a4f12; --b2: #b0661a; --bl: #f3e6cc; --g: #2f7d3a; --gl: #e6f2dc; --r: #b8402f; --y: #c98a0b; --yl: #fbefd0;
+  --b: #8a4f12; --b2: #9a5a15; --bl: #f3e6cc; --g: #2f7d3a; --gl: #e6f2dc; --r: #b8402f; --y: #c98a0b; --yl: #fbefd0;
   --ink: #3a2c1a; --mut: #6f5d43; --bg: #f4ecdc; --surface: #fffaf0; --surface-soft: #f8efdc; --line: #e4d4b4; --line2: #dcc8a2;
   --top-bg: rgba(255, 250, 240, .96); --shadow: 0 6px 22px rgba(90, 60, 20, .1); --primary: var(--b);
 }
@@ -636,3 +636,9 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 @media print { .ol-review .rv-act { display: none; } }
 .ol-review .rv-list li.rv-g { counter-increment: none; background: none; border: 0; padding: 6px 4px 0; font-weight: 900; color: var(--b); }
 .ol-review .rv-list li.rv-g::before { content: none; }
+
+/* Phase 7 — mobile legibility: primary Negaresh text is at least 16px on small screens. */
+@media (max-width: 720px) {
+  .ol-count, .ol-p, .ol-msg, .ol-opt, .ol-chip, .ol-q, .ol-blank, .ol-btext,
+  .nz-game-message, .nz-game p, .nz-game-complete p, .nz-found-pair { font-size: 16px; }
+}

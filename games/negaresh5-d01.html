@@ -7,7 +7,7 @@
 <!-- hakim-csp:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta name="description" content="درس ۱ نگارش پنجم «تماشاخانه» — فیلم آموزشی ۱۶:۹ با صدای حکیم، توضیح، پاسخ نمونه و دلیل هر فعالیت، سه بازی، آزمون و گواهی‌نامه.">
+<meta name="description" content="درس ۱ نگارش پنجم «تماشاخانه» — فیلم آموزشی ۱۶:۹ با صدای حکیم، توضیح، پاسخ نمونه و دلیل هر فعالیت؛ بازی‌ها، آزمون و گواهی‌نامه در ایستگاه پایان فصل.">
 <meta name="hakim-name-gate" content="on">
 <title>درس ۱: تماشاخانه | نگارش پنجم حکیمستان</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="حکیمستان">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="درس ۱: تماشاخانه | نگارش پنجم حکیمستان">
-<meta property="og:description" content="درس ۱ نگارش پنجم «تماشاخانه» — فیلم آموزشی ۱۶:۹ با صدای حکیم، توضیح، پاسخ نمونه و دلیل هر فعالیت، سه بازی، آزمون و گواهی‌نامه.">
+<meta property="og:description" content="درس ۱ نگارش پنجم «تماشاخانه» — فیلم آموزشی ۱۶:۹ با صدای حکیم، توضیح، پاسخ نمونه و دلیل هر فعالیت؛ بازی‌ها، آزمون و گواهی‌نامه در ایستگاه پایان فصل.">
 <meta property="og:url" content="https://hakimistan.ir/games/negaresh5-d01.html">
 <meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,15 +25,15 @@
 <meta property="og:image:alt" content="نمایی از حکیمستان — دیار حکیم، سرزمین یادگیری">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="درس ۱: تماشاخانه | نگارش پنجم حکیمستان">
-<meta name="twitter:description" content="درس ۱ نگارش پنجم «تماشاخانه» — فیلم آموزشی ۱۶:۹ با صدای حکیم، توضیح، پاسخ نمونه و دلیل هر فعالیت، سه بازی، آزمون و گواهی‌نامه.">
+<meta name="twitter:description" content="درس ۱ نگارش پنجم «تماشاخانه» — فیلم آموزشی ۱۶:۹ با صدای حکیم، توضیح، پاسخ نمونه و دلیل هر فعالیت؛ بازی‌ها، آزمون و گواهی‌نامه در ایستگاه پایان فصل.">
 <meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <!-- hakim-meta:end -->
 <link rel="stylesheet" href="../css/a11y.css">
 <link rel="stylesheet" href="../css/fonts.css">
-<link rel="stylesheet" href="../css/hakim-cert.css">
 <link rel="stylesheet" href="../css/hakim-worlds.css">
 <link rel="stylesheet" href="negaresh5/engine.css">
 <link rel="stylesheet" href="negaresh5/d01/film.css">
+<link rel="stylesheet" href="negaresh5/visuals.css">
 </head>
 <body data-world="negaresh5" data-lesson="01">
 <a class="skip-link" href="#main">پرش به محتوای درس</a>
@@ -50,7 +50,7 @@
     <nav class="top-nav" aria-label="ناوبری درس">
       <a class="top-link" href="../farsi.html#negareshFilmShelfTitle">← فیلم‌های نگارش</a>
       <a class="top-link top-lobby" href="../index.html" title="بازگشت به لابی حکیمستان">🏠 لابی</a>
-      <button type="button" id="certNavBtn">🏆 گواهی‌نامه</button>
+      <a class="top-link" href="negaresh5-c01.html">🏆 پایان فصل ۱</a>
       <button type="button" id="soundBtn" aria-pressed="true">🔊 صدای بازی: روشن</button>
       <button type="button" id="helpBtn" aria-label="راهنمای درس">؟ راهنما</button>
     </nav>
@@ -61,24 +61,23 @@
 </main>
 <footer class="site-footer">
   <span>طراحی و توسعه: مهدی شریفیان · پاسخ‌های باز، نمونه‌اند و کلید قطعی کتاب نیستند.</span>
-  <a href="negaresh5/d01/cert-final.pdf" target="_blank" rel="noopener">نمونهٔ گواهی‌نامه با نام علی احمدی</a>
+  <a href="negaresh5-c01.html">بازی‌ها، آزمون و گواهی‌نامهٔ پایان فصل</a>
 </footer>
 <dialog id="helpDialog" aria-labelledby="helpDialogTitle">
   <div class="dlg-head"><h2 id="helpDialogTitle">راهنمای تماشاخانه</h2><button type="button" id="closeHelpBtn" aria-label="بستن راهنما">✕</button></div>
   <p><b>🎬 فیلم ۱۶:۹:</b> حکیم درس را به‌ترتیب توضیح می‌دهد، پاسخ نمونه را می‌گوید و دلیل آن را روشن می‌کند. متن هر بخش داخل همان قاب جلو می‌رود؛ برای اسکرول کردن پاسخ‌ها لازم نیست.</p>
   <p><b>⏸ مکث:</b> سر هر پرسش می‌توانی فکر کنی و بعد «ادامه» را بزنی، یا گزینهٔ «سر هر پرسش صبر کن» را خاموش کنی. با فهرست بخش‌ها هر قسمت را دوباره ببینی.</p>
-  <p><b>🎮 سه بازی:</b> واژه‌ساز حروف، جفت‌های مخالف و پل نشانه‌های ربط. پاسخ‌های باز نمونه‌اند و گزینه‌های هم‌معنای نشانه‌های ربط صفحهٔ ۹ پذیرفته می‌شوند.</p>
-  <p><b>🏆 آزمون و گواهی‌نامه:</b> ده سؤال با پاسخ و دلیل؛ بعد از آزمون می‌توانی گواهی‌نامه را چاپ کنی یا PDF بگیری. نام نمونهٔ موجود «علی احمدی» است.</p>
+  <p><b>🗺️ پایان فصل:</b> فیلم و توضیح فعالیت‌های این درس را در قاب ببین. بازی‌های کوتاه، آزمون جامع و گواهی‌نامهٔ فصل بعد از درس ۲ در <a href="negaresh5-c01.html">ایستگاه پایان فصل ۱</a> قرار دارند.</p>
 </dialog>
 <script src="../hakim-core.js"></script>
 <script src="../js/hakim-companion.js"></script>
 <script src="../js/hakim-logo.js"></script>
-<script src="../js/hakim-cert.js"></script>
 <script src="../js/hakim-worlds.js"></script>
 <script src="negaresh5/progress.js"></script>
 <script src="negaresh5/engine.js"></script>
 <script src="negaresh5/d01/data.js"></script>
 <script src="negaresh5/d01/film-data.js"></script>
+<script src="negaresh5/visuals.js"></script>
 <script src="negaresh5/d01/film-lesson.js"></script>
 <script>
 (function () {
@@ -96,7 +95,7 @@
     OLOOM.start({ gameId: 'negaresh5-d01' });
   }
   /* Same site-wide student identity as the lobby and other games.  Do not
-     start a local film, quiz, or report before that identity exists. */
+     start a local film or report before that identity exists. */
   if (window.HakimStudent && typeof HakimStudent.require === 'function') HakimStudent.require(startLesson);
   else startLesson();
 })();

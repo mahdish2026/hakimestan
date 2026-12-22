@@ -19,34 +19,29 @@ context.window.OLOOM = { data(data) { this.captured = data; } };
 vm.runInContext(read('games/negaresh5/d01/film-data.js'), context, { filename: 'film-data.js' });
 const film = context.window.OLOOM.captured;
 assert.ok(film, 'film-data.js must publish the player data');
-assert.equal(film.scenes.length, 21);
-assert.equal(film.timeline.scenes.length, 21);
+assert.equal(film.scenes.length, 27);
+assert.equal(film.timeline.scenes.length, 27);
 assert.equal(source.activities.length, 6);
 assert.equal(source.quiz.length, 10);
-assert.equal(film.audioAvailable.length, 20);
+assert.equal(film.audioAvailable.length, 26);
+assert.equal(film.lessonOnly, true, 'lesson pages contain only the film and educational narration');
+assert.equal(film.chapterHref, 'negaresh5-c01.html');
 
 vm.runInContext(read('games/negaresh5/progress.js'), context, { filename: 'progress.js' });
 const progress = context.window.NegareshProgress;
 assert.ok(progress, 'the shared progress model must be available to the player and shelf');
 const progressSceneIds = film.scenes.filter(s => !s.bism && s.id !== 's0').map(s => s.id);
 const progressGameIds = ['letters', 'pairs', 'connectors'];
-const progressOptions = { sceneIds: progressSceneIds, gameIds: progressGameIds, quizTotal: 10 };
-const partial = progress.snapshot({
-  seen: { s0: 1, intro: 1, 'a1-concept': 1 },
-  games: { letters: 3 }, quiz: { best: 5, tot: 10 }
-}, progressOptions);
-assert.equal(partial.filmSeen, 2, 'the Basmala/opening look is not a narrated lesson');
-assert.equal(partial.pct, 29, 'film, games and quiz must use the same 40/30/30 weighting');
-assert.equal(progress.label(partial), 'پیشرفت درس: ۲۹٪ · فیلم: ۲ از ۲۰ بخش');
-const savedQuizTotal = progress.snapshot({ quiz: { best: 6, tot: 12 } }, progressOptions);
-assert.equal(savedQuizTotal.quizTotal, 12, 'a saved teacher-augmented quiz total must not be replaced by the base quiz size');
-assert.equal(savedQuizTotal.pct, 15, 'the saved quiz total must drive the same percentage in both views');
-const complete = progress.snapshot({
-  seen: Object.fromEntries(progressSceneIds.map(id => [id, 1])),
-  games: { letters: 3, pairs: 3, connectors: 3 }, quiz: { best: 10, tot: 10 }
-}, progressOptions);
-assert.equal(complete.pct, 100);
-assert.equal(progress.label(complete), 'درس کامل شد · ۱۰۰٪');
+const legacyOptions = { sceneIds: progressSceneIds, gameIds: progressGameIds, quizTotal: 10 };
+const filmOnlyOptions = { sceneIds: progressSceneIds, gameIds: [], quizTotal: 0, lessonOnly: true };
+const filmOnlyPartial = progress.snapshot({ seen: { s0: 1, intro: 1, 'a1-concept': 1 }, games: { letters: 3 }, quiz: { best: 10, tot: 10 } }, filmOnlyOptions);
+assert.equal(filmOnlyPartial.filmSeen, 2, 'the Basmala/opening look is not a narrated lesson');
+assert.equal(filmOnlyPartial.pct, 8, 'film-only lessons must not use games or quiz percentages');
+assert.equal(filmOnlyPartial.quizTotal, 0);
+assert.equal(progress.label(filmOnlyPartial), 'پیشرفت فیلم: ۸٪ · ۲ از ۲۶ بخش');
+const filmOnlyComplete = progress.snapshot({ seen: Object.fromEntries(progressSceneIds.map(id => [id, 1])) }, filmOnlyOptions);
+assert.equal(filmOnlyComplete.pct, 100);
+assert.equal(progress.label(filmOnlyComplete), 'فیلم درس کامل شد · ۱۰۰٪');
 const legacy = progress.legacyRecord({
   seen: { s0: 1, intro: 1 },
   games: { letters: ['word'], pairs: [0, 1, 2, 3, 4, 5], connectorSelections: { 0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1 } },
@@ -56,7 +51,7 @@ assert.equal(legacy.games.letters, 3);
 assert.equal(legacy.games.pairs, 3);
 assert.equal(legacy.games.connectors, 3);
 assert.equal(legacy.quiz.best, 8);
-assert.equal(progress.snapshot(legacy, progressOptions).pct, 56, 'legacy progress must use the same combined calculation');
+assert.equal(progress.snapshot(legacy, legacyOptions).pct, 56, 'legacy progress must use the same combined calculation');
 
 const normalize = text => String(text).replace(/\s+/g, ' ').trim();
 const lettersActivity = source.activities.find(a => a.id === 'a2');
@@ -120,10 +115,12 @@ for (const rel of [
   ...film.audioAvailable.map(file => `games/negaresh5/d01/a/${file}`),
   ...[...images].map(image => `games/negaresh5/d01/img/${image}`)
 ]) assert.ok(sw.includes(`'./${rel}',`), `sw.js must precache ${rel}`);
-assert.match(sw, /hakim-v1\.5\.425/);
+assert.match(sw, /hakim-v1\.5\.449/);
 assert.match(sw, /negaresh5\\\/d01\\\/a/);
 const sitemap = read('sitemap.xml');
 assert.equal((sitemap.match(/https:\/\/hakimistan\.ir\/games\/negaresh5-d01\.html/g) || []).length, 1);
+assert.equal((sitemap.match(/https:\/\/hakimistan\.ir\/games\/negaresh5-d02\.html/g) || []).length, 1);
+assert.equal((sitemap.match(/https:\/\/hakimistan\.ir\/games\/negaresh5-c01\.html/g) || []).length, 1);
 for (const rel of ['js/hakim-family.js', 'masir-yadgiri.html']) {
   assert.ok(read(rel).includes("id: 'negaresh5-d01'"), `${rel} must include the passport item`);
   assert.ok(read(rel).includes('hakim.negaresh5.film.v1'), `${rel} must use the lesson progress key`);
@@ -134,6 +131,8 @@ assert.ok(read('farsi.html').includes('<script src="games/negaresh5/progress.js"
 assert.ok(read('games/negaresh5-d01.html').includes('<script src="negaresh5/progress.js"></script>\n<script src="negaresh5/engine.js"></script>'), 'the player must load progress before the engine');
 assert.ok(read('farsi.html').includes('window.NegareshProgress.snapshot'), 'the shelf must use the shared snapshot rather than a film-only percentage');
 const playerSource = read('games/negaresh5/d01/film-lesson.js');
-for (const game of ['letters', 'pairs', 'connectors']) assert.ok(playerSource.includes(`id: '${game}'`), `missing ${game} game`);
-assert.ok(playerSource.includes('a.pronunciationNote'), 'the interactive letter game must explain the pronunciation-only example');
-console.log('PASS: Negaresh lesson 1 source, 21 scenes, 20 clips, nine-cue a6 synchronization, offline assets and public registration');
+assert.ok(playerSource.includes('OLOOM.lesson({ scenes: SC, games: [] })'), 'the lesson adapter no longer registers games');
+assert.ok(playerSource.includes(' chapter-end activities live separately'), 'the chapter station is documented in the adapter');
+assert.ok(!playerSource.includes("id: 'letters'") && !playerSource.includes("id: 'pairs'") && !playerSource.includes("id: 'connectors'"), 'per-lesson game registrations must be removed');
+assert.ok(read('games/negaresh5-c01.html').includes('negaresh5/ch1/activities.js'), 'the chapter station loads the relocated games');
+console.log('PASS: Negaresh lesson 1 source, 27 scenes, 26 clips, nine-cue a6 synchronization, offline assets and public registration');

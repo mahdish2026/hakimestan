@@ -238,6 +238,77 @@ html[data-theme="night"] .stage .mf-resource { color: #d9f5f2; background: linea
 .stage .mf-d09-storyboard .mf-d09-era-one, .stage .mf-d09-storyboard .mf-d09-era-two, .stage .mf-d09-storyboard .mf-d09-era-three { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .stage .mf-d09-storyboard .mf-d09-voice-wave { fill: none; stroke-dasharray: 4 6; }
 /* D10: از تماشای جزئیات تا کارگاه، طراحیِ آهو، شاهدخوانی، واژه‌آموزی و اجرای نمایش. */
+/* The new s04 illustration has its own drawing-light overlay; the existing
+   narration route remains on top and continues to follow the audio timeline. */
+.stage .mf-d10-sketch-overlay { opacity: .76; mix-blend-mode: screen; }
+.stage .mf-d10-sketch-line { fill: none; stroke: #fff0b0; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 180; stroke-dashoffset: 0; opacity: .38; filter: drop-shadow(0 0 4px rgba(255, 226, 143, .8)); animation: mfD10SketchDraw 3.8s ease-in-out infinite both; }
+.stage .mf-d10-sketch-line.sketch-two { stroke: #b9f0d6; animation-delay: -1.15s; }
+.stage .mf-d10-sketch-line.sketch-three { stroke: #ffd09a; animation-delay: -2.3s; }
+.stage .mf-d10-sketch-spark { fill: #fff4bd; stroke: #9c7337; stroke-width: 1; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px rgba(255, 226, 143, .95)); animation: mfD10SketchSpark 2.4s ease-in-out infinite alternate both; }
+.stage .mf-d10-sketch-spark.spark-two { animation-delay: -1.2s; }
+@keyframes mfD10SketchDraw { 0% { stroke-dashoffset: 180; opacity: 0; } 20% { opacity: .88; } 70%, 100% { stroke-dashoffset: 0; opacity: .38; } }
+@keyframes mfD10SketchSpark { from { transform: scale(.65); opacity: .25; } to { transform: scale(1.45); opacity: 1; } }
+/* D11 s04: a safe basin landing with expanding sound ripples. */
+.stage .mf-d11-basin-overlay { opacity: .82; }
+.stage .mf-d11-basin-token { transform-box: fill-box; transform-origin: center; animation: mfD11BasinDrop 3.4s ease-in both; }
+.stage .mf-d11-ripple { fill: none; stroke: #ffe19a; stroke-width: 2.5; opacity: .35; transform-box: fill-box; transform-origin: center; animation: mfD11Ripple 2.8s ease-out infinite; }
+.stage .mf-d11-ripple.ripple-two { animation-delay: -.9s; }
+.stage .mf-d11-ripple.ripple-three { animation-delay: -1.8s; }
+.stage .mf-d11-sound-wave { fill: none; stroke: #b9f0d6; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 5 7; animation: mfMotionTrackDrift 4s linear infinite; }
+@keyframes mfD11BasinDrop { 0% { transform: translateY(-28px); opacity: 0; } 15% { opacity: 1; } 72%, 100% { transform: translateY(66px); opacity: .35; } }
+@keyframes mfD11Ripple { from { transform: scale(.45); opacity: .85; } to { transform: scale(1.35); opacity: 0; } }
+/* D12 s05: a floating feather and a warm nest glow around the new Simorgh art. */
+.stage .mf-d12-simorgh-overlay { opacity: .82; }
+.stage .mf-d12-nest-glow { fill: #ffe6a0; opacity: .18; animation: mfD12NestGlow 3s ease-in-out infinite alternate both; }
+.stage .mf-d12-feather { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px rgba(255, 226, 143, .9)); animation: mfD12FeatherFloat 3.6s ease-in-out infinite alternate both; }
+.stage .mf-d12-feather-trail { fill: none; stroke: #fff0b0; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 4 8; opacity: .65; animation: mfMotionTrackDrift 5s linear infinite; }
+@keyframes mfD12FeatherFloat { from { transform: translateY(8px) rotate(-12deg); opacity: .35; } to { transform: translateY(-12px) rotate(12deg); opacity: 1; } }
+@keyframes mfD12NestGlow { from { opacity: .1; transform: scale(.94); } to { opacity: .32; transform: scale(1.06); } }
+/* D13 s03: the visitor's message travels while the empty frame glows. */
+.stage .mf-d13-message-overlay { opacity: .82; }
+.stage .mf-d13-empty-glow { fill: #ffe6a0; opacity: .18; transform-box: fill-box; transform-origin: center; animation: mfD13EmptyGlow 3s ease-in-out infinite alternate both; }
+.stage .mf-d13-message { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px rgba(255, 226, 143, .9)); animation: mfD13MessageFloat 3.4s ease-in-out infinite alternate both; }
+.stage .mf-d13-message-trail { fill: none; stroke: #fff0b0; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 4 8; opacity: .65; animation: mfMotionTrackDrift 5s linear infinite; }
+.stage .mf-d13-message-spark { opacity: .8; animation: mfD13MessageSpark 2.6s ease-in-out infinite alternate both; }
+@keyframes mfD13MessageFloat { from { transform: translateY(7px) rotate(-8deg); opacity: .45; } to { transform: translateY(-9px) rotate(8deg); opacity: 1; } }
+@keyframes mfD13EmptyGlow { from { opacity: .1; transform: scale(.94); } to { opacity: .34; transform: scale(1.08); } }
+@keyframes mfD13MessageSpark { from { opacity: .25; } to { opacity: 1; } }
+/* D14 s05: lamplight reveals the familiar coat instead of a frightening shadow. */
+.stage .mf-d14-light-overlay { opacity: .82; }
+.stage .mf-d14-lamp-glow { fill: #ffe6a0; opacity: .18; transform-box: fill-box; transform-origin: center; animation: mfD14LampGlow 3s ease-in-out infinite alternate both; }
+.stage .mf-d14-light-ray { fill: none; stroke: #fff0b0; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 4 8; opacity: .55; animation: mfMotionTrackDrift 5s linear infinite; }
+.stage .mf-d14-shadow-coat { fill: #26354a; stroke: #fff0b0; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: mfD14ShadowReveal 4s ease-in-out infinite alternate both; }
+.stage .mf-d14-light-spark { fill: #fff4bd; filter: drop-shadow(0 0 7px rgba(255, 226, 143, .95)); animation: mfD14LightSpark 2.4s ease-in-out infinite alternate both; }
+@keyframes mfD14LampGlow { from { opacity: .1; transform: scale(.92); } to { opacity: .34; transform: scale(1.08); } }
+@keyframes mfD14ShadowReveal { from { opacity: .72; transform: translateX(8px) scale(.94); } to { opacity: .22; transform: translateX(0) scale(1); } }
+@keyframes mfD14LightSpark { from { opacity: .35; transform: scale(.75); } to { opacity: 1; transform: scale(1.25); } }
+/* D15 s04: rainfall feeds the roots of two pine friends. */
+.stage .mf-d15-rain-overlay { opacity: .82; }
+.stage .mf-d15-root-glow { fill: #ffe6a0; opacity: .18; transform-box: fill-box; transform-origin: center; animation: mfD15RootGlow 3s ease-in-out infinite alternate both; }
+.stage .mf-d15-roots { fill: none; stroke: #d8b36a; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 80; animation: mfD15RootGrow 4s ease-in-out infinite alternate both; }
+.stage .mf-d15-rain-drop { fill: #b9e5f2; stroke: #5b9eb5; stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: mfD15RainFall 2.8s ease-in infinite; }
+.stage .mf-d15-rain-drop.drop-two { animation-delay: -.9s; }
+.stage .mf-d15-rain-drop.drop-three { animation-delay: -1.8s; }
+@keyframes mfD15RainFall { 0% { transform: translateY(-16px); opacity: 0; } 20% { opacity: .85; } 100% { transform: translateY(72px); opacity: 0; } }
+@keyframes mfD15RootGrow { from { stroke-dashoffset: 80; opacity: .35; } to { stroke-dashoffset: 0; opacity: .9; } }
+@keyframes mfD15RootGlow { from { opacity: .1; transform: scale(.94); } to { opacity: .34; transform: scale(1.08); } }
+/* D16 s04: a page turns and an idea spark grows beside Hossein's book. */
+.stage .mf-d16-study-overlay { opacity: .82; }
+.stage .mf-d16-idea-glow { fill: #ffe6a0; opacity: .18; transform-box: fill-box; transform-origin: center; animation: mfD16IdeaGlow 3s ease-in-out infinite alternate both; }
+.stage .mf-d16-book-page { transform-box: fill-box; transform-origin: left center; filter: drop-shadow(0 0 5px rgba(255, 226, 143, .75)); animation: mfD16PageTurn 3.6s ease-in-out infinite alternate both; }
+.stage .mf-d16-idea-spark { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 7px rgba(255, 226, 143, .95)); animation: mfD16IdeaSpark 2.4s ease-in-out infinite alternate both; }
+@keyframes mfD16PageTurn { from { transform: rotate(-4deg) scaleX(.92); opacity: .55; } to { transform: rotate(4deg) scaleX(1); opacity: 1; } }
+@keyframes mfD16IdeaGlow { from { opacity: .1; transform: scale(.94); } to { opacity: .34; transform: scale(1.08); } }
+@keyframes mfD16IdeaSpark { from { opacity: .35; transform: scale(.75) rotate(-8deg); } to { opacity: 1; transform: scale(1.2) rotate(8deg); } }
+/* D17 s08: coins return along a hopeful path as honesty brightens the encounter. */
+.stage .mf-d17-honesty-overlay { opacity: .82; }
+.stage .mf-d17-honesty-glow { fill: #ffe6a0; opacity: .18; transform-box: fill-box; transform-origin: center; animation: mfD17HonestyGlow 3s ease-in-out infinite alternate both; }
+.stage .mf-d17-honesty-track { fill: none; stroke: #fff0b0; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 4 8; opacity: .65; animation: mfMotionTrackDrift 5s linear infinite; }
+.stage .mf-d17-coin { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px rgba(255, 226, 143, .9)); animation: mfD17CoinReturn 3.4s ease-in-out infinite alternate both; }
+.stage .mf-d17-honesty-spark { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 7px rgba(255, 226, 143, .95)); animation: mfD17HonestySpark 2.4s ease-in-out infinite alternate both; }
+@keyframes mfD17CoinReturn { from { transform: translate(-28px, 18px) rotate(-20deg); opacity: .25; } to { transform: translate(42px, -12px) rotate(20deg); opacity: 1; } }
+@keyframes mfD17HonestyGlow { from { opacity: .1; transform: scale(.94); } to { opacity: .34; transform: scale(1.08); } }
+@keyframes mfD17HonestySpark { from { opacity: .35; transform: scale(.75) rotate(-8deg); } to { opacity: 1; transform: scale(1.2) rotate(8deg); } }
 .stage .mf-d10-storyboard { font-family: Vazirmatn, Tahoma, sans-serif; overflow: visible; }
 .stage .mf-d10-storyboard .mf-d10-path { fill: none; stroke: rgba(255,255,255,.82); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 5 8; filter: drop-shadow(0 1px 2px rgba(43,57,49,.38)); }
 .stage .mf-d10-storyboard .mf-d10-progress { fill: none; stroke: #ffe18b; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(255,221,123,.86)); }

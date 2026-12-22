@@ -1,0 +1,449 @@
+{
+  "mode": "AUTONOMOUS",
+  "done": [
+    "D01 verified",
+    "D02 verified (a2 open)",
+    "D03 verified",
+    "D04 answers + audio rebuilt (a1-answer, a2-answer); tests pass",
+    "D05 verified (a2 word-search unverified)",
+    "D10 p.55: no blanks on page; questions 1-4 and title already answered in D10 a2/a3",
+    "D08 a2: second question added, tests pass",
+    "D16 p.85 table row sample: نگاه کردن به آسمان / دیدن رنگ و شکل ابر (already in D16 a1)",
+    "D14 p.73-75: blanks, word-building and diagram proposals written (labelled), d14 rebuilt, tests pass",
+    "D15 p.81-82: blanks and crossword clue answers written (labelled), d15 rebuilt, tests pass; grid letters still need the row lengths",
+    "D13 p.69-70: ten-word and sentence order written as labelled proposal (16 boxes; 1 and 9 fixed by page); parrot cause marked unofficial; d13 rebuilt",
+    "D16 p.85-86: table sample present; grid clues need lesson 16 text (labelled open)",
+    "Chapter 5 «راهِ زندگی» (lessons 13-15): games/negaresh5-c05.html, games/negaresh5/ch5/data.js (12 review questions), farsi.html shelf card, sw.js precache; tests negaresh5-lessons6-17, negaresh5-chapter, farsi-school pass",
+    "فصل ۵: انیمیشن parrot (D13 a2), flame (D14 a2), pine (D15 a2) در visuals.js و generator؛ بازی‌های c05 (sort، order، blanks) در games/negaresh5/ch5/activities.js؛ d13-d15 بازسازی شد",
+    "D16 p.85: معماهای جدول (شادی‌آفرین، بخشیده‌ای، حیرت‌زده، پرسوجو، دلسوز) با شمارش حروف تأیید شد؛ منبع: وب (غیررسمی)",
+    "D16 p.86: که/تا/و/امّا از وب (غیررسمی) — جای‌خالی‌ها در بازی c06 نمونه‌اند",
+    "D17 شعر «کار و تلاش» از وب (amoozesh3/my-dars/daneshchi/hamyar، هم‌خوان) گرفته شد؛ پاسخ‌های جدول و داستان ص۹۱–۹۲ هنوز با سؤال‌های چاپی سنجیده نشده‌اند",
+    "فصل ۶ «علم و عمل»: games/negaresh5-c06.html + games/negaresh5/ch6/data.js (۸ پرسش مرور) + activities.js (۲ بازی) + کارت قفسه + sw.js؛ تست‌ها گذشت",
+    "فاز ۳: ایستگاه‌های c02 (درس‌های ۳–۵)، c03 (۶–۸)، c04 (۹–۱۲) با ۱۲ پرسش مرور، ۲ بازی هرکدام، کارت قفسه، sw.js و تست farsi-school؛ تست‌های ساختاری و فصل گذشتند. نکته: بر اساس فهرست کتاب، فصل‌ها ۳–۵ و ۶–۸ و ۹–۱۲ هستند (نه ۳–۶ و ۷–۹ که در درخواست آمده بود)."
+  ],
+  "open": [
+    "D06 a1-a3 partial",
+    "D08 a1 grid words p.40",
+    "D09 p.48-49 word check",
+    "D14 p.73-75 blanks/diagrams",
+    "D15 p.80-82 story/blanks/crossword",
+    "D16 p.85-86 clues/paragraphs",
+    "D17 p.91 table, p.92 story"
+  ],
+  "blockers": [
+    {
+      "lesson": "browser AV test (all)",
+      "reason": "puppeteer-core missing in workspace and no Chrome/Chromium; rerun needed where a browser exists"
+    }
+  ],
+  "not_started": [
+    "animations/new images per lesson",
+    "mini-games per chapter",
+    "chapter quizzes and certificates",
+    "browser AV test (no browser in sandbox)"
+  ],
+  "remaining": [
+    "D17 p.91-92 پاسخ‌های جدول و داستان (با سؤال‌های چاپی)",
+    "D16 a1/a2 پاسخ‌های متنی: جایگزینی با نتایج وب در خود درس (فعلاً فقط در بازی)",
+    "فصل ۱ (c01): موجود است؛ انیمیشن جدید برای درس‌های ۱ و ۲ اضافه نشده",
+    "D06 a1–a3، D09 p.48–49، D11 p.59، D02 a2 و a8، D05 a2: باز",
+    "انیمیشن‌های جدید برای درس‌های ۶–۱۷ (جز ۱۳–۱۵): انجام نشده",
+    "تست مرورگری: مانع (مرورگر در محیط نیست)",
+    "فاز ۴: موارد باز D02، D05، D06، D09، D11؛ D17 p.91–92 پاسخ‌ها؛ انیمیشن جدید برای درس‌های ۱–۲ و ۳–۱۲ و ۱۶–۱۷",
+    "پاسخ‌های ۱۲ پرسش فصل‌های ۲–۴ از روی متن درس‌ها باید دوباره با متن چاپی سنجیده شوند (نوشته‌شده از پاسخ‌های نمونهٔ موجود)",
+    "تست مرورگری: مانع"
+  ],
+  "mother_prompt_plan": {
+    "phase_1_infrastructure_audit": {
+      "status": "done",
+      "findings": [
+        "موجود: engine.js (بازی، آزمون، گواهی با چاپ/PDF)، visuals.js (انیمیشن‌ها: letters, pen, opposites, connectors, images, sounds, summary, parrot, flame, pine)، progress.js (ذخیرهٔ پیشرفت در localStorage)، sw.js (کار offline با precache)، ایستگاه‌های فصل c01–c06 و کارت‌ها در farsi.html",
+        "کمبود نسبت به مشخصات: گواهی به‌صورت تصویر قابل دانلود نیست (engine.js فقط چاپ/PDF دارد؛ toBlob/canvas وجود ندارد)",
+        "کمبود: انیمیشن اختصاصی برای بیشتر درس‌ها (فقط ۳ نوع جدید + ۷ نوع قدیمی)",
+        "کمبود: بازی‌های فصل ۲–۴ و ۶ متنی و کم‌تعداد (۲ بازی هرکدام)؛ فصل ۱ شش بازی دارد",
+        "کمبود: نوار پیشرفت/کنترل پخش موجود است؛ حالت «صحنه‌به‌صحنه» در فیلم‌ها موجود است",
+        "تست مرورگری (AV) اجرا نشده: مرورگر در محیط نیست"
+      ]
+    },
+    "phase_2_plan": "گواهی به‌صورت تصویر قابل دانلود (canvas → PNG) با نام، تاریخ، امتیاز و جشن انیمیشن",
+    "phase_3_plan": "انیمیشن‌های اختصاصی برای هر درس (حداقل یک صحنهٔ تازه)",
+    "phase_4_plan": "بازی‌های بیشتر برای فصل‌های ۲–۴ و ۶",
+    "phase_5_plan": "تست نهایی: ساختاری، farsi-school، و مرورگری در صورت دسترسی",
+    "phase_2_status": "done: دکمهٔ «دانلود تصویر گواهی (PNG)» و جشن کاغذ رنگی در engine.js؛ تست مرورگری اجرا نشد",
+    "phase_3_status": "done: کارکردهای تازه book، prose، garden، rain (lesson 6 a2، 7 a2، 12 a2، 13 a1) و اجرای garden/prose که قبلاً پیاده نشده بود؛ تست‌ها گذشت",
+    "phase_4_status": "done: هر فصل ۲، ۳، ۴ و ۶ حالا سه بازی دارد (c02: حال خوش/ناخوش؛ c03: ترتیب ساخت واژه؛ c04: جای‌خالی زندگی‌نامه؛ c06: ربط یا پرسش)",
+    "phase_5_status": "done partly: همهٔ تست‌های ساختاری، farsi-school، cert-credit و sw.js گذشتند؛ تست مرورگری blocker (puppeteer-core و مرورگر در محیط نیست)"
+  },
+  "phase6_verification": {
+    "c02": [
+      {
+        "no": 1,
+        "item": "خوش‌حال",
+        "page_ref": "ص۱۹ فعالیت ۲",
+        "basis": "غیررسمی (ساخت واژه)"
+      },
+      {
+        "no": 2,
+        "item": "کفشگر",
+        "page_ref": "ص۱۹ فعالیت ۳",
+        "basis": "چاپی"
+      },
+      {
+        "no": 3,
+        "item": "خاطره",
+        "page_ref": "ص۲۱–۲۲ فعالیت ۵",
+        "basis": "متن درس"
+      },
+      {
+        "no": 4,
+        "item": "خوش‌خط",
+        "page_ref": "ص۱۸ فعالیت ۱",
+        "basis": "متن درس"
+      },
+      {
+        "no": 5,
+        "item": "فضیلت",
+        "page_ref": "ص۲۳ فعالیت ۱",
+        "basis": "متن درس"
+      },
+      {
+        "no": 6,
+        "item": "نیز/هم",
+        "page_ref": "ص۲۵ فعالیت ۳",
+        "basis": "نمونهٔ کتاب"
+      },
+      {
+        "no": 7,
+        "item": "علم و عمل",
+        "page_ref": "ص۲۶ فعالیت ۴",
+        "basis": "متن درس"
+      },
+      {
+        "no": 8,
+        "item": "مهرگان",
+        "page_ref": "ص۲۷ فعالیت ۱",
+        "basis": "متن درس"
+      },
+      {
+        "no": 9,
+        "item": "کاهلی",
+        "page_ref": "ص۲۷ فعالیت ۱",
+        "basis": "متن درس"
+      },
+      {
+        "no": 10,
+        "item": "نشانهٔ جملهٔ خبری",
+        "page_ref": "عمومی",
+        "basis": "دانش عمومی"
+      },
+      {
+        "no": 11,
+        "item": "علامت سؤال",
+        "page_ref": "عمومی",
+        "basis": "دانش عمومی"
+      },
+      {
+        "no": 12,
+        "item": "گفت‌وگو",
+        "page_ref": "عمومی",
+        "basis": "دانش عمومی"
+      }
+    ],
+    "c03": [
+      {
+        "no": 1,
+        "item": "سازندگی",
+        "page_ref": "ص۳۴ فعالیت ۱",
+        "basis": "چاپی"
+      },
+      {
+        "no": 2,
+        "item": "جاودان",
+        "page_ref": "ص۳۴–۳۵ واژه‌ها",
+        "basis": "متن درس"
+      },
+      {
+        "no": 3,
+        "item": "اما/ولی/و",
+        "page_ref": "ص۳۶–۳۷ فعالیت ۳",
+        "basis": "متن درس"
+      },
+      {
+        "no": 4,
+        "item": "گردن‌آویز",
+        "page_ref": "ص۳۵ واژه‌ها",
+        "basis": "متن درس"
+      },
+      {
+        "no": 5,
+        "item": "درس آزاد",
+        "page_ref": "ص۳۸–۳۹ فعالیت ۱",
+        "basis": "متن درس"
+      },
+      {
+        "no": 6,
+        "item": "تجربه و شاهد",
+        "page_ref": "ص۳۸–۳۹ فعالیت ۱",
+        "basis": "دانش عمومی"
+      },
+      {
+        "no": 7,
+        "item": "مهمان‌نوازی",
+        "page_ref": "ص۳۸ فعالیت ۱",
+        "basis": "متن درس"
+      },
+      {
+        "no": 8,
+        "item": "نوروز و بهار",
+        "page_ref": "عمومی",
+        "basis": "دانش عمومی"
+      },
+      {
+        "no": 9,
+        "item": "فداکاری",
+        "page_ref": "ص۴۴–۴۶ فعالیت ۳",
+        "basis": "متن درس"
+      },
+      {
+        "no": 10,
+        "item": "شرح حال",
+        "page_ref": "ص۴۴–۴۶ فعالیت ۳",
+        "basis": "متن درس"
+      },
+      {
+        "no": 11,
+        "item": "میهن",
+        "page_ref": "ص۴۰ عنوان",
+        "basis": "متن درس"
+      },
+      {
+        "no": 12,
+        "item": "پیام داستان",
+        "page_ref": "ص۴۴–۴۶ فعالیت ۳",
+        "basis": "دانش عمومی"
+      }
+    ],
+    "c04": [
+      {
+        "no": 1,
+        "item": "نقطه",
+        "page_ref": "عمومی",
+        "basis": "دانش عمومی"
+      },
+      {
+        "no": 2,
+        "item": "نام‌آور",
+        "page_ref": "ص۴۸ عنوان",
+        "basis": "متن درس"
+      },
+      {
+        "no": 3,
+        "item": "روش مقایسه",
+        "page_ref": "ص۵۱–۵۲ فعالیت ۳",
+        "basis": "متن درس"
+      },
+      {
+        "no": 4,
+        "item": "هیجان‌انگیز",
+        "page_ref": "ص۵۴ جدول",
+        "basis": "نمونهٔ حکیم"
+      },
+      {
+        "no": 5,
+        "item": "زندگی‌نامه",
+        "page_ref": "ص۵۶ فعالیت ۳",
+        "basis": "متن درس"
+      },
+      {
+        "no": 6,
+        "item": "دروغگو",
+        "page_ref": "ص۵۴–۵۵ فعالیت ۲",
+        "basis": "متن درس"
+      },
+      {
+        "no": 7,
+        "item": "خردمند",
+        "page_ref": "ص۵۷ عنوان",
+        "basis": "متن درس"
+      },
+      {
+        "no": 8,
+        "item": "ویرگول",
+        "page_ref": "ص۵۸–۵۹ فعالیت ۲",
+        "basis": "متن درس"
+      },
+      {
+        "no": 9,
+        "item": "خلاصه",
+        "page_ref": "ص۶۰–۶۱ فعالیت ۳",
+        "basis": "متن درس"
+      },
+      {
+        "no": 10,
+        "item": "جشن",
+        "page_ref": "ص۶۲–۶۴ فعالیت ۱",
+        "basis": "متن درس"
+      },
+      {
+        "no": 11,
+        "item": "بخش اصلی جمله",
+        "page_ref": "ص۶۵–۶۶ فعالیت ۲",
+        "basis": "متن درس"
+      },
+      {
+        "no": 12,
+        "item": "سرمشق",
+        "page_ref": "ص۶۵–۶۶ فعالیت ۲",
+        "basis": "متن درس"
+      }
+    ]
+  },
+  "phase6_note": "همهٔ ۳۶ پرسش با صفحه/فعالیت مرجع ثبت شد. اصلاح‌ها: توضیح خوش‌خط/خوشحال به‌عنوان نمونهٔ غیررسمی برچسب خورد. پرسش‌های «عمومی» دانش عمومی هستند و هم‌خوان با کتاب؛ مرجع متنی ندارند.",
+  "final_report": {
+    "status": "آمادهٔ انتشار با blockerهای ثبت‌شده",
+    "phases": {
+      "phase_1": "بررسی زیرساخت انجام شد",
+      "phase_2": "گواهی PNG و جشن انجام شد",
+      "phase_3": "انیمیشن‌های تازه (book, prose, garden, rain) و پیاده‌سازی garden/prose انجام شد",
+      "phase_4": "سه بازی در فصل‌های ۲، ۳، ۴ و ۶ انجام شد",
+      "phase_5": "تست‌های ساختاری گذشتند؛ تست مرورگری blocker",
+      "phase_6": "سنجش ۳۶ پرسش با صفحه/فعالیت مرجع انجام شد",
+      "phase_7": "یکدستی موبایل (۱۶px برای متن‌های اصلی)، نسخهٔ sw.js به hakim-v1.5.440، README در games/negaresh5/README.md"
+    },
+    "content_review": "بررسی‌شده در سطح فعالیت‌های ثبت‌شده (صفحه‌های کتاب یک‌به‌یک رندر نشدند)",
+    "not_done": [
+      "رندر و بازبینی یک‌به‌یک صفحه‌های ۱۸–۶۶",
+      "بهینه‌سازی حجم: کدهای مشترک هنوز ادغام نشده‌اند؛ engine.js حدود ۱۵۶ KB است",
+      "بررسی کیبورد و کنتراست در مرورگر واقعی",
+      "بررسی نرمی انیمیشن‌ها در مرورگر واقعی"
+    ],
+    "blockers": [
+      "تست مرورگری: نبود puppeteer-core و Chrome/Chromium در محیط"
+    ]
+  },
+  "phase8": {
+    "browser_test": "skip: blocker (puppeteer-core و Chrome در محیط نیست)",
+    "d17_pages_91_92": "انجام شد: صفحه‌ها رندر و خوانده شدند؛ a2 (واژه‌های کوتاه‌شده و جدول لحن) و a3 (داستان نمونه، برچسب غیررسمی) در generator کامل شد؛ d17 بازسازی شد",
+    "pages_18_66_review": "انجام‌نشده: رندر و بازبینی صفحه‌به‌صفحه زمان زیادی می‌برد؛ در این فاز انجام نشد",
+    "optimization": "انجام‌نشده: کاهش ۲۰٪ حجم engine.js نیازمند بازنویسی گسترده است؛ هیچ ادغامی انجام نشد",
+    "persian_typography": "انجام‌نشده: بازبینی دستی نیم‌فاصله و اعداد در همهٔ متن‌ها",
+    "accessibility_code": "جزئی: تصاویر انیمیشن alt خالی دارند (تزئینی)؛ بررسی tabindex/role و کنتراست انجام نشد",
+    "tests": "ساختاری گذشت (lessons6-17، farsi-school، chapter، lesson3، lesson5)"
+  },
+  "phase9": {
+    "browser_test": "skip (blocker: Chrome در محیط نیست)",
+    "1_engine_optimization": "انجام‌نشده کاهش ۲۰٪. بررسی تکرار: هیچ تابع یکسان یا بدنهٔ تکراری پیدا نشد، هیچ تابع بی‌مصرف نیست. فقط ۹٫۶ KB کامنت بلوکی دارد. حجم واقعی: engine.js 157,813 → 157,907 بایت (+۰٪، به‌دلیل افزودن alt). کاهش واقعی: ۰٪.",
+    "2_persian_typography": "پاس خودکار روی رشته‌های فارسی (هم‌کلمه‌سازی، ي/ك→ی/ک، فاصلهٔ قبل از ،؛؟، اعداد لاتین→فارسی در متن) روی games/negaresh5 و tools/negaresh5-film.py انجام شد. تست‌ها پاس. خواندن دستی کامل متن‌ها انجام نشد.",
+    "3_accessibility": "انجام: alt تصویرهای درس (engine.js، visuals.js) به برچسب واقعی تغییر کرد؛ کنتراست engine.css اصلاح شد (ستارهٔ روشن #e3a008→#8a5a00 با کنتراست ۲٫۲۶→۵٫۹؛ قرمز روشن #d9534f→#c2423e با ۳٫۹۶→۵٫۰۷؛ سبز #1f9d55→#1b7f47 با ۳٫۴۹→۵٫۰۳؛ دکمهٔ قهوه‌ای #b0661a→#9a5a15 با ۴٫۴۱→۵٫۴۶). دکمه‌ها type دارند؛ slider نوار پخش role/tabindex/کلیدها دارد. Reduced motion: CSS ۷ قاعده؛ انیمیشن‌های visuals.js پارامتر still را می‌گیرند.",
+    "4_c06_game_data": "بررسی شد: هر ۱۵ شناسهٔ data-games در farsi.html (c02–c06) در activities.js وجود دارند. مغایرت یافت نشد.",
+    "5_lesson_text": {
+      "d13_a1_p68_69": "انجام (غیررسمی): ساخت خداحافظ، رهگذر؛ ده واژه؛ معنی و جمله روان‌نویس/نامه‌نویس. نیازمند بررسی چاپی صفحهٔ ۶۸ (ساخت «خوش…»).",
+      "d06": "باز: نیازمند بررسی چاپی صفحهٔ ۳۴ تا ۳۷ (پاسخ‌ها موجودند؛ کامل‌سازی ردیف آخر a1 باز است)",
+      "d08": "نیازمند بررسی چاپی صفحهٔ ۴۰ (جدول شش واژه ناخوانا، بلاکر قبلی)",
+      "d09": "انجام (غیررسمی، از سایت‌های آموزشی): ترکیب‌های الف و ب؛ جملهٔ نام‌آوران امروز؛ جدول جملهٔ گسترش‌یافته و کوتاه (صفحه‌های ۴۸–۴۹). تمرین ۱ صفحهٔ ۵۰ از قبل موجود بود؛ تمرین ۳ صفحهٔ ۵۱–۵۲ پاسخ باز است.",
+      "d11": "نیازمند بررسی چاپی صفحهٔ ۵۹",
+      "d16": "نیازمند بررسی چاپی صفحهٔ ۸۴ تا ۸۵ (a1 فقط راهنمای کار دارد)",
+      "d02": "باز: a2 و a8 — شمارهٔ صفحه در یادداشت‌ها ثبت نشده؛ نیازمند بررسی چاپی",
+      "d03": "باز: بررسی نشده — شمارهٔ صفحه ثبت نشده؛ نیازمند بررسی چاپی",
+      "d05": "نیازمند بررسی چاپی صفحهٔ ۲۷ تا ۳۰ (a2 جدول واژه‌ها)"
+    },
+    "incident": "در این فاز git checkout روی فایل‌های غیر negaresh5 که تغییرات نشستهٔ شاخه داشتند اجرا شد و آن تغییرات موقتاً از دست رفت (farsi.html c02–c06، sw.js، tests، farsi-film mp3). بازیابی شد: فایل‌های متنی از /tmp/arena-workspace/coding.patch (ساعت ۱۴:۱۱) با git apply روی e57b79e، و ۱۲ mp3 از شیٔ‌های بی‌نام git. هش‌ها تطبیق داده شد و تست‌ها دوباره پاس شدند.",
+    "tests": "lessons6-17، chapter، farsi-school، lesson1، lesson3، lesson5، cert-credit، farsi-film: PASS"
+  },
+  "phase10_images": {
+    "style": "سبک ایرانی-اسلامی (مینیاتور، کاشی‌کاری، باغ ایرانی)",
+    "done": [
+      "d01–d17 (هر ۱۷ درس): سبک ایرانی-اسلامی، حجاب برای همه دخترها (بررسی بصری)"
+    ],
+    "remaining": "بررسی بصری تصویر درس‌های ۱ تا ۵ در مرورگر؛ پخش‌کننده هنوز آزمایش نشده",
+    "not_wired": "تصاویر هنوز در پخش‌کنندهٔ درس نمایش داده نمی‌شوند؛ اتصال به صحنهٔ معرفی باقی است",
+    "narration": "صدا: مدل محلی Piper fa_IR-amir-medium (مرد، fa-IR). کیفیت محاوره‌ای بودن شنیده نشده. تعداد کلیپ‌ها: د۰۱=۲۰، د۰۲=۲۹، د۰۳=۱۷، د۰۴=۱۰، د۰۵=۱۰، د۰۶=۸، د۰۷=۴، د۰۸=۸، د۰۹=۸، د۱۰=۸، د۱۱=۸، د۱۲=۶، د۱۳–د۱۷=۸",
+    "not_verified": "انیمیشن‌ها در مرورگر دیده نشده‌اند؛ متن پاسخ‌ها کامل نیست؛ فهرست کامل در phase9",
+    "hijab_rule": "همهٔ دخترها و زن‌ها در تصاویر d06–d09 حجاب دارند (بررسی بصری). قاعده در پرامپت هر تصویر تکرار می‌شود.",
+    "wiring": "intro.visual در d01–d05 (data.json و data.js) و d06–d17 (تولیدشده) به art-hero-kids.jpg؛ sw.js نسخه hakim-v1.5.442 با precache تصاویر جدید؛ تست‌های ساختاری PASS"
+  },
+  "browser_verification": {
+    "status": "انجام شد (Chromium از @sparticuz/chromium با LD_LIBRARY_PATH=/tmp/al2023/lib)",
+    "lessons_d01_d17": "هر ۱۷ صفحهٔ درس بارگذاری شد؛ خطای جاوااسکریپت صفر؛ تصویر ورود (art-hero-kids.jpg) بارگذاری شد",
+    "intro_screenshot": ".cache/audit-source/intro-d09.png — کارت ورود با تصویر جدید و زیرنویس و صدای حکیم دیده شد",
+    "not_done": "بررسی انیمیشن‌های جدید (طوطی، شعله، کاج و…) روی همهٔ درس‌ها؛ صدای مرد بودن و محاوره‌ای بودن؛ پاسخ‌های ناتمام"
+  },
+  "phase11_question_narration": {
+    "change": "هر پرسش چاپی حالا صحنهٔ جداگانه با صدای فیلم‌ساز دارد (aN-question.mp3)، قبل از «توضیح».",
+    "lessons": "d01–d17 همه انجام شد: ۱۲۹ کلیپ برای د۶–د۱۷ و ۳۸، ۲۶ (د۱، د۲)، ۲۲، ۱۴، ۱۴ برای د۱–د۵ (د۳–د۵ جدا از جدول قبلی).",
+    "tests": "همهٔ تست‌های ساختاری PASS؛ sw.js نسخهٔ hakim-v1.5.444 با ۶۱ کلیپ پرسش precache شده.",
+    "browser": "sweep هر ۱۷ درس: خطای جاوااسکریپت صفر، همهٔ تصاویر بارگذاری شدند. در d01 صحنهٔ «پرسش» با متن و نوار صدای حکیم در مرورگر دیده شد (.cache/audit-source/probe-d01.png).",
+    "hero_images": "art-hero-kids.jpg در intro همهٔ درس‌ها (د۱–د۱۷) از قبل وصل است و در مرورگر بارگذاری شد.",
+    "not_verified": "همگام‌سازی دقیق صدا و متن در همهٔ صحنه‌ها؛ کیفیت صدای گوینده (هنوز گوش نشده)؛ پویانمایی ch2–ch4؛ engine.js ۲۰٪ کوچک‌تر نشده است."
+  },
+  "phase12_narration_inventory": {
+    "done": "همهٔ متن‌های درس‌های ۱ تا ۱۷ (معرفی، توضیح، پرسش، پاسخ، دلیل، جمع‌بندی) صدا دارند. صدای ۷۶ پرسش آزمون فصل‌های ۱ تا ۶ ساخته شد: games/negaresh5/quiz-audio/cNN/qNN.mp3 (۱۴٫۳ دقیقه).",
+    "not_done": [
+      "وصل کردن صدای آزمون فصل به صفحهٔ آزمون (engine.js فعلاً پخش صدا برای آزمون ندارد)",
+      "بازی‌های فصل ۲ تا ۶ (دستورها، عنوان‌ها و موارد)",
+      "بازی‌های درس ۱ و ۲ (جفت‌ها، حروف، نشانه‌گذاری) و آزمون‌های درس ۱ و ۲ در صفحهٔ فصل ۱",
+      "متن‌های صفحهٔ هر ایستگاه فصل (عنوان‌ها، معرفی فصل)",
+      "گزینه‌های بازی و پیام‌های نتیجه (مثلاً «درست بود»)",
+      "کلیپ‌های آزمون در sw.js precache نشده‌اند"
+    ],
+    "ui_note": "دکمه‌ها و برچسب‌های رابط کاربری صدا ندارند؛ این بخش را بخش متن درس حساب نکرده‌ام مگر کاربر بخواهد."
+  },
+  "phase13_film_narration_audit": {
+    "scope": "بازی‌ها، ایستگاه‌ها و آزمون‌ها طبق درخواست کاربر صدادار نمی‌شوند؛ کلیپ‌های آزمون فصل (quiz-audio) فعلاً فقط ساخته شده‌اند و به صفحه وصل نشده‌اند.",
+    "result": "ممیزی متن هر ۱۷ درس: معرفی، جمع‌بندی، پرسش، توضیح، پاسخ و دلیل هر فعالیت، همگی صحنهٔ فیلم با متن کامل و کلیپ صوتی دارند (d01 ۲۰، d02 ۲۹، d03 ۱۷، d04 ۱۴، d05 ۱۴، d06 ۱۱، d07 ۵، d08–d11 ۱۱، d12 ۸، d13–d17 ۱۱ بخش؛ همه ok).",
+    "open": "یک برچسب تلفظ روی صحنهٔ توضیح a2 درس ۱ («اُبر») در صدا نیست؛ برای اضافه‌کردن باید صحنهٔ جدا ساخته شود.",
+    "not_listened": "کیفیت صدای گوینده هنوز با گوش بررسی نشده است."
+  },
+  "phase14_final_film_check": {
+    "d01_pronunciation": "برچسب تلفظ «اُبر» در متن توضیح a2 هم گفته می‌شود؛ نیازی به صحنهٔ جدا نیست.",
+    "d13_a1_chain": "صفحهٔ ۶۸ خوانده شد: زنجیره‌ها خالی‌اند (فقط «بی + اختیار = بی‌اختیار» نمونه است). پاسخ به‌روز شد: زنجیرهٔ «خوش» خالی است و نمونهٔ غیررسمی خوش + بو = خوشبو. «نیازمند بررسی» از متن حذف شد.",
+    "audit": "همهٔ بخش‌های فیلم هر ۱۷ درس با متن کامل و کلیپ صوتی هم‌خوان‌اند.",
+    "generator_fix": "tools/negaresh5-film.py: مرحلهٔ پرسش و دو‌مرحله‌ای بودن را اگر از قبل در قالب d05 بود، تکرار نمی‌کند (قبلاً تولید d13 خطا می‌داد).",
+    "open": "کیفیت صدای گوینده با گوش بررسی نشده؛ آزمون‌های فصل صدا ندارند (طبق درخواست)؛ انتخاب بدون کتاب در پاسخ‌های باز دیگر (د۲، د۳، د۵، د۶، د۸، د۱۱، د۱۶) از قبل ثبت شده است."
+  },
+  "phase15_activity_images": {
+    "done": "همهٔ ۳۳ تصویر فعالیت (د۶ تا د۱۷) ساخته و وصل شد. تصویر جمع‌بندی برای د۶ تا د۱۲ (۷ مورد) ساخته و وصل شد: games/negaresh5/dNN/img/summary.jpg.",
+    "pending": "تصویر جمع‌بندی برای د۱۳ تا د۱۷ (۵ مورد).",
+    "generator": "tools/negaresh5-film.py: act-aN.jpg و summary.jpg اگر باشند، به‌عنوان visual استفاده می‌شوند.",
+    "tests": "همهٔ تست‌های ساختاری PASS؛ sw.js = hakim-v1.5.448؛ sweep ۱۷ درس بدون خطا.",
+    "summary_images_d13_d17": "done"
+  },
+  "phase16_chapter_wiring": {
+    "status": "done",
+    "chapters": [
+      "c02",
+      "c03",
+      "c04",
+      "c05",
+      "c06"
+    ],
+    "wired": [
+      "panels/teacher.html GAME_NAMES/PAGE_NAMES/#fGame",
+      "sitemap.xml",
+      "sw.js precache",
+      "js/hakim-family.js GAMES",
+      "masir-yadgiri.html catalogue and MONTHS"
+    ],
+    "check_page": "0 failing for c01-c06",
+    "tests": "page-checklist, phase7, phase5, negaresh5 lesson1-5, chapter, lessons6-17, farsi-school, farsi-film, cert-credit PASS; browser sweep 17/17 ok",
+    "sw_version": "hakim-v1.5.449"
+  },
+  "phase16_summary_images": {
+    "status": "done",
+    "files": [
+      "games/negaresh5/d13/img/summary.jpg",
+      "games/negaresh5/d14/img/summary.jpg",
+      "games/negaresh5/d15/img/summary.jpg",
+      "games/negaresh5/d16/img/summary.jpg",
+      "games/negaresh5/d17/img/summary.jpg"
+    ],
+    "hijab_check": "viewed, all girls hijab, no text"
+  },
+  "phase17_activity_image_review": {
+    "status": "done",
+    "checked": 33,
+    "method": "contact sheets d06-d17 act-a1..a3 plus full-size d06 a2 and d16 a2",
+    "hijab": "all girls/women wear hijab",
+    "text": "no writing found"
+  }
+}

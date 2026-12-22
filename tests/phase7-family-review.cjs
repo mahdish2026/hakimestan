@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const vm = require('node:vm');
 const { JSDOM } = require('jsdom');
 
 const root = path.join(__dirname, '..');
@@ -53,7 +54,7 @@ function boot(page, seed) {
   const F = w.HakimFamily;
   const masirIds = [...read('masir-yadgiri.html').matchAll(/\{ id: '([^']+)', title:/g)].map((m) => m[1]);
   assert.equal(JSON.stringify(F.GAMES.map((g) => g.id)), JSON.stringify(masirIds), 'catalogue mirrors the passport (masir-yadgiri) game list');
-  assert.equal(F.GAMES.length, 122, '30 games + 12 Science School lessons + 44 math solution films + 3 math reading films + the tracked p185 sample-answer film + 4 social-studies films + 3 math practice programs + 7 chapter-end stations + 17 Persian lesson films');
+  assert.equal(F.GAMES.length, 144, '30 games + 12 Science School lessons + 44 math solution films + 3 math reading films + the tracked p185 sample-answer film + 4 social-studies films + 3 math practice programs + 7 chapter-end stations + 17 Persian lesson films, seventeen Negaresh lesson films and six Negaresh chapter-end stations');
   assert.equal(F.GAMES.filter((g) => g.program).map((g) => g.id).join(), 'math-ch1-end,math-ch2-end,math-ch3-end,math-ch4-end,math-ch5-end,math-ch6-end,math-ch7-end,riazi5-p86,riazi5-p88,riazi5-p90', 'all 7 math chapter-end stations and practice programs (pp. 86–92) are in the catalogue');
   w.localStorage.setItem('hakim.mathch.v1', JSON.stringify({ lessons: { ch1: { pct: 25, games: { 'pv-builder': 3 } } } }));
   assert.ok(F.touched(F.game('math-ch1-end')), 'a started math chapter-end station counts as touched');
@@ -123,6 +124,13 @@ function boot(page, seed) {
   assert.equal(F.game('negaresh5-d01').lesson, 1, 'Negaresh lesson 1 uses the shared per-lesson progress convention');
   w.localStorage.setItem('hakim.negaresh5.film.v1', JSON.stringify({ lessons: { 1: { pct: 40, seen: { 'a1-concept': 1 } } } }));
   assert.ok(F.touched(F.game('negaresh5-d01')), 'Negaresh progress is detected under its own lesson key');
+  assert.equal(F.game('negaresh5-d02').lesson, 2, 'Negaresh lesson 2 uses the shared per-lesson progress convention');
+  assert.equal(F.game('negaresh5-d03').lesson, 3, 'Negaresh lesson 3 uses the shared per-lesson progress convention');
+  assert.equal(F.game('negaresh5-d04').lesson, 4, 'Negaresh lesson 4 uses the shared per-lesson progress convention');
+  assert.equal(F.game('negaresh5-d05').lesson, 5, 'Negaresh lesson 5 uses the shared per-lesson progress convention');
+  assert.equal(F.game('negaresh5-c01').chapter, 'c01', 'the chapter station has its own chapter key');
+  w.localStorage.setItem('hakim.negaresh5.film.v1', JSON.stringify({ chapters: { c01: { pct: 40, seen: { 'd01:intro': 1 } } } }));
+  assert.ok(F.touched(F.game('negaresh5-c01')), 'chapter progress is detected under chapters.c01, not under a lesson');
   w.localStorage.removeItem('hakim.negaresh5.film.v1');
   assert.equal(F.shortTitle(F.game('oloom5-d06')), 'درس ۶ علوم: چه خبر؟ (۱)', 'lesson short title keeps the book title intact');
   w.localStorage.setItem('hakim.oloom5.v1', JSON.stringify({ lessons: { 3: { pct: 40, seen: { s1: 1 }, games: {} } } }));
@@ -162,6 +170,23 @@ function boot(page, seed) {
   w.localStorage.setItem('hakim_daily_v1', JSON.stringify(d));
   assert.equal(JSON.stringify(F.streak()), JSON.stringify({ now: 3, best: 3, total: 4 }));
   console.log('PASS hakim-family: catalogue, Leitner boxes, daily challenge, streak');
+}
+
+/* ── ۲ب. جای هر فیلم نگارش در تقویم، مطابق درس متناظر فارسی ── */
+{
+  const source = read('masir-yadgiri.html');
+  const match = source.match(/const MONTHS = (\[[\s\S]*?\n  \]);/);
+  assert.ok(match, 'the academic-year month data must be present');
+  const months = vm.runInNewContext('(' + match[1] + ')');
+  const expected = ['mehr', 'mehr', 'aban', 'aban', 'aban', 'aban', 'aban', 'bahman', 'bahman', 'bahman', 'bahman', 'bahman', 'esfand', 'esfand', 'esfand', 'farvardin', 'farvardin'];
+  expected.forEach((monthId, index) => {
+    const href = `games/negaresh5-d${String(index + 1).padStart(2, '0')}.html`;
+    const placements = months.filter(month => month.links.some(link => link.href === href));
+    assert.equal(placements.map(month => month.id).join(), monthId, `${href} must occur exactly once, in ${monthId}`);
+  });
+  const chapterPlacements = months.filter(month => month.links.some(link => link.href === 'games/negaresh5-c01.html'));
+  assert.equal(chapterPlacements.map(month => month.id).join(), 'mehr', 'the chapter-one station belongs after lessons 1–2 in Mehr');
+  console.log('PASS masir-yadgiri: all 17 Negaresh films and the chapter station are in their curriculum months');
 }
 
 /* ── ۳. صفحهٔ مرور: یک جلسهٔ کامل ── */
@@ -277,7 +302,7 @@ function boot(page, seed) {
   assert.ok(d.querySelectorAll('.hm-grid .hm-d').length > 200, 'year heatmap covers Mehr to Ordibehesht');
   assert.ok(d.querySelector('.hm-d.today.l2'), 'today shows two sessions on the heatmap');
   d.querySelector('[data-view="passport"]').click();
-  assert.equal(d.querySelectorAll('.pps').length, 122, 'one stamp slot per game, Science School lesson, solution/reading/sample film, math program, chapter-end station and Persian lesson film');
+  assert.equal(d.querySelectorAll('.pps').length, 144, 'one stamp slot per game, Science School lesson, solution/reading/sample film, math program, chapter-end station and Persian lesson film');
   assert.ok([...d.querySelectorAll('.pps')].some((stamp) => stamp.textContent.includes('حفظ جنگل‌ها')), 'the p185 sample answer has its own passport stamp');
   assert.equal(d.querySelectorAll('.pps.on').length, 3, 'played games are stamped (sessions or saved progress)');
   const kasr = [...d.querySelectorAll('.pps.on')].find((a) => /کسرستان/.test(a.textContent));
@@ -390,7 +415,7 @@ function boot(page, seed) {
   assert.match(rep, /پیامتان دیده شد/, 'opening morur shows the family note, so the report card reports it as seen');
   assert.equal(cards[0].querySelectorAll('.fc-bars i').length, 7, '7-day mini chart');
   assert.match(pri, /آمار بازدید: خاموش/); assert.match(pri, /روی همین دستگاه/); assert.match(pri, /(بایت|کیلوبایت)/);
-  assert.match(pas, /۲ از ۱۲۲ مهر/);
+  assert.match(pas, /۲ از ۱۴۴ مهر/);
   for (const a of cards) {
     // named by its own visible text (title first), so the accessible name matches what is on screen (WCAG 2.5.3)
     assert.ok(!a.hasAttribute('aria-labelledby') && !a.hasAttribute('aria-label'), 'card name comes from its visible text');

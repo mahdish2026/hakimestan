@@ -50,31 +50,45 @@
       filmSeen = Object.keys(seen).filter(function (id) { return id !== 's0' && seen[id]; }).length;
       filmSeen = Math.min(filmSeen, sceneTotal);
     }
-    var gameIds = ids(options.gameIds), gameScore = 0, gamesDone = 0, gameStars = 0;
+    var lessonOnly = !!options.lessonOnly, chapter = !!options.chapter;
+    var gameIds = lessonOnly ? [] : ids(options.gameIds), gameScore = 0, gamesDone = 0, gameStars = 0;
     gameIds.forEach(function (id) {
       var stars = Math.max(0, Math.min(3, num(gameValues[id], 0)));
       gameScore += stars / 3;
       gameStars += stars;
       if (stars) gamesDone++;
     });
-    var quiz = object(rec.quiz), quizTotal = Math.max(0, num(quiz.tot != null ? quiz.tot : options.quizTotal, 0));
-    var quizBest = Math.max(0, num(quiz.best, 0));
+    var quiz = object(rec.quiz), quizTotal = lessonOnly ? 0 : Math.max(0, num(quiz.tot != null ? quiz.tot : options.quizTotal, 0));
+    var quizBest = lessonOnly ? 0 : Math.max(0, num(quiz.best, 0));
     var quizScore = quizTotal ? Math.max(0, Math.min(1, quizBest / quizTotal)) : 0;
     var filmScore = sceneTotal ? filmSeen / sceneTotal : 0;
     var gameScoreMean = gameIds.length ? gameScore / gameIds.length : 0;
-    /* Keep the player's established weighting: 40% film, 30% games, 30% quiz.
-       Lessons without games use 60% film and 40% quiz instead. */
-    var value = gameIds.length ? filmScore * .4 + gameScoreMean * .3 + quizScore * .3 : filmScore * .6 + quizScore * .4;
+    /* A lesson now contains only its film and educational narration.  The
+       chapter station owns games, assessment and certification.  Keep the
+       historical 40/30/30 calculation for existing callers, but do not let a
+       film-only lesson get stuck at 60% because it has no quiz. */
+    var value;
+    if (lessonOnly) value = filmScore;
+    else if (gameIds.length) value = filmScore * .4 + gameScoreMean * .3 + quizScore * .3;
+    else value = filmScore * .6 + quizScore * .4;
     value = Math.max(0, Math.min(1, value));
     return {
       pct: Math.round(value * 100), filmSeen: filmSeen, filmTotal: sceneTotal,
       gamesDone: gamesDone, gameStars: gameStars, gameTotal: gameIds.length,
-      quizBest: quizBest, quizTotal: quizTotal
+      quizBest: quizBest, quizTotal: quizTotal, lessonOnly: lessonOnly, chapter: chapter
     };
   }
 
   function label(s) {
     if (!s || !s.pct) return '';
+    if (s.lessonOnly) {
+      if (s.pct >= 100) return 'فیلم درس کامل شد · ' + fa(100) + '٪';
+      return 'پیشرفت فیلم: ' + fa(s.pct) + '٪ · ' + fa(s.filmSeen) + ' از ' + fa(s.filmTotal) + ' بخش';
+    }
+    if (s.chapter) {
+      if (s.pct >= 100) return 'فصل کامل شد · ' + fa(100) + '٪';
+      return 'پیشرفت فصل: ' + fa(s.pct) + '٪ · فیلم: ' + fa(s.filmSeen) + ' از ' + fa(s.filmTotal) + ' بخش';
+    }
     if (s.pct >= 100) return 'درس کامل شد · ' + fa(100) + '٪';
     return 'پیشرفت درس: ' + fa(s.pct) + '٪ · فیلم: ' + fa(s.filmSeen) + ' از ' + fa(s.filmTotal) + ' بخش';
   }
