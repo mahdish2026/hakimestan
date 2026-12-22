@@ -1578,10 +1578,38 @@
       go();
     };
   }
+  /* صدای آزمون: هر سؤال با گزینه‌هایش خوانده می‌شود؛ توضیح پس از پاسخ خوانده می‌شود */
+  var QMAP = null, QMAPp = null;
+  function quizMap() {
+    if (!QMAPp) QMAPp = fetch(BASE + 'quiz-audio/map.json').then(function (r) { return r.json(); })
+      .then(function (m) { QMAP = m; }).catch(function () { QMAP = {}; });
+    return QMAPp;
+  }
+  function quizEntry(q) {
+    if (!QMAP || !D || !D.nn) return null;
+    var list = QMAP[D.nn] || [];
+    for (var i = 0; i < list.length; i++) if (list[i].q === q[0]) return list[i];
+    return null;
+  }
+  function playSeq(urls) {
+    stopClip(); var i = 0;
+    (function next() {
+      if (i >= urls.length) return;
+      var a = getA(BASE + urls[i++]); clip = a; a.currentTime = 0;
+      a.onended = next;
+      try { var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    })();
+  }
+  function quizSpeak(q) { var e = quizEntry(q); if (e && sfxOn) playSeq([e.ask]); }
+  function quizSay(ok, q) {
+    var e = quizEntry(q);
+    if (!e || !sfxOn) return fb(ok);
+    playSeq(ok ? ['quiz-audio/phrase-ok.mp3', e.why] : ['quiz-audio/phrase-no.mp3']);
+  }
   function qStart() {
     QL = D.quiz.concat(TQ); order = shuffle(QL.map(function (_, i) { return i; })); qi = 0; qres = []; qStarted = Date.now(); lastResult = null;
     try { HC() && HC().setName(kidName()); HC() && HC().taskStart(); } catch (e) {}
-    qShow();
+    quizMap().then(function () { qShow(); });
   }
   function qShow() {
     stopClip();
@@ -1590,6 +1618,7 @@
     var bar = '<div class="ol-qbar" aria-hidden="true">' + order.map(function (_, k) { return '<i class="' + (k < qi ? (qres[k] ? 'ok' : 'no') : k === qi ? 'cur' : '') + '"></i>'; }).join('') + '</div>';
     qbox.innerHTML = bar + '<div class="ol-count">سؤال ' + FA(qi + 1) + ' از ' + FA(order.length) + (q[4] ? ' <span class="ol-tq">👩‍🏫 سؤال آموزگار</span>' : '') + '</div><div class="ol-q" id="olQText" tabindex="-1">' + esc(q[0]) + '</div><div class="ol-opts" role="group" aria-labelledby="olQText"></div><div class="ol-msg" id="olQMsg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn" id="olQNext" hidden>سؤال بعد ←</button></div>';
     var bx = $('.ol-opts', qbox), done = false;
+    quizSpeak(q);
     var secure = D.secure && !q[4], busy = false;
     shuffle(q[1].map(function (o, k) { return [o, !secure && k === 0]; })).forEach(function (o) {
       var b = el('button', 'ol-opt', bx); b.type = 'button'; b.textContent = o[0];
@@ -1611,11 +1640,11 @@
         picked.push(o[0]);
         if (right) {
           done = true; b.classList.add('ok'); qres[qi] = tries === 0;
-          $('#olQMsg').textContent = 'آفرین! درست گفتی.' + (q[4] && q[2] ? ' ' + q[2] : q[3] ? ' ' + q[3] : ''); $('#olQMsg').className = 'ol-msg ok'; fb(true);
+          $('#olQMsg').textContent = 'آفرین! درست گفتی.' + (q[4] && q[2] ? ' ' + q[2] : q[3] ? ' ' + q[3] : ''); $('#olQMsg').className = 'ol-msg ok'; quizSay(true, q);
           report({ stage: 'آزمون پایانی', questionId: q[4] ? q[3] : secure ? q[2] : 'quiz:' + (order[qi] + 1), questionNum: qi + 1, questionText: q[0], studentAnswer: picked.join(' ← '), correctAnswer: correctText || o[0], isCorrect: tries === 0, attempts: tries + 1 });
           try { HC() && HC().answer(tries === 0); } catch (e) {}
           var nx = $('#olQNext'); nx.hidden = false; nx.focus();
-        } else { tries++; b.classList.add('no'); $('#olQMsg').textContent = 'نه، دوباره فکر کن.'; $('#olQMsg').className = 'ol-msg no'; fb(false); }
+        } else { tries++; b.classList.add('no'); $('#olQMsg').textContent = 'نه، دوباره فکر کن.'; $('#olQMsg').className = 'ol-msg no'; quizSay(false, q); }
       }
     });
     $('#olQNext').onclick = function () { qi++; qShow(); var qt = $('#olQText'); if (qt) qt.focus({ preventScroll: true }); };
