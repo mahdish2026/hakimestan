@@ -1041,6 +1041,22 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
   .school-section.games-section, .film-shelf { padding:13px; }
   .school-shortcut-copy small { font-size:.72rem; }
 }
+
+/* ── جداسازی فیلم‌های فارسی و نگارش ── */
+.film-switch { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:18px auto 8px; max-width:880px; padding:0 12px; }
+.film-switch a { flex:1 1 300px; display:grid; grid-template-columns:auto 1fr; gap:2px 10px; align-items:center; text-decoration:none; padding:12px 16px; border-radius:18px; border:2px solid transparent; font-weight:800; color:#1f2937; background:#fff; box-shadow:0 6px 18px rgba(15,23,42,.08); transition:transform .2s ease, box-shadow .2s ease; }
+.film-switch a > span:first-child { grid-row:1 / span 2; font-size:1.6rem; }
+.film-switch a b { font-weight:900; }
+.film-switch small { grid-column:2; font-size:.78rem; font-weight:700; color:#64748b; }
+.film-switch .fs-farsi { border-color:#d97706; }
+.film-switch .fs-farsi:hover { background:#fff7ed; transform:translateY(-2px); }
+.film-switch .fs-neg { border-color:#0f766e; }
+.film-switch .fs-neg:hover { background:#f0fdfa; transform:translateY(-2px); }
+.film-switch a:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
+.film-shelf { scroll-margin-top:96px; }
+.film-shelf:not(.negaresh-film-shelf) .film-shelf-head { border-inline-start:6px solid #d97706; }
+.negaresh-film-shelf .film-shelf-head { border-inline-start:6px solid #0f766e; }
+@media (prefers-reduced-motion: reduce) { .film-switch a { transition:none; } }
 </style>
 
   <!-- Hakim Character -->
@@ -1257,12 +1273,16 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
       </a>
         </div>
       </section>
+      <nav class="film-switch" aria-label="انتخاب کتاب فیلم‌ها">
+        <a href="#filmShelfTitle" class="fs-farsi"><span aria-hidden="true">📖</span><span>فیلم‌های کتاب <b>فارسی</b> پنجم</span><small>۱۷ فیلم آموزشی</small></a>
+        <a href="#negareshFilmShelfTitle" class="fs-neg"><span aria-hidden="true">✍️</span><span>فیلم‌های کتاب <b>نگارش</b> پنجم</span><small>۱۷ فیلم تعاملی + ایستگاه فصل</small></a>
+      </nav>
       <section class="film-shelf" aria-labelledby="filmShelfTitle">
         <header class="film-shelf-head">
           <span class="film-shelf-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><rect x="5" y="10" width="38" height="28" rx="6"/><path d="m20 17 13 7-13 7z"/><path d="M11 10v7m8-7v7m10-7v7m8-7v7M11 31v7m8-7v7m10-7v7m8-7v7"/></svg></span>
           <div class="film-shelf-copy">
             <span class="film-shelf-eyebrow">تماشای آموزشی · فارسی پنجم</span>
-            <h2 id="filmShelfTitle" tabindex="-1">فیلم‌های آموزش درس</h2>
+            <h2 id="filmShelfTitle" tabindex="-1">فیلم‌های کتاب فارسی پنجم</h2>
             <p>این بخش فقط برای تماشای روایت و توضیح درس روی تخته است؛ فیلم‌ها بازی یا تمرین تعاملی نیستند. هرجا خواستی مکث کن، فکر کن و بعد ادامه بده.</p>
           </div>
           <span class="film-shelf-count"><strong>۱۷</strong><span>فیلم آموزشی</span></span>

@@ -52,7 +52,7 @@
   function saveState() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (_) {} }
   function getName() {
     var cert = document.getElementById('certNameInput');
-    var n = (cert && cert.value.trim()) || (nameInput && nameInput.value.trim()) || state.name || '';
+    var n = (cert && cert.value.trim()) || (nameInput && nameInput.value.trim()) || state.name || (window.HakimStudent && HakimStudent.name('')) || '';
     return n.replace(/\s+/g, ' ').slice(0, 40);
   }
   function setName(n) {
@@ -447,7 +447,7 @@
     document.getElementById('closeHelpBtn').addEventListener('click',function(){helpDialog.close();});
     helpDialog.addEventListener('click',function(e){if(e.target===helpDialog)helpDialog.close();});
     view.addEventListener('click',function(e){var b=e.target.closest('[data-action]');if(b&&view.contains(b))handleAction(b);});
-    nameInput.addEventListener('input',function(){state.name=this.value.trim();saveState();});
+    if(nameInput)nameInput.addEventListener('input',function(){state.name=this.value.trim();saveState();});
     view.addEventListener('input',function(e){if(e.target.id==='certNameInput'){state.name=e.target.value.trim();saveState();if(nameInput)nameInput.value=state.name;}});
     view.addEventListener('change',function(e){if(e.target.id==='certNameInput')renderCert();});
     renderFilm();

@@ -46,7 +46,7 @@
         <small>نگارش پنجم، صفحه‌های ۴۷ تا ۶۶ — بعد از درس‌های ۹ تا ۱۲</small>
       </span>
     </a>
-    <label class="nz-name-field" for="studentNameInput"><span>نام</span><input id="studentNameInput" name="studentName" type="text" maxlength="40" autocomplete="name" placeholder="نام شما" aria-label="نام سراسری دانش‌آموز"></label>
+    <button type="button" class="nz-name-field" id="studentNameBtn" aria-label="نام شما از کارت دانش‌آموز؛ برای تغییر بزنید"><span>👤 نام شما:</span> <b id="studentNameShow">ثبت نشده</b></button>
     <nav class="top-nav" aria-label="ناوبری ایستگاه پایان فصل">
       <a class="top-link" href="../farsi.html#negareshFilmShelfTitle">← فیلم‌های نگارش</a>
       <a class="top-link top-lobby" href="../index.html" title="بازگشت به لابی حکیمستان">🏠 لابی</a>
@@ -89,7 +89,10 @@
 <script>
 (function () {
   'use strict';
-  var input = document.getElementById('studentNameInput');
+  /* One site-wide name (HakimStudent) is shown here; it is changed only from the student card. */
+  var input = { set value(v) { var s = document.getElementById('studentNameShow'); if (s) s.textContent = v || 'ثبت نشده'; }, get value() { return ''; } };
+  var nameBtn = document.getElementById('studentNameBtn');
+  if (nameBtn) nameBtn.onclick = function () { if (window.HakimStudent && HakimStudent.edit) HakimStudent.edit({ returnFocus: nameBtn }); };
   function paintName() {
     if (input && window.HakimStudent) input.value = HakimStudent.name('');
   }

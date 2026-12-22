@@ -56,7 +56,7 @@ assert.match(src, /\.games-section \.class-register\s*\{[^}]*color:var\(--ink\)/
 assert.match(src, /\.school-shortcut::before\s*\{[^}]*pointer-events:none/, 'shortcut decoration never blocks clicks');
 assert.match(src, /\.film-poster-meta span\s*\{[^}]*white-space:normal[^}]*overflow-wrap:anywhere/);
 assert.equal(doc.querySelector('#gamesHeading').textContent.includes('بازی‌ها و تمرین‌های تعاملی'), true);
-assert.equal(doc.querySelector('#filmShelfTitle').textContent, 'فیلم‌های آموزش درس');
+assert.equal(doc.querySelector('#filmShelfTitle').textContent, 'فیلم‌های کتاب فارسی پنجم');
 assert.ok(doc.querySelector('.film-shelf-copy p').textContent.includes('بازی یا تمرین تعاملی نیستند'));
 
 const gameCards = [...doc.querySelectorAll('#interactiveGames > a.game-card')];

@@ -107,7 +107,7 @@ for (const rel of [
   ...[...images].map(image => `games/negaresh5/d05/img/${image}`),
   ...film.audioAvailable.map(file => `games/negaresh5/d05/a/${file}`)
 ]) assert.ok(sw.includes(`'./${rel}',`), `sw.js must precache ${rel}`);
-assert.match(sw, /hakim-v1\.5\.456/);
+assert.match(sw, /hakim-v1\.5\.457/);
 assert.ok(sw.includes('d0[3-5]'), 'Negaresh d03–d05 audio must use the cached Range path');
 assert.equal((read('sitemap.xml').match(/https:\/\/hakimistan\.ir\/games\/negaresh5-d05\.html/g) || []).length, 1);
 for (const rel of ['js/hakim-family.js', 'masir-yadgiri.html']) {
