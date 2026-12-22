@@ -10,16 +10,16 @@
   /* Measured from the production narration clips.
      No cue boundary is inferred from silence or audio correlation. */
   var DUR = {
-  "intro": 18.913,
-  "summary": 13.549,
-  "a1-question": 25.02,
-  "a1-concept": 10.461,
-  "a1-answer": 39.242,
-  "a2-question": 10.948,
-  "a2-concept": 8.208,
-  "a2-answer": 50.306,
-  "a3-question": 16.776,
-  "a3-concept": 12.225,
+  "intro": 22.840,
+  "summary": 16.680,
+  "a1-question": 30.240,
+  "a1-concept": 13.960,
+  "a1-answer": 56.040,
+  "a2-question": 14.960,
+  "a2-concept": 11.000,
+  "a2-answer": 72.120,
+  "a3-question": 21.720,
+  "a3-concept": 15.040,
   "a3-answer": 26.993
 };
   var PART_SYNC = {};
