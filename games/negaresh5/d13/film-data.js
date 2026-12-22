@@ -15,7 +15,7 @@
   "a1-question": 21.960,
   "a1-concept": 19.240,
   "a1-answer": 76.920,
-  "a2-question": 15.120,
+  "a2-question": 15.520,
   "a2-concept": 9.560,
   "a2-answer": 126.840,
   "a3-question": 39.960,
