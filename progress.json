@@ -719,6 +719,32 @@
       "item": "پرسش ۳ فصل ۲ (خاطره)",
       "status": "fixed_text_audio_stale",
       "reason": "متن اصلاح شد؛ کلیپ صوتی quiz-audio/c02/q03.mp3 هنوز قدیمی است و باید بازتولید شود"
+    },
+    {
+      "item": "کلیپ‌های آزمون فصل ۲ پرسش ۳",
+      "status": "done_phase15"
     }
-  ]
+  ],
+  "phase15": {
+    "status": "done",
+    "ch2_q3_audio": {
+      "status": "done",
+      "files": [
+        "games/negaresh5/quiz-audio/c02/q03-ask.mp3",
+        "games/negaresh5/quiz-audio/c02/q03-why.mp3"
+      ],
+      "method": "Piper fa_IR-amir-medium (همان روش D04)",
+      "note": "کلیپ‌های واقعی آزمون q03-ask و q03-why بازساخته شد؛ فایل اضافی q03.mp3 که ساخته شده بود حذف شد؛ توضیح کلیپ با متن صفحه (صفحهٔ ۲۲) هم‌خوان است"
+    },
+    "quiz_audio_wiring": {
+      "status": "already_wired",
+      "note": "quiz-audio/map.json شامل ۷۶ پرسش آزمون (c01–c06) با کلیپ‌های ask و why است و engine.js (quizSpeak/quizSay) از آن استفاده می‌کند؛ همهٔ ۱۵۲ فایل وجود دارند، متن پرسش‌ها با داده‌های فصل‌ها تطبیق دارد و در sw.js پیش‌بارگذاری شده‌اند"
+    },
+    "sw_version": "hakim-v1.5.450 (برای بارگذاری صدای جدید)",
+    "structural_tests": "check-page d01–d17 و c01–c06 ✓؛ page-checklist ✓؛ phase1-quality-gates ✓؛ phase7-family-review ✓؛ negaresh5-lessons6-17 ✓؛ negaresh5-chapter ✓؛ farsi-film ✓؛ farsi-school ✓؛ cert-credit ✓",
+    "not_done": [
+      "تست مرورگری پخش صدای آزمون (انجام نشد)",
+      "صدای ask/why فصل ۲ با voice-07 نیست؛ از Piper استفاده شد طبق دستور"
+    ]
+  }
 }
