@@ -651,3 +651,22 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 .ch-anim-c03 { animation: chFlagSway 2.2s ease-in-out infinite; transform-origin: 50% 90%; }
 .ch-anim-c04 { animation: chStarTwinkle 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .ch-anim-c02, .ch-anim-c03, .ch-anim-c04 { animation: none; } }
+
+/* ── انیمیشن صفحه‌ها و بازی‌های فصل ۲–۴ (ورود تدریجی، پاسخ درست/نادرست، کارت‌های ایستگاه) ── */
+@keyframes olRise { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes olPop { 0% { transform: scale(.9); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes olNudge { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.ol-pane.on .ol-card > * { animation: olRise .45s ease-out both; }
+.ol-pane.on .ol-card > *:nth-child(2) { animation-delay: .08s; }
+.ol-pane.on .ol-card > *:nth-child(3) { animation-delay: .16s; }
+.ol-pane.on .ol-card > *:nth-child(4) { animation-delay: .24s; }
+.ol-pane.on .ol-card > *:nth-child(n+5) { animation-delay: .32s; }
+.ol-game .ol-msg.ok, .ol-qin .ol-msg.ok { animation: olPop .35s ease-out; }
+.ol-game .ol-msg.no, .ol-qin .ol-msg.no { animation: olNudge .3s ease-in-out; }
+.ol-pane.on [style*="grid-template-columns"] > div { transition: transform .2s ease, box-shadow .2s ease; }
+.ol-pane.on [style*="grid-template-columns"] > div:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(20, 60, 60, .12); }
+@media (prefers-reduced-motion: reduce) {
+  .ol-pane.on .ol-card > *, .ol-game .ol-msg.ok, .ol-qin .ol-msg.ok, .ol-game .ol-msg.no, .ol-qin .ol-msg.no { animation: none; }
+  .ol-pane.on [style*="grid-template-columns"] > div { transition: none; }
+  .ol-pane.on [style*="grid-template-columns"] > div:hover { transform: none; }
+}

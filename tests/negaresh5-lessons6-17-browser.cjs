@@ -10,7 +10,10 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const puppeteer = require('puppeteer-core');
+// puppeteer-core is not a repo dependency; fall back to a shared install when present.
+let puppeteer;
+try { puppeteer = require('puppeteer-core'); }
+catch (e) { puppeteer = require(require.resolve('puppeteer-core', { paths: [process.env.PUPPETEER_HOME || '/home/user/.tools', __dirname] })); }
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000/';
 const canon = value => String(value == null ? '' : value).replace(/\s+/g, '');
@@ -18,7 +21,7 @@ const canon = value => String(value == null ? '' : value).replace(/\s+/g, '');
 async function launch() {
   const args = ['--no-sandbox', '--disable-gpu', '--autoplay-policy=no-user-gesture-required'];
   if (process.env.CHROME_PATH) return puppeteer.launch({ args, executablePath: process.env.CHROME_PATH, headless: true });
-  const imported = require('@sparticuz/chromium');
+  const imported = require(require.resolve('@sparticuz/chromium', { paths: [process.env.PUPPETEER_HOME || '/home/user/.tools', __dirname] }));
   const chromium = imported.default || imported;
   process.env.LD_LIBRARY_PATH = '/tmp/al2023/lib';
   return puppeteer.launch({ args: [...args, ...chromium.args], executablePath: await chromium.executablePath(), headless: true });
