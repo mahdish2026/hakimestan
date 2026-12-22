@@ -355,6 +355,28 @@
   function gameSpeak(gid) {
     gameMap().then(function () { var u = GMAP && GMAP[gid]; if (u && sfxOn) playSeq([u]); });
   }
+  /* صدای پیام‌های بازخورد (ol-msg): وقتی متن ثابتی روی صفحه می‌آید، همان جمله گفته می‌شود */
+  var FBMAP = null, FBp = null, fbLast = '', fbStarted = false;
+  function fbMap() {
+    if (!FBp) FBp = fetch(BASE + 'game-audio/fb/map.json').then(function (r) { return r.json(); })
+      .then(function (m) { FBMAP = m; }).catch(function () { FBMAP = {}; });
+    return FBp;
+  }
+  function fbKey(t) { return String(t || '').replace(/\u200c/g, '').replace(/\s+/g, ' ').trim(); }
+  function fbWatch() {
+    if (!window.MutationObserver) return;
+    fbMap();
+    new MutationObserver(function (recs) {
+      recs.forEach(function (r) {
+        var n = r.target && r.target.nodeType === 1 ? r.target : (r.target && r.target.parentNode);
+        var box = n && n.closest ? n.closest('.ol-msg') : null;
+        if (!box || !sfxOn || !FBMAP) return;
+        var k = fbKey(box.textContent);
+        if (!k || k === fbLast || !FBMAP[k]) return;
+        fbLast = k; stopClip(); playSeq([FBMAP[k]]);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
   function openTab(id) {
     var pane = $('#p-' + id); if (!pane) return;
     document.body.classList.toggle('negaresh-film-open', id === 'lesson');
@@ -363,6 +385,7 @@
     $$('.ol-tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x.dataset.p === id)); });
     $$('.ol-pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + id); });
     stopClip();
+    if (!fbStarted) { fbStarted = true; fbWatch(); }
     if (id.indexOf('g-') === 0) gameSpeak(id.slice(2));
     if (id !== 'lesson') lessonPause(); else if (!BOOK) fit();
     if (id === 'cert') renderCert(pane);

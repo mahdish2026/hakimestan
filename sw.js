@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.452';
+const VERSION = 'hakim-v1.5.453';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -1457,6 +1457,20 @@ const PREFETCH_PAGES = [
   './games/negaresh5/quiz-audio/c06/q07-why.mp3',
   './games/negaresh5/quiz-audio/c06/q08-ask.mp3',
   './games/negaresh5/quiz-audio/c06/q08-why.mp3',
+  './games/negaresh5/game-audio/fb/fb00.mp3',
+  './games/negaresh5/game-audio/fb/fb01.mp3',
+  './games/negaresh5/game-audio/fb/fb02.mp3',
+  './games/negaresh5/game-audio/fb/fb03.mp3',
+  './games/negaresh5/game-audio/fb/fb04.mp3',
+  './games/negaresh5/game-audio/fb/fb05.mp3',
+  './games/negaresh5/game-audio/fb/fb06.mp3',
+  './games/negaresh5/game-audio/fb/fb07.mp3',
+  './games/negaresh5/game-audio/fb/fb08.mp3',
+  './games/negaresh5/game-audio/fb/fb09.mp3',
+  './games/negaresh5/game-audio/fb/fb10.mp3',
+  './games/negaresh5/game-audio/fb/fb11.mp3',
+  './games/negaresh5/game-audio/fb/fb12.mp3',
+  './games/negaresh5/game-audio/fb/map.json',
   './games/negaresh5/game-audio/d01-letters.mp3',
   './games/negaresh5/game-audio/d01-pairs.mp3',
   './games/negaresh5/game-audio/d01-connectors.mp3',
