@@ -131,7 +131,7 @@ const swContext = {
   URL, Request, Response, console: { log() {}, warn() {} }, setTimeout, clearTimeout
 };
 vm.runInNewContext(swText, swContext);
-assert.equal(vm.runInContext('VERSION', swContext), 'hakim-v1.5.455');
+assert.equal(vm.runInContext('VERSION', swContext), 'hakim-v1.5.456');
 for (const entry of manifest.films) {
   const data = parseFilm(`games/math-film/${entry.id}/data.js`);
   for (const scene of data.scenes) {

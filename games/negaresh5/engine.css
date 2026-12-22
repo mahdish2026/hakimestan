@@ -681,3 +681,17 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 .ol-pane.ch-game-c03::before { content: '🇮🇷'; font-size: 30px; line-height: 46px; text-align: center; background: none; animation: chFlagSway 2.2s ease-in-out infinite; transform-origin: 50% 90%; }
 .ol-pane.ch-game-c04::before { content: '⭐'; font-size: 30px; line-height: 46px; text-align: center; background: none; animation: chStarTwinkle 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .ol-pane.ch-game-c02::before, .ol-pane.ch-game-c03::before, .ol-pane.ch-game-c04::before { animation: none; } }
+
+/* ── چیدمان حرفه‌ای‌تر کارت‌های بازی و ایستگاه (فقط ظاهر؛ رفتار بدون تغییر) ── */
+.ol-pane.on .ol-card { position: relative; border: 1px solid var(--line); padding: 22px 24px 20px; overflow: hidden; }
+.ol-pane.on .ol-card::before { content: ''; position: absolute; top: 0; inset-inline: 0; height: 5px; background: linear-gradient(90deg, var(--b), var(--b2)); }
+.ol-pane.on .ol-card > .ol-h { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.ol-pane.on .ol-card > .ol-p { max-width: 62ch; }
+.ol-pane.on .ol-card .ol-pool, .ol-pane.on .ol-card .ol-slot, .ol-pane.on .ol-card .ol-drop { border-radius: 16px; }
+.ol-pane.on .ol-card > .ol-center { margin-top: 18px; }
+.ol-pane.on .ol-card .ol-msg { min-height: 1.9em; }
+@media (max-width: 600px) {
+  .ol-pane.on .ol-card { padding: 16px 14px 14px; border-radius: 16px; }
+  .ol-pane.on .ol-card > .ol-p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ol-pane.on .ol-card { transition: none; } }
