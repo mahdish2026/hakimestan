@@ -12,18 +12,18 @@
   var DUR = {
     'a1-question': 12.480,
     'a2-question': 12.160,
-    'a3-question': 23.185,
-    'a4-question': 21.908,
+    'a3-question': 36.320,
+    'a4-question': 28.280,
     'intro': 34.280,
     'summary': 30.720,
     'a1-concept': 19.080,
     'a1-answer': 59.800,
     'a2-concept': 18.280,
-    'a2-answer': 59.44,
-    'a3-concept': 64.84,
-    'a3-answer': 60.68,
-    'a4-concept': 24.84,
-    'a4-answer': 94.56
+    'a2-answer': 42.120,
+    'a3-concept': 62.120,
+    'a3-answer': 63.240,
+    'a4-concept': 26.520,
+    'a4-answer': 81.600
   };
   var PART_SYNC = {};
   var LEAD = .65, TAIL = 1.45, MAX = 178;
