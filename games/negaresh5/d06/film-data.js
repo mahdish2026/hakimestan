@@ -17,10 +17,10 @@
   "a1-answer": 26.413,
   "a2-question": 11.134,
   "a2-concept": 9.764,
-  "a2-answer": 21.978,
+  "a2-answer": 30.07,
   "a3-question": 13.653,
   "a3-concept": 9.195,
-  "a3-answer": 41.993
+  "a3-answer": 58.34
 };
   var PART_SYNC = {};
   var LEAD = .65, TAIL = 1.45, MAX = 178;
