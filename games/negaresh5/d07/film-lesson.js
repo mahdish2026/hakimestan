@@ -34,6 +34,8 @@
       var answerBanner = meta.stage === 'answer' ? K.el('div', 'nz-answer-banner', panel, '✨ پاسخ نمونه ✨') : null;
       var host = K.el('div', 'nz-chunks', panel);
       var boardRows = (meta.board && window.NZBoards) ? window.NZBoards.mount(panel, meta.board, host) : [];
+      /* With a book board the panel is full: the subtitle line is shown in the subtitle rail below the film, so hide the in-panel chunk to stop it overlapping the board. */
+      if (boardRows.length) host.style.display = 'none';
       host.setAttribute('aria-label', 'زیرنویس زمان‌بندی‌شده');
       /* Show one readable sentence at a time.  Long textbook passages must
          not be squeezed into a clipped wall of text; the complete transcript

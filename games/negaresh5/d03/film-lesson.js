@@ -32,6 +32,8 @@
       var answerBanner = meta.stage === 'answer' ? K.el('div', 'nz-answer-banner', panel, '✨ پاسخ نمونه ✨') : null;
       var host = K.el('div', 'nz-chunks', panel);
       var boardRows = (meta.board && window.NZBoards) ? window.NZBoards.mount(panel, meta.board, host) : [];
+      /* With a book board the panel is full: the subtitle line is shown in the subtitle rail below the film, so hide the in-panel chunk to stop it overlapping the board. */
+      if (boardRows.length) host.style.display = 'none';
       /* All readable paragraphs stay visible.  Their entrance is only an
          animation; it is not presented as measured speech alignment. */
       var display = meta.displayText || meta.text;
