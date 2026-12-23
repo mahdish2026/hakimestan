@@ -14,13 +14,13 @@
   "summary": 17.560,
   "a1-question": 17.160,
   "a1-concept": 11.440,
-  "a1-answer": 48.520,
+  "a1-answer": 39.960,
   "a2-question": 14.160,
   "a2-concept": 11.560,
   "a2-answer": 38.920,
   "a3-question": 21.280,
   "a3-concept": 11.400,
-  "a3-answer": 66.080
+  "a3-answer": 68.680
 };
   var PART_SYNC = {};
   var LEAD = .65, TAIL = 1.45, MAX = 178;
