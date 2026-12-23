@@ -11,6 +11,7 @@
   /* Spec from an activity; null when the activity has no book-style board. */
   function specFor(a) {
     if (!a) return null;
+    var X = window.NZ_BOARDS && window.NZ_BOARDS[a.id]; if (X) return X;
     if (a.pairs) return { kind: 'pairs', head: ['واژه‌های مخالف', 'جملهٔ نمونه'], rows: a.pairs.map(function (p) { return { a: p.a, b: p.b, emoji: p.emoji, sentence: p.sentence }; }) };
     if (a.connectors) return { kind: 'blanks', rows: a.connectors.map(function (c) { return { before: c.before, after: c.after, answer: c.sample, emoji: c.emoji }; }) };
     if (a.sentences && a.words) return { kind: 'cards', chips: a.words.map(function (w) { return w.word || w; }), rows: a.sentences.map(function (x) { return { sentence: x }; }) };
@@ -35,6 +36,22 @@
     if (bd.kind === 'tree') {
       return '<div class="nz-board nz-board-tree"><div class="nz-b-center">' + esc(bd.center) + '</div><div class="nz-b-branches">' +
         bd.branches.map(function (b) { return '<div class="nz-b-row nz-b-branch"><span class="nz-b-letter">' + esc(b.letter) + '</span><div class="nz-b-bw">' + b.words.map(function (w) { return '<span class="dots">؟؟؟</span><span class="fill">' + esc(w) + '</span>'; }).join('') + '</div></div>'; }).join('') + '</div></div>';
+    }
+    if (bd.kind === 'gapwords') {
+      return '<div class="nz-board nz-board-gap">' + bd.items.map(function (it) { return '<div class="nz-b-row nz-b-gapw"><span class="nz-b-gapshown"><span class="dots">' + esc(it.shown) + '</span><span class="fill">' + esc(it.answer) + '</span></span></div>'; }).join('') + '</div>';
+    }
+    if (bd.kind === 'sequence') {
+      return '<div class="nz-board nz-board-seq">' + bd.items.map(function (it, i) { return '<div class="nz-b-row nz-b-seqrow"><span class="nz-b-numbox"><span class="dots">؟</span><span class="fill">' + FA(it.number) + '</span></span><div class="nz-b-sent">' + esc(it.text) + '</div></div>'; }).join('') + '</div>';
+    }
+    if (bd.kind === 'group') {
+      return '<div class="nz-board nz-board-group">' + bd.groups.map(function (g) { return '<div class="nz-b-row nz-b-grp"><b class="nz-b-gname">' + esc(g.group) + '</b><div class="nz-b-gwords">' + g.words.map(function (w) { return '<span class="nz-b-gw' + (w === g.odd ? ' odd' : '') + '">' + esc(w) + '</span>'; }).join('') + '</div></div>'; }).join('') + '</div>';
+    }
+    if (bd.kind === 'lines') {
+      return '<div class="nz-board nz-board-lines">' + bd.lines.map(function (x) { return '<div class="nz-b-row nz-b-line2"><span class="dots"></span><span class="fill">' + esc(x) + '</span></div>'; }).join('') + '</div>';
+    }
+    if (bd.kind === 'table') {
+      return '<div class="nz-board nz-board-table"><div class="nz-b-tbl"><div class="nz-b-trow nz-b-thead">' + bd.head.map(function (h) { return '<span>' + esc(h) + '</span>'; }).join('') + '</div>' +
+        bd.rows.map(function (r) { return '<div class="nz-b-row nz-b-trow">' + r.map(function (c) { return (typeof c === 'string') ? '<span>' + esc(c) + '</span>' : '<span><span class="dots">……</span><span class="fill">' + esc(c.a) + '</span></span>'; }).join('') + '</div>'; }).join('') + '</div></div>';
     }
     return '<div class="nz-board nz-board-blanks">' + bd.rows.map(function (r) { return '<div class="nz-b-row nz-b-line"><span class="nz-b-emo">' + r.emoji + '</span><div class="nz-b-sent">' + esc(r.before ? r.before + ' ' : '') + '<span class="nz-b-blank"><span class="dots">……</span><span class="fill">' + esc(r.answer) + '</span></span> ' + esc(r.after) + '</div></div>'; }).join('') + '</div>';
   }
