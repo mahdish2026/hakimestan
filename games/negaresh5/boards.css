@@ -101,3 +101,13 @@
 .nz-board-tight .nz-b-sent{font-size:.92em;line-height:1.5}
 .nz-board-tight{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;align-content:start}
 .nz-board-tight .nz-b-seqrow{min-height:0}
+
+/* table answers: each word pops into its cell one by one, row after row */
+@keyframes nzWordPop { from { opacity: 0; transform: translateY(6px) scale(.85); } to { opacity: 1; transform: none; } }
+.nz-answer-live .nz-b-trow .fill { display: inline-block; animation: nzWordPop .5s ease both; }
+.nz-answer-live .nz-b-tbl > .nz-b-trow:nth-child(2) .fill { animation-delay: .25s; }
+.nz-answer-live .nz-b-tbl > .nz-b-trow:nth-child(3) .fill { animation-delay: .7s; }
+.nz-answer-live .nz-b-tbl > .nz-b-trow:nth-child(4) .fill { animation-delay: 1.15s; }
+.nz-answer-live .nz-b-tbl > .nz-b-trow:nth-child(5) .fill { animation-delay: 1.6s; }
+.nz-answer-live .nz-b-tbl > .nz-b-trow:nth-child(6) .fill { animation-delay: 2.05s; }
+@media (prefers-reduced-motion: reduce) { .nz-answer-live .nz-b-trow .fill { animation: none; } }
