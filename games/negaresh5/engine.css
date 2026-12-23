@@ -1042,3 +1042,14 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 #p-g-c03-farsi-tf > .ol-card { background-image: linear-gradient(rgba(255,255,255,.86), rgba(255,255,255,.9)), url("art/games/v2/c03-farsi-tf.jpg"); background-size: cover, cover; background-position: center, center; }
 #p-g-c04-farsi-tf > .ol-card { background-image: linear-gradient(rgba(255,255,255,.86), rgba(255,255,255,.9)), url("art/games/v2/c04-farsi-tf.jpg"); background-size: cover, cover; background-position: center, center; }
 #p-g-c06-farsi-tf > .ol-card { background-image: linear-gradient(rgba(255,255,255,.86), rgba(255,255,255,.9)), url("art/games/v2/c06-farsi-tf.jpg"); background-size: cover, cover; background-position: center, center; }
+
+/* >>> open-answers (reading-style tab with sample answers; appearance only) */
+.nz-open-answers { display: grid; gap: 10px; }
+.nz-open-item { background: linear-gradient(170deg, #ffffff, #f4f9ff); border: 2px solid #cfe0f5; border-radius: 16px; padding: 10px 14px; box-shadow: 0 4px 12px rgba(30, 60, 120, .07); animation: boardIn .45s ease both; }
+.nz-open-item > summary { cursor: pointer; font-weight: 900; color: #1e4a7a; line-height: 1.9; list-style: none; display: flex; gap: 8px; align-items: flex-start; }
+.nz-open-item > summary::-webkit-details-marker { display: none; }
+.nz-open-item > summary::after { content: '▾'; margin-inline-start: auto; color: #3bb7a5; transition: transform .25s ease; }
+.nz-open-item[open] > summary::after { transform: rotate(180deg); }
+.nz-open-n { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #f6c343, #f08a24); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 14px; }
+.nz-open-item p { margin: 8px 0 2px; padding: 10px 12px; border-radius: 12px; background: #eefcf4; color: #1d6b3d; line-height: 2; animation: boardIn .35s ease both; }
+@media (prefers-reduced-motion: reduce) { .nz-open-item, .nz-open-item p { animation: none; } }
