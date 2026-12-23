@@ -22,13 +22,21 @@
     out.push({ id: prefix + ':summary', name: src.summary.title, page: src.pages });
     return out;
   }
+  /* پرسش‌های فارسی از درس ۱۳ فارسی (روزی که باران می‌بارید)؛ گزینهٔ درست نخست است. */
+  var FARSI_QUIZ = [
+    { q: "رهگذر به پدربزرگ امید چه گفت؟", options: ["مغازه زیبایی دارد، ولی چیزی کم دارد", "مغازه بسته است", "قاب‌ها گران‌اند"], correct: 0, reason: "رهگذر گفت: مغازه زیبایی دارد، ولی به نظر او چیزی کم دارد." },
+    { q: "به نظر رهگذر، مغازهٔ قاب‌فروشی چه کم داشت؟", options: ["تابلوی خوش‌نویسی", "صندلی کوچک", "دستمال"], correct: 0, reason: "در این داستان، مغازه تابلوی خوش‌نویسی کم داشت. این همان چیزی است که رهگذر دید." },
+    { q: "خوش‌نویس کیست؟", options: ["کسی که زیبا و خوش‌خط می‌نویسد", "کسی که داستان می‌نویسد", "کسی که برنامه می‌نویسد"], correct: 0, reason: "خوش‌نویس کسی است که زیبا و خوش‌خط می‌نویسد." },
+    { q: "نمایشنامه‌نویس کیست؟", options: ["کسی که متن نمایشنامه را می‌نویسد", "کسی که خوش‌خط می‌نویسد", "کسی که برنامه می‌نویسد"], correct: 0, reason: "نمایشنامه‌نویس کسی است که متن نمایشنامه را می‌نویسد." },
+    { q: "در شعر بال در بال پرستوها، سوار سبزپوش نشانهٔ کدام فصل است؟", options: ["بهار", "زمستان", "پاییز"], correct: 0, reason: "در شعر، سوار سبزپوش به بهار اشاره دارد. بعد از او فصل بهاری جاودان، با عطر و گل و شعر می‌آید." }
+  ];
   function quizItem(q) {
     var options = q.options.slice(), correct = options[q.correct];
     if (q.correct > 0) { options.splice(q.correct, 1); options.unshift(correct); }
     return [q.q, options, '', q.reason || q.answer || ''];
   }
   var s13 = sceneList(d13, 'd13'), s14 = sceneList(d14, 'd14'), s15 = sceneList(d15, 'd15');
-  var quiz = [].concat(BANK['13'], BANK['14'], BANK['15']).map(quizItem);
+  var quiz = [].concat(BANK['13'], BANK['14'], BANK['15']).map(quizItem).concat(FARSI_QUIZ.map(quizItem));
   var data = {
     n: 5, nn: 'c05', chapterId: 'c05', chapterEnd: true, chapterNumber: 5,
     title: 'پایان فصل ۵: راهِ زندگی', pages: '۶۷ تا ۸۲', grade: 'پنجم دبستان', world: 'negaresh5',
