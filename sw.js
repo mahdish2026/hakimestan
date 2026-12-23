@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.531';
+const VERSION = 'hakim-v1.5.532';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -61,6 +61,7 @@ const SHELL_ASSETS = [
   './hakim-core.js',
   './back-to-lobby.js',
   './css/fonts.css',
+  './css/farsi-school-polish.css',
   './css/azmoon-fonts.css',
   './css/a11y.css',
   './css/folio.css',
@@ -931,6 +932,7 @@ const PREFETCH_PAGES = [
   './games/negaresh5/visuals.css',
   './games/negaresh5/visuals.js',
   './games/negaresh5/d01/film.css',
+  './games/negaresh5/film-polish.css',
   './games/negaresh5/d01/data.js',
   './games/negaresh5/d01/data.json',
   './games/negaresh5/d01/film-data.js',
