@@ -891,7 +891,9 @@
     try { stage.scenes[i].draw(tt, C, tm); } catch (e) { if (!stage.err) { stage.err = 1; console.error(e); } }
     var pz = null; (tm.pauses || []).forEach(function (p) { if (tt >= p.s - .05 && tt <= p.e + .1) pz = p; });
     var ov = stage.overlay;
-    if (pz) {
+    /* A book board already holds the question in the reading panel; the think prompt would cover its last row, so hide it while a board is visible. */
+    var boardUp = !!(document.querySelector('.nz-board-wrap') && [].some.call(document.querySelectorAll('.nz-board-wrap'), function (w) { return w.offsetParent !== null; }));
+    if (pz && !boardUp) {
       ov.querySelector('.pq').textContent = pz.q;
       var f = clamp((tt - pz.s) / Math.max(.1, pz.e - pz.s));
       ov.querySelector('.pr1').style.strokeDashoffset = (144.5 * (1 - f)).toFixed(1);
