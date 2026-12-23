@@ -898,3 +898,24 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 @media (prefers-reduced-motion: reduce) {
   .ol-card::before, .nz-complete-icon, .ol-opt.ok, .ol-opt.bad, .nz-game-complete { animation: none !important; }
 }
+
+/* >>> board-motion (staggered entrance, numbered order steps, pairs; appearance only) */
+@keyframes boardIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.ol-game .ol-ord { counter-reset: step; display: grid; gap: 10px; }
+.ol-game .ol-ord > * { animation: boardIn .45s ease both; animation-delay: calc(var(--i, 0) * 70ms); }
+.ol-game .ol-ord > *:nth-child(1) { --i: 0; }
+.ol-game .ol-ord > *:nth-child(2) { --i: 1; }
+.ol-game .ol-ord > *:nth-child(3) { --i: 2; }
+.ol-game .ol-ord > *:nth-child(4) { --i: 3; }
+.ol-game .ol-ord > *:nth-child(5) { --i: 4; }
+.ol-game .ol-ord > *:nth-child(6) { --i: 5; }
+.ol-game .ol-pair .ol-opt, .ol-game .ol-pool .ol-chip { animation: boardIn .4s ease both; }
+.ol-game .ol-pool .ol-chip:nth-child(n) { animation-delay: calc(var(--k, 0) * 60ms); }
+.ol-game .ol-pool .ol-chip:nth-child(2n) { --k: 1; }
+.ol-game .ol-pool .ol-chip:nth-child(3n) { --k: 2; }
+.ol-game .ol-pool .ol-chip:nth-child(4n) { --k: 3; }
+.ol-game .ol-pair .ol-opt:hover { background: linear-gradient(160deg, #fffbe6, #eef8ff); }
+.ol-game .ol-ord > *:hover { transform: translateX(-3px); }
+@media (prefers-reduced-motion: reduce) {
+  .ol-game .ol-ord > *, .ol-game .ol-pair .ol-opt, .ol-game .ol-pool .ol-chip { animation: none !important; }
+}
