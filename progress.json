@@ -1494,12 +1494,14 @@
       "d15 a1 table fits the card at 4 body rows; desktop re-check passed, zero errors (.cache/audit-source/d01-a1-d15a1c.png)",
       "d06 a2 table (two sound rows) checked on desktop, fits, zero errors (.cache/audit-source/d01-a2-d06a2.png)",
       "d13 a2 sequence at 390px: item cards render in order, no overflow in the captured area (.cache/audit-source/d01-a2-d13m2.png)",
-      "d13 film real-time playback (about 4.5 min, 5 captures at 20/60/120/180/240 s): stage shows intro, A1 table and subtitles, no blank stage, zero page errors (.cache/audit-source/film-d13-t*.png, script /home/user/.tools/d13play.mjs)"
+      "d13 film real-time playback (about 4.5 min, 5 captures at 20/60/120/180/240 s): stage shows intro, A1 table and subtitles, no blank stage, zero page errors (.cache/audit-source/film-d13-t*.png, script /home/user/.tools/d13play.mjs)",
+      "d17 film real-time run (240 s capture): A1 table renders, zero page errors; BUT a think prompt (فکر کن…) and a subtitle box overlap the last table row, and a yellow bar at the bottom cuts its text; the film shows \"پخش\" (paused) at 2:12 of 8:04. Open bug, not fixed yet (.cache/audit-source/film-d17-t240.png, /home/user/.tools/d17play.mjs)"
     ],
     "remaining": [
       "animations beyond tables",
       "d13 and d17 full playback in real time",
-      "push and PR #300 update: only after user permission"
+      "push and PR #300 update: only after user permission",
+      "FIX d17 film: think-prompt and subtitle overlay over table row; yellow bar cut-off; check why playback paused at 2:12"
     ]
   },
   "user_requests_latest": {
