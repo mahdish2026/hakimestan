@@ -1007,3 +1007,18 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 @media (prefers-reduced-motion: reduce) {
   .nz-pair-card, .nz-pair-card.is-selected, .nz-pair-card.is-matched { animation: none !important; transition: none; }
 }
+
+/* >>> bins-and-order (classify bins and ordering steps: polish and motion; appearance only) */
+.ol-game .ol-bins { gap: 14px; }
+.ol-game .ol-bin { border: 0; border-radius: 20px; padding: 10px 10px 12px; background: linear-gradient(170deg, #ffffff 0%, #f1f7ff 100%); box-shadow: 0 0 0 2px #cfe0f5 inset, 0 8px 18px rgba(30, 60, 120, .08); transition: transform .25s ease, box-shadow .25s ease, background .3s ease; position: relative; overflow: hidden; }
+.ol-game .ol-bin::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, #f6c343, #3bb7a5, #5b8def); border-radius: 20px 20px 0 0; }
+.ol-game .ol-bin h3 { font-weight: 900; color: #1e4a7a; padding-top: 4px; }
+.ol-game .ol-bin.hot { background: linear-gradient(170deg, #fffbe6, #fff0b8); box-shadow: 0 0 0 3px #f6c343 inset, 0 14px 26px rgba(246, 195, 67, .3); transform: translateY(-3px) scale(1.02); animation: binPulse 1.2s ease-in-out infinite; }
+.ol-game .ol-bin:focus-visible { outline: 3px solid #f6c343; outline-offset: 3px; }
+.ol-game .ol-bin .ol-chip.ok { animation: boardPop .45s ease both; }
+@keyframes binPulse { 0%, 100% { box-shadow: 0 0 0 3px #f6c343 inset, 0 14px 26px rgba(246, 195, 67, .3); } 50% { box-shadow: 0 0 0 3px #e3a008 inset, 0 18px 34px rgba(246, 195, 67, .45); } }
+.ol-game .ol-ord > * { border-radius: 16px; }
+.ol-game .ol-ord > *:hover { box-shadow: 0 8px 18px rgba(30, 60, 120, .12); }
+@media (prefers-reduced-motion: reduce) {
+  .ol-game .ol-bin.hot { animation: none; }
+}
