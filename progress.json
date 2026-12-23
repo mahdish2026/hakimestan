@@ -1520,12 +1520,14 @@
       "d17 film, 500 s automated run: the film stays paused at 2:12 with the play button shown; zero page errors. It waits at the think pause until the user presses play; the script never pressed play again, so the end of the film is not verified (film-d17end-t500.png)",
       "d17 full automated run to 600 s (film-d17full-t150..600.png): still paused at 2:12. The pause is a yellow think bar below the stage whose continue button sits at the bottom edge; the script pressed only the main play button, so presses stayed 0. Zero page errors.",
       "d17 film full run to the end (8:04 of 8:04) with 3 think pauses: the think bar now scrolls into view (engine.js, sw 530); the run pressed the continue button at each pause; zero page errors (film-d17fix-t600.png). Minor: the scroll leaves the film title partly under the top bar at that moment",
-      "full automated runs with think-bar presses, zero page errors: d09 reached the closing stage (جمع‌بندی) at 600 s (film-d09fix-t600.png); d01 at stage A4 with 8 presses at 600 s and d13 at stage A3 with 3 presses (film-d01fix-t600.png, film-d13fix-t600.png); their final end is not confirmed by the run"
+      "full automated runs with think-bar presses, zero page errors: d09 reached the closing stage (جمع‌بندی) at 600 s (film-d09fix-t600.png); d01 at stage A4 with 8 presses at 600 s and d13 at stage A3 with 3 presses (film-d01fix-t600.png, film-d13fix-t600.png); their final end is not confirmed by the run",
+      "full automated runs for d01, d02, d03 finished with zero page errors and think-bar presses (7, 8, 8). No screenshot was saved in these runs (the capture step did not fire; script issue), so their stage at the end is unconfirmed"
     ],
     "remaining": [
       "d13 and d17 full playback in real time",
       "push and PR #300 update: only after user permission",
-      "confirm the end of d01 and d13 full playback (both were still in the middle at 600 s)"
+      "confirm the end of d01 and d13 full playback (both were still in the middle at 600 s)",
+      "re-run capture for d01, d02, d03 end state (script capture step did not fire); confirm end of d01 and d13"
     ]
   },
   "user_requests_latest": {
