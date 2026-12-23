@@ -261,3 +261,10 @@ body[data-world="negaresh5"] .ol-sw button { min-height: 32px; padding: 5px 9px;
 .stage .nz-film-title { animation: nzTitleIn .6s ease-out both; }
 .stage .nz-film-kicker { animation: nzTitleIn .45s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .stage .nz-chunk, .stage .nz-film-title, .stage .nz-film-kicker { animation: none; } }
+
+/* Cover polish (appearance only): framed card with soft colour fields, no layout change. */
+.ol-cover { background: radial-gradient(circle at 14% 18%, rgba(15,118,110,.16), transparent 46%), radial-gradient(circle at 86% 82%, rgba(124,91,181,.15), transparent 46%), linear-gradient(135deg, #f7fcfa, #eef4fb); }
+.ol-cover::before { content: ''; position: absolute; inset: 18px; border: 2px dashed rgba(15,118,110,.28); border-radius: 22px; pointer-events: none; }
+.ol-cover .cv-n { box-shadow: 0 6px 16px rgba(217,54,62,.22); }
+.ol-cover .cv-t { text-shadow: 0 2px 0 rgba(255,255,255,.75); }
+.ol-cover .cv-p { padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.7); box-shadow: 0 2px 8px rgba(30,60,120,.08); }
