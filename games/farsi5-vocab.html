@@ -2769,7 +2769,7 @@
 /* لمس راحت روی گوشی: هدف لمسی دست‌کم ۴۴ پیکسل */
 @media (max-width: 700px), (pointer: coarse) { .word-example-action { min-height: 40px; padding-block: 6px; } }
 </style>
-<link rel="stylesheet" href="../css/hakim-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script>
+<link rel="stylesheet" href="../css/hakim-cert.css"><link rel="stylesheet" href="../css/farsi-cert.css"><script src="../js/hakim-logo.js"></script><script src="../js/hakim-cert.js"></script><script src="../js/farsi-tazhib.js"></script>
 <link rel="stylesheet" href="../css/hakim-trip.css"><link rel="stylesheet" href="farsi5-vocab/fx.css">
 <!-- hakim-share:start -->
 <meta property="og:type" content="website">
@@ -7933,8 +7933,11 @@
           number: info.serialNum,
           date: info.shamsiDate,
           attachment: 'کارنامهٔ آزمون',
-          accent: '#5b21b6',
-          accent2: '#9a6416',
+          accent: '#1f4e9c',
+          accent2: '#b8862b',
+          theme: 'farsi',
+          artHtml: window.FarsiTazhib ? window.FarsiTazhib.sheet() : '',
+          sealHtml: window.FarsiTazhib ? window.FarsiTazhib.seal(r.percent >= 90) + window.FarsiTazhib.stamp(info.shamsiDate, '۱۴۰۵–۱۴۰۶') : '',
           bodyHtml:
             '<p class="hk-a4-salute">با سلام و احترام،</p>' +
             '<p>بدین‌وسیله گواهی می‌شود دانش‌آموز گرامی <b class="hk-a4-name">' + esc(name) + '</b>، پایهٔ ' + esc(grade) +
