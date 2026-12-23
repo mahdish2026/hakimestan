@@ -726,3 +726,17 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 .ol-pool .ol-chip { position: relative; }
 .ol-pool .ol-chip:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(30, 60, 120, .14); border-color: #8fb4e8; }
 @media (prefers-reduced-motion: reduce) { .ol-pool .ol-chip, .ol-pool .ol-chip:hover:not(:disabled) { transition: none; transform: none; } }
+
+/* Chapter-end games: coloured card per chapter, decorative top band, bolder heading (appearance only). */
+.ol-pane > .ol-card { position: relative; overflow: hidden; border-radius: 26px; padding-top: 26px; background: radial-gradient(circle at 100% 0%, var(--gm-soft, #e8f7f3), transparent 55%), linear-gradient(180deg, #ffffff 0%, #f8fbff 100%); box-shadow: 0 16px 40px rgba(30, 60, 120, .12); border: 2px solid #fff; }
+.ol-pane > .ol-card::before { content: ''; position: absolute; top: 0; right: 0; left: 0; height: 8px; background: linear-gradient(90deg, var(--gm-a, #12a37a), var(--gm-b, #2b59c3)); }
+.ol-pane > .ol-card > .ol-h { font-size: clamp(22px, 3.4vw, 30px); font-weight: 900; color: var(--gm-ink, #175e55); letter-spacing: .1px; }
+.ol-pane > .ol-card > .ol-h::after { content: ''; display: block; width: 64px; height: 5px; margin-top: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--gm-a, #12a37a), var(--gm-b, #2b59c3)); }
+.ol-pane > .ol-card > .ol-p { color: #55658a; font-size: 17px; }
+.ch-game-c02 { --gm-a: #7c5bb5; --gm-b: #d9467a; --gm-soft: #f1e9ff; --gm-ink: #4b2e83; }
+.ch-game-c03 { --gm-a: #d97706; --gm-b: #e11d48; --gm-soft: #fff1d6; --gm-ink: #8a4a06; }
+.ch-game-c04 { --gm-a: #15803d; --gm-b: #0891b2; --gm-soft: #e3f8ea; --gm-ink: #14532d; }
+.ch-game-c05 { --gm-a: #db2777; --gm-b: #f97316; --gm-soft: #ffe7f2; --gm-ink: #9d174d; }
+.ch-game-c06 { --gm-a: #2563eb; --gm-b: #0d9488; --gm-soft: #e0eeff; --gm-ink: #1e3a8a; }
+.ch-game-c01 { --gm-a: #0f766e; --gm-b: #7c5bb5; --gm-soft: #e5f7f3; --gm-ink: #175e55; }
+.ol-pane .ol-game .ol-pool .ol-chip:hover:not(:disabled) { background: linear-gradient(90deg, #fff, var(--gm-soft, #eef6ff)); }
