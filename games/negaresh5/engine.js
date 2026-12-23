@@ -519,10 +519,12 @@
   }
   function fit() {
     var holder = $('#olHolder'); if (!holder || !holder.parentNode.clientWidth) return;
-    var w = holder.parentNode.clientWidth, k = Math.min(w, 1176, (G.innerHeight - 200) * 16 / 9) / W;
+    var w = holder.parentNode.clientWidth, k = Math.min(w, 1176, (G.innerHeight - 270) * 16 / 9) / W;
     k = Math.max(k, Math.min(w, 1176) / W * .62);
     if (holder.classList.contains('fs')) k = Math.min(G.innerWidth / W, G.innerHeight / H);
     $('#olStage').style.transform = 'scale(' + k + ')'; holder.style.width = W * k + 'px'; holder.style.height = H * k + 'px';
+    /* subtitle and controls take the same width as the picture, so the column lines up */
+    if (!holder.classList.contains('fs')) ['#olSub', '#olHolder + .ol-sub', '.ol-ctl'].forEach(function (q) { var el = document.querySelector(q); if (el) { el.style.maxWidth = (W * k) + 'px'; el.style.marginInline = 'auto'; } });
   }
   function sc() { return TL.scenes[cur]; }
   /* ── گوینده: یک پخش‌کنندهٔ ثابت برای همهٔ بخش‌ها ──
