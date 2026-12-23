@@ -949,3 +949,15 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 #p-g-c02-sort-mood > .ol-card { background-image: linear-gradient(rgba(255,255,255,.86), rgba(255,255,255,.9)), url("art/games/v2/c02-sort-mood.jpg"); background-size: cover, cover; background-position: center, center; }
 #p-g-c02-blanks-ha > .ol-card { background-image: linear-gradient(rgba(255,255,255,.86), rgba(255,255,255,.9)), url("art/games/v2/c02-blanks-ha.jpg"); background-size: cover, cover; background-position: center, center; }
 #p-g-c01-farsi-tf > .ol-card { background-image: linear-gradient(rgba(255,255,255,.86), rgba(255,255,255,.9)), url("art/games/v2/c01-farsi-tf.jpg"); background-size: cover, cover; background-position: center, center; }
+
+/* >>> tf-usability (progress bar and clearer answer feedback for the Farsi true/false games) */
+.nz-tf-progress { height: 12px; border-radius: 999px; background: #e8eef7; overflow: hidden; box-shadow: inset 0 2px 4px rgba(20, 60, 90, .1); margin: 6px 0 4px; }
+.nz-tf-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f6c343, #3bb7a5, #5b8def); background-size: 200% 100%; transition: width .6s cubic-bezier(.2, .8, .2, 1); animation: boardShimmer 3s linear infinite; }
+.nz-tf-count { font-size: 14px; font-weight: 800; color: #3d5a73; margin-bottom: 8px; }
+.nz-tf-item { transition: transform .25s ease, background .3s ease, border-color .3s ease; }
+.nz-tf-item.ok { background: linear-gradient(160deg, #eefcf4, #ffffff); border-color: #3fb67a; animation: boardPop .45s ease; }
+.nz-tf-item.no { background: linear-gradient(160deg, #fff1f1, #ffffff); border-color: #e06666; animation: olShake .45s; }
+.nz-tf-why { animation: boardIn .4s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .nz-tf-progress > span, .nz-tf-item.ok, .nz-tf-item.no, .nz-tf-why { animation: none !important; }
+}
