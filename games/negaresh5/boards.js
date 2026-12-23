@@ -53,7 +53,7 @@
       return '<div class="nz-board nz-board-seq nz-board-steps">' + bd.items.map(function (x, i) { return '<div class="nz-b-row nz-b-seqrow"><span class="nz-b-numbox"><span class="dots">؟</span><span class="fill">' + FA(i + 1) + '</span></span><div class="nz-b-sent"><span class="dots">…………………………</span><span class="fill">' + esc(x) + '</span></div></div>'; }).join('') + '</div>';
     }
     if (bd.kind === 'sequence') {
-      return '<div class="nz-board nz-board-seq' + (bd.items.length > 5 ? ' nz-board-tight' : '') + '">' + bd.items.map(function (it, i) { return '<div class="nz-b-row nz-b-seqrow"><span class="nz-b-numbox"><span class="dots">؟</span><span class="fill">' + FA(it.number) + '</span></span><div class="nz-b-sent">' + esc(it.text) + '</div></div>'; }).join('') + '</div>';
+      return '<div class="nz-board nz-board-seq' + (bd.items.length > 10 ? ' nz-board-tight nz-board-dense' : bd.items.length > 5 ? ' nz-board-tight' : '') + '">' + bd.items.map(function (it, i) { return '<div class="nz-b-row nz-b-seqrow"><span class="nz-b-numbox"><span class="dots">؟</span><span class="fill">' + FA(it.number) + '</span></span><div class="nz-b-sent">' + esc(it.text) + '</div></div>'; }).join('') + '</div>';
     }
     if (bd.kind === 'group') {
       return '<div class="nz-board nz-board-group">' + bd.groups.map(function (g) { return '<div class="nz-b-row nz-b-grp"><b class="nz-b-gname">' + esc(g.group) + '</b><div class="nz-b-gwords">' + g.words.map(function (w) { return '<span class="nz-b-gw' + (w === g.odd ? ' odd' : '') + '">' + esc(w) + '</span>'; }).join('') + '</div></div>'; }).join('') + '</div>';

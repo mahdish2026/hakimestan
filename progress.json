@@ -1523,13 +1523,26 @@
       "full automated runs with think-bar presses, zero page errors: d09 reached the closing stage (جمع‌بندی) at 600 s (film-d09fix-t600.png); d01 at stage A4 with 8 presses at 600 s and d13 at stage A3 with 3 presses (film-d01fix-t600.png, film-d13fix-t600.png); their final end is not confirmed by the run",
       "full automated runs for d01, d02, d03 finished with zero page errors and think-bar presses (7, 8, 8). No screenshot was saved in these runs (the capture step did not fire; script issue), so their stage at the end is unconfirmed",
       "end-state captures (filmend.mjs, 700 s): d01 at A4 with clock 11:22 / 6:20 and still playing; d02 at A5 with clock 11:40 / 5:21 and still playing; d03 at 7:41 / 5:19 stopped at the think bar, its continue button visible at 1000px. Zero page errors. The elapsed clock runs past the film duration on d01 and d02: suspected time-display or clock bug, to investigate",
-      "clock \"overrun\" was a misreading: the RTL clock text is elapsed / total, shown reversed. Live sampling (clock.mjs, d01) shows 1:43 / 11:22 then 2:05 / 11:22, so playback is normal. Clamp kept as a harmless guard (sw 531)."
+      "clock \"overrun\" was a misreading: the RTL clock text is elapsed / total, shown reversed. Live sampling (clock.mjs, d01) shows 1:43 / 11:22 then 2:05 / 11:22, so playback is normal. Clamp kept as a harmless guard (sw 531).",
+      "d05 a1 table desktop 1280x800 checked (.cache/audit-source/d01-a1-d05a1.png), zero errors",
+      "d06 a1: 5 rows merged to 4 (b8cb66e); desktop d01-a1-d06a1c.png, 390px d01-a1-d06a1m.png, pop-in d01-a1-d06anim.png; zero errors",
+      "d08 a2: two-column sequence (.nz-board-tight), all 8 items visible (d01-a2-d08a2d.png), zero errors",
+      "d09 a1: 4-row table of 7 combined words; desktop d01-a1-d09a1c.png, 390px d01-a1-d09a1m.png",
+      "d10 a2 fits (d01-a2-d10a2.png), zero errors",
+      "d11 a2 fits (d01-a2-d11a2.png), zero errors",
+      "d12 a1 fits (d01-a1-d12a1.png), zero errors",
+      "d13 a1 table checked at 1280x800 (d01-a1-d13a1.png), zero errors",
+      "d14 a1: spec 4a99932, rows shortened (sw 526); desktop d01-a1-d14a1c.png fits (viewed); 390px d01-a1-d14a1m.png fits",
+      "d14 a2: 4 items, fits at 1280x800 (d01-a2-d14a2.png)",
+      "d14 a3 report table (d01-a3-d14a3.png), zero errors",
+      "d13 a2 (14 items): >10-item sequences use 3 columns and a scrollable list (max-height 230px, .nz-board-dense in boards.css, boards.js). Real-time 1280x800 check d01-a2-d13a2f.png: items 1-9 visible, rest scroll inside card, zero errors. Earlier 2-column version (d01-a2-d13a2.png) clipped at item 8."
     ],
     "remaining": [
       "d13 and d17 full playback in real time",
       "push and PR #300 update: only after user permission",
       "confirm the end of d01 and d13 full playback (both were still in the middle at 600 s)",
-      "re-run capture for d01, d02, d03 end state (script capture step did not fire); confirm end of d01 and d13"
+      "re-run capture for d01, d02, d03 end state (script capture step did not fire); confirm end of d01 and d13",
+      "d08 a2 rows 3-5 clipped at 1280x800 in realshot3 run (d01-a2-d08a2.png); d08a2d (two-column) is the fixed version — re-verify at 1280x800"
     ]
   },
   "user_requests_latest": {

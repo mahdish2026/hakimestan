@@ -111,3 +111,11 @@
 .nz-answer-live .nz-b-tbl > .nz-b-trow:nth-child(5) .fill { animation-delay: 1.6s; }
 .nz-answer-live .nz-b-tbl > .nz-b-trow:nth-child(6) .fill { animation-delay: 2.05s; }
 @media (prefers-reduced-motion: reduce) { .nz-answer-live .nz-b-trow .fill { animation: none; } }
+
+/* very long sequences (more than 10 items): three narrow columns so all items fit the card */
+.nz-board-dense{grid-template-columns:1fr 1fr 1fr;gap:3px 6px}
+.nz-board-dense .nz-b-seqrow{padding:2px 6px;gap:5px}
+.nz-board-dense .nz-b-sent{font-size:.8em;line-height:1.35}
+.nz-board-dense .nz-b-numbox{transform:scale(.85)}
+/* the list scrolls inside the card so no item is hidden on short screens */
+.nz-board-dense{max-height:230px;overflow-y:auto;padding:2px 4px 2px 2px;scrollbar-width:thin}
