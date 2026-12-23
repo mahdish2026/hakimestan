@@ -1,0 +1,51 @@
+/* Negaresh film polish (shared by the Negaresh lesson-film pages).
+   Loaded after each dNN/film.css. CSS only: layout, scene logic and audio are untouched. */
+
+/* kicker becomes a soft pill */
+.stage .nz-film-kicker {
+  display: inline-block; align-self: flex-start; padding: 3px 12px; border-radius: 999px;
+  background: linear-gradient(90deg, #efe8fb, #e6f7f3); color: #6a4ba6 !important;
+  font-size: 15px !important; box-shadow: inset 0 0 0 1px #e0d5f5;
+}
+
+/* title with a gradient accent and a short underline */
+.stage .nz-film-title {
+  background: linear-gradient(90deg, #175e55 0%, #2b59c3 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  text-wrap: balance;
+}
+
+/* question sits in a soft card with an accent bar */
+.stage .nz-film-question {
+  position: relative; padding: 8px 14px 8px 12px; margin-top: 4px;
+  background: #f7fbfa; border-inline-start: 4px solid #0f766e; border-radius: 12px;
+  color: #3e5b58 !important; font-size: 17px !important;
+}
+
+/* answer badge keeps its warm tone but gets depth */
+.stage .nz-stage-badge { box-shadow: 0 3px 10px rgba(217, 154, 34, .18); }
+
+/* art frame: soft inner glow and caption band */
+.stage .nz-film-art { position: relative; }
+.stage .nz-film-art::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -60px 60px -40px rgba(15, 118, 110, .12);
+}
+.stage .nz-art-caption {
+  background: linear-gradient(180deg, rgba(255,255,255,0), #ffffff 40%);
+  letter-spacing: .1px;
+}
+
+/* gentle moving sparkle in the background corner */
+.stage .nz-film-bg::after { animation: nzPolishTwinkle 4.5s ease-in-out infinite; }
+@keyframes nzPolishTwinkle { 0%,100% { opacity: .45; } 50% { opacity: .9; } }
+
+/* entrance of the panel body */
+.stage .nz-film-panel > * { animation: nzPolishIn .5s ease-out both; }
+.stage .nz-film-panel > :nth-child(2) { animation-delay: .06s; }
+.stage .nz-film-panel > :nth-child(3) { animation-delay: .12s; }
+@keyframes nzPolishIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage .nz-film-bg::after, .stage .nz-film-panel > * { animation: none !important; }
+}
