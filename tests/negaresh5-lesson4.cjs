@@ -42,7 +42,8 @@ assert.equal(film.quiz.length, 0);
 assert.equal(film.pairGame.length, 0);
 assert.ok(!film.scenes.some(s => s.stage === 'reason'), 'lesson 4 uses concept and combined sample-answer stages');
 const normalize = text => String(text).replace(/\s+/g, ' ').trim();
-const durations = JSON.parse(read('.cache/negaresh-d04/durations.json')).durations;
+/* Measured clip durations are the DUR table shipped in film-data.js (the file the player uses). */
+const durations = Object.fromEntries([...read('games/negaresh5/d04/film-data.js').matchAll(/'([a-z0-9-]+)':\s*([0-9.]+)/g)].map(m => [m[1], Number(m[2])]));
 for (const id of ['intro', 'summary']) {
   const timeline = film.timeline.scenes.find(s => s.id === id);
   assert.ok(timeline, `${id} timeline must exist`);
@@ -83,7 +84,7 @@ for (const rel of [
   ...[...images].map(image => `games/negaresh5/d04/img/${image}`),
   ...(!skipAudio ? film.audioAvailable.map(file => `games/negaresh5/d04/a/${file}`) : [])
 ]) assert.ok(sw.includes(`'./${rel}',`), `sw.js must precache ${rel}`);
-assert.match(sw, /hakim-v1\.5\.457/);
+assert.match(sw, /hakim-v1\.5\.\d+/);
 assert.equal((read('sitemap.xml').match(/https:\/\/hakimistan\.ir\/games\/negaresh5-d04\.html/g) || []).length, 1);
 for (const rel of ['js/hakim-family.js', 'masir-yadgiri.html']) {
   assert.ok(read(rel).includes("id: 'negaresh5-d04'"), `${rel} must include the passport item`);

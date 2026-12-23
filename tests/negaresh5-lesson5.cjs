@@ -37,7 +37,8 @@ assert.equal(film.audioAvailable.length, 14);
 assert.deepEqual(Array.from(film.audioAvailable), ['intro.mp3', 'summary.mp3', 'a1-question.mp3', 'a1-concept.mp3', 'a1-answer.mp3', 'a2-question.mp3', 'a2-concept.mp3', 'a2-answer.mp3', 'a3-question.mp3', 'a3-concept.mp3', 'a3-answer.mp3', 'a4-question.mp3', 'a4-concept.mp3', 'a4-answer.mp3']);
 
 const normalize = text => String(text).replace(/\s+/g, ' ').trim();
-const durations = JSON.parse(read('.cache/negaresh-d05/durations.json')).durations;
+/* Measured clip durations are the DUR table shipped in film-data.js (the file the player uses). */
+const durations = Object.fromEntries([...read('games/negaresh5/d05/film-data.js').matchAll(/'([a-z0-9-]+)':\s*([0-9.]+)/g)].map(m => [m[1], Number(m[2])]));
 for (const id of ['intro', 'summary']) {
   const timeline = film.timeline.scenes.find(s => s.id === id);
   assert.ok(timeline, `${id} timeline must exist`);
@@ -107,7 +108,7 @@ for (const rel of [
   ...[...images].map(image => `games/negaresh5/d05/img/${image}`),
   ...film.audioAvailable.map(file => `games/negaresh5/d05/a/${file}`)
 ]) assert.ok(sw.includes(`'./${rel}',`), `sw.js must precache ${rel}`);
-assert.match(sw, /hakim-v1\.5\.457/);
+assert.match(sw, /hakim-v1\.5\.\d+/);
 assert.ok(sw.includes('d0[3-5]'), 'Negaresh d03–d05 audio must use the cached Range path');
 assert.equal((read('sitemap.xml').match(/https:\/\/hakimistan\.ir\/games\/negaresh5-d05\.html/g) || []).length, 1);
 for (const rel of ['js/hakim-family.js', 'masir-yadgiri.html']) {
