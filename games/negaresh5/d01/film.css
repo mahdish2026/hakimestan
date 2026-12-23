@@ -260,3 +260,17 @@ button.nz-name-field:focus-visible { outline: 3px solid var(--y); outline-offset
 .nz-b-line .nz-b-sent{font-size:1.02rem}
 .nz-b-line .nz-b-blank .dots{color:#334155;font-weight:800}
 @media (prefers-reduced-motion:reduce){.nz-b-row{opacity:1!important}}
+
+/* phone: in-stage board hidden; full-size board card under the film */
+@media (max-width: 700px){ .nz-film-panel .nz-board{display:none} }
+.nz-mob-board{margin:12px 0 0;padding:10px;border-radius:18px;background:#fff;border:2px solid #99f6e4;box-shadow:0 6px 18px rgba(15,118,110,.12);direction:rtl}
+.nz-mob-board .nz-b-head,.nz-mob-board .nz-b-row{opacity:1!important}
+.nz-mob-board .nz-b-head{font-size:1rem}
+.nz-mob-board .nz-b-words{font-size:1.1rem;flex-wrap:wrap}
+.nz-mob-board .nz-b-sent{font-size:1.05rem}
+.nz-mob-board .dots{color:#94a3b8}
+.nz-mob-board .fill{display:none}
+.nz-mob-board.nz-answer-live .fill{display:inline}
+.nz-mob-board.nz-answer-live .dots{display:none}
+.nz-mob-board .nz-b-blank .fill{color:#dc2626;font-weight:900;background:#fee2e2;border-bottom:3px solid #dc2626;border-radius:8px;padding:0 6px}
+.nz-mob-board .nz-b-line{grid-template-columns:40px 1fr}

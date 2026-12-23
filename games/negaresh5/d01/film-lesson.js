@@ -13,6 +13,32 @@
   function button(label, cls) { return '<button type="button" class="' + (cls || 'ol-btn ghost') + '">' + label + '</button>'; }
 
   /* ───────────── film scene: one readable frame per narration chunk ───────────── */
+  /* Phone layout: the film stage is scaled down, so the book board is shown
+     as a full-size card under the film (same content, readable text). */
+  var MB = null;
+  function mobileBoardEl() {
+    if (MB) return MB;
+    var holder = document.getElementById('olHolder'); var wrap = holder && holder.parentNode;
+    if (!wrap) return null;
+    MB = document.createElement('div'); MB.className = 'nz-mob-board'; MB.hidden = true; MB.setAttribute('aria-live', 'off');
+    wrap.insertBefore(MB, holder.nextSibling);
+    return MB;
+  }
+  function boardHTML(bd) {
+    if (bd.kind === 'pairs') {
+      return '<div class="nz-board nz-board-pairs"><div class="nz-b-head"><span>' + esc(bd.head[0]) + '</span><span>' + esc(bd.head[1]) + '</span></div>' +
+        bd.rows.map(function (r) { return '<div class="nz-b-row"><div class="nz-b-words"><span class="dots">' + r.emoji + ' ؟ ↔ ؟</span><span class="fill"><b>' + esc(r.a) + '</b><i>↔</i><b>' + esc(r.b) + '</b></span></div><div class="nz-b-sent"><span class="dots">……………………</span><span class="fill">' + esc(r.sentence) + '</span></div></div>'; }).join('') + '</div>';
+    }
+    return '<div class="nz-board nz-board-blanks">' + bd.rows.map(function (r) { return '<div class="nz-b-row nz-b-line"><span class="nz-b-emo">' + r.emoji + '</span><div class="nz-b-sent">' + esc(r.before ? r.before + ' ' : '') + '<span class="nz-b-blank"><span class="dots">……</span><span class="fill">' + esc(r.answer) + '</span></span> ' + esc(r.after) + '</div></div>'; }).join('') + '</div>';
+  }
+  function syncMobileBoard(meta, live) {
+    var el = mobileBoardEl(); if (!el) return;
+    var small = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+    if (!small || !meta.board) { el.hidden = true; return; }
+    if (el.dataset.k !== meta.id) { el.dataset.k = meta.id; el.innerHTML = boardHTML(meta.board); }
+    el.classList.toggle('nz-answer-live', !!live);
+    el.hidden = false;
+  }
   function filmScene(meta) {
     return function (st, K) {
       var bg = K.box(st, 'nz-film-bg', 0, 0, 1280, 720);
@@ -61,6 +87,7 @@
           var a = i === current ? K.ap(t, C(i) - .18, .38) : 0;
           K.show(layer, a, a > .001 ? 14 : 0);
         });
+        syncMobileBoard(meta, answerLive);
         var t0 = C(0);
         boardRows.forEach(function (row, i) { var ba = K.ap(t, t0 + i * .9, .6); K.show(row, ba, ba > .001 ? 10 : 0); });
         counter.textContent = FA(current + 1) + ' از ' + FA(layers.length);
