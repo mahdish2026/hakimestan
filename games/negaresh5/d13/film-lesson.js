@@ -44,6 +44,7 @@
       var layers = display.map(function (text) { return K.el('div', 'nz-chunk', host, esc(text)); });
       K.el('div', 'sr-only', panel, esc(display.join('\n\n')));
       var counter = K.el('div', 'nz-chunk-counter', panel, 'زیرنویس این بخش');
+      if (boardRows.length) counter.style.display = 'none';
       var sound = K.el('div', 'nz-film-sound', panel, '🎧 صدای حکیم · زیرنویس همان جملهٔ فعلی است');
       return function (t, C) {
         if (window.NZBoards) window.NZBoards.syncMobile(meta.id, meta.board, meta.stage === 'answer' || meta.stage === 'reason');
