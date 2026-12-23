@@ -1053,3 +1053,18 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 .nz-open-n { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #f6c343, #f08a24); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 14px; }
 .nz-open-item p { margin: 8px 0 2px; padding: 10px 12px; border-radius: 12px; background: #eefcf4; color: #1d6b3d; line-height: 2; animation: boardIn .35s ease both; }
 @media (prefers-reduced-motion: reduce) { .nz-open-item, .nz-open-item p { animation: none; } }
+
+/* >>> tabs-motion (station tab bar: entrance, hover lift, active glow; appearance only) */
+.ol-tabs button { transition: transform .22s ease, box-shadow .22s ease, background .25s ease, color .25s ease; }
+.ol-tabs button:hover:not([aria-selected="true"]) { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(30, 60, 120, .14); }
+.ol-tabs button[aria-selected="true"] { box-shadow: 0 0 0 4px rgba(246, 195, 67, .3), 0 8px 18px rgba(20, 90, 80, .25); }
+.ol-tabs button:active { transform: translateY(1px) scale(.98); }
+.ol-tabs button { animation: boardIn .45s ease both; }
+.ol-tabs button:nth-child(2) { animation-delay: .04s; }
+.ol-tabs button:nth-child(3) { animation-delay: .08s; }
+.ol-tabs button:nth-child(4) { animation-delay: .12s; }
+.ol-tabs button:nth-child(5) { animation-delay: .16s; }
+.ol-tabs button:nth-child(n+6) { animation-delay: .2s; }
+@media (prefers-reduced-motion: reduce) {
+  .ol-tabs button, .ol-tabs button:hover { animation: none !important; transition: none; transform: none; }
+}
