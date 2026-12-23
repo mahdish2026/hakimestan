@@ -99,4 +99,5 @@
 /* long sequences (more than 5 items) get tighter rows so the whole list fits the card */
 .nz-board-tight .nz-b-seqrow{padding:3px 10px;gap:8px}
 .nz-board-tight .nz-b-sent{font-size:.92em;line-height:1.5}
-.nz-board-tight{gap:4px}
+.nz-board-tight{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;align-content:start}
+.nz-board-tight .nz-b-seqrow{min-height:0}
