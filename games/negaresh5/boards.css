@@ -1,0 +1,65 @@
+/* Negaresh 5 shared book-style boards (see boards.js) */
+/* d01 book-style boards (a3 opposite-word table, a4 connector blanks) */
+.nz-board{display:flex;flex-direction:column;gap:8px;margin:10px 0 0;direction:rtl}
+.nz-b-head,.nz-b-row{display:grid;grid-template-columns:minmax(150px,.8fr) 1.6fr;gap:0;border-radius:14px;overflow:hidden}
+.nz-b-head{font-weight:800;color:#fff;background:linear-gradient(90deg,#0f766e,#14b8a6);padding:6px 12px;font-size:.95rem}
+.nz-b-head span{padding:2px 6px}
+.nz-b-row{background:#fff;border:2px solid #99f6e4;box-shadow:0 4px 0 #ccfbf1;opacity:0}
+.nz-b-words{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;border-left:2px dashed #99f6e4;font-size:1.05rem}
+.nz-b-words b{color:#be185d;font-size:1.15rem}
+.nz-b-words i{color:#0f766e;font-style:normal;font-weight:800}
+.nz-b-sent{padding:8px 12px;line-height:1.9;font-size:1rem}
+.nz-board .dots{color:#94a3b8;letter-spacing:2px}
+.nz-board .fill{display:none}
+.nz-answer-live .nz-board .fill{display:inline}
+.nz-answer-live .nz-board .dots{display:none}
+.nz-b-blank{position:relative;display:inline-block;min-width:3.2em;text-align:center}
+.nz-b-blank .fill{color:#dc2626;font-weight:900;background:#fee2e2;border-bottom:3px solid #dc2626;border-radius:8px;padding:0 6px}
+.nz-b-line{grid-template-columns:44px 1fr;align-items:center}
+.nz-b-line .nz-b-emo{font-size:1.5rem;text-align:center}
+.nz-b-line .nz-b-sent{font-size:1.02rem}
+.nz-b-line .nz-b-blank .dots{color:#334155;font-weight:800}
+@media (prefers-reduced-motion:reduce){.nz-b-row{opacity:1!important}}
+
+/* phone: in-stage board hidden; full-size board card under the film */
+@media (max-width: 700px){ .nz-film-panel .nz-board{display:none} }
+.nz-mob-board{margin:12px 0 0;padding:10px;border-radius:18px;background:#fff;border:2px solid #99f6e4;box-shadow:0 6px 18px rgba(15,118,110,.12);direction:rtl}
+.nz-mob-board .nz-b-head,.nz-mob-board .nz-b-row{opacity:1!important}
+.nz-mob-board .nz-b-head{font-size:1rem}
+.nz-mob-board .nz-b-words{font-size:1.1rem;flex-wrap:wrap}
+.nz-mob-board .nz-b-sent{font-size:1.05rem}
+.nz-mob-board .dots{color:#94a3b8}
+.nz-mob-board .fill{display:none}
+.nz-mob-board.nz-answer-live .fill{display:inline}
+.nz-mob-board.nz-answer-live .dots{display:none}
+.nz-mob-board .nz-b-blank .fill{color:#dc2626;font-weight:900;background:#fee2e2;border-bottom:3px solid #dc2626;border-radius:8px;padding:0 6px}
+.nz-mob-board .nz-b-line{grid-template-columns:40px 1fr}
+
+/* d01 a1 cards, a2 letter cloud */
+.nz-board-cards .nz-b-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.nz-b-chip{background:#fce7f3;border:2px solid #f472b6;color:#9d174d;border-radius:999px;padding:4px 14px;font-weight:800}
+.nz-b-card{display:flex;gap:10px;align-items:center;grid-template-columns:none;background:#fff;border:2px solid #ccfbf1;border-radius:16px;padding:8px 12px}
+.nz-b-num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font-weight:800}
+.nz-board-cloud .nz-b-letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:radial-gradient(circle at 50% 40%,#fdf2f8,#fbcfe8);border-radius:60px;padding:12px}
+.nz-b-letter{width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid #f472b6;display:grid;place-items:center;font-size:1.15rem;font-weight:800;color:#9d174d}
+.nz-board-cloud .nz-b-tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.nz-b-tile{display:inline-flex;align-items:center;justify-content:center;min-width:70px;background:radial-gradient(circle at 30% 25%,#fff,#fde68a);border:2px solid #d99a22;border-radius:999px;padding:6px 14px;font-size:1.1rem;font-weight:800;box-shadow:0 4px 0 #d99a22;opacity:0}
+.nz-b-tile .fill{display:none}
+.nz-answer-live .nz-b-tile .fill{display:inline}
+.nz-answer-live .nz-b-tile .dots{display:none}
+.nz-b-tile .dots{color:#94a3b8}
+.nz-mob-board .nz-b-tile{opacity:1!important}
+.nz-mob-board .nz-b-card{grid-template-columns:none}
+
+/* tree (d02 a2): centre word, letter branches with two word slots */
+.nz-board-tree{align-items:center}
+.nz-b-center{background:#fbcfe8;border:2px solid #db2777;border-radius:999px;padding:6px 22px;font-weight:900;font-size:1.2rem;color:#9d174d;box-shadow:0 4px 0 #f9a8d4}
+.nz-b-branches{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.nz-b-branch{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #99f6e4;border-radius:16px;padding:8px 10px;opacity:0}
+.nz-b-branch .nz-b-letter{flex:0 0 auto}
+.nz-b-bw{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.nz-b-bw span{background:#fef9c3;border:2px dashed #ca8a04;border-radius:10px;padding:4px 10px;min-width:60px;text-align:center}
+.nz-b-bw .fill{display:none;background:#fde68a;border:2px solid #d97706;font-weight:800;color:#78350f}
+.nz-answer-live .nz-b-bw .fill{display:inline-block}
+.nz-answer-live .nz-b-bw .dots{display:none}
+.nz-mob-board .nz-b-branch{opacity:1!important}

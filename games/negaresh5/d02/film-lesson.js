@@ -31,6 +31,7 @@
       if (answerLive) panel.classList.add('nz-answer-live');
       var answerBanner = meta.stage === 'answer' ? K.el('div', 'nz-answer-banner', panel, '✨ پاسخ نمونه ✨') : null;
       var host = K.el('div', 'nz-chunks', panel);
+      var boardRows = (meta.board && window.NZBoards) ? window.NZBoards.mount(panel, meta.board, host) : [];
       /* All readable paragraphs stay visible.  Their entrance is only an
          animation; it is not presented as measured speech alignment. */
       var display = meta.displayText || meta.text;
@@ -43,6 +44,8 @@
           K.show(layer, a, a > .001 ? 7 : 0);
         });
         counter.textContent = 'متن کامل · ' + FA(layers.length) + ' بند';
+        if (window.NZBoards) window.NZBoards.syncMobile(meta.id, meta.board, meta.stage === 'answer' || meta.stage === 'reason');
+        boardRows.forEach(function (row, i) { var ba = K.ap(t, C(0) + i * .9, .6); K.show(row, ba, ba > .001 ? 10 : 0); });
         var still = false; try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
         if (visual) visual(t, still);
         else artImage.style.transform = still ? '' : 'scale(' + (1 + .018 * Math.sin(t * .55)).toFixed(4) + ')';
