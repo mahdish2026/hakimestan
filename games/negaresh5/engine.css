@@ -919,3 +919,21 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 @media (prefers-reduced-motion: reduce) {
   .ol-game .ol-ord > *, .ol-game .ol-pair .ol-opt, .ol-game .ol-pool .ol-chip { animation: none !important; }
 }
+
+/* >>> game-motion (slow drift of each game's picture and twinkling sparkles; appearance only) */
+@keyframes gmDrift { 0% { background-size: 100% 100%, 104% 104%; } 100% { background-size: 100% 100%, 114% 114%; } }
+@keyframes gmTwinkle { 0%, 100% { opacity: .25; transform: scale(.9); } 50% { opacity: .9; transform: scale(1.1); } }
+.ol-pane.on > .ol-card { animation: gmDrift 26s ease-in-out infinite alternate; }
+.ol-pane.on > .ol-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 14%, #ffe27a 0 3px, transparent 4px),
+    radial-gradient(circle at 92% 22%, #9fd8ff 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 15% 86%, #ffd0f0 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 88% 82%, #bff5d6 0 3px, transparent 4px);
+  animation: gmTwinkle 3.2s ease-in-out infinite;
+}
+.ol-pane.on > .ol-card::after { animation-delay: 0s, 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .ol-pane.on > .ol-card, .ol-pane.on > .ol-card::after { animation: none !important; }
+}
