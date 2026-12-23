@@ -220,6 +220,7 @@
     function render() {
       var answered = state.filter(function (x) { return x !== null; }).length;
       root.innerHTML = '<div class="nz-game nz-tf"><p>هر جمله را بخوان و بگو <b>درست</b> است یا <b>نادرست</b>. با هر جواب، توضیحش هم نشان داده می‌شود.</p>' +
+        '<div class="nz-tf-progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + FARSI_TF.length + '" aria-valuenow="' + answered + '"><span style="width:' + Math.round(answered / FARSI_TF.length * 100) + '%"></span></div>' +
         '<ol class="nz-tf-list">' + FARSI_TF.map(function (it, i) {
           var st = state[i], res = st === null ? '' : (st.ok ? ' ok' : ' no');
           return '<li class="nz-tf-item' + res + '" data-tf-item="' + i + '"><div class="nz-tf-q"><span class="nz-tf-n">' + G.FA(i + 1) + '</span> ' + G.esc(it.q) + '</div>' +

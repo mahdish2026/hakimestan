@@ -961,3 +961,19 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 @media (prefers-reduced-motion: reduce) {
   .nz-tf-progress > span, .nz-tf-item.ok, .nz-tf-item.no, .nz-tf-why { animation: none !important; }
 }
+
+/* >>> station-usability (keyboard focus, touch targets, hover feedback; appearance only) */
+.ol-btn:focus-visible, .ol-opt:focus-visible, .ol-blank:focus-visible, .ol-tab:focus-visible, [data-tf]:focus-visible, [role="tab"]:focus-visible {
+  outline: 3px solid #f6c343; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(246, 195, 67, .28);
+}
+.nz-tf-btns .ol-btn, .ol-opt, .ol-btn { min-height: 44px; }
+.ol-btn:not(:disabled):hover, .ol-opt:not(:disabled):hover { transform: translateY(-2px); transition: transform .18s ease, box-shadow .18s ease; }
+.ol-btn:not(:disabled):active, .ol-opt:not(:disabled):active { transform: translateY(1px) scale(.98); }
+.nz-tf-item:hover { box-shadow: 0 8px 22px rgba(20, 60, 90, .12); }
+@media (max-width: 560px) {
+  .nz-tf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .nz-tf-btns .ol-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ol-btn:not(:disabled):hover, .ol-opt:not(:disabled):hover { transform: none; }
+}
