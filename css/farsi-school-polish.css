@@ -1,0 +1,9 @@
+/* Farsi school page polish: hover depth, clear focus, calm entrance. CSS only. */
+a[href*="farsi-film"], a[href*="negaresh5"], a[href*="farsi5"], button { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+a[href*="farsi-film"]:hover, a[href*="negaresh5"]:hover, a[href*="farsi5"]:hover { transform: translateY(-2px); }
+:focus-visible { outline: 3px solid #d9a441; outline-offset: 3px; }
+@keyframes fsPolishIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+main section, .section, .card-grid > * { animation: fsPolishIn .45s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
