@@ -1,4 +1,4 @@
-/* d06 board specs (explicit); read by boards.js via NZ_BOARDS[activity id] */
+/* board specs (explicit); read by boards.js via NZ_BOARDS[activity id] */
 window.NZ_BOARDS = {
  "a1": {
   "kind": "table",
@@ -26,15 +26,9 @@ window.NZ_BOARDS = {
     }
    ],
    [
-    "جاودان",
+    "جاودان، آزاده",
     {
-     "a": "جاودانگی"
-    }
-   ],
-   [
-    "آزاده",
-    {
-     "a": "آزادگی (پیشنهادی)"
+     "a": "جاودانگی؛ آزادگی (پیشنهادی)"
     }
    ]
   ]
