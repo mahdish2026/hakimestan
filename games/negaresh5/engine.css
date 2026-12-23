@@ -1070,3 +1070,8 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 @media (prefers-reduced-motion: reduce) {
   .ol-tabs button, .ol-tabs button:hover { animation: none !important; transition: none; transform: none; }
 }
+
+/* Mobile: keep page content clear of the fixed Hakim guide bubble (bottom-left). */
+@media (max-width: 600px) {
+  body { padding-bottom: 200px; }
+}
