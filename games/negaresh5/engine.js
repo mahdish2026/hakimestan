@@ -605,7 +605,7 @@
   var lastSub = null;
   function paint() {
     stageDraw(cur, t, sc());
-    var tot = total(), g = sc().start + t, f = 100 * g / tot;
+    var tot = total(), g = Math.min(tot, sc().start + t), f = 100 * g / tot;
     $('#olBar i').style.width = f.toFixed(2) + '%'; $('#olBar').setAttribute('aria-valuenow', String(Math.round(f)));
     var mm = function (x) { return FA(Math.floor(x / 60) + ':' + ('0' + Math.floor(x % 60)).slice(-2)); };
     $('#olTime').textContent = mm(g) + ' / ' + mm(tot);
