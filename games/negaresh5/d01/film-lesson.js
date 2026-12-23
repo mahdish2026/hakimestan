@@ -25,11 +25,21 @@
     return MB;
   }
   function boardHTML(bd) {
+    var rowsHTML;
     if (bd.kind === 'pairs') {
       return '<div class="nz-board nz-board-pairs"><div class="nz-b-head"><span>' + esc(bd.head[0]) + '</span><span>' + esc(bd.head[1]) + '</span></div>' +
         bd.rows.map(function (r) { return '<div class="nz-b-row"><div class="nz-b-words"><span class="dots">' + r.emoji + ' ؟ ↔ ؟</span><span class="fill"><b>' + esc(r.a) + '</b><i>↔</i><b>' + esc(r.b) + '</b></span></div><div class="nz-b-sent"><span class="dots">……………………</span><span class="fill">' + esc(r.sentence) + '</span></div></div>'; }).join('') + '</div>';
     }
-    return '<div class="nz-board nz-board-blanks">' + bd.rows.map(function (r) { return '<div class="nz-b-row nz-b-line"><span class="nz-b-emo">' + r.emoji + '</span><div class="nz-b-sent">' + esc(r.before ? r.before + ' ' : '') + '<span class="nz-b-blank"><span class="dots">……</span><span class="fill">' + esc(r.answer) + '</span></span> ' + esc(r.after) + '</div></div>'; }).join('') + '</div>';
+    if (bd.kind === 'cards') {
+      return '<div class="nz-board nz-board-cards"><div class="nz-b-chips">' + bd.chips.map(function (w) { return '<span class="nz-b-chip">' + esc(w) + '</span>'; }).join('') + '</div>' +
+        bd.rows.map(function (r, i) { return '<div class="nz-b-row nz-b-card"><span class="nz-b-num">' + FA(i + 1) + '</span><div class="nz-b-sent"><span class="dots">…………………………………………</span><span class="fill">' + esc(r.sentence) + '</span></div></div>'; }).join('') + '</div>';
+    }
+    if (bd.kind === 'cloud') {
+      return '<div class="nz-board nz-board-cloud"><div class="nz-b-letters">' + bd.letters.map(function (x) { return '<span class="nz-b-letter">' + esc(x) + '</span>'; }).join('') + '</div>' +
+        '<div class="nz-b-tiles">' + bd.words.map(function (w) { return '<span class="nz-b-row nz-b-tile"><span class="dots">؟؟</span><span class="fill">' + esc(w) + '</span></span>'; }).join('') + '</div></div>';
+    }
+    rowsHTML = bd.rows.map(function (r) { return '<div class="nz-b-row nz-b-line"><span class="nz-b-emo">' + r.emoji + '</span><div class="nz-b-sent">' + esc(r.before ? r.before + ' ' : '') + '<span class="nz-b-blank"><span class="dots">……</span><span class="fill">' + esc(r.answer) + '</span></span> ' + esc(r.after) + '</div></div>'; }).join('');
+    return '<div class="nz-board nz-board-blanks">' + rowsHTML + '</div>';
   }
   function syncMobileBoard(meta, live) {
     var el = mobileBoardEl(); if (!el) return;
@@ -60,19 +70,9 @@
       var answerBanner = meta.stage === 'answer' ? K.el('div', 'nz-answer-banner', panel, '✨ پاسخ نمونه ✨') : null;
       var boardRows = [];
       if (meta.board) {
-        var bd = meta.board, bwrap = K.el('div', 'nz-board nz-board-' + bd.kind, panel);
-        if (bd.kind === 'pairs') {
-          var head = K.el('div', 'nz-b-head', bwrap, '<span>' + esc(bd.head[0]) + '</span><span>' + esc(bd.head[1]) + '</span>');
-          bd.rows.forEach(function (r) {
-            var row = K.el('div', 'nz-b-row', bwrap, '<div class="nz-b-words"><span class="dots">' + r.emoji + ' ؟ ↔ ؟</span><span class="fill"><b>' + esc(r.a) + '</b><i>↔</i><b>' + esc(r.b) + '</b></span></div><div class="nz-b-sent"><span class="dots">' + '……………………' + '</span><span class="fill">' + esc(r.sentence) + '</span></div>');
-            boardRows.push(row);
-          });
-        } else {
-          bd.rows.forEach(function (r) {
-            var row = K.el('div', 'nz-b-row nz-b-line', bwrap, '<span class="nz-b-emo">' + r.emoji + '</span><div class="nz-b-sent">' + esc(r.before ? r.before + ' ' : '') + '<span class="nz-b-blank"><span class="dots">……</span><span class="fill">' + esc(r.answer) + '</span></span> ' + esc(r.after) + '</div>');
-            boardRows.push(row);
-          });
-        }
+        var bwrap = K.el('div', 'nz-board-wrap', panel);
+        bwrap.innerHTML = boardHTML(meta.board);
+        boardRows = Array.prototype.slice.call(bwrap.querySelectorAll('.nz-b-row'));
       }
       var host = K.el('div', 'nz-chunks', panel);
       var layers = meta.text.map(function (text) { return K.el('div', 'nz-chunk', host, esc(text)); });

@@ -126,6 +126,8 @@
      answer word is filled in red during the answer stage. */
   function boardFor(a) {
     if (a.id === 'a3' && a.pairs) return { kind: 'pairs', head: ['واژه‌های مخالف', 'جملهٔ نمونه'], rows: a.pairs.map(function (p) { return { a: p.a, b: p.b, emoji: p.emoji, sentence: p.sentence }; }) };
+    if (a.id === 'a1' && a.sentences && a.words) return { kind: 'cards', chips: a.words.map(function (w) { return w.word; }), rows: a.sentences.map(function (x) { return { sentence: x }; }) };
+    if (a.id === 'a2' && a.letters && a.words) return { kind: 'cloud', letters: a.letters, words: a.words };
     if (a.id === 'a4' && a.connectors) return { kind: 'blanks', rows: a.connectors.map(function (c) { return { before: c.before, after: c.after, answer: c.sample, emoji: c.emoji }; }) };
     return null;
   }
