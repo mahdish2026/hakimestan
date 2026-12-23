@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
 <meta name="description" content="درس ۶ نگارش پنجم «سرود ملّی» — فیلم اختصاصی صفحه‌های ۳۴ تا ۳۷ با توضیح، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.">
-<meta name="hakim-name-gate" content="off">
+<meta name="hakim-name-gate" content="on">
 <title>درس ۶: سرود ملّی | نگارش پنجم حکیمستان</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <!-- hakim-meta:start -->
@@ -97,8 +97,9 @@
     OLOOM.start({ gameId: 'negaresh5-d06' });
   }
   /* Same site-wide student identity as the lobby and other games.  Do not
-     start a local film or report before that identity exists. The film never asks for a name; it only shows the site-wide one. */
-  startLesson();
+     start a local film or report before that identity exists. */
+  if (window.HakimStudent && typeof HakimStudent.require === 'function') HakimStudent.require(startLesson);
+  else startLesson();
 })();
 </script>
 <script src="../js/hakim-visit.js" defer></script>
