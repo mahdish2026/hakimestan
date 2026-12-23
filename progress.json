@@ -1471,6 +1471,6 @@
   "user_requests_latest": {
     "night_subtitles": "fixed and verified: d13 night theme (key hakim.negaresh5.film.theme) .ol-sub computed colour rgb(228,243,238) on rgb(20,39,37) (commit 6546c8f, sw 510)",
     "non_table_animations": "open: user asked for lively animations other than tables where suitable; not started",
-    "film_layout_pro": "open: d13 playing at 1280x800: the control bar sits below the fold (y≈800+). A max-height cap on #olHolder was tried and reverted: the bottom subtitle bar then overflowed the right edge. Next: give the stage a proper flex layout so controls stay in view; check 390px"
+    "film_layout_pro": "fixed on d13 (commit 3edc466, sw 511): engine fit() offset 200→270 and subtitle/controls set to picture width. At 1280×800 picture, subtitle, controls and settings row are all visible; at 390px picture 366px wide, no overflow. Still to check on other films (d01–d17) and the d17 playback."
   }
 }
