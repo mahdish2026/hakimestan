@@ -32,6 +32,22 @@
       var answerLive = meta.stage === 'answer' || meta.stage === 'reason';
       if (answerLive) panel.classList.add('nz-answer-live');
       var answerBanner = meta.stage === 'answer' ? K.el('div', 'nz-answer-banner', panel, '✨ پاسخ نمونه ✨') : null;
+      var boardRows = [];
+      if (meta.board) {
+        var bd = meta.board, bwrap = K.el('div', 'nz-board nz-board-' + bd.kind, panel);
+        if (bd.kind === 'pairs') {
+          var head = K.el('div', 'nz-b-head', bwrap, '<span>' + esc(bd.head[0]) + '</span><span>' + esc(bd.head[1]) + '</span>');
+          bd.rows.forEach(function (r) {
+            var row = K.el('div', 'nz-b-row', bwrap, '<div class="nz-b-words"><span class="dots">' + r.emoji + ' ؟ ↔ ؟</span><span class="fill"><b>' + esc(r.a) + '</b><i>↔</i><b>' + esc(r.b) + '</b></span></div><div class="nz-b-sent"><span class="dots">' + '……………………' + '</span><span class="fill">' + esc(r.sentence) + '</span></div>');
+            boardRows.push(row);
+          });
+        } else {
+          bd.rows.forEach(function (r) {
+            var row = K.el('div', 'nz-b-row nz-b-line', bwrap, '<span class="nz-b-emo">' + r.emoji + '</span><div class="nz-b-sent">' + esc(r.before ? r.before + ' ' : '') + '<span class="nz-b-blank"><span class="dots">……</span><span class="fill">' + esc(r.answer) + '</span></span> ' + esc(r.after) + '</div>');
+            boardRows.push(row);
+          });
+        }
+      }
       var host = K.el('div', 'nz-chunks', panel);
       var layers = meta.text.map(function (text) { return K.el('div', 'nz-chunk', host, esc(text)); });
       var counter = K.el('div', 'nz-chunk-counter', panel, '');
@@ -45,6 +61,8 @@
           var a = i === current ? K.ap(t, C(i) - .18, .38) : 0;
           K.show(layer, a, a > .001 ? 14 : 0);
         });
+        var t0 = C(0);
+        boardRows.forEach(function (row, i) { var ba = K.ap(t, t0 + i * .9, .6); K.show(row, ba, ba > .001 ? 10 : 0); });
         counter.textContent = FA(current + 1) + ' از ' + FA(layers.length);
         dotEls.forEach(function (dot, i) { dot.classList.toggle('on', i === current); dot.classList.toggle('done', i < current); });
         /* A very small, optional drift keeps the picture film-like without

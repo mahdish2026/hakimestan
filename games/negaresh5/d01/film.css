@@ -238,3 +238,25 @@ button.nz-name-field:focus-visible { outline: 3px solid var(--y); outline-offset
   .ol-time { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ol-prog > i { animation: none; } }
+
+/* d01 book-style boards (a3 opposite-word table, a4 connector blanks) */
+.nz-board{display:flex;flex-direction:column;gap:8px;margin:10px 0 0;direction:rtl}
+.nz-b-head,.nz-b-row{display:grid;grid-template-columns:minmax(150px,.8fr) 1.6fr;gap:0;border-radius:14px;overflow:hidden}
+.nz-b-head{font-weight:800;color:#fff;background:linear-gradient(90deg,#0f766e,#14b8a6);padding:6px 12px;font-size:.95rem}
+.nz-b-head span{padding:2px 6px}
+.nz-b-row{background:#fff;border:2px solid #99f6e4;box-shadow:0 4px 0 #ccfbf1;opacity:0}
+.nz-b-words{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;border-left:2px dashed #99f6e4;font-size:1.05rem}
+.nz-b-words b{color:#be185d;font-size:1.15rem}
+.nz-b-words i{color:#0f766e;font-style:normal;font-weight:800}
+.nz-b-sent{padding:8px 12px;line-height:1.9;font-size:1rem}
+.nz-board .dots{color:#94a3b8;letter-spacing:2px}
+.nz-board .fill{display:none}
+.nz-answer-live .nz-board .fill{display:inline}
+.nz-answer-live .nz-board .dots{display:none}
+.nz-b-blank{position:relative;display:inline-block;min-width:3.2em;text-align:center}
+.nz-b-blank .fill{color:#dc2626;font-weight:900;background:#fee2e2;border-bottom:3px solid #dc2626;border-radius:8px;padding:0 6px}
+.nz-b-line{grid-template-columns:44px 1fr;align-items:center}
+.nz-b-line .nz-b-emo{font-size:1.5rem;text-align:center}
+.nz-b-line .nz-b-sent{font-size:1.02rem}
+.nz-b-line .nz-b-blank .dots{color:#334155;font-weight:800}
+@media (prefers-reduced-motion:reduce){.nz-b-row{opacity:1!important}}

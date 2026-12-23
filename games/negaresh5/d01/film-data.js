@@ -121,6 +121,14 @@
     return { parts: parts, adur: adur, cues: cues, ends: ends };
   }
   function pageLabel(page, prefix) { return (prefix ? prefix + ' · ' : '') + (String(page).indexOf('تا') >= 0 ? 'صفحه‌های ' : 'صفحهٔ ') + page + ' کتاب'; }
+  /* Book-style boards: a3 is the opposite-word table (word / word / sentence);
+     a4 is the connector sentence set where the blank is shown as dots and the
+     answer word is filled in red during the answer stage. */
+  function boardFor(a) {
+    if (a.id === 'a3' && a.pairs) return { kind: 'pairs', head: ['واژه‌های مخالف', 'جملهٔ نمونه'], rows: a.pairs.map(function (p) { return { a: p.a, b: p.b, emoji: p.emoji, sentence: p.sentence }; }) };
+    if (a.id === 'a4' && a.connectors) return { kind: 'blanks', rows: a.connectors.map(function (c) { return { before: c.before, after: c.after, answer: c.sample, emoji: c.emoji }; }) };
+    return null;
+  }
   function addScene(list, timelines, meta, text, pauseQuestion) {
     var tm = timing(meta.id, text), pause = null;
     var tail = TAIL;
@@ -165,7 +173,7 @@
           page: a.page, pageLabel: pageLabel(a.page), image: a.image, emoji: a.emoji,
           kind: 'activity', activity: a.id, stage: part.stage, label: part.label,
           badge: a.id === 'a2' && part.stage === 'concept' && a.pronunciationNote ? 'توضیح · «اُبر» فقط برای تلفظ، نه حروف چاپی' : part.label,
-          note: a.pronunciationNote || '', title: a.title, question: a.question
+          note: a.pronunciationNote || '', title: a.title, question: a.question, board: boardFor(a)
         }, part.text, part.pause);
       });
     });
