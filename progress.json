@@ -1376,14 +1376,11 @@
   "tf_feedback_audio": {
     "status": "partial",
     "done": [
-      "feedback clips for c01 Farsi true/false answers: games/negaresh5/game-audio/tf/c01/i01–i06.mp3 (voice-08; «آفرین!» or «نه!» + the on-screen explanation)",
-      "texts saved in .cache/farsi-station/tf-texts.json (c01, c02, c03, c04, c06; 6 items each)"
+      "feedback hook: builders (ch1, ch2, farsi-tf.js) dispatch nz-tf-answer after each answer; engine.js plays the clip keyed by the on-screen text from game-audio/fb/map.json (sw 504)",
+      "c01 six clips wired; browser: answering item 1 requests tf/c01/i01.mp3, zero errors (tfaudio.mjs)"
     ],
     "remaining": [
-      "clips for c02, c03, c04, c06 (24 items; ten per turn)",
-      "hook: engine.js fbWatch reads .ol-msg only; the .nz-tf-why feedback needs the observer to match its text (target is the parent li/root, so use querySelector on the target), and game-audio/fb/map.json keys (fbKey of the on-screen text) must be added",
-      "browser test of sound playback"
-    ],
-    "note": "engine hook not yet added: clips exist but do not play yet"
+      "clips and fb/map.json keys for c02, c03, c04, c06 (24 items; ten per turn)"
+    ]
   }
 }

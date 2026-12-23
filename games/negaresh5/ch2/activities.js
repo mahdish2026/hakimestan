@@ -32,6 +32,7 @@
       if (finished || state[i] !== null) return;
       var it = TF2[i], ok = val === it.ok;
       state[i] = { ok: ok };
+      try { document.dispatchEvent(new CustomEvent('nz-tf-answer', { detail: { text: (ok ? '✔ آفرین! ' : '✖ نه! ') + (it.why || '') } })); } catch (e) {}
       G.answer({ id: 'tf' + (i + 1), q: 'درست یا نادرست: ' + it.q, ans: val ? 'درست' : 'نادرست', correct: it.ok ? 'درست' : 'نادرست', ok: ok, why: ok ? it.why : '' });
       render();
       if (state.every(function (x) { return x !== null; })) finish();

@@ -363,6 +363,13 @@
     return FBp;
   }
   function fbKey(t) { return String(t || '').replace(/\u200c/g, '').replace(/\s+/g, ' ').trim(); }
+  /* بازخورد بازی‌های درست یا نادرست: هر جواب، همان متن روی صفحه را می‌خواند (کلیدها در game-audio/fb/map.json) */
+  document.addEventListener('nz-tf-answer', function (e) {
+    fbMap().then(function () {
+      var k = fbKey(e && e.detail && e.detail.text);
+      if (sfxOn && FBMAP && FBMAP[k]) { stopClip(); playSeq([FBMAP[k]]); }
+    });
+  });
   function fbWatch() {
     if (!window.MutationObserver) return;
     fbMap();
