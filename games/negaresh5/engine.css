@@ -808,3 +808,60 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 .ol-pane .ol-chip, .ol-pane .ol-opt { will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .ol-pane > .ol-card > .ol-h { animation: none; } }
 /* <<< game-art-own */
+
+/* >>> game-board-look (animated boards: blanks, word chips, pools, bins) */
+@keyframes boardFloat { 0%, 100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-4px) rotate(.4deg); } }
+@keyframes boardPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 180, 40, .45); } 60% { box-shadow: 0 0 0 8px rgba(245, 180, 40, 0); } }
+@keyframes boardPop { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes boardShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+.ol-game .ol-pool {
+  position: relative; border-radius: 22px; padding: 14px 12px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 214, 102, .22) 0 10px, transparent 11px),
+    radial-gradient(circle at 88% 74%, rgba(118, 200, 255, .22) 0 12px, transparent 13px),
+    linear-gradient(135deg, #fff9e8, #eef8ff 60%, #f6efff);
+  border: 2px dashed #e7c773;
+  box-shadow: inset 0 2px 10px rgba(120, 90, 20, .06);
+}
+.ol-game .ol-chip {
+  background: linear-gradient(160deg, #ffffff 0%, #f3f8ff 55%, #fff4da 100%);
+  border: 2px solid #9fc7f2; border-radius: 18px; padding: 9px 16px; font-size: 16px;
+  box-shadow: 0 6px 0 #b9d7f7, 0 10px 18px rgba(30, 60, 120, .12);
+  animation: boardFloat 3.6s ease-in-out infinite; animation-delay: var(--d, 0s);
+  transition: transform .18s ease, box-shadow .18s ease, background .25s ease;
+}
+.ol-game .ol-chip:nth-child(3n+1) { --d: -.6s; }
+.ol-game .ol-chip:nth-child(3n+2) { --d: -1.4s; }
+.ol-game .ol-chip:nth-child(3n) { --d: -2.2s; }
+.ol-game .ol-chip:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 9px 0 #b9d7f7, 0 16px 24px rgba(30, 60, 120, .18); }
+.ol-game .ol-chip:active { transform: translateY(3px); box-shadow: 0 2px 0 #b9d7f7; }
+.ol-game .ol-chip.sel {
+  background: linear-gradient(160deg, #fff3b0, #ffe27a 60%, #ffd45c);
+  border-color: #e0a419; box-shadow: 0 6px 0 #d19a16, 0 14px 22px rgba(224, 164, 25, .35);
+  animation: boardFloat 2.2s ease-in-out infinite, boardPop .35s ease;
+}
+.ol-game .ol-chip.ok {
+  background: linear-gradient(160deg, #d9fbe6, #b6f2cf 60%, #9fe9bd);
+  border-color: #3fb67a; box-shadow: 0 6px 0 #2f9a63, 0 12px 18px rgba(47, 154, 99, .28);
+  animation: boardPop .45s ease;
+}
+.ol-game .ol-chip.bad { background: linear-gradient(160deg, #ffe0e0, #ffc4c4); border-color: #e06666; box-shadow: 0 6px 0 #c24f4f; }
+.ol-game .ol-blank {
+  position: relative; border-radius: 14px; min-width: 96px;
+  border: 3px dashed #e5a92b; background: linear-gradient(90deg, #fff7d6, #fffdf3, #fff7d6);
+  background-size: 200% 100%; animation: boardShimmer 3.5s linear infinite, boardPulse 2.4s ease-out infinite;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.ol-game .ol-blank:hover { transform: scale(1.04); }
+.ol-game .ol-blank:not(:empty) { border-style: solid; border-color: #3a8fd9; animation: none; background: #eef7ff; }
+.ol-game .ol-bin, .ol-game .ol-drop, .ol-game .ol-slot {
+  border-radius: 18px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  background: linear-gradient(160deg, #ffffff, #f4f9ff);
+}
+.ol-game .ol-bin:hover, .ol-game .ol-drop:hover, .ol-game .ol-slot:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(30, 60, 120, .14); }
+.ol-game .ol-btext { line-height: 2.5; }
+.ol-game .ol-msg { animation: boardPop .4s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .ol-game .ol-chip, .ol-game .ol-blank, .ol-game .ol-chip.sel, .ol-game .ol-chip.ok, .ol-game .ol-msg { animation: none !important; }
+}
