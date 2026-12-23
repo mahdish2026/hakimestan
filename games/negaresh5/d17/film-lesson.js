@@ -33,6 +33,7 @@
       if (answerLive) panel.classList.add('nz-answer-live');
       var answerBanner = meta.stage === 'answer' ? K.el('div', 'nz-answer-banner', panel, '✨ پاسخ نمونه ✨') : null;
       var host = K.el('div', 'nz-chunks', panel);
+      var boardRows = (meta.board && window.NZBoards) ? window.NZBoards.mount(panel, meta.board, host) : [];
       host.setAttribute('aria-label', 'زیرنویس زمان‌بندی‌شده');
       /* Show one readable sentence at a time.  Long textbook passages must
          not be squeezed into a clipped wall of text; the complete transcript
@@ -43,6 +44,8 @@
       var counter = K.el('div', 'nz-chunk-counter', panel, 'زیرنویس این بخش');
       var sound = K.el('div', 'nz-film-sound', panel, '🎧 صدای حکیم · زیرنویس همان جملهٔ فعلی است');
       return function (t, C) {
+        if (window.NZBoards) window.NZBoards.syncMobile(meta.id, meta.board, meta.stage === 'answer' || meta.stage === 'reason');
+        boardRows.forEach(function (row, i) { var ba = K.ap(t, C(0) + i * .9, .6); K.show(row, ba, ba > .001 ? 10 : 0); });
         var current = 0;
         if (C) for (var i = 0; i < layers.length; i++) if (t >= C(i) - .05) current = i;
         layers.forEach(function (layer, i) {

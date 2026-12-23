@@ -8,6 +8,14 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function FA(v) { return String(v).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
 
+  /* Prose answers become numbered answer steps (generic fallback). */
+  function splitAnswer(text) {
+    var lines = String(text || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (lines.length && /:$|^پاسخ/.test(lines[0]) && lines.length > 1) lines.shift();
+    var items = lines.length > 1 ? lines : String(lines[0] || '').split(/(?<=[.!؟?])\s+/);
+    return items.map(function (x) { return x.replace(/^[\d۰-۹]+[.)]\s*/, '').trim(); }).filter(function (x) { return x && x.length > 1; }).slice(0, 8);
+  }
+
   /* Spec from an activity; null when the activity has no book-style board. */
   function specFor(a) {
     if (!a) return null;
@@ -17,6 +25,7 @@
     if (a.sentences && a.words) return { kind: 'cards', chips: a.words.map(function (w) { return w.word || w; }), rows: a.sentences.map(function (x) { return { sentence: x }; }) };
     if (a.letters && a.sampleWords) return { kind: 'tree', center: 'انجم', branches: a.letters.map(function (l) { return { letter: l, words: (a.sampleWords[l] || []).slice(0, 2) }; }) };
     if (a.letters && a.words) return { kind: 'cloud', letters: a.letters, words: a.words };
+    if (a.answer) return { kind: 'steps', items: splitAnswer(a.answer) };
     return null;
   }
 
@@ -39,6 +48,9 @@
     }
     if (bd.kind === 'gapwords') {
       return '<div class="nz-board nz-board-gap">' + bd.items.map(function (it) { return '<div class="nz-b-row nz-b-gapw"><span class="nz-b-gapshown"><span class="dots">' + esc(it.shown) + '</span><span class="fill">' + esc(it.answer) + '</span></span></div>'; }).join('') + '</div>';
+    }
+    if (bd.kind === 'steps') {
+      return '<div class="nz-board nz-board-seq nz-board-steps">' + bd.items.map(function (x, i) { return '<div class="nz-b-row nz-b-seqrow"><span class="nz-b-numbox"><span class="dots">؟</span><span class="fill">' + FA(i + 1) + '</span></span><div class="nz-b-sent"><span class="dots">…………………………</span><span class="fill">' + esc(x) + '</span></div></div>'; }).join('') + '</div>';
     }
     if (bd.kind === 'sequence') {
       return '<div class="nz-board nz-board-seq">' + bd.items.map(function (it, i) { return '<div class="nz-b-row nz-b-seqrow"><span class="nz-b-numbox"><span class="dots">؟</span><span class="fill">' + FA(it.number) + '</span></span><div class="nz-b-sent">' + esc(it.text) + '</div></div>'; }).join('') + '</div>';

@@ -1441,20 +1441,19 @@
     ]
   },
   "book_style_boards": {
-    "status": "partial",
+    "status": "partial_all_lessons_wired",
     "done": [
-      "boards.js kinds: pairs, cards, cloud, tree, blanks, gapwords, sequence, group, lines, table; explicit specs via window.NZ_BOARDS[activity id] (per lesson boards-data.js)",
-      "d02 specs: a1 gapwords, a4 sequence, a7 lines, a9 group (wired in games/negaresh5-d02.html)",
-      "desktop checked: d02 a2 tree, a4 sequence (numbers fill), a9 group (red odd words); zero page errors",
-      "d02 a3 (table) and a8 (blanks) specs added; a8 has 8 gap rows but the answer key lists 11 marks: mismatch to fix against the book page before any check",
-      "d02 a5 form table (book p14 reading form) added; placeholders only, not checked"
+      "shared boards on all 17 film pages (boards.js/css loaded; film-data board hook; film-lesson mount+sync)",
+      "generic steps fallback: any activity with an answer gets numbered answer steps unless a specific spec exists",
+      "sweep of all 17 film pages: zero page errors, zero bad responses (sweep8080.mjs)",
+      "specific specs: d01 (a1–a4), d02 (a1–a4, a7, a8, a9, a5 form), d03 (a2, a3)"
     ],
     "remaining": [
-      "d02 a8 gap count (8 rows vs 11 marks) to be fixed against book page",
-      "desktop/phone checks for d02 a1, a3, a7, a8",
-      "d03–d17 specs (49 activities)",
-      "re-check d01 after refactor",
-      "d02 a6 (poem to story) needs a card kind"
+      "visual check of steps fallback on a prose lesson (d05 a1) desktop and phone",
+      "specific book-shape specs for prose activities of d04–d17 (replacing generic steps where the book has a table/grid/sequence)",
+      "d02 a8 gap count fix against book page",
+      "d01 re-check after refactor",
+      "d13 and d17 full playback"
     ]
   }
 }
