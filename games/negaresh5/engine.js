@@ -641,7 +641,7 @@
       if ((a.paused || a.error) && !audioDone && t - TL.lead >= 0 && t - TL.lead < s.adur - .05) syncA();
       setNote(!playing ? '' : inA && a.error ? '🔇 صدا هنوز نرسیده؛ با زیرنویس ادامه می‌دهیم…' : inA && !a.paused && voWait > .6 ? '⏳ صدا در راه است…' : '');
       if (stopAtQ) s.pauses.forEach(function (p, k) {
-        if (!doneP[k] && t >= p.s + .6) { doneP[k] = 1; t = p.s + .6; lessonPause(); waitFor = p; $('#olWaitQ').textContent = p.q; $('#olWait').classList.add('on'); }
+        if (!doneP[k] && t >= p.s + .6) { doneP[k] = 1; t = p.s + .6; lessonPause(); waitFor = p; $('#olWaitQ').textContent = p.q; $('#olWait').classList.add('on'); try { $('#olWait').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
       });
       if (t >= s.dur) {
         markSeen(cur);
