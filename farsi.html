@@ -713,6 +713,29 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
 .film-shelf-count strong { color:#126c70; font-size:1.7rem; line-height:1.1; }
 .film-shelf-count span { margin-top:3px; font-size:.68rem; font-weight:800; white-space:nowrap; }
 .film-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+/* Separate identities: Farsi films = warm amber, Negaresh films = cool teal */
+.film-shelf:not(.negaresh-film-shelf) {
+  --film-line:color-mix(in srgb,#d97706 34%,var(--surface-line));
+  border-top:7px solid #d97706;
+  background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,#f59e0b 16%,transparent),transparent 52%),
+             linear-gradient(140deg,color-mix(in srgb,var(--surface) 90%,#f59e0b 10%),var(--surface));
+  box-shadow:0 18px 50px color-mix(in srgb,#d97706 12%,transparent);
+}
+.film-shelf:not(.negaresh-film-shelf) .film-shelf-mark { background:linear-gradient(135deg,#d97706,#92400e); }
+.film-shelf:not(.negaresh-film-shelf) .film-shelf-eyebrow { color:#b45309; }
+.film-shelf:not(.negaresh-film-shelf) .film-shelf-count { background:color-mix(in srgb,var(--surface) 80%,#f59e0b 20%); border-color:color-mix(in srgb,#d97706 40%,var(--surface-line)); }
+.film-shelf:not(.negaresh-film-shelf) .film-shelf-count strong { color:#9a4a06; }
+.negaresh-film-shelf {
+  --film-line:color-mix(in srgb,#0f766e 34%,var(--surface-line));
+  border-top:7px dashed #0f766e;
+  background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,#0f766e 16%,transparent),transparent 52%),
+             linear-gradient(140deg,color-mix(in srgb,var(--surface) 88%,#0f766e 12%),var(--surface));
+  box-shadow:0 18px 50px color-mix(in srgb,#0f766e 14%,transparent);
+}
+.negaresh-film-shelf .film-shelf-mark { background:linear-gradient(135deg,#0f766e,#134e4a); }
+.negaresh-film-shelf .film-shelf-eyebrow { color:#0f766e; }
+.negaresh-film-shelf .film-shelf-count { background:color-mix(in srgb,var(--surface) 80%,#0f766e 20%); border-color:color-mix(in srgb,#0f766e 40%,var(--surface-line)); }
+.negaresh-film-shelf .film-shelf-count strong { color:#0f5f58; }
 .negaresh-film-shelf .film-card:only-child { grid-column:1 / -1; justify-self:center; width:min(100%,680px); }
 .film-card {
   --film-accent:#1b7777; --film-text-accent:var(--film-accent); --poster-a:#1b7777; --poster-b:#123c50; --poster-light:#d8f0df;
