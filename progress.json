@@ -1392,13 +1392,13 @@
     ]
   },
   "film_playback_check": {
-    "status": "partial",
+    "status": "partial_bug_suspected",
     "done": [
-      "browser metadata check: d13 a2-answer 126.56 s and d17 a3-answer 161.44 s load as expected (matches earlier joins)"
+      "d13: play button olCvPlay starts clip afasy/L01-0.mp3 (6 s), ended, 0 page errors"
     ],
     "remaining": [
-      "full playback to the end of d13 and d17 (the headless run only checked metadata and the start)",
-      "d06 start modal (blocked by name-gate decision)"
+      "d13: automated run (16x, muted) stops after the 6 s intro clip; second clip has duration 0 and does not start; check whether this is a real bug (chaining in engine.js) or a test artefact",
+      "d17 full playback not run"
     ]
   },
   "tabs_motion": {
