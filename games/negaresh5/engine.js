@@ -1198,10 +1198,10 @@
         '<p class="ol-count" style="margin:10px 0 4px">اول یک جای خالی را انتخاب کن، بعد کلمهٔ درست را بزن.</p><div class="ol-pool" data-pool></div><div class="ol-msg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn ghost" data-again>از اول</button></div>';
       var pool = root.querySelector('[data-pool]'), msg = root.querySelector('.ol-msg'), blanks = $$('.ol-blank', root), cur = null, left = answers.length;
       blanks.forEach(function (b) {
-        b.style.cssText = 'font:inherit;font-weight:900;min-width:96px;border:0;border-bottom:3px dotted #b3261e;background:#fff;border-radius:8px;padding:0 10px;cursor:pointer;color:#b3261e';
-        b.onclick = function () { if (b.disabled) return; blanks.forEach(function (x) { x.style.boxShadow = ''; }); cur = b; b.style.boxShadow = '0 0 0 3px #e3a008'; };
+        b.classList.add('ol-blank-live');
+        b.onclick = function () { if (b.disabled) return; blanks.forEach(function (x) { x.classList.remove('cur'); }); cur = b; b.classList.add('cur'); };
       });
-      function pickFirst() { cur = blanks.filter(function (b) { return !b.disabled; })[0] || null; if (cur) cur.style.boxShadow = '0 0 0 3px #e3a008'; }
+      function pickFirst() { cur = blanks.filter(function (b) { return !b.disabled; })[0] || null; blanks.forEach(function (x) { x.classList.remove('cur'); }); if (cur) cur.classList.add('cur'); }
       pickFirst();
       var words = []; answers.forEach(function (w) { if (words.indexOf(w) < 0) words.push(w); }); (o.extra || []).forEach(function (w) { if (words.indexOf(w) < 0) words.push(w); });
       shuffle(words).forEach(function (w) {
@@ -1211,7 +1211,7 @@
           var i = +cur.dataset.i, ok = answers[i] === w;
           api.answer({ id: 'blank' + (i + 1), q: (o.q || 'کامل کردن جمله') + ' — جای خالی ' + FA(i + 1), ans: w, correct: answers[i], ok: ok });
           if (ok) {
-            cur.textContent = w; cur.disabled = true; cur.style.boxShadow = ''; cur.style.color = '#1d6b3d'; cur.style.borderBottomColor = '#1f9d55'; left--;
+            cur.textContent = w; cur.disabled = true; cur.classList.remove('cur'); cur.classList.add('filled'); left--;
             msg.className = 'ol-msg ok'; msg.textContent = 'آفرین!';
             if (!left) { msg.textContent = o.doneText || 'جمله کامل شد!'; if (o.onDone) o.onDone(mistakes); else api.done(api.starsFor(mistakes), answers.length, answers.length); }
             else pickFirst();
