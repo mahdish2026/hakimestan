@@ -1608,6 +1608,63 @@
         else if (sc.id === 's06' || sc.id === 's11') lesson = '<i class="mf-d06-ink-spark one" aria-hidden="true">✧</i><i class="mf-d06-ink-spark two" aria-hidden="true">✦</i>';
         else if (sc.id === 's07' || sc.id === 's08' || sc.id === 's09' || sc.id === 's12') lesson = '<i class="mf-d06-poem-petal one" aria-hidden="true">✿</i><i class="mf-d06-poem-petal two" aria-hidden="true">✧</i>';
       }
+      if (D && D.id === 'd10' && sc.id === 's04') {
+        lesson = '<svg class="mf-art-overlay mf-d10-sketch-overlay" viewBox="0 0 420 148" aria-hidden="true">' +
+          '<path class="mf-d10-sketch-line sketch-one" d="M38 112C74 91 99 96 126 76S181 48 218 70S274 111 316 82S365 48 394 57"/>' +
+          '<path class="mf-d10-sketch-line sketch-two" d="M70 119C112 105 145 111 177 91S238 61 278 83S337 105 374 82"/>' +
+          '<path class="mf-d10-sketch-line sketch-three" d="M102 126C151 116 190 121 226 105S295 82 337 99"/>' +
+          '<circle class="mf-d10-sketch-spark spark-one" cx="74" cy="91" r="3"/>' +
+          '<circle class="mf-d10-sketch-spark spark-two" cx="337" cy="99" r="3"/></svg>';
+      }
+      if (D && D.id === 'd11' && sc.id === 's04') {
+        lesson = '<svg class="mf-art-overlay mf-d11-basin-overlay" viewBox="0 0 420 148" aria-hidden="true">' +
+          '<g transform="translate(210 38)"><g class="mf-d11-basin-token"><path d="M-20-8H20L14 10H-14Z" fill="#d6a24e" stroke="#6e4b2c" stroke-width="2"/><ellipse cx="0" cy="-8" rx="20" ry="5" fill="#f3d58b" stroke="#6e4b2c" stroke-width="2"/></g></g>' +
+          '<ellipse class="mf-d11-ripple ripple-one" cx="210" cy="116" rx="24" ry="7"/>' +
+          '<ellipse class="mf-d11-ripple ripple-two" cx="210" cy="116" rx="43" ry="11"/>' +
+          '<ellipse class="mf-d11-ripple ripple-three" cx="210" cy="116" rx="65" ry="15"/>' +
+          '<path class="mf-d11-sound-wave" d="M78 105Q105 91 132 105T186 105M234 105Q260 91 287 105T342 105"/></svg>';
+      }
+      if (D && D.id === 'd12' && sc.id === 's05') {
+        lesson = '<svg class="mf-art-overlay mf-d12-simorgh-overlay" viewBox="0 0 420 148" aria-hidden="true">' +
+          '<ellipse class="mf-d12-nest-glow" cx="285" cy="111" rx="70" ry="22"/>' +
+          '<g transform="translate(92 42)"><g class="mf-d12-feather"><path d="M0-20C14-12 16 4 0 20C-16 4-14-12 0-20Z" fill="#ffe6a0" stroke="#9c7337" stroke-width="1.5"/><path d="M0-16V16M0-8L-8-2M0 0L8-6" fill="none" stroke="#9c7337" stroke-width="1.2" stroke-linecap="round"/></g></g>' +
+          '<path class="mf-d12-feather-trail" d="M42 112C82 91 119 105 153 82S221 49 257 70S323 105 378 60"/></svg>';
+      }
+      if (D && D.id === 'd13' && sc.id === 's03') {
+        lesson = '<svg class="mf-art-overlay mf-d13-message-overlay" viewBox="0 0 420 148" aria-hidden="true">' +
+          '<ellipse class="mf-d13-empty-glow" cx="310" cy="105" rx="54" ry="25"/>' +
+          '<path class="mf-d13-message-trail" d="M42 112C82 91 119 105 153 82S221 49 257 70S323 105 378 60"/>' +
+          '<g transform="translate(92 42)"><g class="mf-d13-message"><path d="M-18-12H18V12H-18Z" fill="#fff0c2" stroke="#8b5a2b" stroke-width="1.5"/><path d="M-18-12L0 2L18-12M-10 7H10" fill="none" stroke="#8b5a2b" stroke-width="1.5" stroke-linecap="round"/></g></g>' +
+          '<path class="mf-d13-message-spark" d="M310 38V50M304 44H316M337 72V80M333 76H341" fill="none" stroke="#fff0b0" stroke-width="2.5" stroke-linecap="round"/></svg>';
+      }
+      if (D && D.id === 'd14' && sc.id === 's05') {
+        lesson = '<svg class="mf-art-overlay mf-d14-light-overlay" viewBox="0 0 420 148" aria-hidden="true">' +
+          '<ellipse class="mf-d14-lamp-glow" cx="82" cy="52" rx="62" ry="42"/>' +
+          '<path class="mf-d14-light-ray" d="M82 52L210 132M82 52L318 126M82 52L370 82"/>' +
+          '<g transform="translate(300 82)"><g class="mf-d14-shadow-coat"><path d="M-18-26L-30-12L-22 28H22L30-12L18-26L8-18H-8Z"/><path d="M-8-18L0-4L8-18M0-4V24" fill="none" stroke="#fff0b0" stroke-width="1.5" stroke-linecap="round"/></g></g>' +
+          '<circle class="mf-d14-light-spark" cx="82" cy="52" r="5"/></svg>';
+      }
+      if (D && D.id === 'd15' && sc.id === 's04') {
+        lesson = '<svg class="mf-art-overlay mf-d15-rain-overlay" viewBox="0 0 420 148" aria-hidden="true">' +
+          '<ellipse class="mf-d15-root-glow" cx="210" cy="116" rx="104" ry="22"/>' +
+          '<g transform="translate(210 96)"><g class="mf-d15-roots"><path d="M0-22V22M0 0L-28 24M0 0L28 24M0 10L-48 30M0 10L48 30"/></g></g>' +
+          '<g transform="translate(80 22)"><g class="mf-d15-rain-drop drop-one"><path d="M0-10C8-2 8 5 0 10C-8 5-8-2 0-10Z"/></g></g>' +
+          '<g transform="translate(210 18)"><g class="mf-d15-rain-drop drop-two"><path d="M0-10C8-2 8 5 0 10C-8 5-8-2 0-10Z"/></g></g>' +
+          '<g transform="translate(340 24)"><g class="mf-d15-rain-drop drop-three"><path d="M0-10C8-2 8 5 0 10C-8 5-8-2 0-10Z"/></g></g></svg>';
+      }
+      if (D && D.id === 'd16' && sc.id === 's04') {
+        lesson = '<svg class="mf-art-overlay mf-d16-study-overlay" viewBox="0 0 420 148" aria-hidden="true">' +
+          '<ellipse class="mf-d16-idea-glow" cx="210" cy="48" rx="70" ry="35"/>' +
+          '<g transform="translate(210 82)"><g class="mf-d16-book-page"><path d="M-42-18Q-20-26 0-18Q20-26 42-18V20Q20 12 0 20Q-20 12-42 20Z" fill="#fff0c2" stroke="#8b5a2b" stroke-width="1.5"/><path d="M0-18V20M-32-10Q-18-15-6-10M6-10Q18-15 32-10" fill="none" stroke="#8b5a2b" stroke-width="1.2" stroke-linecap="round"/></g></g>' +
+          '<path class="mf-d16-idea-spark" d="M210 14L214 24L224 28L214 32L210 42L206 32L196 28L206 24Z" fill="#fff4bd" stroke="#b9893d" stroke-width="1"/></svg>';
+      }
+      if (D && D.id === 'd17' && sc.id === 's08') {
+        lesson = '<svg class="mf-art-overlay mf-d17-honesty-overlay" viewBox="0 0 420 148" aria-hidden="true">' +
+          '<ellipse class="mf-d17-honesty-glow" cx="210" cy="94" rx="108" ry="34"/>' +
+          '<path class="mf-d17-honesty-track" d="M62 112C110 82 151 105 194 82S278 48 348 72"/>' +
+          '<g transform="translate(104 82)"><g class="mf-d17-coin"><circle r="9" fill="#ffe6a0" stroke="#9c7337" stroke-width="1.5"/><circle r="3" fill="none" stroke="#9c7337" stroke-width="1"/></g></g>' +
+          '<path class="mf-d17-honesty-spark" d="M315 28L319 38L329 42L319 46L315 56L311 46L301 42L311 38Z" fill="#fff4bd" stroke="#b9893d" stroke-width="1"/></svg>';
+      }
       return base + lesson + storyMotionHtml(sc, art);
     }
     function artMood(sc) {

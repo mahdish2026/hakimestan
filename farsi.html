@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مدرسه فارسی | حکیمستان</title>
 <link rel="canonical" href="https://hakimistan.ir/farsi.html">
-<meta name="description" content="مدرسهٔ فارسی حکیمستان — بیست‌ویک کارت آموزشی برای کتاب‌های فارسی و نگارش پایهٔ پنجم: چهار بازی تعاملی و هفده فیلم آموزش درس؛ از «تماشاخانه» تا «کار و تلاش» (صفحه‌های ۸ تا ۱۴۰)، با تخته، روایت صوتی، تمرین‌های مستند و تصویرسازی ویژه.">
+<meta name="description" content="مدرسهٔ فارسی حکیمستان — بیست‌ویک کارت آموزشیِ بازی‌ها و فیلم‌های فارسی پنجم، به‌علاوهٔ دو قفسهٔ مستقل برای فیلم‌های تعاملی نگارش پنجم و ایستگاه پایان فصل: چهار بازی تعاملی و هفده فیلم آموزش درس؛ از «تماشاخانه» تا «کار و تلاش» (صفحه‌های ۸ تا ۱۴۰)، با تخته، روایت صوتی، تمرین‌های مستند و تصویرسازی ویژه.">
 
 <!-- PWA Meta -->
 <meta name="theme-color" content="#fbf8f1">
@@ -713,6 +713,30 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
 .film-shelf-count strong { color:#126c70; font-size:1.7rem; line-height:1.1; }
 .film-shelf-count span { margin-top:3px; font-size:.68rem; font-weight:800; white-space:nowrap; }
 .film-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+/* Separate identities: Farsi films = warm amber, Negaresh films = cool teal */
+.film-shelf:not(.negaresh-film-shelf) {
+  --film-line:color-mix(in srgb,#d97706 34%,var(--surface-line));
+  border-top:7px solid #d97706;
+  background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,#f59e0b 16%,transparent),transparent 52%),
+             linear-gradient(140deg,color-mix(in srgb,var(--surface) 90%,#f59e0b 10%),var(--surface));
+  box-shadow:0 18px 50px color-mix(in srgb,#d97706 12%,transparent);
+}
+.film-shelf:not(.negaresh-film-shelf) .film-shelf-mark { background:linear-gradient(135deg,#d97706,#92400e); }
+.film-shelf:not(.negaresh-film-shelf) .film-shelf-eyebrow { color:#b45309; }
+.film-shelf:not(.negaresh-film-shelf) .film-shelf-count { background:color-mix(in srgb,var(--surface) 80%,#f59e0b 20%); border-color:color-mix(in srgb,#d97706 40%,var(--surface-line)); }
+.film-shelf:not(.negaresh-film-shelf) .film-shelf-count strong { color:#9a4a06; }
+.negaresh-film-shelf {
+  --film-line:color-mix(in srgb,#0f766e 34%,var(--surface-line));
+  border-top:7px dashed #0f766e;
+  background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,#0f766e 16%,transparent),transparent 52%),
+             linear-gradient(140deg,color-mix(in srgb,var(--surface) 88%,#0f766e 12%),var(--surface));
+  box-shadow:0 18px 50px color-mix(in srgb,#0f766e 14%,transparent);
+}
+.negaresh-film-shelf .film-shelf-mark { background:linear-gradient(135deg,#0f766e,#134e4a); }
+.negaresh-film-shelf .film-shelf-eyebrow { color:#0f766e; }
+.negaresh-film-shelf .film-shelf-count { background:color-mix(in srgb,var(--surface) 80%,#0f766e 20%); border-color:color-mix(in srgb,#0f766e 40%,var(--surface-line)); }
+.negaresh-film-shelf .film-shelf-count strong { color:#0f5f58; }
+.negaresh-film-shelf .film-card:only-child { grid-column:1 / -1; justify-self:center; width:min(100%,680px); }
 .film-card {
   --film-accent:#1b7777; --film-text-accent:var(--film-accent); --poster-a:#1b7777; --poster-b:#123c50; --poster-light:#d8f0df;
   display:grid; grid-template-columns:minmax(112px, .38fr) minmax(0,1fr); min-width:0; min-height:228px;
@@ -1040,6 +1064,22 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
   .school-section.games-section, .film-shelf { padding:13px; }
   .school-shortcut-copy small { font-size:.72rem; }
 }
+
+/* ── جداسازی فیلم‌های فارسی و نگارش ── */
+.film-switch { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:18px auto 8px; max-width:880px; padding:0 12px; }
+.film-switch a { flex:1 1 300px; display:grid; grid-template-columns:auto 1fr; gap:2px 10px; align-items:center; text-decoration:none; padding:12px 16px; border-radius:18px; border:2px solid transparent; font-weight:800; color:#1f2937; background:#fff; box-shadow:0 6px 18px rgba(15,23,42,.08); transition:transform .2s ease, box-shadow .2s ease; }
+.film-switch a > span:first-child { grid-row:1 / span 2; font-size:1.6rem; }
+.film-switch a b { font-weight:900; }
+.film-switch small { grid-column:2; font-size:.78rem; font-weight:700; color:#64748b; }
+.film-switch .fs-farsi { border-color:#d97706; }
+.film-switch .fs-farsi:hover { background:#fff7ed; transform:translateY(-2px); }
+.film-switch .fs-neg { border-color:#0f766e; }
+.film-switch .fs-neg:hover { background:#f0fdfa; transform:translateY(-2px); }
+.film-switch a:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
+.film-shelf { scroll-margin-top:96px; }
+.film-shelf:not(.negaresh-film-shelf) .film-shelf-head { border-inline-start:6px solid #d97706; }
+.negaresh-film-shelf .film-shelf-head { border-inline-start:6px solid #0f766e; }
+@media (prefers-reduced-motion: reduce) { .film-switch a { transition:none; } }
 </style>
 
   <!-- Hakim Character -->
@@ -1050,7 +1090,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
 <meta property="og:site_name" content="حکیمستان">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="مدرسه فارسی | حکیمستان">
-<meta property="og:description" content="مدرسهٔ فارسی حکیمستان — بیست‌ویک کارت آموزشی برای کتاب‌های فارسی و نگارش پایهٔ پنجم: چهار بازی تعاملی و هفده فیلم آموزش درس؛ از «تماشاخانه» تا «کار و تلاش» (صفحه‌های ۸ تا ۱۴۰)، با تخته، روایت صوتی، تمرین‌های مستند و تصویرسازی ویژه.">
+<meta property="og:description" content="مدرسهٔ فارسی حکیمستان — بیست‌ویک کارت آموزشیِ بازی‌ها و فیلم‌های فارسی پنجم، به‌علاوهٔ دو قفسهٔ مستقل برای فیلم‌های تعاملی نگارش پنجم و ایستگاه پایان فصل: چهار بازی تعاملی و هفده فیلم آموزش درس؛ از «تماشاخانه» تا «کار و تلاش» (صفحه‌های ۸ تا ۱۴۰)، با تخته، روایت صوتی، تمرین‌های مستند و تصویرسازی ویژه.">
 <meta property="og:url" content="https://hakimistan.ir/farsi.html">
 <meta property="og:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -1058,7 +1098,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
 <meta property="og:image:alt" content="حکیمستان — دیار حکیم، سرزمین یادگیری">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="مدرسه فارسی | حکیمستان">
-<meta name="twitter:description" content="مدرسهٔ فارسی حکیمستان — بیست‌ویک کارت آموزشی برای کتاب‌های فارسی و نگارش پایهٔ پنجم: چهار بازی تعاملی و هفده فیلم آموزش درس؛ از «تماشاخانه» تا «کار و تلاش» (صفحه‌های ۸ تا ۱۴۰)، با تخته، روایت صوتی، تمرین‌های مستند و تصویرسازی ویژه.">
+<meta name="twitter:description" content="مدرسهٔ فارسی حکیمستان — بیست‌ویک کارت آموزشیِ بازی‌ها و فیلم‌های فارسی پنجم، به‌علاوهٔ دو قفسهٔ مستقل برای فیلم‌های تعاملی نگارش پنجم و ایستگاه پایان فصل: چهار بازی تعاملی و هفده فیلم آموزش درس؛ از «تماشاخانه» تا «کار و تلاش» (صفحه‌های ۸ تا ۱۴۰)، با تخته، روایت صوتی، تمرین‌های مستند و تصویرسازی ویژه.">
 <meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <!-- hakim-share:end -->
 </head>
@@ -1092,7 +1132,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
       <div class="board-copy">
         <span class="board-label"><svg class="class-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-4v-3a5 5 0 0 0-10 0v3zm5 2a2 2 0 0 0 4 0M12 3V1M3 6l-2-2m20 2 2-2"/></svg> زنگ فارسی · پایهٔ پنجم</span>
         <h1 class="page-title"><span class="board-title-ink">مدرسه فارسی</span></h1>
-        <p class="page-subtitle">کتابت را باز کن! واژه‌های تازه یاد بگیر، درست بنویس و داستان خودت را بساز؛ چهار بازی تعاملی و فیلم‌های آموزشی هفده درس را در دو بخش جدا ببین. بیست‌ویک کارت آموزشی برای فارسی و نگارش پنجم.</p>
+        <p class="page-subtitle">کتابت را باز کن! واژه‌های تازه یاد بگیر، درست بنویس و داستان خودت را بساز؛ چهار بازی تعاملی و فیلم‌های آموزشی هفده درس فارسی را ببین و هفده فیلم تعاملی نگارش و ایستگاه پایان فصل نگارش را در قفسه‌ای جدا ردیابی کن؛ بیست‌ویک کارت آموزشی برای فارسی و نگارش پنجم.</p>
         <p class="atlas-total" id="atlasTotal" hidden></p>
       </div>
       <svg class="school-drawing book-drawing" id="bookArt" viewBox="0 0 360 200" fill="none" aria-hidden="true" focusable="false">
@@ -1256,12 +1296,16 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
       </a>
         </div>
       </section>
+      <nav class="film-switch" aria-label="انتخاب کتاب فیلم‌ها">
+        <a href="#filmShelfTitle" class="fs-farsi"><span aria-hidden="true">📖</span><span>فیلم‌های کتاب <b>فارسی</b> پنجم</span><small>۱۷ فیلم آموزشی</small></a>
+        <a href="#negareshFilmShelfTitle" class="fs-neg"><span aria-hidden="true">✍️</span><span>فیلم‌های کتاب <b>نگارش</b> پنجم</span><small>۱۷ فیلم تعاملی + ایستگاه فصل</small></a>
+      </nav>
       <section class="film-shelf" aria-labelledby="filmShelfTitle">
         <header class="film-shelf-head">
           <span class="film-shelf-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><rect x="5" y="10" width="38" height="28" rx="6"/><path d="m20 17 13 7-13 7z"/><path d="M11 10v7m8-7v7m10-7v7m8-7v7M11 31v7m8-7v7m10-7v7m8-7v7"/></svg></span>
           <div class="film-shelf-copy">
             <span class="film-shelf-eyebrow">تماشای آموزشی · فارسی پنجم</span>
-            <h2 id="filmShelfTitle" tabindex="-1">فیلم‌های آموزش درس</h2>
+            <h2 id="filmShelfTitle" tabindex="-1">فیلم‌های کتاب فارسی پنجم</h2>
             <p>این بخش فقط برای تماشای روایت و توضیح درس روی تخته است؛ فیلم‌ها بازی یا تمرین تعاملی نیستند. هرجا خواستی مکث کن، فکر کن و بعد ادامه بده.</p>
           </div>
           <span class="film-shelf-count"><strong>۱۷</strong><span>فیلم آموزشی</span></span>
@@ -1558,6 +1602,257 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
       </a>
         </div>
       </section>
+
+      <!-- A separate shelf for the interactive Negaresh film lessons.
+           Lessons stay film-only; the chapter station follows d02. -->
+      <section class="film-shelf negaresh-film-shelf" id="negareshFilmShelf" aria-labelledby="negareshFilmShelfTitle">
+        <header class="film-shelf-head">
+          <span class="film-shelf-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><rect x="5" y="10" width="38" height="28" rx="6"/><path d="m20 17 13 7-13 7z"/><path d="M11 10v7m8-7v7m10-7v7m8-7v7M11 31v7m8-7v7m10-7v7m8-7v7"/></svg></span>
+          <div class="film-shelf-copy">
+            <span class="film-shelf-eyebrow">تماشای تعاملی · نگارش پنجم</span>
+            <h2 id="negareshFilmShelfTitle" tabindex="-1">فیلم‌ها و ایستگاه پایان فصل نگارش پنجم</h2>
+            <p>فیلم‌های درس نگارش در قاب ۱۶:۹ و به‌ترتیب پخش می‌شوند؛ توضیح، پاسخ نمونه و دلیل هر فعالیت داخل فیلم است. بعد از درس دوم، ایستگاه پایان فصل با بازی‌های کوتاه، آزمون جامع و گواهی‌نامهٔ فصل باز می‌شود.</p>
+          </div>
+          <span class="film-shelf-count"><strong>۱۷</strong><span>فیلم و ۱ ایستگاه فصل</span></span>
+        </header>
+        <div class="film-grid" id="negareshLessonFilms">
+          <a href="games/negaresh5-d01.html" class="film-card negaresh-film-card" data-game="negaresh5-d01" data-lesson="1" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d01" data-total="26" style="--film-accent:#0f766e;--poster-a:#0f766e;--poster-b:#3f326d;--poster-light:#d9f3f0" aria-label="تماشای فیلم تعاملی نگارش پنجم، درس اول «تماشاخانه»، صفحه‌های ۸ تا ۱۱؛ ۲۰ بخش فیلم و فعالیت‌های آموزشی.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">فیلم تعاملی</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><rect x="7" y="13" width="58" height="45" rx="8"/><path d="M15 22h10m-10 9h10m-10 9h10m-10 9h10M47 22h10m-10 9h10m-10 9h10m-10 9h10"/><path d="m31 25 17 10-17 10z"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>درس اول</strong><span>صفحه‌های ۸ تا ۱۱</span></span>
+              <span class="film-poster-mark">۰۱</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>فیلم تعاملی درس · نگارش پنجم</span>
+              <h3 class="film-title">تماشاخانه</h3>
+              <span class="film-desc">املا و واژه‌آموزی، واژه‌های مخالف، نشانه‌های ربط و نگارش از تصویر و صدا؛ توضیح، پاسخ نمونه و دلیل هر فعالیت به‌ترتیب در قاب ۱۶:۹.</span>
+              <span class="film-tag-row"><span>۲۰ بخش فیلم و صدا</span><span>فیلم و فعالیت‌های آموزشی</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+          <a href="games/negaresh5-d02.html" class="film-card negaresh-film-card" data-game="negaresh5-d02" data-lesson="2" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d02" data-total="38" style="--film-accent:#a83278;--poster-a:#a83278;--poster-b:#4b3b78;--poster-light:#f8e3f0" aria-label="تماشای فیلم تعاملی نگارش پنجم، درس دوم «فضلِ خدا»، صفحه‌های ۱۲ تا ۱۶؛ ۲۹ بخش فیلم و فعالیت‌های آموزشی.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">فیلم تعاملی</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><rect x="7" y="13" width="58" height="45" rx="8"/><path d="M15 22h10m-10 9h10m-10 9h10m-10 9h10M47 22h10m-10 9h10m-10 9h10m-10 9h10"/><path d="m31 25 17 10-17 10z"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>درس دوم</strong><span>صفحه‌های ۱۲ تا ۱۶</span></span>
+              <span class="film-poster-mark">۰۲</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>فیلم تعاملی درس · نگارش پنجم</span>
+              <h3 class="film-title">فضلِ خدا</h3>
+              <span class="film-desc">املا و دانش زبانی، نمودار حروف «انجم»، واژه‌های هم‌آهنگ، ترتیب رویدادهای «درخت گردکان»، کتاب‌خوانی، تبدیل شعر به داستان، سرمشق، نشانه‌های نگارشی و واژهٔ متفاوت؛ توضیح، پاسخ نمونه و دلیل هر فعالیت به‌ترتیب در قاب ۱۶:۹.</span>
+              <span class="film-tag-row"><span>۲۹ بخش فیلم و صدا</span><span>نه فعالیت آموزشی</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+          <a href="games/negaresh5-d03.html" class="film-card negaresh-film-card" data-game="negaresh5-d03" data-lesson="3" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d03" data-total="22" style="--film-accent:#a83278;--poster-a:#a83278;--poster-b:#4b3b78;--poster-light:#f8e3f0" aria-label="تماشای فیلم تعاملی نگارش پنجم، درس سوم «رازی و ساخت بیمارستان»، صفحه‌های ۱۸ تا ۲۲؛ ۱۷ بخش فیلم و فعالیت‌های آموزشی.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">فیلم تعاملی</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><rect x="7" y="13" width="58" height="45" rx="8"/><path d="M15 22h10m-10 9h10m-10 9h10m-10 9h10M47 22h10m-10 9h10m-10 9h10m-10 9h10"/><path d="m31 25 17 10-17 10z"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>درس سوم</strong><span>صفحه‌های ۱۸ تا ۲۲</span></span>
+              <span class="film-poster-mark">۰۳</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>فیلم تعاملی درس · نگارش پنجم</span>
+              <h3 class="film-title">رازی و ساخت بیمارستان</h3>
+              <span class="film-desc">املا و واژه‌آموزی، ساختن واژه‌های جدید، جدول «گر» و «گار»، درک متن زندگی روستایی و نگارش خاطره؛ توضیح، پاسخ نمونه و دلیل هر فعالیت به‌ترتیب در قاب ۱۶:۹.</span>
+              <span class="film-tag-row"><span>۱۷ بخش فیلم و صدا</span><span>پنج فعالیت آموزشی</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+          <a href="games/negaresh5-d04.html" class="film-card negaresh-film-card" data-game="negaresh5-d04" data-lesson="4" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d04" data-total="14" style="--film-accent:#a83278;--poster-a:#a83278;--poster-b:#4b3b78;--poster-light:#f8e3f0" aria-label="تماشای فیلم تعاملی نگارش پنجم، درس چهارم «بازرگان و پسران»، صفحه‌های ۲۳ تا ۲۶؛ ۱۰ بخش فیلم و فعالیت‌های آموزشی.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">فیلم تعاملی</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><rect x="7" y="13" width="58" height="45" rx="8"/><path d="M15 22h10m-10 9h10m-10 9h10m-10 9h10M47 22h10m-10 9h10m-10 9h10m-10 9h10"/><path d="m31 25 17 10-17 10z"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>درس چهارم</strong><span>صفحه‌های ۲۳ تا ۲۶</span></span>
+              <span class="film-poster-mark">۰۴</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>فیلم تعاملی درس · نگارش پنجم</span>
+              <h3 class="film-title">بازرگان و پسران</h3>
+              <span class="film-desc">املا و دانش زبانی، گوش دادنی‌ها و شنیدنی‌ها، «هم» و «نیز»، درک مفهوم و نگارش دو بند؛ توضیح و پاسخ نمونهٔ هر فعالیت در قاب ۱۶:۹.</span>
+              <span class="film-tag-row"><span>۱۰ بخش فیلم و صدا</span><span>چهار فعالیت آموزشی</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+          <a href="games/negaresh5-d05.html" class="film-card negaresh-film-card" data-game="negaresh5-d05" data-lesson="5" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d05" data-total="14" style="--film-accent:#a83278;--poster-a:#a83278;--poster-b:#4b3b78;--poster-light:#f8e3f0" aria-label="تماشای فیلم تعاملی نگارش پنجم، درس پنجم «چنار و کدوبُن»، صفحه‌های ۲۷ تا ۳۰؛ ۱۰ بخش فیلم و فعالیت‌های آموزشی.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">فیلم تعاملی</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><rect x="7" y="13" width="58" height="45" rx="8"/><path d="M15 22h10m-10 9h10m-10 9h10m-10 9h10M47 22h10m-10 9h10m-10 9h10m-10 9h10"/><path d="m31 25 17 10-17 10z"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>درس پنجم</strong><span>صفحه‌های ۲۷ تا ۳۰</span></span>
+              <span class="film-poster-mark">۰۵</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>فیلم تعاملی درس · نگارش پنجم</span>
+              <h3 class="film-title">چنار و کدوبُن</h3>
+              <span class="film-desc">املا و واژه‌آموزی، جدول پنهان و «بُن»، درک متن پرنده و ماهی و نگارش از شعر؛ تصویر اختصاصی و پویانمایی همراه روایت.</span>
+              <span class="film-tag-row"><span>۱۰ بخش فیلم و صدا</span><span>چهار فعالیت آموزشی</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+          <a href="games/negaresh5-d06.html" class="film-card negaresh-film-card" data-game="negaresh5-d06" data-lesson="6" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d06" data-total="11" style="--film-accent:#176b5e;--poster-a:#176b5e;--poster-b:#7c5bb5;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۶ «سرود ملّی»، صفحه‌های ۳۴ تا ۳۷؛ 8 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۶</strong><span>صفحه‌های ۳۴ تا ۳۷</span></span><span class="film-poster-mark">۰۶</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">سرود ملّی</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>8 بخش روایت و صدا</span><span>3 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-d07.html" class="film-card negaresh-film-card" data-game="negaresh5-d07" data-lesson="7" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d07" data-total="5" style="--film-accent:#0f766e;--poster-a:#0f766e;--poster-b:#3f326d;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۷ «درس آزاد: فرهنگ بومی ۱»، صفحه‌های ۳۸ و ۳۹؛ 4 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۷</strong><span>صفحه‌های ۳۸ و ۳۹</span></span><span class="film-poster-mark">۰۷</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">درس آزاد: فرهنگ بومی ۱</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>4 بخش روایت و صدا</span><span>1 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-d08.html" class="film-card negaresh-film-card" data-game="negaresh5-d08" data-lesson="8" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d08" data-total="11" style="--film-accent:#a83278;--poster-a:#a83278;--poster-b:#4b3b78;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۸ «دفاع از میهن»، صفحه‌های ۴۰ تا ۴۶؛ 8 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۸</strong><span>صفحه‌های ۴۰ تا ۴۶</span></span><span class="film-poster-mark">۰۸</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">دفاع از میهن</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>8 بخش روایت و صدا</span><span>3 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-d09.html" class="film-card negaresh-film-card" data-game="negaresh5-d09" data-lesson="9" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d09" data-total="11" style="--film-accent:#176b5e;--poster-a:#176b5e;--poster-b:#7c5bb5;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۹ «نام‌آوران دیروز، امروز، فردا»، صفحه‌های ۴۸ تا ۵۲؛ 8 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۹</strong><span>صفحه‌های ۴۸ تا ۵۲</span></span><span class="film-poster-mark">۰۹</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">نام‌آوران دیروز، امروز، فردا</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>8 بخش روایت و صدا</span><span>3 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-d10.html" class="film-card negaresh-film-card" data-game="negaresh5-d10" data-lesson="10" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d10" data-total="11" style="--film-accent:#0f766e;--poster-a:#0f766e;--poster-b:#3f326d;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۱۰ «نامِ نیکو»، صفحه‌های ۵۳ تا ۵۶؛ 8 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۱۰</strong><span>صفحه‌های ۵۳ تا ۵۶</span></span><span class="film-poster-mark">۱۰</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">نامِ نیکو</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>8 بخش روایت و صدا</span><span>3 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-d11.html" class="film-card negaresh-film-card" data-game="negaresh5-d11" data-lesson="11" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d11" data-total="11" style="--film-accent:#a83278;--poster-a:#a83278;--poster-b:#4b3b78;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۱۱ «نقشِ خردمندان»، صفحه‌های ۵۷ تا ۶۱؛ 8 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۱۱</strong><span>صفحه‌های ۵۷ تا ۶۱</span></span><span class="film-poster-mark">۱۱</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">نقشِ خردمندان</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>8 بخش روایت و صدا</span><span>3 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-d12.html" class="film-card negaresh-film-card" data-game="negaresh5-d12" data-lesson="12" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d12" data-total="8" style="--film-accent:#176b5e;--poster-a:#176b5e;--poster-b:#7c5bb5;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۱۲ «درس آزاد: فرهنگ بومی ۲»، صفحه‌های ۶۲ تا ۶۶؛ 6 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۱۲</strong><span>صفحه‌های ۶۲ تا ۶۶</span></span><span class="film-poster-mark">۱۲</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">درس آزاد: فرهنگ بومی ۲</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>6 بخش روایت و صدا</span><span>2 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-d13.html" class="film-card negaresh-film-card" data-game="negaresh5-d13" data-lesson="13" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d13" data-total="11" style="--film-accent:#0f766e;--poster-a:#0f766e;--poster-b:#3f326d;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۱۳ «روزی که باران می‌بارید»، صفحه‌های ۶۸ تا ۷۲؛ 8 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۱۳</strong><span>صفحه‌های ۶۸ تا ۷۲</span></span><span class="film-poster-mark">۱۳</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">روزی که باران می‌بارید</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>8 بخش روایت و صدا</span><span>3 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-d14.html" class="film-card negaresh-film-card" data-game="negaresh5-d14" data-lesson="14" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d14" data-total="11" style="--film-accent:#a83278;--poster-a:#a83278;--poster-b:#4b3b78;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۱۴ «شجاعت»، صفحه‌های ۷۳ تا ۷۶؛ 8 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۱۴</strong><span>صفحه‌های ۷۳ تا ۷۶</span></span><span class="film-poster-mark">۱۴</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">شجاعت</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>8 بخش روایت و صدا</span><span>3 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-d15.html" class="film-card negaresh-film-card" data-game="negaresh5-d15" data-lesson="15" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d15" data-total="11" style="--film-accent:#176b5e;--poster-a:#176b5e;--poster-b:#7c5bb5;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۱۵ «کاجِستان»، صفحه‌های ۷۷ تا ۸۲؛ 8 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۱۵</strong><span>صفحه‌های ۷۷ تا ۸۲</span></span><span class="film-poster-mark">۱۵</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">کاجِستان</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>8 بخش روایت و صدا</span><span>3 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-d16.html" class="film-card negaresh-film-card" data-game="negaresh5-d16" data-lesson="16" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d16" data-total="11" style="--film-accent:#0f766e;--poster-a:#0f766e;--poster-b:#3f326d;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۱۶ «وقتی بوعلی کودک بود»، صفحه‌های ۸۴ تا ۸۸؛ 8 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۱۶</strong><span>صفحه‌های ۸۴ تا ۸۸</span></span><span class="film-poster-mark">۱۶</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">وقتی بوعلی کودک بود</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>8 بخش روایت و صدا</span><span>3 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-d17.html" class="film-card negaresh-film-card" data-game="negaresh5-d17" data-lesson="17" data-book="negareshFilm" data-lesson-only="true" data-film="negaresh-d17" data-total="11" style="--film-accent:#a83278;--poster-a:#a83278;--poster-b:#4b3b78;--poster-light:#e8f5f1" aria-label="تماشای فیلم اختصاصی نگارش پنجم، درس ۱۷ «کار و تلاش»، صفحه‌های ۸۹ تا ۹۶؛ 8 بخش روایت و فعالیت آموزشی.">
+            <span class="film-poster" aria-hidden="true"><span class="film-poster-kicker">فیلم تعاملی</span><span class="film-poster-play">▶</span><span class="film-poster-meta"><strong>درس ۱۷</strong><span>صفحه‌های ۸۹ تا ۹۶</span></span><span class="film-poster-mark">۱۷</span></span>
+            <span class="film-copy"><span class="film-kind">فیلم اختصاصی درس · نگارش پنجم</span><h3 class="film-title">کار و تلاش</h3><span class="film-desc">توضیح فعالیت‌ها، متن چاپی، پاسخ نمونه و پاسخ باز؛ بدون بازی، آزمون یا گواهی‌نامهٔ جداگانه.</span><span class="film-tag-row"><span>8 بخش روایت و صدا</span><span>3 فعالیت آموزشی</span></span><span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این فیلم را ندیده‌ای؛ برای تماشا آماده است.</span></span><span class="film-card-cta"><span class="film-cta-text">تماشای فیلم تعاملی</span><span class="film-arrow" aria-hidden="true">←</span></span></span>
+          </a>
+          <a href="games/negaresh5-c01.html" class="film-card negaresh-film-card negaresh-chapter-card" data-game="negaresh5-c01" data-chapter="c01" data-chapter-progress="true" data-book="negareshFilm" data-total="49" data-games="d01-letters,d01-pairs,d01-connectors,d02-diagram,d02-pairs,d02-punctuation" data-quiz-total="20" style="--film-accent:#7c5bb5;--poster-a:#7c5bb5;--poster-b:#0f766e;--poster-light:#eee7f8" aria-label="ایستگاه پایان فصل اول نگارش پنجم «آفرینش»، بعد از درس‌های اول و دوم؛ شش بازی کوتاه، آزمون جامع بیست سؤالی و گواهی‌نامهٔ فصل.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">ایستگاه فصل</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><path d="M14 56V25l22-12 22 12v31"/><path d="M22 56V31h28v25M29 39h14M29 47h14"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>فصل اول</strong><span>بعد از درس دوم</span></span>
+              <span class="film-poster-mark">۰۱</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>ایستگاه پایان فصل · نگارش پنجم</span>
+              <h3 class="film-title">آفرینش — پایان فصل</h3>
+              <span class="film-desc">بعد از فیلم‌های «تماشاخانه» و «فضلِ خدا»: شش بازی کوتاه، آزمون جامع بیست سؤالی و گواهی‌نامهٔ تشویقی فصل.</span>
+              <span class="film-tag-row"><span>درس ۱ و درس ۲</span><span>بازی، آزمون و گواهی‌نامهٔ فصل</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این ایستگاه را شروع نکرده‌ای.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">رفتن به ایستگاه پایان فصل</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+          <a href="games/negaresh5-c02.html" class="film-card negaresh-film-card negaresh-chapter-card" data-game="negaresh5-c02" data-chapter="c02" data-chapter-progress="true" data-book="negareshFilm" data-total="24" data-games="c02-order-memory,c02-sort-mood,c02-blanks-ha" data-quiz-total="12" style="--film-accent:#2a7f62;--poster-a:#2a7f62;--poster-b:#0f766e;--poster-light:#eef6f2" aria-label="ایستگاه پایان فصل دوم نگارش پنجم «دانایی و هوشیاری»، بعد از درس‌های ۳ تا ۵؛ بازی‌های کوتاه، آزمون مرور و گواهی‌نامهٔ فصل.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">ایستگاه فصل</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><path d="M14 56V25l22-12 22 12v31"/><path d="M22 56V31h28v25M29 39h14M29 47h14"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>فصل اول</strong><span>بعد از درس دوم</span></span>
+              <span class="film-poster-mark">۰۱</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>ایستگاه پایان فصل · نگارش پنجم</span>
+              <h3 class="film-title">آفرینش — پایان فصل</h3>
+              <span class="film-desc">بعد از فیلم‌های «تماشاخانه» و «فضلِ خدا»: شش بازی کوتاه، آزمون جامع بیست سؤالی و گواهی‌نامهٔ تشویقی فصل.</span>
+              <span class="film-tag-row"><span>درس ۱ و درس ۲</span><span>بازی، آزمون و گواهی‌نامهٔ فصل</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این ایستگاه را شروع نکرده‌ای.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">رفتن به ایستگاه پایان فصل</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+          <a href="games/negaresh5-c03.html" class="film-card negaresh-film-card negaresh-chapter-card" data-game="negaresh5-c03" data-chapter="c03" data-chapter-progress="true" data-book="negareshFilm" data-total="24" data-games="c03-sort-suffix,c03-order-word,c03-blanks-i" data-quiz-total="12" style="--film-accent:#b5651d;--poster-a:#b5651d;--poster-b:#0f766e;--poster-light:#eef6f2" aria-label="ایستگاه پایان فصل سوم نگارش پنجم «ایرانِ من»، بعد از درس‌های ۶ تا ۸؛ بازی‌های کوتاه، آزمون مرور و گواهی‌نامهٔ فصل.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">ایستگاه فصل</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><path d="M14 56V25l22-12 22 12v31"/><path d="M22 56V31h28v25M29 39h14M29 47h14"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>فصل اول</strong><span>بعد از درس دوم</span></span>
+              <span class="film-poster-mark">۰۱</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>ایستگاه پایان فصل · نگارش پنجم</span>
+              <h3 class="film-title">آفرینش — پایان فصل</h3>
+              <span class="film-desc">بعد از فیلم‌های «تماشاخانه» و «فضلِ خدا»: شش بازی کوتاه، آزمون جامع بیست سؤالی و گواهی‌نامهٔ تشویقی فصل.</span>
+              <span class="film-tag-row"><span>درس ۱ و درس ۲</span><span>بازی، آزمون و گواهی‌نامهٔ فصل</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این ایستگاه را شروع نکرده‌ای.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">رفتن به ایستگاه پایان فصل</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+          <a href="games/negaresh5-c04.html" class="film-card negaresh-film-card negaresh-chapter-card" data-game="negaresh5-c04" data-chapter="c04" data-chapter-progress="true" data-book="negareshFilm" data-total="24" data-games="c04-sort-words,c04-order-paragraph,c04-blanks-bio" data-quiz-total="12" style="--film-accent:#3949ab;--poster-a:#3949ab;--poster-b:#0f766e;--poster-light:#eef6f2" aria-label="ایستگاه پایان فصل چهارم نگارش پنجم «نام‌آوران»، بعد از درس‌های ۹ تا ۱۲؛ بازی‌های کوتاه، آزمون مرور و گواهی‌نامهٔ فصل.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">ایستگاه فصل</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><path d="M14 56V25l22-12 22 12v31"/><path d="M22 56V31h28v25M29 39h14M29 47h14"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>فصل اول</strong><span>بعد از درس دوم</span></span>
+              <span class="film-poster-mark">۰۱</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>ایستگاه پایان فصل · نگارش پنجم</span>
+              <h3 class="film-title">آفرینش — پایان فصل</h3>
+              <span class="film-desc">بعد از فیلم‌های «تماشاخانه» و «فضلِ خدا»: شش بازی کوتاه، آزمون جامع بیست سؤالی و گواهی‌نامهٔ تشویقی فصل.</span>
+              <span class="film-tag-row"><span>درس ۱ و درس ۲</span><span>بازی، آزمون و گواهی‌نامهٔ فصل</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این ایستگاه را شروع نکرده‌ای.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">رفتن به ایستگاه پایان فصل</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+          <a href="games/negaresh5-c05.html" class="film-card negaresh-film-card negaresh-chapter-card" data-game="negaresh5-c05" data-chapter="c05" data-chapter-progress="true" data-book="negareshFilm" data-total="24" data-games="c05-sort-affixes,c05-order-parrot,c05-blanks-pine" data-quiz-total="12" style="--film-accent:#7c5bb5;--poster-a:#7c5bb5;--poster-b:#0f766e;--poster-light:#eee7f8" aria-label="ایستگاه پایان فصل پنجم نگارش پنجم «راهِ زندگی»، بعد از درس‌های ۱۳ تا ۱۵؛ آزمون مرور و گواهی‌نامهٔ فصل.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">ایستگاه فصل</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><path d="M14 56V25l22-12 22 12v31"/><path d="M22 56V31h28v25M29 39h14M29 47h14"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>فصل اول</strong><span>بعد از درس دوم</span></span>
+              <span class="film-poster-mark">۰۱</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>ایستگاه پایان فصل · نگارش پنجم</span>
+              <h3 class="film-title">آفرینش — پایان فصل</h3>
+              <span class="film-desc">بعد از فیلم‌های «تماشاخانه» و «فضلِ خدا»: شش بازی کوتاه، آزمون جامع بیست سؤالی و گواهی‌نامهٔ تشویقی فصل.</span>
+              <span class="film-tag-row"><span>درس ۱ و درس ۲</span><span>بازی، آزمون و گواهی‌نامهٔ فصل</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این ایستگاه را شروع نکرده‌ای.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">رفتن به ایستگاه پایان فصل</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+          <a href="games/negaresh5-c06.html" class="film-card negaresh-film-card negaresh-chapter-card" data-game="negaresh5-c06" data-chapter="c06" data-chapter-progress="true" data-book="negareshFilm" data-total="24" data-games="c06-grid-words,c06-connectors,c06-sort-connectors" data-quiz-total="8" style="--film-accent:#2f6f4f;--poster-a:#2f6f4f;--poster-b:#0f766e;--poster-light:#eee7f8" aria-label="ایستگاه پایان فصل ششم نگارش پنجم «علم و عمل»، بعد از درس‌های ۱۶ و ۱۷؛ بازی‌های کوتاه، آزمون مرور و گواهی‌نامهٔ فصل.">
+            <span class="film-poster" aria-hidden="true">
+              <span class="film-poster-kicker">ایستگاه فصل</span>
+              <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><path d="M14 56V25l22-12 22 12v31"/><path d="M22 56V31h28v25M29 39h14M29 47h14"/></svg>
+              <span class="film-poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+              <span class="film-poster-meta"><strong>فصل اول</strong><span>بعد از درس دوم</span></span>
+              <span class="film-poster-mark">۰۱</span>
+            </span>
+            <span class="film-copy">
+              <span class="film-kind"><span class="film-kind-dot" aria-hidden="true"></span>ایستگاه پایان فصل · نگارش پنجم</span>
+              <h3 class="film-title">آفرینش — پایان فصل</h3>
+              <span class="film-desc">بعد از فیلم‌های «تماشاخانه» و «فضلِ خدا»: شش بازی کوتاه، آزمون جامع بیست سؤالی و گواهی‌نامهٔ تشویقی فصل.</span>
+              <span class="film-tag-row"><span>درس ۱ و درس ۲</span><span>بازی، آزمون و گواهی‌نامهٔ فصل</span></span>
+              <span class="film-progress" aria-hidden="true"><span class="film-progress-track"><i></i></span><span class="film-progress-copy">هنوز این ایستگاه را شروع نکرده‌ای.</span></span>
+              <span class="film-card-cta"><span class="film-cta-text">رفتن به ایستگاه پایان فصل</span><span class="film-arrow" aria-hidden="true">←</span></span>
+            </span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
@@ -1633,6 +1928,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
   });
 })();
 </script>
+<script src="games/negaresh5/progress.js"></script>
 <script>
 /* ── مدرسهٔ فارسی: پیشرفت بازی‌ها و فیلم‌ها از ذخیرهٔ همین دستگاه ──
    بازی‌ها: شهر قصه‌ها، لغات فارسی، هم‌آواستان و داستان‌سرا · فیلم‌ها: پیشرفت مستقل هر درس در کلید hakim.farsifilm.v1 */
@@ -1682,6 +1978,45 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
       if (!n) return { pct: 0, label: '' };
       var unit = id === 'd01' ? 'پرسش فیلم' : 'بخش فیلم';
       return { pct: Math.min(1, n / total), label: f.done ? 'همهٔ ' + fa(total) + ' ' + unit + ' دیده شد' : fa(n) + ' از ' + fa(total) + ' ' + unit + ' دیده شد' };
+    },
+    negareshFilm: function (card) {
+      if (!window.NegareshProgress) return { pct: 0, label: '' };
+      var total = Number(card && card.getAttribute('data-total')) || 20;
+      var chapter = !!(card && card.getAttribute('data-chapter-progress'));
+      var lessonOnly = !!(card && card.getAttribute('data-lesson-only'));
+      var gameIds = lessonOnly ? [] : String(card && card.getAttribute('data-games') || '').split(',').filter(Boolean);
+      var options = {
+        sceneTotal: total, gameIds: gameIds,
+        pairTotal: Number(card && card.getAttribute('data-pair-total')) || 6,
+        connectorTotal: Number(card && card.getAttribute('data-connector-total')) || 7,
+        quizTotal: lessonOnly ? 0 : Number(card && card.getAttribute('data-quiz-total')) || 10,
+        lessonOnly: lessonOnly, chapter: chapter
+      };
+      var store = read('hakim.negaresh5.film.v1'), lesson;
+      if (chapter) {
+        var chapterId = card && card.getAttribute('data-chapter') || 'c01';
+        lesson = store.chapters && store.chapters[chapterId] || {};
+        /* The station imports film progress when it first opens.  Show the
+           same combined film progress on the shelf before that first visit,
+           without writing a chapter record just by reading this page. */
+        var mergedSeen = Object.assign({}, lesson.seen || {});
+        [1, 2].forEach(function (n) {
+          var old = store.lessons && store.lessons[n];
+          if (!old || !old.seen) return;
+          Object.keys(old.seen).forEach(function (id) {
+            if (old.seen[id] && id !== 's0') mergedSeen['d0' + n + ':' + id] = 1;
+          });
+        });
+        lesson = Object.assign({}, lesson, { seen: mergedSeen });
+      } else {
+        var lessonNumber = Number(card && card.getAttribute('data-lesson')) || 1;
+        var hasLesson = !!(store.lessons && store.lessons[lessonNumber]);
+        /* Only d01 has the historical scroll-player key.  Other lessons start
+           empty instead of inheriting d01's records. */
+        lesson = hasLesson ? store.lessons[lessonNumber] : (lessonNumber === 1 ? window.NegareshProgress.legacyRecord(read('hakim.negaresh5.v1'), options) : {});
+      }
+      var progress = window.NegareshProgress.snapshot(lesson, options);
+      return { pct: progress.pct / 100, label: window.NegareshProgress.label(progress) };
     }
   };
   var sum = 0, count = 0;
@@ -1701,11 +2036,12 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
   });
   /* Film cards live on their own shelf and deliberately do not share the
      interactive-game card classes or the games' .trip-progress DOM contract. */
-  Array.prototype.forEach.call(document.querySelectorAll('.film-card[data-book="farsiFilm"]'), function (card) {
-    var box = card.querySelector('.film-progress');
-    if (!box) return;
-    var p = BOOKS.farsiFilm(card), bar = box.querySelector('.film-progress-track i'), txt = box.querySelector('.film-progress-copy');
-    sum += p.pct; count++;
+  Array.prototype.forEach.call(document.querySelectorAll('.film-card[data-book="farsiFilm"], .film-card[data-book="negareshFilm"]'), function (card) {
+    var box = card.querySelector('.film-progress'), fn = BOOKS[card.getAttribute('data-book')];
+    if (!box || !fn) return;
+    var p = fn(card), bar = box.querySelector('.film-progress-track i'), txt = box.querySelector('.film-progress-copy');
+    /* Negaresh has its own shelf and must not change the Farsi path total. */
+    if (card.getAttribute('data-book') === 'farsiFilm') { sum += p.pct; count++; }
     if (p.label) {
       txt.textContent = p.label;
       card.setAttribute('aria-label', card.getAttribute('aria-label') + ' — ' + p.label);

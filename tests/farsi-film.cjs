@@ -108,7 +108,7 @@ for (const id of ids) {
     assert.ok(fs.statSync(f).size > 1000, `${id}/${s.id}.mp3 is a real audio file`);
   });
   assert.ok(D.bism && D.bism.src === 'a/s00.mp3' && exists(`games/farsi-film/${id}/a/s00.mp3`), `${id}: the film owns its own bismillah audio`);
-  if (['d07', 'd16', 'd17'].includes(id)) {
+  if (['d07', 'd08', 'd16', 'd17'].includes(id)) {
     assert.ok(sw.includes(`'./games/farsi-film/${id}/a/s00.mp3'`), `${id}: its opening audio is precached for offline playback`);
     L.scenes.forEach((scene) => {
       assert.ok(sw.includes(`'./games/farsi-film/${id}/a/${scene.id}.mp3'`), `${id}/${scene.id}.mp3 narration is precached for offline playback`);
@@ -563,38 +563,41 @@ for (const id of ids) {
       assert.ok(tl.cues.every((cue, i) => i === 0 || cue > tl.cues[i - 1]), `d06/${id}: narration cues are strictly ordered`);
       assert.ok(tl.ends.every((end, i) => end > tl.cues[i] && (i === tl.ends.length - 1 || end < tl.cues[i + 1])), `d06/${id}: each board cue spans only its own narration beat`);
     }
-    assert.ok(voice('s02').includes('سر زد از افق، مهر خاوران') && voice('s02').includes('بهمن، فروغ ایمان ماست. پیامت ای امام') && !voice('s02').includes('فرّ ایمان ماست') && scene('s02').beats[0].b.includes('بهمن، فروغ ایمان ماست. پیامت ای امام') && voice('s02').includes('گردن‌آویز طلا') && voice('s02').includes('پیروزی او را تبریک می‌گفتند'), 'd06: p. 48 keeps the anthem’s exact «فروغ ایمان» wording on speech and board, plus the athlete’s story');
+    assert.ok(voice('s02').includes('سر زد از افق، مهر خاوران') && voice('s02').includes('به اهتزاز در آمد') && voice('s02').includes('پاینده، مانی و جاودان') && voice('s02').includes('بهمن، فرِّ ایمان ماست. پیامت ای امام') && !voice('s02').includes('فروغ ایمان ماست') && scene('s02').beats[0].b.includes('بهمن، فرِّ ایمان ماست. پیامت ای امام') && scene('s02').beats[0].b.includes('پاینده، مانی و جاودان') && voice('s02').includes('گردن‌آویز طلا') && voice('s02').includes('پیروزی او را تبریک می‌گفتند'), 'd06: p. 48 keeps the anthem’s exact «فرِّ ایمان» wording on speech and board, plus the athlete’s story');
     assert.ok(voice('s03').includes('خلاصهٔ افتخارات، عظمت‌ها و خواسته‌های یک ملت') && voice('s03').includes('گذشته‌ها، آرزوها، پیروزی‌ها و اعتقادات') && voice('s03').includes('از این کلمه‌ها چه می‌فهمیم؟') && scene('s03').beats[0].b.includes('و جمهوری اسلامی ایران'), 'd06: p. 49 explains the anthem as a mirror, keeps its question, and displays the full keyword list');
-    assert.ok(voice('s04').includes('پایندگی و جاودانگی ملّت و کشور') && voice('s04').includes('خوشا مرز ایران عنبر نسیم') && voice('s04').includes('به اندرون، لاله و سنبل است') && voice('s04').includes('پرچم هر کشور نشانهٔ استقلال آن کشور است') && voice('s04').includes('در مسابقات ورزشی، سرود ملی کشورِ برنده نواخته می‌شود') && voice('s04').includes('منظور نویسنده از «کار» چیست؟') && voice('s04').includes('برای آزادی و استقلال یک کشور چه کارهایی باید انجام داد؟'), 'd06: p. 50 prose, the complete «خوشا مرز ایران» poem, statements and comprehension prompts are read');
+    assert.ok(voice('s04').includes('پایندگی و جاودانگی ملّت و کشور') && voice('s04').includes('خوشا مرز ایران عنبر نسیم') && voice('s04').includes('به باغ اندرون، لاله و سنبل است') && voice('s04').includes('پرچم هر کشور نشانهٔ استقلال آن کشور است') && voice('s04').includes('در مسابقات ورزشی، سرود ملی کشورِ برنده نواخته می‌شود') && voice('s04').includes('منظور نویسنده از «کار» چیست؟') && voice('s04').includes('برای آزادی و استقلال یک کشور چه کارهایی باید انجام داد؟'), 'd06: p. 50 prose, the complete «خوشا مرز ایران» poem, statements and comprehension prompts are read');
     assert.equal(scene('s04').beats.length, 4, 'd06: p. 50 prose, poem, true-false answers and comprehension answers have aligned cues');
     assert.ok(scene('s04').externalAudioParts, 'd06: each page-50 sub-section has its own narration take');
-    assert.equal(scene('s04').beats[0].b.length, 3, 'd06: all three sentences of the p. 50 prose are shown while read');
-    assert.deepEqual(scene('s04').beats[1].b, ['خوشا مرز ایران عنبر نسیم','که خاکش گرامی‌تر از زر و سیم','هوایش موافق به هر آدمی','زمینش سراسر پر از خرمی','همه بوستانش سراسر گل است','به اندرون، لاله و سنبل است'], 'd06: every printed line of «خوشا مرز ایران» is displayed while read');
+    assert.ok(voice('s04').includes('می‌درخشد. در آینده نیز') && !voice('s04').includes('می‌درخشد، در آینده نیز'), 'd06: p. 50 keeps the printed full stop and separate sentences');
+    assert.deepEqual(scene('s04').beats[0].b, ['سرود ملی کشورمان با دعا برای پایندگی و جاودانگی ملّت و کشور پایان می‌یابد.','کشوری که با تاریخ کهن و افتخارات بزرگ خود در جهان می‌درخشد.','در آینده نیز به یاری خدا، با گام‌های استوار فرزندان خویش، به سوی سازندگی و سربلندی به پیش خواهد رفت.'], 'd06: the three p. 50 prose lines preserve the printed full stop and separate sentences');
+    assert.deepEqual(scene('s04').beats[1].b, ['خوشا مرز ایران عنبر نسیم','که خاکش گرامی‌تر از زر و سیم','هوایش موافق به هر آدمی','زمینش سراسر پر از خرمی','همه بوستانش سراسر گل است','به باغ اندرون، لاله و سنبل است'], 'd06: every printed line of «خوشا مرز ایران» is displayed while read');
     assert.equal(scene('s04').beats[2].b.length, 3, 'd06: all three true-false answers are displayed');
-    assert.equal(scene('s04').beats[3].b.length, 4, 'd06: all four full comprehension answers remain on the board');
+    assert.equal(scene('s04').beats[3].b.length, 4, 'd06: all four suggested comprehension answers remain on the board');
+    assert.ok(scene('s04').beats[3].b.every((line) => line.includes('پاسخ پیشنهادی:')), 'd06: p. 50 comprehension answers are labeled as suggestions, not a printed answer key');
+    assert.ok(!voice('s04').includes('پرسش ۵') && !voice('s04').includes('پرسش پنج') && !voice('s10').includes('پرسش ۵') && !voice('s10').includes('پرسش پنج'), 'd06: the dotted fifth row on p. 50 is not invented as a question');
     assert.ok(!scene('s04').poemVoice, 'd06: mixed prose, poem and exercise narration does not falsely claim poem-only timing');
     assert.ok(voice('s05').includes('زبان فارسی، زبان ملی کشور ماست') && voice('s05').includes('وحدت و یکپارچگی') && voice('s05').includes('هر یک از زبان‌های مادری و محلی وطن ما، گنجینه‌ای باارزش هستند') && scene('s05').beats[0].b.some((line) => line.includes('گنجینه‌ای باارزش')), 'd06: p. 51 preserves the Persian-language section and the singular «گنجینه‌ای باارزش» wording');
-    assert.ok(voice('s06').includes('یک، اندیشیدن') && voice('s06').includes('دو، یافتن') && voice('s06').includes('سه، شناختن') && voice('s06').includes('بار دیگر شعر را از بر بخوانیم') && !voice('s06').includes('نزد خود بخوانیم') && voice('s06').includes('چهار، خواندن'), 'd06: all four textbook steps, including the printed «از بر بخوانیم», are taught');
+    assert.ok(voice('s06').includes('یک، اندیشیدن') && voice('s06').includes('دو، یافتن') && voice('s06').includes('سه، شناختن') && voice('s06').includes('بار دیگر شعر را نزد خود بخوانیم') && !voice('s06').includes('از بر بخوانیم') && voice('s06').includes('چهار، خواندن'), 'd06: all four textbook steps, including the printed «نزد خود بخوانیم», are taught');
     assert.deepEqual(scene('s07').beats[0].b, ['ای ایران، ای مرز پرگهر','ای خاکت سرچشمهٔ هنر','دور از تو اندیشهٔ بدان','پاینده مانی تو جاودان','ای دشمن، ار تو سنگ خاره‌ای، من آهنم','جان من فدای خاک پاک میهنم','مهر تو چون شد پیشه‌ام','دور از تو نیست اندیشه‌ام','در راه تو، کی ارزشی دارد این جان ما؟','پاینده باد خاک ایران ما'], 'd06: page 52 preserves all ten printed lines of «ای ایران»');
-    assert.deepEqual(scene('s08').beats[0].b, ['سنگ کوهت دُرّ و گوهر است','خاک دشتت بهتر از زر است','مهرت از دل، کی برون کنم؟','برگو، بی‌مهر تو چون کنم؟','تا گردش زمین و دور آسمان به‌پاست','نور ایزدی همیشه رهنمای ماست','مهر تو چون شد پیشه‌ام','دور از تو نیست اندیشه‌ام','در راه تو، کی ارزشی دارد این جان ما؟','پاینده باد خاک ایران ما'], 'd06: page 53 preserves all ten printed lines of the poem continuation');
+    assert.deepEqual(scene('s08').beats[0].b, ['سنگ کوهت دُرّ و گوهر است','خاک دشتت بهتر از زر است','مهرت از دل، کی برون کنم؟','برگو، بی‌مهر تو چون کنم؟','تا گردش زمین و دور آسمان پاست','نور ایزدی همیشه رهنمای ماست','مهر تو چون شد پیشه‌ام','دور از تو نیست اندیشه‌ام','در راه تو، کی ارزشی دارد این جان ما؟','پاینده باد خاک ایران ما'], 'd06: page 53 preserves all ten printed lines of the poem continuation');
     assert.deepEqual(scene('s09').beats[0].b, ['ایران، ای خرّم‌بهشت من','روشن از تو سرنوشت من','گر آتش بارد به پیکرم','جز مهر تو در دل نپرورم','از آب و خاک و مهر تو سرشته شد گلم','مهر اگر برون رود گلی شود دلم','مهر تو چون شد پیشه‌ام','دور از تو نیست اندیشه‌ام','در راه تو، کی ارزشی دارد این جان ما؟','پاینده باد خاک ایران ما'], 'd06: page 54 preserves all ten printed lines, including «سرشته شد گلم»');
     assert.ok(voice('s07').includes('ای ایران، ای مرز پرگهر') && voice('s07').includes('پاینده باد خاک ایران ما'), 'd06: poem opening and refrain follow the book wording');
-    assert.ok(voice('s08').includes('سنگ کوهت دُرّ و گوهر است') && voice('s08').includes('نور ایزدی همیشه رهنمای ماست'), 'd06: p. 53 keeps the mountain, plain and guidance images');
+    assert.ok(voice('s08').includes('سنگ کوهت دُرّ و گوهر است') && voice('s08').includes('نور ایزدی همیشه رهنمای ماست') && voice('s08').includes('تا گردش زمین و دور آسمان پاست') && !voice('s08').includes('به‌پاست'), 'd06: p. 53 keeps the mountain, plain, guidance and exact «پاست» wording');
     assert.ok(voice('s09').includes('از آب و خاک و مهر تو سرشته شد گِلم') && voice('s09').includes('مهر اگر برون رود گِلی شود دلم') && voice('s09').includes('پاینده باد خاک ایران ما') && !voice('s09').includes('سرشته شدم'), 'd06: p. 54 keeps the exact printed line «سرشته شد گلم» in the complete final poem');
     assert.ok(scene('s07').poemVoice && scene('s08').poemVoice && scene('s09').poemVoice, 'd06: the three poem-only takes highlight their verses in time');
     assert.equal(scene('s10').beats.length, 5, 'd06: all five page-50 answer sections stay distinct for cue alignment');
     assert.ok(scene('s10').beats[0].b[1].includes('ملّت و کشورمان'), 'd06: the page-50 true/false board retains «ملّت و کشورمان» exactly');
-    assert.ok(scene('s10').beats.slice(1).every((b) => Array.isArray(b.b) && Array.isArray(b.a) && b.a.join(' ').length > b.b.join(' ').length), 'd06: every page-50 comprehension prompt displays its full answer, not a keyword');
+    assert.ok(scene('s10').beats.slice(1).every((b) => Array.isArray(b.b) && Array.isArray(b.a) && b.a.join(' ').length > b.b.join(' ').length && b.a[0].startsWith('پاسخ پیشنهادی:')), 'd06: every page-50 comprehension prompt displays a labeled suggested answer, not a keyword or answer key');
     assert.ok(scene('s10').beats[4].a.join(' ').includes('باید با همکاری، ازخودگذشتگی و ایثار') && scene('s10').beats[4].a.join(' ').includes('فداکاری و سخت‌کوشی'), 'd06: the national-freedom answer is a complete, writable sentence');
     assert.equal(scene('s11').beats.length, 2, 'd06: both page-54 comprehension answers have separate cues');
     assert.ok(scene('s11').beats.every((b) => Array.isArray(b.a) && b.a.join(' ').length > b.b.join(' ').length), 'd06: page-54 answers are fully written on the board');
-    assert.ok(scene('s11').beats[1].a.join(' ').includes('پاسخِ دیگری هم با دلیل از شعر پذیرفتنی است') && scene('s11').beats[1].a.join(' ').includes('حسین گل‌گلاب') && voice('s11').includes('در متن شعر، خاک ایران به چه چیزهایی تشبیه شده است؟') && voice('s11').includes('کدام بند شعر قشنگ‌تر از بقیه بود و چرا؟'), 'd06: open-ended answer guidance, both textbook questions and poet attribution stay visible and narrated');
+    assert.ok(scene('s11').beats[1].a.join(' ').includes('پاسخِ دیگری هم با دلیل از شعر پذیرفتنی است') && scene('s11').beats[1].a.join(' ').includes('حسین گل‌گلاب') && voice('s11').includes('در متن شعر، «خاک ایران» به چه چیزهایی تشبیه شده است؟') && voice('s11').includes('کدام بندِ شعر، قشنگ‌تر از بقیه بود، چرا؟') && voice('s11').includes('پاسخ استنباطی از شعر:') && voice('s11').includes('نه کلید چاپی کتاب'), 'd06: open-ended answer guidance, both textbook questions and poet attribution stay visible and narrated');
     const stateDomD06 = new JSDOM('<!doctype html><html><head><meta name="theme-color"></head><body></body></html>', { url: 'https://example.org/', runScripts: 'outside-only' });
     stateDomD06.window.eval(eng);
     const proseState50 = stateDomD06.window.FARSIFILM._stateAt(scene('s04'), 1);
     assert.equal(proseState50.lines.length, 3, 'd06: the full page-50 prose is rendered at its own narration cue');
     const poemState50 = stateDomD06.window.FARSIFILM._stateAt(scene('s04'), 2);
-    assert.deepEqual(Array.from(poemState50.lines.slice(-6), (line) => line.t), ['خوشا مرز ایران عنبر نسیم','که خاکش گرامی‌تر از زر و سیم','هوایش موافق به هر آدمی','زمینش سراسر پر از خرمی','همه بوستانش سراسر گل است','به اندرون، لاله و سنبل است'], 'd06: all six p. 50 poem lines render on the board at their narration cue');
+    assert.deepEqual(Array.from(poemState50.lines.slice(-6), (line) => line.t), ['خوشا مرز ایران عنبر نسیم','که خاکش گرامی‌تر از زر و سیم','هوایش موافق به هر آدمی','زمینش سراسر پر از خرمی','همه بوستانش سراسر گل است','به باغ اندرون، لاله و سنبل است'], 'd06: all six p. 50 poem lines render on the board at their narration cue');
     const answerState04 = stateDomD06.window.FARSIFILM._stateAt(scene('s04'), 4);
     assert.ok(answerState04.lines.some((line) => line.t.includes('برای آزادی و استقلال یک کشور چه کارهایی باید انجام داد؟') && line.t.includes('باید همکاری کرد')), 'd06: page-50 answers reach the player state in full');
     const answerState50 = stateDomD06.window.FARSIFILM._stateAt(scene('s10'), 5);
@@ -852,6 +855,9 @@ for (const id of ids) {
     const d10Css = read('games/farsi-film/engine.css');
     assert.ok(eng.includes('function figD10Storyboard(f, prog)') && eng.includes('function updateD10BoardMotion(sc, tl)') && eng.includes('updateD10BoardMotion(sc, tl)'), 'd10: the dedicated storyboard renderer updates on the film timeline');
     assert.ok(d10Css.includes('.stage .mf-d10-storyboard .mf-d10-progress') && d10Css.includes('@media (prefers-reduced-motion: reduce)'), 'd10: storyboard motion is styled and reduced-motion remains supported');
+    assert.equal(scene('s04').art.file, 'art-deer-sketch.jpg', 'd10/s04: the new deer-sketch illustration is used');
+    assert.ok(sw.includes("'./games/farsi-film/d10/img/art-deer-sketch.jpg'"), 'd10/s04: the new illustration is precached offline');
+    assert.ok(eng.includes('mf-d10-sketch-overlay') && d10Css.includes('@keyframes mfD10SketchDraw') && d10Css.includes('@keyframes mfD10SketchSpark'), 'd10/s04: the new sketch-line and spark animations are wired');
     const rendererD10 = new JSDOM('<!doctype html><html><head></head><body></body></html>', { url: 'https://example.org/', runScripts: 'outside-only' });
     rendererD10.window.eval(eng);
     rendererD10.window.FARSIFILM.data({ id: 'd10' });
@@ -963,11 +969,13 @@ for (const id of ids) {
       assert.equal(tl.ends.length, 1, `d11/${sc.id}: the take has one ending cue`);
       assert.ok(Math.abs(tl.cues[0] - .5) < .01 && tl.ends[0] > tl.cues[0], `d11/${sc.id}: the board follows the narration after its half-second lead-in`);
     }
-    for (const name of ['art-city.jpg','art-ink.jpg','art-court.jpg','art-basin.jpg','art-observatory.jpg']) {
+    for (const name of ['art-city.jpg','art-ink.jpg','art-court.jpg','art-basin.jpg','art-basin-drop.jpg','art-observatory.jpg']) {
       const asset = `games/farsi-film/d11/img/${name}`;
       assert.ok(exists(asset) && fs.statSync(path.join(root, asset)).size > 50000, `d11: full-size illustration ${name} is present`);
       assert.ok(sw.includes(`'./${asset}'`), `d11: ${name} is precached for offline playback`);
     }
+    assert.equal(scene('s04').art.file, 'art-basin-drop.jpg', 'd11/s04: the new safe basin illustration is used');
+    assert.ok(eng.includes('mf-d11-basin-overlay') && read('games/farsi-film/engine.css').includes('@keyframes mfD11BasinDrop') && read('games/farsi-film/engine.css').includes('@keyframes mfD11Ripple'), 'd11/s04: the new basin-drop and ripple animations are wired');
     const stateDomD11 = new JSDOM('<!doctype html><html><head><meta name="theme-color"></head><body></body></html>', { url: 'https://example.org/', runScripts: 'outside-only' });
     stateDomD11.window.eval(eng);
     const summaryState = stateDomD11.window.FARSIFILM._stateAt(scene('s10'), 1);
@@ -1060,13 +1068,15 @@ for (const id of ids) {
       assert.equal(tl.ends.length, 1, `d12/${sc.id}: one ending cue matches its take`);
       assert.ok(Math.abs(tl.cues[0] - .5) < .01 && tl.ends[0] > tl.cues[0], `d12/${sc.id}: the board follows the narration after the lead-in`);
     }
-    const expectedArt = ['art-culture.jpg','art-zal.jpg','art-simorgh.jpg','art-reunion.jpg','art-avicenna.jpg'];
+    const expectedArt = ['art-culture.jpg','art-zal.jpg','art-simorgh-nest.jpg','art-reunion.jpg','art-avicenna.jpg'];
     assert.deepEqual([...new Set(lesson.scenes.map((s) => s.art.file))].sort(), expectedArt.slice().sort(), 'd12: five custom illustrations cover all scene art');
     for (const name of expectedArt) {
       const asset = `games/farsi-film/d12/img/${name}`;
       assert.ok(exists(asset) && fs.statSync(path.join(root, asset)).size > 50000, `d12: full-size illustration ${name} is present`);
       assert.ok(sw.includes(`'./${asset}'`), `d12: ${name} is precached for offline use`);
     }
+    assert.equal(scene('s05').art.file, 'art-simorgh-nest.jpg', 'd12/s05: the new Simorgh-nest illustration is used');
+    assert.ok(eng.includes('mf-d12-simorgh-overlay') && read('games/farsi-film/engine.css').includes('@keyframes mfD12FeatherFloat') && read('games/farsi-film/engine.css').includes('@keyframes mfD12NestGlow'), 'd12/s05: the new feather and nest-glow animations are wired');
     const stateDomD12 = new JSDOM('<!doctype html><html><head><meta name="theme-color"></head><body></body></html>', { url: 'https://example.org/', runScripts: 'outside-only' });
     stateDomD12.window.eval(eng);
     const summaryState = stateDomD12.window.FARSIFILM._stateAt(scene('s10'), 1);
@@ -1170,7 +1180,11 @@ for (const id of ids) {
       assert.equal(tl.ends.length, 1, `d13/${sc.id}: one end cue matches its take`);
       assert.ok(Math.abs(tl.cues[0] - .5) < .01 && tl.ends[0] > tl.cues[0], `d13/${sc.id}: the board follows the narration after its lead-in`);
     }
-    assert.deepEqual([...new Set(lesson.scenes.map((s) => s.art.file))].sort(), ['art-rain.jpg','art-shop.jpg','art-spring.jpg','art-visitor.jpg'], 'd13: four custom illustrations cover the lesson');
+    assert.deepEqual([...new Set(lesson.scenes.map((s) => s.art.file))].sort(), ['art-rain.jpg','art-shop.jpg','art-spring.jpg','art-visitor-message.jpg'], 'd13: four custom illustrations cover the lesson');
+    assert.equal(scene('s03').art.file, 'art-visitor-message.jpg', 'd13/s03: the new visitor-message illustration is used');
+    assert.ok(exists('games/farsi-film/d13/img/art-visitor-message.jpg') && fs.statSync(path.join(root, 'games/farsi-film/d13/img/art-visitor-message.jpg')).size > 50000, 'd13/s03: the full-size visitor-message illustration is present');
+    assert.ok(sw.includes("'./games/farsi-film/d13/img/art-visitor-message.jpg'"), 'd13/s03: the new illustration is precached offline');
+    assert.ok(eng.includes('mf-d13-message-overlay') && read('games/farsi-film/engine.css').includes('@keyframes mfD13MessageFloat') && read('games/farsi-film/engine.css').includes('@keyframes mfD13EmptyGlow'), 'd13/s03: the message and empty-frame animations are wired');
     assert.ok(filmCssShared.includes('.stage .mf-media-layout.has-graphic') && filmCssShared.includes('.stage .mf-reference-panel ul.mf-reference-list') && filmCssShared.includes('.stage .ol-hk.mf-narrator-dock'), 'all lessons use a central media canvas, a readable right-hand reference column and an in-canvas narrator');
     const stateDomD13 = new JSDOM('<!doctype html><html><head><meta name="theme-color"></head><body></body></html>', { url: 'https://example.org/', runScripts: 'outside-only' });
     stateDomD13.window.eval(read('games/farsi-film/engine.js'));
@@ -1224,7 +1238,11 @@ for (const id of ids) {
     assert.deepEqual(lesson.pages, [106,110], 'd14: covers printed pages 106–110');
     assert.deepEqual(lesson.scenes.map((s) => s.id), ['s01','s02','s03','s04','s05','s06','s07','s08','s09','s10'], 'd14: ten ordered scenes');
     assert.equal(lesson.scenes.filter((s) => !s.card).length, 8, 'd14: eight instructional sections count toward progress');
-    assert.deepEqual([...new Set(lesson.scenes.map((s) => s.art.file))].sort(), ['art-coin-listening.jpg','art-false-fear.jpg','art-moral-courage.jpg','art-rescue.jpg'], 'd14: the lesson uses its four reviewed Iranian illustrations');
+    assert.deepEqual([...new Set(lesson.scenes.map((s) => s.art.file))].sort(), ['art-coin-listening.jpg','art-false-fear-light.jpg','art-moral-courage.jpg','art-rescue.jpg'], 'd14: the lesson uses its four reviewed Iranian illustrations');
+    assert.equal(lesson.scenes.find((s) => s.id === 's05').art.file, 'art-false-fear-light.jpg', 'd14/s05: the new lamplight illustration is used');
+    assert.ok(exists('games/farsi-film/d14/img/art-false-fear-light.jpg') && fs.statSync(path.join(root, 'games/farsi-film/d14/img/art-false-fear-light.jpg')).size > 50000, 'd14/s05: the full-size lamplight illustration is present');
+    assert.ok(sw.includes("'./games/farsi-film/d14/img/art-false-fear-light.jpg'"), 'd14/s05: the new illustration is precached offline');
+    assert.ok(eng.includes('mf-d14-light-overlay') && read('games/farsi-film/engine.css').includes('@keyframes mfD14LampGlow') && read('games/farsi-film/engine.css').includes('@keyframes mfD14ShadowReveal'), 'd14/s05: the lamp-glow and shadow-reveal animations are wired');
     const classroomScenes = ['s06','s07','s08','s10'].map((id) => lesson.scenes.find((s) => s.id === id));
     assert.ok(classroomScenes.every((s) => s.art.file === 'art-moral-courage.jpg' && /کلاس دخترانهٔ ایرانی/.test(s.art.caption) && /دانش‌آموزان دختر/.test(s.art.caption)), 'd14: classroom scenes explicitly stay in a girls-only Iranian school');
     assert.match(lesson.scenes.find((s) => s.id === 's01').art.caption, /آتش‌نشانی ایرانی.*پوشش کامل/, 'd14: rescue artwork is culturally Iranian and modest');
@@ -1247,7 +1265,11 @@ for (const id of ids) {
     assert.deepEqual(lesson.pages, [111,120], 'd15: covers printed pages 111–120');
     assert.deepEqual(lesson.scenes.map((s) => s.id), ['s01','s02','s03','s04','s05','s06','s07','s08','s09','s10'], 'd15: ten ordered scenes');
     assert.equal(lesson.scenes.filter((s) => !s.card).length, 8, 'd15: eight instructional sections count toward progress');
-    assert.deepEqual([...new Set(lesson.scenes.map((s) => s.art.file))].sort(), ['art-kajestan-seedlings.jpg','art-kajestan-storm.jpg','art-life-grandfather.jpg','art-life-journey.jpg','art-life-reflection.jpg','art-saadi-hikayat.jpg'], 'd15: six original lesson illustrations are used');
+    assert.deepEqual([...new Set(lesson.scenes.map((s) => s.art.file))].sort(), ['art-kajestan-seedlings-rain.jpg','art-kajestan-storm.jpg','art-life-grandfather.jpg','art-life-journey.jpg','art-life-reflection.jpg','art-saadi-hikayat.jpg'], 'd15: six original lesson illustrations are used');
+    assert.equal(lesson.scenes.find((s) => s.id === 's04').art.file, 'art-kajestan-seedlings-rain.jpg', 'd15/s04: the new rainy-seedlings illustration is used');
+    assert.ok(exists('games/farsi-film/d15/img/art-kajestan-seedlings-rain.jpg') && fs.statSync(path.join(root, 'games/farsi-film/d15/img/art-kajestan-seedlings-rain.jpg')).size > 50000, 'd15/s04: the full-size rainy-seedlings illustration is present');
+    assert.ok(sw.includes("'./games/farsi-film/d15/img/art-kajestan-seedlings-rain.jpg'"), 'd15/s04: the new illustration is precached offline');
+    assert.ok(eng.includes('mf-d15-rain-overlay') && read('games/farsi-film/engine.css').includes('@keyframes mfD15RainFall') && read('games/farsi-film/engine.css').includes('@keyframes mfD15RootGlow'), 'd15/s04: the rainfall and root-glow animations are wired');
     const poemWork = lesson.scenes.find((s) => s.id === 's03');
     assert.match(poemWork.beats[0].s, /سه گزارهٔ صفحهٔ صدوسیزده.*پرسش چهارم باز است/);
     assert.match(poemWork.beats[0].s, /پرسش پنجمی چاپ نشده/);
@@ -1290,7 +1312,11 @@ for (const id of ids) {
     assert.deepEqual(lesson.pages, [122,129], 'd16: covers printed pages 122–129');
     assert.equal(lesson.scenes.length, 10, 'd16: ten scenes');
     assert.equal(lesson.scenes.filter((s) => !s.card).length, 8, 'd16: eight instructional sections');
-    assert.deepEqual([...new Set(lesson.scenes.map((s) => s.art.file))].sort(), ['art-avicenna-inquiry.jpg','art-avicenna-mother.jpg','art-avicenna-observation.jpg','art-avicenna-study.jpg','art-spring-stone.jpg'], 'd16: five original story/poem illustrations');
+    assert.deepEqual([...new Set(lesson.scenes.map((s) => s.art.file))].sort(), ['art-avicenna-inquiry.jpg','art-avicenna-mother.jpg','art-avicenna-observation.jpg','art-avicenna-study-light.jpg','art-spring-stone.jpg'], 'd16: five original story/poem illustrations');
+    assert.equal(lesson.scenes.find((s) => s.id === 's04').art.file, 'art-avicenna-study-light.jpg', 'd16/s04: the new lamplit-study illustration is used');
+    assert.ok(exists('games/farsi-film/d16/img/art-avicenna-study-light.jpg') && fs.statSync(path.join(root, 'games/farsi-film/d16/img/art-avicenna-study-light.jpg')).size > 50000, 'd16/s04: the full-size lamplit-study illustration is present');
+    assert.ok(sw.includes("'./games/farsi-film/d16/img/art-avicenna-study-light.jpg'"), 'd16/s04: the new illustration is precached offline');
+    assert.ok(eng.includes('mf-d16-study-overlay') && read('games/farsi-film/engine.css').includes('@keyframes mfD16PageTurn') && read('games/farsi-film/engine.css').includes('@keyframes mfD16IdeaGlow'), 'd16/s04: the page-turn and idea-glow animations are wired');
     const all = JSON.stringify(lesson);
     const d16CropPages = new Map();
     lesson.scenes.forEach((s) => { if (s.img) d16CropPages.set(s.img, s.page); (s.extraImgs || []).forEach((x) => d16CropPages.set(x.file, x.page)); });
@@ -1310,7 +1336,11 @@ for (const id of ids) {
     assert.deepEqual(lesson.pages, [130,140], 'd17: covers printed pages 130–140');
     assert.equal(lesson.scenes.length, 10, 'd17: ten scenes');
     assert.equal(lesson.scenes.filter((s) => !s.card).length, 8, 'd17: eight instructional sections');
-    assert.deepEqual([...new Set(lesson.scenes.map((s) => s.art.file))].sort(), ['art-biruni-learning.jpg','art-biruni-question.jpg','art-niayesh-garden.jpg','art-solomon-ant.jpg','art-young-pilgrim.jpg'], 'd17: five original lesson illustrations');
+    assert.deepEqual([...new Set(lesson.scenes.map((s) => s.art.file))].sort(), ['art-biruni-learning.jpg','art-biruni-question.jpg','art-niayesh-garden.jpg','art-solomon-ant.jpg','art-young-pilgrim-honesty.jpg'], 'd17: five original lesson illustrations');
+    assert.equal(lesson.scenes.find((s) => s.id === 's08').art.file, 'art-young-pilgrim-honesty.jpg', 'd17/s08: the new honest-encounter illustration is used');
+    assert.ok(exists('games/farsi-film/d17/img/art-young-pilgrim-honesty.jpg') && fs.statSync(path.join(root, 'games/farsi-film/d17/img/art-young-pilgrim-honesty.jpg')).size > 50000, 'd17/s08: the full-size honest-encounter illustration is present');
+    assert.ok(sw.includes("'./games/farsi-film/d17/img/art-young-pilgrim-honesty.jpg'"), 'd17/s08: the new illustration is precached offline');
+    assert.ok(eng.includes('mf-d17-honesty-overlay') && read('games/farsi-film/engine.css').includes('@keyframes mfD17CoinReturn') && read('games/farsi-film/engine.css').includes('@keyframes mfD17HonestyGlow'), 'd17/s08: the returning-coin and honesty-glow animations are wired');
     const d17CropPages = new Map();
     lesson.scenes.forEach((s) => { if (s.img) d17CropPages.set(s.img, s.page); (s.extraImgs || []).forEach((x) => d17CropPages.set(x.file, x.page)); });
     for (let page = 130; page <= 140; page++) assert.equal(d17CropPages.get(`q${page + 5}`), page, `d17: q${page + 5} is paired with printed page ${page}`);
