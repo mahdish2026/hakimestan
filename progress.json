@@ -1521,13 +1521,15 @@
       "d17 full automated run to 600 s (film-d17full-t150..600.png): still paused at 2:12. The pause is a yellow think bar below the stage whose continue button sits at the bottom edge; the script pressed only the main play button, so presses stayed 0. Zero page errors.",
       "d17 film full run to the end (8:04 of 8:04) with 3 think pauses: the think bar now scrolls into view (engine.js, sw 530); the run pressed the continue button at each pause; zero page errors (film-d17fix-t600.png). Minor: the scroll leaves the film title partly under the top bar at that moment",
       "full automated runs with think-bar presses, zero page errors: d09 reached the closing stage (جمع‌بندی) at 600 s (film-d09fix-t600.png); d01 at stage A4 with 8 presses at 600 s and d13 at stage A3 with 3 presses (film-d01fix-t600.png, film-d13fix-t600.png); their final end is not confirmed by the run",
-      "full automated runs for d01, d02, d03 finished with zero page errors and think-bar presses (7, 8, 8). No screenshot was saved in these runs (the capture step did not fire; script issue), so their stage at the end is unconfirmed"
+      "full automated runs for d01, d02, d03 finished with zero page errors and think-bar presses (7, 8, 8). No screenshot was saved in these runs (the capture step did not fire; script issue), so their stage at the end is unconfirmed",
+      "end-state captures (filmend.mjs, 700 s): d01 at A4 with clock 11:22 / 6:20 and still playing; d02 at A5 with clock 11:40 / 5:21 and still playing; d03 at 7:41 / 5:19 stopped at the think bar, its continue button visible at 1000px. Zero page errors. The elapsed clock runs past the film duration on d01 and d02: suspected time-display or clock bug, to investigate"
     ],
     "remaining": [
       "d13 and d17 full playback in real time",
       "push and PR #300 update: only after user permission",
       "confirm the end of d01 and d13 full playback (both were still in the middle at 600 s)",
-      "re-run capture for d01, d02, d03 end state (script capture step did not fire); confirm end of d01 and d13"
+      "re-run capture for d01, d02, d03 end state (script capture step did not fire); confirm end of d01 and d13",
+      "investigate clock overrun on d01 and d02 (elapsed time larger than film duration, playback continues)"
     ]
   },
   "user_requests_latest": {
