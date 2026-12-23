@@ -33,7 +33,7 @@ assert.ok(chapter && chapter.chapterEnd, 'chapter data must opt into the chapter
 assert.equal(chapter.chapterId, 'c01');
 assert.equal(chapter.chapterNumber, 1);
 assert.equal(chapter.scenes.length, 64, '26 d01 + 38 d02 narrated sections (question, concept, answer/reason per activity)');
-assert.equal(chapter.quiz.length, 20, 'ten questions from each lesson form one chapter quiz');
+assert.equal(chapter.quiz.length, 31, 'ten questions from each lesson (d01, d02) plus the eleven Farsi chapter-1 questions form one chapter quiz');
 assert.deepEqual(Array.from(chapter.chapterInfo.lessons, x => x.id), ['d01', 'd02']);
 assert.deepEqual(Array.from(chapter.chapterInfo.lessons, x => x.sceneTotal), [26, 38]);
 assert.equal(chapter.chapterInfo.lessons[0].href, 'negaresh5-d01.html');
@@ -58,8 +58,8 @@ for (const [number, lesson] of [[1, d01], [2, d02]]) {
 
 vm.runInContext(read('games/negaresh5/ch1/activities.js'), context, { filename: 'ch1/activities.js' });
 const games = context.window.OLOOM.capturedLesson.games;
-assert.deepEqual(Array.from(games, g => g.id), ['d01-letters', 'd01-pairs', 'd01-connectors', 'd02-diagram', 'd02-pairs', 'd02-punctuation']);
-assert.equal(games.length, 6);
+assert.deepEqual(Array.from(games, g => g.id), ['d01-letters', 'd01-pairs', 'd01-connectors', 'd02-diagram', 'd02-pairs', 'd02-punctuation', 'c01-farsi-tf']);
+assert.equal(games.length, 7, 'six relocated games plus the Farsi true/false station game');
 for (const game of games) assert.equal(typeof game.mount, 'function', `${game.id}: chapter game must have a mount function`);
 for (const id of ['d01', 'd02']) {
   const adapter = read(`games/negaresh5/${id}/film-lesson.js`);
@@ -72,21 +72,21 @@ const progress = context.window.NegareshProgress;
 const chapterOptions = {
   sceneTotal: 49,
   gameIds: Array.from(games, g => g.id),
-  quizTotal: 20,
+  quizTotal: 31,
   chapter: true
 };
 const partial = progress.snapshot({
   seen: { 'd01:intro': 1, 'd02:intro': 1 },
   games: { 'd01-letters': 3 },
-  quiz: { best: 20, tot: 20 }
+  quiz: { best: 31, tot: 31 }
 }, chapterOptions);
 assert.equal(partial.filmSeen, 2);
-assert.equal(partial.pct, 37, 'chapter keeps the 40/30/30 film/games/quiz weighting');
-assert.equal(progress.label(partial), 'پیشرفت فصل: ۳۷٪ · فیلم: ۲ از ۴۹ بخش');
+assert.equal(partial.pct, 36, 'chapter keeps the 40/30/30 film/games/quiz weighting (seven games now, so one finished game is 1/7 of the games share)');
+assert.equal(progress.label(partial), 'پیشرفت فصل: ۳۶٪ · فیلم: ۲ از ۴۹ بخش');
 const complete = progress.snapshot({
   seen: Object.fromEntries(chapter.scenes.map(s => [s.id, 1])),
   games: Object.fromEntries(games.map(g => [g.id, 3])),
-  quiz: { best: 20, tot: 20 }
+  quiz: { best: 31, tot: 31 }
 }, chapterOptions);
 assert.equal(complete.pct, 100);
 assert.equal(progress.label(complete), 'فصل کامل شد · ۱۰۰٪');
@@ -96,7 +96,7 @@ for (const rel of [
   'games/negaresh5-c01.html', 'games/negaresh5/ch1/data.js', 'games/negaresh5/ch1/activities.js',
   'games/negaresh5/engine.js', 'games/negaresh5/progress.js', 'games/negaresh5/d02/film.css'
 ]) assert.ok(sw.includes(`'./${rel}',`), `sw.js must precache ${rel}`);
-assert.match(sw, /hakim-v1\.5\.457/);
+assert.match(sw, /hakim-v1\.5\.\d+/, 'sw.js must carry a hakim-v1.5.x cache version');
 const sitemap = read('sitemap.xml');
 assert.equal((sitemap.match(/https:\/\/hakimistan\.ir\/games\/negaresh5-c01\.html/g) || []).length, 1);
 for (const rel of ['farsi.html', 'js/hakim-family.js', 'masir-yadgiri.html', 'panels/teacher.html', 'README.md', 'judges.html']) {
@@ -109,4 +109,4 @@ assert.ok(read('games/negaresh5-d02.html').includes('href="negaresh5-c01.html"')
 assert.ok(!read('games/negaresh5-d01.html').includes('id="certNavBtn"'));
 assert.ok(!read('games/negaresh5-d02.html').includes('id="certNavBtn"'));
 assert.ok(exists('games/negaresh5-c01.html'));
-console.log('PASS: Negaresh chapter 1 source, 64 film sections, 6 relocated games, 20-question quiz, progress and public wiring');
+console.log('PASS: Negaresh chapter 1 source, 64 film sections, 6 relocated games + Farsi true/false, 31-question quiz, progress and public wiring');

@@ -32,7 +32,9 @@
       var answerLive = meta.stage === 'answer' || meta.stage === 'reason';
       if (answerLive) panel.classList.add('nz-answer-live');
       var answerBanner = meta.stage === 'answer' ? K.el('div', 'nz-answer-banner', panel, '✨ پاسخ نمونه ✨') : null;
+      var boardRows = [];
       var host = K.el('div', 'nz-chunks', panel);
+      if (meta.board && window.NZBoards) boardRows = window.NZBoards.mount(panel, meta.board, host);
       var layers = meta.text.map(function (text) { return K.el('div', 'nz-chunk', host, esc(text)); });
       var counter = K.el('div', 'nz-chunk-counter', panel, '');
       var dots = K.el('div', 'nz-chunk-dots', panel, '');
@@ -45,6 +47,9 @@
           var a = i === current ? K.ap(t, C(i) - .18, .38) : 0;
           K.show(layer, a, a > .001 ? 14 : 0);
         });
+        if (window.NZBoards) window.NZBoards.syncMobile(meta.id, meta.board, answerLive);
+        var t0 = C(0);
+        boardRows.forEach(function (row, i) { var ba = K.ap(t, t0 + i * .9, .6); K.show(row, ba, ba > .001 ? 10 : 0); });
         counter.textContent = FA(current + 1) + ' از ' + FA(layers.length);
         dotEls.forEach(function (dot, i) { dot.classList.toggle('on', i === current); dot.classList.toggle('done', i < current); });
         /* A very small, optional drift keeps the picture film-like without

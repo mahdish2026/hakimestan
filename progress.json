@@ -1194,17 +1194,360 @@
     ]
   },
   "phase36_game_look": {
-    "status": "partial",
+    "status": "done_unverified_visual",
     "done": [
-      "per-game images for all 21 games (games/negaresh5/art/games/*.jpg), used as full-card backgrounds under a 88% white overlay (game-art-own in engine.css)",
-      "shine animation on game headings; reduced-motion off; drift animation removed after it showed a hard edge",
-      "sw.js hakim-v1.5.473; check-page d02 ok; 0 page errors; screenshot checked"
+      "game-art-v2 / v2b / v2c: own illustrations for all station games in chapters 1–6 (sw 503); browser check: 15 cards in c03–c06 show v2 art, zero errors",
+      "visual review of d01 letters card (chapter 1) with v2 art: faint art visible behind the game, readable"
     ],
     "remaining": [
-      "mini-game boards (blanks, crossword, memory, pairs) still plain; need their own animated look",
-      "animated answer reactions beyond existing shake and pop",
-      "mobile check of images and tiles",
-      "push and PR #300 (waiting for user permission)"
+      "narration of the feedback texts for Farsi true/false cards (game-audio)"
     ]
+  },
+  "farsi_station_c01": {
+    "status": "in_progress",
+    "done": [
+      "F1–F11 Farsi questions wired into chapter-1 quiz (31 questions in browser, zero errors)",
+      "compared chapter-1 games with Farsi lessons 1–2: existing games cover Negaresh only; added game c01-farsi-tf («درست یا نادرست؟», six statements from Farsi lessons 1–2) in games/negaresh5/ch1/activities.js; narration game-audio/c01-farsi-tf.mp3 (voice-08) mapped in game-audio/map.json; browser: 6 answers, completion popup, zero errors (.cache/audit-source/c01-farsi-tf.png)",
+      "sw 476; check-page ok"
+    ],
+    "remaining": [
+      "gap: Farsi lesson 1 picture-reading (صندلی صمیمیت: دیدن/اندیشیدن/یافتن/گفتن) and poem memorization (شعر «رقصِ باد، خندهٔ گُل») have no game yet",
+      "gap: per-answer feedback texts of c01-farsi-tf are not narrated (fb map not extended); celebration popup text not narrated",
+      "chapters 2–6 Farsi and Negaresh: same review",
+      "user approval of Farsi wording"
+    ]
+  },
+  "farsi_station_c02": {
+    "status": "in_progress",
+    "done": [
+      "F12–F18 (lessons 3–4) and F19–F23 (lesson 5: چنار و کدوبن، گلدان خالی) with voice-08 clips; wired into ch2 FARSI_QUIZ and map.json c02",
+      "game c02-farsi-tf (lessons 3–4) with narration",
+      "browser: chapter-2 quiz 24 questions, zero errors; sw 482"
+    ],
+    "remaining": [
+      "chapter-2 Farsi game for lesson 5 (optional) and narration",
+      "chapters 4–6 Farsi and Negaresh",
+      "feedback narration for Farsi games",
+      "user approval of Farsi wording"
+    ]
+  },
+  "farsi_station_c03": {
+    "status": "in_progress",
+    "done": [
+      "F1–F5 Farsi questions from lessons 6 and 8 (farsi-film d06, d08) with voice-08 clips in games/negaresh5/quiz-audio/c03-farsi/, wired into ch3 FARSI_QUIZ and map.json c03; chapter-3 quiz 17 questions, zero errors; sw 481"
+    ],
+    "remaining": [
+      "chapter-3 Farsi game (Ariobarzan order or true/false) and narration",
+      "Farsi lesson 7 (free lesson) check",
+      "chapter-2 Farsi lesson 5 (چنار و کدوبن، گلدان خالی) questions: gap",
+      "chapters 4–6 Farsi and Negaresh",
+      "user approval of Farsi wording"
+    ]
+  },
+  "farsi_station_c04": {
+    "status": "in_progress",
+    "done": [
+      "F1–F15 Farsi questions for lessons 9–12 (سرای امید، نام نیکو، خواجه نصیر، نظامیه، سیمرغ) with voice-08 clips in games/negaresh5/quiz-audio/c04-farsi/; wired into ch4 FARSI_QUIZ and map.json c04; chapter-4 quiz 27 questions; browser zero errors; sw 486"
+    ],
+    "remaining": [
+      "chapter-4 Farsi game and narration",
+      "chapters 5–6 Farsi (d13–d17) and Negaresh",
+      "feedback narration for Farsi games",
+      "ch4 Farsi lessons pages check",
+      "user approval of Farsi wording"
+    ]
+  },
+  "farsi_games": {
+    "status": "in_progress",
+    "done": [
+      "shared builder games/negaresh5/farsi-tf.js; chapter-4 game c04-farsi-tf (sw 487); chapter-3 game c03-farsi-tf (lessons 6 and 8) with voice-08 narration; browser: answers and completion popup, zero errors; sw 490"
+    ],
+    "remaining": [
+      "chapter-5 and chapter-6 Farsi questions and games (d13–d17)",
+      "feedback narration for Farsi games",
+      "optional: move chapter 1–2 games to shared builder"
+    ]
+  },
+  "farsi_station_c05": {
+    "status": "partial",
+    "done": [
+      "lesson 14 F6–F10 (sw 498)",
+      "lesson 15 F11–F15 added to FARSI_QUIZ; clips quiz-audio/c05-farsi/f11–f15 (voice-08); map.json c05 now 27 entries; quiz 27 questions; check-page ok"
+    ],
+    "remaining": [
+      "lesson 16–17 Farsi questions for chapter 6 (texts in games/farsi-film/d16, d17)"
+    ]
+  },
+  "mobile_check": {
+    "status": "partial",
+    "done": [
+      "c02 at 390px: no horizontal overflow, zero errors; true/false game readable (.cache/audit-source/c02-mobile-tf.png)"
+    ],
+    "remaining": [
+      "mobile check of the boards (chips, blanks, pool) and of the film pages"
+    ]
+  },
+  "tf_usability": {
+    "status": "partial",
+    "done": [
+      "shared Farsi true/false game: progress bar, count, animated feedback (sw 493)",
+      "chapter-1 and chapter-2 true/false: progress bar added (ch1/activities.js, ch2/activities.js)",
+      "station-usability block in engine.css: keyboard focus ring, 44px touch targets, hover/press feedback, two-column answer buttons on phones, reduced-motion guard (sw 494)",
+      "browser: c02 zero errors, 4 of 6 correct; gshot2 zero errors; check-page c01 and c02 ok"
+    ],
+    "remaining": [
+      "visual check of the new progress bar and focus ring (screenshot)",
+      "blank-fill, order, sort and memory boards: interaction-level animation and layout not yet changed",
+      "mobile check of the true/false games at 390px after the button grid change"
+    ]
+  },
+  "blanks_board": {
+    "status": "partial",
+    "done": [
+      "fill-in-the-blank board: inline styles moved to .ol-blank-live classes; animated breathing outline, selected state with dashed ring, pop-in on correct fill (engine.js, engine.css; sw 495)",
+      "browser c04 blanks: one blank filled, correct message, zero errors; screenshot .cache/audit-source/c04-blanks-v2.png"
+    ],
+    "remaining": [
+      "word-pool chips: drag/keyboard check and wrong-answer shake on the blanks board",
+      "order, sort, classify and crossword boards: layout and motion not yet changed",
+      "mobile check of the blanks board at 390px"
+    ]
+  },
+  "pair_board": {
+    "status": "partial",
+    "done": [
+      "matching cards (nz-pair-card) had no styles on station pages (their CSS lived in the film stylesheet); added pair-board block in engine.css: grid, hover lift, selected gold flip, matched green, staggered entrance, reduced-motion guard (sw 496)",
+      "browser c01 pairs: zero errors; screenshot .cache/audit-source/c01-pairs.png reviewed"
+    ],
+    "remaining": [
+      "memory board flip animation for the other pair games (c03-c06 if they use the same class)",
+      "order, sort, classify and crossword boards: layout and motion",
+      "mobile check of pair and blank boards at 390px"
+    ]
+  },
+  "board_bins_order": {
+    "status": "partial",
+    "done": [
+      "classify bins: gradient header strip, pulsing gold outline on the hot target, correct chip pop-in (bins-and-order block in engine.css; sw 497)",
+      "ordering steps: hover shadow",
+      "browser c05 sort-affixes: zero errors; screenshot .cache/audit-source/c05-bins.png reviewed"
+    ],
+    "remaining": [
+      "ordering board (c02 order-memory) and crossword board: visual check at 390px",
+      "mobile check of bins at 390px",
+      "memory flip for other pair games"
+    ]
+  },
+  "mobile_boards": {
+    "status": "partial",
+    "done": [
+      "390px check (isMobile): c05 bins, c02 order, c04 blanks: no horizontal overflow, zero errors; screenshots mobile-c05-bins.png, mobile-c02-order.png, mobile-c04-blanks.png (sw 497)",
+      "390px: c06 grid-words (blanks board) no overflow; c01 d02-pairs matching cards at 390px no overflow, zero errors (mobile-c06-grid.png, mobile-c01-pairs2.png)"
+    ],
+    "remaining": [
+      "film pages at 390px"
+    ],
+    "note": "crossword = blanks board (G.blanks); memory/pairs = nz-pair-card; both covered by the earlier blocks"
+  },
+  "farsi_station_c06": {
+    "status": "partial",
+    "done": [
+      "chapter-6 Farsi quiz: lessons 16–17 F1–F5 added to ch6/data.js quiz (5 items, from d16 and d17 texts); clips quiz-audio/c06-farsi/f01–f05 (voice-08); map.json c06 extended to 13; browser c06 zero errors; check-page ok (sw 500)",
+      "chapter-6 Farsi true/false game c06-farsi-tf (FARSI_TF6, six statements from lessons 16–17; game-audio/c06-farsi-tf.mp3 voice-08); farsi-tf.js loaded on c06 page"
+    ],
+    "remaining": [
+      "lesson 16 and 17 open-question sample answers labelled «پاسخ نمونه»"
+    ]
+  },
+  "film_start_modal": {
+    "status": "resolved_not_a_bug",
+    "done": [
+      "checked in hakim-core.js: bootStudentGate opens the name dialog only when no name is stored (if (!stored) openGate(require)); browser test on negaresh5-d16: with a saved name no dialog; without a saved name the first-visit dialog appears (expected)"
+    ],
+    "note": "earlier blocker came from a fresh browser profile with no saved name; hakim-core.js not changed"
+  },
+  "all_station_sweep": {
+    "status": "done",
+    "done": [
+      "allsweep: all 6 station pages (c01–c06), every game tab opened in a real browser: 26 tabs, zero page errors (sw 503)"
+    ]
+  },
+  "tf_feedback_audio": {
+    "status": "done_unverified_sound",
+    "done": [
+      "all 30 feedback clips for the Farsi true/false answers (c01–c04, c06; six each) exist and are keyed in game-audio/fb/map.json; a script checked each key points at the matching position (no mismatches); browser answers request the right clip for c01, c02, c04, c06 (zero errors)",
+      "fixed: c06 clips i03–i06 were first generated out of order and were regenerated to match their statements"
+    ],
+    "remaining": [
+      "listening check of the narration by a person (not done in sandbox)"
+    ]
+  },
+  "open_answers_c06": {
+    "status": "done_unverified_sound",
+    "done": [
+      "new station tab c06-open-answers: five open questions from lessons 16–17, each with «پاسخ نمونه» (native details); narration clip game-audio/c06-open-answers.mp3 (voice-08) keyed in game-audio/map.json; browser 390px: 5 items, one opened, zero overflow, zero errors (sw 506)"
+    ],
+    "remaining": [
+      "narration is played when the tab opens (gameSpeak); not verified by ear"
+    ]
+  },
+  "film_playback_check": {
+    "status": "partial_bug_suspected",
+    "done": [
+      "d13: play button olCvPlay starts clip afasy/L01-0.mp3 (6 s), ended, 0 page errors"
+    ],
+    "remaining": [
+      "d13: automated run (16x, muted) stops after the 6 s intro clip; second clip has duration 0 and does not start; check whether this is a real bug (chaining in engine.js) or a test artefact",
+      "d17 full playback not run"
+    ]
+  },
+  "tabs_motion": {
+    "status": "done_unverified_visual",
+    "done": [
+      "station tab bar: staggered entrance, hover lift, active gold glow, press feedback, reduced-motion guard (engine.css; sw 507); c06 at 390px: zero overflow, zero errors"
+    ]
+  },
+  "film_pro_layout": {
+    "status": "done_unverified_visual",
+    "done": [
+      "film.css in all 17 film folders: «film-pro-layout» block (cover badge gradient, title gradient without outline, subtitle chips, control bar card, progress shimmer, subtitle card, mobile tweaks); d13 desktop screenshot checked; sw 508",
+      "mobile 390px with saved name (d13): control bar card, lesson list and footer fit, no overflow, zero errors (film-d13-mobile-named.png)"
+    ],
+    "remaining": [
+      "full playback check of d13 and d17 to the end"
+    ]
+  },
+  "farsi_text_self_check": {
+    "status": "done_self_checked",
+    "done": [
+      "self-check against the film texts (same book pages, from games/farsi-film/d14–d17): key words of the correct answers found for chapter-5 F6–F15 and chapter-6 F1–F5 items; book page 126 (farsi-5.pdf) readable part matches the three true/false statements of lesson 16",
+      "PDF text extraction is garbled (font encoding); full automatic check against the PDF is not possible here",
+      "pypdf installed to .cache/pypdf for future checks"
+    ],
+    "remaining": []
+  },
+  "book_style_answers_d01": {
+    "status": "partial",
+    "done": [
+      "a1 sentence cards with word chips (desktop checked: .cache/audit-source/d01-a1-desk2.png)",
+      "a2 letter strip and word tiles appearing in answer stage (desktop checked: d01-a2-desk2.png)",
+      "a3 table, a4 blanks: desktop and phone checked",
+      "zero page errors in desktop runs"
+    ],
+    "remaining": [
+      "a2 letters are a strip, not yet the book cloud shape",
+      "phone check for a1 and a2",
+      "lessons 2–17 not started"
+    ]
+  },
+  "book_style_boards": {
+    "status": "partial_all_lessons_wired",
+    "done": [
+      "shared boards on all 17 film pages (boards.js/css loaded; film-data board hook; film-lesson mount+sync)",
+      "generic steps fallback: any activity with an answer gets numbered answer steps unless a specific spec exists",
+      "sweep of all 17 film pages: zero page errors, zero bad responses (sweep8080.mjs)",
+      "specific specs: d01 (a1–a4), d02 (a1–a4, a7, a8, a9, a5 form), d03 (a2, a3)",
+      "d03 a2 gapwords checked on desktop (answers in red, zero errors): .cache/audit-source/d01-a2-d03desk.png",
+      "d04 a2 table checked on desktop (answers red, rows animate, zero errors): .cache/audit-source/d01-a2-d04desk.png",
+      "d04 a2 desktop checked (table renders, answers red, zero errors)",
+      "d13 a2 sequence desktop checked (zero errors)",
+      "boards: table column bug fixed (direct-cell selector) sw 509",
+      "specs written, not yet browser-checked: d04 a1/a3, d05 a1, d06 a1/a2, d08 a1/a2, d09 a1/a2, d10 a1 (recheck running), d13 a1, d15 a2, d16 a2, d17 a2",
+      "d10 a1 desktop rechecked after table fix: 3 aligned columns, answers red, zero errors (.cache/audit-source/d01-a1-d10fix.png)",
+      "d13 a1 specs written; d11 a1 table spec written (not browser-checked)",
+      "d16 a2 desktop checked: 9-row connector table, answer red, zero errors (.cache/audit-source/d01-a2-d16a2.png)",
+      "d02 a8 desktop checked after 8-vs-11 fix: 11-row mark table, zero errors (.cache/audit-source/d01-a8-d02a8.png)",
+      "d16 a2 spec rebuilt in book order (9 blanks from book-p86.jpg)",
+      "d04 a3 desktop checked: 2-column هم/نیز table, answers red, zero errors (.cache/audit-source/d01-a3-d04a3.png)",
+      "d13 a1 at 390px checked: 2-column table in film card, zero errors (.cache/audit-source/d01-a1-d13m.png)",
+      "d08 a2 desktop checked: numbered 8-item sequence renders, zero errors (.cache/audit-source/d01-a2-d08a2.png)",
+      "d06 a1 desktop: table header and frame render; rows fill in during the answer stage (capture was at question stage, not yet seen filled)",
+      "d04 a1 desktop checked: 2-column word table fills, answer red, zero errors (.cache/audit-source/d01-a1-d04a1.png)",
+      "d09 a2 desktop checked: punctuation blanks render, answers red; BUG: generic answer-steps text shows under the board (overlap at card bottom). Needs fix: suppress generic steps when a board spec exists",
+      "d09 a2 overlap fixed: in-panel subtitle chunk and counter hidden when a board is shown (62cd46c, 8a77a3f, sw 513); re-checked desktop, no overlap (.cache/audit-source/d01-a2-d09fix.png)",
+      "d15 a2 desktop checked: 2-column question/answer table, answers shown, zero errors (.cache/audit-source/d01-a2-d15a2.png)",
+      "d17 a2 desktop checked: word-completion table, answers shown, zero errors (.cache/audit-source/d01-a2-d17a2.png)",
+      "d16 a2 at 390px checked: 9-row table readable, zero errors (.cache/audit-source/d01-a2-d16m.png)",
+      "d02 a8 at 390px checked: 11-row mark table readable, zero errors (.cache/audit-source/d01-a8-d02m.png)",
+      "d11 a1 desktop checked: word and synonym table fills, answers red, zero errors (.cache/audit-source/d01-a1-d11desk.png)",
+      "d08 a1 desktop checked: table fills row by row, answer red, zero errors (.cache/audit-source/d01-a1-d08desk.png)",
+      "d06 a2 desktop checked: 2-column sound/word table, answers red, zero errors (.cache/audit-source/d01-a2-d06a2.png)",
+      "d13 a2 at 390px checked: numbered sequence readable in card, zero errors (.cache/audit-source/d01-a2-d13m2.png)",
+      "d02 a6 desktop: was empty ruled lines with the answer only in the narration bar; now a table row with the answer (4def3a7, sw 514). Re-check pending.",
+      "d10 a1 at 390px checked: 3-column table readable in the film card, zero errors (.cache/audit-source/d01-a1-d10m.png)",
+      "d02 a6 rechecked after fix: table row with answer shown in red, zero errors (.cache/audit-source/d01-a6-d02a6b.png)",
+      "d17 a1 desktop checked: plain steps replaced by word-family table (878e65b, sw 515); browser re-check pending",
+      "d17 a1 desktop rechecked: word-family table fills, answers red, zero errors (.cache/audit-source/d01-a1-d17a1b.png)",
+      "d07 a1 writing sample as ruled lines: desktop checked, zero errors (.cache/audit-source/d01-a1-d07d.png); board file loaded on d07 page (c884c12)",
+      "writing shapes specs (not yet browser-checked): d14 a3 table, d15 a3 lines, d16 a3 lines (commit 4189941, sw 517). Lines and table items partly drawn from the answers; d14 a3 row contents and d16 a3 lines 2–3 are suggestions labelled as such in the answer text, to be confirmed.",
+      "d14 a3 desktop checked: 3-column report table fills, zero errors (.cache/audit-source/d01-a3-d14a3.png)",
+      "d16 a3 desktop: capture at question stage shows no lines yet; answer-stage check still pending (.cache/audit-source/d01-a3-d16a3.png)",
+      "d16 a3 answer stage desktop: 3 ruled sentences appear (prevention sample) with zero errors (.cache/audit-source/d01-a3-d16a3b.png). Known mismatch: on-screen narration reads the water-sources sample while the lines show the prevention sample; align text or spec next turn",
+      "d16 a3 lines aligned with the narrated water-sources sample (boards-data.js); browser re-check pending",
+      "d16 a3 after alignment: lines match narrated water sample, zero errors (.cache/audit-source/d01-a3-d16a3c.png)",
+      "d15 a3 answer stage desktop: 3 ruled sentences match the story sample, zero errors (.cache/audit-source/d01-a3-d15a3.png)",
+      "d17 a3 writing lines (sw 518, b2f9147) checked on desktop: 3 ruled sentences shown, zero errors (.cache/audit-source/d01-a3-d17a3.png)",
+      "d12 a2 is a method activity (ruled model + game of 10 boxes, no single answer): no lines board needed; kept as is",
+      "d16 a1 table (words and sentences) checked on desktop, zero errors (.cache/audit-source/d01-a1-d16a1.png)",
+      "d15 a1 table: first check showed 7 rows clipped at the card bottom; merged the three word rows into one row (fix pending re-check) (.cache/audit-source/d01-a1-d15a1.png)",
+      "d15 a1 table reduced to 4 body rows so it fits the card (second check still clipped at 5 rows); re-check pending (.cache/audit-source/d01-a1-d15a1b.png)",
+      "d15 a1 table fits the card at 4 body rows; desktop re-check passed, zero errors (.cache/audit-source/d01-a1-d15a1c.png)",
+      "d06 a2 table (two sound rows) checked on desktop, fits, zero errors (.cache/audit-source/d01-a2-d06a2.png)",
+      "d13 a2 sequence at 390px: item cards render in order, no overflow in the captured area (.cache/audit-source/d01-a2-d13m2.png)",
+      "d13 film real-time playback (about 4.5 min, 5 captures at 20/60/120/180/240 s): stage shows intro, A1 table and subtitles, no blank stage, zero page errors (.cache/audit-source/film-d13-t*.png, script /home/user/.tools/d13play.mjs)",
+      "d17 film real-time run (240 s capture): A1 table renders, zero page errors; BUT a think prompt (فکر کن…) and a subtitle box overlap the last table row, and a yellow bar at the bottom cuts its text; the film shows \"پخش\" (paused) at 2:12 of 8:04. Open bug, not fixed yet (.cache/audit-source/film-d17-t240.png, /home/user/.tools/d17play.mjs)",
+      "d17 film think-prompt overlay hidden while a board is visible (engine.js tick, sw 522, commit 8f61336): re-run at 240 s shows the full A1 table with no overlap, zero page errors (.cache/audit-source/film-d17-t240.png)",
+      "d05 a1 table (3 rows) checked desktop, fits, zero errors (d01-a1-d05a1.png)",
+      "d13 a1 table checked desktop, fits, zero errors (d01-a1-d13a1.png)",
+      "d06 a1 table: 5 rows clipped; merged last two rows; re-check passed, fits (d01-a1-d06a1c.png)",
+      "d09 a1: was a one-row placeholder; replaced with a 4-row table of the seven combined words, pending check (d01-a1-d09a1.png shows old placeholder)",
+      "d08 a2: 8-item sequence clipped at 5; long sequences now two columns (boards.css .nz-board-tight), re-check passed, all 8 visible (d01-a2-d08a2d.png)",
+      "d09 a1 new 4-row table checked desktop, fits, zero errors (d01-a1-d09a1c.png)",
+      "d10 a2 sequence (2 items, labelled answer) checked desktop, zero errors (d01-a2-d10a2.png)",
+      "d11 a2 sequence (2 items, labelled answer) checked desktop, zero errors (d01-a2-d11a2.png)",
+      "d12 a1 sequence (2 items, labelled answer) checked desktop, zero errors (d01-a1-d12a1.png)",
+      "d14 a1 table (4 blanks, page 73) checked desktop, fits after shortening rows, zero errors (d01-a1-d14a1c.png); page-74 chain not in the table yet",
+      "d14 a2 browser capture timed out on reload (navigation timeout while three browsers ran); not yet checked",
+      "d14 a2 sequence (4 items: 2 questions, 2 labelled answers) checked desktop alone, zero errors (d01-a2-d14a2.png)",
+      "d17 film at 1280x1000: the yellow bar is the below-film \"back to films\" banner, not a bug; it sits under the fold at 800px. Table renders in full; zero errors (film-d17tall-t150.png)",
+      "390px checks, zero errors, tables fit: d06 a1 (d01-a1-d06a1m.png), d09 a1 (d01-a1-d09a1m.png), d14 a1 (d01-a1-d14a1m.png)",
+      "table answer words pop into cells row by row (boards.css, sw 527, commit after 0c32a82); d06 a1 desktop run passes with zero errors and all words in place (d01-a1-d06anim.png); the stagger itself is not visible in a still capture",
+      "c06 grid-words (lesson 16 word-table game) at 390px: loads, blanks and chips fit, zero page errors (.cache/audit-source/c06-cw-390.png). Minor: the word chips show a stray diacritic mark over the letters; not fixed",
+      "c02 order-memory (sort \"ترتیب خاطره\") at 390px: four cards fit, no overlap, zero errors (c02-mem-390.png). Hakim bubble covers the bottom label only",
+      "station pages c01, c03, c04, c05 at 390px: load with zero page errors, tab lists present (default tab only captured: c01-390.png, c03-390.png, c04-390.png, c05-390.png). Visual check of each tab still pending",
+      "pool chips (word chips in station games): grip mark no longer covers the word (engine.css, !important padding, sw 529); c03 blanks tab at 390px verified (tab-c03-blanks-i.png)",
+      "390px visual check of station tabs (first four tabs per station c01, c02, c04, c05 plus c03 earlier) with zero page errors; sort chips show grip without covering words (tab-c04-sort-words.png, tab-c05-sort-affixes.png, tab-d01-letters.png)",
+      "d17 film, 500 s automated run: the film stays paused at 2:12 with the play button shown; zero page errors. It waits at the think pause until the user presses play; the script never pressed play again, so the end of the film is not verified (film-d17end-t500.png)",
+      "d17 full automated run to 600 s (film-d17full-t150..600.png): still paused at 2:12. The pause is a yellow think bar below the stage whose continue button sits at the bottom edge; the script pressed only the main play button, so presses stayed 0. Zero page errors.",
+      "d17 film full run to the end (8:04 of 8:04) with 3 think pauses: the think bar now scrolls into view (engine.js, sw 530); the run pressed the continue button at each pause; zero page errors (film-d17fix-t600.png). Minor: the scroll leaves the film title partly under the top bar at that moment",
+      "full automated runs with think-bar presses, zero page errors: d09 reached the closing stage (جمع‌بندی) at 600 s (film-d09fix-t600.png); d01 at stage A4 with 8 presses at 600 s and d13 at stage A3 with 3 presses (film-d01fix-t600.png, film-d13fix-t600.png); their final end is not confirmed by the run",
+      "full automated runs for d01, d02, d03 finished with zero page errors and think-bar presses (7, 8, 8). No screenshot was saved in these runs (the capture step did not fire; script issue), so their stage at the end is unconfirmed",
+      "end-state captures (filmend.mjs, 700 s): d01 at A4 with clock 11:22 / 6:20 and still playing; d02 at A5 with clock 11:40 / 5:21 and still playing; d03 at 7:41 / 5:19 stopped at the think bar, its continue button visible at 1000px. Zero page errors. The elapsed clock runs past the film duration on d01 and d02: suspected time-display or clock bug, to investigate",
+      "clock \"overrun\" was a misreading: the RTL clock text is elapsed / total, shown reversed. Live sampling (clock.mjs, d01) shows 1:43 / 11:22 then 2:05 / 11:22, so playback is normal. Clamp kept as a harmless guard (sw 531).",
+      "d05 a1 table desktop 1280x800 checked (.cache/audit-source/d01-a1-d05a1.png), zero errors",
+      "d06 a1: 5 rows merged to 4 (b8cb66e); desktop d01-a1-d06a1c.png, 390px d01-a1-d06a1m.png, pop-in d01-a1-d06anim.png; zero errors",
+      "d08 a2: two-column sequence (.nz-board-tight), all 8 items visible (d01-a2-d08a2d.png), zero errors",
+      "d09 a1: 4-row table of 7 combined words; desktop d01-a1-d09a1c.png, 390px d01-a1-d09a1m.png",
+      "d10 a2 fits (d01-a2-d10a2.png), zero errors",
+      "d11 a2 fits (d01-a2-d11a2.png), zero errors",
+      "d12 a1 fits (d01-a1-d12a1.png), zero errors",
+      "d13 a1 table checked at 1280x800 (d01-a1-d13a1.png), zero errors",
+      "d14 a1: spec 4a99932, rows shortened (sw 526); desktop d01-a1-d14a1c.png fits (viewed); 390px d01-a1-d14a1m.png fits",
+      "d14 a2: 4 items, fits at 1280x800 (d01-a2-d14a2.png)",
+      "d14 a3 report table (d01-a3-d14a3.png), zero errors",
+      "d13 a2 (14 items): >10-item sequences use 3 columns and a scrollable list (max-height 230px, .nz-board-dense in boards.css, boards.js). Real-time 1280x800 check d01-a2-d13a2f.png: items 1-9 visible, rest scroll inside card, zero errors. Earlier 2-column version (d01-a2-d13a2.png) clipped at item 8."
+    ],
+    "remaining": [
+      "d13 and d17 full playback in real time",
+      "push and PR #300 update: only after user permission",
+      "confirm the end of d01 and d13 full playback (both were still in the middle at 600 s)",
+      "re-run capture for d01, d02, d03 end state (script capture step did not fire); confirm end of d01 and d13",
+      "d08 a2 rows 3-5 clipped at 1280x800 in realshot3 run (d01-a2-d08a2.png); d08a2d (two-column) is the fixed version — re-verify at 1280x800"
+    ]
+  },
+  "user_requests_latest": {
+    "night_subtitles": "fixed and verified: d13 night theme (key hakim.negaresh5.film.theme) .ol-sub computed colour rgb(228,243,238) on rgb(20,39,37) (commit 6546c8f, sw 510)",
+    "non_table_animations": "open: user asked for lively animations other than tables where suitable; not started",
+    "film_layout_pro": "done for all 17 films: player 942x530 at 1280x800 (controls bottom 764), 366x206 at 390px, no horizontal overflow, zero page errors (filmfit.mjs run)"
   }
 }

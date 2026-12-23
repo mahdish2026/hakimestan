@@ -206,6 +206,52 @@
     render();
   }
 
+  /* بازی تازه از درس‌های ۱ و ۲ فارسی: درست یا نادرست؟ (متن‌ها از همان درس‌ها) */
+  var FARSI_TF = [
+    { q: '«هر پدیده پرسش‌های تازه‌ای در ذهن ما می‌آفریند» یعنی هر چیز پرسشی برای اندیشیدن و دانستن می‌سازد.', ok: true, why: 'متن درس همین را می‌گوید: با اندیشیدن، هر پدیده پرسش تازه‌ای در ذهن ما می‌سازد.' },
+    { q: '«فضل» در بیت نخست سعدی یعنی دشمنی.', ok: false, why: 'فضل یعنی بخشش و نعمت خدا.' },
+    { q: '«برگ برگ» در بیت یعنی همه با هم.', ok: false, why: '«برگ برگ» یعنی یکی‌یکی و پشت سر هم.' },
+    { q: 'زیبایی گل سرخ از همکاری چند بخش پدید می‌آید.', ok: true, why: 'درس «راز گل سرخ» همین را نشان می‌دهد: زیبایی گل از همکاری بخش‌های گوناگون آن است.' },
+    { q: '«خندهٔ گل» یعنی صدای خنده.', ok: false, why: '«خندهٔ گل» یعنی شکفتن و باز شدن گل‌ها.' },
+    { q: '«پیراهن نوبهار» در شعر یعنی لباس کودکان.', ok: false, why: '«پیراهن نوبهار» استعاره از سبزه و گل‌های تازهٔ بهار است.' }
+  ];
+  function farsiTfGame(root, G) {
+    var state = FARSI_TF.map(function () { return null; }), finished = false;
+    function render() {
+      var answered = state.filter(function (x) { return x !== null; }).length;
+      root.innerHTML = '<div class="nz-game nz-tf"><p>هر جمله را بخوان و بگو <b>درست</b> است یا <b>نادرست</b>. با هر جواب، توضیحش هم نشان داده می‌شود.</p>' +
+        '<div class="nz-tf-progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + FARSI_TF.length + '" aria-valuenow="' + answered + '"><span style="width:' + Math.round(answered / FARSI_TF.length * 100) + '%"></span></div>' +
+        '<ol class="nz-tf-list">' + FARSI_TF.map(function (it, i) {
+          var st = state[i], res = st === null ? '' : (st.ok ? ' ok' : ' no');
+          return '<li class="nz-tf-item' + res + '" data-tf-item="' + i + '"><div class="nz-tf-q"><span class="nz-tf-n">' + G.FA(i + 1) + '</span> ' + G.esc(it.q) + '</div>' +
+            (st === null ? '<div class="nz-tf-btns"><button type="button" class="ol-btn" data-tf="' + i + '" data-val="1">✔ درست</button><button type="button" class="ol-btn ghost" data-tf="' + i + '" data-val="0">✖ نادرست</button></div>'
+              : '<div class="nz-tf-why">' + (st.ok ? '✔ آفرین! ' : '✖ نه! ') + G.esc(it.why) + '</div>') + '</li>';
+        }).join('') + '</ol>' +
+        '<div class="nz-game-message" aria-live="polite">' + (answered ? 'پاسخ داده‌شده: ' + G.FA(answered) + ' از ' + G.FA(FARSI_TF.length) : 'یک جمله را انتخاب کن.') + '</div></div>';
+      root.querySelectorAll('[data-tf]').forEach(function (b) {
+        b.onclick = function () { var i = +b.getAttribute('data-tf'), val = b.getAttribute('data-val') === '1'; choose(i, val); };
+      });
+    }
+    function choose(i, val) {
+      if (finished || state[i] !== null) return;
+      var it = FARSI_TF[i], ok = val === it.ok;
+      state[i] = { ok: ok };
+      try { document.dispatchEvent(new CustomEvent('nz-tf-answer', { detail: { text: (ok ? '✔ آفرین! ' : '✖ نه! ') + (it.why || '') } })); } catch (e) {}
+      G.answer({ id: 'tf' + (i + 1), q: 'درست یا نادرست: ' + it.q, ans: val ? 'درست' : 'نادرست', correct: it.ok ? 'درست' : 'نادرست', ok: ok, why: ok ? it.why : '' });
+      render();
+      if (state.every(function (x) { return x !== null; })) finish();
+    }
+    function finish() {
+      finished = true;
+      var score = state.filter(function (x) { return x && x.ok; }).length, total = FARSI_TF.length;
+      var stars = score === total ? 3 : score >= 4 ? 2 : 1;
+      G.done(stars, score, total);
+      root.insertAdjacentHTML('beforeend', '<div class="nz-game-complete"><div class="nz-complete-icon">🏅</div><h3>' + G.FA(score) + ' جواب درست از ' + G.FA(total) + '</h3><p>توضیح هر جمله بالا آمده است. می‌توانی دوباره بازی کنی.</p><button type="button" class="ol-btn" data-restart>↺ بازی دوباره</button></div>');
+      root.querySelector('[data-restart]').onclick = function () { state = FARSI_TF.map(function () { return null; }); finished = false; render(); };
+    }
+    render();
+  }
+
   OLOOM.lesson({
     scenes: {},
     games: [
@@ -214,7 +260,8 @@
       { id: 'd01-connectors', tab: '🧵 نشانه‌های ربط', title: 'نشانه‌های ربط — درس ۱', intro: 'معنای جمله‌های صفحهٔ ۹ را بخوان و نشانهٔ ربط مناسب را انتخاب کن.', mount: function (root, G) { connectorsGame(root, G, activity(d01, 'a4').connectors, { options: ['', 'امّا', 'ولی', 'چون', 'زیرا', 'سپس', 'بعد'], ariaLabel: 'نشانهٔ ربط جمله', questionPrefix: 'نشانهٔ ربط جمله', idPrefix: 'connector', instruction: 'برای هر جمله نشانه‌ای انتخاب کن. چند نشانه ممکن است معنادار باشد.', checkLabel: 'بررسی پل‌ها', completeTitle: 'پل‌های نشانه‌های ربط را ساختی!', completeText: 'پاسخ‌های نمونه و گزینه‌های هم‌معنا پذیرفته می‌شوند.', note: 'دلیل هر انتخاب را بخوان؛ گزینهٔ هم‌معنا هم پذیرفته می‌شود.', icon: '🧵' }); } },
       { id: 'd02-diagram', tab: '🔤 نمودار «انجم»', title: 'نمودار حروف «انجم» — درس ۲', intro: 'برای هر حرف کلمهٔ «انجم»، دو واژه بنویس.', mount: function (root, G) { letterDiagramGame(root, G, d02); } },
       { id: 'd02-pairs', tab: '🔗 واژهٔ متفاوت', title: 'گروه‌ها و واژهٔ متفاوت — درس ۲', intro: 'پنج گروه صفحهٔ ۱۶ را با واژهٔ متفاوت هر گروه جفت کن.', mount: function (root, G) { pairGame(root, G, d02, 'odd'); } },
-      { id: 'd02-punctuation', tab: '✍️ نشانه‌های نگارشی', title: 'نشانه‌های نگارشی صفحهٔ ۱۶ — درس ۲', intro: 'یازده جای خالی متن پرنده و باغبان را با نشانهٔ مناسب کامل کن.', mount: function (root, G) { connectorsGame(root, G, d02.punctuationGame, { options: ['', ':', '،', '!', '.', '؟', '«', '»'], ariaLabel: 'نشانهٔ نگارشی جای خالی', questionPrefix: 'نشانهٔ نگارشی جمله', idPrefix: 'punctuation', instruction: 'برای هر جمله نشانهٔ نگارشی مناسب انتخاب کن. دلیل هر انتخاب را بعد از بررسی بخوان.', checkLabel: 'بررسی نشانه‌ها', samplesLabel: 'نمایش پاسخ نمونه', completeTitle: 'نشانه‌های نگارشی را درست انتخاب کردی!', completeText: 'پاسخ نمونه را با جمله‌های خودت مقایسه کن.', note: 'نشانه‌ها به معنا و ساختار جمله مربوط‌اند.', icon: '✍️' }); } }
+      { id: 'd02-punctuation', tab: '✍️ نشانه‌های نگارشی', title: 'نشانه‌های نگارشی صفحهٔ ۱۶ — درس ۲', intro: 'یازده جای خالی متن پرنده و باغبان را با نشانهٔ مناسب کامل کن.', mount: function (root, G) { connectorsGame(root, G, d02.punctuationGame, { options: ['', ':', '،', '!', '.', '؟', '«', '»'], ariaLabel: 'نشانهٔ نگارشی جای خالی', questionPrefix: 'نشانهٔ نگارشی جمله', idPrefix: 'punctuation', instruction: 'برای هر جمله نشانهٔ نگارشی مناسب انتخاب کن. دلیل هر انتخاب را بعد از بررسی بخوان.', checkLabel: 'بررسی نشانه‌ها', samplesLabel: 'نمایش پاسخ نمونه', completeTitle: 'نشانه‌های نگارشی را درست انتخاب کردی!', completeText: 'پاسخ نمونه را با جمله‌های خودت مقایسه کن.', note: 'نشانه‌ها به معنا و ساختار جمله مربوط‌اند.', icon: '✍️' }); } },
+      { id: 'c01-farsi-tf', tab: '✔️ درست یا نادرست', title: 'درست یا نادرست — درس‌های ۱ و ۲ فارسی', intro: 'شش جمله از درس‌های فارسی «تماشاخانه» و «فضلِ خدا» را بخوان و بگو درست است یا نادرست.', mount: function (root, G) { farsiTfGame(root, G); } }
     ]
   });
 })();

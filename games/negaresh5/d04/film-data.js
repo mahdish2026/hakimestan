@@ -148,7 +148,8 @@
           page: a.page, pageLabel: pageLabel(a.page), image: a.image, emoji: a.emoji,
           kind: 'activity', activity: a.id, stage: part.stage, label: part.label,
           badge: part.label,
-          note: a.pronunciationNote || '', title: a.title, question: a.question
+          note: a.pronunciationNote || '', title: a.title, question: a.question,
+          board: window.NZBoards ? window.NZBoards.specFor(a) : null
         }, part.text, part.pause);
       });
     });

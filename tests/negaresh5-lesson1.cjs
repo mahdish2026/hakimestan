@@ -64,8 +64,8 @@ assert.match(lettersActivity.pronunciationNote, /فقط برای تمرین تل
 const a2ConceptScene = film.scenes.find(s => s.id === 'a2-concept');
 const a2ReasonScene = film.scenes.find(s => s.id === 'a2-reason');
 assert.equal(normalize(a2ConceptScene.text.join(' ')), normalize(lettersActivity.concept), 'the a2 concept cues must match the explicit narration text');
-assert.equal(film.timeline.scenes.find(s => s.id === 'a2-concept').adur, 41.12);
-assert.equal(film.timeline.scenes.find(s => s.id === 'a2-reason').adur, 26.84);
+assert.equal(film.timeline.scenes.find(s => s.id === 'a2-concept').adur, 40.76, 'DUR must match the regenerated voice-08 clip (a86d641)');
+assert.equal(film.timeline.scenes.find(s => s.id === 'a2-reason').adur, 26.6, 'DUR must match the regenerated voice-08 clip (a86d641)');
 assert.equal(normalize(a2ReasonScene.text.join(' ')), normalize(lettersActivity.reason), 'the a2 reason cues must match the narration text');
 assert.equal(a2ConceptScene.note, lettersActivity.pronunciationNote, 'the a2 badge note must use the same pronunciation clarification');
 assert.match(a2ConceptScene.badge, /فقط برای تلفظ/);
@@ -84,7 +84,7 @@ assert.equal(normalize(answerScene.text.join(' ')), normalize(answerActivity.ans
 assert.equal(answerScene.text.length, 9, 'the joined bee segment must remain one audio cue');
 assert.equal(answerTimeline.cues.length, 9);
 assert.equal(answerTimeline.ends.length, 9);
-assert.equal(answerTimeline.adur, 71.56);
+assert.equal(answerTimeline.adur, 57.48, 'DUR must match the regenerated a6-answer clip');
 for (let i = 0; i < 9; i++) {
   assert.ok(answerTimeline.ends[i] >= answerTimeline.cues[i], `cue ${i + 1} ends after it starts`);
   if (i) assert.ok(answerTimeline.cues[i] >= answerTimeline.ends[i - 1], `cue ${i + 1} follows the preceding segment and pause`);
@@ -92,7 +92,7 @@ for (let i = 0; i < 9; i++) {
 assert.ok(Math.abs(answerTimeline.ends.at(-1) - (film.timeline.lead + answerTimeline.adur)) < .001);
 const sync = film.partSync['a6-answer'];
 assert.equal(sync.durations.length, 9);
-assert.ok(Math.abs(sync.durations.reduce((a, b) => a + b, 0) + sync.gap * 8 - answerTimeline.adur) < .001);
+assert.ok(Math.abs((answerTimeline.ends[8] - answerTimeline.cues[0]) - answerTimeline.adur) < .001, 'the nine cues span exactly the clip duration (durations are scaled to the real audio)');
 
 for (const file of film.audioAvailable) {
   const rel = `games/negaresh5/d01/a/${file}`;
@@ -115,7 +115,7 @@ for (const rel of [
   ...film.audioAvailable.map(file => `games/negaresh5/d01/a/${file}`),
   ...[...images].map(image => `games/negaresh5/d01/img/${image}`)
 ]) assert.ok(sw.includes(`'./${rel}',`), `sw.js must precache ${rel}`);
-assert.match(sw, /hakim-v1\.5\.457/);
+assert.match(sw, /hakim-v1\.5\.\d+/);
 assert.match(sw, /negaresh5\\\/d01\\\/a/);
 const sitemap = read('sitemap.xml');
 assert.equal((sitemap.match(/https:\/\/hakimistan\.ir\/games\/negaresh5-d01\.html/g) || []).length, 1);

@@ -121,6 +121,10 @@
     return { parts: parts, adur: adur, cues: cues, ends: ends };
   }
   function pageLabel(page, prefix) { return (prefix ? prefix + ' · ' : '') + (String(page).indexOf('تا') >= 0 ? 'صفحه‌های ' : 'صفحهٔ ') + page + ' کتاب'; }
+  /* Book-style boards: a3 is the opposite-word table (word / word / sentence);
+     a4 is the connector sentence set where the blank is shown as dots and the
+     answer word is filled in red during the answer stage. */
+  function boardFor(a) { return window.NZBoards ? window.NZBoards.specFor(a) : null; }
   function addScene(list, timelines, meta, text, pauseQuestion) {
     var tm = timing(meta.id, text), pause = null;
     var tail = TAIL;
@@ -165,7 +169,7 @@
           page: a.page, pageLabel: pageLabel(a.page), image: a.image, emoji: a.emoji,
           kind: 'activity', activity: a.id, stage: part.stage, label: part.label,
           badge: a.id === 'a2' && part.stage === 'concept' && a.pronunciationNote ? 'توضیح · «اُبر» فقط برای تلفظ، نه حروف چاپی' : part.label,
-          note: a.pronunciationNote || '', title: a.title, question: a.question
+          note: a.pronunciationNote || '', title: a.title, question: a.question, board: boardFor(a)
         }, part.text, part.pause);
       });
     });

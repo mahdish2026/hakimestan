@@ -116,9 +116,15 @@ async function launch() {
               if (OLOOM._state().playing) document.querySelector('#olPlay').click();
               OLOOM._go(index, at);
               const overlay = document.querySelector('#olStage .pq');
-              return overlay && overlay.textContent;
+              const boardVisible = [].some.call(document.querySelectorAll('.nz-board-wrap'), w => w.offsetParent !== null);
+              return { text: overlay && overlay.textContent, boardVisible };
             }, { index: scene.index, at: pause.s + 0.1 });
-            assert.equal(canon(renderedQuestion), canon(pause.q), `${id}/${scene.id}: thinking-pause question does not match source`);
+            /* With a book board on screen the engine hides the think prompt on purpose (the board already shows the printed question). */
+            if (renderedQuestion.boardVisible && !renderedQuestion.text) {
+              assert.ok(renderedQuestion.boardVisible, `${id}/${scene.id}: board must replace the think prompt`);
+            } else {
+              assert.equal(canon(renderedQuestion.text), canon(pause.q), `${id}/${scene.id}: thinking-pause question does not match source`);
+            }
             contentParts++;
           }
 

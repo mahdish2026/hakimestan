@@ -31,6 +31,9 @@
       if (answerLive) panel.classList.add('nz-answer-live');
       var answerBanner = meta.stage === 'answer' ? K.el('div', 'nz-answer-banner', panel, '✨ پاسخ نمونه ✨') : null;
       var host = K.el('div', 'nz-chunks', panel);
+      var boardRows = (meta.board && window.NZBoards) ? window.NZBoards.mount(panel, meta.board, host) : [];
+      /* With a book board the panel is full: the subtitle line is shown in the subtitle rail below the film, so hide the in-panel chunk to stop it overlapping the board. */
+      if (boardRows.length) host.style.display = 'none';
       /* All readable paragraphs stay visible.  Their entrance is only an
          animation; it is not presented as measured speech alignment. */
       var display = meta.displayText || meta.text;
@@ -38,6 +41,8 @@
       var counter = K.el('div', 'nz-chunk-counter', panel, 'متن کامل این بخش');
       var sound = K.el('div', 'nz-film-sound', panel, '🎧 صدای حکیم · زیرنویس همان متن کامل بخش است');
       return function (t, C) {
+        if (window.NZBoards) window.NZBoards.syncMobile(meta.id, meta.board, meta.stage === 'answer' || meta.stage === 'reason');
+        boardRows.forEach(function (row, i) { var ba = K.ap(t, C(0) + i * .9, .6); K.show(row, ba, ba > .001 ? 10 : 0); });
         layers.forEach(function (layer, i) {
           var a = K.ap(t, .04 + i * .055, .3);
           K.show(layer, a, a > .001 ? 7 : 0);

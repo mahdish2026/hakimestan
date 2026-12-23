@@ -363,6 +363,13 @@
     return FBp;
   }
   function fbKey(t) { return String(t || '').replace(/\u200c/g, '').replace(/\s+/g, ' ').trim(); }
+  /* بازخورد بازی‌های درست یا نادرست: هر جواب، همان متن روی صفحه را می‌خواند (کلیدها در game-audio/fb/map.json) */
+  document.addEventListener('nz-tf-answer', function (e) {
+    fbMap().then(function () {
+      var k = fbKey(e && e.detail && e.detail.text);
+      if (sfxOn && FBMAP && FBMAP[k]) { stopClip(); playSeq([FBMAP[k]]); }
+    });
+  });
   function fbWatch() {
     if (!window.MutationObserver) return;
     fbMap();
@@ -512,10 +519,12 @@
   }
   function fit() {
     var holder = $('#olHolder'); if (!holder || !holder.parentNode.clientWidth) return;
-    var w = holder.parentNode.clientWidth, k = Math.min(w, 1176, (G.innerHeight - 200) * 16 / 9) / W;
+    var w = holder.parentNode.clientWidth, k = Math.min(w, 1176, (G.innerHeight - 270) * 16 / 9) / W;
     k = Math.max(k, Math.min(w, 1176) / W * .62);
     if (holder.classList.contains('fs')) k = Math.min(G.innerWidth / W, G.innerHeight / H);
     $('#olStage').style.transform = 'scale(' + k + ')'; holder.style.width = W * k + 'px'; holder.style.height = H * k + 'px';
+    /* subtitle and controls take the same width as the picture, so the column lines up */
+    if (!holder.classList.contains('fs')) ['#olSub', '#olHolder + .ol-sub', '.ol-ctl'].forEach(function (q) { var el = document.querySelector(q); if (el) { el.style.maxWidth = (W * k) + 'px'; el.style.marginInline = 'auto'; } });
   }
   function sc() { return TL.scenes[cur]; }
   /* ── گوینده: یک پخش‌کنندهٔ ثابت برای همهٔ بخش‌ها ──
@@ -596,7 +605,7 @@
   var lastSub = null;
   function paint() {
     stageDraw(cur, t, sc());
-    var tot = total(), g = sc().start + t, f = 100 * g / tot;
+    var tot = total(), g = Math.min(tot, sc().start + t), f = 100 * g / tot;
     $('#olBar i').style.width = f.toFixed(2) + '%'; $('#olBar').setAttribute('aria-valuenow', String(Math.round(f)));
     var mm = function (x) { return FA(Math.floor(x / 60) + ':' + ('0' + Math.floor(x % 60)).slice(-2)); };
     $('#olTime').textContent = mm(g) + ' / ' + mm(tot);
@@ -632,7 +641,7 @@
       if ((a.paused || a.error) && !audioDone && t - TL.lead >= 0 && t - TL.lead < s.adur - .05) syncA();
       setNote(!playing ? '' : inA && a.error ? '🔇 صدا هنوز نرسیده؛ با زیرنویس ادامه می‌دهیم…' : inA && !a.paused && voWait > .6 ? '⏳ صدا در راه است…' : '');
       if (stopAtQ) s.pauses.forEach(function (p, k) {
-        if (!doneP[k] && t >= p.s + .6) { doneP[k] = 1; t = p.s + .6; lessonPause(); waitFor = p; $('#olWaitQ').textContent = p.q; $('#olWait').classList.add('on'); }
+        if (!doneP[k] && t >= p.s + .6) { doneP[k] = 1; t = p.s + .6; lessonPause(); waitFor = p; $('#olWaitQ').textContent = p.q; $('#olWait').classList.add('on'); try { $('#olWait').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
       });
       if (t >= s.dur) {
         markSeen(cur);
@@ -882,7 +891,9 @@
     try { stage.scenes[i].draw(tt, C, tm); } catch (e) { if (!stage.err) { stage.err = 1; console.error(e); } }
     var pz = null; (tm.pauses || []).forEach(function (p) { if (tt >= p.s - .05 && tt <= p.e + .1) pz = p; });
     var ov = stage.overlay;
-    if (pz) {
+    /* A book board already holds the question in the reading panel; the think prompt would cover its last row, so hide it while a board is visible. */
+    var boardUp = !!(document.querySelector('.nz-board-wrap') && [].some.call(document.querySelectorAll('.nz-board-wrap'), function (w) { return w.offsetParent !== null; }));
+    if (pz && !boardUp) {
       ov.querySelector('.pq').textContent = pz.q;
       var f = clamp((tt - pz.s) / Math.max(.1, pz.e - pz.s));
       ov.querySelector('.pr1').style.strokeDashoffset = (144.5 * (1 - f)).toFixed(1);
@@ -1198,10 +1209,10 @@
         '<p class="ol-count" style="margin:10px 0 4px">اول یک جای خالی را انتخاب کن، بعد کلمهٔ درست را بزن.</p><div class="ol-pool" data-pool></div><div class="ol-msg" aria-live="polite"></div><div class="ol-center"><button type="button" class="ol-btn ghost" data-again>از اول</button></div>';
       var pool = root.querySelector('[data-pool]'), msg = root.querySelector('.ol-msg'), blanks = $$('.ol-blank', root), cur = null, left = answers.length;
       blanks.forEach(function (b) {
-        b.style.cssText = 'font:inherit;font-weight:900;min-width:96px;border:0;border-bottom:3px dotted #b3261e;background:#fff;border-radius:8px;padding:0 10px;cursor:pointer;color:#b3261e';
-        b.onclick = function () { if (b.disabled) return; blanks.forEach(function (x) { x.style.boxShadow = ''; }); cur = b; b.style.boxShadow = '0 0 0 3px #e3a008'; };
+        b.classList.add('ol-blank-live');
+        b.onclick = function () { if (b.disabled) return; blanks.forEach(function (x) { x.classList.remove('cur'); }); cur = b; b.classList.add('cur'); };
       });
-      function pickFirst() { cur = blanks.filter(function (b) { return !b.disabled; })[0] || null; if (cur) cur.style.boxShadow = '0 0 0 3px #e3a008'; }
+      function pickFirst() { cur = blanks.filter(function (b) { return !b.disabled; })[0] || null; blanks.forEach(function (x) { x.classList.remove('cur'); }); if (cur) cur.classList.add('cur'); }
       pickFirst();
       var words = []; answers.forEach(function (w) { if (words.indexOf(w) < 0) words.push(w); }); (o.extra || []).forEach(function (w) { if (words.indexOf(w) < 0) words.push(w); });
       shuffle(words).forEach(function (w) {
@@ -1211,7 +1222,7 @@
           var i = +cur.dataset.i, ok = answers[i] === w;
           api.answer({ id: 'blank' + (i + 1), q: (o.q || 'کامل کردن جمله') + ' — جای خالی ' + FA(i + 1), ans: w, correct: answers[i], ok: ok });
           if (ok) {
-            cur.textContent = w; cur.disabled = true; cur.style.boxShadow = ''; cur.style.color = '#1d6b3d'; cur.style.borderBottomColor = '#1f9d55'; left--;
+            cur.textContent = w; cur.disabled = true; cur.classList.remove('cur'); cur.classList.add('filled'); left--;
             msg.className = 'ol-msg ok'; msg.textContent = 'آفرین!';
             if (!left) { msg.textContent = o.doneText || 'جمله کامل شد!'; if (o.onDone) o.onDone(mistakes); else api.done(api.starsFor(mistakes), answers.length, answers.length); }
             else pickFirst();
