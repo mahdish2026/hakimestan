@@ -53,3 +53,35 @@ body:not([data-theme]) .bento-card:hover,
 body[data-theme="kashi"] .bento-card:hover{
   border-color:rgba(0,128,128,.42);
 }
+
+/* کاشی: گرمتر و درخشان‌تر — زمینهٔ کرم، لعاب فیروزه‌ای و طلایی روی کارت‌ها */
+body:not([data-theme]) .hero-grid::after,
+body[data-theme="kashi"] .hero-grid::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(600px 300px at 88% -10%,rgba(212,175,55,.16),transparent 60%),
+    radial-gradient(520px 320px at -6% 110%,rgba(0,128,128,.14),transparent 60%);
+}
+body:not([data-theme]) .hero-grid,
+body[data-theme="kashi"] .hero-grid{
+  background:linear-gradient(165deg,#fffdf7 0%,#f2faf7 55%,#fbf6e9 100%);
+  border:1px solid rgba(212,175,55,.35);
+}
+body:not([data-theme]) .bento-card,
+body[data-theme="kashi"] .bento-card{
+  background:linear-gradient(160deg,#fffefb 0%,#f5fbf9 100%);
+}
+body:not([data-theme]) .bento-card:hover,
+body[data-theme="kashi"] .bento-card:hover{
+  box-shadow:0 26px 52px -30px rgba(0,110,110,.45), 0 0 0 1px rgba(212,175,55,.35), inset 0 1px 0 #fff;
+  transform:translateY(-3px);
+}
+body:not([data-theme]) .hero h1,
+body[data-theme="kashi"] .hero h1{
+  background:linear-gradient(180deg,#07524f 0%,#0d8f87 55%,#b8862b 110%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body:not([data-theme]) .card-tags span,
+body[data-theme="kashi"] .card-tags span{
+  background:rgba(0,128,128,.07);color:#0b5e5a;border-color:rgba(0,128,128,.16);
+}
