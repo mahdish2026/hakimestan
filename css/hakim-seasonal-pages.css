@@ -1,0 +1,141 @@
+/* ════════════════════════════════════════════════════════════════════
+   تم‌های «یلدا» و «نوروز» برای صفحه‌های داخلی (مدرسه، ریاضی، علوم،
+   مطالعات، آزمون‌ساز و ویدیوها). توکن‌های هر صفحه را هم‌زمان تنظیم
+   می‌کند تا همهٔ صفحه‌ها یک حال‌وهوا داشته باشند.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ───── یلدا ───── */
+body[data-theme="yalda"]{
+  --page:#1a0610; --surface:rgba(64,14,36,.72); --surface-soft:rgba(44,10,28,.7);
+  --surface-line:rgba(244,205,132,.22); --ink:#fff4e8; --muted:#ecd2cc;
+  --purple:#f4cd84; --purple-dark:#e0a85a; --teal:#fb7185;
+  --shadow:0 18px 44px rgba(0,0,0,.45);
+  --soft-purple:rgba(244,205,132,.12); --soft-green:rgba(251,113,133,.10);
+  /* توکن‌های hakim-ui / lobby */
+  --bg:#1a0610; --bg-2:#2c0b1f; --card:rgba(64,14,36,.62); --card-2:rgba(38,8,24,.6);
+  --brd:rgba(251,113,133,.20); --brd-strong:rgba(244,205,132,.34);
+  --gold:#f4cd84; --gold-2:#e0a85a; --cyan:#fda4af; --violet:#c4a1ff;
+  --header-bg:rgba(40,8,26,.72); --hairline:rgba(244,205,132,.16);
+  background:
+    linear-gradient(180deg,rgba(26,6,16,.35),rgba(26,6,16,.7)),
+    url("../assets/img/theme-yalda-bg.jpg") center/cover fixed no-repeat,
+    #1a0610;
+  color:#fff4e8;
+}
+body[data-theme="yalda"] .card,
+body[data-theme="yalda"] .panel,
+body[data-theme="yalda"] .game-card,
+body[data-theme="yalda"] .lesson-card,
+body[data-theme="yalda"] .video-card,
+body[data-theme="yalda"] .modal-box{
+  background:linear-gradient(165deg,rgba(64,14,36,.78),rgba(34,8,22,.74));
+  border-color:rgba(244,205,132,.20);
+}
+
+/* ───── نوروز ───── */
+body[data-theme="nowruz"]{
+  --page:#f6faf0; --surface:rgba(255,255,255,.92); --surface-soft:#eef7ea;
+  --surface-line:#d6e8cf; --ink:#10301f; --muted:#3f5f4f;
+  --purple:#23885c; --purple-dark:#176244; --teal:#0f766e;
+  --shadow:0 14px 36px rgba(20,60,35,.12);
+  --soft-purple:#e6f4ea; --soft-green:#eef8f0;
+  --bg:#f6faf0; --bg-2:#e9f4e2; --card:rgba(255,255,255,.92); --card-2:rgba(243,250,236,.88);
+  --brd:rgba(47,125,79,.16); --brd-strong:rgba(47,125,79,.28);
+  --gold:#a6761c; --gold-2:#87580f; --cyan:#0e7490; --violet:#6d4aa8;
+  --header-bg:rgba(255,255,255,.86); --hairline:rgba(47,125,79,.12);
+  background:
+    linear-gradient(180deg,rgba(246,250,240,.5),rgba(246,250,240,.72)),
+    url("../assets/img/theme-nowruz-bg.jpg") center/cover fixed no-repeat,
+    #f6faf0;
+  color:#10301f;
+}
+
+/* ───── نوروز: تابلوهای تیره‌ی سربرگ به سربرگ‌های سبز-روشن تبدیل شوند ───── */
+body[data-theme="nowruz"] .page-header{
+  background-color:#e3f6ec;
+  background-image:
+    radial-gradient(circle at 16% 22%,rgba(255,255,255,.9),transparent 45%),
+    linear-gradient(135deg,#e3f6ec 0%,#cdeedd 55%,#e8f7e0 100%);
+  border-color:#2f9e6a;
+  box-shadow:inset 0 0 0 2px rgba(47,158,106,.22),0 14px 34px -18px rgba(20,90,60,.35);
+  color:#10301f;
+}
+body[data-theme="nowruz"] .page-header .page-subtitle,
+body[data-theme="nowruz"] .page-header p{ color:#3f5f4f; }
+body[data-theme="nowruz"] .page-header h1,
+body[data-theme="nowruz"] .page-header .page-title{ color:#0f5c3c; }
+
+/* کارت‌های نوروز: سفید خنک با نوار سبز بالا، تا از کرم کاشی متمایز باشند */
+body[data-theme="nowruz"] .game-card,
+body[data-theme="nowruz"] .lesson-card,
+body[data-theme="nowruz"] .video-card,
+body[data-theme="nowruz"] .card{
+  background:linear-gradient(180deg,#ffffff,#f1faf4);
+  border-color:rgba(47,158,106,.22);
+  color:#10301f;
+}
+body[data-theme="nowruz"] .game-card:hover,
+body[data-theme="nowruz"] .lesson-card:hover{ border-color:rgba(35,136,92,.55); box-shadow:0 22px 44px -22px rgba(20,90,60,.38); }
+
+/* نوروز: دکمه‌ها و برچسب‌های سربرگ روی زمینهٔ روشن خوانا باشند */
+body[data-theme="nowruz"] .page-header .back-link,
+body[data-theme="nowruz"] .page-header .theme-btn,
+body[data-theme="nowruz"] .page-header [class*="back"],
+body[data-theme="nowruz"] .page-header [class*="theme-btn"]{
+  color:#10301f !important;background:#ffffff !important;border:1px solid rgba(15,118,110,.35) !important;
+  box-shadow:0 6px 14px -10px rgba(15,118,110,.5);
+}
+body[data-theme="nowruz"] .page-header [class*="stamp"],
+body[data-theme="nowruz"] .page-header [class*="eyebrow"],
+body[data-theme="nowruz"] .page-header [class*="kicker"],
+body[data-theme="nowruz"] .page-header [class*="badge"]{
+  color:#0f5c3c !important;background:rgba(255,255,255,.75) !important;border-color:rgba(15,118,110,.3) !important;
+}
+
+/* نوروز: برچسب «زنگ فارسی · پایهٔ پنجم» روی سربرگ روشن خوانا باشد */
+body[data-theme="nowruz"] .page-header .board-label{
+  color:#0f5c3c !important;background:rgba(255,255,255,.8);border:1px solid rgba(15,118,110,.3);
+  border-bottom:1px solid rgba(15,118,110,.3);border-radius:999px;padding:4px 12px !important;
+  box-shadow:0 4px 12px -8px rgba(15,118,110,.5);
+}
+body[data-theme="nowruz"] .page-header .board-label .class-bell{ color:#b7791f; }
+
+/* ───── یلدا: خوانایی متن‌ها روی صفحه‌های داخلی (مدرسه فارسی و بقیه) ───── */
+body[data-theme="yalda"] .school-shortcut{
+  background:linear-gradient(160deg,rgba(78,18,44,.92),rgba(40,8,26,.92)) !important;
+  border-color:rgba(244,205,132,.38) !important;
+  box-shadow:0 12px 28px -12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,236,200,.12) !important;
+  color:#fff4e8 !important;
+}
+body[data-theme="yalda"] .school-shortcut-copy strong{ color:#fff4e8 !important; }
+body[data-theme="yalda"] .school-shortcut-copy small{ color:#f3d9c4 !important; opacity:1 !important; }
+body[data-theme="yalda"] .school-shortcut-arrow{ color:#f4cd84 !important; }
+body[data-theme="yalda"] .school-shortcut-count{
+  background:rgba(244,205,132,.16) !important; color:#ffe9b8 !important; border-color:rgba(244,205,132,.4) !important;
+}
+body[data-theme="yalda"] .section-head h2,
+body[data-theme="yalda"] .section-head p,
+body[data-theme="yalda"] .page-subtitle{ color:#fff4e8 !important; }
+body[data-theme="yalda"] .section-head p,
+body[data-theme="yalda"] .section-head .section-sub{ color:#f0d6c8 !important; }
+body[data-theme="yalda"] .section-head{ border-color:rgba(244,205,132,.3) !important; }
+body[data-theme="yalda"] .lesson-stamp{
+  background:rgba(244,205,132,.18) !important; color:#fff1d6 !important;
+  border:1px dashed rgba(244,205,132,.7) !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+
+/* ───── یلدا: لینک‌های داخل کارت‌ها روی زمینهٔ تیره خوانا باشند ───── */
+body[data-theme="yalda"] .bento-card a:not(.btn):not(.theme-opt),
+body[data-theme="yalda"] .game-card a:not(.btn){
+  color:#ffe2a1 !important;
+}
+
+/* ───── یلدا: رنگ‌های اختصاصی هر کارت بازی (بنفش/فیروزه‌ای) روی زمینهٔ تیره روشن شوند ───── */
+body[data-theme="yalda"] .game-card{
+  --chalk:#ffd98a; --lesson-ink:#ffe2a1; --pastel:rgba(244,205,132,.28);
+}
+body[data-theme="yalda"] .game-card .card-cta .arrow{
+  background:#f4cd84 !important; color:#2a0a1c !important;
+}
+body[data-theme="yalda"] .game-card .card-icon{ color:#3a1020 !important; }
