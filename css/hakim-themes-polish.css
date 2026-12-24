@@ -1,0 +1,44 @@
+/* پولیش تم‌های دائمی: کاشی (پیش‌فرض)، اقیانوس، آفتابی.
+   فقط رنگ‌ها و سایه‌های بخش قهرمان و دکمه‌های اصلی؛ چیدمان دست‌نخورده است. */
+
+/* کاشی (پیش‌فرض) */
+body:not([data-theme]) .hero-grid,
+body[data-theme="kashi"] .hero-grid{
+  box-shadow:0 30px 70px -48px rgba(0,96,96,.45), inset 0 1px 0 rgba(255,255,255,.9);
+}
+body:not([data-theme]) .btn-primary,
+body[data-theme="kashi"] .btn-primary{
+  background:linear-gradient(135deg,#0f9b93 0%,#0b7d78 100%);
+  box-shadow:0 14px 28px -14px rgba(0,128,128,.7), inset 0 1px 0 rgba(255,255,255,.25);
+}
+body:not([data-theme]) .hero h1,
+body[data-theme="kashi"] .hero h1{
+  background:linear-gradient(180deg,#0b5d59 10%,#0f8a84 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* اقیانوس */
+body[data-theme="ocean"] .hero-grid{
+  background:linear-gradient(160deg,rgba(15,30,60,.82),rgba(6,12,30,.9));
+  box-shadow:0 30px 80px -40px rgba(56,189,248,.35), inset 0 1px 0 rgba(125,211,252,.18);
+}
+body[data-theme="ocean"] .btn-primary{
+  background:linear-gradient(135deg,#38bdf8 0%,#6366f1 100%);
+  color:#fff;
+  box-shadow:0 16px 34px -14px rgba(56,189,248,.75), inset 0 1px 0 rgba(255,255,255,.3);
+}
+body[data-theme="ocean"] .hero h1{
+  background:linear-gradient(180deg,#e0f2fe 0%,#7dd3fc 60%,#a5b4fc 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* آفتابی */
+body[data-theme="sunny"] .hero-grid{
+  background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(226,236,252,.8));
+  box-shadow:0 30px 70px -44px rgba(79,70,229,.35), inset 0 1px 0 rgba(255,255,255,.95);
+}
+body[data-theme="sunny"] .btn-primary{
+  background:linear-gradient(135deg,#14b8a6 0%,#6366f1 100%);
+  color:#fff;
+  box-shadow:0 14px 30px -14px rgba(99,102,241,.6), inset 0 1px 0 rgba(255,255,255,.3);
+}
