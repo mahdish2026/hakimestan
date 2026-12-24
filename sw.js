@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.577';
+const VERSION = 'hakim-v1.5.578';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -66,12 +66,14 @@ const SHELL_ASSETS = [
   './css/a11y.css',
   './css/folio.css',
   './css/lobby.css?v=1405-09-polish2',
-  './css/hakim-seasonal.css?v=1405-12-seasonal7',
+  './css/hakim-seasonal.css?v=1405-12-seasonal8',
   './css/hakim-seasonal-pages.css?v=1405-12-pages1',
   './assets/img/theme-yalda-bg.jpg',
   './assets/img/theme-nowruz-bg.jpg',
   './assets/img/sofreh-haft-sin.jpg',
   './assets/img/sofreh-yalda.jpg',
+  './assets/img/sofreh-haft-sin-v2.jpg',
+  './assets/img/sofreh-yalda-v2.jpg',
   './css/hakim-ui.css?v=1405-08-kashi-light',
   './js/hakim-a11y.js',
   './js/hakim-companion.js',

@@ -312,3 +312,48 @@ body[data-theme="yalda"] .sofreh.ss-yalda{display:block}
 @keyframes hk-zoom{from{transform:scale(1)}to{transform:scale(1.045)}}
 @keyframes hk-glow{from{opacity:.55}to{opacity:1}}
 @media (max-width:700px){.sofreh-frame{border-radius:18px}}
+
+/* ════════════ انیمیشن‌های پراکنده در سراسر سایت ════════════ */
+.season-deco{display:none}
+body[data-theme="nowruz"] .season-deco,
+body[data-theme="yalda"] .season-deco{display:block;position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sd-nowruz,.sd-yalda{display:none}
+body[data-theme="nowruz"] .sd-nowruz,
+body[data-theme="yalda"] .sd-yalda{display:block}
+.sd-fish{position:absolute;width:64px;opacity:.85;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.sd-fish-a{bottom:14%;left:-80px}
+.sd-fish-b{bottom:30%;right:-80px;width:48px;transform:scaleX(-1)}
+.sd-sabzeh{position:absolute;bottom:0;width:70px;height:100px;transform-origin:50% 100%}
+.sd-sab-l{left:6px;opacity:.9}
+.sd-sab-r{right:6px;opacity:.9;width:56px;height:80px}
+.sd-candle{position:absolute;top:70px;width:22px;height:50px}
+.sd-c-l{left:18px}
+.sd-c-r{right:18px}
+body[data-theme="yalda"] .sd-c-l{left:22px;top:auto;bottom:90px}
+body[data-theme="yalda"] .sd-c-r{right:22px;top:auto;bottom:90px}
+body[data-theme="nowruz"] .sd-c-l{top:auto;bottom:90px}
+body[data-theme="nowruz"] .sd-c-r{top:auto;bottom:90px}
+@media (prefers-reduced-motion:no-preference){
+  .sd-fish-a{animation:hk-fish-a 26s linear infinite}
+  .sd-fish-b{animation:hk-fish-b 34s linear infinite;animation-delay:-14s}
+  .sd-sab-l{animation:hk-wind 4.2s ease-in-out infinite alternate}
+  .sd-sab-r{animation:hk-wind 5.1s ease-in-out infinite alternate-reverse}
+  .sd-candle .flame{transform-origin:50% 100%;animation:hk-flicker 1.4s ease-in-out infinite alternate}
+}
+@keyframes hk-fish-a{0%{transform:translate(0,0)}25%{transform:translate(26vw,-18px)}50%{transform:translate(52vw,6px)}75%{transform:translate(78vw,-10px)}100%{transform:translate(calc(100vw + 160px),0)}}
+@keyframes hk-fish-b{0%{transform:scaleX(-1) translate(0,0)}50%{transform:scaleX(-1) translate(-60vw,-30px)}100%{transform:scaleX(-1) translate(-120vw,0)}}
+@keyframes hk-wind{from{transform:skewX(-9deg) rotate(-2deg)}to{transform:skewX(10deg) rotate(2deg)}}
+@media (max-width:700px){.sd-candle{display:none}}
+
+/* ════════════ کارت‌های تزیین‌شده با نقش فصلی ════════════ */
+body[data-theme="nowruz"] .bento-card::before{
+  content:"";position:absolute;top:10px;left:12px;width:34px;height:34px;pointer-events:none;opacity:.9;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%232f9e6a' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M20 38C18 26 17 16 20 4'/%3E%3Cpath d='M19 26c-6-2-9-7-9-12 6 0 9 5 9 12z' fill='%23d9f2e2'/%3E%3Cpath d='M21 22c6-2 9-7 9-12-6 0-9 5-9 12z' fill='%23d9f2e2'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;
+}
+body[data-theme="yalda"] .bento-card::before{
+  content:"";position:absolute;top:10px;left:12px;width:30px;height:30px;pointer-events:none;opacity:.95;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3l4.5 11.5L37 16l-9.5 7.5 3 12L20 29l-10.5 6.5 3-12L3 16l12.5-1.5z' fill='%23f4cd84' opacity='.9'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23be123c'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+body[data-theme="nowruz"] .bento-card:hover::before,
+body[data-theme="yalda"] .bento-card:hover::before{transform:rotate(-8deg) scale(1.08);transition:transform .4s ease}
+@media (prefers-reduced-motion:reduce){ .sd-fish,.sd-sabzeh,.sd-candle{animation:none!important} }
