@@ -64,3 +64,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid #2b59c3; outline-offs
   .film-shelf-head { padding-inline-start: 14px; }
   .film-shelf-head::before { width: 4px; }
 }
+
+/* ───── چیدمان دسکتاپ مدرسهٔ فارسی: سه ستون یکنواخت برای فیلم‌ها و ایستگاه‌ها ───── */
+@media (min-width: 1080px) {
+  .film-shelf .film-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .film-shelf.station-shelf .film-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .film-shelf { padding-block: 28px; }
+}
+/* کارت‌ها همقد باشند و محتوا بالا بچیند */
+.film-card { display: flex; flex-direction: column; }
+.film-card .film-desc { flex: 1 1 auto; }
+/* بین دو بخش فاصلهٔ یکنواخت و یک خط راهنما */
+.film-shelf + .film-shelf { margin-top: 8px; }
