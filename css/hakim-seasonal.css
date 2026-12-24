@@ -385,3 +385,25 @@ body[data-theme="yalda"] .bento-card::after{
   background:linear-gradient(90deg,transparent,#f4cd84 30%,#be123c 50%,#f4cd84 70%,transparent);
   opacity:.85;
 }
+
+/* ════════════ قهرمان صفحه: سفره در پس‌زمینهٔ نرم و آرک‌دار ════════════ */
+body[data-theme="nowruz"] .hero::before,
+body[data-theme="yalda"] .hero::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  inset:-6% -2% auto -2%;height:118%;
+  background-size:cover;background-position:center;
+  -webkit-mask-image:radial-gradient(ellipse 70% 62% at 26% 46%,#000 40%,transparent 78%);
+          mask-image:radial-gradient(ellipse 70% 62% at 26% 46%,#000 40%,transparent 78%);
+}
+body[data-theme="nowruz"] .hero::before{
+  background-image:url("../assets/img/sofreh-haft-sin-v2.jpg");
+  opacity:.5;filter:saturate(1.1) blur(.5px);
+}
+body[data-theme="yalda"] .hero::before{
+  background-image:url("../assets/img/sofreh-yalda-v2.jpg");
+  opacity:.58;filter:saturate(1.15) blur(1px);
+  -webkit-mask-image:radial-gradient(ellipse 70% 62% at 74% 52%,#000 40%,transparent 80%);
+          mask-image:radial-gradient(ellipse 70% 62% at 74% 52%,#000 40%,transparent 80%);
+}
+body[data-theme="nowruz"] .hero > *,
+body[data-theme="yalda"] .hero > *{position:relative;z-index:1}
