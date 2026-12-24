@@ -1417,3 +1417,10 @@ body[data-theme="kashi"] .bg::after{content:"";position:absolute;inset:0;backgro
 /* دسترسی بهتر: هدف لمسی حداقل ۳۲px (ناوبری سریع و پاورقی) */
 .quicknav a, .site-footer a { min-height: 32px; display: inline-flex; align-items: center; padding: 4px 8px; box-sizing: border-box; }
 @media (prefers-reduced-motion: no-preference) { .quicknav a { transition: background-color .2s ease, color .2s ease; } }
+
+/* بازخورد لمسی: کارت هنگام فشردن کمی فرو می‌رود (بدون حرکت برای کاربر حساس به حرکت) */
+.bento-card, .btn-primary, .btn { -webkit-tap-highlight-color: transparent; }
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  .bento-card:active{transform:scale(.985);transition:transform .12s ease}
+  .btn:active{transform:scale(.97);transition:transform .12s ease}
+}
