@@ -161,3 +161,89 @@ body[data-theme="kashi"] .hero-grid{
   background-position:top 10px left 10px,top 10px right 10px,bottom 10px left 10px,bottom 10px right 10px,center,center;
   background-repeat:no-repeat;
 }
+
+/* ───── نوروز: ماهی‌ها و سطح آب ─────
+   ماهی نارنجی (fish-a): سرش سمت چپ است و به راست شنا می‌کند؛ هر چند ثانیه از آب می‌پرد،
+   قوس می‌زند، با قطره‌ها و حلقهٔ پاشش داخل آب فرو می‌رود و دوباره ناپدید می‌شود.
+   ماهی دوم (fish-b) بدون آینه‌سازی است و از راست به چپ شنا می‌کند، با سر جلو.
+   سطح آب با موج متحرک نشان داده می‌شود. فقط در حالت حرکت مجاز (motion-safe). */
+body[data-theme="nowruz"] .sd-fish-b{ transform:none; }
+/* توجه: عناصر تزئینی که کل زمانشان بیرون از دید است، توسط js/hakim-a11y.js مکث می‌شوند و دیگر برنمی‌گردند؛ پس جعبهٔ هر ماهی باید همیشه در صفحه بماند. */
+body[data-theme="nowruz"] .sd-splash,
+body[data-theme="nowruz"] .sd-drop,
+body[data-theme="nowruz"] .sd-water{ display:none; }
+
+@media (prefers-reduced-motion:no-preference){
+  body[data-theme="nowruz"] .sd-fish-a{
+    bottom:22%; left:0;
+    animation:hk-leap 18s ease-in-out infinite;
+    z-index:2;
+  }
+  body[data-theme="nowruz"] .sd-fish-b{
+    bottom:34%; right:14%; left:auto;
+    animation:hk-fish-back 16s ease-in-out infinite;
+  }
+  body[data-theme="nowruz"] .sd-splash{
+    display:block; position:absolute; width:64px; bottom:calc(22% - 10px); left:calc(64vw - 40px);
+    animation:hk-splash 18s ease-out infinite; opacity:0;
+  }
+  body[data-theme="nowruz"] .sd-drop{
+    display:block; position:absolute; width:7px; height:9px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:linear-gradient(180deg,#e6fff7,#7fd6bd); bottom:calc(22% + 4px); left:calc(64vw + 6px);
+    opacity:0; box-shadow:0 1px 2px rgba(0,60,40,.25);
+  }
+  body[data-theme="nowruz"] .sd-drop-l{ animation:hk-drop-l 18s ease-out infinite; }
+  body[data-theme="nowruz"] .sd-drop-r{ animation:hk-drop-r 18s ease-out infinite; }
+  body[data-theme="nowruz"] .sd-drop-u{ animation:hk-drop-u 18s ease-out infinite; }
+  body[data-theme="nowruz"] .sd-water{
+    display:block; position:absolute; left:0; right:0; bottom:0; height:22%;
+    background:linear-gradient(180deg,rgba(150,235,205,.10),rgba(47,158,106,.20));
+    border-top:1px solid rgba(255,255,255,.35);
+  }
+  body[data-theme="nowruz"] .sd-water::before{
+    content:""; position:absolute; left:0; right:0; top:-12px; height:14px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'><path d='M0 7 Q15 0 30 7 T60 7 T90 7 T120 7 V14 H0Z' fill='%23d9fff2' fill-opacity='.55'/></svg>") repeat-x 0 0 / 120px 14px;
+    animation:hk-wave 3.6s linear infinite;
+  }
+}
+@keyframes hk-leap{
+  0%{transform:translate(0,0) rotate(0deg);opacity:0}
+  3%{opacity:.92}
+  40%{transform:translate(calc(50vw + 40px),6px) rotate(-4deg);opacity:.92}
+  46%{transform:translate(calc(56vw + 40px),-150px) rotate(-32deg);opacity:.96}
+  52%{transform:translate(calc(60vw + 40px),-10px) rotate(18deg);opacity:.92}
+  56%{transform:translate(calc(64vw + 40px),40px) rotate(60deg);opacity:0}
+  58%,100%{transform:translate(0,0) rotate(0deg);opacity:0}
+}
+@keyframes hk-fish-back{
+  0%{transform:translate(0,0) scaleX(1)}
+  49%{transform:translate(-55vw,-20px) scaleX(1)}
+  50%{transform:translate(-55vw,-20px) scaleX(-1)}
+  99%{transform:translate(0,0) scaleX(-1)}
+  100%{transform:translate(0,0) scaleX(1)}
+}
+@keyframes hk-splash{
+  0%,54%{opacity:0;transform:scale(.3)}
+  56%{opacity:.95;transform:scale(.45)}
+  66%{opacity:0;transform:scale(1.9)}
+  100%{opacity:0;transform:scale(1.9)}
+}
+@keyframes hk-drop-l{
+  0%,54%{opacity:0;transform:translate(0,0)}
+  56%{opacity:.95}
+  68%{opacity:0;transform:translate(-46px,-58px)}
+  100%{opacity:0}
+}
+@keyframes hk-drop-r{
+  0%,54%{opacity:0;transform:translate(0,0)}
+  56%{opacity:.95}
+  68%{opacity:0;transform:translate(42px,-64px)}
+  100%{opacity:0}
+}
+@keyframes hk-drop-u{
+  0%,54%{opacity:0;transform:translate(0,0)}
+  56%{opacity:.9}
+  64%{opacity:0;transform:translate(6px,-74px)}
+  100%{opacity:0}
+}
+@keyframes hk-wave{to{background-position:120px 0}}
