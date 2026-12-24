@@ -1,0 +1,51 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>گواهی‌نامهٔ فارسی — A4</title>
+<link rel="stylesheet" href="../css/hakim-cert.css"><link rel="stylesheet" href="../css/farsi-cert.css">
+<script src="../js/hakim-cert.js"></script><script src="../js/farsi-tazhib.js"></script>
+<style>
+@page { size: A4; margin: 0; }
+html, body { margin: 0; padding: 0; background: #e9e4d6; }
+#sheet { width: 210mm; height: 297mm; margin: 0 auto; overflow: hidden; }
+#sheet .hk-a4-wrap, #sheet .hk-a4 { width: 210mm !important; max-width: none !important; height: 297mm !important; aspect-ratio: auto !important; }
+@media print { html, body { background: #fff; } }
+</style></head>
+<body><div id="sheet"></div>
+<script>
+(function () {
+  var full = true;
+  var skills = [];
+  ['درس ۱: واژه‌های هم‌خانواده', 'درس ۲: معنای واژه در متن', 'درس ۳: واژه‌های مترادف', 'درس ۴: واژه‌های متضاد', 'درس ۵: ترکیب واژه‌ها', 'درس ۶: جمله‌سازی با واژه', 'درس ۷: واژه‌های برگزیده'].forEach(function (t, i) {
+    skills.push({ title: t, sub: 'صفحهٔ ' + (10 + i * 3) + ' کتاب', done: true });
+  });
+  skills.push({ title: 'مرور واژهٔ «آرامش»', sub: 'برای مرور دوباره', done: false });
+  window.HakimCert.mount(document.getElementById('sheet'), {
+    world: 'واژه‌ستان فارسی پنجم',
+    kind: 'cert',
+    subtitle: 'بازی هوشمند واژگان فارسی پنجم ابتدایی',
+    name: 'علی رضایی',
+    grade: 'پنجم دبستان',
+    number: 'HK-FA-۱۴۰۵-۰۱۸۲۰',
+    date: '۱۴۰۵/۰۹/۲۸',
+    attachment: 'کارنامهٔ آزمون',
+    accent: '#1f4e9c',
+    accent2: '#b8862b',
+    theme: 'farsi',
+    artHtml: window.FarsiTazhib.sheet(),
+    sealHtml: window.FarsiTazhib.seal(full) + window.FarsiTazhib.stamp('۱۴۰۵/۰۹/۲۸', '۱۴۰۵–۱۴۰۶'),
+    bodyHtml: '<p class="hk-a4-salute">با سلام و احترام،</p>' +
+      '<p>بدین‌وسیله گواهی می‌شود دانش‌آموز گرامی <b class="hk-a4-name">علی رضایی</b>، پایهٔ پنجم دبستان، در آزمون و بازی آموزشی «واژه‌ستان» در دامنهٔ تمام درس‌های کتاب شرکت نموده و با پاسخ درست به ۳۶ پرسش از ۳۸ پرسش، رتبهٔ <b>عالی</b> را کسب نموده است.</p>' +
+      '<p>این گواهی‌نامه به پاس تلاش، دقت و علاقهٔ ایشان به گنجینهٔ واژه‌های زبان فارسی صادر شد.</p>',
+    stats: [
+      { icon: '★', value: '۹۵٪', label: 'درصد موفقیت' },
+      { value: '۳۶ از ۳۸', label: 'پاسخ درست' },
+      { value: '۲', label: 'واژه برای مرور دوباره' },
+      { value: 'عالی', label: 'درجه' }
+    ],
+    skillsTitle: 'کارنامهٔ آزمون واژگان',
+    skills: skills,
+    quote: 'هر واژهٔ تازه، پنجره‌ای تازه به جهان است؛ واژه‌های امروز، حکمتِ فردا.',
+    seal: { label: 'واژه‌ستان', sub: 'پنجم' },
+    program: 'واژه‌ستان فارسی پنجم'
+  });
+})();
+</script></body></html>

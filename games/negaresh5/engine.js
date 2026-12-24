@@ -1788,7 +1788,7 @@
       skills = lessonScenes.map(function (s) { return { title: s.name, sub: 'صفحهٔ ' + s.page + ' کتاب', done: !!rec.seen[s.id] }; })
         .concat(gs.map(function (g) { return { title: g.title, sub: rec.games[g.id] ? FA(rec.games[g.id]) + ' ستاره' : 'هنوز بازی نشده', done: !!rec.games[g.id] }; }));
     }
-    var TZ = null;
+    var TZ = G.FarsiTazhib || null;
     var sheet = G.HakimCert.mount(host, {
       world: 'مدرسهٔ نگارش', program: 'مدرسهٔ نگارش پنجم — حکیمستان',
       subtitle: chapter ? 'نگارش پنجم · پایان فصل ' + FA(info.number || D.chapterNumber || '') + ': ' + (info.name || D.title) : 'نگارش پنجم · درس ' + FA(D.n) + ': ' + D.title,
@@ -1805,9 +1805,9 @@
       skillsTitle: chapter ? 'کارنامهٔ فصل' : 'کارنامهٔ بخش‌های درس', skills: skills,
       quote: chapter ? (info.certQuote || 'فصل را با دقت آموختی؛ آفرین!') : (full ? 'مثل یک نویسنده فکر کن: بپرس، پیش‌بینی کن، آزمایش کن و نتیجه بگیر. آفرین!' : 'هر بار که دوباره امتحان کنی، نویسنده‌تر می‌شوی!'),
       seal: { label: chapter ? 'پایان فصل' : 'مدرسهٔ نگارش', sub: full ? 'مهر نویسندهٔ کوچک' : 'مهر پیشرفت' },
-      accent: '#0d5546', accent2: '#c08a2c',
-      /* تذهیب ویژهٔ علوم (negaresh5/tazhib.js): نوار زمرّدی با زنجیرهٔ مولکولی، شمسه‌های اتم/جوانه/ذرّه‌بین/ارلن و مهر حکیمستان */
-      theme: TZ ? 'oloom' : '', artHtml: TZ ? TZ.sheet() : '',
+      accent: '#1f4e9c', accent2: '#b8862b',
+      /* تذهیب ویژهٔ بخش فارسی و نگارش (js/farsi-tazhib.js): لاجورد و زرین با فیروزه‌ای */
+      theme: TZ ? 'farsi' : '', artHtml: TZ ? TZ.sheet() : '',
       sealHtml: TZ ? TZ.seal(full) + TZ.stamp('', '۱۴۰۵–۱۴۰۶') : ''
     });
     lastSheet = sheet; if (sheet) { celebrate(sheet); }
