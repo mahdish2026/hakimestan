@@ -1,0 +1,147 @@
+/* ════════════════════════════════════════════════════════════════════
+   تم‌های فصلی حکیمستان: «یلدا» (شب بلند، یاقوت انار، طلای ستاره) و
+   «نوروز» (بهار، سبزهٔ تازه، فیروزه و طلا).
+   این فایل بعد از css/lobby.css بارگذاری می‌شود و فقط با
+   body[data-theme="yalda"] و body[data-theme="nowruz"] فعال است.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────── یلدا (تاریک) ─────────────────────────── */
+body[data-theme="yalda"]{
+  --ink:#fff4e8;
+  --muted:#ecd2cc;
+  --muted-2:#cfaaa6;
+  --gold:#f4cd84;
+  --gold-2:#e0a85a;
+  --teal:#fb7185;
+  --cyan:#fda4af;
+  --violet:#c4a1ff;
+  --bg:#1a0610;
+  --bg-2:#2c0b1f;
+  --card:rgba(64,14,36,.62);
+  --card-2:rgba(38,8,24,.6);
+  --brd:rgba(251,113,133,.20);
+  --brd-strong:rgba(244,205,132,.34);
+  --field:rgba(251,113,133,.08);
+  --hairline:rgba(244,205,132,.16);
+  --header-bg:rgba(40,8,26,.72);
+  --shadow:0 30px 80px -40px rgba(0,0,0,.95);
+}
+body[data-theme="yalda"] .bg{
+  background:
+    radial-gradient(60% 44% at 84% -8%,rgba(190,18,60,.42),rgba(190,18,60,0) 64%),
+    radial-gradient(52% 40% at 2% -10%,rgba(124,58,237,.26),rgba(124,58,237,0) 62%),
+    radial-gradient(48% 40% at 86% 104%,rgba(244,205,132,.18),rgba(244,205,132,0) 66%);
+}
+body[data-theme="yalda"] .bg::after{
+  content:"";position:absolute;inset:0;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23f4cd84' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M40 30a18 18 0 1 0 14 28a14 14 0 1 1-14-28z'/%3E%3Cpath d='M160 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23f4cd84' fill-opacity='.2'/%3E%3Cpath d='M70 170l2 4 4 2-4 2-2 4-2-4-4-2 4-2z' fill='%23fda4af' fill-opacity='.25'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:220px 220px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.4) 70%,transparent);
+  mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.4) 70%,transparent);
+}
+body[data-theme="yalda"] .hero h1{
+  background:linear-gradient(180deg,#fff4e8 10%,#f4cd84 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body[data-theme="yalda"] .btn-primary{
+  background:linear-gradient(135deg,#ffe4a8 0%,#f4cd84 45%,#e0a85a 100%);
+  color:#2a0610;
+}
+body[data-theme="yalda"] .a-gold{--a:#f4cd84;--a-soft:rgba(244,205,132,.12);--a-brd:rgba(244,205,132,.34)}
+body[data-theme="yalda"] .a-teal{--a:#fb7185;--a-soft:rgba(251,113,133,.12);--a-brd:rgba(251,113,133,.32)}
+body[data-theme="yalda"] .a-violet{--a:#c4a1ff;--a-soft:rgba(196,161,255,.12);--a-brd:rgba(196,161,255,.30)}
+body[data-theme="yalda"] .a-emerald{--a:#86efac;--a-soft:rgba(134,239,172,.10);--a-brd:rgba(134,239,172,.26)}
+body[data-theme="yalda"] .a-blue{--a:#93c5fd;--a-soft:rgba(147,197,253,.10);--a-brd:rgba(147,197,253,.26)}
+body[data-theme="yalda"] .a-rose{--a:#fda4af;--a-soft:rgba(253,164,175,.12);--a-brd:rgba(253,164,175,.30)}
+body[data-theme="yalda"] .a-orange{--a:#fdba74;--a-soft:rgba(253,186,116,.10);--a-brd:rgba(253,186,116,.28)}
+body[data-theme="yalda"] .a-cyan{--a:#fda4af;--a-soft:rgba(253,164,175,.10);--a-brd:rgba(253,164,175,.28)}
+body[data-theme="yalda"] .kicker{color:#f4cd84}
+body[data-theme="yalda"] .kicker::before{background:linear-gradient(90deg,#f4cd84,transparent)}
+body[data-theme="yalda"] .hero-stats b{color:#f4cd84}
+body[data-theme="yalda"] .theme-check{color:#f4cd84}
+body[data-theme="yalda"] ::selection{background:rgba(251,113,133,.35);color:#fff}
+body[data-theme="yalda"] .bento-card:hover,
+body[data-theme="yalda"] .bento-card:focus-visible{border-color:rgba(244,205,132,.42)}
+
+/* ─────────────────────────── نوروز (روشن) ─────────────────────────── */
+body[data-theme="nowruz"]{
+  --ink:#10301f;
+  --muted:#3f5f4f;
+  --muted-2:#557566;
+  --gold:#a6761c;
+  --gold-2:#87580f;
+  --teal:#0f766e;
+  --cyan:#0e7490;
+  --violet:#6d4aa8;
+  --bg:#f6faf0;
+  --bg-2:#e9f4e2;
+  --card:rgba(255,255,255,.9);
+  --card-2:rgba(243,250,236,.86);
+  --brd:rgba(47,125,79,.16);
+  --brd-strong:rgba(47,125,79,.28);
+  --field:rgba(47,125,79,.05);
+  --hairline:rgba(47,125,79,.12);
+  --header-bg:rgba(255,255,255,.86);
+  --shadow:0 30px 70px -40px rgba(20,60,35,.22);
+}
+body[data-theme="nowruz"] .bg{
+  background:
+    radial-gradient(58% 42% at 82% -6%,rgba(187,247,208,.9),rgba(187,247,208,0) 64%),
+    radial-gradient(52% 40% at 4% -10%,rgba(253,230,138,.6),rgba(253,230,138,0) 62%),
+    radial-gradient(46% 38% at 88% 104%,rgba(221,214,254,.7),rgba(221,214,254,0) 66%);
+}
+body[data-theme="nowruz"] .bg::after{
+  content:"";position:absolute;inset:0;opacity:.6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%232f7d4f' stroke-opacity='.14' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M30 170 Q34 120 52 90'/%3E%3Cpath d='M52 90 q-14-4-18-20 q16 0 18 20z'/%3E%3Cpath d='M52 90 q14-6 22-22 q-18 0-22 22z'/%3E%3Cpath d='M120 40 Q124 14 142 4'/%3E%3Cpath d='M142 4 q-12-2-16-16 q14 2 16 16z'/%3E%3Cpath d='M142 4 q12-4 18-18 q-14 2-18 18z'/%3E%3C/g%3E%3Ccircle cx='160' cy='150' r='4' fill='%23d4a13a' fill-opacity='.22'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.35) 75%,transparent);
+  mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.35) 75%,transparent);
+}
+body[data-theme="nowruz"] .hero h1{
+  background:linear-gradient(180deg,#14452c 10%,#0f766e 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body[data-theme="nowruz"] .btn-primary{
+  background:linear-gradient(135deg,#23885c 0%,#176244 100%);
+  color:#fff;
+  box-shadow:0 14px 30px -14px rgba(23,98,68,.6),inset 0 1px 0 rgba(255,255,255,.25);
+}
+body[data-theme="nowruz"] .btn-primary:hover{box-shadow:0 20px 40px -16px rgba(23,98,68,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+body[data-theme="nowruz"] .a-gold{--a:#a6761c;--a-soft:rgba(166,118,28,.10);--a-brd:rgba(166,118,28,.30)}
+body[data-theme="nowruz"] .a-teal{--a:#0f766e;--a-soft:rgba(15,118,110,.10);--a-brd:rgba(15,118,110,.28)}
+body[data-theme="nowruz"] .a-violet{--a:#6d4aa8;--a-soft:rgba(109,74,168,.09);--a-brd:rgba(109,74,168,.28)}
+body[data-theme="nowruz"] .a-emerald{--a:#15803d;--a-soft:rgba(21,128,61,.10);--a-brd:rgba(21,128,61,.28)}
+body[data-theme="nowruz"] .a-blue{--a:#1d4ed8;--a-soft:rgba(29,78,216,.08);--a-brd:rgba(29,78,216,.26)}
+body[data-theme="nowruz"] .a-rose{--a:#be123c;--a-soft:rgba(190,18,60,.08);--a-brd:rgba(190,18,60,.26)}
+body[data-theme="nowruz"] .a-orange{--a:#b45309;--a-soft:rgba(180,83,9,.09);--a-brd:rgba(180,83,9,.28)}
+body[data-theme="nowruz"] .a-cyan{--a:#0e7490;--a-soft:rgba(14,116,144,.09);--a-brd:rgba(14,116,144,.28)}
+body[data-theme="nowruz"] .kicker{color:#8a5c14}
+body[data-theme="nowruz"] .hero-stats b{color:#a6761c}
+body[data-theme="nowruz"] .theme-panel{
+  background:linear-gradient(165deg,rgba(255,255,255,.97),rgba(243,250,236,.97));
+  border-color:rgba(47,125,79,.18);
+}
+body[data-theme="nowruz"] .theme-name{color:#10301f}
+body[data-theme="nowruz"] .theme-name small{color:#557566}
+body[data-theme="nowruz"] .theme-check{color:#176244}
+body[data-theme="nowruz"] .theme-opt:hover{background:rgba(47,125,79,.06)}
+body[data-theme="nowruz"] ::selection{background:rgba(35,136,92,.22);color:#10301f}
+
+/* حرکت کاهش‌یافته: هیچ انیمیشن اضافه‌ای در این تم‌ها نیست؛ فقط جلوه‌های ایستا */
+
+/* کارت راهنمای حکیم در تم نوروز: روشن و هماهنگ با زمینه */
+body[data-theme="nowruz"] #hakimPanelMount .hakim-panel{
+  background:linear-gradient(165deg,rgba(255,255,255,.9),rgba(233,244,226,.8));
+  border-color:rgba(47,125,79,.18);
+  box-shadow:0 30px 70px -40px rgba(20,60,35,.35),inset 0 1px 0 rgba(255,255,255,.9);
+}
+body[data-theme="nowruz"] #hakimPanelMount .hakim-text{color:#10301f}
+body[data-theme="nowruz"] #hakimPanelMount .hakim-name{
+  color:#176244;background:rgba(35,136,92,.10);border-color:rgba(35,136,92,.28);
+}
+/* کارت راهنمای حکیم در تم یلدا: تیرهٔ یاقوتی با متن روشن */
+body[data-theme="yalda"] #hakimPanelMount .hakim-panel{
+  background:linear-gradient(165deg,rgba(64,14,36,.86),rgba(30,6,18,.8));
+  border-color:rgba(244,205,132,.22);
+}
+body[data-theme="yalda"] #hakimPanelMount .hakim-text{color:#fff4e8}

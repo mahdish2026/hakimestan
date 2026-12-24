@@ -25,7 +25,9 @@
   var THEMES = {
     kashi: { tc:'#fbf8f1', stars:['#008080','#d4af37'], dust:'0,128,128',  shoot:'212,175,55' },
     ocean: { tc:'#030a18', stars:['#67e8f9','#e7dcff'], dust:'103,232,249', shoot:'186,230,253' },
-    sunny: { tc:'#eef3fa', stars:['#0d9488','#6366f1'], dust:'13,148,136',  shoot:'99,102,241' }
+    sunny: { tc:'#eef3fa', stars:['#0d9488','#6366f1'], dust:'13,148,136',  shoot:'99,102,241' },
+    yalda: { tc:'#1a0610', stars:['#f4cd84','#fda4af'], dust:'251,113,133', shoot:'253,230,170' },
+    nowruz: { tc:'#f6faf0', stars:['#2f9e6a','#d4a13a'], dust:'47,158,106', shoot:'212,161,58' }
   };
   var LEGACY = { night:'kashi', lapis:'ocean', rooz:'sunny', forest:'kashi', shad:'kashi', candy:'kashi', modern:'sunny', sky:'sunny' };
   var THEME_KEY = 'hakimestan_lobby_theme';

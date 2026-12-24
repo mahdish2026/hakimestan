@@ -22,6 +22,7 @@
 <link rel="preload" href="assets/fonts/vazirmatn-100-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/lobby.css?v=1405-09-polish2">
+<link rel="stylesheet" href="css/hakim-seasonal.css?v=1405-12-seasonal1">
 <!-- hakim-share:start -->
 <meta property="og:site_name" content="حکیمستان">
 <meta property="og:locale" content="fa_IR">
@@ -117,6 +118,16 @@
   <button type="button" class="theme-opt" data-theme="sunny">
     <span class="theme-dot" style="--sw:linear-gradient(135deg,#ffffff,#bae6fd 55%,#f4cd84)"></span>
     <span class="theme-name">صبح فیروزه <small>روشن و آرام</small></span>
+    <span class="theme-check" aria-hidden="true">✓</span>
+  </button>
+  <button type="button" class="theme-opt" data-theme="yalda">
+    <span class="theme-dot" style="--sw:linear-gradient(135deg,#1a0610,#be123c 55%,#f4cd84)"></span>
+    <span class="theme-name">شب یلدا <small>شب بلند، یاقوت انار و ستاره</small></span>
+    <span class="theme-check" aria-hidden="true">✓</span>
+  </button>
+  <button type="button" class="theme-opt" data-theme="nowruz">
+    <span class="theme-dot" style="--sw:linear-gradient(135deg,#f6faf0,#2f9e6a 55%,#d4a13a)"></span>
+    <span class="theme-name">نوروز <small>بهار، سبزه و فیروزه</small></span>
     <span class="theme-check" aria-hidden="true">✓</span>
   </button>
 </div>
@@ -747,7 +758,9 @@
   var THEMES = {
     kashi: { light:true, tc:'#fbf8f1', stars:['#008080','#d4af37'], dust:'0,128,128', shoot:'212,175,55' },
     ocean: { light:false, tc:'#030a18', stars:['#67e8f9','#e7dcff'], dust:'103,232,249', shoot:'186,230,253' },
-    sunny: { light:true,  tc:'#eef3fa', stars:['#0d9488','#6366f1'], dust:'13,148,136',  shoot:'99,102,241' }
+    sunny: { light:true,  tc:'#eef3fa', stars:['#0d9488','#6366f1'], dust:'13,148,136',  shoot:'99,102,241' },
+    yalda: { light:false, tc:'#1a0610', stars:['#f4cd84','#fda4af'], dust:'251,113,133', shoot:'253,230,170' },
+    nowruz: { light:true,  tc:'#f6faf0', stars:['#2f9e6a','#d4a13a'], dust:'47,158,106', shoot:'212,161,58' }
   };
   var LEGACY = { night:'kashi', lapis:'ocean', rooz:'sunny', forest:'kashi', shad:'kashi', candy:'kashi', modern:'sunny', sky:'sunny' };
   var THEME_KEY = 'hakimestan_lobby_theme';
