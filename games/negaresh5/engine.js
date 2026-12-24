@@ -1808,6 +1808,7 @@
       seal: { label: chapter ? 'پایان فصل' : 'مدرسهٔ نگارش', sub: full ? 'مهر نویسندهٔ کوچک' : 'مهر پیشرفت' },
       accent: '#1f4e9c', accent2: '#b8862b',
       /* تذهیب ویژهٔ بخش فارسی و نگارش (js/farsi-tazhib.js): لاجورد و زرین با فیروزه‌ای */
+      verse: TZ ? 'گه تدبیر، عاقل باش و بینا / ره امروز را مسپار فردا' : '', verseBy: TZ ? 'پروین اعتصامی، «کار و تلاش»' : '',
       theme: TZ ? 'farsi' : '', artHtml: TZ ? TZ.sheet() : '',
       sealHtml: TZ ? TZ.seal(full) + TZ.stamp('', '۱۴۰۵–۱۴۰۶') : ''
     });

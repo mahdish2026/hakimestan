@@ -132,6 +132,7 @@
         (stats ? '<div class="hk-a4-stats">' + stats + '</div>' : '') +
         (skills ? '<section class="hk-a4-skills"><h3>' + esc(o.skillsTitle || 'کارنامهٔ مهارت‌ها') + '</h3><ul>' + skills + '</ul></section>' : '') +
         '<div class="hk-a4-spacer"></div>' +
+        (o.verse ? '<p class="hk-a4-verse">' + esc(o.verse) + (o.verseBy ? '<span class="hk-a4-verse-by">' + esc(o.verseBy) + '</span>' : '') + '</p>' : '') +
         (o.quote ? '<p class="hk-a4-quote"><b>حکیم:</b> ' + esc(o.quote) + '</p>' : '') +
         '<footer class="hk-a4-foot">' + (o.sealHtml || '') +
           '<div class="hk-a4-sign">' +
