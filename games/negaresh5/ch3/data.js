@@ -3,6 +3,9 @@
    official answer key.  Lesson pages stay film-only. */
 (function () {
   'use strict';
+  /* ایستگاه: سؤال‌های کم‌ارزش (معنی تک‌واژه‌های ساده، پرسش دربارهٔ خودِ کتاب، و تکرار) حذف شده‌اند. */
+  var WEAK = ["«سازنده", "«جاودان»", "«گردن‌آویز»", "«مهمان‌نوازی»", "«فداکاری»", "«میهن»", "جشن نوروز", "شعر اسدالله شعبانی"];
+  function dropWeak(list) { return list.filter(function (x) { return !WEAK.some(function (p) { return String(x[0]).indexOf(p) === 0; }); }); }
   var L = [window.NEGARESH_D06, window.NEGARESH_D07, window.NEGARESH_D08];
   if (L.some(function (d) { return !d; }) || !window.OLOOM) { console.error('Negaresh chapter 3 data: lesson source or OLOOM engine missing'); return; }
   function firstPage(pages) { return String(pages || '').split(' تا ')[0]; }
@@ -42,7 +45,7 @@
     title: "پایان فصل ۳: ایرانِ من", pages: "۳۳ تا ۴۶", grade: 'پنجم دبستان', world: 'negaresh5',
     summary: 'بعد از درس‌های این فصل، مرور واژه‌ها، جمله‌ها و نگارش را در آزمون و بازی تمرین کن.',
     scenes: scenes, answers: [],
-    quiz: BANK.map(quizItem).concat(FARSI_QUIZ.map(quizItem)),
+    quiz: dropWeak(BANK.map(quizItem).concat(FARSI_QUIZ.map(quizItem))),
     chapterInfo: {
       id: 'c03', number: 3, name: "ایرانِ من", shortTitle: 'پایان فصل 3',
       title: 'ایستگاه ' + "پایان فصل ۳: ایرانِ من",

@@ -3,6 +3,9 @@
    official answer key.  Lesson pages stay film-only. */
 (function () {
   'use strict';
+  /* ایستگاه: سؤال‌های کم‌ارزش (معنی تک‌واژه‌های ساده، پرسش دربارهٔ خودِ کتاب، و تکرار) حذف شده‌اند. */
+  var WEAK = ["«نام‌آور»", "برای نوشتن بهتر در مقایسه", "«هیجان‌انگیز»", "«زندگی‌نامه»", "«دروغگو»", "«خردمند»", "نشانهٔ ویرگول", "«خلاصه»", "«جشن»", "بخش اصلی جمله", "«سرمشق»", "جمله‌ای که خبر می‌دهد", "شعر «سرای امید» از کیست", "دستور کتاب برای خواندن"];
+  function dropWeak(list) { return list.filter(function (x) { return !WEAK.some(function (p) { return String(x[0]).indexOf(p) === 0; }); }); }
   var L = [window.NEGARESH_D09, window.NEGARESH_D10, window.NEGARESH_D11, window.NEGARESH_D12];
   if (L.some(function (d) { return !d; }) || !window.OLOOM) { console.error('Negaresh chapter 4 data: lesson source or OLOOM engine missing'); return; }
   function firstPage(pages) { return String(pages || '').split(' تا ')[0]; }
@@ -52,7 +55,7 @@
     title: "پایان فصل ۴: نام‌آوران", pages: "۴۷ تا ۶۶", grade: 'پنجم دبستان', world: 'negaresh5',
     summary: 'بعد از درس‌های این فصل، مرور واژه‌ها، جمله‌ها و نگارش را در آزمون و بازی تمرین کن.',
     scenes: scenes, answers: [],
-    quiz: BANK.map(quizItem).concat(FARSI_QUIZ.map(quizItem)),
+    quiz: dropWeak(BANK.map(quizItem).concat(FARSI_QUIZ.map(quizItem))),
     chapterInfo: {
       id: 'c04', number: 4, name: "نام‌آوران", shortTitle: 'پایان فصل 4',
       title: 'ایستگاه ' + "پایان فصل ۴: نام‌آوران",

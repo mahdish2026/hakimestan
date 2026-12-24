@@ -3,6 +3,9 @@
    official answer key.  Lesson pages stay film-only. */
 (function () {
   'use strict';
+  /* ایستگاه: سؤال‌های کم‌ارزش (معنی تک‌واژه‌های ساده، پرسش دربارهٔ خودِ کتاب، و تکرار) حذف شده‌اند. */
+  var WEAK = ["«خوش‌حال»", "«کفشگر»", "«خوش‌خط»", "«فضیلت»", "در جملهٔ «علی نیز", "«مهرگان»", "«کاهلی»", "نشانهٔ پایان جملهٔ خبری", "در جملهٔ پرسشی، کدام نشانه", "«گفت‌وگو»", "در شعر فردوسی، «رهنما»", "«برنا»"];
+  function dropWeak(list) { return list.filter(function (x) { return !WEAK.some(function (p) { return String(x[0]).indexOf(p) === 0; }); }); }
   var L = [window.NEGARESH_D03, window.NEGARESH_D04, window.NEGARESH_D05];
   if (L.some(function (d) { return !d; }) || !window.OLOOM) { console.error('Negaresh chapter 2 data: lesson source or OLOOM engine missing'); return; }
   function firstPage(pages) { return String(pages || '').split(' تا ')[0]; }
@@ -49,7 +52,7 @@
     title: "پایان فصل ۲: دانایی و هوشیاری", pages: "۱۷ تا ۳۲", grade: 'پنجم دبستان', world: 'negaresh5',
     summary: 'بعد از درس‌های این فصل، مرور واژه‌ها، جمله‌ها و نگارش را در آزمون و بازی تمرین کن.',
     scenes: scenes, answers: [],
-    quiz: BANK.map(quizItem).concat(FARSI_QUIZ.map(quizItem)),
+    quiz: dropWeak(BANK.map(quizItem).concat(FARSI_QUIZ.map(quizItem))),
     chapterInfo: {
       id: 'c02', number: 2, name: "دانایی و هوشیاری", shortTitle: 'پایان فصل 2',
       title: 'ایستگاه ' + "پایان فصل ۲: دانایی و هوشیاری",
