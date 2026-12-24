@@ -1791,10 +1791,10 @@
     var TZ = G.FarsiTazhib || null;
     var sheet = G.HakimCert.mount(host, {
       world: 'مدرسهٔ نگارش', program: 'مدرسهٔ نگارش پنجم — حکیمستان',
-      subtitle: chapter ? 'نگارش پنجم · پایان فصل ' + FA(info.number || D.chapterNumber || '') + ': ' + (info.name || D.title) : 'نگارش پنجم · درس ' + FA(D.n) + ': ' + D.title,
+      subtitle: chapter ? 'ایستگاه پایان فصل · فارسی و نگارش پنجم ' + FA(info.number || D.chapterNumber || '') + ': ' + (info.name || D.title) : 'نگارش پنجم · درس ' + FA(D.n) + ': ' + D.title,
       name: name, grade: 'پنجم دبستان',
       number: 'HK-NZ' + FA(D.nn) + '-' + FA(q.best) + FA(q.tot),
-      course: chapter ? 'برنامهٔ تعاملی «پایان فصل ' + FA(info.number || D.chapterNumber || '') + ': ' + (info.name || D.title) + '» — نگارش پنجم، صفحه‌های ' + D.pages + ' کتاب' : 'برنامهٔ تعاملی «درس ' + FA(D.n) + ': ' + D.title + '» — نگارش پنجم، صفحه‌های ' + D.pages + ' کتاب',
+      course: chapter ? 'ایستگاه پایان فصل فارسی و نگارش «' + FA(info.number || D.chapterNumber || '') + ': ' + (info.name || D.title) + '» — صفحه‌های ' + D.pages + ' کتاب' : 'برنامهٔ تعاملی «درس ' + FA(D.n) + ': ' + D.title + '» — نگارش پنجم، صفحه‌های ' + D.pages + ' کتاب',
       achievement: (full ? 'به همهٔ ' + FA(q.tot) + ' سؤال ' + (chapter ? 'آزمون جامع فصل' : 'آزمون پایانی') + ' با تلاش اول پاسخ درست داده' : 'در ' + (chapter ? 'آزمون جامع فصل' : 'آزمون پایانی') + ' به ' + FA(q.best) + ' سؤال از ' + FA(q.tot) + ' سؤال با تلاش اول پاسخ درست داده') + ' و ' + (chapter ? (info.certQuote || D.summary) : D.summary) + ' را آموخته',
       stats: [
         { icon: '🏆', value: FA(q.best) + ' / ' + FA(q.tot), label: chapter ? 'آزمون جامع فصل' : 'آزمون پایانی' },

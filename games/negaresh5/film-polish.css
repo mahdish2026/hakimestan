@@ -26,7 +26,7 @@
 .stage .nz-stage-badge { box-shadow: 0 3px 10px rgba(217, 154, 34, .18); }
 
 /* art frame: soft inner glow and caption band */
-.stage .nz-film-art { position: relative; }
+.stage .nz-film-art { position: absolute; }
 .stage .nz-film-art::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -60px 60px -40px rgba(15, 118, 110, .12);
@@ -49,3 +49,26 @@
 @media (prefers-reduced-motion: reduce) {
   .stage .nz-film-bg::after, .stage .nz-film-panel > * { animation: none !important; }
 }
+
+/* ───── دکمه‌های بالا و پایین صفحهٔ فیلم نگارش: اندازه و فاصلهٔ یکنواخت، گروه‌بندی تمیز ───── */
+.ol-ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.ol-ctl .ol-btn { min-height: 46px; min-width: 52px; border-radius: 999px; font-weight: 800; }
+.ol-ctl .ol-prog { flex: 1 1 200px; min-width: 140px; }
+.ol-sw { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.ol-sw > button {
+  min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line2, #dcc8a2);
+  background: var(--surface); color: var(--ink); font-family: inherit; font-weight: 700; font-size: 14px; line-height: 1.2; cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.ol-sw > button:hover { transform: translateY(-1px); border-color: var(--b); }
+.ol-sw > button[aria-pressed="true"] { background: var(--gl, #e6f2dc); border-color: var(--g, #2f7d3a); color: var(--ink); }
+.site-footer {
+  display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 28px;
+  padding: 20px 16px 8px; border-top: 1px solid var(--line, #e4d4b4); text-align: center; color: var(--mut); font-size: 14px; line-height: 1.8;
+}
+.site-footer > a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 24px; border-radius: 999px;
+  background: var(--b, #2b59c3); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 6px 16px rgba(20, 70, 60, .18);
+}
+.site-footer > a:hover { filter: brightness(1.06); }
+.site-footer > a:focus-visible { outline: 3px solid #d9a441; outline-offset: 3px; }

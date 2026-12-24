@@ -428,7 +428,7 @@ html[data-theme="paper"] {
 html[data-theme="night"] {
   color-scheme: dark;
   --b: #9dbcff; --b2: #3d6fd6; --bl: #1d2c4f; --g: #4cc38a; --gl: #143526; --r: #ff8a80; --y: #f2b632; --yl: #362c12;
-  --ink: #e7ecf8; --mut: #a9b5d1; --bg: #0d1424; --surface: #162036; --surface-soft: #1b2741; --line: #2b3a5c; --line2: #364a73;
+  --ink: #f4f7ff; --mut: #d0d9ee; --bg: #0d1424; --surface: #162036; --surface-soft: #1b2741; --line: #2b3a5c; --line2: #364a73;
   --top-bg: rgba(16, 24, 42, .96); --shadow: 0 6px 22px rgba(0, 0, 0, .35); --primary: #9dbcff; --hw-d1: #0b1530; --hw-d2: #1a2c55;
 }
 html[data-theme="night"] .ol-tabs button[aria-selected=true], html[data-theme="night"] .skip-link { background: var(--b2); border-color: var(--b2); }
@@ -1075,3 +1075,10 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 @media (max-width: 600px) {
   body { padding-bottom: 200px; }
 }
+
+/* شب: قاب ایستگاه و کارت‌های سفید حذف شوند تا با پوستهٔ تیره هماهنگ باشند و متن‌ها خوانا بمانند */
+html[data-theme="night"] #olHolder { background: var(--surface); }
+html[data-theme="night"] #olHolder .ol-card, html[data-theme="night"] #olHolder .ol-sc, html[data-theme="night"] #olHolder .ol-cell { background: var(--surface-soft); }
+html[data-theme="night"] .ol-pane > .ol-card, html[data-theme="night"] .ol-card.ol-qin { background: radial-gradient(circle at 100% 0%, rgba(77, 182, 160, .14), transparent 55%), var(--surface); }
+html[data-theme="night"] .ol-pane > .ol-card .ol-h { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: var(--ink); color: var(--ink); }
+html[data-theme="night"] .ol-pane > .ol-card > .ol-p { color: var(--mut); }
