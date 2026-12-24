@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.561';
+const VERSION = 'hakim-v1.5.562';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -77,6 +77,7 @@ const SHELL_ASSETS = [
   './js/farsi-tazhib.js',
   './css/farsi-cert.css',
   './assets/img/farsi-tazhib-frame.png',
+  './assets/img/farsi-tazhib-frame-v3.jpg',
   './js/hakim-map-motion.js',
   './js/hakim-play-motion.js',
   './js/hakim-visit.js',
