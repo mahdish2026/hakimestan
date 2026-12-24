@@ -1093,3 +1093,43 @@ html[data-theme="night"] .ol-sub { color: var(--ink); background: #ffffff; }
 #main.pl-fs { background: #f5f8fc; overflow: auto; height: 100vh; box-sizing: border-box; padding: 12px 16px; }
 html[data-theme="night"] #main.pl-fs { background: #0d1b2a; }
 #main.pl-fs .ol-pane.on { max-width: 1176px; margin: 0 auto; }
+
+/* ───── حالت شب: سطح‌های روشنِ جعبه‌ها و بازی‌ها (ایستگاه‌ها و فیلم‌ها) ───── */
+html[data-theme="night"] .nz-board .nz-b-row, html[data-theme="night"] .nz-b-row { background: #18233b; border-color: #3a5288; box-shadow: 0 4px 0 #0d1526; color: #eef2fb; }
+html[data-theme="night"] .nz-b-head { background: #1e3a5f; color: #eef2fb; }
+html[data-theme="night"] .nz-b-words { background: #1c2a48; border-left-color: #3a5288; color: #eef2fb; }
+html[data-theme="night"] .nz-b-words b { color: #ff9ec0; }
+html[data-theme="night"] .nz-b-words i { color: #7de0cf; }
+html[data-theme="night"] .nz-b-tile { background: #1e2c4d; border-color: #7a5a1c; color: #fff4d6; }
+html[data-theme="night"] .nz-board-cloud .nz-b-letters { background: #172540; }
+html[data-theme="night"] .nz-board .nz-b-sent, html[data-theme="night"] .nz-b-sent { color: #eef2fb; }
+html[data-theme="night"] .nz-board .dots { color: #7f93b8; }
+html[data-theme="night"] .nz-board .fill, html[data-theme="night"] .nz-b-tile .fill { color: #7de0cf; }
+html[data-theme="night"] .nz-board .nz-b-numbox, html[data-theme="night"] .nz-b-letter { background: #22345c; color: #eef2fb; border-color: #3a5288; }
+html[data-theme="night"] .nz-board [class*="nz-b-"]:not(.nz-b-tile):not(.nz-b-letter) { color: inherit; }
+html[data-theme="night"] .ol-card .ol-game, html[data-theme="night"] .ol-game { color: #eef2fb; }
+html[data-theme="night"] .ol-game .ol-msg, html[data-theme="night"] .ol-game .ol-p, html[data-theme="night"] .ol-game .ol-h { color: #eef2fb; }
+/* حالت شب: کارت‌های بازی و زمینهٔ سفید شفاف روی آن‌ها (ایستگاه‌ها) */
+html[data-theme="night"] .ol-card { background-image: linear-gradient(rgba(20, 32, 56, .94), rgba(20, 32, 56, .94)); }
+html[data-theme="night"] .ol-pool { background: #16213a; background-image: none; border-color: #3a5288; }
+html[data-theme="night"] .ol-chip { background: #1e2c4d; background-image: none; border-color: #5c7bb8; color: #eef2fb; }
+html[data-theme="night"] .ol-chip:hover, html[data-theme="night"] .ol-chip:focus-visible { background: #26396a; }
+/* حالت شب: تصویر و پوشش سفید هر بازی (#p-g-…) روی کارت بازی */
+html[data-theme="night"] #main [id^="p-g-"] > .ol-card { background-image: linear-gradient(rgba(14, 24, 44, .94), rgba(14, 24, 44, .95)); }
+html[data-theme="night"] .ol-bin { background: #1c2a48; background-image: none; border-color: #3a5288; color: #eef2fb; }
+html[data-theme="night"] #main [id^="p-g-"] .ol-h, html[data-theme="night"] #main [id^="p-g-"] .ol-p, html[data-theme="night"] #main [id^="p-g-"] .ol-msg { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: #eef2fb; color: #eef2fb; }
+html[data-theme="night"] #main [id^="p-g-"] .ol-bin h3, html[data-theme="night"] #main [id^="p-g-"] .ol-bin b { color: #eef2fb; }
+
+/* ───── حالت شب: جدول‌ها، ردیف‌ها و کارت‌های جفت در فیلم‌های نگارش ───── */
+html[data-theme="night"] .nz-board .nz-b-row, html[data-theme="night"] .nz-board .nz-b-trow, html[data-theme="night"] .nz-board .nz-b-head,
+html[data-theme="night"] .nz-board .nz-b-seqrow, html[data-theme="night"] .nz-board .nz-b-line, html[data-theme="night"] .nz-board .nz-b-thead,
+html[data-theme="night"] .nz-b-row, html[data-theme="night"] .nz-b-seqrow, html[data-theme="night"] .nz-b-trow { background: #18233b !important; border-color: #3a5288 !important; color: #eef2fb !important; box-shadow: 0 4px 0 #0d1526 !important; }
+html[data-theme="night"] .nz-board .nz-b-head, html[data-theme="night"] .nz-b-head, html[data-theme="night"] .nz-b-thead { background: #1e3a5f !important; }
+html[data-theme="night"] .nz-board .nz-b-sent, html[data-theme="night"] .nz-board .nz-b-emo, html[data-theme="night"] .nz-board .fill,
+html[data-theme="night"] .nz-board .nz-b-cell, html[data-theme="night"] .nz-board [class*="nz-b-"]:not(.nz-b-tile):not(.nz-b-letter):not(.nz-b-numbox) { color: #eef2fb !important; background-color: transparent; }
+html[data-theme="night"] .nz-board .fill { color: #7de0cf !important; }
+html[data-theme="night"] .nz-pair-card { background: #18233b !important; border-color: #3a5288 !important; color: #eef2fb !important; }
+html[data-theme="night"] .nz-game select, html[data-theme="night"] .ol-pane select { background: #18233b; color: #eef2fb; border-color: #3a5288; }
+html[data-theme="night"] .nz-game select option, html[data-theme="night"] .ol-pane select option { background: #18233b; color: #eef2fb; }
+html[data-theme="night"] .nz-connector-row, html[data-theme="night"] .nz-connector-list .nz-connector-row { background: #18233b !important; color: #eef2fb !important; border-color: #3a5288 !important; }
+html[data-theme="night"] .ol-btext { background: #1c2a48 !important; color: #eef2fb !important; border-color: #3a5288 !important; }
