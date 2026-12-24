@@ -357,3 +357,31 @@ body[data-theme="yalda"] .bento-card::before{
 body[data-theme="nowruz"] .bento-card:hover::before,
 body[data-theme="yalda"] .bento-card:hover::before{transform:rotate(-8deg) scale(1.08);transition:transform .4s ease}
 @media (prefers-reduced-motion:reduce){ .sd-fish,.sd-sabzeh,.sd-candle{animation:none!important} }
+
+/* ════════════ بازطراحی بصری: نوار کاشی هر کارت و جداکنندهٔ عنوان ════════════ */
+/* نوروز: نوار کاشی گره‌دار بالای هر کارت، به‌جای شاخهٔ کوچک */
+body[data-theme="nowruz"] .bento-card::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:14px;pointer-events:none;opacity:.9;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 7h28M14 0l7 7-7 7-7-7z' fill='none' stroke='%230f766e' stroke-width='1.2'/%3E%3Ccircle cx='14' cy='7' r='2' fill='%23d4a13a'/%3E%3C/svg%3E") repeat-x left center/28px 14px,
+    linear-gradient(90deg,#0f766e,#d4a13a 50%,#2f9e6a);
+  border-radius:22px 22px 0 0;
+  opacity:1;
+}
+body[data-theme="nowruz"] .bento-card:hover::after{opacity:1}
+/* نوروز: عنوان با جداکنندهٔ گره‌دار */
+body[data-theme="nowruz"] .hero h1::after{
+  content:"";display:block;width:220px;height:14px;margin:6px 0 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='14' viewBox='0 0 44 14'%3E%3Cpath d='M0 7h44' stroke='%23d4a13a' stroke-width='1.2'/%3E%3Cpath d='M22 1l6 6-6 6-6-6z' fill='%230f766e'/%3E%3C/svg%3E") repeat-x left center/44px 14px;
+}
+/* یلدا: خط طلایی با ستاره زیر عنوان */
+body[data-theme="yalda"] .hero h1::after{
+  content:"";display:block;width:260px;height:16px;margin:6px 0 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='16' viewBox='0 0 260 16'%3E%3Cpath d='M0 8h110M150 8h110' stroke='%23f4cd84' stroke-width='1.2'/%3E%3Cpath d='M130 1l2.2 5.2L138 8l-5.8 1.8L130 15l-2.2-5.2L122 8l5.8-1.8z' fill='%23f4cd84'/%3E%3Ccircle cx='112' cy='8' r='1.6' fill='%23be123c'/%3E%3Ccircle cx='148' cy='8' r='1.6' fill='%23be123c'/%3E%3C/svg%3E") no-repeat center/260px 16px;
+}
+/* یلدا: نوار گوهری بالای کارت به‌جای خط ساده */
+body[data-theme="yalda"] .bento-card::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#f4cd84 30%,#be123c 50%,#f4cd84 70%,transparent);
+  opacity:.85;
+}
