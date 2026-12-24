@@ -2,7 +2,7 @@
    تذهیب گواهی‌نامه‌های بخش فارسی و نگارش (فیلم‌ها و ایستگاه‌های پایانی)
    ------------------------------------------------------------
    وکتور (SVG) روی A4 (۲۱۰×۲۹۷ میلی‌متر)، بدون وابستگی به تصویر.
-     • حاشیهٔ لاجوردی با اسلیمی زرین (شاخه‌های پیچان و نخل‌های نیم‌برگ)
+     • قاب: تصویر تذهیب (assets/img/farsi-tazhib-frame.png) با اسلیمی و ترنج
      • نوار خطایی زرین و فیروزه‌ای، با ترنج‌های زرین در میانهٔ هر ضلع
      • گوشه‌های شمسه با هشت‌پر و کمانچهٔ اسلیمی
      • پس‌زمینهٔ بسیار کم‌رنگ: اسلیمی حلزونی و ترنج مرکزی
@@ -87,41 +87,9 @@
       '<circle cx="' + f(x + 8 * s * k) + '" cy="' + f(y - 2 * s) + '" r="' + f(1.5 * s) + '" fill="' + GOLD + '"/>';
   }
 
+  /* قاب تذهیب تولیدشده (تصویر): حاشیهٔ لاجوردی با اسلیمی زرین و میدان عاجی */
   function sheet() {
-    var o = 4, b = 13, i1 = o + b, i2 = i1 + 3.2, i3 = i2 + 3.2;
-    var defs = '<defs>' +
-      '<linearGradient id="ftzGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6320"/><stop offset=".45" stop-color="' + GOLD2 + '"/><stop offset="1" stop-color="' + GOLD + '"/></linearGradient>' +
-      '<radialGradient id="ftzBg" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f7f0de"/></radialGradient>' +
-      islimiTile('ftzIslT') + islimiTile('ftzIslB') + islimiTile('ftzIslL') + islimiTile('ftzIslR') +
-      khataiTile('ftzKhT') + khataiTile('ftzKhB') + khataiTile('ftzKhL') + khataiTile('ftzKhR') +
-      '</defs>';
-    var bgArt = '<g opacity=".06">' +
-      '<path d="M105 40 L175 150 L105 260 L35 150Z" fill="none" stroke="' + LAJ + '" stroke-width=".7"/>' +
-      '<path d="M105 70 L150 150 L105 230 L60 150Z" fill="none" stroke="' + GOLD + '" stroke-width=".6"/>' +
-      '<circle cx="105" cy="150" r="22" fill="none" stroke="' + TURQ + '" stroke-width=".5"/>' +
-      '</g>' +
-      '<g opacity=".07">' + spiral(28, 62, 1.1, false) + spiral(182, 62, 1.1, true) + spiral(28, 236, 1.1, true) + spiral(182, 236, 1.1, false) + '</g>';
-    var band = '' +
-      '<rect x="' + o + '" y="' + o + '" width="' + (W - 2 * o) + '" height="' + b + '" fill="url(#ftzIslT)"/>' +
-      '<rect x="' + o + '" y="' + (H - o - b) + '" width="' + (W - 2 * o) + '" height="' + b + '" fill="url(#ftzIslB)"/>' +
-      '<rect x="' + o + '" y="' + o + '" width="' + b + '" height="' + (H - 2 * o) + '" fill="url(#ftzIslL)"/>' +
-      '<rect x="' + (W - o - b) + '" y="' + o + '" width="' + b + '" height="' + (H - 2 * o) + '" fill="url(#ftzIslR)"/>';
-    var lines = '' +
-      '<rect x="' + o + '" y="' + o + '" width="' + (W - 2 * o) + '" height="' + (H - 2 * o) + '" fill="none" stroke="' + GOLD + '" stroke-width=".6"/>' +
-      '<rect x="' + i1 + '" y="' + i1 + '" width="' + (W - 2 * i1) + '" height="' + (H - 2 * i1) + '" fill="none" stroke="' + GOLD2 + '" stroke-width="1.1"/>' +
-      '<rect x="' + i2 + '" y="' + i2 + '" width="' + (W - 2 * i2) + '" height="' + (H - 2 * i2) + '" fill="none" stroke="' + LAJ + '" stroke-width=".6"/>' +
-      '<rect x="' + i3 + '" y="' + i3 + '" width="' + (W - 2 * i3) + '" height="' + (H - 2 * i3) + '" fill="none" stroke="' + TURQ + '" stroke-width=".3"/>';
-    /* نوار خطایی داخلی، روی خط‌ها */
-    var kh = '<rect x="' + i1 + '" y="' + (i1 - 1) + '" width="' + (W - 2 * i1) + '" height="0" fill="none"/>';
-    var corners = shamseh(i1 - 1.5, i1 - 1.5, 9) + shamseh(W - i1 + 1.5, i1 - 1.5, 9) + shamseh(i1 - 1.5, H - i1 + 1.5, 9) + shamseh(W - i1 + 1.5, H - i1 + 1.5, 9) +
-      cornerArc(i3, i3, 1, 1) + cornerArc(W - i3, i3, -1, 1) + cornerArc(i3, H - i3, 1, -1) + cornerArc(W - i3, H - i3, -1, -1);
-    var mids = cartouche(W / 2, o + b / 2, 1.05) + cartouche(W / 2, H - o - b / 2, 1.05) + cartouche(o + b / 2, H / 2, 1.05) + cartouche(W - o - b / 2, H / 2, 1.05) +
-      palmette(W / 2, i1 - 1.2, .45, 0, GOLD2) + palmette(W / 2, H - i1 + 1.2, .45, 180, GOLD2);
-    return '<svg class="ftz-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
-      defs +
-      '<rect width="' + W + '" height="' + H + '" fill="url(#ftzBg)"/>' +
-      bgArt + band + lines + corners + mids +
-      '</svg>';
+    return '<img class="ftz-frame" src="../assets/img/farsi-tazhib-frame.png" alt="" aria-hidden="true" decoding="async">';
   }
 
   /* مهر گواهی: دایرهٔ دندانه‌دار لاجوردی با حاشیهٔ زرین و نخل مرکزی */

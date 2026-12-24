@@ -7926,7 +7926,7 @@
         Array.from(new Set(r.wrongWords || [])).slice(0, 8 - Math.min(skills.length, 4)).forEach(w => skills.push({ title: w, sub: 'برای مرور دوباره', done: false }));
         return window.HakimCert.mount(mountEl, {
           world: 'واژه‌ستان فارسی پنجم',
-          kind: r.percent >= 90 ? 'taqdir' : 'cert',
+          kind: 'cert',
           subtitle: 'بازی هوشمند واژگان فارسی پنجم ابتدایی',
           name,
           grade,
