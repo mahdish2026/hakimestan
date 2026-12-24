@@ -117,3 +117,34 @@ body[data-theme="kashi"] .hero-grid{
   background-size:auto,cover;
   background-position:center,center;
 }
+
+/* کاشی: (۱) گوشه‌های ستارهٔ طلایی روی کادر اصلی */
+body:not([data-theme]) .hero-grid,
+body[data-theme="kashi"] .hero-grid{ overflow:visible; }
+body:not([data-theme]) .hero-grid > .kashi-corner,
+body[data-theme="kashi"] .hero-grid > .kashi-corner{ display:none; }
+
+/* (۲) نوار کاشی زیر عنوان بخش‌ها */
+body:not([data-theme]) .section-head,
+body[data-theme="kashi"] .section-head{
+  border-block-end:none;position:relative;padding-block-end:18px;
+}
+body:not([data-theme]) .section-head::after,
+body[data-theme="kashi"] .section-head::after{
+  content:"";position:absolute;inset-inline:0;bottom:0;height:12px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='12' viewBox='0 0 48 12'><path d='M0 6h18M30 6h18' stroke='%230b8a84' stroke-width='1' opacity='.45'/><path d='M24 1l5 5-5 5-5-5z' fill='none' stroke='%23b8862b' stroke-width='1.2'/><circle cx='24' cy='6' r='1.6' fill='%23b8862b'/></svg>") center/48px 12px repeat-x;
+}
+
+/* (۳) آیکن کارت‌ها با حلقهٔ طلایی و درخشش */
+body:not([data-theme]) .card-icon,
+body[data-theme="kashi"] .card-icon{
+  border:1px solid rgba(212,175,55,.6);
+  box-shadow:0 0 0 4px rgba(212,175,55,.12), 0 10px 22px -12px rgba(0,128,128,.6);
+}
+
+/* (۴) الگوی کم‌رنگ کاشی در پس‌زمینهٔ بخش‌ها */
+body:not([data-theme]) main,
+body[data-theme="kashi"] main{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='none' stroke='%23b8862b' stroke-width='.7' opacity='.07'><path d='M80 10l18 30 34-10-10 34 30 18-30 18 10 34-34-10-18 30-18-30-34 10 10-34-30-18 30-18-10-34 34 10z'/></g></svg>");
+}
