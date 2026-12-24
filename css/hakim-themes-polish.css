@@ -106,3 +106,14 @@ body[data-theme="kashi"] .bento-card{
   background-color:#fffefb;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><path d='M30 3l7 13 13-7-7 13 13 7-13 7 7 13-13-7-7 13-7-13-13 7 7-13-13-7 13-7-7-13 13 7z' fill='none' stroke='%23b8862b' stroke-width='.6' opacity='.12'/></svg>");
 }
+
+/* کاشی: پس‌زمینهٔ کاشی‌کاری تصویری در کادر اصلی (کم‌رنگ، زیر متن) */
+body:not([data-theme]) .hero-grid,
+body[data-theme="kashi"] .hero-grid{
+  background-color:#f7fbf6;
+  background-image:
+    linear-gradient(165deg,rgba(255,253,247,.9) 0%,rgba(236,249,245,.86) 60%,rgba(251,244,226,.9) 100%),
+    url("../assets/img/kashi-hero-bg.jpg");
+  background-size:auto,cover;
+  background-position:center,center;
+}
