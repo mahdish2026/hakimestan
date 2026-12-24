@@ -274,20 +274,23 @@ assert.equal(negaresh4Card.dataset.lesson, '4');
 assert.ok(!negaresh4Card.querySelector('.film-progress').classList.contains('is-done'));
 
 const negareshCards = [...w.document.querySelectorAll('#negareshLessonFilms > .film-card')];
-assert.deepEqual(negareshCards.map(c => c.getAttribute('href')), ['games/negaresh5-d01.html', 'games/negaresh5-d02.html', 'games/negaresh5-d03.html', 'games/negaresh5-d04.html', 'games/negaresh5-d05.html', 'games/negaresh5-d06.html', 'games/negaresh5-d07.html', 'games/negaresh5-d08.html', 'games/negaresh5-d09.html', 'games/negaresh5-d10.html', 'games/negaresh5-d11.html', 'games/negaresh5-d12.html', 'games/negaresh5-d13.html', 'games/negaresh5-d14.html', 'games/negaresh5-d15.html', 'games/negaresh5-d16.html', 'games/negaresh5-d17.html', 'games/negaresh5-c01.html', 'games/negaresh5-c02.html', 'games/negaresh5-c03.html', 'games/negaresh5-c04.html', 'games/negaresh5-c05.html', 'games/negaresh5-c06.html']);
-const chapterCard = negareshCards.find(c => c.dataset.game === 'negaresh5-c01');
+const stationCards = [...w.document.querySelectorAll('#stationFilms > .film-card')];
+assert.equal(stationCards.length, 6, 'six chapter stations live in their own shelf');
+assert.equal(stationCards.filter(c => c.closest('#negareshFilmShelf')).length, 0, 'stations are not inside the Negaresh films shelf');
+assert.deepEqual(negareshCards.map(c => c.getAttribute('href')), ['games/negaresh5-d01.html', 'games/negaresh5-d02.html', 'games/negaresh5-d03.html', 'games/negaresh5-d04.html', 'games/negaresh5-d05.html', 'games/negaresh5-d06.html', 'games/negaresh5-d07.html', 'games/negaresh5-d08.html', 'games/negaresh5-d09.html', 'games/negaresh5-d10.html', 'games/negaresh5-d11.html', 'games/negaresh5-d12.html', 'games/negaresh5-d13.html', 'games/negaresh5-d14.html', 'games/negaresh5-d15.html', 'games/negaresh5-d16.html', 'games/negaresh5-d17.html']);
+const chapterCard = stationCards.find(c => c.dataset.game === 'negaresh5-c01');
 assert.equal(chapterCard.dataset.chapterProgress, 'true');
 assert.equal(chapterCard.dataset.total, '49');
 w = load({ 'hakim.negaresh5.film.v1': { chapters: { c01: {
   seen: { 'd01:intro': 1, 'd02:intro': 1 }, games: { 'd01-letters': 3 }, quiz: { best: 20, tot: 20 }
 } } } });
-const chapterProgressCard = w.document.querySelector('#negareshFilmShelf .film-card[data-game="negaresh5-c01"]');
+const chapterProgressCard = w.document.querySelector('#stationShelf .film-card[data-game="negaresh5-c01"]');
 assert.equal(chapterProgressCard.querySelector('.film-progress-copy').textContent, 'پیشرفت فصل: ۳۷٪ · فیلم: ۲ از ۴۹ بخش');
 assert.ok(!chapterProgressCard.querySelector('.film-progress').classList.contains('is-done'));
 w = load({ 'hakim.negaresh5.film.v1': { lessons: {
   1: { seen: { intro: 1 } }, 2: { seen: { intro: 1 } }
 } } });
-const chapterBeforeOpen = w.document.querySelector('#negareshFilmShelf .film-card[data-game="negaresh5-c01"]');
+const chapterBeforeOpen = w.document.querySelector('#stationShelf .film-card[data-game="negaresh5-c01"]');
 assert.equal(chapterBeforeOpen.querySelector('.film-progress-copy').textContent, 'پیشرفت فصل: ۲٪ · فیلم: ۲ از ۴۹ بخش', 'the shelf previews lesson-film progress before the chapter is opened');
 
 
