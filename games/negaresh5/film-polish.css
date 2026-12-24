@@ -110,3 +110,9 @@
   .ol-pane.on, .ol-sub > *, .ol-btn, .ol-tabs button, .ol-sc, #olBar i { animation: none !important; transition: none !important; }
   .ol-btn:hover:not(:disabled), .ol-sc:hover, .ol-tabs button:hover { transform: none; }
 }
+
+/* صحنه‌ها روی دسکتاپ و تبلت در چند ردیف دیده شوند؛ روی موبایل همان نوار افقی قابل اسکرول می‌ماند */
+@media (min-width: 701px) {
+  .ol-scenes { flex-wrap: wrap; overflow: visible; justify-content: center; gap: 8px; padding: 3px 2px 9px; }
+  .ol-scenes > * { flex: 0 1 auto; }
+}
