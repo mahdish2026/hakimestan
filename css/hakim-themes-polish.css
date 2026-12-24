@@ -163,6 +163,7 @@ body[data-theme="kashi"] .hero-grid{
 }
 
 /* ───── نوروز: ماهی‌ها و سطح آب ─────
+   سرِ ماهی‌ی نارنجی (سمت چپ تصویر) است؛ برای شنا به راست باید در حرکت آینه شود (scaleX(-1)).
    ماهی نارنجی (fish-a): سرش سمت چپ است و به راست شنا می‌کند؛ هر چند ثانیه از آب می‌پرد،
    قوس می‌زند، با قطره‌ها و حلقهٔ پاشش داخل آب فرو می‌رود و دوباره ناپدید می‌شود.
    ماهی دوم (fish-b) بدون آینه‌سازی است و از راست به چپ شنا می‌کند، با سر جلو.
@@ -207,13 +208,13 @@ body[data-theme="nowruz"] .sd-water{ display:none; }
   }
 }
 @keyframes hk-leap{
-  0%{transform:translate(0,0) rotate(0deg);opacity:0}
+  0%{transform:translate(0,0) rotate(0deg) scaleX(-1);opacity:0}
   3%{opacity:.92}
-  40%{transform:translate(calc(50vw + 40px),6px) rotate(-4deg);opacity:.92}
-  46%{transform:translate(calc(56vw + 40px),-150px) rotate(-32deg);opacity:.96}
-  52%{transform:translate(calc(60vw + 40px),-10px) rotate(18deg);opacity:.92}
-  56%{transform:translate(calc(64vw + 40px),40px) rotate(60deg);opacity:0}
-  58%,100%{transform:translate(0,0) rotate(0deg);opacity:0}
+  40%{transform:translate(calc(50vw + 40px),6px) rotate(-4deg) scaleX(-1);opacity:.92}
+  46%{transform:translate(calc(56vw + 40px),-150px) rotate(-32deg) scaleX(-1);opacity:.96}
+  52%{transform:translate(calc(60vw + 40px),-10px) rotate(18deg) scaleX(-1);opacity:.92}
+  56%{transform:translate(calc(64vw + 40px),40px) rotate(60deg) scaleX(-1);opacity:0}
+  58%,100%{transform:translate(0,0) rotate(0deg) scaleX(-1);opacity:0}
 }
 @keyframes hk-fish-back{
   0%{transform:translate(0,0) scaleX(1)}
