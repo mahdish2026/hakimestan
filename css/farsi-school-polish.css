@@ -34,3 +34,33 @@ a:focus-visible, button:focus-visible { outline: 3px solid #2b59c3; outline-offs
   .film-grid { gap: 16px; }
   .film-card .film-title { font-size: 1.2rem; }
 }
+
+/* ───── نسخهٔ حرفه‌ای: یک الگوی یکدست برای همهٔ بخش‌های مدرسهٔ فارسی (فقط ظاهر) ───── */
+/* سرفصل بخش: نوار رنگی کوچک کنار عنوان و شمارنده هم‌خط */
+.film-shelf { position: relative; border: 1px solid #e3e9f3; box-shadow: 0 10px 30px rgba(31, 56, 100, .08); background: #fff; }
+.film-shelf-head { position: relative; border-bottom: 1px solid #edf1f7; padding-inline-start: 18px; }
+.film-shelf-head::before { content: ""; position: absolute; inset-inline-start: 0; top: 6px; bottom: 14px; width: 5px; border-radius: 4px; background: linear-gradient(180deg, #2b59c3, #1d8a7e); }
+.film-shelf-head h2 { color: #1f2a44; font-weight: 800; }
+.film-shelf-eyebrow { display: inline-block; padding: 3px 12px; border-radius: 999px; background: #eef3ff; color: #2b59c3; }
+
+/* کارت‌ها: سایهٔ یکدست و لبهٔ ظریف، هاور آرام */
+.film-card { border: 1px solid #e6ecf5; box-shadow: 0 6px 18px rgba(31, 56, 100, .07); transition: transform .2s ease, box-shadow .2s ease; }
+.film-card:hover { box-shadow: 0 14px 28px rgba(31, 56, 100, .14); }
+.film-card .film-title { color: #1f2a44; font-weight: 800; }
+.film-card-cta { color: #2b59c3; }
+
+/* ایستگاه‌های فصل: شبکهٔ فشرده‌تر و عنوان کوتاه‌تر */
+.station-shelf .film-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.station-shelf .film-card-cta { margin-top: auto; }
+
+/* میان‌برها: پیل‌های یکدست */
+.school-shortcuts { gap: 10px; }
+.school-shortcuts a { border-radius: 999px; border: 1px solid #dfe6f2; background: #fff; box-shadow: 0 2px 8px rgba(31, 56, 100, .06); padding: 8px 16px; font-weight: 700; color: #2b3a55; }
+.school-shortcuts a:hover { border-color: #2b59c3; color: #2b59c3; }
+
+/* موبایل: فاصلهٔ کارت‌ها و سرفصل‌ها جمع‌وجور */
+@media (max-width: 640px) {
+  .station-shelf .film-grid { grid-template-columns: 1fr; gap: 12px; }
+  .film-shelf-head { padding-inline-start: 14px; }
+  .film-shelf-head::before { width: 4px; }
+}
