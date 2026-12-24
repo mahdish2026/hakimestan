@@ -3,6 +3,9 @@
    they are not an official answer key. */
 (function () {
   'use strict';
+  /* ایستگاه: سؤال‌های کم‌ارزش (معنی تک‌واژه‌های ساده، پرسش دربارهٔ خودِ کتاب، و تکرار) حذف شده‌اند. */
+  var WEAK = ["کدام نشانه پایان جملهٔ پرسشی", "این شعر «کار و تلاش» از کیست", "کتاب معروف ابن‌سینا"];
+  function dropWeak(list) { return list.filter(function (x) { return !WEAK.some(function (p) { return String(x[0]).indexOf(p) === 0; }); }); }
   var d16 = window.NEGARESH_D16, d17 = window.NEGARESH_D17;
   if (!d16 || !d17 || !window.OLOOM) { console.error('Negaresh chapter 6 data: lesson source or OLOOM engine missing'); return; }
   function firstPage(pages) { return String(pages || '').split(' تا ')[0]; }
@@ -28,7 +31,7 @@
     title: 'پایان فصل ۶: علم و عمل', pages: '۸۳ تا ۹۶', grade: 'پنجم دبستان', world: 'negaresh5',
     summary: 'بعد از درس‌های «وقتی بوعلی کودک بود» و «کار و تلاش»، واژه‌ها، ربط‌ها و پیام شعر را در آزمون مرور تمرین کن.',
     scenes: s16.concat(s17), answers: [],
-    quiz: quiz,
+    quiz: dropWeak(quiz),
     chapterInfo: {
       id: 'c06', number: 6, name: 'علم و عمل', shortTitle: 'پایان فصل ۶',
       title: 'ایستگاه پایان فصل ۶: علم و عمل',

@@ -33,7 +33,7 @@ assert.ok(chapter && chapter.chapterEnd, 'chapter data must opt into the chapter
 assert.equal(chapter.chapterId, 'c01');
 assert.equal(chapter.chapterNumber, 1);
 assert.equal(chapter.scenes.length, 64, '26 d01 + 38 d02 narrated sections (question, concept, answer/reason per activity)');
-assert.equal(chapter.quiz.length, 31, 'ten questions from each lesson (d01, d02) plus the eleven Farsi chapter-1 questions form one chapter quiz');
+assert.equal(chapter.quiz.length, 13, 'pruned chapter-1 quiz: weak dictionary and meta items removed');
 assert.deepEqual(Array.from(chapter.chapterInfo.lessons, x => x.id), ['d01', 'd02']);
 assert.deepEqual(Array.from(chapter.chapterInfo.lessons, x => x.sceneTotal), [26, 38]);
 assert.equal(chapter.chapterInfo.lessons[0].href, 'negaresh5-d01.html');
@@ -47,12 +47,13 @@ for (const [number, lesson] of [[1, d01], [2, d02]]) {
   assert.equal(lesson.film.lessonOnly, true);
   assert.equal(lesson.film.chapterHref, 'negaresh5-c01.html');
   const sourceQuiz = lesson.source.quiz;
-  const chapterQuiz = chapter.quiz.slice((number - 1) * 10, number * 10);
-  assert.equal(chapterQuiz.length, sourceQuiz.length);
-  chapterQuiz.forEach((q, i) => {
-    assert.equal(q[0], sourceQuiz[i].q);
-    assert.equal(q[1][0], sourceQuiz[i].options[sourceQuiz[i].correct], `${prefix} quiz ${i + 1}: correct option must be first for the shared engine`);
-    assert.equal(q[3], sourceQuiz[i].reason || sourceQuiz[i].answer || '');
+  /* Weak items were pruned from the chapter quiz; every kept item must still match its source item. */
+  const kept = chapter.quiz.filter(q => sourceQuiz.some(s => s.q === q[0]));
+  assert.ok(kept.length >= 3, `${prefix}: at least three source questions remain in the chapter quiz`);
+  kept.forEach(q => {
+    const src = sourceQuiz.find(s => s.q === q[0]);
+    assert.equal(q[1][0], src.options[src.correct], `${prefix} quiz ${q[0]}: correct option must be first for the shared engine`);
+    assert.equal(q[3], src.reason || src.answer || '');
   });
 }
 
@@ -72,13 +73,13 @@ const progress = context.window.NegareshProgress;
 const chapterOptions = {
   sceneTotal: 49,
   gameIds: Array.from(games, g => g.id),
-  quizTotal: 31,
+  quizTotal: 13,
   chapter: true
 };
 const partial = progress.snapshot({
   seen: { 'd01:intro': 1, 'd02:intro': 1 },
   games: { 'd01-letters': 3 },
-  quiz: { best: 31, tot: 31 }
+  quiz: { best: 13, tot: 13 }
 }, chapterOptions);
 assert.equal(partial.filmSeen, 2);
 assert.equal(partial.pct, 36, 'chapter keeps the 40/30/30 film/games/quiz weighting (seven games now, so one finished game is 1/7 of the games share)');
@@ -86,7 +87,7 @@ assert.equal(progress.label(partial), 'پیشرفت فصل: ۳۶٪ · فیلم: 
 const complete = progress.snapshot({
   seen: Object.fromEntries(chapter.scenes.map(s => [s.id, 1])),
   games: Object.fromEntries(games.map(g => [g.id, 3])),
-  quiz: { best: 31, tot: 31 }
+  quiz: { best: 13, tot: 13 }
 }, chapterOptions);
 assert.equal(complete.pct, 100);
 assert.equal(progress.label(complete), 'فصل کامل شد · ۱۰۰٪');
@@ -109,4 +110,4 @@ assert.ok(read('games/negaresh5-d02.html').includes('href="negaresh5-c01.html"')
 assert.ok(!read('games/negaresh5-d01.html').includes('id="certNavBtn"'));
 assert.ok(!read('games/negaresh5-d02.html').includes('id="certNavBtn"'));
 assert.ok(exists('games/negaresh5-c01.html'));
-console.log('PASS: Negaresh chapter 1 source, 64 film sections, 6 relocated games + Farsi true/false, 31-question quiz, progress and public wiring');
+console.log('PASS: Negaresh chapter 1 source, 64 film sections, 6 relocated games + Farsi true/false, 13-question quiz, progress and public wiring');

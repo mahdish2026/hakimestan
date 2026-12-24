@@ -4,6 +4,9 @@
    it does not create a second per-lesson quiz or certificate. */
 (function () {
   'use strict';
+  /* ایستگاه: سؤال‌های کم‌ارزش (معنی تک‌واژه‌های ساده، پرسش دربارهٔ خودِ کتاب، و تکرار) حذف شده‌اند. */
+  var WEAK = ["برای نوشتن شش واژهٔ مخالف", "در فعالیت‌های بازِ نوشتن", "کدام جفت واژه مخالف است", "کدام جفت واژهٔ مخالف هستند", "با حروف پراکندهٔ", "کدام مجموعه، واژه‌های کامل‌شدهٔ", "کدام گزینه حروف کلمهٔ", "کدام واژه می‌تواند برای حرف", "نمونهٔ چاپی کتاب", "بعد از «پرنده", "در گروه «خدا", "در فعالیت کتاب‌خوانی", "در جملهٔ «حرف‌های خوب", "«خندهٔ گل»", "«برگ برگ»", "«فضل»", "کدام بخش تصویر دریاچه", "کدام واژه یعنی نرم"];
+  function dropWeak(list) { return list.filter(function (x) { return !WEAK.some(function (p) { return String(x[0]).indexOf(p) === 0; }); }); }
   var d01 = window.NEGARESH_D01, d02 = window.NEGARESH_D02;
   if (!d01 || !d02 || !window.OLOOM) { console.error('Negaresh chapter data: lesson source or OLOOM engine missing'); return; }
 
@@ -50,7 +53,7 @@
     title: 'پایان فصل ۱: آفرینش', pages: '۸ تا ۱۶', grade: 'پنجم دبستان', world: 'negaresh5',
     summary: 'بعد از درس‌های «تماشاخانه» و «فضلِ خدا»، مهارت‌های املا، واژه‌آموزی، درک متن و نگارش را در بازی‌های کوتاه مرور کن.',
     scenes: d01Scenes.concat(d02Scenes), answers: [],
-    quiz: d01.quiz.concat(d02.quiz).map(quizItem).concat(FARSI_QUIZ.map(quizItem)),
+    quiz: dropWeak(d01.quiz.concat(d02.quiz).map(quizItem).concat(FARSI_QUIZ.map(quizItem))),
     chapterInfo: {
       id: 'c01', number: 1, name: 'آفرینش', shortTitle: 'پایان فصل ۱',
       title: 'ایستگاه پایان فصل ۱: آفرینش',
