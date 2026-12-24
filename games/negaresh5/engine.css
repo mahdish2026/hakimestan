@@ -1075,3 +1075,10 @@ html[data-theme="night"] .ol-review li.retry .rv-tag { color: #fbbf24; }
 @media (max-width: 600px) {
   body { padding-bottom: 200px; }
 }
+
+/* شب: قاب ایستگاه و کارت‌های سفید حذف شوند تا با پوستهٔ تیره هماهنگ باشند و متن‌ها خوانا بمانند */
+html[data-theme="night"] #olHolder { background: var(--surface); }
+html[data-theme="night"] #olHolder .ol-card, html[data-theme="night"] #olHolder .ol-sc, html[data-theme="night"] #olHolder .ol-cell { background: var(--surface-soft); }
+html[data-theme="night"] .ol-pane > .ol-card, html[data-theme="night"] .ol-card.ol-qin { background: radial-gradient(circle at 100% 0%, rgba(77, 182, 160, .14), transparent 55%), var(--surface); }
+html[data-theme="night"] .ol-pane > .ol-card .ol-h { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: var(--ink); color: var(--ink); }
+html[data-theme="night"] .ol-pane > .ol-card > .ol-p { color: var(--mut); }
