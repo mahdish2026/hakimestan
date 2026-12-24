@@ -72,3 +72,41 @@
 }
 .site-footer > a:hover { filter: brightness(1.06); }
 .site-footer > a:focus-visible { outline: 3px solid #d9a441; outline-offset: 3px; }
+
+/* ===== Usability and motion (Negaresh films) =====
+   Only feedback, focus and transitions. Positions and button rows are not changed. */
+
+/* clear keyboard focus on every control */
+.ol-btn:focus-visible, .ol-tabs button:focus-visible, .ol-sc:focus-visible, #olBar:focus-visible, .ol-wait button:focus-visible {
+  outline: 3px solid #2b59c3; outline-offset: 3px;
+}
+
+/* buttons respond to hover and press */
+.ol-btn { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, filter .18s ease; }
+.ol-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(30, 60, 120, .18); filter: brightness(1.04); }
+.ol-btn:active:not(:disabled) { transform: translateY(1px) scale(.98); }
+
+/* tabs: smooth underline on the active tab */
+.ol-tabs button { transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+.ol-tabs button:hover { transform: translateY(-1px); }
+
+/* the active pane fades in instead of popping */
+.ol-pane.on { animation: nzPaneIn .42s ease both; }
+@keyframes nzPaneIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* subtitle text fades in when it changes */
+.ol-sub { transition: background-color .3s ease; }
+.ol-sub > * { animation: nzSubIn .35s ease both; }
+@keyframes nzSubIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* progress bar: smooth fill */
+#olBar i { transition: width .35s linear; }
+
+/* scene chips: lift on hover */
+.ol-sc { transition: transform .18s ease, box-shadow .18s ease; }
+.ol-sc:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(30, 60, 120, .16); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ol-pane.on, .ol-sub > *, .ol-btn, .ol-tabs button, .ol-sc, #olBar i { animation: none !important; transition: none !important; }
+  .ol-btn:hover:not(:disabled), .ol-sc:hover, .ol-tabs button:hover { transform: none; }
+}
