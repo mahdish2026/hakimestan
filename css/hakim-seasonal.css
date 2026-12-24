@@ -131,3 +131,39 @@ body[data-theme="yalda"] #hakimPanelMount .hakim-panel{
   border-color:rgba(244,205,132,.22);
 }
 body[data-theme="yalda"] #hakimPanelMount .hakim-text{color:#fff4e8}
+
+/* ───────── جلوه‌های حرکتی ملایم (فقط وقتی کاربر کاهش حرکت نخواسته) ───────── */
+@media (prefers-reduced-motion:no-preference){
+  /* یلدا: درخشش آهستهٔ دانه‌های ستاره روی پس‌زمینه */
+  body[data-theme="yalda"] .bg::after{
+    display:block;
+    background-image:
+      radial-gradient(circle,rgba(244,205,132,.85) 0 1.2px,transparent 1.6px),
+      radial-gradient(circle,rgba(253,164,175,.7) 0 1px,transparent 1.4px);
+    background-size:180px 180px,260px 260px;
+    background-position:0 0,40px 90px;
+    opacity:.5;
+    -webkit-mask-image:none;mask-image:none;
+    animation:hk-twinkle 7s ease-in-out infinite alternate;
+  }
+  /* نوروز: ذرات معلق سبک، مثل گرده‌های بهاری */
+  body[data-theme="nowruz"] .bg::after{
+    display:block;
+    background-image:
+      radial-gradient(circle,rgba(47,158,106,.35) 0 1.6px,transparent 2.2px),
+      radial-gradient(circle,rgba(212,161,58,.45) 0 1.3px,transparent 1.9px);
+    background-size:230px 230px,310px 310px;
+    background-position:0 0,70px 120px;
+    -webkit-mask-image:none;mask-image:none;
+    animation:hk-drift 26s linear infinite;
+  }
+  /* عنوان اصلی با درخشش پیوسته‌ی ملایم */
+  body[data-theme="yalda"] .hero h1,
+  body[data-theme="nowruz"] .hero h1{
+    background-size:100% 160%;
+    animation:hk-sheen 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes hk-twinkle{from{opacity:.25}to{opacity:.6}}
+@keyframes hk-drift{from{background-position:0 0,70px 120px}to{background-position:-230px 230px,-240px 350px}}
+@keyframes hk-sheen{from{background-position:50% 0%}to{background-position:50% 100%}}
