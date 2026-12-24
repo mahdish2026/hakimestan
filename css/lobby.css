@@ -1413,3 +1413,7 @@ body[data-theme="kashi"] .bg::after{content:"";position:absolute;inset:0;backgro
   .bento-card:not(.b-feature) .card-desc{grid-area:desc;margin-top:2px}
   .bento-card:not(.b-feature) .card-tags{grid-area:tags;margin-top:10px}
 }
+
+/* دسترسی بهتر: هدف لمسی حداقل ۳۲px (ناوبری سریع و پاورقی) */
+.quicknav a, .site-footer a { min-height: 32px; display: inline-flex; align-items: center; padding: 4px 8px; box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { .quicknav a { transition: background-color .2s ease, color .2s ease; } }
