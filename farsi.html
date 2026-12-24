@@ -646,7 +646,7 @@ body[data-theme="kashi"] .tag.educational{
 @media (min-width:900px) { .games-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .school-shelves { margin-top:clamp(20px,4vw,32px); }
 .school-shortcuts {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;
   margin:0 0 clamp(24px,4vw,38px);
 }
 .school-shortcut {
@@ -671,6 +671,7 @@ body[data-theme="kashi"] .tag.educational{
 .school-shortcut-copy strong { font-size:.9rem; }
 .school-shortcut-copy small { color:var(--muted); font-size:.74rem; }
 .school-shortcut-arrow { margin-inline-start:auto; color:var(--ink); font-size:1.15rem; font-weight:900; }
+@media (max-width:860px) { .school-shortcuts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:520px) { .school-shortcuts { grid-template-columns:minmax(0,1fr); gap:9px; } }
 .games-section-intro { margin:10px 0 0; color:var(--muted); font-size:.92rem; line-height:1.8; }
 .games-section .games-grid { margin-top:18px; }
@@ -1220,6 +1221,11 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-s
         <a class="school-shortcut" href="#filmShelfTitle">
           <span class="school-shortcut-count" aria-hidden="true">۱۷</span>
           <span class="school-shortcut-copy"><strong>فیلم‌های آموزشی</strong><small>۱۷ درس، با امکان مکث و بازبینی</small></span>
+          <span class="school-shortcut-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="school-shortcut" href="#stationShelfTitle">
+          <span class="school-shortcut-count" aria-hidden="true">۶</span>
+          <span class="school-shortcut-copy"><strong>ایستگاه‌های پایان فصل</strong><small>فارسی و نگارش، هر فصل جداگانه</small></span>
           <span class="school-shortcut-arrow" aria-hidden="true">↓</span>
         </a>
       </nav>

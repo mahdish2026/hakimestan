@@ -41,7 +41,7 @@ assert.ok(main, 'the school content has one semantic main landmark');
 assert.ok(doc.querySelector('.games-section[aria-labelledby="gamesHeading"]'));
 assert.ok(doc.querySelector('.film-shelf[aria-labelledby="filmShelfTitle"]'));
 const shelfShortcuts = [...doc.querySelectorAll('.school-shortcuts > .school-shortcut')];
-assert.deepEqual(shelfShortcuts.map((a) => a.getAttribute('href')), ['#gamesHeading', '#filmShelfTitle']);
+assert.deepEqual(shelfShortcuts.map((a) => a.getAttribute('href')), ['#gamesHeading', '#filmShelfTitle', '#stationShelfTitle']);
 assert.equal(doc.querySelector('#gamesHeading').tabIndex, -1);
 assert.equal(doc.querySelector('#filmShelfTitle').tabIndex, -1);
 assert.ok(shelfShortcuts.every((a) => a.querySelector('.school-shortcut-count[aria-hidden="true"]')));

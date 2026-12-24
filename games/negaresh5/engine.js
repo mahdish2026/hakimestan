@@ -471,11 +471,12 @@
     };
     $('#olStop').onclick = function () { stopAtQ = !stopAtQ; this.setAttribute('aria-pressed', String(stopAtQ)); };
     $('#olFull').onclick = function () {
-      var h = $('#olHolder'); if (!h) return;
+      /* تمام‌صفحه کل محتوای درس را می‌گیرد (زبانه‌ها، فیلم، زیرنویس، کنترل‌ها، جدول‌ها و پاسخ‌ها) */
+      var h = $('#main') || $('#olHolder'); if (!h) return;
       if (document.fullscreenElement) { document.exitFullscreen && document.exitFullscreen(); return; }
       try { var pr = h.requestFullscreen ? h.requestFullscreen() : (h.webkitRequestFullscreen && h.webkitRequestFullscreen()); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
     };
-    document.addEventListener('fullscreenchange', function () { var on = document.fullscreenElement === $('#olHolder'); $('#olHolder').classList.toggle('fs', on); $('#olFull').setAttribute('aria-pressed', String(on)); fit(); });
+    document.addEventListener('fullscreenchange', function () { var m = $('#main'); var on = !!m && document.fullscreenElement === m; if (m) m.classList.toggle('pl-fs', on); $('#olHolder').classList.toggle('fs', false); $('#olFull').setAttribute('aria-pressed', String(on)); fit(); });
     $('#olSubBtn').onclick = function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', String(on)); $('#olSub').hidden = !on; };
     /* سرعت پخش: ۰٫۷۵ / ۱ / ۱٫۲۵ (صدا با همان زیر و بمی) */
     try { RATE = parseFloat(localStorage.getItem('hakim.negaresh5.film.rate')) || 1; } catch (e) {}
@@ -521,7 +522,7 @@
     var holder = $('#olHolder'); if (!holder || !holder.parentNode.clientWidth) return;
     var w = holder.parentNode.clientWidth, k = Math.min(w, 1176, (G.innerHeight - 270) * 16 / 9) / W;
     k = Math.max(k, Math.min(w, 1176) / W * .62);
-    if (holder.classList.contains('fs')) k = Math.min(G.innerWidth / W, G.innerHeight / H);
+    if ($('#main') && $('#main').classList.contains('pl-fs')) k = Math.min((G.innerWidth - 32) / W, 1176 / W);
     $('#olStage').style.transform = 'scale(' + k + ')'; holder.style.width = W * k + 'px'; holder.style.height = H * k + 'px';
     /* subtitle and controls take the same width as the picture, so the column lines up */
     if (!holder.classList.contains('fs')) ['#olSub', '#olHolder + .ol-sub', '.ol-ctl'].forEach(function (q) { var el = document.querySelector(q); if (el) { el.style.maxWidth = (W * k) + 'px'; el.style.marginInline = 'auto'; } });

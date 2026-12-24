@@ -1082,3 +1082,14 @@ html[data-theme="night"] #olHolder .ol-card, html[data-theme="night"] #olHolder 
 html[data-theme="night"] .ol-pane > .ol-card, html[data-theme="night"] .ol-card.ol-qin { background: radial-gradient(circle at 100% 0%, rgba(77, 182, 160, .14), transparent 55%), var(--surface); }
 html[data-theme="night"] .ol-pane > .ol-card .ol-h { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: var(--ink); color: var(--ink); }
 html[data-theme="night"] .ol-pane > .ol-card > .ol-p { color: var(--mut); }
+
+/* شب: سطح‌های روشن (صحنهٔ فیلم، پنل پرسش، زیرنویس) متن تیره می‌گیرند تا دیده شوند */
+html[data-theme="night"] .stage, html[data-theme="night"] .nz-film-panel, html[data-theme="night"] .nz-film-art, html[data-theme="night"] .ol-sub, html[data-theme="night"] .ol-note {
+  --ink: #1c2540; --mut: #4a5878;
+}
+html[data-theme="night"] .ol-sub { color: var(--ink); background: #ffffff; }
+
+/* تمام‌صفحه: کل درس (زبانه‌ها، فیلم، زیرنویس، کنترل‌ها و جدول‌ها) داخل صفحهٔ تمام‌صفحه می‌ماند و در عرض صفحه تنظیم می‌شود */
+#main.pl-fs { background: #f5f8fc; overflow: auto; height: 100vh; box-sizing: border-box; padding: 12px 16px; }
+html[data-theme="night"] #main.pl-fs { background: #0d1b2a; }
+#main.pl-fs .ol-pane.on { max-width: 1176px; margin: 0 auto; }
