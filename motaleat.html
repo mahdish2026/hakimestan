@@ -726,6 +726,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
 <meta name="twitter:description" content="مدرسهٔ مطالعات حکیمستان — پنج بازی سفری برای درس‌های ۱ تا ۲۱ مطالعات اجتماعی پایهٔ پنجم: محلهٔ همدلی (ارتباط، احساسات، همدلی و کار گروهی)، ایران‌گرد کوچک (جمعیت، آب، صنعت و راه‌های ایران)، جهان‌گرد کوچک (حرکت‌های زمین و نواحی جهان)، سفر زیارتی (حج، مدینه و کربلا) و فتح کهن‌دیار ایران (ایرانیان مسلمان تا مغول).">
 <meta name="twitter:image" content="https://hakimistan.ir/screenshots/og-cover.jpg">
 <!-- hakim-share:end -->
+<link rel="stylesheet" href="css/hakim-seasonal-pages.css?v=1405-12-pages1">
 </head>
 <body data-theme="kashi">
   <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
@@ -743,6 +744,8 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
   <button type="button" class="theme-opt" data-theme="forest"><span class="theme-dot" style="--sw:linear-gradient(135deg,#0a2e1f,#34d399)"></span><span class="theme-name">جنگل اسرارآمیز</span><span class="theme-check">✓</span></button>
   <div class="theme-group">روشن</div>
   <button type="button" class="theme-opt" data-theme="sunny"><span class="theme-dot" style="--sw:linear-gradient(135deg,#fff8ec,#f59e0b)"></span><span class="theme-name">صبح روشن</span><span class="theme-check">✓</span></button>
+  <button type="button" class="theme-opt" data-theme="yalda"><span class="theme-dot" style="--sw:linear-gradient(135deg,#1a0610,#be123c 55%,#f4cd84)"></span><span class="theme-name">شب یلدا</span><span class="theme-check" aria-hidden="true">✓</span></button>
+  <button type="button" class="theme-opt" data-theme="nowruz"><span class="theme-dot" style="--sw:linear-gradient(135deg,#f6faf0,#2f9e6a 55%,#d4a13a)"></span><span class="theme-name">نوروز</span><span class="theme-check" aria-hidden="true">✓</span></button>
   <button type="button" class="theme-opt" data-theme="sky"><span class="theme-dot" style="--sw:linear-gradient(135deg,#e0f2fe,#0ea5e9)"></span><span class="theme-name">آسمان آبی</span><span class="theme-check">✓</span></button>
   <div class="theme-group">کارتونی</div>
   <button type="button" class="theme-opt" data-theme="candy"><span class="theme-dot" style="--sw:linear-gradient(135deg,#f9a8d4,#a78bfa,#6ee7b7)"></span><span class="theme-name">آب‌نباتی</span><span class="theme-check">✓</span></button>
@@ -1019,7 +1022,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
   var panel = document.getElementById('themePanel');
   if (!btn || !panel) return;
 
-  var ALLOWED_THEMES = ['kashi', 'night', 'ocean', 'forest', 'sunny', 'sky', 'candy', 'shad', 'modern'];
+  var ALLOWED_THEMES = ['kashi', 'night', 'ocean', 'forest', 'sunny', 'sky', 'candy', 'shad', 'modern', 'yalda', 'nowruz'];
   var LEGACY_THEMES = { lapis: 'ocean', rooz: 'sunny' };
 
   function apply(id) {
