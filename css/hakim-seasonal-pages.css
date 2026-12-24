@@ -49,3 +49,30 @@ body[data-theme="nowruz"]{
     #f6faf0;
   color:#10301f;
 }
+
+/* ───── نوروز: تابلوهای تیره‌ی سربرگ به سربرگ‌های سبز-روشن تبدیل شوند ───── */
+body[data-theme="nowruz"] .page-header{
+  background-color:#e3f6ec;
+  background-image:
+    radial-gradient(circle at 16% 22%,rgba(255,255,255,.9),transparent 45%),
+    linear-gradient(135deg,#e3f6ec 0%,#cdeedd 55%,#e8f7e0 100%);
+  border-color:#2f9e6a;
+  box-shadow:inset 0 0 0 2px rgba(47,158,106,.22),0 14px 34px -18px rgba(20,90,60,.35);
+  color:#10301f;
+}
+body[data-theme="nowruz"] .page-header .page-subtitle,
+body[data-theme="nowruz"] .page-header p{ color:#3f5f4f; }
+body[data-theme="nowruz"] .page-header h1,
+body[data-theme="nowruz"] .page-header .page-title{ color:#0f5c3c; }
+
+/* کارت‌های نوروز: سفید خنک با نوار سبز بالا، تا از کرم کاشی متمایز باشند */
+body[data-theme="nowruz"] .game-card,
+body[data-theme="nowruz"] .lesson-card,
+body[data-theme="nowruz"] .video-card,
+body[data-theme="nowruz"] .card{
+  background:linear-gradient(180deg,#ffffff,#f1faf4);
+  border-color:rgba(47,158,106,.22);
+  color:#10301f;
+}
+body[data-theme="nowruz"] .game-card:hover,
+body[data-theme="nowruz"] .lesson-card:hover{ border-color:rgba(35,136,92,.55); box-shadow:0 22px 44px -22px rgba(20,90,60,.38); }
