@@ -407,3 +407,17 @@ body[data-theme="yalda"] .hero::before{
 }
 body[data-theme="nowruz"] .hero > *,
 body[data-theme="yalda"] .hero > *{position:relative;z-index:1}
+
+/* کارت قهرمان شیشه‌ای تا سفره از پشت دیده شود */
+body[data-theme="nowruz"] .hero-grid{
+  background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(240,250,244,.74));
+  -webkit-backdrop-filter:blur(3px) saturate(1.1);backdrop-filter:blur(3px) saturate(1.1);
+  border-color:rgba(15,118,110,.28);
+}
+body[data-theme="yalda"] .hero-grid{
+  background:linear-gradient(145deg,rgba(64,14,36,.58),rgba(26,6,16,.62));
+  -webkit-backdrop-filter:blur(3px) saturate(1.1);backdrop-filter:blur(3px) saturate(1.1);
+  border-color:rgba(244,205,132,.34);
+}
+body[data-theme="nowruz"] .hero::before{opacity:.9}
+body[data-theme="yalda"] .hero::before{opacity:.9}
