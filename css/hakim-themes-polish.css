@@ -85,3 +85,24 @@ body:not([data-theme]) .card-tags span,
 body[data-theme="kashi"] .card-tags span{
   background:rgba(0,128,128,.07);color:#0b5e5a;border-color:rgba(0,128,128,.16);
 }
+
+/* کاشی: الگوی کاشی ستاره‌ای در کادر اصلی و نوار کاشی روی کارت‌ها */
+body:not([data-theme]) .hero-grid,
+body[data-theme="kashi"] .hero-grid{
+  background-color:#f7fbf6;
+  background-image:
+    linear-gradient(165deg,rgba(255,253,247,.94) 0%,rgba(236,249,245,.9) 60%,rgba(251,244,226,.94) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23b8862b' stroke-width='1' opacity='.55'><path d='M60 6l14 22 26-8-8 26 22 14-22 14 8 26-26-8-14 22-14-22-26 8 8-26-22-14 22-14-8-26 26 8z'/><circle cx='60' cy='60' r='9'/></g><g fill='%230b8a84' opacity='.12'><circle cx='0' cy='0' r='4'/><circle cx='120' cy='0' r='4'/><circle cx='0' cy='120' r='4'/><circle cx='120' cy='120' r='4'/></g></svg>");
+  background-size:auto,120px 120px;
+  border:1px solid rgba(184,134,43,.45);
+}
+body:not([data-theme]) .bento-card::before,
+body[data-theme="kashi"] .bento-card::before{
+  content:"";position:absolute;top:0;inset-inline:0;height:4px;
+  background:linear-gradient(90deg,#0b8a84,#d4af37 50%,#0b8a84);opacity:.85;
+}
+body:not([data-theme]) .bento-card,
+body[data-theme="kashi"] .bento-card{
+  background-color:#fffefb;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><path d='M30 3l7 13 13-7-7 13 13 7-13 7 7 13-13-7-7 13-7-13-13 7 7-13-13-7 13-7-7-13 13 7z' fill='none' stroke='%23b8862b' stroke-width='.6' opacity='.12'/></svg>");
+}
