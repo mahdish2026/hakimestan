@@ -1133,3 +1133,8 @@ html[data-theme="night"] .nz-game select, html[data-theme="night"] .ol-pane sele
 html[data-theme="night"] .nz-game select option, html[data-theme="night"] .ol-pane select option { background: #18233b; color: #eef2fb; }
 html[data-theme="night"] .nz-connector-row, html[data-theme="night"] .nz-connector-list .nz-connector-row { background: #18233b !important; color: #eef2fb !important; border-color: #3a5288 !important; }
 html[data-theme="night"] .ol-btext { background: #1c2a48 !important; color: #eef2fb !important; border-color: #3a5288 !important; }
+
+/* روز و کاغذی: جعبه‌های داخل بازی نیمه‌شفاف‌اند تا تصویر پس‌زمینه دیده شود؛ شب دست‌نخورده */
+html:not([data-theme="night"]) .ol-card .ol-bin { background: rgba(255, 255, 255, .55); }
+html:not([data-theme="night"]) .ol-card .ol-pool { background: rgba(255, 255, 255, .25); border-radius: 16px; }
+html:not([data-theme="night"]) .ol-card .ol-bin.hot { background: rgba(255, 244, 200, .6); }
