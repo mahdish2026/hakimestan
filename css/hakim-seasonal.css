@@ -287,3 +287,28 @@ body[data-theme="yalda"] .season-rain i:nth-child(8){left:65%;animation-duration
   .ss-item svg{width:48px;height:48px}
   .ss-item{font-size:.7rem}
 }
+
+/* ───── سفرهٔ واقعی (تصویر) با نور زنده ───── */
+body[data-theme="nowruz"] .season-strip,
+body[data-theme="yalda"] .season-strip{display:block;max-width:1080px;margin:40px auto 0;padding:0 18px}
+.sofreh{margin:0;display:none;position:relative}
+body[data-theme="nowruz"] .sofreh.ss-nowruz,
+body[data-theme="yalda"] .sofreh.ss-yalda{display:block}
+.sofreh-frame{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:1248/832;background:#f4efe2}
+.sofreh-frame img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%}
+.sofreh.ss-nowruz .sofreh-frame{box-shadow:0 0 0 5px #fbf7ea,0 0 0 7px rgba(166,118,28,.55),0 30px 60px -30px rgba(15,118,110,.55)}
+.sofreh.ss-yalda .sofreh-frame{box-shadow:0 0 0 5px #1a0610,0 0 0 7px rgba(244,205,132,.6),0 30px 70px -28px rgba(0,0,0,.9)}
+.sofreh-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.sofreh.ss-nowruz .sofreh-glow{background:radial-gradient(ellipse 22% 26% at 70% 28%,rgba(255,236,170,.45),transparent 70%)}
+.sofreh.ss-yalda .sofreh-glow{background:radial-gradient(ellipse 18% 22% at 17% 28%,rgba(255,190,90,.5),transparent 70%),radial-gradient(ellipse 14% 18% at 46% 80%,rgba(255,190,90,.4),transparent 70%),radial-gradient(ellipse 14% 18% at 90% 40%,rgba(255,190,90,.45),transparent 70%)}
+.sofreh figcaption{text-align:center;margin-top:14px}
+.sofreh-title{display:inline-block;padding:6px 20px;border-radius:999px;font-weight:800;font-size:.95rem}
+.sofreh.ss-nowruz .sofreh-title{background:#fff;color:#0f5c3c;border:1px solid rgba(15,118,110,.3);box-shadow:0 8px 18px -12px rgba(15,118,110,.5)}
+.sofreh.ss-yalda .sofreh-title{background:rgba(44,8,26,.9);color:#f4cd84;border:1px solid rgba(244,205,132,.4)}
+@media (prefers-reduced-motion:no-preference){
+  .sofreh-frame img{animation:hk-zoom 26s ease-in-out infinite alternate}
+  .sofreh-glow{animation:hk-glow 3.4s ease-in-out infinite alternate}
+}
+@keyframes hk-zoom{from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes hk-glow{from{opacity:.55}to{opacity:1}}
+@media (max-width:700px){.sofreh-frame{border-radius:18px}}
