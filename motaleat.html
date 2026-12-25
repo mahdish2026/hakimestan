@@ -36,6 +36,7 @@
   --purple: #6654e8;
   --purple-dark: #4c3cc7;
   --teal: #18a99d;
+  --gold: #a87912;
   --yellow: #ffd45d;
   --coral: #ff776f;
   --green: #27a66e;
@@ -701,10 +702,202 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
   .game-card .lesson-cover .cover-move { animation:cover-move 3.2s ease-in-out infinite alternate; }
   @keyframes cover-move { to { transform:translateX(-5px); } }
 }
-.social-film-shelf { margin: 32px auto; padding: 24px; border: 1px solid #bddcd3; background: var(--surface, #fff); border-radius: 20px; }
-.social-film-shelf h2 { margin: 0 0 8px; }.social-film-shelf p { line-height: 1.9; }
-.social-film-card { display:flex; align-items:center; gap:14px; padding:18px; border-radius:16px; border:2px solid #96c6b6; color:inherit; text-decoration:none; background:var(--surface-soft,#f3faf7); min-height:72px; }
-.social-film-card:hover { border-color:#17614f; }.social-film-card:focus-visible {outline:3px solid #5b21b6; outline-offset:3px}.social-film-card small {display:block;line-height:1.8}.social-film-card span:last-child {margin-inline-start:auto}.social-film-card span:first-child {font-size:2rem}
+/* کارت‌های کتابخانهٔ درس‌ها: پایهٔ مشترک، جزئیات در بخش چیدمان تازه */
+.social-film-card { color:inherit; text-decoration:none; }
+.social-film-card small { display:block; line-height:1.8; }
+
+/* ── چیدمان تازهٔ مدرسهٔ مطالعات ── */
+/* ══════════════════════════════════════════════════════════════════
+   چیدمان تازهٔ «مدرسهٔ مطالعات» — هدر دوستونی، نوار بخش‌ها،
+   پنج سفر در شبکهٔ ۶ستونی و کتابخانهٔ درس‌ها به تفکیک فصل.
+   همهٔ رنگ‌ها از توکن‌های تم (--surface/--ink/--muted/--gold/--teal)
+   ساخته می‌شوند تا در تم‌های روشن و تاریک سالم بمانند.
+   ══════════════════════════════════════════════════════════════════ */
+.hub-hero.page-header{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  align-items:center; gap:clamp(14px,3vw,34px);
+  padding:clamp(16px,3vw,32px);
+  border-radius:26px;
+}
+.hub-hero::after{display:none}
+.hub-hero .theme-btn{grid-column:1;grid-row:1;justify-self:start;align-self:start;position:relative;inset:auto}
+.hub-hero .back-link{grid-column:2;grid-row:1;justify-self:end;align-self:start;position:relative;inset:auto;transform:none;
+  background:rgba(255,255,255,.10);color:#fffaf0;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px)}
+.hub-hero .back-link:hover{background:rgba(255,255,255,.20);border-color:#ffe2a1;transform:none}
+.hub-hero .board-copy{grid-column:1/2;grid-row:2;text-align:start;padding:0;align-self:end}
+.hub-hero .board-label{border-bottom:1px dashed rgba(255,226,161,.6)}
+.hub-hero .board-copy .page-title{justify-content:flex-start;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.35;margin:6px 0 4px}
+.hub-hero .page-subtitle{grid-column:auto;color:#dbeae4;font-size:.92rem;max-width:46ch;margin:0}
+.hub-hero .school-drawing{grid-column:2/3;grid-row:2;width:100%;max-width:420px;justify-self:center;align-self:center;
+  filter:drop-shadow(0 16px 26px rgba(0,0,0,.35))}
+.hub-stats{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none}
+.hub-stats li{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:#eaf4ef;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px}
+.hub-stats b{font-size:.92rem;color:#ffe2a1;font-weight:900}
+.hub-hero .atlas-total[hidden]{display:none}
+.hub-hero .atlas-total{margin:12px 0 0;display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;color:#0f3f3a;
+  background:linear-gradient(180deg,#ffeec4,#f7d99a);border:1px solid #e2bf7c;border-radius:999px;padding:6px 14px;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+/* سربرگ روشن نوروز: متن‌های کمکی و آمار خوانا بمانند */
+body[data-theme="nowruz"] .hub-hero .page-subtitle{color:#3f5f4f}
+body[data-theme="nowruz"] .hub-stats li{color:#123a2a;background:rgba(255,255,255,.82);border-color:rgba(15,118,110,.28)}
+body[data-theme="nowruz"] .hub-stats b{color:#0f766e}
+body[data-theme="nowruz"] .hub-nav{background:rgba(255,255,255,.9)}
+
+@media (max-width:860px){
+  .hub-hero.page-header{grid-template-columns:1fr}
+  .hub-hero .theme-btn,.hub-hero .back-link{grid-row:1}
+  .hub-hero .theme-btn{grid-column:1;justify-self:start}
+  .hub-hero .back-link{grid-column:1;justify-self:end}
+  .hub-hero .board-copy{grid-column:1;grid-row:2;text-align:center}
+  .hub-hero .board-copy .page-title{justify-content:center}
+  .hub-hero .page-subtitle{margin-inline:auto}
+  .hub-hero .hub-stats{justify-content:center}
+  .hub-hero .school-drawing{grid-column:1;grid-row:3;max-width:340px;margin-top:8px}
+}
+
+/* نوار بخش‌های صفحه */
+.hub-nav{position:sticky;top:6px;z-index:26;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;
+  margin:16px 0 4px;padding:8px;border-radius:18px;border:1px solid var(--surface-line);
+  background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);
+  box-shadow:0 10px 26px rgba(26,42,58,.10)}
+.hub-nav a{font-size:.8rem;font-weight:800;color:var(--ink);text-decoration:none;border-radius:999px;
+  padding:7px 13px;border:1px solid transparent;transition:background .18s,border-color .18s,transform .18s}
+.hub-nav a:hover,.hub-nav a:focus-visible{background:var(--surface-soft);border-color:var(--surface-line);transform:translateY(-1px)}
+.hub-nav a:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+
+/* پنج سفر: دو کارت درشت + سه کارت */
+.games-grid.has-heading{margin-top:22px;gap:clamp(12px,2vw,18px)}
+.lesson-heading{font-size:1.02rem}
+@media (min-width:980px){
+  .games-grid.has-heading{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:auto}
+  .games-grid.has-heading > .game-card{grid-column:span 2}
+  .games-grid.has-heading > .game-card:nth-child(1),
+  .games-grid.has-heading > .game-card:nth-child(2){grid-column:span 3}
+}
+.game-card{border-radius:22px;padding:clamp(16px,2.4vw,22px);gap:2px}
+.game-card .card-name{font-size:1.06rem}
+.game-card .card-desc{font-size:.85rem;max-width:60ch}
+.game-card .card-cta{margin-top:auto;border-radius:14px;padding:10px 12px;background:color-mix(in srgb,var(--chalk,#0f766e) 8%,transparent);border-top:0;
+  font-weight:800;transition:background .18s}
+.game-card:hover .card-cta{background:color-mix(in srgb,var(--chalk,#0f766e) 14%,transparent)}
+.game-card .card-cta .arrow{transition:transform .2s}
+.game-card:hover .card-cta .arrow{transform:translateX(-4px)}
+.game-card .lesson-cover{border-radius:14px}
+.game-card .card-tags{gap:8px;flex-wrap:wrap;margin-bottom:12px}
+
+/* کتابخانهٔ درس‌ها */
+.lesson-library{margin:clamp(26px,4vw,44px) 0 8px;scroll-margin-top:70px}
+.library-head{position:relative;overflow:hidden;padding:clamp(18px,3vw,26px);border-radius:24px;border:1px solid var(--surface-line);
+  background:linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--teal, #0f766e) 7%,var(--surface)) 70%,color-mix(in srgb,var(--gold, #a87912) 10%,var(--surface)));
+  box-shadow:var(--shadow)}
+.library-head::after{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--gold, #a87912) 26%,transparent),transparent 70%)}
+.library-kicker{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:900;color:color-mix(in srgb,var(--teal, #0f766e) 84%,var(--ink));
+  background:color-mix(in srgb,var(--teal, #0f766e) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--teal, #0f766e) 30%,var(--surface-line));border-radius:999px;padding:4px 11px}
+.library-head h2{margin:10px 0 6px;font-size:clamp(1.25rem,2.6vw,1.7rem);letter-spacing:-.2px;color:var(--ink)}
+.library-lead{margin:0;color:var(--muted);font-size:.9rem;max-width:68ch;line-height:1.9}
+.library-meter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.lm-pill{font-size:.79rem;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--teal, #0f766e) 9%,var(--surface));
+  border:1.5px solid color-mix(in srgb,var(--teal, #0f766e) 24%,var(--surface-line));border-radius:999px;padding:5px 13px}
+.lm-pill b{font-size:.9rem;color:color-mix(in srgb,var(--teal, #0f766e) 84%,var(--ink))}
+.lm-note{font-size:.73rem;color:var(--muted)}
+
+.chapter-block{margin-top:16px;border-radius:22px;border:1px solid var(--surface-line);background:var(--surface);
+  box-shadow:0 12px 30px rgba(26,42,58,.07);overflow:hidden;scroll-margin-top:74px}
+.chapter-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:15px clamp(14px,2.4vw,20px);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 14%,transparent),transparent 74%);border-bottom:1px solid var(--surface-line)}
+.chapter-num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.15rem;font-weight:900;color:#fff;
+  background:var(--acc);box-shadow:0 10px 20px color-mix(in srgb,var(--acc) 32%,transparent)}
+.chapter-copy h3{margin:0;font-size:.98rem;line-height:1.6;color:var(--ink)}
+.chapter-copy p{margin:2px 0 0;font-size:.76rem;color:var(--muted)}
+.chapter-side{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.chapter-count{font-size:.74rem;font-weight:900;color:color-mix(in srgb,var(--acc) 78%,var(--ink));white-space:nowrap}
+.chapter-bar{display:block;width:112px;height:7px;border-radius:999px;background:var(--surface-line);overflow:hidden}
+.chapter-bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--acc);transition:width .7s ease}
+
+.lesson-grid{display:grid;gap:11px;padding:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.social-film-card.lesson-tile{--tile:#0f766e;display:flex;flex-direction:column;align-items:stretch;gap:7px;min-height:156px;
+  padding:13px 14px;border-radius:16px;color:inherit;text-decoration:none;
+  border:1.5px solid color-mix(in srgb,var(--tile) 24%,var(--surface-line));
+  background:linear-gradient(170deg,var(--surface),color-mix(in srgb,var(--tile) 9%,var(--surface)));
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.social-film-card.lesson-tile:hover,.social-film-card.lesson-tile:focus-visible{transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--tile) 70%,var(--surface-line));box-shadow:0 16px 30px color-mix(in srgb,var(--tile) 22%,transparent)}
+.social-film-card.lesson-tile:focus-visible{outline:3px solid color-mix(in srgb,var(--tile) 45%,transparent);outline-offset:3px}
+.tile-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tile-num{font-size:.72rem;font-weight:900;color:color-mix(in srgb,var(--tile) 82%,var(--ink));
+  background:color-mix(in srgb,var(--tile) 13%,var(--surface));border:1px solid color-mix(in srgb,var(--tile) 28%,var(--surface-line));border-radius:999px;padding:2px 9px}
+.tile-icon{font-size:1.5rem;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.10))}
+.tile-title{font-size:.94rem;font-weight:800;line-height:1.65;margin-top:2px;color:var(--ink)}
+.tile-meta{font-size:.73rem;color:var(--muted);line-height:1.7}
+.tile-foot{margin-top:auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:9px;padding-top:8px;
+  border-top:1px dashed color-mix(in srgb,var(--tile) 28%,var(--surface-line))}
+.lesson-tile .tile-foot .social-film-progress{grid-column:2;grid-row:1;min-width:0;margin:0;font-size:.78rem;font-weight:900;
+  color:color-mix(in srgb,var(--tile) 82%,var(--ink));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile-foot .tile-play{grid-column:1;grid-row:1;order:0;margin-inline-start:0}
+.tile-play{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;color:#fff;
+  background:var(--tile);box-shadow:0 6px 14px color-mix(in srgb,var(--tile) 40%,transparent)}
+.lesson-tile.is-seen .social-film-progress::after,.station-tile.is-seen .social-film-progress::after{content:" ✓"}
+.lesson-tile.is-seen .tile-play{background:#12855a}
+.lesson-tile.is-seen .tile-play::before{content:"✓"}
+.lesson-tile.is-seen .tile-play{font-size:.85rem}
+
+/* ایستگاه پایان فصل */
+.social-film-card.station-tile{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;
+  padding:16px 18px;border-radius:18px;text-decoration:none;color:inherit;
+  border:1.5px solid color-mix(in srgb,var(--gold, #a87912) 42%,var(--surface-line));
+  background:linear-gradient(120deg,color-mix(in srgb,var(--gold, #a87912) 8%,var(--surface)),color-mix(in srgb,var(--gold, #a87912) 20%,var(--surface)));
+  box-shadow:0 12px 26px color-mix(in srgb,var(--gold, #a87912) 18%,transparent)}
+.social-film-card.station-tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gold, #a87912) 70%,var(--surface-line));
+  box-shadow:0 18px 32px color-mix(in srgb,var(--gold, #a87912) 26%,transparent)}
+.station-badge{grid-column:1;font-size:.73rem;font-weight:900;color:color-mix(in srgb,var(--gold, #a87912) 80%,var(--ink));
+  background:color-mix(in srgb,var(--gold, #a87912) 15%,var(--surface));border:1px solid color-mix(in srgb,var(--gold, #a87912) 36%,var(--surface-line));
+  border-radius:999px;padding:3px 10px;justify-self:start}
+.station-title{grid-column:1;font-size:1rem;font-weight:900;color:var(--ink)}
+.station-meta{grid-column:1;font-size:.78rem;color:var(--muted);line-height:1.8}
+.station-cta{grid-column:2;grid-row:1/4;display:flex;align-items:center;gap:10px;justify-self:end;text-align:end}
+.station-cta .tile-play{order:0;width:34px;height:34px;font-size:.95rem}
+.station-tile .social-film-progress,.station-tile .station-cta .social-film-progress{font-size:.82rem;font-weight:900;
+  color:color-mix(in srgb,var(--gold, #a87912) 80%,var(--ink));margin:0;white-space:nowrap}
+.station-tile .tile-play{background:var(--gold, #a87912);box-shadow:0 8px 16px color-mix(in srgb,var(--gold, #a87912) 40%,transparent);color:#3a2703}
+@media (max-width:620px){
+  .social-film-card.station-tile{grid-template-columns:1fr}
+  .station-cta{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}
+}
+
+.program-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 14px 16px;margin:0;font-size:.76rem;color:var(--muted)}
+.program-label{font-weight:800;color:var(--ink)}
+.program-row a{font-weight:800;color:color-mix(in srgb,var(--teal, #0f766e) 84%,var(--ink));text-decoration:none;
+  border:1px solid color-mix(in srgb,var(--teal, #0f766e) 28%,var(--surface-line));background:color-mix(in srgb,var(--teal, #0f766e) 9%,var(--surface));border-radius:999px;padding:4px 11px}
+.program-row a:hover{border-color:color-mix(in srgb,var(--teal, #0f766e) 60%,var(--surface-line))}
+
+/* فصل‌های در راه */
+.chapter-block.is-soon{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--acc) 4%,var(--surface)))}
+.soon-chip{font-size:.72rem;font-weight:900;color:color-mix(in srgb,var(--acc) 78%,var(--ink));
+  background:color-mix(in srgb,var(--acc) 12%,var(--surface));border:1px dashed color-mix(in srgb,var(--acc) 45%,var(--surface-line));
+  border-radius:999px;padding:3px 11px}
+.soon-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,2.4vw,20px)}
+.soon-card p{margin:0;font-size:.83rem;color:var(--muted);max-width:62ch}
+.soon-link{font-size:.8rem;font-weight:900;color:color-mix(in srgb,var(--acc) 80%,var(--ink));text-decoration:none;
+  border:1.5px solid color-mix(in srgb,var(--acc) 32%,var(--surface-line));background:color-mix(in srgb,var(--acc) 10%,var(--surface));
+  border-radius:999px;padding:7px 14px;white-space:nowrap}
+.soon-link:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--surface-line));transform:translateY(-1px)}
+
+@media (max-width:600px){
+  .lesson-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;padding:12px}
+  .social-film-card.lesson-tile{min-height:140px;padding:11px}
+  .tile-icon{font-size:1.25rem}
+  .tile-title{font-size:.86rem}
+  .lesson-tile .tile-foot{gap:6px;align-items:center;grid-template-columns:auto minmax(0,1fr)}
+  .lesson-tile .tile-foot .social-film-progress{white-space:normal;overflow:visible;text-overflow:clip;font-size:.72rem;line-height:1.5}
+  .tile-foot .tile-play{width:24px;height:24px;font-size:.66rem}
+  .tile-arw{display:none}
+  .chapter-head{grid-template-columns:auto minmax(0,1fr);row-gap:8px}
+  .chapter-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .social-film-card.lesson-tile:hover,.social-film-card.station-tile:hover,.hub-nav a:hover{transform:none}
+}
 </style>
 
   <!-- Hakim Character -->
@@ -746,7 +939,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
   <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
   <div class="app-shell">
     <!-- Header -->
-    <header class="page-header">
+    <header class="page-header hub-hero">
       <button type="button" class="theme-btn" id="themeBtn" aria-label="انتخاب تم صفحه" title="تم صفحه" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18h1.4a1.8 1.8 0 0 0 1.1-3.2 1.8 1.8 0 0 1 1.1-3.2H18a3 3 0 0 0 3-3A8.6 8.6 0 0 0 12 3Z"/><circle cx="7.6" cy="10" r="1.1"/><circle cx="10.4" cy="6.9" r="1.1"/><circle cx="15" cy="7.2" r="1.1"/></svg></button>
 <div class="theme-panel" id="themePanel" role="dialog" aria-label="انتخاب تم صفحه">
   <div class="theme-title">🎨 تم صفحه رو انتخاب کن</div>
@@ -775,6 +968,12 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
         <span class="board-label"><svg class="class-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-4v-3a5 5 0 0 0-10 0v3zm5 2a2 2 0 0 0 4 0M12 3V1M3 6l-2-2m20 2 2-2"/></svg> زنگ مطالعات · پایهٔ پنجم</span>
         <h1 class="page-title"><span class="board-title-ink">مدرسه مطالعات</span></h1>
         <p class="page-subtitle">چمدانت را ببند! با پنج سفر بازی‌وار، درس‌های ۱ تا ۲۱ مطالعات اجتماعی را از کوچهٔ همدلی تا ایران و جهان و از مکه تا کهن‌دیار ایران ببین.</p>
+        <ul class="hub-stats">
+          <li>🎬 <b>۱۱</b> فیلم درس</li>
+          <li>🏁 <b>۲</b> ایستگاه پایان فصل</li>
+          <li>🧭 <b>۵</b> سفر بازی‌وار</li>
+          <li>📚 <b>۲۱</b> درس کتاب</li>
+        </ul>
         <p class="atlas-total" id="atlasTotal" hidden></p>
       </div>
       <svg class="school-drawing atlas-drawing" id="atlasMap" viewBox="0 0 360 200" fill="none" aria-hidden="true" focusable="false">
@@ -902,6 +1101,16 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
       </svg>
     </header>
 
+    <nav class="hub-nav" aria-label="بخش‌های مدرسهٔ مطالعات">
+      <a href="#main">🧭 پنج سفر</a>
+      <a href="#films">🎬 فیلم درس‌ها</a>
+      <a href="#chapter-1">فصل ۱</a>
+      <a href="#chapter-2">فصل ۲</a>
+      <a href="#chapter-3">فصل ۳</a>
+      <a href="#chapter-4">فصل ۴</a>
+      <a href="#chapter-5">فصل ۵</a>
+    </nav>
+
     <!-- Games Grid -->
     <main class="games-grid has-heading" id="main" aria-labelledby="lessonList">
     <div class="lesson-heading" id="lessonList"><span class="class-register" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14m6-12v14"/></svg></span>سفر امروزت را به ترتیب کتاب انتخاب کن</div>
@@ -997,52 +1206,242 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
       </a>
     </main>
 
-    <section class="social-film-shelf" id="films" aria-labelledby="socialFilmTitle">
-      <h2 id="socialFilmTitle">🎬 فیلم‌های درس مطالعات</h2>
-      <p>پرسش‌ها و فعالیت‌های کتاب را به ترتیب با تصویر کتاب و روایت ببین؛ پیش از پاسخ فرصت فکر کردن داری.</p>
-      <a class="social-film-card" href="games/motaleat5-d01.html"><span aria-hidden="true">🌍</span><span><strong>برنامهٔ مطالعات ۱: ارتباط با دیگران</strong><small>فیلم، بازی، کاربرگه و آزمون پایانی</small></span><span class="social-film-progress">ورود به برنامه ←</span></a>
-      <a class="social-film-card" href="games/motaleat5-d02.html"><span aria-hidden="true">🌍</span><span><strong>برنامهٔ مطالعات ۲: احساسات ما</strong><small>فیلم، بازی، کاربرگه و آزمون پایانی</small></span><span class="social-film-progress">ورود به برنامه ←</span></a>
-      <a class="social-film-card" href="games/motaleat-film-ertebat.html" data-film="ertebat" data-total="20">
-        <span aria-hidden="true">💬</span><span><strong>درس ۱: من با دیگران ارتباط برقرار می‌کنم</strong><small>صفحه‌های ۲ تا ۶، کاربرگهٔ ۱ و فعالیت پایانی · ۲۰ پرسش با روایت تصویری</small></span><span id="social-film-progress" class="social-film-progress" aria-live="polite">شروع فیلم ←</span>
-      </a>
-      <a class="social-film-card" href="games/motaleat-film-ehsasat.html" data-film="ehsasat" data-total="25">
-        <span aria-hidden="true">💛</span><span><strong>درس ۲: احساسات ما</strong><small>صفحه‌های ۷ تا ۱۱، کاربرگهٔ ۲ و فعالیت پایانی · ۲۵ پرسش با روایت تصویری</small></span><span class="social-film-progress" aria-live="polite">شروع فیلم ←</span>
-      </a>
-      <a class="social-film-card" href="games/motaleat-film-hamdeli.html" data-film="hamdeli" data-total="9">
-        <span aria-hidden="true">🤝</span><span><strong>درس ۳: همدلی با دیگران</strong><small>صفحه‌های ۱۲ تا ۱۵ · ۹ بخش پرسش و فعالیت</small></span><span class="social-film-progress" aria-live="polite">شروع فیلم ←</span>
-      </a>
-      <a class="social-film-card" href="games/motaleat-film-goruh.html" data-film="goruh" data-total="21">
-        <span aria-hidden="true">👥</span><span><strong>درس ۴: من عضو گروه هستم</strong><small>صفحه‌های ۱۶ تا ۱۹ و فعالیت‌های ۳ و ۴ به کار ببندیم · ۲۱ بخش پرسش و فعالیت</small></span><span class="social-film-progress" aria-live="polite">شروع فیلم ←</span>
-      </a>
-      <a class="social-film-card" href="games/motaleat-film-jamiyat.html" data-film="jamiyat" data-total="17">
-        <span aria-hidden="true">🇮🇷</span><span><strong>درس ۵: جمعیت ایران</strong><small>صفحه‌های ۲۴ تا ۲۸ و کاربرگهٔ ۳ صفحهٔ ۵۸ · ۲۰ صحنهٔ پویانمایی‌دار</small></span><span class="social-film-progress" aria-live="polite">شروع فیلم ←</span>
-      </a>
-      <a class="social-film-card" href="games/motaleat-film-ab.html" data-film="ab" data-total="20">
-        <span aria-hidden="true">💧</span><span><strong>درس ۶: منابع آب ایران</strong><small>صفحه‌های ۲۹ تا ۳۳ و کاربرگهٔ ۴ · ۲۳ صحنهٔ پویانمایی‌دار</small></span><span class="social-film-progress" aria-live="polite">شروع فیلم ←</span>
-      </a>
-      <a class="social-film-card" href="games/motaleat-film-sanat.html" data-film="sanat" data-total="18">
-        <span aria-hidden="true">🏭</span><span><strong>درس ۷: از موادّ اوّلیه تا کالا</strong><small>صفحه‌های ۳۴ تا ۳۸ و کاربرگه‌های ۵ و ۶ · ۲۰ صحنهٔ پویانمایی‌دار</small></span><span class="social-film-progress" aria-live="polite">شروع فیلم ←</span>
-      </a>
-      <a class="social-film-card" href="games/motaleat-film-rah.html" data-film="rah" data-total="14">
-        <span aria-hidden="true">🛣️</span><span><strong>درس ۸: راه‌ها و حمل و نقل</strong><small>صفحه‌های ۳۹ تا ۴۴ · ۱۶ صحنهٔ پویانمایی‌دار با مترو، بازرگانی و ایمنی جاده</small></span><span class="social-film-progress" aria-live="polite">شروع فیلم ←</span>
-      </a>
-      <a class="social-film-card" href="games/motaleat-film-rahn.html" data-film="rahn" data-total="15">
-        <span aria-hidden="true">🚆</span><span><strong>درس ۹: راه‌آهن، دریا و هوا</strong><small>صفحه‌های ۴۵ تا ۵۰ · ۱۷ صحنهٔ پویانمایی‌دار با قطار، بندر، کشتی و فرودگاه</small></span><span class="social-film-progress" aria-live="polite">شروع فیلم ←</span>
-      </a>
-      <a class="social-film-card" href="games/motaleat-film-hokumat.html" data-film="hokumat" data-total="11">
-        <span aria-hidden="true">🏛️</span><span><strong>درس ۱۰: کشور ما چگونه اداره می‌شود؟</strong><small>صفحه‌های ۵۱ تا ۵۳ · ۱۳ صحنه و ۱۱ ایست فکر با اردو، وظایف حکومت، قانون اساسی و سه قوّه</small></span><span class="social-film-progress" aria-live="polite">شروع فیلم ←</span>
-      </a>
-      <a class="social-film-card" href="games/motaleat-film-qova.html" data-film="qova" data-total="11">
-        <span aria-hidden="true">⚖️</span><span><strong>درس ۱۱: قوای سه‌گانه</strong><small>صفحه‌های ۵۴ تا ۵۶ · ۱۳ صحنه با رهبری، مجلس، دولت و دادگاه‌ها</small></span><span class="social-film-progress" aria-live="polite">شروع فیلم ←</span>
-      </a>
+    <section class="lesson-library" id="films" aria-labelledby="socialFilmTitle">
+      <div class="library-head">
+        <span class="library-kicker">🎬 کتابخانهٔ درس‌ها</span>
+        <h2 id="socialFilmTitle">فیلم هر درس، به ترتیب کتاب</h2>
+        <p class="library-lead">پرسش‌ها و فعالیت‌های کتاب را با تصویر خودِ کتاب و روایت ببین؛ پیش از دیدن پاسخ، فرصت فکر کردن داری. هر فصل با ایستگاه پایانی همان فصل بسته می‌شود.</p>
+        <div class="library-meter">
+          <span class="lm-pill">🎥 <b id="libFilmsSeen">۰</b> از ۱۱ فیلم دیده شده</span>
+          <span class="lm-pill">🏁 <b id="libStationsDone">۰</b> از ۲ ایستگاه کامل</span>
+          <span class="lm-note" id="libNote">پیشرفت از همین دستگاه خوانده می‌شود</span>
+        </div>
+      </div>
 
-      <a class="social-film-card station-card" href="games/motaleat-chapter1-end.html">
-        <span aria-hidden="true">🏁</span><span><strong>ایستگاه پایان فصل ۱ · ارتباط، احساسات، همدلی و گروه</strong><small>۴ بازی کوتاه + آزمون ۲۰ سؤالی + گواهی‌نامه · قبولی از ۷۰٪</small></span><span class="social-film-progress" aria-live="polite">شروع ایستگاه ←</span>
-      </a>
-      <a class="social-film-card station-card" href="games/motaleat-chapter2-end.html">
-        <span aria-hidden="true">🏁</span><span><strong>ایستگاه پایان فصل ۲: جمعیت، آب، صنعت، راه‌ها و حکومت</strong><small>درس ۵ تا ۱۱ · ۴ بازی کوتاه + آزمون ۲۰ سؤالی + گواهی‌نامه (قبولی از ۷۰٪)</small></span><span class="social-film-progress">شروع ایستگاه ←</span>
-      </a>
+      <!-- فصل ۱: درس ۱ تا ۴ -->
+      <article class="chapter-block" id="chapter-1" style="--acc:#be185d;--acc-soft:#fde7f0">
+        <header class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">۱</span>
+          <div class="chapter-copy">
+            <h3>فصل ۱ · ارتباط، احساسات، همدلی و گروه</h3>
+            <p>درس ۱ تا ۴ · صفحه‌های ۲ تا ۲۱</p>
+          </div>
+          <div class="chapter-side">
+            <span class="chapter-count">۴ فیلم + ۱ ایستگاه</span>
+            <span class="chapter-bar" aria-hidden="true"><i id="chapterBar1"></i></span>
+          </div>
+        </header>
+        <div class="lesson-grid">
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-ertebat.html" data-film="ertebat" data-total="20" style="--tile:#be185d">
+            <span class="tile-top"><span class="tile-num">درس ۱</span><span class="tile-icon" aria-hidden="true">💬</span></span>
+            <strong class="tile-title">من با دیگران ارتباط برقرار می‌کنم</strong>
+            <span class="tile-meta">صفحه‌های ۲ تا ۶ · ۲۰ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-ehsasat.html" data-film="ehsasat" data-total="25" style="--tile:#d97706">
+            <span class="tile-top"><span class="tile-num">درس ۲</span><span class="tile-icon" aria-hidden="true">💛</span></span>
+            <strong class="tile-title">احساسات ما</strong>
+            <span class="tile-meta">صفحه‌های ۷ تا ۱۱ · ۲۵ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-hamdeli.html" data-film="hamdeli" data-total="9" style="--tile:#0f766e">
+            <span class="tile-top"><span class="tile-num">درس ۳</span><span class="tile-icon" aria-hidden="true">🤝</span></span>
+            <strong class="tile-title">همدلی با دیگران</strong>
+            <span class="tile-meta">صفحه‌های ۱۲ تا ۱۵ · ۹ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-goruh.html" data-film="goruh" data-total="21" style="--tile:#6d4aa8">
+            <span class="tile-top"><span class="tile-num">درس ۴</span><span class="tile-icon" aria-hidden="true">👥</span></span>
+            <strong class="tile-title">من عضو گروه هستم</strong>
+            <span class="tile-meta">صفحه‌های ۱۶ تا ۱۹ · ۲۱ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card station-card station-tile" href="games/motaleat-chapter1-end.html" data-station="ch1">
+            <span class="station-badge">🏁 ایستگاه پایان فصل ۱</span>
+            <strong class="station-title">۴ بازی کوتاه + آزمون ۲۰ سؤالی</strong>
+            <span class="station-meta">ارتباط، احساس‌ها، همدلی و کار گروهی · قبولی از ۷۰٪ با گواهی‌نامه</span>
+            <span class="station-cta"><span class="social-film-progress" aria-live="polite">شروع ایستگاه <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">★</span></span>
+          </a>
+        </div>
+        <p class="program-row">
+          <span class="program-label">برنامهٔ کامل درس ۱ و ۲ (نسخهٔ تعاملی):</span>
+          <a href="games/motaleat5-d01.html">درس ۱ · ارتباط با دیگران</a>
+          <a href="games/motaleat5-d02.html">درس ۲ · احساسات ما</a>
+        </p>
+      </article>
+
+      <!-- فصل ۲: درس ۵ تا ۱۱ -->
+      <article class="chapter-block" id="chapter-2" style="--acc:#0f766e;--acc-soft:#e3f5f1">
+        <header class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">۲</span>
+          <div class="chapter-copy">
+            <h3>فصل ۲ · جمعیت، آب، صنعت، راه‌ها و حکومت</h3>
+            <p>درس ۵ تا ۱۱ · صفحه‌های ۲۴ تا ۵۶</p>
+          </div>
+          <div class="chapter-side">
+            <span class="chapter-count">۷ فیلم + ۱ ایستگاه</span>
+            <span class="chapter-bar" aria-hidden="true"><i id="chapterBar2"></i></span>
+          </div>
+        </header>
+        <div class="lesson-grid">
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-jamiyat.html" data-film="jamiyat" data-total="17" style="--tile:#1d4ed8">
+            <span class="tile-top"><span class="tile-num">درس ۵</span><span class="tile-icon" aria-hidden="true">🇮🇷</span></span>
+            <strong class="tile-title">جمعیت ایران</strong>
+            <span class="tile-meta">صفحه‌های ۲۴ تا ۲۸ · ۱۷ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-ab.html" data-film="ab" data-total="20" style="--tile:#0284c7">
+            <span class="tile-top"><span class="tile-num">درس ۶</span><span class="tile-icon" aria-hidden="true">💧</span></span>
+            <strong class="tile-title">منابع آب ایران</strong>
+            <span class="tile-meta">صفحه‌های ۲۹ تا ۳۳ · ۲۰ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-sanat.html" data-film="sanat" data-total="18" style="--tile:#b45309">
+            <span class="tile-top"><span class="tile-num">درس ۷</span><span class="tile-icon" aria-hidden="true">🏭</span></span>
+            <strong class="tile-title">از موادّ اوّلیه تا کالا</strong>
+            <span class="tile-meta">صفحه‌های ۳۴ تا ۳۸ · ۱۸ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-rah.html" data-film="rah" data-total="14" style="--tile:#0d9488">
+            <span class="tile-top"><span class="tile-num">درس ۸</span><span class="tile-icon" aria-hidden="true">🛣️</span></span>
+            <strong class="tile-title">راه‌ها و حمل و نقل</strong>
+            <span class="tile-meta">صفحه‌های ۳۹ تا ۴۴ · ۱۴ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-rahn.html" data-film="rahn" data-total="15" style="--tile:#4338ca">
+            <span class="tile-top"><span class="tile-num">درس ۹</span><span class="tile-icon" aria-hidden="true">🚆</span></span>
+            <strong class="tile-title">راه‌آهن، دریا و هوا</strong>
+            <span class="tile-meta">صفحه‌های ۴۵ تا ۵۰ · ۱۵ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-hokumat.html" data-film="hokumat" data-total="11" style="--tile:#7c3aed">
+            <span class="tile-top"><span class="tile-num">درس ۱۰</span><span class="tile-icon" aria-hidden="true">🏛️</span></span>
+            <strong class="tile-title">کشور ما چگونه اداره می‌شود؟</strong>
+            <span class="tile-meta">صفحه‌های ۵۱ تا ۵۳ · ۱۱ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-qova.html" data-film="qova" data-total="11" style="--tile:#a16207">
+            <span class="tile-top"><span class="tile-num">درس ۱۱</span><span class="tile-icon" aria-hidden="true">⚖️</span></span>
+            <strong class="tile-title">قوای سه‌گانه</strong>
+            <span class="tile-meta">صفحه‌های ۵۴ تا ۵۶ · ۱۱ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card station-card station-tile" href="games/motaleat-chapter2-end.html" data-station="ch2">
+            <span class="station-badge">🏁 ایستگاه پایان فصل ۲</span>
+            <strong class="station-title">۴ بازی کوتاه + آزمون ۲۰ سؤالی</strong>
+            <span class="station-meta">جمعیت، آب، صنعت، راه‌ها و سه قوّه · قبولی از ۷۰٪ با گواهی‌نامه</span>
+            <span class="station-cta"><span class="social-film-progress" aria-live="polite">شروع ایستگاه <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">★</span></span>
+          </a>
+        </div>
+      </article>
+
+      <!-- فصل‌های در راه -->
+      <article class="chapter-block is-soon" id="chapter-3" style="--acc:#1d4ed8;--acc-soft:#e6efff">
+        <header class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">۳</span>
+          <div class="chapter-copy">
+            <h3>فصل ۳ · حرکت‌های زمین و زندگی در نواحی مختلف جهان</h3>
+            <p>درس ۱۲ و ۱۳ · فیلم درس هنوز آماده نیست</p>
+          </div>
+          <span class="soon-chip">در راه</span>
+        </header>
+        <div class="soon-card">
+          <p>تا آماده شدن فیلم این دو درس، سفر «جهان‌گرد کوچک» همین مطالب را با مأموریت و بازی پوشش می‌دهد.</p>
+          <a class="soon-link" href="games/jahan-gard.html">رفتن به جهان‌گرد کوچک ←</a>
+        </div>
+      </article>
+
+      <article class="chapter-block is-soon" id="chapter-4" style="--acc:#7c3aed;--acc-soft:#f1eafd">
+        <header class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">۴</span>
+          <div class="chapter-copy">
+            <h3>فصل ۴ · سفر زیارتی</h3>
+            <p>درس ۱۴ تا ۱۷ · فیلم درس هنوز آماده نیست</p>
+          </div>
+          <span class="soon-chip">در راه</span>
+        </header>
+        <div class="soon-card">
+          <p>تا آماده شدن فیلم‌ها، سفر «سفر زیارتی» حج، مدینه، نجف و کربلا را با مأموریت و بازی پیش می‌برد.</p>
+          <a class="soon-link" href="games/safar-ziarati.html">رفتن به سفر زیارتی ←</a>
+        </div>
+      </article>
+
+      <article class="chapter-block is-soon" id="chapter-5" style="--acc:#b45309;--acc-soft:#fdf0dd">
+        <header class="chapter-head">
+          <span class="chapter-num" aria-hidden="true">۵</span>
+          <div class="chapter-copy">
+            <h3>فصل ۵ · ایران از ورود اسلام تا حملهٔ مغول</h3>
+            <p>درس ۱۸ تا ۲۱ · فیلم درس هنوز آماده نیست</p>
+          </div>
+          <span class="soon-chip">در راه</span>
+        </header>
+        <div class="soon-card">
+          <p>تا آماده شدن فیلم‌ها، بازی «فتح کهن‌دیار» حکومت‌های ایرانی، وزیران کاردان و حملهٔ مغول را پوشش می‌دهد.</p>
+          <a class="soon-link" href="games/kohan-diyar.html">رفتن به فتح کهن‌دیار ←</a>
+        </div>
+      </article>
     </section>
+
+    <script>
+    /* شمارندهٔ کتابخانه: فیلم‌های دیده‌شده، ایستگاه‌های کامل و نوار هر فصل
+       — همه از حافظهٔ همین دستگاه، بدون هیچ ارسال داده. */
+    (function () {
+      'use strict';
+      var fa = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+      var read = function (k) { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
+      try {
+        var films = read('hakim.mathfilm.v1');
+        var chapters = (read('hakim.motst.v1').chapters) || {};
+        var seen = 0, stations = 0, perCh = {};
+
+        [].forEach.call(document.querySelectorAll('.lesson-tile[data-film]'), function (card) {
+          var r = films[card.dataset.film], total = Number(card.dataset.total) || 0;
+          var n = (r && Number(r.n)) || 0;
+          if (!((r && r.done) || n > 0)) return;
+          seen++;
+          card.classList.add('is-seen');
+          var ch = card.closest('.chapter-block');
+          if (ch) perCh[ch.id] = (perCh[ch.id] || 0) + 1;
+        });
+
+        [].forEach.call(document.querySelectorAll('.station-tile[data-station]'), function (card) {
+          var st = chapters[card.dataset.station] || {};
+          var bars = card.querySelectorAll('.st-bar i');
+          var done = !!st.cert;
+          if (done) {
+            stations++;
+            card.classList.add('is-seen');
+            var box = card.querySelector('.social-film-progress');
+            if (box) box.textContent = 'ایستگاه کامل شد';
+            var ch = card.closest('.chapter-block');
+            if (ch) perCh[ch.id] = (perCh[ch.id] || 0) + 1;
+          } else if (bars.length) {
+            var box2 = card.querySelector('.social-film-progress');
+            var g = st.games || {}, qz = st.quiz;
+            var got = 0;
+            for (var k in g) if (Object.prototype.hasOwnProperty.call(g, k) && g[k]) got++;
+            if (box2 && (got || qz)) box2.textContent = 'ادامهٔ ایستگاه ←';
+          }
+        });
+
+        var a = document.getElementById('libFilmsSeen'); if (a) a.textContent = fa(seen);
+        var b = document.getElementById('libStationsDone'); if (b) b.textContent = fa(stations);
+        var note = document.getElementById('libNote');
+        if (note) note.textContent = (seen || stations)
+          ? '✅ پیشرفت تا همین حالا از این دستگاه خوانده شد.'
+          : 'هر فیلم یا ایستگاهی را که شروع کنی، پیشرفتش همین‌جا ثبت می‌شود.';
+
+        var bars2 = { 'chapterBar1': ['chapter-1', 5], 'chapterBar2': ['chapter-2', 8] };
+        Object.keys(bars2).forEach(function (id) {
+          var bar = document.getElementById(id);
+          if (!bar) return;
+          var info = bars2[id], got = perCh[info[0]] || 0;
+          var pct = Math.min(100, Math.round(got / info[1] * 100));
+          requestAnimationFrame(function () { bar.style.width = pct + '%'; });
+        });
+      } catch (e) { /* بدون حافظه هم صفحه سالم می‌ماند */ }
+    })();
+    </script>
 
     <!-- Footer -->
     <footer class="page-footer">
