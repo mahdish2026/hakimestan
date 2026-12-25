@@ -891,6 +891,10 @@ body[data-theme="yalda"] .library-head{background:
   border:1.5px solid color-mix(in srgb,var(--tile) 20%,var(--surface-line));
   background:linear-gradient(174deg,var(--surface) 40%,color-mix(in srgb,var(--tile) 7%,var(--surface)));
   transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.station-soon{flex:1 1 320px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px 18px;border:1.5px dashed color-mix(in srgb,var(--acc) 38%,#fff);border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc-soft) 65%,#fff),#fff)}
+.station-soon .station-title{font-size:.95rem;line-height:1.7;color:#1e293b}
+.station-soon .station-meta{font-size:.8rem;color:#475569;line-height:1.9}
+.station-soon .soon-link{align-self:flex-start}
 .lesson-tile::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;height:4px;
   background:linear-gradient(90deg,var(--tile),color-mix(in srgb,var(--tile) 18%,transparent))}
 .social-film-card.lesson-tile:hover,.social-film-card.lesson-tile:focus-visible{transform:translateY(-4px);
@@ -1502,18 +1506,34 @@ body[data-theme="yalda"] .library-head{background:
       </article>
 
       <!-- فصل‌های در راه -->
-      <article class="chapter-block is-soon" id="chapter-3" style="--acc:#1d4ed8;--acc-soft:#e6efff">
+      <article class="chapter-block" id="chapter-3" style="--acc:#1d4ed8;--acc-soft:#e6efff">
         <header class="chapter-head">
           <span class="chapter-num" aria-hidden="true">۳</span>
           <div class="chapter-copy">
-            <h3>فصل ۳ · حرکت‌های زمین و زندگی در نواحی مختلف جهان</h3>
-            <p>درس ۱۲ و ۱۳ · فیلم درس هنوز آماده نیست</p>
+            <h3>فصل ۳ · زندگی در نواحی دیگر جهان</h3>
+            <p>درس ۱۲ · صفحه‌های ۶۶ تا ۷۱</p>
           </div>
-          <span class="soon-chip">در راه</span>
+          <div class="chapter-side">
+            <span class="chapter-count">۱ فیلم</span>
+            <span class="chapter-bar" aria-hidden="true"><i id="chapterBar3"></i></span>
+          </div>
         </header>
-        <div class="soon-card">
-          <p>تا آماده شدن فیلم این دو درس، سفر «جهان‌گرد کوچک» همین مطالب را با مأموریت و بازی پوشش می‌دهد.</p>
-          <a class="soon-link" href="games/jahan-gard.html">رفتن به جهان‌گرد کوچک ←</a>
+        <div class="lesson-grid">
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-hamsaye1.html" data-film="hamsaye1" data-total="20" style="--tile:#0e7490">
+            <span class="tile-top"><span class="tile-num">درس ۱۲</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3.2 2.6 4.8 5.6 4.8 9s-1.6 6.4-4.8 9c-3.2-2.6-4.8-5.6-4.8-9S8.8 5.6 12 3z"/></svg></span></span>
+            <strong class="tile-title">کشورهای همسایه (۱)</strong>
+            <span class="tile-meta">صفحه‌های ۶۶ تا ۷۱ · ۲۰ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <div class="station-card station-soon">
+            <span class="station-body">
+              <span class="station-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8l7-5 7 5"/><circle cx="12" cy="15" r="4"/></svg> در راه</span>
+              <strong class="station-title">درس ۱۳ و ۱۴ · حرکت‌های زمین و نواحی مختلف جهان</strong>
+              <span class="station-meta">تا آماده شدن فیلم این دو درس، سفر «جهان‌گرد کوچک» همین مطالب را با مأموریت و بازی پوشش می‌دهد.</span>
+              <span class="station-chips" aria-hidden="true"><span>حرکت‌های زمین</span><span>نواحی مختلف جهان</span><span>ایستگاه پایان فصل ۳</span></span>
+            </span>
+            <span class="station-cta"><a class="soon-link" href="games/jahan-gard.html">رفتن به جهان‌گرد کوچک ←</a></span>
+          </div>
         </div>
       </article>
 
@@ -1601,7 +1621,7 @@ body[data-theme="yalda"] .library-head{background:
           ? '✅ پیشرفت تا همین حالا از این دستگاه خوانده شد.'
           : 'هر فیلم یا ایستگاهی را که شروع کنی، پیشرفتش همین‌جا ثبت می‌شود.';
 
-        var bars2 = { 'chapterBar1': ['chapter-1', 5], 'chapterBar2': ['chapter-2', 8] };
+        var bars2 = { 'chapterBar1': ['chapter-1', 5], 'chapterBar2': ['chapter-2', 8], 'chapterBar3': ['chapter-3', 1] };
         Object.keys(bars2).forEach(function (id) {
           var bar = document.getElementById(id);
           if (!bar) return;
