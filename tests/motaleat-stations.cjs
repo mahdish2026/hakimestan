@@ -11,6 +11,10 @@ assert.match(engine, /score \/ quiz\.total\) >= PASS|run\.right \/ total\) >= PA
 assert.match(engine, /HakimCert\.mount/, 'گواهی‌نامه با HakimCert ساخته می‌شود');
 assert.match(engine, /hakim\.motst\.v1/, 'پیشرفت در localStorage ذخیره می‌شود');
 assert.doesNotMatch(engine, /0\.75/, 'آستانهٔ ۰٫۷۵ از بازی‌های قدیمی کپی نشود');
+assert.match(engine, /function scene\(kind\)/, 'صحنهٔ تصویری برای هر موقعیت');
+assert.match(engine, /mix\(/, 'ترتیب گزینه‌ها تصادفی می‌شود تا پاسخ درست همیشه اول نباشد');
+assert.match(engine, /st-dots/, 'نقطه‌های پیشرفت در بازی و آزمون');
+assert.match(engine, /function actPict\(t\)/, 'نماد تصویری برای گزینه‌های متنی');
 
 const dir = path.join(root, 'games/motaleat-stations');
 const datas = fs.readdirSync(dir).filter((f) => /^chapter\d+\.data\.js$/.test(f));
@@ -36,6 +40,7 @@ for (const file of datas) {
       assert.ok(Array.isArray(r.options) && r.options.length >= 2, tag + '/' + gm.id + ': گزینه‌ها');
       assert.ok(Number.isInteger(r.a) && r.a >= 0 && r.a < r.options.length, tag + '/' + gm.id + ': پاسخ درست معتبر');
       assert.ok(r.why && r.why.length > 12, tag + '/' + gm.id + ': دلیل پاسخ برای یادگیری');
+      if (r.art !== undefined) assert.ok(typeof r.art === 'string' && r.art.trim().length >= 2, tag + '/' + gm.id + ': صحنهٔ تصویری معتبر');
     }
   }
   assert.ok(D.quiz.length >= 20, tag + ': آزمون دست‌کم ۲۰ سؤال');
