@@ -12,6 +12,13 @@
   var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
   var el = function (t, c, h) { var n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
   var qs = function (s, b) { return (b || document).querySelector(s); };
+  /* ترتیب تصادفی گزینه‌ها: پاسخ درست همیشه جای ثابت نباشد */
+  function mix(n) {
+    var a = [], i;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
   function clearBody() { [].forEach.call(root.children, function (c) { if (!c.classList.contains('st-tabs')) c.remove(); }); }
   function swap(oldN, newN, fallback) {
     if (oldN && oldN.parentNode) oldN.parentNode.replaceChild(newN, oldN);
@@ -297,8 +304,9 @@
       var right = el('div');
       right.innerHTML = (r.scene ? '<div class="st-scene"><b>موقعیت:</b> ' + esc(r.scene) + '</div>' : '') + '<div class="st-q">' + esc(r.q) + '</div>';
       var opts = el('div', 'st-opts' + (mode === 'faces' ? ' faces' : (mode === 'buckets' ? ' two' : '')));
-      r.options.forEach(function (o, k) {
-        var b;
+      var order = mode === 'acts' ? mix(r.options.length) : r.options.map(function (_, k) { return k; });
+      order.forEach(function (k) {
+        var o = r.options[k], b;
         if (mode === 'faces') b = el('button', 'st-opt faces', face(faceKind(o)) + '<span>' + esc(o) + '</span>');
         else if (mode === 'buckets') b = el('button', 'st-opt bucket', '<div class="st-pict">' +
           svg(140, 52, k === 0
@@ -319,7 +327,7 @@
         [].forEach.call(opts.children, function (c) { c.disabled = true; });
         var ok = k === r.a;
         btn.classList.add(ok ? 'right' : 'wrong');
-        if (!ok) opts.children[r.a].classList.add('right');
+        if (!ok) opts.children[order.indexOf(r.a)].classList.add('right');
         if (ok) run.right++;
         fb.className = 'st-fb show ' + (ok ? 'ok' : 'no');
         fb.innerHTML = (ok ? '<b>آفرین نیست؛ درست است.</b> ' : '<b>پاسخ درست: ' + esc(r.options[r.a]) + '.</b> ') + esc(r.why || '');
@@ -366,13 +374,15 @@
         (r.scene ? '<div class="st-scene"><b>موقعیت:</b> ' + esc(r.scene) + '</div>' : '') +
         '<div class="st-q">' + esc(r.q) + '</div>';
       var opts = el('div', 'st-opts'), fb = el('div', 'st-fb'), acts = el('div', 'st-actions');
-      r.options.forEach(function (o, k) {
-        var b = el('button', 'st-opt', '<span class="st-key">' + KEYS[k] + '</span><span>' + esc(o) + '</span>');
+      var order = mix(r.options.length);
+      order.forEach(function (k, n) {
+        var o = r.options[k];
+        var b = el('button', 'st-opt', '<span class="st-key">' + KEYS[n] + '</span><span>' + esc(o) + '</span>');
         b.type = 'button'; b.dataset.k = k;
         b.onclick = function () {
           [].forEach.call(opts.children, function (c) { c.disabled = true; });
           var ok = k === r.a; if (ok) run.right++;
-          b.classList.add(ok ? 'right' : 'wrong'); if (!ok) opts.children[r.a].classList.add('right');
+          b.classList.add(ok ? 'right' : 'wrong'); if (!ok) opts.children[order.indexOf(r.a)].classList.add('right');
           run.ans.push({ i: run.i, pick: k, ok: ok });
           fb.className = 'st-fb show ' + (ok ? 'ok' : 'no');
           fb.innerHTML = (ok ? '<b>درست.</b> ' : '<b>پاسخ درست: ' + esc(r.options[r.a]) + '.</b> ') + esc(r.why || '');
