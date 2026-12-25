@@ -310,7 +310,8 @@
   function reportStage(o) {
     var h = H();
     if (!h || typeof h.saveSession !== 'function' || !o) return false;
-    var key = (o.gameId || state.gameId) + '|' + (o.stageId || o.stage) + '|' + o.solved;
+    // A new run may finish with the same score; only suppress duplicates within that run.
+    var key = (o.gameId || state.gameId) + '|' + (o.stageId || o.stage) + '|' + o.solved + '|' + (o.startedAt || '');
     if (state.sentSessions[key]) return false;
     state.sentSessions[key] = true;
     var total = Math.max(1, Number(o.total) || 1);

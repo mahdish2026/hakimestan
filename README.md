@@ -282,6 +282,7 @@ node tests/teacher-panel-math-decimals.cjs  # اتصال بازی به پنل م
 انطباق ایستگاه‌به‌ایستگاه با کتاب و شکاف‌های باقی‌مانده: [نقشهٔ انطباق با کتاب](docs/memizestan-book-alignment.md) و [بازبینی نهایی کامل‌بودن](docs/memizestan-final-audit.md). دامنهٔ کتاب و محدودیت آزمون‌ها: [گزارش ممیزستان](docs/memizestan-chapter-review.md). روایت کسرها، اندازهٔ متن، حالت شب و حرکت: [بازبینی نمایش](docs/memizestan-display-review.md). داوری کشوری و پاسخ این دور: [داوری و به‌روزرسانی](docs/memizestan-national-judging.md)؛ راهنمای درس ۴۵ دقیقه‌ای: [راهنمای معلم](docs/memizestan-teacher-guide.md)؛ طرح پایلوت و سنجش: [پروندهٔ شواهد](docs/memizestan-evidence-pack.md)؛ خلاصهٔ فنی این دور: [گزارش بهبود](docs/memizestan-improvement-round.md)؛ بازبینی کامل بازی و پاس دوم کیفیت: [بازبینی بازی](docs/memizestan-play-review.md).
 
 - **فیلم درس مطالعات ۴:** [من عضو گروه هستم](games/motaleat-film-goruh.html)؛ صفحه‌های ۱۶ تا ۱۹ و فعالیت‌های ۳ و ۴ به کار ببندیم، در ۲۱ بخش پرسش و فعالیت.
+- **فیلم درس مطالعات ۵:** [جمعیت ایران](games/motaleat-film-jamiyat.html)؛ صفحه‌های ۲۴ تا ۲۸ و کاربرگهٔ ۳، در ۱۷ بخش پرسش و فعالیت با سه کارت شروع، مرور پاسخ‌ها و جمع‌بندی.
 
 - **فیلم درس مطالعات ۳:** [همدلی با دیگران](games/motaleat-film-hamdeli.html)؛ صفحه‌های ۱۲ تا ۱۵ با ۹ بخش پرسش و فعالیت.
 
