@@ -123,8 +123,9 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   // مدرسهٔ علوم: oloom.html + یک صفحه برای هر درس ساخته‌شده (games/oloom5-dNN.html)
   const oloomLessons = htmlFiles.filter((f) => /^games\/oloom5-d\d\d\.html$/.test(f)).length;
   assert.ok(oloomLessons >= 1 && oloomLessons <= 12, 'science-school lesson pages');
-  // برنامه‌های تک‌درسی درایو (ریاضی، مطالعات و…) فقط در درایو هستند، نه در سایت
-  assert.ok(!htmlFiles.some((f) => /^games\/motaleat5-d\d\d\.html$/.test(f)), 'Drive-only solo lessons must not be on the site');
+  // دو برنامهٔ مطالعاتی درس‌های ۱ و ۲ به درخواست صاحب پروژه در سایت‌اند؛ برنامه‌های تک‌درسی دیگر درایوی می‌مانند.
+  const motaleatPrograms = htmlFiles.filter((f) => /^games\/motaleat5-d\d\d\.html$/.test(f));
+  assert.equal(motaleatPrograms.join(), 'games/motaleat5-d01.html,games/motaleat5-d02.html', 'the two requested social-studies programs are on the site');
   // برنامه‌های تمرین ریاضی ص ۸۶ تا ۹۲ (games/riazi5-pNN.html) — به خواست صاحب پروژه در سایت و کاملاً وصل
   const mathPrograms = htmlFiles.filter((f) => /^games\/riazi5-p\d+\.html$/.test(f));
   assert.equal(mathPrograms.join(), 'games/riazi5-p86.html,games/riazi5-p88.html,games/riazi5-p90.html', 'math practice programs on the site');
@@ -132,7 +133,7 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   const mathFilms = htmlFiles.filter((f) => /^games\/math-film-[a-z0-9-]+\.html$/.test(f)).length;
   // فیلم‌های حل تمرین فارسی در سایت (games/farsi-film-*.html) — موتور و کلید پیشرفت جدا از ریاضی
   const farsiFilms = htmlFiles.filter((f) => /^games\/farsi-film-[a-z0-9-]+\.html$/.test(f)).length;
-  // فیلم‌های حل تمرین مطالعات در سایت (games/motaleat-film-*.html)
+  // فیلم‌های مطالعاتی که به درخواست صاحب پروژه در سایت هستند.
   const motaleatFilms = htmlFiles.filter((f) => /^games\/motaleat-film-[a-z0-9-]+\.html$/.test(f)).length;
   const chapterEndStations = htmlFiles.filter((f) => /^games\/math-ch[1-7]-end\.html$/.test(f)).length;
   const unlistedMathPreviews = htmlFiles.filter((f) => /^tools\/math-film\/(?:chapter[23]|reading-pages)\/.+\/index\.html$/.test(f)).length;
@@ -141,7 +142,7 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   const negareshFilms = htmlFiles.filter((f) => /^games\/negaresh5-(?:d\d\d|c\d\d)\.html$/.test(f)).length;
   assert.equal(chapterEndStations, 7, 'one end-of-chapter station per mathematics chapter');
   assert.equal(unlistedMathPreviews, 13, 'all chapter-two, chapter-three and reading-page previews remain unlisted');
-  assert.equal(htmlFiles.length, 63 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms + chapterEndStations + unlistedMathPreviews + negareshFilms, 'expected the existing pages, seven chapter-end stations, thirteen unlisted math previews and all Negaresh lesson and chapter pages');
+  assert.equal(htmlFiles.length, 63 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms + motaleatPrograms.length + chapterEndStations + unlistedMathPreviews + negareshFilms, 'expected the existing pages, seven chapter-end stations, thirteen unlisted math previews and all Negaresh lesson and chapter pages');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;
