@@ -710,6 +710,20 @@ MATHFILM.anims(function (K) {
     };
   };
 
+  /* ذره‌های نرم نور که فضای تابلو را زنده نگه می‌دارند */
+  function sparkles(sv) {
+    var list = [], cols = ['#c08b32', '#17604f', '#7aa7d9', '#d98b8b', '#8fbf9a', '#c9a7d9'];
+    for (var i = 0; i < 9; i++) {
+      list.push({ el: S(sv, 'circle', { cx: 0, cy: 0, r: 3 + (i % 3) * 2, fill: cols[i % cols.length], opacity: .16 }),
+        x: 60 + (i * 83) % 650, y: 90 + (i * 131) % 380, p: i * 1.1 });
+    }
+    return function (t) {
+      list.forEach(function (o, i) {
+        at(o.el, o.x + Math.sin(t * .35 + o.p) * 18, o.y + Math.cos(t * .27 + o.p) * 14);
+        o.el.setAttribute('opacity', (.1 + .08 * (1 + Math.sin(t * .6 + o.p))) .toFixed(2));
+      });
+    };
+  }
   function qchip(sv, cx) {
     var t = String((cx.scene && cx.scene.name) || '').replace(/\s+/g, ' ').trim();
     if (!t) return null;
@@ -723,6 +737,7 @@ MATHFILM.anims(function (K) {
     A[k] = function (sv, cx) {
       var run = orig(sv, cx);
       var art = storyArt(sv, cx);
+      var life = sparkles(sv);
       if (!skip) qchip(sv, cx);
       var cue = [], n = 0;
       ((cx && cx.scene && cx.scene.beats) || []).forEach(function (b) {
@@ -731,6 +746,7 @@ MATHFILM.anims(function (K) {
       var shift = 0, lastCue = cue.length - 1;
       return function (t, P, x) {
         if (art) art.set(cl(1 - (t - .5) / 1.7), x.clk);
+        life(t);
         return run(t, function (i, f, d) {
           var c = cue[Math.min(i + shift, Math.max(0, lastCue))];
           var ff = art ? Math.min(1, (f || 0) + .22) : f;
