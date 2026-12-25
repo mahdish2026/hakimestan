@@ -20,12 +20,25 @@ body[data-theme="kashi"] .hero h1{
 /* اقیانوس */
 body[data-theme="ocean"] .hero-grid{
   background:linear-gradient(160deg,rgba(15,30,60,.82),rgba(6,12,30,.9));
-  box-shadow:0 30px 80px -40px rgba(56,189,248,.35), inset 0 1px 0 rgba(125,211,252,.18);
+  box-shadow:0 30px 80px -40px rgba(56,189,248,.35), inset 0 1px 0 rgba(125,211,252,.32), inset 0 -26px 44px -36px rgba(2,11,26,.9);
 }
 body[data-theme="ocean"] .btn-primary{
-  background:linear-gradient(135deg,#38bdf8 0%,#6366f1 100%);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.07) 44%, rgba(255,255,255,0) 62%),
+    linear-gradient(135deg,#38bdf8 0%,#6366f1 100%);
   color:#fff;
-  box-shadow:0 16px 34px -14px rgba(56,189,248,.75), inset 0 1px 0 rgba(255,255,255,.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -10px 16px -10px rgba(2,11,26,.60),
+    0 3px 0 rgba(2,11,26,.45),
+    0 16px 34px -14px rgba(56,189,248,.75);
+}
+body[data-theme="ocean"] .btn-primary:active{
+  transform:translateY(1px);
+  box-shadow:
+    inset 0 2px 6px rgba(2,11,26,.50),
+    inset 0 1px 0 rgba(255,255,255,.30),
+    0 8px 18px -12px rgba(56,189,248,.70);
 }
 body[data-theme="ocean"] .hero h1{
   background:linear-gradient(180deg,#e0f2fe 0%,#7dd3fc 60%,#a5b4fc 100%);
@@ -386,4 +399,89 @@ html.nz-swim body[data-theme="nowruz"] .sd-drop{ display:none; }
   52%{opacity:.9;transform:translate(var(--dx),var(--dy)) scale(1)}
   57%{opacity:0;transform:translate(calc(var(--dx)*1.1),calc(var(--dy) + 40px)) scale(.8)}
   100%{opacity:0;transform:translate(calc(var(--dx)*1.1),calc(var(--dy) + 40px)) scale(.8)}
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   لاجورد نیمه‌شب (ocean): سطح شیشه‌ای سه‌بعدی
+   کارت‌ها، دکمه‌ها و برچسب‌ها — فقط رنگ و عمق؛ چیدمان دست‌نخورده.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── کارت‌ها: لبهٔ نورانی بالا، عمق تیرهٔ پایین، هالهٔ فیروزه‌ای ── */
+body[data-theme="ocean"] .bento-card{
+  background:
+    linear-gradient(158deg, rgba(125,211,252,.13) 0%, rgba(255,255,255,.05) 34%, rgba(56,189,248,.05) 64%, rgba(3,10,24,.66) 100%),
+    linear-gradient(160deg, var(--card), var(--card-2));
+  border-color:rgba(125,211,252,.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.26),
+    inset 0 -20px 30px -26px rgba(2,11,26,.95),
+    0 0 0 1px rgba(56,189,248,.07),
+    0 24px 48px -24px rgba(2,11,26,.95),
+    0 12px 28px -16px rgba(56,189,248,.30);
+}
+body[data-theme="ocean"] .bento-card:hover,
+body[data-theme="ocean"] .bento-card:focus-visible{
+  border-color:rgba(125,211,252,.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.38),
+    inset 0 -20px 30px -26px rgba(2,11,26,.95),
+    0 0 0 1px rgba(34,211,238,.22),
+    0 36px 70px -30px rgba(2,11,26,1),
+    0 18px 40px -18px rgba(56,189,248,.50);
+}
+
+/* ── دکمهٔ شیشه‌ای (ghost) ── */
+body[data-theme="ocean"] .btn-ghost{
+  background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.04));
+  border-color:rgba(147,197,253,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 8px 18px -10px rgba(2,11,26,.85);
+}
+
+/* ── برچسب‌ها و تگ‌ها: قرص‌های شیشه‌ای ── */
+body[data-theme="ocean"] .card-tags span{
+  background:linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.045));
+  border-color:rgba(147,197,253,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 2px 6px -3px rgba(2,11,26,.75);
+}
+body[data-theme="ocean"] .card-tags span:first-child{
+  background:linear-gradient(180deg, rgba(255,255,255,.18), var(--a-soft, rgba(56,189,248,.14)));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 2px 6px -3px rgba(2,11,26,.75);
+}
+
+/* ── آیکون کارت: لعاب با هالهٔ رنگی خودش ── */
+body[data-theme="ocean"] .card-icon{
+  background:linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+  border-color:rgba(147,197,253,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 8px 18px -12px var(--a,#38bdf8);
+}
+
+/* ── دکمه‌های دایره‌ای نوار بالا ── */
+body[data-theme="ocean"] .icon-btn{
+  background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+  border-color:rgba(147,197,253,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 4px 10px -6px rgba(2,11,26,.85);
+}
+
+/* ── لیبل‌ها: درخشش نرم کیکر و اعداد آمار ── */
+body[data-theme="ocean"] .kicker{text-shadow:0 0 18px rgba(56,189,248,.55);}
+body[data-theme="ocean"] .hero-stats b{text-shadow:0 0 24px rgba(56,189,248,.45);}
+
+/* ── برچسب «پیشنهاد حکیم»: ضخامت سه‌بعدی با همان لعاب طلایی ── */
+body[data-theme="ocean"] .feature-badge{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -6px 10px -8px rgba(42,26,4,.50),
+    0 3px 0 rgba(2,11,26,.45),
+    0 12px 26px -12px rgba(244,205,132,.70);
+}
+
+/* ── گزینه‌های پنل تم (لیبل‌ها) ── */
+body[data-theme="ocean"] .theme-opt{
+  background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+body[data-theme="ocean"] .theme-opt.active{
+  background:linear-gradient(180deg, rgba(56,189,248,.22), rgba(56,189,248,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30), inset 0 0 0 1px rgba(56,189,248,.45), 0 6px 14px -8px rgba(56,189,248,.55);
 }
