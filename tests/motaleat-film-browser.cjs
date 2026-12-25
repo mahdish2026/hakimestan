@@ -31,6 +31,7 @@ const base=process.env.BASE_URL||'http://localhost:8000/';
    await p.waitForFunction(()=>document.querySelector('#olStage').classList.contains('mf-motion-paused'));
    assert.equal(await p.evaluate(()=>MATHFILM._debug.state().playing),false,'pause stops playback during an animated scene');
    await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+   await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    const still=await p.$eval('.mf-an',e=>e.innerHTML);await new Promise(r=>setTimeout(r,120));
    assert.equal(await p.$eval('.mf-an',e=>e.innerHTML),still,'SVG motion respects reduced-motion preference');
    await p.emulateMediaFeatures([]);

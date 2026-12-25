@@ -1,0 +1,288 @@
+/* Negaresh film shell — the reference player, recolored for writing. */
+:root {
+  --b: #0f766e; --b2: #0b6f63; --bl: #e6f7f3; --g: #18794e; --gl: #e9f8ef;
+  --r: #b44336; --y: #d99a22; --yl: #fff7df; --ink: #203b3a; --mut: #5c7370;
+  --bg: #f2f8f6; --surface: #fff; --line: #d5e8e2; --line2: #bfddd4;
+  --surface-soft: #f0f8f5; --primary: var(--b); --hw-d1: #123f3a; --hw-d2: #176b5e;
+}
+html[data-theme="paper"] { --b: #8a4f12; --b2: #8a4f12; --bl: #f5e8ce; --bg: #f7f0e2; --surface: #fffaf0; --ink: #3a2c1a; --mut: #6f5d43; }
+html[data-theme="night"] { --b: #8ed8c8; --b2: #2f7469; --bl: #173b38; --bg: #0d1918; --surface: #142725; --surface-soft: #1b332f; --line: #2c4b45; --line2: #3b6258; --ink: #e4f3ee; --mut: #a9c8bf; }
+.brand-badge { background: linear-gradient(135deg, #0f766e, #7c5bb5); }
+.nz-name-field { display: inline-flex; align-items: center; gap: 6px; color: var(--mut); font-size: .78rem; font-weight: 800; }
+.nz-name-field input { width: 116px; min-height: 38px; padding: 5px 8px; border: 1px solid var(--line2); border-radius: 10px; background: var(--surface); color: var(--ink); font: 800 13px Vazirmatn, Tahoma, sans-serif; }
+.nz-name-field input:focus { outline: 3px solid var(--y); outline-offset: 1px; }
+.ol-tabs button[aria-selected=true] { background: var(--b2); border-color: var(--b2); }
+.ol-tabs button.qt { background: #ffe08a; border-color: #e7bd4e; color: #5a3d00; }
+.ol-tabs button.qt[aria-selected=true] { background: var(--surface); color: #8a5a00; }
+.ol-prog i { background: linear-gradient(90deg, #0f766e, #7c5bb5); }
+.ol-sc.on { border-color: var(--b2); background: var(--bl); }
+.ol-sc.on b { background: var(--b2); color: #fff; }
+/* Keep scene navigation compact instead of turning the lesson into a long page. */
+.ol-scenes { display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 3px 2px 9px; scrollbar-width: thin; }
+.ol-sc { flex: 0 0 215px; min-width: 0; }
+.ol-sc span { min-width: 0; }
+.ol-sc span > small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#olHolder { aspect-ratio: 16 / 9; }
+.stage .hdr { background: linear-gradient(90deg, #0f766e, #397e78 58%, #6b4b9b); }
+.stage .hdr .hn { max-width: 620px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stage .hdr .hp { flex: none; }
+.stage .nz-film-bg { background: radial-gradient(circle at 12% 18%, #e5f7ef 0 150px, transparent 151px), radial-gradient(circle at 90% 85%, #eee6fa 0 190px, transparent 191px), linear-gradient(135deg, #f7fcfa, #f2f7fc 65%, #fff9ec); }
+.stage .nz-film-bg::after { content: '✦  ·  ✧  ·  ✦'; position: absolute; left: 42px; bottom: 18px; color: #b7a4d5; font-size: 24px; letter-spacing: 8px; opacity: .65; }
+.stage .nz-film-art { overflow: hidden; border: 3px solid #fff; border-radius: 28px; background: linear-gradient(160deg, #fff, #eaf6f1); box-shadow: 0 12px 32px rgba(20, 70, 60, .16); text-align: center; }
+.stage .nz-film-image { width: 100%; height: 355px; object-fit: cover; border-radius: 22px 22px 0 0; }
+.stage .nz-art-emoji { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: rgba(255,255,255,.92); box-shadow: 0 5px 16px rgba(30,70,60,.15); font-size: 38px; }
+.stage .nz-art-caption { display: flex; align-items: center; justify-content: center; min-height: 126px; padding: 14px 20px; color: #285c52; font-size: 20px; font-weight: 900; line-height: 1.55; }
+.stage .nz-film-panel { display: flex; flex-direction: column; padding: 20px 26px 16px; border: 3px solid #fff; border-radius: 28px; background: rgba(255,255,255,.96); box-shadow: 0 12px 34px rgba(30, 70, 90, .14); overflow: hidden; }
+.stage .nz-film-kicker { color: #7c5bb5; font-size: 16px; font-weight: 900; letter-spacing: .2px; }
+.stage .nz-film-title { margin: 3px 0 5px; color: #175e55; font-size: 29px; font-weight: 900; line-height: 1.35; }
+.stage .nz-film-question { margin: 0 0 7px; color: #5c7370; font-size: 17px; font-weight: 600; line-height: 1.65; }
+.stage .nz-stage-badge { align-self: flex-start; max-width: 100%; margin-bottom: 8px; padding: 4px 13px; border-radius: 999px; background: #fff3d6; color: #8a5a00; font-size: 15px; font-weight: 900; line-height: 1.5; }
+.stage .nz-chunks { position: relative; flex: 1; min-height: 220px; margin: 0 2px; }
+.stage .nz-chunk { position: absolute; inset: 0; display: flex; align-items: center; color: #203b3a; font-size: 26px; font-weight: 800; line-height: 1.85; text-align: right; white-space: pre-line; }
+.stage .nz-chunk-counter { margin-top: 5px; color: #7c5bb5; font-size: 15px; font-weight: 900; text-align: left; direction: ltr; }
+.stage .nz-chunk-dots { display: flex; gap: 5px; margin-top: 5px; direction: ltr; }
+.stage .nz-chunk-dots i { display: block; width: 18px; height: 6px; border-radius: 99px; background: #dce9e4; }
+.stage .nz-chunk-dots i.done { background: #8bc9b9; }
+.stage .nz-chunk-dots i.on { width: 30px; background: #7c5bb5; }
+.stage .nz-film-sound { margin-top: 5px; color: #6b817c; font-size: 13px; font-weight: 700; }
+/* Game panels */
+.nz-game { display: grid; gap: 12px; min-width: 0; }
+.nz-game > p { margin: 0; color: var(--mut); line-height: 1.9; }
+.nz-game-message { min-height: 32px; padding: 8px 12px; border-radius: 12px; background: var(--surface-soft); color: var(--ink); font-weight: 800; line-height: 1.8; }
+.nz-game-message.ok { background: var(--gl); color: var(--g); }
+.nz-game-message.no { background: #fff0ed; color: var(--r); }
+.nz-game-note, .nz-game-complete p { padding: 10px 12px; border-radius: 12px; background: var(--bl); color: var(--mut); line-height: 1.8; }
+.nz-game-note.warn, .nz-game-complete .warn { background: #fff5df; color: #8a5a00; }
+.nz-game-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.nz-letter-output { display: grid; place-items: center; min-height: 76px; padding: 12px; border: 3px dashed #9bcbbb; border-radius: 18px; background: #f7fcfa; color: #175e55; font-size: 34px; font-weight: 900; text-align: center; }
+.nz-letter-cloud { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.nz-diagram-core { display: grid; gap: 12px; min-width: 0; }
+.nz-diagram-core > span { justify-self: center; padding: 7px 24px; border: 2px solid #b7a4d5; border-radius: 999px; background: #f5efff; color: #65449b; font-size: 25px; font-weight: 900; }
+.nz-diagram-core > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-width: 0; }
+.nz-diagram-node { min-width: 0; margin: 0; padding: 10px; border: 2px solid #bfddd4; border-radius: 16px; background: var(--surface); }
+.nz-diagram-node legend { padding: 0 7px; color: var(--b); font-size: 14px; font-weight: 900; }
+.nz-diagram-letter { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: 4px; border-radius: 50%; background: #f5efff; color: #65449b; font-size: 21px; }
+.nz-diagram-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.nz-diagram-slots label { display: grid; gap: 4px; min-width: 0; color: var(--mut); font-size: 12px; font-weight: 800; }
+.nz-diagram-slots input { width: 100%; min-width: 0; min-height: 44px; padding: 7px 9px; border: 2px solid #bfddd4; border-radius: 10px; background: #fff; color: var(--ink); font: 800 16px Vazirmatn, Tahoma, sans-serif; }
+.nz-diagram-slots input:focus { outline: 3px solid #e7d9f7; border-color: #7c5bb5; }
+.nz-letter { width: 52px; height: 52px; border: 2px solid #b7a4d5; border-radius: 14px; background: #fff; color: #65449b; cursor: pointer; font: 900 27px Vazirmatn, Tahoma, sans-serif; }
+.nz-letter:hover, .nz-letter:focus-visible { border-color: #7c5bb5; background: #f2ecfb; outline: 3px solid #e7d9f7; }
+.nz-sample-box { padding: 12px; border: 2px solid #e4d2f2; border-radius: 16px; background: #fbf8ff; line-height: 1.8; }
+.nz-sample-box small { display: block; margin-top: 6px; color: var(--mut); }
+.nz-sample-words { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.nz-sample-words span { padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid #d9c8e9; color: #65449b; font-weight: 900; }
+.nz-pair-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.nz-pair-card { min-height: 62px; padding: 9px; border: 2px solid #bfddd4; border-radius: 14px; background: #fff; color: var(--ink); cursor: pointer; font: 800 17px Vazirmatn, Tahoma, sans-serif; }
+.nz-pair-card:hover, .nz-pair-card:focus-visible { border-color: #7c5bb5; outline: 3px solid #e7d9f7; }
+.nz-pair-card.is-selected { border-color: #d99a22; background: #fff7df; }
+.nz-pair-card.is-matched { border-color: #75b99d; background: #e9f8ef; color: #18794e; cursor: default; }
+.nz-found-pairs { display: grid; gap: 8px; }
+.nz-found-pair { padding: 10px 12px; border-right: 5px solid #75b99d; border-radius: 12px; background: #f4fbf7; line-height: 1.8; }
+.nz-game-complete { text-align: center; }
+.nz-complete-icon { font-size: 52px; }
+.nz-game-complete h3 { color: var(--b); font-size: 25px; }
+.nz-game-complete .nz-sample-words, .nz-game-complete .nz-found-pairs { text-align: right; }
+.nz-connector-list { display: grid; gap: 10px; }
+.nz-connector-row { display: grid; grid-template-columns: minmax(0, 1fr) 145px; gap: 8px 12px; align-items: center; padding: 12px; border: 2px solid var(--line); border-radius: 16px; background: var(--surface); }
+.nz-connector-sentence { grid-column: 1 / -1; font-size: 17px; font-weight: 800; line-height: 1.9; }
+.nz-blank { display: inline-block; min-width: 62px; color: #b44336; text-align: center; border-bottom: 2px dotted #b44336; }
+.nz-connector-row select { width: 100%; min-height: 44px; padding: 6px 8px; border: 2px solid #bfddd4; border-radius: 10px; background: #fff; color: var(--ink); font: 800 16px Vazirmatn, Tahoma, sans-serif; }
+.nz-connector-reason { min-width: 0; color: var(--mut); font-size: 14px; line-height: 1.8; }
+.nz-connector-reason.warn { color: #8a5a00; }
+.ol-game, .ol-card { min-width: 0; }
+@media (max-width: 600px) {
+  /* The shared Oloom shell keeps these controls on one row on small screens.
+     Wrapping is necessary here because this lesson also has a name field. */
+  .topbar-inner { gap: 6px; padding: 8px 10px; }
+  body[data-world] .top-nav { flex-wrap: wrap; width: 100%; justify-content: flex-start; overflow-x: visible; margin-inline: 0; padding-inline: 0; mask-image: none; -webkit-mask-image: none; }
+  .top-nav .ic { display: none; }
+  .top-nav button .tx, .top-nav .top-lobby .tx { display: inline; }
+  .top-nav button, .top-nav .top-lobby { min-width: 0; padding: 4px 8px; font-size: .72rem; }
+  .top-nav .top-link { font-size: .75rem; }
+  .nz-name-field { flex: 1 1 150px; }
+}
+@media (max-width: 650px) {
+  .nz-pair-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nz-connector-row { grid-template-columns: minmax(0, 1fr); }
+  .nz-connector-sentence { grid-column: auto; }
+  .nz-diagram-core > div { grid-template-columns: minmax(0, 1fr); }
+  .nz-letter { width: 46px; height: 46px; font-size: 24px; }
+  .ol-sc { flex-basis: 190px; }
+}
+@media (max-width: 380px) {
+  .nz-game-toolbar .ol-btn { padding: 8px 10px; font-size: 13px; }
+  .nz-pair-card { font-size: 15px; }
+  .nz-diagram-slots { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .nz-film-image { transform: none !important; }
+}
+
+/* Compact, quiet lesson chrome.  These rules are deliberately scoped to
+   Negaresh so the other subject players keep their existing layout. */
+body[data-world="negaresh5"].negaresh-film-open .hk-companion { display: none; }
+body[data-world="negaresh5"].negaresh-cert-open .hk-companion,
+body[data-world="negaresh5"].negaresh-cert-open .hes-pill { display: none !important; }
+body[data-world="negaresh5"] .topbar { box-shadow: 0 2px 10px rgba(10, 40, 35, .05); }
+body[data-world="negaresh5"] .topbar-inner { max-width: 1180px; padding: 6px 14px; gap: 8px; flex-wrap: nowrap; flex-direction: row; align-items: center; }
+body[data-world="negaresh5"] .brand { flex: 0 1 auto; gap: 8px; }
+body[data-world="negaresh5"] .brand-badge { width: 34px; height: 34px; border-radius: 10px; font-size: 1rem; box-shadow: none; }
+body[data-world="negaresh5"] .brand-text { min-width: 0; }
+body[data-world="negaresh5"] .brand-text h1 { font-family: Vazirmatn, Tahoma, sans-serif; font-size: 1rem !important; font-weight: 800 !important; line-height: 1.35; white-space: nowrap; }
+body[data-world="negaresh5"] .brand-text small { max-width: 430px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .68rem; line-height: 1.35; }
+body[data-world="negaresh5"] .nz-name-field { flex: 0 0 auto; gap: 4px; font-size: .68rem; white-space: nowrap; }
+body[data-world="negaresh5"] .nz-name-field input { width: 104px; min-height: 30px; padding: 3px 7px; border-radius: 8px; font-size: 12px; }
+body[data-world="negaresh5"] .top-nav { flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-end; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+body[data-world="negaresh5"] .top-nav::-webkit-scrollbar { display: none; }
+body[data-world="negaresh5"] .top-nav > button,
+body[data-world="negaresh5"] .top-nav > .top-link { min-height: 30px; padding: 4px 8px; border-radius: 8px; font-size: .68rem; white-space: nowrap; box-shadow: none; }
+body[data-world="negaresh5"] .ol-tabs { top: 47px; gap: 4px; padding: 2px 2px 7px; }
+body[data-world="negaresh5"] .ol-tabs button { min-height: 32px; padding: 4px 10px; border-width: 1px; border-radius: 9px; font-size: .78rem; }
+body[data-world="negaresh5"] .ol-ctl { flex-wrap: nowrap; gap: 6px; margin: 8px 0 5px; }
+body[data-world="negaresh5"] .ol-ctl .ol-btn { min-height: 34px; padding: 6px 10px; border-radius: 9px; font-size: 13px; }
+body[data-world="negaresh5"] .ol-prog { flex: 1 1 140px; min-width: 80px; }
+body[data-world="negaresh5"] .ol-time { flex: none; font-size: 11px; white-space: nowrap; }
+body[data-world="negaresh5"] .ol-sw { gap: 5px; }
+body[data-world="negaresh5"] .ol-sw button { min-height: 32px; padding: 5px 9px; border-width: 1px; border-radius: 8px; font-size: 12px; }
+
+/* The narrator owns a reserved rail at the bottom of the 16:9 stage. */
+.stage .nz-hakim-dock { z-index: 8; display: flex; align-items: center; gap: 12px; direction: rtl; padding: 5px 10px 5px 14px; border: 1px solid #c7ded6; border-radius: 18px; background: linear-gradient(100deg, #f4faf7, #fff 58%, #f5f0fb); box-shadow: 0 5px 16px rgba(20, 70, 60, .10); overflow: hidden; }
+.stage .nz-hk-face { flex: none; width: 70px; height: 70px; overflow: hidden; border: 2px solid #e7c66d; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff8dc, #ffe9aa); transform-origin: 50% 80%; }
+.stage .nz-hk-face svg { display: block; width: 100%; height: 100%; }
+.stage .nz-hk-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+.stage .nz-hk-copy b { color: #175e55; font-size: 17px; font-weight: 900; line-height: 1.25; }
+.stage .nz-hk-line { display: block; overflow: hidden; color: #526d67; font-size: 14px; font-weight: 600; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+.stage .nz-hk-wave { display: flex; flex: none; align-items: center; gap: 4px; width: 74px; height: 38px; direction: ltr; }
+.stage .nz-hk-wave i { display: block; width: 7px; height: 34px; border-radius: 8px; background: linear-gradient(#27a892, #7c5bb5); transform-origin: 50% 50%; }
+.stage .nz-hakim-dock.think { border-color: #b7c9e8; background: linear-gradient(100deg, #f1f5fc, #fff); }
+.stage .nz-hakim-dock.think .nz-hk-wave i { background: linear-gradient(#8ba4c7, #607d9b); }
+.stage .nz-hakim-dock.bismala .nz-hk-copy b { color: #8a5a00; }
+.stage .nz-hakim-dock.bismala .nz-hk-wave i { background: linear-gradient(#d5a33c, #8a5a00); }
+
+/* Keep the opening identity card above the narrator rail. */
+.stage .ol-id .idtop { padding: 12px 28px; }
+.stage .ol-id .idtop .ids { font-size: 26px; }
+.stage .ol-id .idtop .idp { font-size: 18px; }
+.stage .ol-id .idttl { padding-top: 12px; }
+.stage .ol-id .idttl .s { font-size: 40px; }
+.stage .ol-id .idttl .l { margin-top: 5px; font-size: 24px; }
+.stage .ol-id .idgrid { gap: 10px 20px; padding: 12px 34px; }
+.stage .ol-id .iditem { padding: 9px 14px; }
+.stage .ol-id .iditem svg { width: 40px; height: 40px; }
+.stage .ol-id .iditem small { font-size: 15px; }
+.stage .ol-id .iditem b { font-size: 22px; }
+.stage .nz-film-art { border-width: 2px; border-radius: 22px; }
+.stage .nz-film-image { height: 300px; border-radius: 18px 18px 0 0; }
+.stage .nz-art-emoji { width: 54px; height: 54px; border-radius: 16px; font-size: 32px; }
+.stage .nz-art-caption { min-height: 154px; padding: 12px 16px; font-size: 18px; }
+.stage .nz-film-panel { padding: 15px 22px 12px; border-width: 2px; border-radius: 22px; }
+.stage .nz-film-title { font-size: 26px; }
+.stage .nz-film-question { font-size: 15px; line-height: 1.55; }
+.stage .nz-chunks { min-height: 170px; }
+.stage .nz-chunk { font-size: 24px; line-height: 1.75; }
+.stage .nz-film-sound { font-size: 12px; }
+
+@media (max-width: 760px) {
+  body[data-world="negaresh5"] .topbar-inner { flex-wrap: wrap; flex-direction: row; align-items: center; padding: 6px 8px; gap: 5px; }
+  body[data-world="negaresh5"] .brand { flex: 0 1 auto; min-width: 0; }
+  body[data-world="negaresh5"] .brand-text small { display: none; }
+  body[data-world="negaresh5"] .nz-name-field { flex: 1 1 110px; min-width: 0; justify-content: flex-start; }
+  body[data-world="negaresh5"] .top-nav { flex: 1 1 100%; width: 100%; justify-content: flex-start; flex-wrap: wrap; overflow-x: visible; margin-inline: 0; padding-inline: 0; padding-bottom: 0; mask-image: none; -webkit-mask-image: none; }
+  body[data-world="negaresh5"] .top-nav > * { flex: 0 0 auto; }
+  body[data-world="negaresh5"] .top-nav .ic { display: none; }
+  body[data-world="negaresh5"] .top-nav button .tx,
+  body[data-world="negaresh5"] .top-nav .top-lobby .tx { display: inline; }
+  body[data-world="negaresh5"] .ol-tabs { top: 0; }
+  body[data-world="negaresh5"] .ol-ctl { flex-wrap: wrap; }
+  body[data-world="negaresh5"] .ol-prog { flex-basis: 100%; order: 5; }
+}
+@media (max-width: 420px) {
+  body[data-world="negaresh5"] .brand-text h1 { font-size: .88rem !important; }
+  body[data-world="negaresh5"] .nz-name-field > span { display: none; }
+  body[data-world="negaresh5"] .nz-name-field input { width: 100px; }
+  .stage .nz-hk-wave { width: 54px; }
+  .stage .nz-hk-line { font-size: 12px; }
+}
+
+/* d02 sample-word choices are buttons so a learner can try a example directly. */
+.nz-sample-words button {
+  padding: 5px 11px;
+  border: 1px solid #d9c8e9;
+  border-radius: 999px;
+  background: #fff;
+  color: #65449b;
+  cursor: pointer;
+  font: 900 16px Vazirmatn, Tahoma, sans-serif;
+}
+.nz-sample-words button:hover,
+.nz-sample-words button:focus-visible { border-color: #7c5bb5; outline: 3px solid #e7d9f7; }
+
+/* d02 keeps the complete narration visible instead of inventing cue boundaries. */
+.stage .nz-chunks {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-left: 5px;
+}
+.stage .nz-chunk {
+  position: relative;
+  inset: auto;
+  display: block;
+  flex: none;
+  color: #203b3a;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+.stage .nz-chunk + .nz-chunk { margin-top: 8px; }
+.stage .nz-chunk-counter { direction: rtl; text-align: right; }
+.stage .nz-connector-sentence b { color: var(--b); font-size: 15px; }
+.nz-pair-card { min-height: 82px; line-height: 1.65; }
+@media (max-width: 650px) {
+  .stage .nz-chunk { font-size: 18px; }
+  .nz-pair-card { min-height: 74px; }
+}
+
+/* Answer reveal: the answer stage announces itself and each sentence gets a
+   coloured rail, so a child can see that the sample answer is now on screen. */
+.stage .nz-answer-banner { display: inline-block; align-self: flex-start; margin: 4px 0 8px; padding: 7px 18px; border-radius: 999px; background: linear-gradient(90deg, #f5b841, #ff8a5b); color: #fff; font-size: 17px; font-weight: 900; box-shadow: 0 8px 20px rgba(255, 138, 91, .35); opacity: 0; }
+.stage .nz-answer-live .nz-chunk { border-right: 6px solid #f5b841; padding-right: 12px; }
+
+/* On-screen text motion: each sentence drops and settles when it becomes the
+   current subtitle; the title and kicker slide in from the side. Transform-only
+   keyframes, so the per-frame opacity from the shared engine is untouched.
+   Reduced-motion users keep the static text. */
+@keyframes nzTextDrop { from { transform: translateY(-16px) scale(.97); } 60% { transform: translateY(3px) scale(1.01); } to { transform: none; } }
+@keyframes nzTitleIn { from { transform: translateX(28px); } to { transform: none; } }
+.stage .nz-chunk { animation: nzTextDrop .55s cubic-bezier(.2,.8,.3,1) both; }
+.stage .nz-film-title { animation: nzTitleIn .6s ease-out both; }
+.stage .nz-film-kicker { animation: nzTitleIn .45s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .stage .nz-chunk, .stage .nz-film-title, .stage .nz-film-kicker { animation: none; } }
+
+/* Cover polish (appearance only): framed card with soft colour fields, no layout change. */
+.ol-cover { background: radial-gradient(circle at 14% 18%, rgba(15,118,110,.16), transparent 46%), radial-gradient(circle at 86% 82%, rgba(124,91,181,.15), transparent 46%), linear-gradient(135deg, #f7fcfa, #eef4fb); }
+.ol-cover::before { content: ''; position: absolute; inset: 18px; border: 2px dashed rgba(15,118,110,.28); border-radius: 22px; pointer-events: none; }
+.ol-cover .cv-n { box-shadow: 0 6px 16px rgba(217,54,62,.22); }
+.ol-cover .cv-t { text-shadow: 0 2px 0 rgba(255,255,255,.75); }
+.ol-cover .cv-p { padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.7); box-shadow: 0 2px 8px rgba(30,60,120,.08); }
+
+/* >>> film-pro-layout (appearance only: cover, control bar, subtitle card; no structural change) */
+.ol-cover { text-align: center; }
+.ol-cover .cv-n { display: inline-block; font-weight: 900; letter-spacing: .2px; background: linear-gradient(135deg, #e11d48, #f97316); color: #fff; padding: 6px 16px; border-radius: 999px; }
+.ol-cover .cv-t { background: linear-gradient(90deg, #1e4a7a, #0f766e); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) { .ol-cover .cv-t { color: #1e4a7a; } }
+.ol-cover .cv-p { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.ol-ctl { background: #fff; border: 1px solid #e3ecf6; border-radius: 18px; padding: 10px 14px; box-shadow: 0 8px 22px rgba(30, 60, 120, .08); align-items: center; flex-wrap: wrap; gap: 10px; }
+.ol-ctl .ol-btn { min-height: 44px; }
+.ol-prog { height: 12px; border-radius: 999px; background: #e8f0f8; overflow: hidden; box-shadow: inset 0 1px 3px rgba(20, 60, 90, .1); }
+.ol-prog > i { background: linear-gradient(90deg, #f6c343, #3bb7a5, #5b8def); background-size: 200% 100%; animation: boardShimmer 3s linear infinite; }
+.ol-time { font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 800; color: #3d5a73; min-width: 96px; text-align: end; direction: ltr; }
+.ol-sub { background: var(--surface); color: var(--ink); border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow); line-height: 2; }
+@media (max-width: 560px) {
+  .ol-ctl { padding: 10px; }
+  .ol-time { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ol-prog > i { animation: none; } }

@@ -17,6 +17,9 @@ function load(seed) {
     runScripts: 'dangerously',
     pretendToBeVisual: true,
     beforeParse(w) {
+      // jsdom does not fetch external scripts; load the same browser module
+      // explicitly so the inline shelf progress code runs in this harness.
+      w.eval(read('games/negaresh5/progress.js'));
       for (const k in seed || {}) w.localStorage.setItem(k, typeof seed[k] === 'string' ? seed[k] : JSON.stringify(seed[k]));
       w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
       w.fetch = () => Promise.resolve({});
@@ -38,7 +41,7 @@ assert.ok(main, 'the school content has one semantic main landmark');
 assert.ok(doc.querySelector('.games-section[aria-labelledby="gamesHeading"]'));
 assert.ok(doc.querySelector('.film-shelf[aria-labelledby="filmShelfTitle"]'));
 const shelfShortcuts = [...doc.querySelectorAll('.school-shortcuts > .school-shortcut')];
-assert.deepEqual(shelfShortcuts.map((a) => a.getAttribute('href')), ['#gamesHeading', '#filmShelfTitle']);
+assert.deepEqual(shelfShortcuts.map((a) => a.getAttribute('href')), ['#gamesHeading', '#filmShelfTitle', '#stationShelfTitle']);
 assert.equal(doc.querySelector('#gamesHeading').tabIndex, -1);
 assert.equal(doc.querySelector('#filmShelfTitle').tabIndex, -1);
 assert.ok(shelfShortcuts.every((a) => a.querySelector('.school-shortcut-count[aria-hidden="true"]')));
@@ -53,7 +56,7 @@ assert.match(src, /\.games-section \.class-register\s*\{[^}]*color:var\(--ink\)/
 assert.match(src, /\.school-shortcut::before\s*\{[^}]*pointer-events:none/, 'shortcut decoration never blocks clicks');
 assert.match(src, /\.film-poster-meta span\s*\{[^}]*white-space:normal[^}]*overflow-wrap:anywhere/);
 assert.equal(doc.querySelector('#gamesHeading').textContent.includes('بازی‌ها و تمرین‌های تعاملی'), true);
-assert.equal(doc.querySelector('#filmShelfTitle').textContent, 'فیلم‌های آموزش درس');
+assert.equal(doc.querySelector('#filmShelfTitle').textContent, 'فیلم‌های کتاب فارسی پنجم');
 assert.ok(doc.querySelector('.film-shelf-copy p').textContent.includes('بازی یا تمرین تعاملی نیستند'));
 
 const gameCards = [...doc.querySelectorAll('#interactiveGames > a.game-card')];
@@ -112,7 +115,8 @@ for (const card of filmCards) {
 }
 assert.match(doc.querySelector('meta[name="description"]').getAttribute('content'), /بیست‌ویک کارت آموزشی/);
 assert.match(doc.querySelector('meta[name="description"]').getAttribute('content'), /چهار بازی تعاملی و هفده فیلم/);
-assert.match(doc.querySelector('.page-subtitle').textContent, /دو بخش جدا/);
+assert.match(doc.querySelector('.page-subtitle').textContent, /هفده فیلم تعاملی نگارش/);
+assert.match(doc.querySelector('.page-subtitle').textContent, /قفسه‌ای جدا/);
 assert.match(doc.querySelector('.page-subtitle').textContent, /بیست‌ویک کارت آموزشی/);
 assert.doesNotMatch(src, /۱۸ درس/);
 assert.equal(doc.querySelector('.vocab-card .lesson-stamp').textContent, '۱۷ درس فارسی');
@@ -237,9 +241,63 @@ w = load({
 [...w.document.querySelectorAll('.game-card .tp-txt')].forEach((t) => assert.match(t.textContent, /هنوز/));
 [...w.document.querySelectorAll('.film-card .film-progress-copy')].forEach((t) => assert.match(t.textContent, /هنوز/));
 
+// The interactive Negaresh shelf uses the same film-only percentage as
+// the player; games and the chapter quiz live in their own station.
+w = load({ 'hakim.negaresh5.film.v1': { lessons: { 1: {
+  seen: { s0: 1, intro: 1, 'a1-concept': 1, 'a1-answer': 1 },
+  games: { letters: 3, pairs: 3, connectors: 3 }, quiz: { best: 10, tot: 10 }
+} } } });
+const negareshCard = w.document.querySelector('#negareshFilmShelf .film-card');
+assert.equal(negareshCard.querySelector('.film-progress-copy').textContent, 'پیشرفت فیلم: ۱۲٪ · ۳ از ۲۶ بخش');
+assert.ok(!negareshCard.querySelector('.film-progress').classList.contains('is-done'));
+w = load({ 'hakim.negaresh5.v1': {
+  seen: { s0: 1, intro: 1 },
+  games: { letters: ['word'], pairs: [0, 1, 2, 3, 4, 5], connectorSelections: { 0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1 } },
+  quiz: { completed: true, score: 8 }
+} });
+assert.equal(w.document.querySelector('#negareshFilmShelf .film-card[data-game="negaresh5-d01"] .film-progress-copy').textContent, 'پیشرفت فیلم: ۴٪ · ۱ از ۲۶ بخش');
+// Lesson 2 has its own 29-section film total and never inherits lesson 1's
+// historical scroll-player record.
+w = load({ 'hakim.negaresh5.film.v1': { lessons: { 2: {
+  seen: { s0: 1, intro: 1 }, games: { letters: 3 }, quiz: { best: 5, tot: 10 }
+} } }, 'hakim.negaresh5.v1': { seen: { intro: 1 }, quiz: { completed: true, score: 10 } } });
+const negaresh2Card = w.document.querySelector('#negareshFilmShelf .film-card[data-game="negaresh5-d02"]');
+assert.equal(negaresh2Card.querySelector('.film-progress-copy').textContent, 'پیشرفت فیلم: ۳٪ · ۱ از ۳۸ بخش');
+assert.ok(!negaresh2Card.querySelector('.film-progress').classList.contains('is-done'));
+const negaresh3Card = w.document.querySelector('#negareshFilmShelf .film-card[data-game="negaresh5-d03"]');
+assert.equal(negaresh3Card.dataset.total, '22');
+assert.equal(negaresh3Card.dataset.lesson, '3');
+assert.ok(!negaresh3Card.querySelector('.film-progress').classList.contains('is-done'));
+const negaresh4Card = w.document.querySelector('#negareshFilmShelf .film-card[data-game="negaresh5-d04"]');
+assert.equal(negaresh4Card.dataset.total, '14');
+assert.equal(negaresh4Card.dataset.lesson, '4');
+assert.ok(!negaresh4Card.querySelector('.film-progress').classList.contains('is-done'));
+
+const negareshCards = [...w.document.querySelectorAll('#negareshLessonFilms > .film-card')];
+const stationCards = [...w.document.querySelectorAll('#stationFilms > .film-card')];
+assert.equal(stationCards.length, 6, 'six chapter stations live in their own shelf');
+assert.equal(stationCards.filter(c => c.closest('#negareshFilmShelf')).length, 0, 'stations are not inside the Negaresh films shelf');
+assert.deepEqual(negareshCards.map(c => c.getAttribute('href')), ['games/negaresh5-d01.html', 'games/negaresh5-d02.html', 'games/negaresh5-d03.html', 'games/negaresh5-d04.html', 'games/negaresh5-d05.html', 'games/negaresh5-d06.html', 'games/negaresh5-d07.html', 'games/negaresh5-d08.html', 'games/negaresh5-d09.html', 'games/negaresh5-d10.html', 'games/negaresh5-d11.html', 'games/negaresh5-d12.html', 'games/negaresh5-d13.html', 'games/negaresh5-d14.html', 'games/negaresh5-d15.html', 'games/negaresh5-d16.html', 'games/negaresh5-d17.html']);
+const chapterCard = stationCards.find(c => c.dataset.game === 'negaresh5-c01');
+assert.equal(chapterCard.dataset.chapterProgress, 'true');
+assert.equal(chapterCard.dataset.total, '49');
+w = load({ 'hakim.negaresh5.film.v1': { chapters: { c01: {
+  seen: { 'd01:intro': 1, 'd02:intro': 1 }, games: { 'd01-letters': 3 }, quiz: { best: 20, tot: 20 }
+} } } });
+const chapterProgressCard = w.document.querySelector('#stationShelf .film-card[data-game="negaresh5-c01"]');
+assert.equal(chapterProgressCard.querySelector('.film-progress-copy').textContent, 'پیشرفت فصل: ۳۷٪ · فیلم: ۲ از ۴۹ بخش');
+assert.ok(!chapterProgressCard.querySelector('.film-progress').classList.contains('is-done'));
+w = load({ 'hakim.negaresh5.film.v1': { lessons: {
+  1: { seen: { intro: 1 } }, 2: { seen: { intro: 1 } }
+} } });
+const chapterBeforeOpen = w.document.querySelector('#stationShelf .film-card[data-game="negaresh5-c01"]');
+assert.equal(chapterBeforeOpen.querySelector('.film-progress-copy').textContent, 'پیشرفت فصل: ۲٪ · فیلم: ۲ از ۴۹ بخش', 'the shelf previews lesson-film progress before the chapter is opened');
+
+
 // ---- 4) site wiring --------------------------------------------------------
 assert.ok(read('index.html').includes('<a href="farsi.html" class="bento-card'), 'lobby card');
 assert.ok(read('sitemap.xml').includes('<loc>https://hakimistan.ir/farsi.html</loc>'));
+assert.ok(read('sitemap.xml').includes('<loc>https://hakimistan.ir/games/negaresh5-d01.html</loc>'), 'Negaresh lesson 1 is in sitemap.xml');
 assert.ok(read('sitemap.xml').includes('<loc>https://hakimistan.ir/games/farsi-film-d13.html</loc>'), 'D13 is in sitemap.xml');
 assert.ok(read('sitemap.xml').includes('<loc>https://hakimistan.ir/games/farsi-film-d14.html</loc>'), 'D14 is in sitemap.xml');
 assert.ok(read('sitemap.xml').includes('<loc>https://hakimistan.ir/games/farsi-film-d15.html</loc>'), 'D15 is in sitemap.xml');
@@ -247,9 +305,14 @@ for (const id of ['d07', 'd16', 'd17']) assert.ok(read('sitemap.xml').includes(`
 assert.match(read('sw.js'), /'\.\/farsi\.html'/);
 assert.ok(read('README.md').includes('farsi.html'));
 assert.match(read('judges.html'), /بیست‌ویک کارت آموزشی/);
-assert.match(read('judges.html'), /هفده فیلم آموزش درسِ متصل به گذرنامه و تقویم/);
-assert.match(read('judges.html'), /۱۷ فیلم آموزش فارسی \(۱۲۱ مهر\)/);
-assert.match(read('README.md'), /۱۲۱ مورد/);
+assert.match(read('judges.html'), /هفده فیلم آموزش فارسی/);
+assert.match(read('judges.html'), /۱۷ فیلم آموزش فارسی، هفده فیلم تعاملی نگارش و یک ایستگاه پایان فصل نگارش \(۱۳۹ مهر\)/);
+assert.match(read('README.md'), /۱۳۹ مورد/);
+assert.ok(read('sw.js').includes("'./games/negaresh5-d01.html',"));
+assert.ok(read('sw.js').includes("'./games/negaresh5-d05.html',"));
+assert.ok(read('sw.js').includes("'./games/negaresh5-c01.html',"));
+assert.ok(read('sw.js').includes("'./games/negaresh5/ch1/activities.js',"));
+assert.ok(read('sw.js').includes("'./games/negaresh5/d01/a/a6-answer.mp3',"));
 assert.ok(read('sw.js').includes("'./games/farsi-film-d13.html',"));
 assert.ok(read('sw.js').includes("'./games/farsi-film-d14.html',"));
 assert.ok(read('sw.js').includes("'./games/farsi-film-d15.html',"));
@@ -260,4 +323,4 @@ for (const game of ['farsi5-hamava', 'negaresh5-dastan', 'shahr-ghesseha']) {
   assert.ok(read(`games/${game}.html`).includes('<a class="top-link" href="../farsi.html">← مدرسهٔ فارسی</a>'), game + ' links back to the school');
   assert.ok(read(`games/${game}.html`).includes('<a class="brand" href="../index.html" title="بازگشت به لابی حکیمستان">'), game + ' brand still returns to the lobby');
 }
-console.log('farsi-school: 4 interactive games + 17 separate lesson films, per-card progress, responsive/a11y structure, and site wiring OK');
+console.log('farsi-school: 4 interactive games + 17 separate lesson films + 17 Negaresh films, per-card progress, responsive/a11y structure, and site wiring OK');

@@ -1,0 +1,130 @@
+/* Negaresh film polish (shared by the Negaresh lesson-film pages).
+   Loaded after each dNN/film.css. CSS only: layout, scene logic and audio are untouched. */
+
+/* kicker becomes a soft pill */
+.stage .nz-film-kicker {
+  display: inline-block; align-self: flex-start; padding: 3px 12px; border-radius: 999px;
+  background: linear-gradient(90deg, #efe8fb, #e6f7f3); color: #6a4ba6 !important;
+  font-size: 15px !important; box-shadow: inset 0 0 0 1px #e0d5f5;
+}
+
+/* title with a gradient accent and a short underline */
+.stage .nz-film-title {
+  background: linear-gradient(90deg, #175e55 0%, #2b59c3 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  text-wrap: balance;
+}
+
+/* question sits in a soft card with an accent bar */
+.stage .nz-film-question {
+  position: relative; padding: 8px 14px 8px 12px; margin-top: 4px;
+  background: #f7fbfa; border-inline-start: 4px solid #0f766e; border-radius: 12px;
+  color: #3e5b58 !important; font-size: 17px !important;
+}
+
+/* answer badge keeps its warm tone but gets depth */
+.stage .nz-stage-badge { box-shadow: 0 3px 10px rgba(217, 154, 34, .18); }
+
+/* art frame: soft inner glow and caption band */
+.stage .nz-film-art { position: absolute; }
+.stage .nz-film-art::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -60px 60px -40px rgba(15, 118, 110, .12);
+}
+.stage .nz-art-caption {
+  background: linear-gradient(180deg, rgba(255,255,255,0), #ffffff 40%);
+  letter-spacing: .1px;
+}
+
+/* gentle moving sparkle in the background corner */
+.stage .nz-film-bg::after { animation: nzPolishTwinkle 4.5s ease-in-out infinite; }
+@keyframes nzPolishTwinkle { 0%,100% { opacity: .45; } 50% { opacity: .9; } }
+
+/* entrance of the panel body */
+.stage .nz-film-panel > * { animation: nzPolishIn .5s ease-out both; }
+.stage .nz-film-panel > :nth-child(2) { animation-delay: .06s; }
+.stage .nz-film-panel > :nth-child(3) { animation-delay: .12s; }
+@keyframes nzPolishIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage .nz-film-bg::after, .stage .nz-film-panel > * { animation: none !important; }
+}
+
+/* ───── دکمه‌های بالا و پایین صفحهٔ فیلم نگارش: اندازه و فاصلهٔ یکنواخت، گروه‌بندی تمیز ───── */
+.ol-ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.ol-ctl .ol-btn { min-height: 46px; min-width: 52px; border-radius: 999px; font-weight: 800; }
+.ol-ctl .ol-prog { flex: 1 1 200px; min-width: 140px; }
+.ol-sw { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.ol-sw > button {
+  min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line2, #dcc8a2);
+  background: var(--surface); color: var(--ink); font-family: inherit; font-weight: 700; font-size: 14px; line-height: 1.2; cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.ol-sw > button:hover { transform: translateY(-1px); border-color: var(--b); }
+.ol-sw > button[aria-pressed="true"] { background: var(--gl, #e6f2dc); border-color: var(--g, #2f7d3a); color: var(--ink); }
+.site-footer {
+  display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 28px;
+  padding: 20px 16px 8px; border-top: 1px solid var(--line, #e4d4b4); text-align: center; color: var(--mut); font-size: 14px; line-height: 1.8;
+}
+.site-footer > a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 24px; border-radius: 999px;
+  background: var(--b, #2b59c3); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 6px 16px rgba(20, 70, 60, .18);
+}
+.site-footer > a:hover { filter: brightness(1.06); }
+.site-footer > a:focus-visible { outline: 3px solid #d9a441; outline-offset: 3px; }
+
+/* ===== Usability and motion (Negaresh films) =====
+   Only feedback, focus and transitions. Positions and button rows are not changed. */
+
+/* clear keyboard focus on every control */
+.ol-btn:focus-visible, .ol-tabs button:focus-visible, .ol-sc:focus-visible, #olBar:focus-visible, .ol-wait button:focus-visible {
+  outline: 3px solid #2b59c3; outline-offset: 3px;
+}
+
+/* buttons respond to hover and press */
+.ol-btn { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, filter .18s ease; }
+.ol-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(30, 60, 120, .18); filter: brightness(1.04); }
+.ol-btn:active:not(:disabled) { transform: translateY(1px) scale(.98); }
+
+/* tabs: smooth underline on the active tab */
+.ol-tabs button { transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+.ol-tabs button:hover { transform: translateY(-1px); }
+
+/* the active pane fades in instead of popping */
+.ol-pane.on { animation: nzPaneIn .42s ease both; }
+@keyframes nzPaneIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* subtitle text fades in when it changes */
+.ol-sub { transition: background-color .3s ease; }
+.ol-sub > * { animation: nzSubIn .35s ease both; }
+@keyframes nzSubIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* progress bar: smooth fill */
+#olBar i { transition: width .35s linear; }
+
+/* scene chips: lift on hover */
+.ol-sc { transition: transform .18s ease, box-shadow .18s ease; }
+.ol-sc:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(30, 60, 120, .16); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ol-pane.on, .ol-sub > *, .ol-btn, .ol-tabs button, .ol-sc, #olBar i { animation: none !important; transition: none !important; }
+  .ol-btn:hover:not(:disabled), .ol-sc:hover, .ol-tabs button:hover { transform: none; }
+}
+
+/* صحنه‌ها روی دسکتاپ و تبلت در چند ردیف دیده شوند؛ روی موبایل همان نوار افقی قابل اسکرول می‌ماند */
+@media (min-width: 701px) {
+  .ol-scenes { flex-wrap: wrap; overflow: visible; justify-content: center; gap: 8px; padding: 3px 2px 9px; }
+  .ol-scenes > * { flex: 0 1 auto; }
+}
+
+/* ───── ردیف پایین فیلم: پیوند بازگشت ساده و آرام (به‌جای دکمهٔ زرد درشت) ───── */
+.ol-banner { align-items: center; gap: 10px 14px; }
+.ol-banner > a.ol-btn.yel {
+  background: transparent; color: #0f5f57; border: 1.5px solid #0f766e; box-shadow: none;
+  font-weight: 800; padding: 8px 16px; border-radius: 999px; text-decoration: none;
+}
+.ol-banner > a.ol-btn.yel:hover { background: #e8f6f3; transform: none; }
+.ol-banner > a.ol-btn.yel:focus-visible { outline: 3px solid var(--y); outline-offset: 3px; }
+html[data-theme="night"] .ol-banner > a.ol-btn.yel { color: #9ee6dc; border-color: #2dd4bf; }
+html[data-theme="night"] .ol-banner > a.ol-btn.yel:hover { background: #17343a; }
+@media (prefers-reduced-motion: reduce) { .ol-banner > a.ol-btn.yel:hover { transform: none; } }

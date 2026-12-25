@@ -1,0 +1,487 @@
+/* پولیش تم‌های دائمی: کاشی (پیش‌فرض)، اقیانوس، آفتابی.
+   فقط رنگ‌ها و سایه‌های بخش قهرمان و دکمه‌های اصلی؛ چیدمان دست‌نخورده است. */
+
+/* کاشی (پیش‌فرض) */
+body:not([data-theme]) .hero-grid,
+body[data-theme="kashi"] .hero-grid{
+  box-shadow:0 30px 70px -48px rgba(0,96,96,.45), inset 0 1px 0 rgba(255,255,255,.9);
+}
+body:not([data-theme]) .btn-primary,
+body[data-theme="kashi"] .btn-primary{
+  background:linear-gradient(135deg,#0f9b93 0%,#0b7d78 100%);
+  box-shadow:0 14px 28px -14px rgba(0,128,128,.7), inset 0 1px 0 rgba(255,255,255,.25);
+}
+body:not([data-theme]) .hero h1,
+body[data-theme="kashi"] .hero h1{
+  background:linear-gradient(180deg,#0b5d59 10%,#0f8a84 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* اقیانوس */
+body[data-theme="ocean"] .hero-grid{
+  background:linear-gradient(160deg,rgba(15,30,60,.82),rgba(6,12,30,.9));
+  box-shadow:0 30px 80px -40px rgba(56,189,248,.35), inset 0 1px 0 rgba(125,211,252,.32), inset 0 -26px 44px -36px rgba(2,11,26,.9);
+}
+body[data-theme="ocean"] .btn-primary{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.07) 44%, rgba(255,255,255,0) 62%),
+    linear-gradient(135deg,#38bdf8 0%,#6366f1 100%);
+  color:#fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -10px 16px -10px rgba(2,11,26,.60),
+    0 3px 0 rgba(2,11,26,.45),
+    0 16px 34px -14px rgba(56,189,248,.75);
+}
+body[data-theme="ocean"] .btn-primary:active{
+  transform:translateY(1px);
+  box-shadow:
+    inset 0 2px 6px rgba(2,11,26,.50),
+    inset 0 1px 0 rgba(255,255,255,.30),
+    0 8px 18px -12px rgba(56,189,248,.70);
+}
+body[data-theme="ocean"] .hero h1{
+  background:linear-gradient(180deg,#e0f2fe 0%,#7dd3fc 60%,#a5b4fc 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* آفتابی */
+body[data-theme="sunny"] .hero-grid{
+  background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(226,236,252,.8));
+  box-shadow:0 30px 70px -44px rgba(79,70,229,.35), inset 0 1px 0 rgba(255,255,255,.95);
+}
+body[data-theme="sunny"] .btn-primary{
+  background:linear-gradient(135deg,#14b8a6 0%,#6366f1 100%);
+  color:#fff;
+  box-shadow:0 14px 30px -14px rgba(99,102,241,.6), inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+/* کاشی: کادر ریز و ظریف دور کارت‌های بازی */
+body:not([data-theme]) .bento-card,
+body[data-theme="kashi"] .bento-card{
+  border:1px solid rgba(0,128,128,.22);
+  box-shadow:0 18px 40px -30px rgba(0,96,96,.35), inset 0 0 0 1px rgba(255,255,255,.7);
+}
+body:not([data-theme]) .bento-card:hover,
+body[data-theme="kashi"] .bento-card:hover{
+  border-color:rgba(0,128,128,.42);
+}
+
+/* کاشی: گرمتر و درخشان‌تر — زمینهٔ کرم، لعاب فیروزه‌ای و طلایی روی کارت‌ها */
+body:not([data-theme]) .hero-grid::after,
+body[data-theme="kashi"] .hero-grid::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(600px 300px at 88% -10%,rgba(212,175,55,.16),transparent 60%),
+    radial-gradient(520px 320px at -6% 110%,rgba(0,128,128,.14),transparent 60%);
+}
+body:not([data-theme]) .hero-grid,
+body[data-theme="kashi"] .hero-grid{
+  background:linear-gradient(165deg,#fffdf7 0%,#f2faf7 55%,#fbf6e9 100%);
+  border:1px solid rgba(212,175,55,.35);
+}
+body:not([data-theme]) .bento-card,
+body[data-theme="kashi"] .bento-card{
+  background:linear-gradient(160deg,#fffefb 0%,#f5fbf9 100%);
+}
+body:not([data-theme]) .bento-card:hover,
+body[data-theme="kashi"] .bento-card:hover{
+  box-shadow:0 26px 52px -30px rgba(0,110,110,.45), 0 0 0 1px rgba(212,175,55,.35), inset 0 1px 0 #fff;
+  transform:translateY(-3px);
+}
+body:not([data-theme]) .hero h1,
+body[data-theme="kashi"] .hero h1{
+  background:linear-gradient(180deg,#07524f 0%,#0d8f87 55%,#b8862b 110%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body:not([data-theme]) .card-tags span,
+body[data-theme="kashi"] .card-tags span{
+  background:rgba(0,128,128,.07);color:#0b5e5a;border-color:rgba(0,128,128,.16);
+}
+
+/* کاشی: الگوی کاشی ستاره‌ای در کادر اصلی و نوار کاشی روی کارت‌ها */
+body:not([data-theme]) .hero-grid,
+body[data-theme="kashi"] .hero-grid{
+  background-color:#f7fbf6;
+  background-image:
+    linear-gradient(165deg,rgba(255,253,247,.94) 0%,rgba(236,249,245,.9) 60%,rgba(251,244,226,.94) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23b8862b' stroke-width='1' opacity='.55'><path d='M60 6l14 22 26-8-8 26 22 14-22 14 8 26-26-8-14 22-14-22-26 8 8-26-22-14 22-14-8-26 26 8z'/><circle cx='60' cy='60' r='9'/></g><g fill='%230b8a84' opacity='.12'><circle cx='0' cy='0' r='4'/><circle cx='120' cy='0' r='4'/><circle cx='0' cy='120' r='4'/><circle cx='120' cy='120' r='4'/></g></svg>");
+  background-size:auto,120px 120px;
+  border:1px solid rgba(184,134,43,.45);
+}
+body:not([data-theme]) .bento-card::before,
+body[data-theme="kashi"] .bento-card::before{
+  content:"";position:absolute;top:0;inset-inline:0;height:4px;
+  background:linear-gradient(90deg,#0b8a84,#d4af37 50%,#0b8a84);opacity:.85;
+}
+body:not([data-theme]) .bento-card,
+body[data-theme="kashi"] .bento-card{
+  background-color:#fffefb;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><path d='M30 3l7 13 13-7-7 13 13 7-13 7 7 13-13-7-7 13-7-13-13 7 7-13-13-7 13-7-7-13 13 7z' fill='none' stroke='%23b8862b' stroke-width='.6' opacity='.12'/></svg>");
+}
+
+/* کاشی: پس‌زمینهٔ کاشی‌کاری تصویری در کادر اصلی (کم‌رنگ، زیر متن) */
+body:not([data-theme]) .hero-grid,
+body[data-theme="kashi"] .hero-grid{
+  background-color:#f7fbf6;
+  background-image:
+    linear-gradient(165deg,rgba(255,253,247,.9) 0%,rgba(236,249,245,.86) 60%,rgba(251,244,226,.9) 100%),
+    url("../assets/img/kashi-hero-bg.jpg");
+  background-size:auto,cover;
+  background-position:center,center;
+}
+
+/* کاشی: (۱) گوشه‌های ستارهٔ طلایی روی کادر اصلی */
+body:not([data-theme]) .hero-grid,
+body[data-theme="kashi"] .hero-grid{ overflow:visible; }
+
+/* (۲) نوار کاشی زیر عنوان بخش‌ها */
+body:not([data-theme]) .section-head,
+body[data-theme="kashi"] .section-head{
+  border-block-end:none;position:relative;padding-block-end:18px;
+}
+body:not([data-theme]) .section-head::after,
+body[data-theme="kashi"] .section-head::after{
+  content:"";position:absolute;inset-inline:0;bottom:0;height:12px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='12' viewBox='0 0 48 12'><path d='M0 6h18M30 6h18' stroke='%230b8a84' stroke-width='1' opacity='.45'/><path d='M24 1l5 5-5 5-5-5z' fill='none' stroke='%23b8862b' stroke-width='1.2'/><circle cx='24' cy='6' r='1.6' fill='%23b8862b'/></svg>") center/48px 12px repeat-x;
+}
+
+/* (۳) آیکن کارت‌ها با حلقهٔ طلایی و درخشش */
+body:not([data-theme]) .card-icon,
+body[data-theme="kashi"] .card-icon{
+  border:1px solid rgba(212,175,55,.6);
+  box-shadow:0 0 0 4px rgba(212,175,55,.12), 0 10px 22px -12px rgba(0,128,128,.6);
+}
+
+/* (۴) الگوی کم‌رنگ کاشی در پس‌زمینهٔ بخش‌ها */
+body:not([data-theme]) main,
+body[data-theme="kashi"] main{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='none' stroke='%23b8862b' stroke-width='.7' opacity='.12'><path d='M80 10l18 30 34-10-10 34 30 18-30 18 10 34-34-10-18 30-18-30-34 10 10-34-30-18 30-18-10-34 34 10z'/></g></svg>");
+}
+
+/* کاشی: گوشه‌های ستارهٔ طلایی کادر اصلی (فقط پس‌زمینهٔ تصویری، بدون درخواست اضافه) */
+body:not([data-theme]) .hero-grid,
+body[data-theme="kashi"] .hero-grid{
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><path d='M2 2h22M2 2v22' fill='none' stroke='%23d4af37' stroke-width='1.6'/><path d='M10 10l6-6 6 6-6 6z' fill='%23d4af37' opacity='.85'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><path d='M54 2H32M54 2v22' fill='none' stroke='%23d4af37' stroke-width='1.6'/><path d='M46 10l-6-6-6 6 6 6z' fill='%23d4af37' opacity='.85'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><path d='M2 54H24M2 54V32' fill='none' stroke='%23d4af37' stroke-width='1.6'/><path d='M10 46l6 6 6-6-6-6z' fill='%23d4af37' opacity='.85'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><path d='M54 54H32M54 54V32' fill='none' stroke='%23d4af37' stroke-width='1.6'/><path d='M46 46l-6 6-6-6 6-6z' fill='%23d4af37' opacity='.85'/></svg>"),
+    linear-gradient(165deg,rgba(255,253,247,.9) 0%,rgba(236,249,245,.86) 60%,rgba(251,244,226,.9) 100%),
+    url("../assets/img/kashi-hero-bg.jpg");
+  background-size:56px 56px,56px 56px,56px 56px,56px 56px,auto,cover;
+  background-position:top 10px left 10px,top 10px right 10px,bottom 10px left 10px,bottom 10px right 10px,center,center;
+  background-repeat:no-repeat;
+}
+
+/* ───── نوروز: ماهی‌ها، پرش‌ها، پاشش و موج سطح آب ─────
+   ماهی نارنجی (fish-a) با سرِ رو به راست (scaleX(-1)) از چپ وارد می‌شود، روی خط آب شنا می‌کند،
+   سه بار می‌پرد (دو پرش کوچک و یک پرش بلند) و در پایان با حلقهٔ پاشش و قطره‌ها داخل آب فرو می‌رود؛
+   سپس زیر آب به راست ادامه می‌دهد و محو می‌شود. ماهی دوم (fish-b) زیر سطح آب در جهت مخالف شنا می‌کند.
+   سطح آب با دو لایهٔ موج متحرکِ متضاد نشان داده می‌شود. فقط در حالت حرکت مجاز (motion-safe).
+   همهٔ موقعیت‌ها با متغیرهای --nl/--dxp/--lift/--rl می‌سنجند که اسکریپت index.html
+   بر اساس اندازهٔ واقعی صفحه و موانع (پنل حکیم، دکمه‌ها) روی <html> ست می‌کند. */
+body[data-theme="nowruz"] .sd-fish-b{ transform:none; }
+/* توجه: عناصر تزئینی که کل زمانشان بیرون از دید است، توسط js/hakim-a11y.js مکث می‌شوند و دیگر برنمی‌گردند؛
+   پس جعبهٔ هر ماهی باید همیشه (در حاشیهٔ ۱۲۰px دید) داخل صفحه بماند.
+
+   هندسه با چهار متغیر CSS تنظیم می‌شود که اسکریپت داخل index.html با اندازه‌گیری
+   پنل حکیم/دکمه‌ها/ارتفاع صفحه روی <html> می‌گذارد (پیش‌فرض: طراحیِ تأییدشدهٔ 1280×800):
+     --nl   خط آب از کف صفحه (px)      --dxp  عمق شیرجه + 80 (بدون واحد)
+     --lift ارتفاع پرش‌ها (px)         --rl   نسبت چرخش = lift/55 */
+:root{ --nl:81vh; --dxp:725; --lift:55; --rl:1; --dd:28; --bob:1; }
+body[data-theme="nowruz"] .sd-fish-a{ bottom:calc(100% - var(--nl)); left:0; }
+body[data-theme="nowruz"] .sd-fish-b{ bottom:calc(100% - var(--nl) - 64px); right:14%; }
+body[data-theme="nowruz"] .sd-water{
+  display:block; position:absolute; left:0; right:0; bottom:0;
+  height:calc(100% - var(--nl));
+  background:linear-gradient(180deg,rgba(150,235,205,.10),rgba(47,158,106,.20));
+  border-top:1px solid rgba(255,255,255,.35);
+}
+body[data-theme="nowruz"] .sd-water::before,
+body[data-theme="nowruz"] .sd-water::after{
+  content:""; position:absolute; left:0; right:0; pointer-events:none;
+  background-repeat:repeat-x; background-position:0 0;
+}
+body[data-theme="nowruz"] .sd-water::before{
+  top:-12px; height:15px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='15' viewBox='0 0 120 15'><path d='M0 8 Q15 1 30 8 T60 8 T90 8 T120 8 V15 H0Z' fill='%23d9fff2' fill-opacity='.6'/></svg>");
+  background-size:120px 15px;
+}
+body[data-theme="nowruz"] .sd-water::after{
+  top:-22px; height:17px; opacity:.75;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='17' viewBox='0 0 160 17'><path d='M0 9 Q20 2 40 9 T80 9 T120 9 T160 9 V17 H0Z' fill='%23bff3e3' fill-opacity='.5'/></svg>");
+  background-size:160px 17px;
+}
+body[data-theme="nowruz"] .sd-splash,
+body[data-theme="nowruz"] .sd-drop{ display:none; }
+
+@media (prefers-reduced-motion:no-preference){
+  body[data-theme="nowruz"] .sd-fish-a{ animation:hk-leap 14s linear infinite; }
+  body[data-theme="nowruz"] .sd-fish-b{ animation:hk-fish-back 16s ease-in-out infinite; }
+  body[data-theme="nowruz"] .sd-water::before{ animation:hk-wave 3.4s linear infinite; }
+  body[data-theme="nowruz"] .sd-water::after{ animation:hk-wave-rev 5.6s linear infinite; }
+  body[data-theme="nowruz"] .sd-splash{
+    display:block; position:absolute; left:0; bottom:calc(100% - var(--nl) - 17px);
+    width:110px; opacity:0; transform-origin:50% 50%;
+    animation:hk-splash 14s linear infinite;
+  }
+  body[data-theme="nowruz"] .sd-drop{
+    display:block; position:absolute; width:8px; height:10px;
+    left:calc(var(--dxp) * 1px - 48px); bottom:calc(100% - var(--nl));
+    border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:linear-gradient(180deg,#f0fff9,#7fd6bd);
+    opacity:0; box-shadow:0 1px 2px rgba(0,60,40,.25);
+    animation:hk-drop 14s linear infinite;
+  }
+  body[data-theme="nowruz"] .sd-drop.d1{ --dx:-55px; --dy:-48px; animation-delay:0s; }
+  body[data-theme="nowruz"] .sd-drop.d2{ --dx:-45px; --dy:-55px; animation-delay:.05s; }
+  body[data-theme="nowruz"] .sd-drop.d3{ --dx:-20px; --dy:-60px; animation-delay:.1s; }
+  body[data-theme="nowruz"] .sd-drop.d4{ --dx:15px;  --dy:-54px; animation-delay:.07s; }
+  body[data-theme="nowruz"] .sd-drop.d5{ --dx:40px;  --dy:-40px; animation-delay:.03s; }
+  /* تکان باله‌ها و دُم: شنا را زنده نگه می‌دارد */
+  body[data-theme="nowruz"] .sd-fish-a .f-body{
+    transform-box:fill-box; transform-origin:88% 50%;
+    animation:hk-finwag .9s ease-in-out infinite alternate;
+  }
+  body[data-theme="nowruz"] .sd-fish-a .f-tail{
+    transform-box:fill-box; transform-origin:0% 50%;
+    animation:hk-tailflap .42s ease-in-out infinite alternate;
+  }
+}
+
+/* اسکریپت داخل index.html سه حالت دارد: nz-off (جایی برای ماهی نیست — فقط آب)،
+   nz-swim (شکاف تنگ بین دکمه‌ها و پنل — بدون پاشش) و nz-noB (ماهی دوم جا ندارد).
+   پیش‌فرض بدون جاوااسکریپت: آب با ارتفاع نسبی ۸۱vh. */
+html.nz-off body[data-theme="nowruz"] .sd-fish-a,
+html.nz-off body[data-theme="nowruz"] .sd-fish-b,
+html.nz-off body[data-theme="nowruz"] .sd-splash,
+html.nz-off body[data-theme="nowruz"] .sd-drop,
+html.nz-noB body[data-theme="nowruz"] .sd-fish-b,
+html.nz-swim body[data-theme="nowruz"] .sd-splash,
+html.nz-swim body[data-theme="nowruz"] .sd-drop{ display:none; }
+
+/* مسیر ماهی نارنجی: ورود از چپ → شنا با تاب‌خوردگی ملایم → پرش کوچک (۱۱–۱۸٪) →
+   شنا → پرش میانی (۲۶–۳۳٪) → پرش بلند (۳۴–۴۸٪) → فرود با پاشش → شیرجه و سُر زیر آب → محو. */
+@keyframes hk-leap{
+  0%{transform:translateX(0px) translateY(0px) rotate(calc(var(--rl) * -1.7 * 1deg)) scaleX(-1);opacity:0}
+  1%{transform:translateX(calc((var(--dxp) - 80) * 0.0208 * 1px)) translateY(calc(var(--bob) * -0.3 * 1px)) rotate(calc(var(--rl) * -1.2 * 1deg)) scaleX(-1);opacity:0.25}
+  2%{transform:translateX(calc((var(--dxp) - 80) * 0.0417 * 1px)) translateY(calc(var(--bob) * -1.5 * 1px)) rotate(calc(var(--rl) * 1.5 * 1deg)) scaleX(-1);opacity:0.5}
+  3%{transform:translateX(calc((var(--dxp) - 80) * 0.0625 * 1px)) translateY(calc(var(--bob) * -2.0 * 1px)) rotate(calc(var(--rl) * 3.9 * 1deg)) scaleX(-1);opacity:0.75}
+  4%{transform:translateX(calc((var(--dxp) - 80) * 0.0833 * 1px)) translateY(0px) rotate(calc(var(--rl) * 4.2 * 1deg)) scaleX(-1);opacity:1}
+  5%{transform:translateX(calc((var(--dxp) - 80) * 0.1042 * 1px)) translateY(calc(var(--bob) * 3.5 * 1px)) rotate(calc(var(--rl) * 2.8 * 1deg)) scaleX(-1);opacity:1}
+  6%{transform:translateX(calc((var(--dxp) - 80) * 0.1250 * 1px)) translateY(calc(var(--bob) * 4.9 * 1px)) rotate(calc(var(--rl) * 0.4 * 1deg)) scaleX(-1);opacity:1}
+  7%{transform:translateX(calc((var(--dxp) - 80) * 0.1458 * 1px)) translateY(calc(var(--bob) * 2.9 * 1px)) rotate(calc(var(--rl) * -2.2 * 1deg)) scaleX(-1);opacity:1}
+  8%{transform:translateX(calc((var(--dxp) - 80) * 0.1667 * 1px)) translateY(0px) rotate(calc(var(--rl) * -4 * 1deg)) scaleX(-1);opacity:1}
+  9%{transform:translateX(calc((var(--dxp) - 80) * 0.1875 * 1px)) translateY(calc(var(--bob) * -1.0 * 1px)) rotate(calc(var(--rl) * -11.9 * 1deg)) scaleX(-1);opacity:1}
+  10%{transform:translateX(calc((var(--dxp) - 80) * 0.2083 * 1px)) translateY(calc(var(--bob) * -0.4 * 1px)) rotate(calc(var(--rl) * -20.3 * 1deg)) scaleX(-1);opacity:1}
+  11%{transform:translateX(calc((var(--dxp) - 80) * 0.2292 * 1px)) translateY(0px) rotate(calc(var(--rl) * -26.3 * 1deg)) scaleX(-1);opacity:1}
+  12%{transform:translateX(calc((var(--dxp) - 80) * 0.2500 * 1px)) translateY(calc(var(--lift) * -0.4007 * 1px)) rotate(calc(var(--rl) * -29.4 * 1deg)) scaleX(-1);opacity:1}
+  13%{transform:translateX(calc((var(--dxp) - 80) * 0.2708 * 1px)) translateY(calc(var(--lift) * -0.6679 * 1px)) rotate(calc(var(--rl) * -26.9 * 1deg)) scaleX(-1);opacity:1}
+  14%{transform:translateX(calc((var(--dxp) - 80) * 0.2917 * 1px)) translateY(calc(var(--lift) * -0.8015 * 1px)) rotate(calc(var(--rl) * -10.8 * 1deg)) scaleX(-1);opacity:1}
+  15%{transform:translateX(calc((var(--dxp) - 80) * 0.3125 * 1px)) translateY(calc(var(--lift) * -0.8015 * 1px)) rotate(calc(var(--rl) * 10.8 * 1deg)) scaleX(-1);opacity:1}
+  16%{transform:translateX(calc((var(--dxp) - 80) * 0.3333 * 1px)) translateY(calc(var(--lift) * -0.6679 * 1px)) rotate(calc(var(--rl) * 26.9 * 1deg)) scaleX(-1);opacity:1}
+  17%{transform:translateX(calc((var(--dxp) - 80) * 0.3542 * 1px)) translateY(calc(var(--lift) * -0.4007 * 1px)) rotate(calc(var(--rl) * 28.8 * 1deg)) scaleX(-1);opacity:1}
+  18%{transform:translateX(calc((var(--dxp) - 80) * 0.3750 * 1px)) translateY(0px) rotate(calc(var(--rl) * 24.3 * 1deg)) scaleX(-1);opacity:1}
+  19%{transform:translateX(calc((var(--dxp) - 80) * 0.3958 * 1px)) translateY(calc(var(--bob) * -0.5 * 1px)) rotate(calc(var(--rl) * 17.6 * 1deg)) scaleX(-1);opacity:1}
+  20%{transform:translateX(calc((var(--dxp) - 80) * 0.4167 * 1px)) translateY(calc(var(--bob) * -2.5 * 1px)) rotate(calc(var(--rl) * 9.9 * 1deg)) scaleX(-1);opacity:1}
+  21%{transform:translateX(calc((var(--dxp) - 80) * 0.4375 * 1px)) translateY(calc(var(--bob) * -3.0 * 1px)) rotate(calc(var(--rl) * 2.7 * 1deg)) scaleX(-1);opacity:1}
+  22%{transform:translateX(calc((var(--dxp) - 80) * 0.4583 * 1px)) translateY(0px) rotate(calc(var(--rl) * 2.4 * 1deg)) scaleX(-1);opacity:1}
+  23%{transform:translateX(calc((var(--dxp) - 80) * 0.4792 * 1px)) translateY(calc(var(--bob) * 3.0 * 1px)) rotate(calc(var(--rl) * 2.7 * 1deg)) scaleX(-1);opacity:1}
+  24%{transform:translateX(calc((var(--dxp) - 80) * 0.5000 * 1px)) translateY(calc(var(--bob) * 2.5 * 1px)) rotate(calc(var(--rl) * -7.4 * 1deg)) scaleX(-1);opacity:1}
+  25%{transform:translateX(calc((var(--dxp) - 80) * 0.5208 * 1px)) translateY(calc(var(--bob) * 0.5 * 1px)) rotate(calc(var(--rl) * -21.8 * 1deg)) scaleX(-1);opacity:1}
+  26%{transform:translateX(calc((var(--dxp) - 80) * 0.5417 * 1px)) translateY(0px) rotate(calc(var(--rl) * -31.4 * 1deg)) scaleX(-1);opacity:1}
+  27%{transform:translateX(calc((var(--dxp) - 80) * 0.5625 * 1px)) translateY(calc(var(--lift) * -0.4453 * 1px)) rotate(calc(var(--rl) * -33.3 * 1deg)) scaleX(-1);opacity:1}
+  28%{transform:translateX(calc((var(--dxp) - 80) * 0.5833 * 1px)) translateY(calc(var(--lift) * -0.7421 * 1px)) rotate(calc(var(--rl) * -28.8 * 1deg)) scaleX(-1);opacity:1}
+  29%{transform:translateX(calc((var(--dxp) - 80) * 0.6042 * 1px)) translateY(calc(var(--lift) * -0.8905 * 1px)) rotate(calc(var(--rl) * -11.3 * 1deg)) scaleX(-1);opacity:1}
+  30%{transform:translateX(calc((var(--dxp) - 80) * 0.6250 * 1px)) translateY(calc(var(--lift) * -0.8905 * 1px)) rotate(calc(var(--rl) * 11.3 * 1deg)) scaleX(-1);opacity:1}
+  31%{transform:translateX(calc((var(--dxp) - 80) * 0.6458 * 1px)) translateY(calc(var(--lift) * -0.7421 * 1px)) rotate(calc(var(--rl) * 28.7 * 1deg)) scaleX(-1);opacity:1}
+  32%{transform:translateX(calc((var(--dxp) - 80) * 0.6667 * 1px)) translateY(calc(var(--lift) * -0.4453 * 1px)) rotate(calc(var(--rl) * 26.2 * 1deg)) scaleX(-1);opacity:1}
+  33%{transform:translateX(calc((var(--dxp) - 80) * 0.6875 * 1px)) translateY(0px) rotate(calc(var(--rl) * 13.8 * 1deg)) scaleX(-1);opacity:1}
+  34%{transform:translateX(calc((var(--dxp) - 80) * 0.7083 * 1px)) translateY(0px) rotate(calc(var(--rl) * -2.6 * 1deg)) scaleX(-1);opacity:1}
+  35%{transform:translateX(calc((var(--dxp) - 80) * 0.7292 * 1px)) translateY(calc(var(--lift) * -0.2653 * 1px)) rotate(calc(var(--rl) * -20.7 * 1deg)) scaleX(-1);opacity:1}
+  36%{transform:translateX(calc((var(--dxp) - 80) * 0.7500 * 1px)) translateY(calc(var(--lift) * -0.4898 * 1px)) rotate(calc(var(--rl) * -34.9 * 1deg)) scaleX(-1);opacity:1}
+  37%{transform:translateX(calc((var(--dxp) - 80) * 0.7708 * 1px)) translateY(calc(var(--lift) * -0.6735 * 1px)) rotate(calc(var(--rl) * -32.8 * 1deg)) scaleX(-1);opacity:1}
+  38%{transform:translateX(calc((var(--dxp) - 80) * 0.7917 * 1px)) translateY(calc(var(--lift) * -0.8163 * 1px)) rotate(calc(var(--rl) * -25.6 * 1deg)) scaleX(-1);opacity:1}
+  39%{transform:translateX(calc((var(--dxp) - 80) * 0.8125 * 1px)) translateY(calc(var(--lift) * -0.9184 * 1px)) rotate(calc(var(--rl) * -17.7 * 1deg)) scaleX(-1);opacity:1}
+  40%{transform:translateX(calc((var(--dxp) - 80) * 0.8333 * 1px)) translateY(calc(var(--lift) * -0.9796 * 1px)) rotate(calc(var(--rl) * -9 * 1deg)) scaleX(-1);opacity:1}
+  41%{transform:translateX(calc((var(--dxp) - 80) * 0.8542 * 1px)) translateY(calc(var(--lift) * -1.0000 * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  42%{transform:translateX(calc((var(--dxp) - 80) * 0.8750 * 1px)) translateY(calc(var(--lift) * -0.9796 * 1px)) rotate(calc(var(--rl) * 9 * 1deg)) scaleX(-1);opacity:1}
+  43%{transform:translateX(calc((var(--dxp) - 80) * 0.8958 * 1px)) translateY(calc(var(--lift) * -0.9184 * 1px)) rotate(calc(var(--rl) * 17.7 * 1deg)) scaleX(-1);opacity:1}
+  44%{transform:translateX(calc((var(--dxp) - 80) * 0.9167 * 1px)) translateY(calc(var(--lift) * -0.8163 * 1px)) rotate(calc(var(--rl) * 25.6 * 1deg)) scaleX(-1);opacity:1}
+  45%{transform:translateX(calc((var(--dxp) - 80) * 0.9375 * 1px)) translateY(calc(var(--lift) * -0.6735 * 1px)) rotate(calc(var(--rl) * 32.8 * 1deg)) scaleX(-1);opacity:1}
+  46%{transform:translateX(calc((var(--dxp) - 80) * 0.9583 * 1px)) translateY(calc(var(--lift) * -0.4898 * 1px)) rotate(calc(var(--rl) * 38.3 * 1deg)) scaleX(-1);opacity:1}
+  47%{transform:translateX(calc((var(--dxp) - 80) * 0.9792 * 1px)) translateY(calc(var(--lift) * -0.2653 * 1px)) rotate(calc(var(--rl) * 41.9 * 1deg)) scaleX(-1);opacity:1}
+  48%{transform:translateX(calc((var(--dxp) - 80) * 1.0000 * 1px)) translateY(0px) rotate(calc(var(--rl) * 47.8 * 1deg)) scaleX(-1);opacity:1}
+  49%{transform:translateX(calc((var(--dxp) - 80) * 1px + 1.56px)) translateY(calc(var(--dd) * 0.0278 * 1px)) rotate(calc(var(--rl) * 54.2 * 1deg)) scaleX(-1);opacity:1}
+  50%{transform:translateX(calc((var(--dxp) - 80) * 1px + 3.12px)) translateY(calc(var(--dd) * 0.1111 * 1px)) rotate(calc(var(--rl) * 60.3 * 1deg)) scaleX(-1);opacity:1}
+  51%{transform:translateX(calc((var(--dxp) - 80) * 1px + 4.69px)) translateY(calc(var(--dd) * 0.2500 * 1px)) rotate(calc(var(--rl) * 66.8 * 1deg)) scaleX(-1);opacity:1}
+  52%{transform:translateX(calc((var(--dxp) - 80) * 1px + 6.25px)) translateY(calc(var(--dd) * 0.4444 * 1px)) rotate(calc(var(--rl) * 70 * 1deg)) scaleX(-1);opacity:1}
+  53%{transform:translateX(calc((var(--dxp) - 80) * 1px + 7.81px)) translateY(calc(var(--dd) * 0.6944 * 1px)) rotate(calc(var(--rl) * 59.4 * 1deg)) scaleX(-1);opacity:1}
+  54%{transform:translateX(calc((var(--dxp) - 80) * 1px + 9.38px)) translateY(calc(var(--dd) * 1.0000 * 1px)) rotate(calc(var(--rl) * 45.1 * 1deg)) scaleX(-1);opacity:1}
+  55%{transform:translateX(calc((var(--dxp) - 80) * 1px + 10.94px)) translateY(calc(var(--dd) * 1px)) rotate(calc(var(--rl) * 29.9 * 1deg)) scaleX(-1);opacity:1}
+  56%{transform:translateX(calc((var(--dxp) - 80) * 1px + 12.50px)) translateY(calc(var(--dd) * 1px)) rotate(calc(var(--rl) * 14.1 * 1deg)) scaleX(-1);opacity:1}
+  57%{transform:translateX(calc((var(--dxp) - 80) * 1px + 14.06px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  58%{transform:translateX(calc((var(--dxp) - 80) * 1px + 15.62px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  59%{transform:translateX(calc((var(--dxp) - 80) * 1px + 17.19px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  60%{transform:translateX(calc((var(--dxp) - 80) * 1px + 18.75px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  61%{transform:translateX(calc((var(--dxp) - 80) * 1px + 20.31px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  62%{transform:translateX(calc((var(--dxp) - 80) * 1px + 21.88px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  63%{transform:translateX(calc((var(--dxp) - 80) * 1px + 23.44px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  64%{transform:translateX(calc((var(--dxp) - 80) * 1px + 25.00px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  65%{transform:translateX(calc((var(--dxp) - 80) * 1px + 26.56px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  66%{transform:translateX(calc((var(--dxp) - 80) * 1px + 28.12px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  67%{transform:translateX(calc((var(--dxp) - 80) * 1px + 29.69px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  68%{transform:translateX(calc((var(--dxp) - 80) * 1px + 31.25px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  69%{transform:translateX(calc((var(--dxp) - 80) * 1px + 32.81px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  70%{transform:translateX(calc((var(--dxp) - 80) * 1px + 34.38px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  71%{transform:translateX(calc((var(--dxp) - 80) * 1px + 35.94px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  72%{transform:translateX(calc((var(--dxp) - 80) * 1px + 37.50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  73%{transform:translateX(calc((var(--dxp) - 80) * 1px + 39.06px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  74%{transform:translateX(calc((var(--dxp) - 80) * 1px + 40.62px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  75%{transform:translateX(calc((var(--dxp) - 80) * 1px + 42.19px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0.83}
+  76%{transform:translateX(calc((var(--dxp) - 80) * 1px + 43.75px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0.67}
+  77%{transform:translateX(calc((var(--dxp) - 80) * 1px + 45.31px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0.5}
+  78%{transform:translateX(calc((var(--dxp) - 80) * 1px + 46.88px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0.33}
+  79%{transform:translateX(calc((var(--dxp) - 80) * 1px + 48.44px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0.17}
+  80%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50.00px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  81%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  82%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  83%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  84%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  85%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  86%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  87%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  88%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  89%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  90%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  91%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  92%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  93%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  94%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  95%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  96%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  97%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  98%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  99%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  100%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+}
+@keyframes hk-fish-back{
+  0%{transform:translate(0,0) scaleX(1)}
+  49%{transform:translate(-55vw,-4px) scaleX(1)}
+  50%{transform:translate(-55vw,-4px) scaleX(-1)}
+  99%{transform:translate(0,0) scaleX(-1)}
+  100%{transform:translate(0,0) scaleX(1)}
+}
+@keyframes hk-wave{ to{background-position:120px 0} }
+@keyframes hk-wave-rev{ to{background-position:-160px 0} }
+@keyframes hk-finwag{ from{transform:rotate(-4deg)} to{transform:rotate(4deg)} }
+@keyframes hk-tailflap{ from{transform:rotate(-16deg)} to{transform:rotate(16deg)} }
+/* حلقهٔ پاشش: سه فرود (۱۸٪، ۳۳٪، ۴۸٪) با اندازهٔ فزاینده؛ بین رویدادها نامرئی جابه‌جا می‌شود */
+@keyframes hk-splash{
+  0%,17%{opacity:0;transform:translateX(calc((var(--dxp) - 80) * 0.375 * 1px - 23px)) scale(.4)}
+  18%{opacity:.95;transform:translateX(calc((var(--dxp) - 80) * 0.375 * 1px - 23px)) scale(.55)}
+  25%{opacity:0;transform:translateX(calc((var(--dxp) - 80) * 0.375 * 1px - 23px)) scale(1.05)}
+  32%{opacity:0;transform:translateX(calc((var(--dxp) - 80) * 0.6875 * 1px - 23px)) scale(.45)}
+  33%{opacity:.95;transform:translateX(calc((var(--dxp) - 80) * 0.6875 * 1px - 23px)) scale(.6)}
+  40%{opacity:0;transform:translateX(calc((var(--dxp) - 80) * 0.6875 * 1px - 23px)) scale(1.15)}
+  47%{opacity:0;transform:translateX(calc((var(--dxp) - 80) * 1 * 1px - 23px)) scale(.4)}
+  48%{opacity:1;transform:translateX(calc((var(--dxp) - 80) * 1 * 1px - 23px)) scale(.55)}
+  53%{opacity:.7;transform:translateX(calc((var(--dxp) - 80) * 1 * 1px - 23px)) scale(1.15)}
+  58%{opacity:0;transform:translateX(calc((var(--dxp) - 80) * 1 * 1px - 23px)) scale(1.7)}
+  100%{opacity:0;transform:translateX(calc((var(--dxp) - 80) * 1 * 1px - 23px)) scale(1.7)}
+}
+/* قطره‌های پاشش: فقط در فرود بزرگ (۴۸٪) بالا می‌پرند و برمی‌گردند */
+@keyframes hk-drop{
+  0%,47%{opacity:0;transform:translate(0,0) scale(.55)}
+  48%{opacity:1;transform:translate(calc(var(--dx)*.25),calc(var(--dy)*.3)) scale(1)}
+  52%{opacity:.9;transform:translate(var(--dx),var(--dy)) scale(1)}
+  57%{opacity:0;transform:translate(calc(var(--dx)*1.1),calc(var(--dy) + 40px)) scale(.8)}
+  100%{opacity:0;transform:translate(calc(var(--dx)*1.1),calc(var(--dy) + 40px)) scale(.8)}
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   لاجورد نیمه‌شب (ocean): سطح شیشه‌ای سه‌بعدی
+   کارت‌ها، دکمه‌ها و برچسب‌ها — فقط رنگ و عمق؛ چیدمان دست‌نخورده.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── کارت‌ها: لبهٔ نورانی بالا، عمق تیرهٔ پایین، هالهٔ فیروزه‌ای ── */
+body[data-theme="ocean"] .bento-card{
+  background:
+    linear-gradient(158deg, rgba(125,211,252,.13) 0%, rgba(255,255,255,.05) 34%, rgba(56,189,248,.05) 64%, rgba(3,10,24,.66) 100%),
+    linear-gradient(160deg, var(--card), var(--card-2));
+  border-color:rgba(125,211,252,.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.26),
+    inset 0 -20px 30px -26px rgba(2,11,26,.95),
+    0 0 0 1px rgba(56,189,248,.07),
+    0 24px 48px -24px rgba(2,11,26,.95),
+    0 12px 28px -16px rgba(56,189,248,.30);
+}
+body[data-theme="ocean"] .bento-card:hover,
+body[data-theme="ocean"] .bento-card:focus-visible{
+  border-color:rgba(125,211,252,.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.38),
+    inset 0 -20px 30px -26px rgba(2,11,26,.95),
+    0 0 0 1px rgba(34,211,238,.22),
+    0 36px 70px -30px rgba(2,11,26,1),
+    0 18px 40px -18px rgba(56,189,248,.50);
+}
+
+/* ── دکمهٔ شیشه‌ای (ghost) ── */
+body[data-theme="ocean"] .btn-ghost{
+  background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.04));
+  border-color:rgba(147,197,253,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 8px 18px -10px rgba(2,11,26,.85);
+}
+
+/* ── برچسب‌ها و تگ‌ها: قرص‌های شیشه‌ای ── */
+body[data-theme="ocean"] .card-tags span{
+  background:linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.045));
+  border-color:rgba(147,197,253,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 2px 6px -3px rgba(2,11,26,.75);
+}
+body[data-theme="ocean"] .card-tags span:first-child{
+  background:linear-gradient(180deg, rgba(255,255,255,.18), var(--a-soft, rgba(56,189,248,.14)));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 2px 6px -3px rgba(2,11,26,.75);
+}
+
+/* ── آیکون کارت: لعاب با هالهٔ رنگی خودش ── */
+body[data-theme="ocean"] .card-icon{
+  background:linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+  border-color:rgba(147,197,253,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 8px 18px -12px var(--a,#38bdf8);
+}
+
+/* ── دکمه‌های دایره‌ای نوار بالا ── */
+body[data-theme="ocean"] .icon-btn{
+  background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+  border-color:rgba(147,197,253,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 4px 10px -6px rgba(2,11,26,.85);
+}
+
+/* ── لیبل‌ها: درخشش نرم کیکر و اعداد آمار ── */
+body[data-theme="ocean"] .kicker{text-shadow:0 0 18px rgba(56,189,248,.55);}
+body[data-theme="ocean"] .hero-stats b{text-shadow:0 0 24px rgba(56,189,248,.45);}
+
+/* ── برچسب «پیشنهاد حکیم»: ضخامت سه‌بعدی با همان لعاب طلایی ── */
+body[data-theme="ocean"] .feature-badge{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -6px 10px -8px rgba(42,26,4,.50),
+    0 3px 0 rgba(2,11,26,.45),
+    0 12px 26px -12px rgba(244,205,132,.70);
+}
+
+/* ── گزینه‌های پنل تم (لیبل‌ها) ── */
+body[data-theme="ocean"] .theme-opt{
+  background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+body[data-theme="ocean"] .theme-opt.active{
+  background:linear-gradient(180deg, rgba(56,189,248,.22), rgba(56,189,248,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30), inset 0 0 0 1px rgba(56,189,248,.45), 0 6px 14px -8px rgba(56,189,248,.55);
+}

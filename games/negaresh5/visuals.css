@@ -1,0 +1,30 @@
+/* Shared original-art and animation layer for Negaresh film scenes. */
+.stage .nz-film-art.nz-visual { isolation: isolate; }
+.stage .nz-film-art.nz-visual .nz-film-image {
+  position: relative;
+  z-index: 0;
+  object-fit: cover;
+  background: #eaf6f1;
+}
+.stage .nz-visual-overlay {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 300px;
+  pointer-events: none;
+  overflow: visible;
+}
+.stage .nz-film-art.nz-visual .nz-art-emoji { z-index: 4; }
+.stage .nz-film-art.nz-visual .nz-art-caption {
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(244,251,248,.98));
+}
+.stage .nz-visual-overlay text { user-select: none; }
+.stage .nz-film-art.nz-reduced .nz-visual-overlay { opacity: .82; }
+@media (prefers-reduced-motion: reduce) {
+  .stage .nz-film-art.nz-visual .nz-film-image { transform: none !important; }
+  .stage .nz-visual-overlay { opacity: .82; }
+}

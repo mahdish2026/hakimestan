@@ -1,0 +1,86 @@
+/* Farsi school page polish: hover depth, clear focus, calm entrance. CSS only. */
+a[href*="farsi-film"], a[href*="negaresh5"], a[href*="farsi5"], button { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+a[href*="farsi-film"]:hover, a[href*="negaresh5"]:hover, a[href*="farsi5"]:hover { transform: translateY(-2px); }
+:focus-visible { outline: 3px solid #d9a441; outline-offset: 3px; }
+@keyframes fsPolishIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+main section, .section, .card-grid > * { animation: fsPolishIn .45s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ───── چیدمان حرفه‌ای‌تر و خواناتر مدرسهٔ فارسی (فقط ظاهر) ───── */
+main { line-height: 1.85; }
+.film-shelf { margin-block: 28px; border-radius: 26px; }
+.film-shelf-head { gap: 18px; align-items: center; padding-bottom: 14px; }
+.film-shelf-head h2 { font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem); letter-spacing: 0; line-height: 1.4; }
+.film-shelf-head p { font-size: 1rem; line-height: 1.9; max-width: 68ch; }
+.film-shelf-eyebrow { font-size: .85rem; letter-spacing: 0; font-weight: 800; }
+.film-shelf-count { border-radius: 18px; padding: 10px 16px; }
+.film-grid { gap: 22px; }
+.film-card { border-radius: 22px; overflow: hidden; }
+.film-card .film-title { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); line-height: 1.5; }
+.film-card .film-desc { font-size: .98rem; line-height: 1.9; }
+.film-card .film-tag-row > span { font-size: .85rem; padding: 4px 11px; }
+.film-card .film-progress-copy { font-size: .9rem; line-height: 1.7; }
+.film-card-cta { font-weight: 800; font-size: 1rem; }
+/* کنتراست: متن‌های کم‌رنگ به تیرگی بیشتر */
+.film-card .film-kind, .film-card .film-desc, .film-card .film-progress-copy { color: #2c3e50; }
+/* فوکوس روشن برای کیبورد */
+a:focus-visible, button:focus-visible { outline: 3px solid #2b59c3; outline-offset: 3px; border-radius: 10px; }
+/* فاصلهٔ یکنواخت بین بخش‌ها و کارت‌ها روی موبایل */
+@media (max-width: 640px) {
+  .film-shelf { border-radius: 20px; margin-block: 18px; }
+  .film-shelf-head { flex-wrap: wrap; }
+  .film-grid { gap: 16px; }
+  .film-card .film-title { font-size: 1.2rem; }
+}
+
+/* ───── نسخهٔ حرفه‌ای: یک الگوی یکدست برای همهٔ بخش‌های مدرسهٔ فارسی (فقط ظاهر) ───── */
+/* سرفصل بخش: نوار رنگی کوچک کنار عنوان و شمارنده هم‌خط */
+.film-shelf { position: relative; border: 1px solid #e3e9f3; box-shadow: 0 10px 30px rgba(31, 56, 100, .08); background: #fff; }
+.film-shelf-head { position: relative; border-bottom: 1px solid #edf1f7; padding-inline-start: 18px; }
+.film-shelf-head::before { content: ""; position: absolute; inset-inline-start: 0; top: 6px; bottom: 14px; width: 5px; border-radius: 4px; background: linear-gradient(180deg, #2b59c3, #1d8a7e); }
+.film-shelf-head h2 { color: #1f2a44; font-weight: 800; }
+.film-shelf-eyebrow { display: inline-block; padding: 3px 12px; border-radius: 999px; background: #eef3ff; color: #2b59c3; }
+
+/* کارت‌ها: سایهٔ یکدست و لبهٔ ظریف، هاور آرام */
+.film-card { border: 1px solid #e6ecf5; box-shadow: 0 6px 18px rgba(31, 56, 100, .07); transition: transform .2s ease, box-shadow .2s ease; }
+.film-card:hover { box-shadow: 0 14px 28px rgba(31, 56, 100, .14); }
+.film-card .film-title { color: #1f2a44; font-weight: 800; }
+.film-card-cta { color: #2b59c3; }
+
+/* ایستگاه‌های فصل: شبکهٔ فشرده‌تر و عنوان کوتاه‌تر */
+.station-shelf .film-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.station-shelf .film-card-cta { margin-top: auto; }
+
+/* میان‌برها: پیل‌های یکدست */
+.school-shortcuts { gap: 10px; }
+.school-shortcuts a { border-radius: 999px; border: 1px solid #dfe6f2; background: #fff; box-shadow: 0 2px 8px rgba(31, 56, 100, .06); padding: 8px 16px; font-weight: 700; color: #2b3a55; }
+.school-shortcuts a:hover { border-color: #2b59c3; color: #2b59c3; }
+
+/* موبایل: فاصلهٔ کارت‌ها و سرفصل‌ها جمع‌وجور */
+@media (max-width: 640px) {
+  .station-shelf .film-grid { grid-template-columns: 1fr; gap: 12px; }
+  .film-shelf-head { padding-inline-start: 14px; }
+  .film-shelf-head::before { width: 4px; }
+}
+
+/* ───── چیدمان دسکتاپ مدرسهٔ فارسی: سه ستون یکنواخت برای فیلم‌ها و ایستگاه‌ها ───── */
+@media (min-width: 1080px) {
+  .film-shelf .film-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .film-shelf.station-shelf .film-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .film-shelf { padding-block: 28px; }
+}
+/* کارت‌ها همقد باشند و محتوا بالا بچیند */
+.film-card { display: flex; flex-direction: column; }
+.film-card .film-desc { flex: 1 1 auto; }
+/* بین دو بخش فاصلهٔ یکنواخت و یک خط راهنما */
+.film-shelf + .film-shelf { margin-top: 8px; }
+
+/* ── تم‌های تیره (شب، اقیانوس، جنگل، یلدا): رنگ‌های تیرهٔ پوستهٔ روشن
+   روی کارت‌های تیره خوانا نیستند — از توکن‌های تم پیروی کنند ── */
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card .film-title{ color:var(--ink); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card .film-kind{ color:var(--film-text-accent); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card .film-desc,
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card .film-progress-copy{ color:var(--muted); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card{ border-color:var(--surface-line); }

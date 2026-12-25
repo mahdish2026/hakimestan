@@ -570,7 +570,7 @@ body[data-theme="sunny"] .card-tags span{background:rgba(15,40,80,.04)}
 .acc-inner{padding:0 20px 20px;color:var(--muted);font-size:.87rem;line-height:2}
 .acc-inner p{margin-bottom:8px}
 .acc-inner .acc-lead{color:var(--ink);font-weight:600;margin-bottom:12px;line-height:1.95}
-.acc-h{color:var(--gold);font-weight:700;margin-top:12px}
+.acc-h{color:var(--gold-2);font-weight:700;margin-top:12px}
 .acc-inner b,.acc-inner strong{color:var(--ink);font-weight:700}
 .acc-inner a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 
@@ -1109,7 +1109,7 @@ body[data-theme="sunny"] .bento-card::after{
   --bg-2:#f3eee2 !important;
   --ink:#1a2a3a !important;
   --muted:#4f6274 !important;
-  --muted-2:#6b7c8d !important;
+  --muted-2:#5a6b7c !important;
   --gold:#a87912 !important;
   --gold-2:#8f6510 !important;
   --teal:#008080 !important;
@@ -1412,4 +1412,15 @@ body[data-theme="kashi"] .bg::after{content:"";position:absolute;inset:0;backgro
   .bento-card:not(.b-feature) .card-title{grid-area:title;margin-top:0;align-self:center}
   .bento-card:not(.b-feature) .card-desc{grid-area:desc;margin-top:2px}
   .bento-card:not(.b-feature) .card-tags{grid-area:tags;margin-top:10px}
+}
+
+/* دسترسی بهتر: هدف لمسی حداقل ۳۲px (ناوبری سریع و پاورقی) */
+.quicknav a, .site-footer a { min-height: 32px; display: inline-flex; align-items: center; padding: 4px 8px; box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { .quicknav a { transition: background-color .2s ease, color .2s ease; } }
+
+/* بازخورد لمسی: کارت هنگام فشردن کمی فرو می‌رود (بدون حرکت برای کاربر حساس به حرکت) */
+.bento-card, .btn-primary, .btn { -webkit-tap-highlight-color: transparent; }
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  .bento-card:active{transform:scale(.985);transition:transform .12s ease}
+  .btn:active{transform:scale(.97);transition:transform .12s ease}
 }

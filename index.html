@@ -22,6 +22,8 @@
 <link rel="preload" href="assets/fonts/vazirmatn-100-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/lobby.css?v=1405-09-polish2">
+<link rel="stylesheet" href="css/hakim-seasonal.css?v=1405-13-seasonal15">
+<link rel="stylesheet" href="css/hakim-themes-polish.css?v=1405-17-ocean3d">
 <!-- hakim-share:start -->
 <meta property="og:site_name" content="حکیمستان">
 <meta property="og:locale" content="fa_IR">
@@ -119,6 +121,16 @@
     <span class="theme-name">صبح فیروزه <small>روشن و آرام</small></span>
     <span class="theme-check" aria-hidden="true">✓</span>
   </button>
+  <button type="button" class="theme-opt" data-theme="yalda">
+    <span class="theme-dot" style="--sw:linear-gradient(135deg,#1a0610,#be123c 55%,#f4cd84)"></span>
+    <span class="theme-name">شب یلدا <small>شب بلند، یاقوت انار و ستاره</small></span>
+    <span class="theme-check" aria-hidden="true">✓</span>
+  </button>
+  <button type="button" class="theme-opt" data-theme="nowruz">
+    <span class="theme-dot" style="--sw:linear-gradient(135deg,#f6faf0,#2f9e6a 55%,#d4a13a)"></span>
+    <span class="theme-name">نوروز <small>بهار، سبزه و فیروزه</small></span>
+    <span class="theme-check" aria-hidden="true">✓</span>
+  </button>
 </div>
 
 <audio id="lobbyMusic" src="games/audio/suno/hakimestan-anthem.mp3" preload="none"></audio>
@@ -175,7 +187,43 @@
   </section>
 
   <!-- ================= بازی‌ها ================= -->
-  <section class="section" id="sec-games" aria-labelledby="games-title">
+  <!-- سفرهٔ فصلی: هفت‌سین (نوروز) و سفرهٔ شب یلدا — فقط در تم مربوطه دیده می‌شود -->
+<div class="season-strip">
+  <figure class="sofreh ss-nowruz">
+    <div class="sofreh-frame">
+      <img src="assets/img/sofreh-haft-sin-v2.jpg" width="1248" height="832" loading="lazy" decoding="async" alt="سفرهٔ هفت‌سین با سبزه در کاسهٔ سفالی، سمنو، سیر، سیب، سماق، سنجد، سرکه، آینهٔ قاب‌طلا با دو شمع، ماهی قرمز در تنگ شیشه‌ای، قرآن روی رحل، گل سرخ و سکه">
+      <span class="sofreh-glow" aria-hidden="true"></span>
+    </div>
+    <figcaption><span class="sofreh-title">سفرهٔ هفت‌سین</span></figcaption>
+  </figure>
+  <figure class="sofreh ss-yalda">
+    <div class="sofreh-frame">
+      <img src="assets/img/sofreh-yalda-v2.jpg" width="1248" height="832" loading="lazy" decoding="async" alt="سفرهٔ شب یلدا با کتاب روی رحل، فانوس روشن، شمع، انار، هندوانه، آجیل، میوهٔ خشک و شیرینی روی مخمل زرشکی">
+      <span class="sofreh-glow" aria-hidden="true"></span>
+    </div>
+    <figcaption><span class="sofreh-title">سفرهٔ شب یلدا</span></figcaption>
+  </figure>
+</div>
+<div class="season-deco" aria-hidden="true">
+  <div class="sd-nowruz">
+    <svg class="sd-fish sd-fish-a" viewBox="0 0 90 44" aria-hidden="true"><defs><linearGradient id="fgNz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc270"/><stop offset=".5" stop-color="#f97316"/><stop offset="1" stop-color="#c2410c"/></linearGradient></defs><g class="f-tail"><path d="M66 22 L88 7 Q81 22 88 37 Z" fill="#fb923c"/></g><g class="f-body"><path d="M8 22 C12 11 30 7 48 11 C60 14 66 18 66 22 C66 26 60 30 48 33 C30 37 12 33 8 22 Z" fill="url(#fgNz)"/><path d="M34 11 C40 3 52 5 57 11 Z" fill="#f97316"/><path d="M36 24 C40 30 46 31 50 27 C46 32 39 31 36 24 Z" fill="#fdba74"/><path d="M30 24 C36 31 46 31 51 26 C45 35 34 35 30 24 Z" fill="#fed7aa" opacity=".85"/><path d="M20 16 C30 13 40 15 47 20" stroke="#fff3e0" stroke-width="1.3" fill="none" opacity=".55"/><path d="M24 26 C32 28 40 28 46 25" stroke="#9a3412" stroke-width=".9" fill="none" opacity=".35"/><path d="M23 14 C26 19 26 25 23 30" stroke="#9a3412" stroke-width="1" fill="none" opacity=".3"/><path d="M8 23 C10 24.6 12.5 24.6 14.5 23.8" stroke="#9a3412" stroke-width="1.1" fill="none" opacity=".6"/><circle cx="17" cy="19" r="2.7" fill="#111"/><circle cx="16.1" cy="18.1" r=".9" fill="#fff"/></g></svg>
+    <svg class="sd-fish sd-fish-b" viewBox="0 0 80 40"><path d="M58 20 L78 6 Q71 20 78 34 Z" fill="#ea580c"/><path d="M6 20c10-14 30-16 44-4 6 5 14 9 24 4-4 8-10 12-24 12-14 0-30 0-44-12z" fill="#fb923c"/><path d="M28 9 C34 3 44 4 49 9 Z" fill="#f97316"/><path d="M24 26 C32 30 42 30 48 26 C42 33 30 33 24 26 Z" fill="#fed7aa" opacity=".8"/><circle cx="18" cy="17" r="2.2" fill="#111"/><circle cx="17.3" cy="16.3" r=".75" fill="#fff"/></svg>
+    <svg class="sd-splash" viewBox="0 0 64 24" aria-hidden="true"><ellipse cx="32" cy="14" rx="26" ry="8" fill="#d9fff2" fill-opacity=".45"/><ellipse cx="32" cy="14" rx="30" ry="10" fill="none" stroke="#eafff8" stroke-width="2.4" stroke-opacity=".9"/><ellipse cx="32" cy="14" rx="19" ry="6" fill="none" stroke="#9fe8d0" stroke-width="1.6"/><ellipse cx="32" cy="14" rx="10" ry="3.4" fill="none" stroke="#ffffff" stroke-width="1.3"/></svg>
+    <span class="sd-drop d1"></span><span class="sd-drop d2"></span><span class="sd-drop d3"></span><span class="sd-drop d4"></span><span class="sd-drop d5"></span>
+    <div class="sd-water" aria-hidden="true"></div>
+    <svg class="sd-sabzeh sd-sab-l" viewBox="0 0 90 120"><g fill="none" stroke-linecap="round"><path d="M45 118C42 78 38 44 30 10" stroke="#279a63" stroke-width="3.2"/><path d="M45 118C49 72 55 38 64 6" stroke="#46c287" stroke-width="3"/><path d="M45 118C45 82 45 56 47 26" stroke="#2f9e6a" stroke-width="2.6"/><path d="M45 118C37 88 27 68 12 44" stroke="#238a58" stroke-width="2.8"/><path d="M45 118C54 86 64 68 78 48" stroke="#52cc93" stroke-width="2.4"/><path d="M45 118C40 100 33 88 22 74" stroke="#1f7a52" stroke-width="2.2"/><path d="M45 118C51 100 58 90 68 78" stroke="#38ad76" stroke-width="2"/></g></svg>
+    <svg class="sd-sabzeh sd-sab-r" viewBox="0 0 90 120"><g fill="none" stroke-linecap="round"><path d="M46 118C48 76 52 42 60 8" stroke="#3fb67c" stroke-width="3"/><path d="M46 118C42 74 38 40 28 8" stroke="#57d097" stroke-width="2.8"/><path d="M46 118C46 84 47 58 45 28" stroke="#2f9e6a" stroke-width="2.5"/><path d="M46 118C55 88 64 70 76 52" stroke="#28976a" stroke-width="2.7"/><path d="M46 118C38 90 30 72 18 52" stroke="#4ac48b" stroke-width="2.3"/><path d="M46 118C52 102 59 92 69 82" stroke="#218a5c" stroke-width="2.1"/><path d="M46 118C41 102 35 92 26 82" stroke="#38ad76" stroke-width="1.9"/></g></svg>
+    <svg class="sd-candle sd-c-l" viewBox="0 0 30 70"><rect x="12" y="26" width="6" height="40" rx="1" fill="#f7efe0"/><path class="flame" d="M15 2c5 8 5 14 0 20-5-6-5-12 0-20z" fill="#f59e0b"/></svg>
+    <svg class="sd-candle sd-c-r" viewBox="0 0 30 70"><rect x="12" y="26" width="6" height="40" rx="1" fill="#f7efe0"/><path class="flame" d="M15 2c5 8 5 14 0 20-5-6-5-12 0-20z" fill="#f59e0b"/></svg>
+  </div>
+  <div class="sd-yalda">
+    <svg class="sd-candle sd-c-l" viewBox="0 0 30 70"><rect x="12" y="26" width="6" height="40" rx="1" fill="#fef3c7"/><path class="flame" d="M15 2c5 8 5 14 0 20-5-6-5-12 0-20z" fill="#fb923c"/></svg>
+    <svg class="sd-candle sd-c-r" viewBox="0 0 30 70"><rect x="12" y="26" width="6" height="40" rx="1" fill="#fef3c7"/><path class="flame" d="M15 2c5 8 5 14 0 20-5-6-5-12 0-20z" fill="#fb923c"/></svg>
+  </div>
+</div>
+<div class="season-rain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<section class="section" id="sec-games" aria-labelledby="games-title">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -333,8 +381,8 @@
             <span class="card-cta">ورود <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
           <h3 class="card-title">مدرسه فارسی</h3>
-          <p class="card-desc">چهار بازی و دوازده فیلم آموزش درس برای فارسی و نگارش پنجم: از شهر قصه‌ها و هم‌آواستان تا داستان امید و شعر «بال در بال پرستوها»؛ با کتاب باز متحرک و نوار پیشرفت مستقل هر کارت.</p>
-          <div class="card-tags"><span>فارسی و نگارش</span> <span>۱۶ فعالیت</span> <span>پایه پنجم</span></div>
+          <p class="card-desc">چهار بازی، هفده فیلم آموزش درس و هفده فیلم تعاملی نگارش برای فارسی و نگارش پنجم: از شهر قصه‌ها و هم‌آواستان تا داستان امید و شعر «بال در بال پرستوها»؛ با کتاب باز متحرک، ایستگاه‌های پایان فصل و نوار پیشرفت مستقل هر کارت.</p>
+          <div class="card-tags"><span>فارسی و نگارش</span> <span>۲۱ فعالیت</span> <span>پایه پنجم</span></div>
         </a>
 
         <!-- قلمستان -->
@@ -747,7 +795,9 @@
   var THEMES = {
     kashi: { light:true, tc:'#fbf8f1', stars:['#008080','#d4af37'], dust:'0,128,128', shoot:'212,175,55' },
     ocean: { light:false, tc:'#030a18', stars:['#67e8f9','#e7dcff'], dust:'103,232,249', shoot:'186,230,253' },
-    sunny: { light:true,  tc:'#eef3fa', stars:['#0d9488','#6366f1'], dust:'13,148,136',  shoot:'99,102,241' }
+    sunny: { light:true,  tc:'#eef3fa', stars:['#0d9488','#6366f1'], dust:'13,148,136',  shoot:'99,102,241' },
+    yalda: { light:false, tc:'#1a0610', stars:['#f4cd84','#fda4af'], dust:'251,113,133', shoot:'253,230,170' },
+    nowruz: { light:true,  tc:'#f6faf0', stars:['#2f9e6a','#d4a13a'], dust:'47,158,106', shoot:'212,161,58' }
   };
   var LEGACY = { night:'kashi', lapis:'ocean', rooz:'sunny', forest:'kashi', shad:'kashi', candy:'kashi', modern:'sunny', sky:'sunny' };
   var THEME_KEY = 'hakimestan_lobby_theme';
@@ -1168,7 +1218,7 @@ var API_CF    = 'https://hakim-game-worker.mahdisharifian7.workers.dev/ai/chat';
     { pattern: /(شب بخیر|شب‌بخیر)/i, reply: 'شب تو هم بخیر! خواب‌های شیرین ببینی. 🌙' },
     { pattern: /(کی هستی|تو کی هستی|اسمت چیه)/i, reply: 'من حکیمم، پیرمرد دانا و مهربون حکیمستان! 🧙' },
     { pattern: /(حکیمستان چیه|این سایت چیه)/i, reply: 'حکیمستان سرزمین یادگیریه! 🏰 اینجا بازی می‌کنی، یاد می‌گیری و به گنج دانش می‌رسی.' },
-    { pattern: /(چه بازی|چی بازی|بازی داری)/i, reply: 'حکیمستان ۳۰ بازی و ۱۲ درس کامل علوم داره! 🎮 چهار مدرسه هم داریم: مدرسهٔ ریاضی با ۱۰ بازی، مدرسهٔ فارسی با چهار بازی و دوازده فیلم آموزش درس تا درس سیزدهم «روزی که باران می‌بارید»، مدرسهٔ مطالعات با ایران‌گرد کوچک و سفر زیارتی، و مدرسهٔ علوم با فیلم و آزمایشگاه هر درس؛ مار و پله، کارت‌های حکیم و جدول حکمت هم هستن.' },
+    { pattern: /(چه بازی|چی بازی|بازی داری)/i, reply: 'حکیمستان ۳۰ بازی و ۱۲ درس کامل علوم داره! 🎮 چهار مدرسه هم داریم: مدرسهٔ ریاضی با ۱۰ بازی، مدرسهٔ فارسی با چهار بازی و هفده فیلم آموزش درس تا درس هفدهم «کار و تلاش»، مدرسهٔ مطالعات با ایران‌گرد کوچک و سفر زیارتی، و مدرسهٔ علوم با فیلم و آزمایشگاه هر درس؛ مار و پله، کارت‌های حکیم و جدول حکمت هم هستن.' },
     { pattern: /(فتح کهن|تاریخ)/i, reply: 'فتح کهن دیار یه سفر تاریخیه! 🏰 شهر به شهر می‌ری و تاریخ ایران رو زنده می‌کنی.' },
     { pattern: /(مار و پله|مارپله)/i, reply: 'مار و پله‌ی دانش خیلی باحاله! 🐍 جواب سوال می‌دی، تاس می‌ندازی، و به خونه ۱۰۰ می‌رسی!' },
     { pattern: /(کارت.*حکیم|حافظه)/i, reply: 'کارت‌های حکیم یه بازی حافظه‌ست! 🎴 جفت سوال و جواب رو پیدا کن.' },
@@ -1186,7 +1236,7 @@ var API_CF    = 'https://hakim-game-worker.mahdisharifian7.workers.dev/ai/chat';
     { pattern: /(حیوان|حیوانات)/i, reply: 'حیوانات دنیای عجیبی دارن! 🐾 مهره‌دار و بی‌مهره، خون‌گرم و خون‌سرد...' },
     { pattern: /(زمین|سیاره|منظومه)/i, reply: 'زمین سیاره‌ی ماست! 🌍 دور خورشید می‌چرخه و ماه تنها قمرشه.' },
     { pattern: /(تاریخ ایران|تاریخی)/i, reply: 'تاریخ ایران پر از داستان‌های قشنگه! 🏛️ هخامنشیان، ساسانیان، صفویان...' },
-    { pattern: /(فارسی|ادبیات|شعر)/i, reply: 'فارسی زبون شیرینه! 📖 تو «مدرسهٔ فارسی» شهر قصه‌ها، واژه‌ستان، هم‌آواستان و داستان‌سرا، به‌علاوهٔ دوازده فیلم آموزش درس، تا درس سیزدهم «روزی که باران می‌بارید»، منتظرتن.' },
+    { pattern: /(فارسی|ادبیات|شعر)/i, reply: 'فارسی زبون شیرینه! 📖 تو «مدرسهٔ فارسی» شهر قصه‌ها، واژه‌ستان، هم‌آواستان و داستان‌سرا، به‌علاوهٔ هفده فیلم آموزش درس، تا درس هفدهم «کار و تلاش»، منتظرتن.' },
     { pattern: /(هدیه.*آسمان|قرآن|دینی)/i, reply: 'درس هدیه‌های آسمان درباره‌ی خوبی و مهربونیه! 🌸' },
     { pattern: /(کمک|راهنمایی|یادم نمیاد|نمی‌فهمم)/i, reply: 'اشکالی نداره دوست من! 🌟 هر سوالی داری بپرس. هیچ سوالی احمقانه نیست!' },
     { pattern: /(مشکل دارم|گیر کردم)/i, reply: 'نگران نباش دوست من! 💪 هر مشکلی راه حلی داره. بگو چی گیرت انداخته.' },
@@ -1668,5 +1718,97 @@ var API_CF    = 'https://hakim-game-worker.mahdisharifian7.workers.dev/ai/chat';
 <script src="js/hakim-sw-register.js" defer></script>
 <!-- 📊 ردیاب بازدید حکیمستان (آمار پنل معلم؛ انصراف در privacy.html) -->
 <script src="js/hakim-visit.js" defer></script>
+
+<script>
+/* نوروز: هندسهٔ ماهی و موج آب را با اندازهٔ واقعی صفحه تنظیم می‌کند.
+   چیدمان‌ها (همه viewport-relative، چون تزئین fixed است و با اسکرول دنبال می‌شود):
+     N: خط آب زیر پنل و زیر دکمه‌ها — پرش و پاشش کامل (دسکتاپ/تبلت).
+     T: شکاف بین دکمه‌ها و پنل (~۴۲px) — شنا در شکاف بدون پاشش (موبایل).
+   اولویت با حالتی است که «الان» در دید باشد؛ وگرنه همان پایین صفحه می‌ماند و
+   با اسکرول بالا می‌آید (اسکرول listener هم دوباره حساب می‌کند). */
+(function () {
+  var root = document.documentElement;
+  var FISH_H = 31;
+  function compute() {
+    var W = window.innerWidth, H = window.innerHeight;
+    var el = document.querySelector('#hakimPanelMount .hakim-panel');
+    var p = el && el.offsetHeight ? el.getBoundingClientRect() : null;
+    if (!p || p.height < 40) {
+      var st = document.querySelector('.hero-stage');
+      p = st ? st.getBoundingClientRect() : null;
+    }
+    var pT = p ? p.top : null, pB = p ? p.bottom : null;
+    var btnL = W + 300, btnTop = H, btnBot = -1;
+    var acts = document.querySelectorAll('.hero-actions .btn');
+    for (var i = 0; i < acts.length; i++) {
+      var b = acts[i].getBoundingClientRect();
+      if (b.width < 40) continue;
+      if (b.left < btnL) btnL = b.left;
+      if (b.top < btnTop) btnTop = b.top;
+      if (b.bottom > btnBot) btnBot = b.bottom;
+    }
+    /* N: زیر پنل و زیر دکمه‌ها */
+    var nLine = null;
+    if (pB !== null) nLine = Math.max(pB + 58, btnBot > -1 ? Math.min(btnBot + 19, H - 40) : 0);
+    /* T: وسطِ شکاف بین دکمه‌ها و پنل (شکاف باید ≥ 37px باشد) */
+    var tLine = null;
+    if (btnBot > -1 && pT !== null && pT - btnBot >= 37) {
+      tLine = Math.round(btnBot + (pT - btnBot) / 2 + FISH_H / 2);
+    }
+    var nVisible = nLine !== null && nLine <= H - 10;
+    var tVisible = tLine !== null && tLine <= H - 10;
+    var mode = '';
+    if (nVisible) mode = 'N';
+    else if (tVisible) mode = 'T';
+    else if (tLine !== null) mode = 'T';   /* پایین صفحه — با اسکرول می‌آید */
+    else if (nLine !== null) mode = 'N';
+    if (!mode) {
+      root.style.removeProperty('--nl');
+      root.classList.add('nz-off');
+      root.classList.remove('nz-swim');
+      root.classList.remove('nz-noB');
+      return;
+    }
+    var line, lift, dd, bob = 1, rl, dxp, swim;
+    if (mode === 'T') {
+      line = tLine; lift = 0; dd = 0; bob = 0; rl = 0; swim = true;
+      dxp = 0.55 * W + 80;
+    } else {
+      line = nLine;
+      lift = Math.min(55, Math.max(8, line - (pB !== null ? pB : 0) - 42));
+      dd = line <= H - 41 ? 28 : Math.max(0, H - 14 - line);
+      swim = line > H - 41;
+      var ringL = W + 300;
+      for (var j = 0; j < acts.length; j++) {
+        var r2 = acts[j].getBoundingClientRect();
+        if (r2.width >= 40 && r2.bottom > line - 40 && r2.top < line + 40 && r2.left < ringL) ringL = r2.left;
+      }
+      var dive = Math.min(0.5037 * W, 1200, ringL - 130, btnL - 74);
+      if (dive < 150) {
+        if (tLine === null) { root.classList.add('nz-off'); return; }
+        mode = 'T'; line = tLine; lift = 0; dd = 0; bob = 0; rl = 0; swim = true; dxp = 0.55 * W + 80;
+      } else dxp = dive + 80;
+    }
+    root.classList.remove('nz-off');
+    root.classList.toggle('nz-swim', swim);
+    root.style.setProperty('--nl', Math.round(line) + 'px');
+    root.style.setProperty('--dxp', String(Math.round(dxp)));
+    root.style.setProperty('--lift', String(Math.round(lift)));
+    root.style.setProperty('--rl', (Math.round(lift) / 55).toFixed(3));
+    root.style.setProperty('--dd', String(Math.round(dd)));
+    root.style.setProperty('--bob', String(bob));
+    /* ماهی دوم فقط در حالت N و وقتی از نظر ساختاری جا دارد */
+    var fbOk = mode === 'N' && pB !== null && line + 40 >= pB + 4 &&
+               (line + 40 >= btnBot + 4 || line + 64 <= btnTop - 4);
+    root.classList.toggle('nz-noB', !fbOk);
+  }
+  compute();
+  window.addEventListener('load', compute);
+  window.addEventListener('resize', function () { clearTimeout(window.__nlT); window.__nlT = setTimeout(compute, 150); });
+  var sT; window.addEventListener('scroll', function () { clearTimeout(sT); sT = setTimeout(compute, 200); }, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(compute);
+  setInterval(compute, 2500);
+})();
+</script>
 </body>
 </html>

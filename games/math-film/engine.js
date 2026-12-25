@@ -762,7 +762,7 @@
     }
     function lessonPause() { var was = playing; playing = false; try { VO.pause(); } catch (e) {} $('#olPlay').textContent = '▶ پخش'; if (was) savePos(); }
     function tick(now) {
-      var dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now; clock += dt;
+      var dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now; if (playing) clock += dt;
       if (playing) {
         var tl = TL[cur], a = aud(), off = tl.off || 0;
         if (hold) { if (!a.paused) a.pause(); if ((hold.left -= dt * RATE) <= 0) hold = null; }
