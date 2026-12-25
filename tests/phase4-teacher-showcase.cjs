@@ -153,7 +153,14 @@ assert.match(indexHtml, /<li><b>۳۰<\/b>\s*<span>بازی تعاملی<\/span><
 assert.match(indexHtml, /<span>۸ کتاب درسی<\/span>/, 'index.html darsgah card must state ۸ bundled textbooks');
 assert.doesNotMatch(indexHtml, /<span>۹ کتاب<\/span>/, 'index.html must not claim ۹ bundled textbooks');
 
-assert.match(judgesHtml, /بیش از <strong>۶۰۰ سؤال و فعالیت تعاملی/, 'judges.html must reflect 600+ ready questions/activities (300+ in games + 262 Science quiz questions + 94 labs)');
+// شمارِ اعلام‌شده باید «۶۰۰+» یا بیشتر باشد؛ رقم دقیق با هر درس تازه بالا می‌رود
+{
+  const m = judgesHtml.match(/بیش از <strong>([۰-۹]+) سؤال و فعالیت تعاملی/);
+  assert.ok(m, 'judges.html must state how many ready questions/activities exist');
+  const fa = '۰۱۲۳۴۵۶۷۸۹';
+  const n = Number([...m[1]].map((c) => fa.indexOf(c)).join(''));
+  assert.ok(n >= 600, `judges.html question/activity count must be 600+, saw ${n}`);
+}
 assert.doesNotMatch(judgesHtml, /۸۰\+/, 'judges.html must not contain stale 80+ count');
 assert.match(judgesHtml, /۱۱ ایستگاه و ۷۶ تمرین/, 'judges.html must state 11 stations & 76 exercises for Memizestan');
 assert.doesNotMatch(judgesHtml, /۱۰ ایستگاه و ۶۰ تمرین/, 'judges.html must not contain stale 10 stations & 60 exercises');
