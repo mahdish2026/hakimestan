@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.636';
+const VERSION = 'hakim-v1.5.637';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -488,6 +488,8 @@ const PREFETCH_PAGES = [
   './games/motaleat-chapter1-end.html',
   './games/motaleat-stations/chapter2.data.js',
   './games/motaleat-chapter2-end.html',
+  './games/motaleat-chapter3-end.html',
+  './games/motaleat-stations/chapter3.data.js',
   './games/motaleat-stations/station.css',
   './games/motaleat-stations/engine.js',
   './games/motaleat-stations/chapter1.data.js',
@@ -678,6 +680,7 @@ const PREFETCH_PAGES = [
   './games/math-film/qova/art/parliament-session.jpg',
   './games/math-film/qova/art/city-works.jpg',
   './games/math-film/qova/art/court-hall.jpg',
+  './games/math-film/hamsaye1/anim.js',
   './games/math-film/hamsaye1/data.js',
   './games/math-film/hamsaye1/a/s00.mp3',
   './games/math-film/hamsaye1/a/s01.mp3',
@@ -701,6 +704,10 @@ const PREFETCH_PAGES = [
   './games/math-film/hamsaye1/a/s19.mp3',
   './games/math-film/hamsaye1/a/s20.mp3',
   './games/math-film/hamsaye1/a/s21.mp3',
+  './games/math-film/hamsaye1/art/neighborhood.jpg',
+  './games/math-film/hamsaye1/art/azerbaijan-land.jpg',
+  './games/math-film/hamsaye1/art/armenia-land.jpg',
+  './games/math-film/hamsaye1/art/workbook-class.jpg',
   './games/math-film/hamsaye1/img/q01.jpg',
   './games/math-film/hamsaye1/img/q02.jpg',
   './games/math-film/hamsaye1/img/q03.jpg',
