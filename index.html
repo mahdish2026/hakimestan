@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/lobby.css?v=1405-09-polish2">
 <link rel="stylesheet" href="css/hakim-seasonal.css?v=1405-12-seasonal14">
-<link rel="stylesheet" href="css/hakim-themes-polish.css?v=1405-12-tp13">
+<link rel="stylesheet" href="css/hakim-themes-polish.css?v=1405-15-tp16">
 <!-- hakim-share:start -->
 <meta property="og:site_name" content="حکیمستان">
 <meta property="og:locale" content="fa_IR">
@@ -1718,5 +1718,57 @@ var API_CF    = 'https://hakim-game-worker.mahdisharifian7.workers.dev/ai/chat';
 <script src="js/hakim-sw-register.js" defer></script>
 <!-- 📊 ردیاب بازدید حکیمستان (آمار پنل معلم؛ انصراف در privacy.html) -->
 <script src="js/hakim-visit.js" defer></script>
+
+<script>
+/* نوروز: هندسهٔ ماهی و موج آب را با اندازهٔ واقعی صفحه تنظیم می‌کند.
+   قانون: خط آب (--nl) باید زیر کفِ پنل حکیم بماند و از دید پنهان نشود؛
+   شیرجه (--dxp) سمتِ چپِ اولین دکمه‌ای که روی خط آب می‌افتد می‌ایستد تا
+   ماهی و حلقهٔ پاشش هرگز پشت دکمه‌ها یا کارت نیفتند. اگر جای معتبری
+   پیدا نشود (چیدمان ستونی زیر ۸۶۰px) کلاس nz-off می‌گذارد و فقط آب می‌ماند. */
+(function () {
+  var root = document.documentElement;
+  function compute() {
+    var W = window.innerWidth, H = window.innerHeight;
+    var el = document.querySelector('#hakimPanelMount .hakim-panel');
+    var p = el && el.offsetHeight ? el.getBoundingClientRect() : null;
+    if (!p || p.height < 40) {
+      var st = document.querySelector('.hero-stage');
+      p = st ? st.getBoundingClientRect() : null;
+    }
+    var pB = p ? p.bottom : H * 0.68;
+    var lo = pB + 58, hi = H - 41;
+    var line = Math.min(Math.max(648, lo), hi);
+    var hidden = lo > hi;
+    var btnL = W + 300, ringL = W + 300, btnTop = H, btnBot = -1;
+    var acts = document.querySelectorAll('.hero-actions .btn');
+    for (var i = 0; i < acts.length; i++) {
+      var b = acts[i].getBoundingClientRect();
+      if (b.width < 40) continue;
+      if (b.left < btnL) btnL = b.left;
+      if (b.top < btnTop) btnTop = b.top;
+      if (b.bottom > btnBot) btnBot = b.bottom;
+      if (b.bottom > line - 40 && b.top < line + 40 && b.left < ringL) ringL = b.left;
+    }
+    var dive = Math.min(0.5037 * W, 1200, ringL - 130, btnL - 74);
+    if (dive < 150) hidden = true;
+    var lift = Math.min(55, line - pB - 42);
+    if (lift < 8) hidden = true;
+    root.classList.toggle('nz-off', hidden);
+    if (!hidden) {
+      root.style.setProperty('--nl', Math.round(line) + 'px');
+      root.style.setProperty('--dxp', String(Math.round(dive + 80)));
+      root.style.setProperty('--lift', String(Math.round(lift)));
+      root.style.setProperty('--rl', (Math.round(lift) / 55).toFixed(3));
+      /* ماهی دوم فقط وقتی کل باندش زیر دکمه‌ها یا بالای آن‌هاست نشان داده می‌شود */
+      root.classList.toggle('nz-noB', !(line + 40 >= btnBot + 4 || line + 64 <= btnTop - 4));
+    }
+  }
+  compute();
+  window.addEventListener('load', compute);
+  window.addEventListener('resize', function () { clearTimeout(window.__nlT); window.__nlT = setTimeout(compute, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(compute);
+  setInterval(compute, 2500);
+})();
+</script>
 </body>
 </html>
