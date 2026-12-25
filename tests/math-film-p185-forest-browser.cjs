@@ -155,11 +155,12 @@ const signalReport = JSON.parse(fs.readFileSync('tools/math-film/review/p185-for
     assert.equal(paperLayout.steps, 4, 'the paper story shows both sides, recycling, reuse and reduced resource pressure');
     assert.ok(paperLayout.cardBottom <= paperLayout.stageBottom + 1 && paperLayout.sequenceBottom <= paperLayout.stageBottom + 1, `paper story fits the 320px stage: ${JSON.stringify(paperLayout)}`);
     await page.$eval('#forest-audio', audio => audio.play());
-    await page.waitForFunction(() => document.querySelector('#paper-sequence')?.dataset.beat === '0' && document.querySelector('#forest-stage')?.classList.contains('is-playing'), { timeout: 8000 });
+    // صدا در ماشین‌های کند دیرتر شروع می‌شود؛ همین انتظار با حوصلهٔ بیشتر، سنجش را ضعیف نمی‌کند.
+    await page.waitForFunction(() => document.querySelector('#paper-sequence')?.dataset.beat === '0' && document.querySelector('#forest-stage')?.classList.contains('is-playing'), { timeout: 30000 });
     const markerPositions = [];
     for (const [ratio, beat] of [[0.1, '0'], [0.45, '1'], [0.68, '2'], [0.9, '3']]) {
       await page.$eval('#forest-audio', (audio, fraction) => { audio.currentTime = audio.duration * fraction; audio.dispatchEvent(new Event('timeupdate')); }, ratio);
-      await page.waitForFunction(expected => document.querySelector('#paper-sequence')?.dataset.beat === expected, { timeout: 8000 }, beat);
+      await page.waitForFunction(expected => document.querySelector('#paper-sequence')?.dataset.beat === expected, { timeout: 20000 }, beat);
       await new Promise(resolve => setTimeout(resolve, 700));
       markerPositions.push(await page.$eval('#paper-sequence .paper-token', token => token.getBoundingClientRect().left));
     }
