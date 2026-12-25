@@ -759,7 +759,8 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
 .film-card[data-film="d17"] { --film-accent:#885372; --poster-a:#925d80; --poster-b:#4e304f; --poster-light:#f4e4ee; }
 /* متن‌های رنگیِ پوستر در پوستهٔ روشن از رنگ هر فیلم استفاده می‌کنند؛ در شب
    به رنگ روشنِ همان پوستر جابه‌جا می‌شوند تا روی کارت تیره خوانا بمانند. */
-body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card { --film-text-accent:var(--poster-light); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-card { --film-text-accent:var(--poster-light); }
+body[data-theme="yalda"] .film-card { --film-text-accent:var(--poster-light); }
 .film-card:hover { transform:translateY(-3px); border-color:color-mix(in srgb,var(--film-accent) 55%,var(--surface-line)); box-shadow:0 16px 34px color-mix(in srgb,var(--film-accent) 18%,transparent); }
 .film-card:focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
 .film-poster {
@@ -1824,7 +1825,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-th
               <span class="film-card-cta"><span class="film-cta-text">رفتن به ایستگاه پایان فصل</span><span class="film-arrow" aria-hidden="true">←</span></span>
             </span>
           </a>
-          <a href="games/negaresh5-c03.html" class="film-card negaresh-film-card negaresh-chapter-card" data-game="negaresh5-c03" data-chapter="c03" data-chapter-progress="true" data-book="negareshFilm" data-total="24" data-games="c03-sort-suffix,c03-order-word,c03-blanks-i" data-quiz-total="12" style="--film-accent:#b5651d;--poster-a:#b5651d;--poster-b:#0f766e;--poster-light:#eef6f2" aria-label="ایستگاه پایان فصل سوم فارسی و نگارش پنجم «ایرانِ من»، بعد از درس‌های ۶ تا ۸؛ بازی‌های کوتاه، آزمون مرور و گواهی‌نامهٔ فصل.">
+          <a href="games/negaresh5-c03.html" class="film-card negaresh-film-card negaresh-chapter-card" data-game="negaresh5-c03" data-chapter="c03" data-chapter-progress="true" data-book="negareshFilm" data-total="24" data-games="c03-sort-suffix,c03-order-word,c03-blanks-i" data-quiz-total="12" style="--film-accent:#a75d1b;--poster-a:#a75d1b;--poster-b:#0f766e;--poster-light:#eef6f2" aria-label="ایستگاه پایان فصل سوم فارسی و نگارش پنجم «ایرانِ من»، بعد از درس‌های ۶ تا ۸؛ بازی‌های کوتاه، آزمون مرور و گواهی‌نامهٔ فصل.">
             <span class="film-poster" aria-hidden="true">
               <span class="film-poster-kicker">ایستگاه فصل</span>
               <svg class="film-reel" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><path d="M14 56V25l22-12 22 12v31"/><path d="M22 56V31h28v25M29 39h14M29 47h14"/></svg>

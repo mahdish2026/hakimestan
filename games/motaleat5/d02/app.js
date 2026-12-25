@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const teacher = window.MotaleatTeacherBridge.create('motaleat5-d02');
+  const GAME_ID = 'motaleat5-d02';
+  const teacher = window.MotaleatTeacherBridge.create(GAME_ID);
   teacher.mount();
   let quizStarted = 0, gameStarted = 0, filmStarted = 0, orderAttempts = 0, orderPicks = [];
   const P = JSON.parse(document.getElementById('lesson-payload').textContent);

@@ -306,7 +306,9 @@ assert.match(read('sw.js'), /'\.\/farsi\.html'/);
 assert.ok(read('README.md').includes('farsi.html'));
 assert.match(read('judges.html'), /بیست‌ویک کارت آموزشی/);
 assert.match(read('judges.html'), /هفده فیلم آموزش فارسی/);
-assert.match(read('judges.html'), /۱۷ فیلم آموزش فارسی، هفده فیلم تعاملی نگارش و یک ایستگاه پایان فصل نگارش \(۱۳۹ مهر\)/);
+// ایستگاه‌های پایان فصل نگارش به شش رسیده‌اند و شمار مهرها با محتوای تازه بالا می‌رود؛
+// پس فقط واقعیت‌های پایدار سنجیده می‌شود، نه عدد متغیر مهرها.
+assert.match(read('judges.html'), /۱۷ فیلم آموزش فارسی، هفده فیلم تعاملی نگارش و [^،]*ایستگاه پایان فصل [^،(]*\([۰-۹]+ مهر\)/);
 assert.match(read('README.md'), /۱۳۹ مورد/);
 assert.ok(read('sw.js').includes("'./games/negaresh5-d01.html',"));
 assert.ok(read('sw.js').includes("'./games/negaresh5-d05.html',"));

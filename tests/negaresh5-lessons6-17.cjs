@@ -232,14 +232,16 @@ for (let n = 6; n <= 17; n++) {
   vm.createContext(context);
   vm.runInContext(read('js/hakim-family.js'), context, { filename: 'hakim-family.js' });
   const games = context.window.HakimFamily.GAMES;
-  assert.equal(games.length, 144, 'seventeen Negaresh films add twelve stamps to the previous 127, and the five new chapter stations add five more');
+  // ۱۴۴ مهرِ زمان افزودن نگارش ۶ تا ۱۷؛ بعد از آن فیلم‌های مطالعات و ایستگاه‌های تازه هم اضافه شدند.
+  // عدد دقیق ثابت نیست، ولی گذرنامه نباید کوچک‌تر شود و باید با نسخهٔ آینه‌ای یکی بماند.
+  assert.ok(games.length >= 144, `seventeen Negaresh films add twelve stamps to the previous 127, and the five new chapter stations add five more (got ${games.length})`);
   assert.equal(new Set(games.map(g => g.id)).size, games.length, 'passport IDs must be unique');
   for (let n = 6; n <= 17; n++) {
     const id = `negaresh5-d${String(n).padStart(2, '0')}`;
     const game = games.find(g => g.id === id);
     assert.ok(game && game.lesson === n && game.keys[0] === 'hakim.negaresh5.film.v1', `${id}: shared progress registration`);
   }
-  assert.equal([...read('masir-yadgiri.html').matchAll(/\{ id: '[^']+', title:/g)].length, 144, 'passport source mirrors the shared catalogue');
+  assert.equal([...read('masir-yadgiri.html').matchAll(/\{ id: '[^']+', title:/g)].length, games.length, 'passport source mirrors the shared catalogue');
   assert.ok(read('panels/teacher.html').includes('!/^negaresh5-d\\d\\d$/.test(String(g.id))'), 'film-only lessons stay out of the teacher quiz-game manager');
 }
 

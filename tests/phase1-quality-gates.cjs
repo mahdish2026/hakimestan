@@ -136,13 +136,18 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   // فیلم‌های مطالعاتی که به درخواست صاحب پروژه در سایت هستند.
   const motaleatFilms = htmlFiles.filter((f) => /^games\/motaleat-film-[a-z0-9-]+\.html$/.test(f)).length;
   const chapterEndStations = htmlFiles.filter((f) => /^games\/math-ch[1-7]-end\.html$/.test(f)).length;
+  // ایستگاه‌های پایان فصل مطالعات (به درخواست صاحب پروژه در سایت و کاملاً وصل) و صفحهٔ نمونهٔ گواهی‌نامهٔ A4
+  const motaleatStations = htmlFiles.filter((f) => /^games\/motaleat-chapter[1-5]-end\.html$/.test(f)).length;
+  const certificatePages = htmlFiles.filter((f) => /^certificates\/[a-z0-9-]+\.html$/.test(f)).length;
   const unlistedMathPreviews = htmlFiles.filter((f) => /^tools\/math-film\/(?:chapter[23]|reading-pages)\/.+\/index\.html$/.test(f)).length;
   // Interactive Negaresh lessons are site pages too; count them dynamically so
   // adding a lesson does not require weakening the page-coverage assertion.
   const negareshFilms = htmlFiles.filter((f) => /^games\/negaresh5-(?:d\d\d|c\d\d)\.html$/.test(f)).length;
   assert.equal(chapterEndStations, 7, 'one end-of-chapter station per mathematics chapter');
+  assert.equal(motaleatStations, 2, 'the two end-of-chapter social-studies stations');
+  assert.equal(certificatePages, 1, 'the A4 certificate sample page');
   assert.equal(unlistedMathPreviews, 13, 'all chapter-two, chapter-three and reading-page previews remain unlisted');
-  assert.equal(htmlFiles.length, 63 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms + motaleatPrograms.length + chapterEndStations + unlistedMathPreviews + negareshFilms, 'expected the existing pages, seven chapter-end stations, thirteen unlisted math previews and all Negaresh lesson and chapter pages');
+  assert.equal(htmlFiles.length, 62 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms + motaleatPrograms.length + chapterEndStations + motaleatStations + certificatePages + unlistedMathPreviews + negareshFilms, 'expected the existing pages, the math and social-studies chapter-end stations, the A4 certificate sample, thirteen unlisted math previews and all Negaresh lesson and chapter pages');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;
