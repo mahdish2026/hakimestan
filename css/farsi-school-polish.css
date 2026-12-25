@@ -76,3 +76,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #2b59c3; outline-offs
 .film-card .film-desc { flex: 1 1 auto; }
 /* بین دو بخش فاصلهٔ یکنواخت و یک خط راهنما */
 .film-shelf + .film-shelf { margin-top: 8px; }
+
+/* ── تم‌های تیره (شب، اقیانوس، جنگل، یلدا): رنگ‌های تیرهٔ پوستهٔ روشن
+   روی کارت‌های تیره خوانا نیستند — از توکن‌های تم پیروی کنند ── */
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card .film-title{ color:var(--ink); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card .film-kind{ color:var(--film-text-accent); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card .film-desc,
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card .film-progress-copy{ color:var(--muted); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card{ border-color:var(--surface-line); }

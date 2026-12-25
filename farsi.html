@@ -11,7 +11,7 @@
 
 <meta charset="utf-8">
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/farsi-school-polish.css">
+<link rel="stylesheet" href="css/farsi-school-polish.css?v=1405-17-polish1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مدرسه فارسی | حکیمستان</title>
 <link rel="canonical" href="https://hakimistan.ir/farsi.html">
@@ -759,7 +759,7 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .tp-txt
 .film-card[data-film="d17"] { --film-accent:#885372; --poster-a:#925d80; --poster-b:#4e304f; --poster-light:#f4e4ee; }
 /* متن‌های رنگیِ پوستر در پوستهٔ روشن از رنگ هر فیلم استفاده می‌کنند؛ در شب
    به رنگ روشنِ همان پوستر جابه‌جا می‌شوند تا روی کارت تیره خوانا بمانند. */
-body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-card { --film-text-accent:var(--poster-light); }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-card { --film-text-accent:var(--poster-light); }
 .film-card:hover { transform:translateY(-3px); border-color:color-mix(in srgb,var(--film-accent) 55%,var(--surface-line)); box-shadow:0 16px 34px color-mix(in srgb,var(--film-accent) 18%,transparent); }
 .film-card:focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
 .film-poster {
@@ -793,7 +793,10 @@ body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-c
 .film-card-cta { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:12px; color:var(--film-text-accent); font-size:.82rem; font-weight:900; }
 .film-arrow { display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:50%; color:#fff; background:var(--film-accent); transition:transform .2s ease; }
 .film-card:hover .film-arrow { transform:translateX(-3px); }
-body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"]) .film-shelf-count strong { color:#8ce1d0; }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-shelf:not(.negaresh-film-shelf) .film-shelf-eyebrow { color:#f2b464; }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .negaresh-film-shelf .film-shelf-eyebrow { color:#7fd6c9; }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .film-shelf:not(.negaresh-film-shelf) .film-shelf-count strong { color:#f2b464; }
+body:is([data-theme="night"],[data-theme="ocean"],[data-theme="forest"],[data-theme="yalda"]) .negaresh-film-shelf .film-shelf-count strong { color:#7fd6c9; }
 @media (max-width:600px) {
   .film-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
   .film-card { grid-template-columns:minmax(100px,30%) minmax(0,1fr); min-height:200px; }
