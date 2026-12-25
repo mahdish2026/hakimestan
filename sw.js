@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.614';
+const VERSION = 'hakim-v1.5.615';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -483,6 +483,10 @@ const PREFETCH_PAGES = [
   './games/math-film/ab/art/pollution.jpg',
   './games/math-film/ab/art/qanat.jpg',
   './games/math-film/ab/art/river.jpg',
+  './games/motaleat-chapter1-end.html',
+  './games/motaleat-stations/station.css',
+  './games/motaleat-stations/engine.js',
+  './games/motaleat-stations/chapter1.data.js',
   './games/motaleat-film-sanat.html',
   './games/math-film/sanat/data.js',
   './games/math-film/sanat/anim.js',

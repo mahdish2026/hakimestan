@@ -144,6 +144,7 @@
     { id: 'motaleat-film-goruh', title: 'فیلم مطالعات: من عضو گروه هستم', cat: 'مطالعات اجتماعی', icon: '🎬', href: 'games/motaleat-film-goruh.html', keys: ['hakim.mathfilm.v1'], film: 'goruh' },
     { id: 'motaleat-film-jamiyat', title: 'فیلم مطالعات: جمعیت ایران', cat: 'مطالعات اجتماعی', icon: '🎬', href: 'games/motaleat-film-jamiyat.html', keys: ['hakim.mathfilm.v1'], film: 'jamiyat' },
     { id: 'motaleat-film-ab', title: 'فیلم مطالعات: منابع آب ایران', cat: 'مطالعات اجتماعی', icon: '🎬', href: 'games/motaleat-film-ab.html', keys: ['hakim.mathfilm.v1'], film: 'ab' },
+    { id: 'motaleat-chapter1-end', title: 'ایستگاه پایان فصل ۱ مطالعات: ارتباط، احساسات، همدلی و گروه (ص ۲ تا ۲۱)', cat: 'مطالعات اجتماعی', icon: '🏁', href: 'games/motaleat-chapter1-end.html', keys: ['hakim.motst.v1'], program: 'motaleat-ch1' },
     { id: 'motaleat-film-sanat', title: 'فیلم مطالعات: از موادّ اوّلیه تا کالا', cat: 'مطالعات اجتماعی', icon: '🎬', href: 'games/motaleat-film-sanat.html', keys: ['hakim.mathfilm.v1'], film: 'sanat' },
     { id: 'mahalle-hamdeli', title: 'محلهٔ همدلی (زندگی با دیگران)', cat: 'مطالعات اجتماعی', icon: '🚲', href: 'games/mahalle-hamdeli.html', keys: ['hakim.hamdeli.v1'] },
     { id: 'shahr-ghesseha', title: 'شهر قصه‌ها (فارسی پنجم)', cat: 'فارسی و نگارش', icon: '🪄', href: 'games/shahr-ghesseha.html', keys: ['hakim.ghesseha.v1'] },

@@ -1,0 +1,88 @@
+/* ایستگاه پایان فصل مطالعات اجتماعی — طرح کاشی، سبز حکیمستان و طلایی */
+:root{
+  --st-teal:#1f6f5c; --st-teal2:#2a8a72; --st-gold:#b98b3f; --st-ink:#22302b;
+  --st-muted:#6b7a74; --st-line:#e2e6e0; --st-bg:#f7f6f1; --st-card:#ffffff;
+  --st-ok:#2b8a5b; --st-no:#c0392b; --st-soft:#eef7f2;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--st-bg);color:var(--st-ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.7}
+a{color:var(--st-teal)}
+.st-skip{position:absolute;right:-9999px}
+.st-skip:focus{right:8px;top:8px;background:#fff;padding:8px 12px;border-radius:10px;z-index:99}
+
+/* نوار بالا */
+.st-top{background:linear-gradient(120deg,#17594a,#2a8a72);color:#fff;border-bottom:3px solid var(--st-gold)}
+.st-top-in{max-width:1080px;margin:0 auto;padding:14px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.st-brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff}
+.st-badge{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--st-teal);display:grid;place-items:center;font-weight:900;font-size:1.2rem;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.st-brand h1{font-size:1.12rem;margin:0;font-weight:900}
+.st-brand small{display:block;font-size:.78rem;opacity:.9}
+.st-nav{display:flex;gap:8px;flex-wrap:wrap}
+.st-nav a,.st-nav button{font:inherit;font-size:.82rem;padding:8px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;text-decoration:none;cursor:pointer}
+.st-nav a:hover,.st-nav button:hover{background:rgba(255,255,255,.24);border-color:#fff}
+
+/* قاب اصلی */
+.st-wrap{max-width:1080px;margin:0 auto;padding:18px 16px 48px}
+.st-hero{background:#fff;border:1.5px solid var(--st-line);border-radius:20px;padding:16px 18px;margin-bottom:14px;box-shadow:0 10px 26px rgba(31,111,92,.07)}
+.st-hero h2{margin:.1em 0 .3em;font-size:1.05rem}
+.st-hero p{margin:0;color:var(--st-muted);font-size:.88rem}
+.st-meter{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.st-pill{background:var(--st-soft);border:1.5px solid #cfe6dc;color:#17594a;border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:800}
+.st-pill.gold{background:#fdf6e7;border-color:#ecd9b0;color:#8a5a12}
+
+/* تب‌ها */
+.st-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.st-tab{font:inherit;font-size:.88rem;font-weight:800;padding:9px 14px;border-radius:14px;border:1.5px solid var(--st-line);background:#fff;color:var(--st-ink);cursor:pointer;display:flex;gap:8px;align-items:center}
+.st-tab[aria-selected="true"]{background:var(--st-teal);border-color:var(--st-teal);color:#fff}
+.st-tab b{font-size:.72rem;background:rgba(0,0,0,.08);border-radius:999px;padding:1px 8px}
+.st-tab[aria-selected="true"] b{background:rgba(255,255,255,.25)}
+
+/* کارت‌ها */
+.st-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(232px,1fr))}
+.st-card{background:var(--st-card);border:1.5px solid var(--st-line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 20px rgba(31,111,92,.06)}
+.st-card h3{margin:0;font-size:.98rem;display:flex;gap:8px;align-items:center}
+.st-card p{margin:0;font-size:.8rem;color:var(--st-muted);min-height:2.6em}
+.st-card .st-go{margin-top:auto;font:inherit;font-weight:900;font-size:.85rem;padding:9px 12px;border-radius:12px;border:none;background:var(--st-teal);color:#fff;cursor:pointer}
+.st-card .st-go:hover{background:var(--st-teal2)}
+.st-card.done{border-color:#b7dcc9;background:linear-gradient(180deg,#f7fdfa,#fff)}
+.st-stars{letter-spacing:2px;color:var(--st-gold);font-size:.9rem}
+.st-emoji{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#e7f3ee,#f7f2e6);border:1.5px solid #d6e7dd;display:grid;place-items:center;font-size:1rem;font-weight:900;color:var(--st-teal)}
+
+/* صفحهٔ بازی و آزمون */
+.st-panel{background:#fff;border:1.5px solid var(--st-line);border-radius:20px;padding:16px;box-shadow:0 10px 26px rgba(31,111,92,.07)}
+.st-panel h2{margin:.1em 0 .2em;font-size:1.02rem}
+.st-progress{height:9px;border-radius:999px;background:#edf1ee;overflow:hidden;margin:10px 0 14px}
+.st-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--st-teal),var(--st-gold));transition:width .3s}
+.st-q{font-size:1rem;font-weight:800;margin:6px 0 12px}
+.st-scene{background:var(--st-soft);border:1.5px dashed #cfe6dc;border-radius:14px;padding:12px;font-size:.9rem;margin-bottom:12px}
+.st-opts{display:grid;gap:9px}
+.st-opt{font:inherit;text-align:right;font-size:.9rem;padding:11px 13px;border-radius:14px;border:1.5px solid var(--st-line);background:#fff;cursor:pointer;transition:.15s}
+.st-opt:hover{border-color:var(--st-teal);background:#f6fbf9}
+.st-opt[disabled]{cursor:default;opacity:.95}
+.st-opt.right{border-color:var(--st-ok);background:#eefaf3;font-weight:900}
+.st-opt.wrong{border-color:var(--st-no);background:#fdeeec}
+.st-fb{margin-top:12px;border-radius:14px;padding:11px 13px;font-size:.86rem;display:none}
+.st-fb.show{display:block}
+.st-fb.ok{background:#eefaf3;border:1.5px solid #b7dcc9;color:#1f6b45}
+.st-fb.no{background:#fdeeec;border:1.5px solid #f0c6bf;color:#8f2a1c}
+.st-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.st-btn{font:inherit;font-weight:900;font-size:.88rem;padding:10px 16px;border-radius:13px;border:1.5px solid var(--st-teal);background:var(--st-teal);color:#fff;cursor:pointer}
+.st-btn.ghost{background:#fff;color:var(--st-teal)}
+.st-btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* کارنامه و گواهی */
+.st-score{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.st-ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.25rem;color:var(--st-teal);background:conic-gradient(var(--st-teal) calc(var(--p)*1%),#e9efeb 0)}
+.st-ring span{width:82px;height:82px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.st-certbox{margin-top:14px}
+.st-lock{background:#fdf6e7;border:1.5px solid #ecd9b0;color:#8a5a12;border-radius:14px;padding:12px;font-size:.87rem}
+.st-foot{max-width:1080px;margin:0 auto;padding:0 16px 30px;color:var(--st-muted);font-size:.78rem;text-align:center}
+@media (max-width:560px){
+  .st-brand h1{font-size:1rem}
+  .st-tab{font-size:.8rem;padding:8px 10px}
+  .st-panel{padding:12px}
+  .st-ring{width:88px;height:88px}
+  .st-ring span{width:68px;height:68px;font-size:1.05rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
