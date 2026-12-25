@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.608';
+const VERSION = 'hakim-v1.5.609';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -61,7 +61,7 @@ const SHELL_ASSETS = [
   './hakim-core.js',
   './back-to-lobby.js',
   './css/fonts.css',
-  './css/farsi-school-polish.css',
+  './css/farsi-school-polish.css?v=1405-17-polish1',
   './css/azmoon-fonts.css',
   './css/a11y.css',
   './css/folio.css',
