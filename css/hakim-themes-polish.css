@@ -177,7 +177,7 @@ body[data-theme="nowruz"] .sd-fish-b{ transform:none; }
    پنل حکیم/دکمه‌ها/ارتفاع صفحه روی <html> می‌گذارد (پیش‌فرض: طراحیِ تأییدشدهٔ 1280×800):
      --nl   خط آب از کف صفحه (px)      --dxp  عمق شیرجه + 80 (بدون واحد)
      --lift ارتفاع پرش‌ها (px)         --rl   نسبت چرخش = lift/55 */
-:root{ --nl:648px; --dxp:725; --lift:55; --rl:1; }
+:root{ --nl:81vh; --dxp:725; --lift:55; --rl:1; --dd:28; --bob:1; }
 body[data-theme="nowruz"] .sd-fish-a{ bottom:calc(100% - var(--nl)); left:0; }
 body[data-theme="nowruz"] .sd-fish-b{ bottom:calc(100% - var(--nl) - 64px); right:14%; }
 body[data-theme="nowruz"] .sd-water{
@@ -238,37 +238,31 @@ body[data-theme="nowruz"] .sd-drop{ display:none; }
   }
 }
 
-/* چیدمان ستونی (زیر ۸۶۰px): فاصلهٔ دکمه‌ها تا پنل حکیم ~۴۲px است و اصلاً جایی
-   برای ماهی نیست — فقط آب و موج متحرک می‌ماند. بالاتر از آن، اسکریپت هندسه را
-   می‌سنجد و اگر جای معتبری پیدا نشود خودش کلاس nz-off می‌گذارد (اینجا فقط
-   پیش‌فرض بدون جاوااسکریپت). ماهی دوم فقط وقتی زیر دکمه‌ها/بالای آمار جا دارد
-   (nz-noB حذف می‌شود) نشان داده می‌شود. */
-@media (max-width:860px){
-  body[data-theme="nowruz"] .sd-fish-a,
-  body[data-theme="nowruz"] .sd-fish-b,
-  body[data-theme="nowruz"] .sd-splash,
-  body[data-theme="nowruz"] .sd-drop{ display:none; }
-}
+/* اسکریپت داخل index.html سه حالت دارد: nz-off (جایی برای ماهی نیست — فقط آب)،
+   nz-swim (شکاف تنگ بین دکمه‌ها و پنل — بدون پاشش) و nz-noB (ماهی دوم جا ندارد).
+   پیش‌فرض بدون جاوااسکریپت: آب با ارتفاع نسبی ۸۱vh. */
 html.nz-off body[data-theme="nowruz"] .sd-fish-a,
 html.nz-off body[data-theme="nowruz"] .sd-fish-b,
 html.nz-off body[data-theme="nowruz"] .sd-splash,
 html.nz-off body[data-theme="nowruz"] .sd-drop,
-html.nz-noB body[data-theme="nowruz"] .sd-fish-b{ display:none; }
+html.nz-noB body[data-theme="nowruz"] .sd-fish-b,
+html.nz-swim body[data-theme="nowruz"] .sd-splash,
+html.nz-swim body[data-theme="nowruz"] .sd-drop{ display:none; }
 
 /* مسیر ماهی نارنجی: ورود از چپ → شنا با تاب‌خوردگی ملایم → پرش کوچک (۱۱–۱۸٪) →
    شنا → پرش میانی (۲۶–۳۳٪) → پرش بلند (۳۴–۴۸٪) → فرود با پاشش → شیرجه و سُر زیر آب → محو. */
 @keyframes hk-leap{
   0%{transform:translateX(0px) translateY(0px) rotate(calc(var(--rl) * -1.7 * 1deg)) scaleX(-1);opacity:0}
-  1%{transform:translateX(calc((var(--dxp) - 80) * 0.0208 * 1px)) translateY(-0.3px) rotate(calc(var(--rl) * -1.2 * 1deg)) scaleX(-1);opacity:0.25}
-  2%{transform:translateX(calc((var(--dxp) - 80) * 0.0417 * 1px)) translateY(-1.5px) rotate(calc(var(--rl) * 1.5 * 1deg)) scaleX(-1);opacity:0.5}
-  3%{transform:translateX(calc((var(--dxp) - 80) * 0.0625 * 1px)) translateY(-2.0px) rotate(calc(var(--rl) * 3.9 * 1deg)) scaleX(-1);opacity:0.75}
+  1%{transform:translateX(calc((var(--dxp) - 80) * 0.0208 * 1px)) translateY(calc(var(--bob) * -0.3 * 1px)) rotate(calc(var(--rl) * -1.2 * 1deg)) scaleX(-1);opacity:0.25}
+  2%{transform:translateX(calc((var(--dxp) - 80) * 0.0417 * 1px)) translateY(calc(var(--bob) * -1.5 * 1px)) rotate(calc(var(--rl) * 1.5 * 1deg)) scaleX(-1);opacity:0.5}
+  3%{transform:translateX(calc((var(--dxp) - 80) * 0.0625 * 1px)) translateY(calc(var(--bob) * -2.0 * 1px)) rotate(calc(var(--rl) * 3.9 * 1deg)) scaleX(-1);opacity:0.75}
   4%{transform:translateX(calc((var(--dxp) - 80) * 0.0833 * 1px)) translateY(0px) rotate(calc(var(--rl) * 4.2 * 1deg)) scaleX(-1);opacity:1}
-  5%{transform:translateX(calc((var(--dxp) - 80) * 0.1042 * 1px)) translateY(3.5px) rotate(calc(var(--rl) * 2.8 * 1deg)) scaleX(-1);opacity:1}
-  6%{transform:translateX(calc((var(--dxp) - 80) * 0.1250 * 1px)) translateY(4.9px) rotate(calc(var(--rl) * 0.4 * 1deg)) scaleX(-1);opacity:1}
-  7%{transform:translateX(calc((var(--dxp) - 80) * 0.1458 * 1px)) translateY(2.9px) rotate(calc(var(--rl) * -2.2 * 1deg)) scaleX(-1);opacity:1}
+  5%{transform:translateX(calc((var(--dxp) - 80) * 0.1042 * 1px)) translateY(calc(var(--bob) * 3.5 * 1px)) rotate(calc(var(--rl) * 2.8 * 1deg)) scaleX(-1);opacity:1}
+  6%{transform:translateX(calc((var(--dxp) - 80) * 0.1250 * 1px)) translateY(calc(var(--bob) * 4.9 * 1px)) rotate(calc(var(--rl) * 0.4 * 1deg)) scaleX(-1);opacity:1}
+  7%{transform:translateX(calc((var(--dxp) - 80) * 0.1458 * 1px)) translateY(calc(var(--bob) * 2.9 * 1px)) rotate(calc(var(--rl) * -2.2 * 1deg)) scaleX(-1);opacity:1}
   8%{transform:translateX(calc((var(--dxp) - 80) * 0.1667 * 1px)) translateY(0px) rotate(calc(var(--rl) * -4 * 1deg)) scaleX(-1);opacity:1}
-  9%{transform:translateX(calc((var(--dxp) - 80) * 0.1875 * 1px)) translateY(-1.0px) rotate(calc(var(--rl) * -11.9 * 1deg)) scaleX(-1);opacity:1}
-  10%{transform:translateX(calc((var(--dxp) - 80) * 0.2083 * 1px)) translateY(-0.4px) rotate(calc(var(--rl) * -20.3 * 1deg)) scaleX(-1);opacity:1}
+  9%{transform:translateX(calc((var(--dxp) - 80) * 0.1875 * 1px)) translateY(calc(var(--bob) * -1.0 * 1px)) rotate(calc(var(--rl) * -11.9 * 1deg)) scaleX(-1);opacity:1}
+  10%{transform:translateX(calc((var(--dxp) - 80) * 0.2083 * 1px)) translateY(calc(var(--bob) * -0.4 * 1px)) rotate(calc(var(--rl) * -20.3 * 1deg)) scaleX(-1);opacity:1}
   11%{transform:translateX(calc((var(--dxp) - 80) * 0.2292 * 1px)) translateY(0px) rotate(calc(var(--rl) * -26.3 * 1deg)) scaleX(-1);opacity:1}
   12%{transform:translateX(calc((var(--dxp) - 80) * 0.2500 * 1px)) translateY(calc(var(--lift) * -0.4007 * 1px)) rotate(calc(var(--rl) * -29.4 * 1deg)) scaleX(-1);opacity:1}
   13%{transform:translateX(calc((var(--dxp) - 80) * 0.2708 * 1px)) translateY(calc(var(--lift) * -0.6679 * 1px)) rotate(calc(var(--rl) * -26.9 * 1deg)) scaleX(-1);opacity:1}
@@ -277,13 +271,13 @@ html.nz-noB body[data-theme="nowruz"] .sd-fish-b{ display:none; }
   16%{transform:translateX(calc((var(--dxp) - 80) * 0.3333 * 1px)) translateY(calc(var(--lift) * -0.6679 * 1px)) rotate(calc(var(--rl) * 26.9 * 1deg)) scaleX(-1);opacity:1}
   17%{transform:translateX(calc((var(--dxp) - 80) * 0.3542 * 1px)) translateY(calc(var(--lift) * -0.4007 * 1px)) rotate(calc(var(--rl) * 28.8 * 1deg)) scaleX(-1);opacity:1}
   18%{transform:translateX(calc((var(--dxp) - 80) * 0.3750 * 1px)) translateY(0px) rotate(calc(var(--rl) * 24.3 * 1deg)) scaleX(-1);opacity:1}
-  19%{transform:translateX(calc((var(--dxp) - 80) * 0.3958 * 1px)) translateY(-0.5px) rotate(calc(var(--rl) * 17.6 * 1deg)) scaleX(-1);opacity:1}
-  20%{transform:translateX(calc((var(--dxp) - 80) * 0.4167 * 1px)) translateY(-2.5px) rotate(calc(var(--rl) * 9.9 * 1deg)) scaleX(-1);opacity:1}
-  21%{transform:translateX(calc((var(--dxp) - 80) * 0.4375 * 1px)) translateY(-3.0px) rotate(calc(var(--rl) * 2.7 * 1deg)) scaleX(-1);opacity:1}
+  19%{transform:translateX(calc((var(--dxp) - 80) * 0.3958 * 1px)) translateY(calc(var(--bob) * -0.5 * 1px)) rotate(calc(var(--rl) * 17.6 * 1deg)) scaleX(-1);opacity:1}
+  20%{transform:translateX(calc((var(--dxp) - 80) * 0.4167 * 1px)) translateY(calc(var(--bob) * -2.5 * 1px)) rotate(calc(var(--rl) * 9.9 * 1deg)) scaleX(-1);opacity:1}
+  21%{transform:translateX(calc((var(--dxp) - 80) * 0.4375 * 1px)) translateY(calc(var(--bob) * -3.0 * 1px)) rotate(calc(var(--rl) * 2.7 * 1deg)) scaleX(-1);opacity:1}
   22%{transform:translateX(calc((var(--dxp) - 80) * 0.4583 * 1px)) translateY(0px) rotate(calc(var(--rl) * 2.4 * 1deg)) scaleX(-1);opacity:1}
-  23%{transform:translateX(calc((var(--dxp) - 80) * 0.4792 * 1px)) translateY(3.0px) rotate(calc(var(--rl) * 2.7 * 1deg)) scaleX(-1);opacity:1}
-  24%{transform:translateX(calc((var(--dxp) - 80) * 0.5000 * 1px)) translateY(2.5px) rotate(calc(var(--rl) * -7.4 * 1deg)) scaleX(-1);opacity:1}
-  25%{transform:translateX(calc((var(--dxp) - 80) * 0.5208 * 1px)) translateY(0.5px) rotate(calc(var(--rl) * -21.8 * 1deg)) scaleX(-1);opacity:1}
+  23%{transform:translateX(calc((var(--dxp) - 80) * 0.4792 * 1px)) translateY(calc(var(--bob) * 3.0 * 1px)) rotate(calc(var(--rl) * 2.7 * 1deg)) scaleX(-1);opacity:1}
+  24%{transform:translateX(calc((var(--dxp) - 80) * 0.5000 * 1px)) translateY(calc(var(--bob) * 2.5 * 1px)) rotate(calc(var(--rl) * -7.4 * 1deg)) scaleX(-1);opacity:1}
+  25%{transform:translateX(calc((var(--dxp) - 80) * 0.5208 * 1px)) translateY(calc(var(--bob) * 0.5 * 1px)) rotate(calc(var(--rl) * -21.8 * 1deg)) scaleX(-1);opacity:1}
   26%{transform:translateX(calc((var(--dxp) - 80) * 0.5417 * 1px)) translateY(0px) rotate(calc(var(--rl) * -31.4 * 1deg)) scaleX(-1);opacity:1}
   27%{transform:translateX(calc((var(--dxp) - 80) * 0.5625 * 1px)) translateY(calc(var(--lift) * -0.4453 * 1px)) rotate(calc(var(--rl) * -33.3 * 1deg)) scaleX(-1);opacity:1}
   28%{transform:translateX(calc((var(--dxp) - 80) * 0.5833 * 1px)) translateY(calc(var(--lift) * -0.7421 * 1px)) rotate(calc(var(--rl) * -28.8 * 1deg)) scaleX(-1);opacity:1}
@@ -307,58 +301,58 @@ html.nz-noB body[data-theme="nowruz"] .sd-fish-b{ display:none; }
   46%{transform:translateX(calc((var(--dxp) - 80) * 0.9583 * 1px)) translateY(calc(var(--lift) * -0.4898 * 1px)) rotate(calc(var(--rl) * 38.3 * 1deg)) scaleX(-1);opacity:1}
   47%{transform:translateX(calc((var(--dxp) - 80) * 0.9792 * 1px)) translateY(calc(var(--lift) * -0.2653 * 1px)) rotate(calc(var(--rl) * 41.9 * 1deg)) scaleX(-1);opacity:1}
   48%{transform:translateX(calc((var(--dxp) - 80) * 1.0000 * 1px)) translateY(0px) rotate(calc(var(--rl) * 47.8 * 1deg)) scaleX(-1);opacity:1}
-  49%{transform:translateX(calc((var(--dxp) - 80) * 1px + 1.56px)) translateY(0.8px) rotate(calc(var(--rl) * 54.2 * 1deg)) scaleX(-1);opacity:1}
-  50%{transform:translateX(calc((var(--dxp) - 80) * 1px + 3.12px)) translateY(3.1px) rotate(calc(var(--rl) * 60.3 * 1deg)) scaleX(-1);opacity:1}
-  51%{transform:translateX(calc((var(--dxp) - 80) * 1px + 4.69px)) translateY(7.0px) rotate(calc(var(--rl) * 66.8 * 1deg)) scaleX(-1);opacity:1}
-  52%{transform:translateX(calc((var(--dxp) - 80) * 1px + 6.25px)) translateY(12.4px) rotate(calc(var(--rl) * 70 * 1deg)) scaleX(-1);opacity:1}
-  53%{transform:translateX(calc((var(--dxp) - 80) * 1px + 7.81px)) translateY(19.4px) rotate(calc(var(--rl) * 59.4 * 1deg)) scaleX(-1);opacity:1}
-  54%{transform:translateX(calc((var(--dxp) - 80) * 1px + 9.38px)) translateY(28.0px) rotate(calc(var(--rl) * 45.1 * 1deg)) scaleX(-1);opacity:1}
-  55%{transform:translateX(calc((var(--dxp) - 80) * 1px + 10.94px)) translateY(28px) rotate(calc(var(--rl) * 29.9 * 1deg)) scaleX(-1);opacity:1}
-  56%{transform:translateX(calc((var(--dxp) - 80) * 1px + 12.50px)) translateY(28px) rotate(calc(var(--rl) * 14.1 * 1deg)) scaleX(-1);opacity:1}
-  57%{transform:translateX(calc((var(--dxp) - 80) * 1px + 14.06px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  58%{transform:translateX(calc((var(--dxp) - 80) * 1px + 15.62px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  59%{transform:translateX(calc((var(--dxp) - 80) * 1px + 17.19px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  60%{transform:translateX(calc((var(--dxp) - 80) * 1px + 18.75px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  61%{transform:translateX(calc((var(--dxp) - 80) * 1px + 20.31px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  62%{transform:translateX(calc((var(--dxp) - 80) * 1px + 21.88px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  63%{transform:translateX(calc((var(--dxp) - 80) * 1px + 23.44px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  64%{transform:translateX(calc((var(--dxp) - 80) * 1px + 25.00px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  65%{transform:translateX(calc((var(--dxp) - 80) * 1px + 26.56px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  66%{transform:translateX(calc((var(--dxp) - 80) * 1px + 28.12px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  67%{transform:translateX(calc((var(--dxp) - 80) * 1px + 29.69px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  68%{transform:translateX(calc((var(--dxp) - 80) * 1px + 31.25px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  69%{transform:translateX(calc((var(--dxp) - 80) * 1px + 32.81px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  70%{transform:translateX(calc((var(--dxp) - 80) * 1px + 34.38px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  71%{transform:translateX(calc((var(--dxp) - 80) * 1px + 35.94px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  72%{transform:translateX(calc((var(--dxp) - 80) * 1px + 37.50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  73%{transform:translateX(calc((var(--dxp) - 80) * 1px + 39.06px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  74%{transform:translateX(calc((var(--dxp) - 80) * 1px + 40.62px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:1}
-  75%{transform:translateX(calc((var(--dxp) - 80) * 1px + 42.19px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0.83}
-  76%{transform:translateX(calc((var(--dxp) - 80) * 1px + 43.75px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0.67}
-  77%{transform:translateX(calc((var(--dxp) - 80) * 1px + 45.31px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0.5}
-  78%{transform:translateX(calc((var(--dxp) - 80) * 1px + 46.88px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0.33}
-  79%{transform:translateX(calc((var(--dxp) - 80) * 1px + 48.44px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0.17}
-  80%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50.00px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  81%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  82%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  83%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  84%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  85%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  86%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  87%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  88%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  89%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  90%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  91%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  92%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  93%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  94%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  95%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  96%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  97%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  98%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  99%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
-  100%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(28px) rotate(0deg) scaleX(-1);opacity:0}
+  49%{transform:translateX(calc((var(--dxp) - 80) * 1px + 1.56px)) translateY(calc(var(--dd) * 0.0278 * 1px)) rotate(calc(var(--rl) * 54.2 * 1deg)) scaleX(-1);opacity:1}
+  50%{transform:translateX(calc((var(--dxp) - 80) * 1px + 3.12px)) translateY(calc(var(--dd) * 0.1111 * 1px)) rotate(calc(var(--rl) * 60.3 * 1deg)) scaleX(-1);opacity:1}
+  51%{transform:translateX(calc((var(--dxp) - 80) * 1px + 4.69px)) translateY(calc(var(--dd) * 0.2500 * 1px)) rotate(calc(var(--rl) * 66.8 * 1deg)) scaleX(-1);opacity:1}
+  52%{transform:translateX(calc((var(--dxp) - 80) * 1px + 6.25px)) translateY(calc(var(--dd) * 0.4444 * 1px)) rotate(calc(var(--rl) * 70 * 1deg)) scaleX(-1);opacity:1}
+  53%{transform:translateX(calc((var(--dxp) - 80) * 1px + 7.81px)) translateY(calc(var(--dd) * 0.6944 * 1px)) rotate(calc(var(--rl) * 59.4 * 1deg)) scaleX(-1);opacity:1}
+  54%{transform:translateX(calc((var(--dxp) - 80) * 1px + 9.38px)) translateY(calc(var(--dd) * 1.0000 * 1px)) rotate(calc(var(--rl) * 45.1 * 1deg)) scaleX(-1);opacity:1}
+  55%{transform:translateX(calc((var(--dxp) - 80) * 1px + 10.94px)) translateY(calc(var(--dd) * 1px)) rotate(calc(var(--rl) * 29.9 * 1deg)) scaleX(-1);opacity:1}
+  56%{transform:translateX(calc((var(--dxp) - 80) * 1px + 12.50px)) translateY(calc(var(--dd) * 1px)) rotate(calc(var(--rl) * 14.1 * 1deg)) scaleX(-1);opacity:1}
+  57%{transform:translateX(calc((var(--dxp) - 80) * 1px + 14.06px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  58%{transform:translateX(calc((var(--dxp) - 80) * 1px + 15.62px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  59%{transform:translateX(calc((var(--dxp) - 80) * 1px + 17.19px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  60%{transform:translateX(calc((var(--dxp) - 80) * 1px + 18.75px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  61%{transform:translateX(calc((var(--dxp) - 80) * 1px + 20.31px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  62%{transform:translateX(calc((var(--dxp) - 80) * 1px + 21.88px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  63%{transform:translateX(calc((var(--dxp) - 80) * 1px + 23.44px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  64%{transform:translateX(calc((var(--dxp) - 80) * 1px + 25.00px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  65%{transform:translateX(calc((var(--dxp) - 80) * 1px + 26.56px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  66%{transform:translateX(calc((var(--dxp) - 80) * 1px + 28.12px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  67%{transform:translateX(calc((var(--dxp) - 80) * 1px + 29.69px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  68%{transform:translateX(calc((var(--dxp) - 80) * 1px + 31.25px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  69%{transform:translateX(calc((var(--dxp) - 80) * 1px + 32.81px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  70%{transform:translateX(calc((var(--dxp) - 80) * 1px + 34.38px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  71%{transform:translateX(calc((var(--dxp) - 80) * 1px + 35.94px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  72%{transform:translateX(calc((var(--dxp) - 80) * 1px + 37.50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  73%{transform:translateX(calc((var(--dxp) - 80) * 1px + 39.06px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  74%{transform:translateX(calc((var(--dxp) - 80) * 1px + 40.62px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:1}
+  75%{transform:translateX(calc((var(--dxp) - 80) * 1px + 42.19px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0.83}
+  76%{transform:translateX(calc((var(--dxp) - 80) * 1px + 43.75px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0.67}
+  77%{transform:translateX(calc((var(--dxp) - 80) * 1px + 45.31px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0.5}
+  78%{transform:translateX(calc((var(--dxp) - 80) * 1px + 46.88px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0.33}
+  79%{transform:translateX(calc((var(--dxp) - 80) * 1px + 48.44px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0.17}
+  80%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50.00px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  81%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  82%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  83%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  84%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  85%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  86%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  87%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  88%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  89%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  90%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  91%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  92%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  93%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  94%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  95%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  96%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  97%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  98%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  99%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
+  100%{transform:translateX(calc((var(--dxp) - 80) * 1px + 50px)) translateY(calc(var(--dd) * 1px)) rotate(0deg) scaleX(-1);opacity:0}
 }
 @keyframes hk-fish-back{
   0%{transform:translate(0,0) scaleX(1)}
