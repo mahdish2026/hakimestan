@@ -137,13 +137,85 @@
     if (/بی‌توجه|بی‌تفاوت|تنها|رهایش|ساکت/.test(t))
       return '<g transform="translate(70,26)"><circle r="18" fill="#eef2ef" stroke="#b9c6c0" stroke-width="2.2"/>' +
         '<path d="M-8 -6 l6 6 -6 6 M8 -6 l-6 6 6 6" stroke="#8a9a93" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+    if (/آب|شیر|مسواک|بطری|شلنگ|قطره|آبیاری|رودخانه|قنات|چاه/.test(t))
+      return '<g transform="translate(70,26)">' +
+        '<path d="M0 -18 C10 -2 16 6 16 14 A16 16 0 0 1 -16 14 C-16 6 -10 -2 0 -18 Z" fill="#bfe4f5" stroke="#5aa8cd" stroke-width="2.6"/>' +
+        '<path d="M-7 12 q7 6 14 0" stroke="#5aa8cd" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="-26" cy="20" r="4" fill="#bfe4f5" stroke="#5aa8cd" stroke-width="1.6"/>' +
+        '<circle cx="26" cy="22" r="3" fill="#bfe4f5" stroke="#5aa8cd" stroke-width="1.6"/></g>';
+    if (/وانت|کامیون|نیسان|تریلی|ماشین|بار می‌برم|حمل/.test(t))
+      return '<g transform="translate(70,28)">' +
+        '<rect x="-34" y="-14" width="40" height="24" rx="3" fill="#e7eef7" stroke="#7d95b3" stroke-width="2.2"/>' +
+        '<path d="M6 -6 h16 l10 12 v4 h-26 z" fill="#4a90c2" stroke="#2b6cb0" stroke-width="2"/>' +
+        '<rect x="10" y="-2" width="9" height="7" rx="1.5" fill="#dceaf6"/>' +
+        '<circle cx="-24" cy="13" r="6" fill="#2f3640"/><circle cx="2" cy="13" r="6" fill="#2f3640"/><circle cx="24" cy="13" r="6" fill="#2f3640"/></g>';
+    if (/قطار|راهبر|ریل|باری|واگن|ایستگاه/.test(t))
+      return '<g transform="translate(70,28)">' +
+        '<rect x="-34" y="-14" width="50" height="24" rx="5" fill="#4a90c2"/><rect x="16" y="-10" width="18" height="20" rx="4" fill="#2b6cb0"/>' +
+        '<rect x="-26" y="-8" width="12" height="10" rx="2" fill="#dceaf6"/><rect x="-8" y="-8" width="12" height="10" rx="2" fill="#dceaf6"/>' +
+        '<circle cx="-22" cy="13" r="6" fill="#2f3640"/><circle cx="6" cy="13" r="6" fill="#2f3640"/><circle cx="26" cy="13" r="6" fill="#2f3640"/>' +
+        '<path d="M-40 20 H44" stroke="#b9c6d6" stroke-width="3" stroke-linecap="round"/></g>';
+    if (/هواپیما|پرواز|خلبان|فرودگاه/.test(t))
+      return '<g transform="translate(70,26)">' +
+        '<path d="M-30 4 L18 -6 L34 -2 L20 6 L-6 10 Z" fill="#e7eef7" stroke="#7d95b3" stroke-width="2.2"/>' +
+        '<path d="M-4 2 L-16 -14 L-8 -14 L8 -2 Z" fill="#cfdced" stroke="#7d95b3" stroke-width="1.8"/>' +
+        '<path d="M-2 8 L-12 22 L-4 22 L10 10 Z" fill="#cfdced" stroke="#7d95b3" stroke-width="1.8"/>' +
+        '<path d="M-38 8 q10 -6 20 -2" stroke="#b9c6d6" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>';
+    if (/کشتی|بندر|ناخدا|دریا|بارگیری/.test(t))
+      return '<g transform="translate(70,26)">' +
+        '<path d="M-32 6 H32 L22 20 H-22 Z" fill="#2f5d7c"/>' +
+        '<rect x="-16" y="-10" width="30" height="16" rx="3" fill="#e7eef7" stroke="#9db2c6" stroke-width="2"/>' +
+        '<rect x="-6" y="-20" width="10" height="10" rx="2" fill="#c9d8ea" stroke="#9db2c6" stroke-width="2"/>' +
+        '<path d="M-42 24 q10 -6 20 0 q10 6 20 0 q10 -6 20 0" stroke="#5aa8cd" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>';
+    if (/دوچرخه|پیاده|کلاه ایمنی|مسیر/.test(t))
+      return '<g transform="translate(70,26)">' +
+        '<circle cx="-18" cy="8" r="11" fill="none" stroke="#3d5a80" stroke-width="3"/><circle cx="18" cy="8" r="11" fill="none" stroke="#3d5a80" stroke-width="3"/>' +
+        '<path d="M-18 8 L-2 -8 L10 8 M-2 -8 L18 8" stroke="#3d5a80" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="-2" cy="-14" r="5" fill="#e0a63f"/></g>';
+    if (/مترو|ترافیک|شهری/.test(t))
+      return '<g transform="translate(70,26)">' +
+        '<rect x="-30" y="-16" width="60" height="26" rx="8" fill="#e7eef7" stroke="#7d95b3" stroke-width="2.4"/>' +
+        '<rect x="-22" y="-9" width="14" height="11" rx="2" fill="#bfd6ea"/><rect x="-2" y="-9" width="14" height="11" rx="2" fill="#bfd6ea"/>' +
+        '<circle cx="-20" cy="14" r="4" fill="#3a4a5a"/><circle cx="20" cy="14" r="4" fill="#3a4a5a"/>' +
+        '<path d="M-36 22 H36" stroke="#b9c6d6" stroke-width="3" stroke-linecap="round"/></g>';
+    if (/جادّه|پل|ساختن|کارگر|شهرداری/.test(t))
+      return '<g transform="translate(70,26)">' +
+        '<path d="M-36 12 H36" stroke="#9aa3ad" stroke-width="12" stroke-linecap="round"/>' +
+        '<path d="M-30 12 H30" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>' +
+        '<rect x="6" y="-20" width="22" height="14" rx="3" fill="#e0a63f"/><circle cx="12" cy="-3" r="4" fill="#3a3a3a"/><circle cx="24" cy="-3" r="4" fill="#3a3a3a"/></g>';
+    if (/کارخانه|ذوب آهن|پتروشیمی|صنعت|معدن|موادّ|اوّلیه/.test(t))
+      return '<g transform="translate(70,26)">' +
+        '<path d="M-30 16 V-6 L-14 -6 V-16 L2 -6 V-16 L18 -6 V16 Z" fill="#dbe4ef" stroke="#8c9bb0" stroke-width="2.2"/>' +
+        '<rect x="-22" y="4" width="10" height="10" rx="2" fill="#a7b6c9"/><rect x="-4" y="4" width="10" height="10" rx="2" fill="#a7b6c9"/>' +
+        '<path d="M18 -8 q6 -10 12 -4" stroke="#b9c6c0" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>';
+    if (/قانون|مجلس|نماینده|بودجه|مقرّرات|قاعده|مقنّنه|مقننه/.test(t))
+      return '<g transform="translate(70,26)">' +
+        '<rect x="-20" y="-22" width="40" height="44" rx="4" fill="#fffdf8" stroke="#c08b32" stroke-width="2.4"/>' +
+        '<path d="M-12 -12 H12 M-12 -2 H12 M-12 8 H4" stroke="#c08b32" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<circle cx="16" cy="16" r="8" fill="#eefaf1" stroke="#3d8a72" stroke-width="2"/></g>';
+    if (/دادگاه|قاضی|شکایت|تخلف|قضائیه|اختلاف/.test(t))
+      return '<g transform="translate(70,26)">' +
+        '<path d="M0 -20 V16 M-16 16 H16" stroke="#b98b3f" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M-24 -12 H24" stroke="#b98b3f" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M-24 -12 L-32 4 H-16 Z" fill="#eef4fb" stroke="#b98b3f" stroke-width="2"/>' +
+        '<path d="M24 -12 L16 4 H32 Z" fill="#eef4fb" stroke="#b98b3f" stroke-width="2"/></g>';
+    if (/دولت|وزیر|رئیس‌جمهور|اجرا|مجریه|مجریّه/.test(t))
+      return '<g transform="translate(70,26)">' +
+        '<path d="M-30 16 V-2 L0 -18 L30 -2 V16 Z" fill="#eef4fb" stroke="#7d95b3" stroke-width="2.4"/>' +
+        '<rect x="-8" y="2" width="16" height="14" rx="2" fill="#bfd6ea"/>' +
+        '<circle cx="0" cy="-6" r="4" fill="#7d95b3"/></g>';
+    if (/رأی|انتخاب|صندوق|مردم/.test(t))
+      return '<g transform="translate(70,26)">' +
+        '<rect x="-22" y="-8" width="44" height="28" rx="5" fill="#cfe6d5" stroke="#86b79a" stroke-width="2.4"/>' +
+        '<rect x="-9" y="-16" width="18" height="9" rx="2" fill="#5d8a70"/>' +
+        '<rect x="-6" y="-34" width="12" height="16" rx="2" fill="#fffdf8" stroke="#c9bda0" stroke-width="1.8"/></g>';
     if (/اجازه|محترمانه|ببخشید|معذرت|لطفاً|خواهش/.test(t))
       return '<g transform="translate(70,26)"><rect x="-26" y="-16" width="52" height="30" rx="9" fill="#fffdf8" stroke="#c08b32" stroke-width="2.6"/>' +
         '<path d="M-14 -16 v-12 h14 v12" fill="#fdf3e3" stroke="#c08b32" stroke-width="2.4"/>' +
         '<path d="M-16 14 l-6 11 19 -11z" fill="#fffdf8" stroke="#c08b32" stroke-width="2.6"/>' +
         '<path d="M-14 -4 h28 M-14 6 h18" stroke="#c08b32" stroke-width="2.6" stroke-linecap="round"/></g>';
-    return '<g transform="translate(70,26)"><circle r="18" fill="#eef8f4" stroke="#3d8a72" stroke-width="2.4"/>' +
-      '<path d="M-7 1 l5 6 10 -12" stroke="#3d8a72" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+    return '<g transform="translate(70,26)"><circle r="17" fill="#eef8f4" stroke="#9db8ae" stroke-width="2.2"/>' +
+      '<path d="M0 -8 L8 0 L0 8 L-8 0 Z" fill="#cfe3d9" stroke="#9db8ae" stroke-width="1.8"/></g>';
   }
   /* ---------- وضعیت ---------- */
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || { chapters: {} }; } catch (e) { return { chapters: {} }; } }
@@ -335,7 +407,7 @@
       var intro = el('div', 'st-panel');
       intro.innerHTML = '<div class="st-head"><h2>آزمون پایانی فصل ' + fa(D.chapter) + '</h2><span class="st-step">' + fa(D.quiz.length) + ' سؤال</span></div>' +
         '<div class="st-play"><div><div class="st-stage">' + scene('class') + '</div></div><div>' +
-        '<p>سؤال‌ها از هر چهار درس این فصل‌اند: ارتباط و حریم شخصی، احساس‌ها و ترس به‌جا، همدلی، و کار گروهی.</p>' +
+        '<p>' + (D.quizIntro || 'سؤال‌ها از درس‌های همین فصل‌اند.') + '</p>' +
         '<div class="st-scene">هر پاسخ را با <b>دلیلش</b> می‌بینی؛ در پایان کارنامهٔ درصدی و مرور همهٔ سؤال‌ها را داری.</div>' +
         '<div class="st-meter"><span class="st-pill gold">قبولی: ۷۰٪ یا بیشتر</span><span class="st-pill">بازی‌های انجام‌شده: ' + fa(gamesPct(state().s)) + '٪</span></div>' +
         '<div class="st-actions"><button type="button" class="st-btn" data-start>شروع آزمون</button></div></div></div>';
