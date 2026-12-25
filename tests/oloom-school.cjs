@@ -241,6 +241,6 @@ for (let n = 1; n <= 12; n++) {
   assert.deepEqual(miss, [], f + ': every game question has an explanation (why)');
   if (/function ask\(root, G, o, cb\)/.test(L)) assert.ok(L.includes("why: p[1] ? o.why : ''"), f + ': ask() passes the explanation to the answer review');
 }
-// درس دهم مطالعاتِ درایوی در سایت نیست؛ برنامه‌های تعاملی درس‌های ۱ و ۲ در games/motaleat5/ هستند؛ برنامه‌های تمرین ریاضی ص ۸۶–۹۲ نیز در سایت‌اند (tests/riazi5-programs.cjs)
-assert.ok(!exists('games/motaleat5-d10.html') && !exists('games/motaleat5/d10'), 'Drive-only lesson 10 is not on the site');
+// برنامهٔ درایوی مطالعات (تک‌درس) در سایت نیست؛ برنامه‌های تمرین ریاضی ص ۸۶–۹۲ به خواست صاحب پروژه در سایت‌اند (tests/riazi5-programs.cjs)
+assert.ok(!exists('games/motaleat5-d10.html') && !exists('games/motaleat5'), 'Drive-only programs are not on the site');
 console.log(`oloom-school: 12 lessons in textbook order (${built.length} built), progress and site wiring OK`);
