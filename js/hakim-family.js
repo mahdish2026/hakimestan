@@ -146,6 +146,7 @@
     { id: 'motaleat-film-ab', title: 'فیلم مطالعات: منابع آب ایران', cat: 'مطالعات اجتماعی', icon: '🎬', href: 'games/motaleat-film-ab.html', keys: ['hakim.mathfilm.v1'], film: 'ab' },
     { id: 'motaleat-chapter1-end', title: 'ایستگاه پایان فصل ۱ مطالعات: ارتباط، احساسات، همدلی و گروه (ص ۲ تا ۲۱)', cat: 'مطالعات اجتماعی', icon: '🏁', href: 'games/motaleat-chapter1-end.html', keys: ['hakim.motst.v1'], program: 'motaleat-ch1' },
     { id: 'motaleat-film-sanat', title: 'فیلم مطالعات: از موادّ اوّلیه تا کالا', cat: 'مطالعات اجتماعی', icon: '🎬', href: 'games/motaleat-film-sanat.html', keys: ['hakim.mathfilm.v1'], film: 'sanat' },
+    { id: 'motaleat-film-rah', title: 'فیلم مطالعات: راه‌ها و حمل و نقل', cat: 'مطالعات اجتماعی', icon: '🛣️', href: 'games/motaleat-film-rah.html', keys: ['hakim.mathfilm.v1'], film: 'rah' },
     { id: 'mahalle-hamdeli', title: 'محلهٔ همدلی (زندگی با دیگران)', cat: 'مطالعات اجتماعی', icon: '🚲', href: 'games/mahalle-hamdeli.html', keys: ['hakim.hamdeli.v1'] },
     { id: 'shahr-ghesseha', title: 'شهر قصه‌ها (فارسی پنجم)', cat: 'فارسی و نگارش', icon: '🪄', href: 'games/shahr-ghesseha.html', keys: ['hakim.ghesseha.v1'] },
     { id: 'iran-geography', title: 'ایران‌گرد کوچک (جغرافیای ایران)', cat: 'مطالعات اجتماعی', icon: '🧭', href: 'games/iran-geography.html', keys: ['hakim.irangeo.v1'] },
