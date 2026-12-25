@@ -4,13 +4,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const base=process.env.BASE_URL||'http://localhost:8000/';
 
 (async()=>{
-  let chromium=null;
-  if(!process.env.CHROME_PATH){
-   chromium=require('@sparticuz/chromium');
-   if(chromium.inflate && chromium.setupLambdaEnvironment){
-    const cp=require('node:path'),bin=cp.join(cp.dirname(cp.dirname(require.resolve('@sparticuz/chromium'))),'bin');
-    const libRoot=await chromium.inflate(cp.join(bin,'al2023.tar.br'));chromium.setupLambdaEnvironment(cp.join(libRoot,'lib'));
-   }
+  const chromium=require('@sparticuz/chromium');
+  if(!process.env.CHROME_PATH && chromium.inflate && chromium.setupLambdaEnvironment){
+   const cp=require('node:path'),bin=cp.join(cp.dirname(cp.dirname(require.resolve('@sparticuz/chromium'))),'bin');
+   const libRoot=await chromium.inflate(cp.join(bin,'al2023.tar.br'));chromium.setupLambdaEnvironment(cp.join(libRoot,'lib'));
   }
   const chrome=process.env.CHROME_PATH||await (chromium.executablePath||chromium.default.executablePath)();
  const b=await puppeteer.launch({executablePath:chrome,args:['--no-sandbox','--disable-gpu','--autoplay-policy=no-user-gesture-required']});

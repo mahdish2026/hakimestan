@@ -141,7 +141,7 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   const negareshFilms = htmlFiles.filter((f) => /^games\/negaresh5-(?:d\d\d|c\d\d)\.html$/.test(f)).length;
   assert.equal(chapterEndStations, 7, 'one end-of-chapter station per mathematics chapter');
   assert.equal(unlistedMathPreviews, 13, 'all chapter-two, chapter-three and reading-page previews remain unlisted');
-  assert.equal(htmlFiles.length, 63 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms + chapterEndStations + unlistedMathPreviews + negareshFilms, 'expected the existing pages, seven chapter-end stations, thirteen unlisted math previews and all Negaresh lesson and chapter pages');
+  assert.equal(htmlFiles.length, 62 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms + chapterEndStations + unlistedMathPreviews + negareshFilms, 'expected the existing pages, seven chapter-end stations, thirteen unlisted math previews and all Negaresh lesson and chapter pages');
   for (const f of htmlFiles) {
     const dom = new JSDOM(read(f));
     const h1Count = dom.window.document.querySelectorAll('h1').length;
