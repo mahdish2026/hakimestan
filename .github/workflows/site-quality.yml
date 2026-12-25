@@ -46,6 +46,7 @@ jobs:
           run_test tests/mobile-touch-audit.cjs
           run_test tests/motaleat-school.cjs
           run_test tests/motaleat-films.cjs
+          run_test tests/motaleat-programs.cjs
           run_test tests/oloom-school.cjs
           run_test tests/riazi5-programs.cjs
           run_test tests/oloom-steps.cjs
@@ -148,6 +149,9 @@ jobs:
           node tests/studio-dossier-layout-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/oloom-secure-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/motaleat-film-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
+          node tests/motaleat-program-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
+          node tests/motaleat-program-playback-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
+          node tests/motaleat-program-offline-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/oloom-game-review-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/codes-panel-browser.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
           node tests/teacher-dashboard-security.cjs 2> >(while IFS= read -r line; do printf '::error::%s\n' "$line"; done)
