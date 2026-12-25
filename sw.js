@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.616';
+const VERSION = 'hakim-v1.5.619';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -531,6 +531,10 @@ const PREFETCH_PAGES = [
   './games/math-film/sanat/img/q19.jpg',
   './games/math-film/sanat/img/q20.jpg',
   './games/math-film/sanat/img/q21.jpg',
+  './games/math-film/sanat/art/raw-materials.jpg',
+  './games/math-film/sanat/art/factory-floor.jpg',
+  './games/math-film/sanat/art/steel-mill.jpg',
+  './games/math-film/sanat/art/product-shop.jpg',
   './games/motaleat-film-rah.html',
   './games/math-film/rah/data.js',
   './games/math-film/rah/anim.js',
@@ -564,6 +568,11 @@ const PREFETCH_PAGES = [
   './games/math-film/rah/img/q12.jpg',
   './games/math-film/rah/img/q13.jpg',
   './games/math-film/rah/img/q14.jpg',
+  './games/math-film/rah/art/road-village.jpg',
+  './games/math-film/rah/art/old-caravan.jpg',
+  './games/math-film/rah/art/metro-station.jpg',
+  './games/math-film/rah/art/market-goods.jpg',
+  './games/math-film/rah/art/highway-safe.jpg',
   './games/motaleat-film-jamiyat.html',
   './games/math-film/jamiyat/data.js',
   './games/math-film/jamiyat/a/s00.mp3',

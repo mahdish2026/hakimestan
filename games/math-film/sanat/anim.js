@@ -17,8 +17,10 @@ MATHFILM.anims(function (K) {
     return rise(el, el.__bx, el.__by, a, dy);
   }
   function bg(sv, tint) {
-    K.rr(sv, 0, 0, 760, 528, 0, tint || '#f7f6f2');
-    K.rr(sv, 18, 18, 724, 492, 24, '#ffffff', '#e6e2d8', 2);
+    var t2 = tint || '#f7f6f2';
+    K.rr(sv, 0, 0, 760, 528, 0, K.grad(sv, [[t2, 0], ['#ffffff', 1]], { vertical: 1 }));
+    K.rr(sv, 18, 18, 724, 492, 24, K.grad(sv, [['#ffffff', 0], ['#fdfbf5', 1]], { vertical: 1 }), '#e6e2d8', 2);
+    for (var sx = 44; sx < 730; sx += 46) for (var sy = 44; sy < 480; sy += 46) S(sv, 'circle', { cx: sx, cy: sy, r: 1.1, fill: '#e6e0d2', opacity: .5 });
     K.rr(sv, 35, 483, 690, 3, 2, '#eeeade');
     [[61, 70, 7, '#f3c98b'], [698, 75, 5, '#a8d5bd'], [680, 452, 7, '#c7d8f0'], [79, 448, 4, '#e7c6cf']].forEach(function (p) {
       S(sv, 'circle', { cx: p[0], cy: p[1], r: p[2], fill: p[3], opacity: .55 });
@@ -30,7 +32,9 @@ MATHFILM.anims(function (K) {
   }
   function card(sv, x, y, w, h, fill, stroke, sw) {
     var c = K.card(sv, sv, w, h, { fill: fill || '#fff', stroke: stroke || '#e2ddd2', sw: sw == null ? 2 : sw, r: 18 });
-    at(c, x, y); return c;
+    at(c, x, y);
+    try { c.setAttribute('filter', K.shadow(sv, 4)); } catch (e) {}
+    return c;
   }
   function chip(sv, x, y, value, fill, ink, size) {
     var c = K.chip(sv, sv, value, { size: size || 17, bg: fill || '#fff', fill: ink || C.ink, stroke: '#e2ddd2', sw: 1, shadow: false });
@@ -46,9 +50,18 @@ MATHFILM.anims(function (K) {
   function box(sv, x, y, w, h, fill) {
     return S(sv, 'rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 8, fill: fill });
   }
+  function storyArt(sv, cx) {
+    if (!cx.art) return null;
+    var a = K.art(sv, cx.art, { small: { x: 534, y: 30, w: 198 } });
+    a.set(0);
+    return a;
+  }
+  function shrink(a, t, P, i, x, f) {
+    if (a) a.set(1 - P(i, f || 0, 1), x.clk);
+  }
   function bookArt(sv, cx) {
     var id = cx.scene && cx.scene.img;
-    if (!id) return null;
+    if (!id || cx.art) return null;
     var a = K.art(sv, (cx.base || '') + 'img/' + id + '.jpg', { book: true, small: { x: 598, y: 14, w: 142 } });
     a.set(0);
     return a;
@@ -565,13 +578,20 @@ MATHFILM.anims(function (K) {
     var orig = A[k], skip = (k === 'intro' || k === 'recap');
     A[k] = function (sv, cx) {
       var run = orig(sv, cx);
+      var art = storyArt(sv, cx);
       if (!skip) qchip(sv, cx);
       var cue = [], n = 0;
       ((cx && cx.scene && cx.scene.beats) || []).forEach(function (b) {
         if ('s' in b) { cue.push(n); n++; } else { cue.push(n > 0 ? n - 1 : 0); }
       });
+      var shift = 0, lastCue = cue.length - 1;
       return function (t, P, x) {
-        return run(t, function (i, f, d) { var c = cue[i]; return P(c == null ? i : c, f, d); }, x);
+        if (art) art.set(cl(1 - (t - .5) / 1.7), x.clk);
+        return run(t, function (i, f, d) {
+          var c = cue[Math.min(i + shift, Math.max(0, lastCue))];
+          var ff = art ? Math.min(1, (f || 0) + .22) : f;
+          return P(c == null ? i : c, ff, d);
+        }, x);
       };
     };
   });

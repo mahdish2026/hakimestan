@@ -15,8 +15,10 @@ MATHFILM.anims(function (K) {
     return rise(el, el.__bx, el.__by, a, dy);
   }
   function bg(sv, tint) {
-    K.rr(sv, 0, 0, 760, 528, 0, tint || '#f7f6f2');
-    K.rr(sv, 18, 18, 724, 492, 24, '#ffffff', '#e6e2d8', 2);
+    var t2 = tint || '#f7f6f2';
+    K.rr(sv, 0, 0, 760, 528, 0, K.grad(sv, [[t2, 0], ['#ffffff', 1]], { vertical: 1 }));
+    K.rr(sv, 18, 18, 724, 492, 24, K.grad(sv, [['#ffffff', 0], ['#fdfbf5', 1]], { vertical: 1 }), '#e6e2d8', 2);
+    for (var sx = 44; sx < 730; sx += 46) for (var sy = 44; sy < 480; sy += 46) S(sv, 'circle', { cx: sx, cy: sy, r: 1.1, fill: '#e6e0d2', opacity: .5 });
     K.rr(sv, 35, 483, 690, 3, 2, '#eeeade');
     [[61, 70, 7, '#f3c98b'], [698, 75, 5, '#a8d5bd'], [680, 452, 7, '#c7d8f0'], [79, 448, 4, '#e7c6cf']].forEach(function (p) {
       S(sv, 'circle', { cx: p[0], cy: p[1], r: p[2], fill: p[3], opacity: .55 });
@@ -28,7 +30,9 @@ MATHFILM.anims(function (K) {
   }
   function card(sv, x, y, w, h, fill, stroke, sw) {
     var c = K.card(sv, sv, w, h, { fill: fill || '#fff', stroke: stroke || '#e2ddd2', sw: sw == null ? 2 : sw, r: 18 });
-    at(c, x, y); return c;
+    at(c, x, y);
+    try { c.setAttribute('filter', K.shadow(sv, 4)); } catch (e) {}
+    return c;
   }
   function chip(sv, x, y, value, fill, ink, size) {
     var c = K.chip(sv, sv, value, { size: size || 17, bg: fill || '#fff', fill: ink || C.ink, stroke: '#e2ddd2', sw: 1, shadow: false });
@@ -45,9 +49,18 @@ MATHFILM.anims(function (K) {
     return S(sv, 'path', { d: 'M' + x + ' ' + y + ' q' + (w / 6) + ' -' + h + ' ' + (w / 3) + ' 0 q' + (w / 6) + ' ' + h + ' ' + (w / 3) + ' 0',
       fill: 'none', stroke: fill || '#1c7ed6', 'stroke-width': 3, 'stroke-linecap': 'round' });
   }
+  function storyArt(sv, cx) {
+    if (!cx.art) return null;
+    var a = K.art(sv, cx.art, { small: { x: 534, y: 30, w: 198 } });
+    a.set(0);
+    return a;
+  }
+  function shrink(a, t, P, i, x, f) {
+    if (a) a.set(1 - P(i, f || 0, 1), x.clk);
+  }
   function bookArt(sv, cx) {
     var id = cx.scene && cx.scene.img;
-    if (!id) return null;
+    if (!id || cx.art) return null;
     var a = K.art(sv, (cx.base || '') + 'img/' + id + '.jpg', { book: true, small: { x: 598, y: 14, w: 142 } });
     a.set(0);
     return a;
@@ -346,7 +359,7 @@ MATHFILM.anims(function (K) {
     var art = bookArt(sv, cx);
     var sky = K.rr(sv, 40, 96, 520, 120, 14, '#eef4fa');
     var bld = [];
-    [['#dbe6f0', 84, 130], ['#cfdce9', 150, 112], ['#dfe9f3', 214, 138], ['#d3e0ec', 288, 118], ['#e2ecf5', 356, 132]].forEach(function (b) {
+    [['#c3d3e4', 84, 96], ['#b6c8db', 150, 82], ['#cad9e8', 214, 104], ['#bccddf', 288, 88], ['#cfdcea', 356, 98]].forEach(function (b) {
       var gg = g(sv);
       S(gg, 'rect', { x: b[1], y: 216 - b[2], width: 52, height: b[2], rx: 4, fill: b[0], stroke: '#b9c6d6', 'stroke-width': 1.2 });
       for (var r = 0; r < Math.floor((b[2] - 26) / 22); r++) {
@@ -364,7 +377,9 @@ MATHFILM.anims(function (K) {
       at(c, 110 + i * 140, 222); return c;
     });
     var ground = K.rr(sv, 40, 268, 520, 12, 4, '#cbbfa6');
-    var tun = K.rr(sv, 40, 300, 520, 78, 16, '#e4e9ef');
+    var tun = K.rr(sv, 40, 296, 520, 84, 16, K.grad(sv, [['#5b6472', 0], ['#3d4551', 1]], { vertical: 1 }), '#2f3742', 2);
+    K.rr(sv, 52, 366, 496, 5, 2, '#c8ced6');
+    text(K.rr(sv, 40, 296, 0, 0, 0, '#fff'), 0, 0, '', 1);
     var rail = road(sv, 56, 372, 544, 372, '#b0b8c1');
     var train = g(sv);
     S(train, 'rect', { x: -70, y: -25, width: 140, height: 44, rx: 12, fill: '#f2f6fa', stroke: '#7f8fa3', 'stroke-width': 2 });
@@ -372,13 +387,18 @@ MATHFILM.anims(function (K) {
     [-50, -24, 2].forEach(function (x) { S(train, 'rect', { x: x, y: -18, width: 20, height: 10, rx: 3, fill: '#bfd4e8' }); });
     S(train, 'rect', { x: -70, y: 12, width: 140, height: 5, rx: 2, fill: '#f08c00' });
     at(train, 180, 348);
-    var chips = [['زیر زمین', 120, 92], ['بدون ترافیک', 268, 92], ['سرعت زیاد', 412, 92]].map(function (c, i) {
+    var level1 = card(sv, 300, 244, 92, 26, '#ffffff', '#dfe6ee', 1);
+    text(level1, 0, 0, 'خیابان', 13, '#5b6472', 800);
+    var level2 = card(sv, 300, 288, 118, 26, '#3d4551', '#2f3742', 1);
+    text(level2, 0, 0, 'زیر زمین: مترو', 12, '#f2f6fa', 800);
+    var chips = [['زیر زمین', 168, 100], ['بدون ترافیک', 318, 100], ['سرعت زیاد', 452, 100]].map(function (c, i) {
       return chip(sv, c[1], c[2], c[0], i === 1 ? '#eefaf1' : '#fff7e6', i === 1 ? '#1c6045' : '#8a5a12', 15);
     });
     var tail = card(sv, 300, 424, 500, 44, '#eefaf1', '#bfe0cb', 1.4);
     text(tail, 0, 0, 'مسافر بیشتر · خیابان خالی‌تر · هوای پاک‌تر', 16, '#1c6045', 800);
     return function (t, P) {
       op(sky, P(0, .05, .5)); bld.forEach(function (b, i) { op(b, P(0, .1 + i * .06, .5)); });
+      op(level1, P(0, .55, .4)); op(level2, P(1, .12, .4));
       op(roadTop, P(0, .4, .5));
       var k = cl((t - 12) / 30);
       cars.forEach(function (c, i) { op(c, P(0, .5, .4)); c.setAttribute('transform', 'translate(' + (100 + ((i * 150 + k * 150) % 380)).toFixed(0) + ',222)'); });
@@ -702,13 +722,20 @@ MATHFILM.anims(function (K) {
     var orig = A[k], skip = (k === 'intro' || k === 'recap');
     A[k] = function (sv, cx) {
       var run = orig(sv, cx);
+      var art = storyArt(sv, cx);
       if (!skip) qchip(sv, cx);
       var cue = [], n = 0;
       ((cx && cx.scene && cx.scene.beats) || []).forEach(function (b) {
         if ('s' in b) { cue.push(n); n++; } else { cue.push(n > 0 ? n - 1 : 0); }
       });
+      var shift = 0, lastCue = cue.length - 1;
       return function (t, P, x) {
-        return run(t, function (i, f, d) { var c = cue[i]; return P(c == null ? i : c, f, d); }, x);
+        if (art) art.set(cl(1 - (t - .5) / 1.7), x.clk);
+        return run(t, function (i, f, d) {
+          var c = cue[Math.min(i + shift, Math.max(0, lastCue))];
+          var ff = art ? Math.min(1, (f || 0) + .22) : f;
+          return P(c == null ? i : c, ff, d);
+        }, x);
       };
     };
   });
