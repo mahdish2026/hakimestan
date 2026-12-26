@@ -449,7 +449,9 @@ MATHFILM.anims(function (K) {
     var head = card(sv, 380, 62, 620, 42, '#eef7f9', '#bfdde6');
     text(head, 0, 0, 'شبه‌جزیره: سه طرف آب، یک طرف خشکی', 15.5, '#12556e', 900);
     var sea = K.rr(host(sv), 46, 108, 668, 288, 18, K.grad(sv, [['#dceff8', 0], ['#c3e2f2', 1]], { vertical: 1 }), '#a8d2e6', 1.6);
-    var land = Sg(sv, 'path', { d: 'M286,144 q86,-24 158,4 q60,22 86,60 q22,32 4,62 q-24,40 -78,54 q-58,16 -104,-2 q-32,-12 -46,-44 q-16,-38 -32,-62 q-14,-22 12,-72 Z', fill: '#f2dda6', stroke: '#c9ad6e', 'stroke-width': 2 });
+    var LANDD = 'M286,144 q86,-24 158,4 q60,22 86,60 q22,32 4,62 q-24,40 -78,54 q-58,16 -104,-2 q-32,-12 -46,-44 q-16,-38 -32,-62 q-14,-22 12,-72 Z';
+    var landSh = Sg(sv, 'path', { d: LANDD, fill: '#9c7f4a', opacity: 0, transform: 'translate(6,10)' });
+    var land = Sg(sv, 'path', { d: LANDD, fill: '#f2dda6', stroke: '#c9ad6e', 'stroke-width': 2 });
     var inner = Sg(sv, 'path', { d: 'M312,178 q74,-18 138,4 q54,20 76,52 q18,28 2,52 q-22,34 -68,44 q-50,12 -88,-2 q-30,-10 -40,-38 q-14,-34 -26,-54 q-10,-20 6,-58 Z', fill: '#f8e8bf' });
     var kb = kaaba(sv, 404, 246, .62);
     var mkkL = pill(sv, 404, 292, 'مکّه', '#fff7e6', '#8a5a12', 12.5, '#e8d3ae');
@@ -457,17 +459,35 @@ MATHFILM.anims(function (K) {
     var w2 = pill(sv, 640, 172, 'خلیج فارس', '#e8f4fb', '#12556e', 12.5, '#bcd9e9');
     var w3 = pill(sv, 648, 246, 'دریای عمان', '#e8f4fb', '#12556e', 12.5, '#bcd9e9');
     var w4 = pill(sv, 470, 358, 'اقیانوس هند', '#e8f4fb', '#12556e', 12.5, '#bcd9e9');
+    var ripples = [[336, 214, 74], [352, 262, 86], [318, 306, 62], [430, 330, 70]].map(function (q) {
+      return Sg(sv, 'path', { d: 'M' + q[0] + ',' + q[1] + ' q' + (q[2] / 2) + ',-11 ' + q[2] + ',1', fill: 'none', stroke: '#e3ca92', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0 });
+    });
     var def = card(sv, 380, 444, 630, 54, '#fffdf5', '#e8d3ae');
+    var life = (function () {
+      var wv = [];
+      [[86, 316], [128, 344], [578, 336], [620, 358]].forEach(function (q, i) {
+        var e = Sg(sv, 'path', { d: 'M-24,0 q12,-5 24,0 q12,5 24,0', fill: 'none', stroke: '#ffffff', 'stroke-width': 2.2, 'stroke-linecap': 'round' });
+        at(e, q[0], q[1]); wv.push({ el: e, x: q[0], y: q[1], ph: i * 1.4 });
+      });
+      return function (t) {
+        wv.forEach(function (q) {
+          at(q.el, q.x + Math.sin(t * .7 + q.ph) * 8, q.y + Math.sin(t * .9 + q.ph) * 2);
+          q.el.setAttribute('opacity', (.16 + .34 * Math.abs(Math.sin(t * .8 + q.ph))).toFixed(3));
+        });
+      };
+    })();
     text(def, 0, -12, 'شبه‌جزیره: سرزمینی که از سه طرف به آب', 13, '#6b5320', 900);
     text(def, 0, 12, 'و از یک طرف به خشکی راه دارد', 13, '#6b5320', 900);
     return function (t, P, x) {
       P = capP(P, x);
       pop(head, 380, 62, P(0, .04, .8));
       op(sea, P(0, .15, .5));
-      op(land, P(1, .1, .8)); op(inner, P(1, .3, .6));
+      op(landSh, P(1, .1, .8) * .55); op(land, P(1, .1, .8)); op(inner, P(1, .3, .6));
+      ripples.forEach(function (r, i) { op(r, P(1, .4 + i * .08, .5) * .85); });
       op(kb, P(1, .5, .5)); up(mkkL, 6, P(1, .55, .4));
       [w1, w2, w3, w4].forEach(function (w, i) { up(w, 6, P(2, .1 + i * .15, .5)); });
       up(def, 8, P(4, .1, .5));
+      life(t);
     };
   };
 
@@ -497,6 +517,7 @@ MATHFILM.anims(function (K) {
     text(a1, 0, 0, 'پاسخ ۱: سرخ، خلیج فارس، عمان، مدیترانه، هند', 12, '#1f7a33', 900);
     var a2 = card(sv, 588, 442, 330, 40, '#fff7e6', '#e8d3ae', 1.6);
     text(a2, 0, 0, 'پاسخ ۲: گرم و خشک بیابانی، باران کم', 12, '#8a5a12', 900);
+    var halo = Sg(sv, 'circle', { cx: 590, cy: 300, r: 48, fill: 'none', stroke: '#f6c34a', 'stroke-width': 2, opacity: 0 });
     var rain = [0, 1, 2].map(function (i) {
       return Sg(sv, 'path', { d: 'M' + (500 + i * 26) + ',176 l0,10', stroke: '#a8d2e6', 'stroke-width': 2.4, opacity: .9 });
     });
@@ -509,6 +530,10 @@ MATHFILM.anims(function (K) {
       up(q2, 8, P(3, .1, .5));
       op(sunc, P(4, .1, .5)); op(dunes, P(4, .3, .5));
       rain.forEach(function (r, i) { op(r, P(5, .1 + i * .1, .4)); });
+      var hp = ((t * .5) % 1);
+      halo.setAttribute('r', (44 + hp * 26).toFixed(1));
+      halo.setAttribute('opacity', (P(4, .3, .5) * .5 * (1 - hp)).toFixed(3));
+      rain.forEach(function (r) { r.setAttribute('transform', 'translate(0 ' + (((t * 34) % 46) - 18).toFixed(1) + ')'); });
       up(a2, 8, P(6, .2, .5));
     };
   };
@@ -554,8 +579,12 @@ MATHFILM.anims(function (K) {
     var head = card(sv, 380, 62, 600, 42, '#eef7f9', '#bfdde6');
     text(head, 0, 0, 'قبله در ایران: رو به جنوب غربی', 15.5, '#12556e', 900);
     var sea = K.rr(host(sv), 46, 108, 668, 300, 18, K.grad(sv, [['#dceff8', 0], ['#c3e2f2', 1]], { vertical: 1 }), '#a8d2e6', 1.6);
-    var iran = Sg(sv, 'path', { d: 'M330,150 q86,-14 138,18 q52,32 34,76 q-20,46 -86,54 q-74,8 -108,-26 q-32,-32 -18,-72 q16,-40 40,-50 Z', fill: '#f2dda6', stroke: '#c9ad6e', 'stroke-width': 2 });
-    var arabia = Sg(sv, 'path', { d: 'M470,300 q86,-8 122,34 q34,40 -6,66 q-44,26 -108,8 q-54,-16 -46,-58 q6,-38 38,-50 Z', fill: '#efe3bd', stroke: '#c9ad6e', 'stroke-width': 1.8 });
+    var IRD = 'M330,150 q86,-14 138,18 q52,32 34,76 q-20,46 -86,54 q-74,8 -108,-26 q-32,-32 -18,-72 q16,-40 40,-50 Z';
+    var iranSh = Sg(sv, 'path', { d: IRD, fill: '#9c7f4a', opacity: 0, transform: 'translate(5,9)' });
+    var iran = Sg(sv, 'path', { d: IRD, fill: '#f2dda6', stroke: '#c9ad6e', 'stroke-width': 2 });
+    var ARD = 'M470,300 q86,-8 122,34 q34,40 -6,66 q-44,26 -108,8 q-54,-16 -46,-58 q6,-38 38,-50 Z';
+    var arabSh = Sg(sv, 'path', { d: ARD, fill: '#9c7f4a', opacity: 0, transform: 'translate(5,9)' });
+    var arabia = Sg(sv, 'path', { d: ARD, fill: '#efe3bd', stroke: '#c9ad6e', 'stroke-width': 1.8 });
     var kb = kaaba(sv, 520, 372, .5);
     var liran = pill(sv, 404, 168, 'ایران', '#fff7e6', '#8a5a12', 13, '#e8d3ae');
     var larab = pill(sv, 512, 300, 'عربستان', '#efe3bd', '#6b5320', 12.5, '#d8c79d');
@@ -565,6 +594,11 @@ MATHFILM.anims(function (K) {
     text(south, 0, -12, 'جنوب غربی ایران', 13, '#6b5320', 900);
     text(south, 0, 14, 'همان سمت مکّه', 12.5, '#8f1f1f', 800);
     var rose = compass(sv, 648, 186, 50);
+    var airDust = dust(sv, 14, 70, 120, 620, 290, '#ffffff');
+    var life = function (t) {
+      ar.setAttribute('stroke-dashoffset', (-t * 16).toFixed(1));
+      airDust(t, .22);
+    };
     var lbl = pill(sv, 648, 258, 'جنوب غربی', '#fdecec', '#8f1f1f', 12.5, '#f0c9c9');
     var a = card(sv, 380, 434, 620, 48, '#f2fbf4', '#c8e2cf');
     text(a, 0, 0, 'هر جا در ایران رو به جنوب غربی بایستیم، رو به قبله ایستاده‌ایم', 13, '#1f7a33', 900);
@@ -572,14 +606,15 @@ MATHFILM.anims(function (K) {
       P = capP(P, x);
       pop(head, 380, 62, P(0, .04, .8));
       op(sea, P(0, .15, .5));
-      op(iran, P(1, .1, .7)); up(liran, 6, P(1, .35, .4));
-      op(arabia, P(1, .5, .6)); up(larab, 6, P(1, .75, .4));
+      op(iranSh, P(1, .1, .7) * .5); op(iran, P(1, .1, .7)); up(liran, 6, P(1, .35, .4));
+      op(arabSh, P(1, .5, .6) * .5); op(arabia, P(1, .5, .6)); up(larab, 6, P(1, .75, .4));
       op(kb, P(1, .8, .4));
       rose.needle.setAttribute('transform', 'rotate(225 0 0)');
       op(rose.g, P(2, .1, .5)); op(lbl, P(2, .3, .4));
       op(ar, P(3, .1, .8)); op(arhead, P(3, .8, .3));
       up(south, 8, P(3, .45, .5));
       up(a, 8, P(4, .1, .5));
+      life(t);
     };
   };
 
@@ -633,8 +668,12 @@ MATHFILM.anims(function (K) {
     var head = card(sv, 380, 62, 600, 42, '#eef7f9', '#bfdde6');
     text(head, 0, 0, 'فعّالیت ۳: پیکان قبله در سه شهر', 15.5, '#12556e', 900);
     var sea = K.rr(host(sv), 46, 108, 668, 300, 18, K.grad(sv, [['#dceff8', 0], ['#c3e2f2', 1]], { vertical: 1 }), '#a8d2e6', 1.6);
-    var iran = Sg(sv, 'path', { d: 'M330,150 q86,-14 138,18 q52,32 34,76 q-20,46 -86,54 q-74,8 -108,-26 q-32,-32 -18,-72 q16,-40 40,-50 Z', fill: '#f2dda6', stroke: '#c9ad6e', 'stroke-width': 2 });
-    var arabia = Sg(sv, 'path', { d: 'M470,300 q86,-8 122,34 q34,40 -6,66 q-44,26 -108,8 q-54,-16 -46,-58 q6,-38 38,-50 Z', fill: '#efe3bd', stroke: '#c9ad6e', 'stroke-width': 1.8 });
+    var IRD = 'M330,150 q86,-14 138,18 q52,32 34,76 q-20,46 -86,54 q-74,8 -108,-26 q-32,-32 -18,-72 q16,-40 40,-50 Z';
+    var iranSh = Sg(sv, 'path', { d: IRD, fill: '#9c7f4a', opacity: 0, transform: 'translate(5,9)' });
+    var iran = Sg(sv, 'path', { d: IRD, fill: '#f2dda6', stroke: '#c9ad6e', 'stroke-width': 2 });
+    var ARD = 'M470,300 q86,-8 122,34 q34,40 -6,66 q-44,26 -108,8 q-54,-16 -46,-58 q6,-38 38,-50 Z';
+    var arabSh = Sg(sv, 'path', { d: ARD, fill: '#9c7f4a', opacity: 0, transform: 'translate(5,9)' });
+    var arabia = Sg(sv, 'path', { d: ARD, fill: '#efe3bd', stroke: '#c9ad6e', 'stroke-width': 1.8 });
     var kb = kaaba(sv, 520, 372, .5);
     var lmk = pill(sv, 566, 396, 'مکّه', '#f6f3ea', '#6a5a2a', 12, '#ddd3b6');
     var cities = [
@@ -656,8 +695,8 @@ MATHFILM.anims(function (K) {
       life(t);
       pop(head, 380, 62, P(0, .04, .8));
       op(sea, P(0, .15, .5));
-      op(iran, P(1, .1, .7));
-      op(arabia, P(1, .4, .6)); op(kb, P(1, .65, .4)); up(lmk, 6, P(1, .75, .4));
+      op(iranSh, P(1, .1, .7) * .5); op(iran, P(1, .1, .7));
+      op(arabSh, P(1, .4, .6) * .5); op(arabia, P(1, .4, .6)); op(kb, P(1, .65, .4)); up(lmk, 6, P(1, .75, .4));
       dots.forEach(function (d, i) { pop(d, cities[i].x, cities[i].y, P(2, .1 + i * .12, .5)); labels.forEach(function (l, j) { if (j === i) up(l, 6, P(2, .1 + i * .12, .5)); }); });
       arrows.forEach(function (ar, i) { op(ar, P(3, .1 + i * .2, .7)); });
       up(a, 8, P(4, .1, .5));
@@ -737,6 +776,11 @@ MATHFILM.anims(function (K) {
     }
     var sunR = Sg(sv, 'circle', { cx: 690, cy: 150, r: 22, fill: K.grad(sv, [['#ffe08a', 0], ['#f0a41d', 1]], { radial: 1 }) });
     var lb1 = pill(sv, 200, 330, 'دعوت پنهانی', '#eef4fb', '#1c4b78', 12.5, '#cbdcf0');
+    var smoke = [0, 1, 2].map(function () {
+      return Sg(sv, 'path', { d: 'M0,0 q-6,-12 1,-22 q7,-10 1,-22', fill: 'none', stroke: '#c8ccd2', 'stroke-width': 2, 'stroke-linecap': 'round' });
+    });
+    var airDust = dust(sv, 14, 70, 120, 620, 290, '#ffffff');
+    var life = function (t) { rise(smoke, t, 250, 196, 44, .45); airDust(t, .22); };
     var lb2 = pill(sv, 560, 408, 'دعوت آشکار', '#fff7e6', '#8a5a12', 12.5, '#e8d3ae');
     var a = card(sv, 380, 456, 620, 40, '#ffffff', '#e2ddd2');
     text(a, 0, 0, 'نخست خویشاوندان و آشنایان، سپس همهٔ مردم', 12.5, '#33413c', 900);
@@ -752,6 +796,7 @@ MATHFILM.anims(function (K) {
       crowd.forEach(function (c, i) { op(c, P(3, .35 + i * .05, .4)); });
       up(lb2, 6, P(3, .9, .4));
       up(a, 8, P(5, .1, .5));
+      life(t);
     };
   };
 
@@ -759,6 +804,8 @@ MATHFILM.anims(function (K) {
   A.threat = function (sv) {
     bg(sv, '#fbf2f2'); stage(sv);
     var head = card(sv, 380, 62, 620, 42, '#fdecec', '#f0c9c9');
+    var airDust = dust(sv, 12, 70, 120, 620, 280, '#ffffff');
+    var life = function (t) { airDust(t, .22); };
     text(head, 0, 0, 'کافران از گسترش اسلام احساس خطر کردند', 15.5, '#8f1f1f', 900);
     var wall = K.rr(host(sv), 60, 108, 640, 264, 16, K.grad(sv, [['#fdf6f1', 0], ['#f4e6dd', 1]], { vertical: 1 }), '#e6cfc3', 1.6);
     var idols = [0, 1, 2].map(function (i) {
@@ -799,6 +846,8 @@ MATHFILM.anims(function (K) {
       up(lbMoney, 6, P(3, .6, .4));
       op(no, P(4, .1, .5));
       up(a, 8, P(4, .35, .5));
+      
+      life(t);
     };
   };
 
@@ -822,6 +871,19 @@ MATHFILM.anims(function (K) {
     var l2 = pill(sv, 588, 296, 'مهربانی و دعوت', '#f2fbf4', '#1f7a33', 12.5, '#c8e2cf');
     var yar = [0, 1, 2].map(function (i) { return person(sv, 128 + i * 52, 352, 1.0, '#7fa88f', '#cfe4d7'); });
     var a = card(sv, 380, 440, 640, 62, '#ffffff', '#e2ddd2');
+    var rings = [0, 1].map(function () {
+      return Sg(sv, 'circle', { cx: 380, cy: 238, r: 120, fill: 'none', stroke: '#f0c14b', 'stroke-width': 2.4, opacity: 0 });
+    });
+    var airDust = dust(sv, 12, 70, 120, 620, 300, '#ffffff');
+    var life = function (t, P) {
+      var base = P(3, .35, .5);
+      rings.forEach(function (r, i) {
+        var k = ((t * .45 + i * .5) % 1);
+        r.setAttribute('r', (108 + k * 46).toFixed(1));
+        r.setAttribute('opacity', (base * .55 * (1 - k)).toFixed(3));
+      });
+      airDust(t, .2);
+    };
     text(a, 0, -11, 'یاران پیامبر شکنجه را تحمّل کردند و بر ایمان ماندند', 12.5, '#8f1f1f', 900);
     text(a, 0, 13, 'پیامبر در برابر آزار، مهربانی کرد و به راه خدا دعوت نمود', 12.5, '#1f7a33', 900);
     return function (t, P, x) {
@@ -835,6 +897,7 @@ MATHFILM.anims(function (K) {
       rays.forEach(function (r, i) { op(r, P(3, .35 + i * .06, .5)); });
       up(l2, 6, P(4, .2, .4));
       up(a, 8, P(5, .1, .5));
+      life(t, P);
     };
   };
 
@@ -964,6 +1027,8 @@ MATHFILM.anims(function (K) {
     var spark = [0, 1, 2, 3, 4, 5].map(function (i) {
       return Sg(sv, 'circle', { cx: 160 + i * 90, cy: 356 + (i % 2) * 14, r: 3, fill: '#f0a41d' });
     });
+    var airDust = dust(sv, 12, 60, 130, 640, 280, '#ffffff');
+    var life = function (t) { airDust(t, .2); };
     return function (t, P, x) {
       P = capP(P, x);
       pop(head, 380, 62, P(0, .04, .8));
@@ -971,6 +1036,7 @@ MATHFILM.anims(function (K) {
       up(q2, 8, P(2, .2, .5)); up(a2, 8, P(3, .1, .6)); op(ck2, P(3, .7, .4));
       up(sum, 8, P(5, .1, .5));
       spark.forEach(function (s, i) { op(s, P(5, .4 + i * .06, .4)); });
+          life(t);
     };
   };
 
