@@ -202,7 +202,7 @@ assert.ok(kelasyar.includes('getUserMedia'), 'کلاس‌یار calm meter uses 
 
 const masir = read('masir-yadgiri.html');
 const masirGames = [...masir.matchAll(/\{ id: '([a-z0-9-]+)', title: '[^']+', cat: '[^']+', icon: '[^']+', href: '([^']+)'/g)];
-assert.equal(masirGames.length, 161, 'passport must stamp all 30 student games, 12 Science School lessons, 44 math solution films, 3 math reading films, the tracked nonexclusive p185 sample-answer film, 15 social-studies films, 3 math programs, 8 chapter-end stations and 17 Persian lesson films and seventeen Negaresh lesson films and one Negaresh chapter-end station');
+assert.equal(masirGames.length, 162, 'passport must stamp all 30 student games, 12 Science School lessons, 44 math solution films, 3 math reading films, the tracked nonexclusive p185 sample-answer film, 15 social-studies films, 3 math programs, 8 chapter-end stations and 17 Persian lesson films and seventeen Negaresh lesson films and one Negaresh chapter-end station');
 for (const [, id, href] of masirGames) {
   assert.ok(exists(href), `passport links to a missing game: ${href}`);
   assert.equal(href, `games/${id}.html`, `passport id/href mismatch for ${id}`);

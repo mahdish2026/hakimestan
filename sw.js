@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.642';
+const VERSION = 'hakim-v1.5.643';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -489,6 +489,8 @@ const PREFETCH_PAGES = [
   './games/motaleat-stations/chapter2.data.js',
   './games/motaleat-chapter2-end.html',
   './games/motaleat-chapter3-end.html',
+  './games/motaleat-chapter4-end.html',
+  './games/motaleat-stations/chapter4.data.js',
   './games/motaleat-stations/chapter3.data.js',
   './games/motaleat-stations/station.css',
   './games/motaleat-stations/engine.js',

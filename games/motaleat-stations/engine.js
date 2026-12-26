@@ -75,6 +75,17 @@
     '<radialGradient id="stglow"><stop offset="0" stop-color="#f9e4ad" stop-opacity=".85"/><stop offset="1" stop-color="#f9e4ad" stop-opacity="0"/></radialGradient>' +
     '</defs>';
 
+  /* نخل خرما برای صحنه‌های مدینه */
+  function palm(x, y, s) {
+    s = s || 1;
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+      '<path d="M0 0 v-34" stroke="#8a6b45" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M0 -34 q-18 -10 -26 2 q14 -2 26 -2z" fill="#3f8f6b"/>' +
+      '<path d="M0 -34 q18 -10 26 2 q-14 -2 -26 -2z" fill="#4a9c76"/>' +
+      '<path d="M0 -36 q-8 -14 -20 -16 q10 12 20 16z" fill="#57a880"/>' +
+      '<path d="M0 -36 q8 -14 20 -16 q-10 12 -20 16z" fill="#3f8f6b"/>' +
+      '<circle cx="-6" cy="-24" r="3" fill="#c08b32"/><circle cx="5" cy="-21" r="3" fill="#c08b32"/></g>';
+  }
   function sky(opt) {
     opt = opt || {};
     var s = '<rect width="360" height="230" fill="url(#stsky)"/>';
@@ -420,6 +431,160 @@
       '<path d="M216 120 h28 M216 130 h18" stroke="#c08b32" stroke-width="2.4" stroke-linecap="round"/>' +
       shieldSmall(292, 118) + '</g>'; }
     else if (kind === 'bench') { bg = sky(); art = bench(150, 152) + person(258, 150, 1, '#c08b32', true) + ground(); }
+    else if (kind === 'kaaba') {
+      bg = sky({ noSun: true });
+      art = '<circle cx="302" cy="40" r="17" fill="#f6e4b6"/>' +
+        '<circle cx="310" cy="34" r="14" fill="#dcecf3"/>' +
+        '<rect y="150" width="360" height="80" fill="#efe3cb"/>' +
+        '<path d="M0 150 h360" stroke="#dccfae" stroke-width="3"/>' +
+        '<g fill="#f7eedd" stroke="#ddcfae" stroke-width="2">' +
+        [-150, -108, -66, 66, 108, 150].map(function (x) { return '<path d="M' + (180 + x) + ' 150 v-26 a13 13 0 0 1 26 0 v26z"/>'; }).join('') +
+        '</g>' +
+        '<g transform="translate(180,168)"><ellipse rx="86" ry="24" fill="none" stroke="#c9b48a" stroke-width="2" stroke-dasharray="6 6"/>' +
+        '<rect x="-24" y="-58" width="48" height="58" rx="3" fill="#2b2118"/>' +
+        '<rect x="-26" y="-34" width="52" height="9" fill="#e7c07a"/>' +
+        '<rect x="-26" y="-22" width="52" height="4" fill="#c9a233" opacity=".7"/>' +
+        '<rect x="-5" y="-20" width="12" height="20" fill="#e7c07a"/></g>' +
+        [0, 1, 2, 3, 4, 5].map(function (i) {
+          var a = -Math.PI / 2 + i * Math.PI / 3, x = 180 + Math.cos(a) * 86, y = 168 + Math.sin(a) * 24;
+          return person(x, y - 20, .5, SHIRT[i % 4]);
+        }).join('') +
+        '<g transform="translate(38,120)"><rect width="8" height="52" fill="#e3d7bd"/><path d="M-3 -2 h14 l-7 -22z" fill="#c9a233"/></g>' +
+        ground('#e6d8b6');
+    }
+    else if (kind === 'qibla') {
+      bg = sky({ noSun: true });
+      art = '<rect y="0" width="360" height="230" fill="#f7f3e8"/>' +
+        '<g transform="translate(150,116)"><circle r="74" fill="#fffdf8" stroke="#d9c9a8" stroke-width="4"/>' +
+        '<circle r="64" fill="none" stroke="#eadfc6" stroke-width="1.6"/>' +
+        [0, 90, 180, 270].map(function (a, i) {
+          var lbl = ['ش', 'ق', 'ج', 'غ'][i], rr = 50, x = Math.sin(a * Math.PI / 180) * rr, y = -Math.cos(a * Math.PI / 180) * rr;
+          return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11" fill="#f1e7d2"/><text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#8a6b45" font-family="Tahoma">' + lbl + '</text>';
+        }).join('') +
+        '<g transform="rotate(135)"><path d="M0 -46 l8 30 l-8 -8 l-8 8z" fill="#c9584b"/><path d="M0 46 l8 -30 l-8 8 l-8 -8z" fill="#c9d3d8"/></g>' +
+        '<circle r="5" fill="#2b2118"/></g>' +
+        '<g transform="translate(266,96)"><rect x="-26" y="-26" width="52" height="52" rx="4" fill="#2b2118"/>' +
+        '<rect x="-28" y="-8" width="56" height="9" fill="#e7c07a"/><text x="0" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#7a6a4f" font-family="Tahoma">کعبه</text></g>' +
+        '<g transform="translate(258,44)"><path d="M-16 26 q-12 -30 16 -34 q28 4 16 34 q-16 8 -32 0z" fill="#dfeae0" stroke="#b9cfbd" stroke-width="2"/><text x="0" y="8" text-anchor="middle" font-size="12" font-weight="700" fill="#3d8a72" font-family="Tahoma">ایران</text></g>' +
+        ground('#eae2cf');
+    }
+    else if (kind === 'masjidNabi') {
+      bg = sky();
+      art = '<g transform="translate(180,168)"><rect x="-84" y="-52" width="168" height="52" fill="#fbf3e2" stroke="#e0d3b8" stroke-width="2"/>' +
+        '<path d="M-64 -6 v-22 a11 11 0 0 1 22 0 v22z M-11 -6 v-22 a11 11 0 0 1 22 0 v22z M42 -6 v-22 a11 11 0 0 1 22 0 v22z" fill="#eadfc6" stroke="#d8c8a6" stroke-width="1.6"/>' +
+        '<path d="M-56 -52 q0 -34 56 -34 q56 0 56 34z" fill="#5aa88b" stroke="#3f8f6b" stroke-width="2"/>' +
+        '<path d="M-4 -86 q4 -12 4 -18 q0 6 4 18z" fill="#e7c07a"/>' +
+        '<g fill="#e3d7bd"><rect x="-104" y="-56" width="12" height="56"/><rect x="92" y="-56" width="12" height="56"/></g>' +
+        '<g fill="#c9a233"><path d="M-108 -56 q6 -18 10 0z"/><path d="M96 -56 q6 -18 10 0z"/></g></g>' +
+        palm(56, 196, .9) + palm(304, 198, .8) +
+        [0, 1, 2, 3].map(function (i) { return person(126 + i * 34, 206, .62, SHIRT[i % 4]); }).join('') +
+        '<g stroke="#8a9a93" stroke-width="2" fill="none" stroke-linecap="round"><path d="M64 66 q8 -8 16 0 M84 58 q8 -8 16 0"/></g>' +
+        ground();
+    }
+    else if (kind === 'caravan') {
+      bg = sky();
+      art = '<path d="M0 176 q60 -26 130 -4 q70 22 130 -12 q50 -18 100 4 v66 H0z" fill="#efdfb8"/>' +
+        '<path d="M0 196 q70 -18 150 0 q80 18 210 -10 v44 H0z" fill="#e6d3a6"/>' +
+        '<path d="M40 150 q60 -30 130 -10 q70 20 150 -6" stroke="#b9a06f" stroke-width="2.6" stroke-dasharray="7 7" fill="none"/>' +
+        [0, 1, 2].map(function (i) {
+          var x = 58 + i * 88, s = 1 - i * .06;
+          return '<g transform="translate(' + x + ',168) scale(' + s + ')"><path d="M-18 0 q-6 -18 8 -18 q6 -14 18 -8 l14 4 q10 4 8 14 q-2 8 -12 8z" fill="#c9a06a" stroke="#a8814d" stroke-width="1.6"/>' +
+            '<path d="M-14 0 v10 M-4 0 v10 M10 0 v10 M20 0 v10" stroke="#a8814d" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M26 -16 q6 -8 2 -16" stroke="#a8814d" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+        }).join('') +
+        person(200, 176, .74, '#8a5a3c') + person(236, 180, .7, '#3d8a72', true) +
+        '<circle cx="300" cy="44" r="18" fill="#f7d98c"/>' + ground('#e8d7ad');
+    }
+    else if (kind === 'nightPlot') {
+      bg = '<rect width="360" height="230" fill="#2a3350"/>' +
+        '<circle cx="296" cy="44" r="18" fill="#f6e4b6"/><circle cx="306" cy="38" r="15" fill="#2a3350"/>' +
+        [22, 64, 106, 148, 214, 256, 330].map(function (x, i) { return '<circle cx="' + x + '" cy="' + (24 + (i % 3) * 16) + '" r="1.8" fill="#ffffff" opacity=".8"/>'; }).join('') +
+        '<rect y="164" width="360" height="66" fill="#3c4262"/>' +
+        '<g transform="translate(196,150)"><rect x="-56" y="-40" width="112" height="40" fill="#4b5069"/><path d="M-64 -40 l64 -30 l64 30z" fill="#5a6078"/>' +
+        '<rect x="-14" y="-22" width="28" height="22" fill="#f6cf7e"/></g>' +
+        '<circle cx="196" cy="112" r="46" fill="#ffd98c" opacity=".16"/>' +
+        [70, 100, 130].map(function (x, i) { return '<g transform="translate(' + x + ',176)"><circle r="10" fill="#2b2118"/><path d="M-13 24 q0 -18 13 -18 q13 0 13 18z" fill="#2b2118"/></g>'; }).join('') +
+        '<g transform="translate(196,96)"><rect x="-13" y="-16" width="26" height="32" rx="3" fill="#e7c07a"/>' +
+        '<path d="M-16 -20 h32 l-6 -8 h-20z" fill="#c9a233"/></g>';
+      art = '<g transform="translate(58,196)"><path d="M0 0 v-40" stroke="#8a8f7a" stroke-width="3"/><path d="M0 -40 q-12 -16 -22 -12 q10 14 22 12z" fill="#6f8f6a"/></g>' +
+        '<ellipse cx="196" cy="196" rx="34" ry="8" fill="#f6cf7e" opacity=".25"/>' +
+        '<g transform="translate(304,178)"><path d="M-16 -14 h32 l-6 34 h-20z" fill="#8a8f7a"/><path d="M-14 -14 q2 -16 14 -16 q12 0 14 16z" fill="#6f8f6a"/></g>';
+    }
+    else if (kind === 'bedAli') {
+      bg = '<rect width="360" height="230" fill="#eef2f7"/>' +
+        '<rect y="168" width="360" height="62" fill="#dfe6ef"/>' +
+        '<g transform="translate(74,64)"><rect width="80" height="62" rx="4" fill="#c7d8ea" stroke="#a8bccd" stroke-width="3"/>' +
+        '<circle cx="52" cy="16" r="8" fill="#f6e4b6"/>' +
+        [16, 40, 60].map(function (x, i) { return '<circle cx="' + x + '" cy="' + (34 + (i % 2) * 14) + '" r="1.8" fill="#fff"/>'; }).join('') + '</g>';
+      art = '<g transform="translate(196,150)"><rect x="-84" y="0" width="168" height="14" rx="6" fill="#b98f63"/>' +
+        '<rect x="-80" y="-34" width="160" height="36" rx="8" fill="#f4f6fa" stroke="#d8dfe8" stroke-width="2"/>' +
+        '<rect x="-80" y="-34" width="160" height="20" rx="8" fill="#9ec0a8"/>' +
+        '<rect x="-80" y="-22" width="160" height="10" fill="#c9dbcd"/>' +
+        '<rect x="46" y="-52" width="38" height="20" rx="8" fill="#fbfdfa" stroke="#d8dfe8" stroke-width="2"/>' +
+        '<circle cx="34" cy="-40" r="11" fill="' + SKIN + '"/>' +
+        '<path d="M23 -44 q11 -14 22 0 q-4 -12 -11 -12 q-7 0 -11 12z" fill="#3a2b22"/>' +
+        '<path d="M28 -40 q6 3 12 0" stroke="#2b2118" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>' +
+        '<g transform="translate(296,120)"><path d="M0 34 v-40" stroke="#b98f63" stroke-width="4"/><path d="M-18 -6 h36 l-8 -16 h-20z" fill="#f6cf7e" stroke="#c9a233" stroke-width="2"/></g>' +
+        '<g transform="translate(320,180)"><path d="M-14 0 q14 -18 28 0 q-14 20 -28 0z" fill="#cfe0ec" stroke="#9bb0bd" stroke-width="2"/></g>';
+    }
+    else if (kind === 'welcomeMadinah') {
+      bg = sky();
+      art = '<path d="M0 186 h360 v44 H0z" fill="#e7dcc4"/>' +
+        '<g transform="translate(180,188)"><rect x="-52" y="-92" width="104" height="92" fill="#fbf3e2" stroke="#e0d3b8" stroke-width="2"/>' +
+        '<path d="M-30 -6 v-44 a30 30 0 0 1 60 0 v44z" fill="#efdfbe" stroke="#d8c8a6" stroke-width="2"/>' +
+        '<path d="M-40 -92 q0 -26 40 -26 q40 0 40 26z" fill="#5aa88b" stroke="#3f8f6b" stroke-width="2"/></g>' +
+        '<g transform="translate(180,74)"><rect x="-46" y="-14" width="92" height="18" rx="9" fill="#c9584b"/><text x="0" y="0" text-anchor="middle" font-size="11" font-weight="700" fill="#fffdf8" font-family="Tahoma">مدینه</text></g>' +
+        [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return person(34 + i * 42, 204, i % 3 === 0 ? .56 : .64, SHIRT[i % 4], i % 2 === 0); }).join('') +
+        palm(316, 196, .78) + palm(44, 200, .7) +
+        '<g>' + [0, 1, 2, 3, 4, 5, 6].map(function (i) {
+          var x = 14 + i * 56, c = ['#c9584b', '#e7c07a', '#3f8f6b', '#6a86b8'][i % 4];
+          return '<path d="M' + x + ' 18 l10 14 l-10 14 l-10 -14z" fill="' + c + '"/>';
+        }).join('') + '</g>';
+    }
+    else if (kind === 'calendar') {
+      bg = '<rect width="360" height="230" fill="#f4f1e6"/>';
+      art = '<g transform="translate(180,110)"><rect x="-92" y="-64" width="184" height="128" rx="12" fill="#fffdf8" stroke="#d9c9a8" stroke-width="3"/>' +
+        '<path d="M-92 -64 q92 -40 184 0 v-4 q-92 -40 -184 0z" fill="#c9584b"/>' +
+        '<rect x="-92" y="-64" width="184" height="22" rx="10" fill="#c9584b"/>' +
+        '<circle cx="-56" cy="-60" r="6" fill="#f7eedd"/><circle cx="56" cy="-60" r="6" fill="#f7eedd"/>' +
+        '<text x="0" y="18" text-anchor="middle" font-size="42" font-weight="800" fill="#3d8a72" font-family="Tahoma">۱۴۰۴</text>' +
+        '<text x="0" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#8a6b45" font-family="Tahoma">هجری شمسی</text>' +
+        '<path d="M-84 96 h168" stroke="#d9c9a8" stroke-width="3"/>' +
+        [0, 1, 2, 3, 4].map(function (i) { return '<circle cx="' + (-84 + i * 42) + '" cy="96" r="5" fill="#c9a233"/>'; }).join('') +
+        '<text x="-84" y="118" text-anchor="middle" font-size="11" fill="#8a6b45" font-family="Tahoma">هجرت</text>' +
+        '<text x="84" y="118" text-anchor="middle" font-size="11" fill="#8a6b45" font-family="Tahoma">امسال</text></g>';
+    }
+    else if (kind === 'peaceMakkah') {
+      bg = sky({ noSun: true });
+      art = '<circle cx="296" cy="44" r="17" fill="#f6e4b6"/>' +
+        '<g transform="translate(180,176)"><ellipse rx="80" ry="18" fill="#e6d8b6"/>' +
+        '<rect x="-22" y="-52" width="44" height="52" rx="3" fill="#2b2118"/>' +
+        '<rect x="-24" y="-32" width="48" height="8" fill="#e7c07a"/>' +
+        '<rect x="-4" y="-18" width="10" height="18" fill="#e7c07a"/>' +
+        '<g transform="translate(0,-52)"><path d="M0 0 v-32" stroke="#8a6b45" stroke-width="3"/><path d="M0 -32 q22 -10 34 2 q-20 6 -34 -2z" fill="#fbfdfa" stroke="#d9c9a8" stroke-width="1.6"/></g></g>' +
+        '<g stroke="#fbfdfa" stroke-width="2" fill="none" stroke-linecap="round"><path d="M96 74 q8 -8 16 0 M112 64 q8 -8 16 0"/><path d="M236 62 q8 -8 16 0"/></g>' +
+        [0, 1, 2, 3, 4].map(function (i) { return person(58 + i * 56, 200, .58, SHIRT[i % 4], i % 2 === 1); }).join('') +
+        ground('#e6d8b6');
+    }
+    else if (kind === 'character') {
+      bg = sky({ noSun: true });
+      art = '<rect y="0" width="360" height="230" fill="#f7f4ea"/>' +
+        '<g transform="translate(92,74)"><rect x="-52" y="-34" width="104" height="104" rx="14" fill="#fffdf8" stroke="#d9c9a8" stroke-width="2"/>' +
+        '<path d="M-26 14 h52 v26 h-52z" fill="#e7c07a" stroke="#c9a233" stroke-width="2"/><path d="M-16 14 q0 -20 16 -20 q16 0 16 20z" fill="#e8c4a0"/>' +
+        '<text x="0" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a6b45" font-family="Tahoma">ساده‌زیستی</text></g>' +
+        '<g transform="translate(266,74)"><rect x="-52" y="-34" width="104" height="104" rx="14" fill="#fffdf8" stroke="#d9c9a8" stroke-width="2"/>' +
+        heart(0, -12, 1.5) + person(-24, 30, .5, '#3d8a72') + person(22, 30, .5, '#c08b32', true) +
+        '<text x="0" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a6b45" font-family="Tahoma">مهربانی</text></g>' +
+        '<g transform="translate(92,176)"><rect x="-52" y="-34" width="104" height="76" rx="14" fill="#fffdf8" stroke="#d9c9a8" stroke-width="2"/>' +
+        '<circle cy="-4" r="17" fill="#f7d98c" stroke="#c9a233" stroke-width="2"/>' +
+        '<circle cx="-6" cy="-7" r="2" fill="#2b2118"/><circle cx="6" cy="-7" r="2" fill="#2b2118"/>' +
+        '<path d="M-7 2 q7 6 14 0" stroke="#2b2118" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+        '<text x="0" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a6b45" font-family="Tahoma">خوش‌رویی</text></g>' +
+        '<g transform="translate(266,176)"><rect x="-52" y="-34" width="104" height="76" rx="14" fill="#fffdf8" stroke="#d9c9a8" stroke-width="2"/>' +
+        '<path d="M0 -22 q18 0 18 16 q0 14 -18 22 q-18 -8 -18 -22 q0 -16 18 -16z" fill="#cfe0ec" stroke="#8fa9bd" stroke-width="2"/>' +
+        '<path d="M0 -12 v24 M-9 -2 h18" stroke="#8fa9bd" stroke-width="3" stroke-linecap="round"/>' +
+        '<text x="0" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a6b45" font-family="Tahoma">استواری</text></g>';
+    }
     else {
       /* صحنه‌های فصل ۱ و عمومی */
       bg = sky();
@@ -673,8 +838,9 @@
   function faCount(n) { return ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت'][n] || fa(n); }
   function renderGames() {
     var st = state(), box = el('div');
-    var hero = el('div', 'st-hero');
-    hero.innerHTML = '<h2>' + faCount(D.games.length) + ' بازی فصل ' + fa(D.chapter) + '</h2><p>' + esc(D.gamesIntro) + '</p>' +
+    var hero = el('div', 'st-hero' + (D.heroArt ? ' has-art' : ''));
+    hero.innerHTML = (D.heroArt ? '<div class="st-heroart" aria-hidden="true">' + D.heroArt + '</div>' : '') +
+      '<h2>' + faCount(D.games.length) + ' بازی فصل ' + fa(D.chapter) + '</h2><p>' + esc(D.gamesIntro) + '</p>' +
       '<div class="st-meter"><span class="st-pill">' + esc(D.chapterName) + '</span><span class="st-pill">صفحه‌های ' + esc(D.pages) + '</span>' +
       '<span class="st-pill gold">' + fa(D.quiz.length) + ' سؤال آزمون · قبولی از ۷۰٪</span></div>';
     box.appendChild(hero);
@@ -881,7 +1047,7 @@
     if (!s) {
       var intro = el('div', 'st-panel');
       intro.innerHTML = '<div class="st-head"><div class="st-headtx"><h2>آزمون پایانی فصل ' + fa(D.chapter) + '</h2>' +
-        '<span class="st-sub">' + fa(D.quiz.length) + ' سؤال از هفت درس این فصل</span></div><span class="st-step">' + fa(D.quiz.length) + ' سؤال</span></div>' +
+        '<span class="st-sub">' + fa(D.quiz.length) + ' سؤال از ' + esc(D.quizScope || 'درس‌های این فصل') + '</span></div><span class="st-step">' + fa(D.quiz.length) + ' سؤال</span></div>' +
         '<div class="st-play"><div class="st-stagewrap"><div class="st-stage">' + scene('class') + '</div></div><div class="st-side">' +
         '<p class="st-lead">' + (D.quizIntro || 'سؤال‌ها از درس‌های همین فصل‌اند.') + '</p>' +
         '<ul class="st-list"><li>هر پاسخ را با <b>دلیلش</b> می‌بینی؛ همین‌جا یاد می‌گیری.</li>' +
