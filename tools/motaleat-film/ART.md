@@ -91,15 +91,20 @@
 
 ![هشت تصویر روایی درس ۱۸](docs/jamee-arts-sheet.jpg)
 
-## نمای یک‌نگاه تصویرهای درس ۱۸
-
-![هشت تصویر روایی درس ۱۸](docs/jamee-arts-sheet.jpg)
 
 ## نمای یک‌نگاه تصویرهای درس ۱۶ و ۱۷
 
 ![چهار تصویر روایی درس ۱۶](docs/madine-arts-sheet.jpg)
 
 ![شش تصویر روایی درس ۱۷](docs/karbala-arts-sheet.jpg)
+
+## نمای یک‌نگاه تصویرهای درس ۵، ۱۲ و ۱۴
+
+![چهار تصویر روایی درس ۵](docs/jamiyat-arts-sheet.jpg)
+
+![سه تصویر روایی درس ۱۴](docs/navahi-arts-sheet.jpg)
+
+![سه تصویر روایی درس ۱۲](docs/hamsaye1-arts-sheet.jpg)
 
 ## وضعیت فعلی
 
