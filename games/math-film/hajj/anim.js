@@ -268,7 +268,7 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       P = capP(P, x);
       storyDraw(AR, t, P);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(street, P(1, .05, .5));
       up(h1, 10, P(1, .1, .5)); up(h2, 10, P(1, .18, .5));
@@ -334,7 +334,7 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       P = capP(P, x);
       storyDraw(AR, t, P);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .05, .8));
       op(sofa, P(0, .2, .5)); op(backR, P(0, .25, .5));
       days.forEach(function (d, i) { pop(d, 150 + i * 78, 448, P(0, .35 + i * .15, .5)); });
@@ -378,7 +378,7 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       P = capP(P, x);
       storyDraw(AR, t, P);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .05, .8));
       op(sand, P(0, .2, .5));
       [d1, d2, d3].forEach(function (d, i) { op(d, P(0, .3 + i * .1, .5)); });
@@ -429,7 +429,7 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       P = capP(P, x);
       storyDraw(AR, t, P);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(ground, P(1, .05, .5));
       rows.forEach(function (e, i) { op(e, P(1, .15 + (i % 8) * .04, .4)); });
@@ -487,7 +487,7 @@ MATHFILM.anims(function (K) {
       op(kb, P(1, .5, .5)); up(mkkL, 6, P(1, .55, .4));
       [w1, w2, w3, w4].forEach(function (w, i) { up(w, 6, P(2, .1 + i * .15, .5)); });
       up(def, 8, P(4, .1, .5));
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
     };
   };
 
@@ -561,7 +561,7 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       P = capP(P, x);
       storyDraw(AR, t, P);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(sand, P(0, .15, .5));
       op(path, P(1, .1, .9));
@@ -614,7 +614,7 @@ MATHFILM.anims(function (K) {
       op(ar, P(3, .1, .8)); op(arhead, P(3, .8, .3));
       up(south, 8, P(3, .45, .5));
       up(a, 8, P(4, .1, .5));
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
     };
   };
 
@@ -644,7 +644,7 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       P = capP(P, x);
       storyDraw(AR, t, P);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(prayer, P(0, .15, .5));
       op(cp.g, P(0, .3, .7));
@@ -692,7 +692,7 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       P = capP(P, x);
       storyDraw(AR, t, P);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(sea, P(0, .15, .5));
       op(iranSh, P(1, .1, .7) * .5); op(iran, P(1, .1, .7));
@@ -737,7 +737,7 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       P = capP(P, x);
       storyDraw(AR, t, P);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(sky, P(0, .15, .5));
       stars.forEach(function (s, i) { op(s, P(0, .3 + i * .05, .4)); });
@@ -796,7 +796,7 @@ MATHFILM.anims(function (K) {
       crowd.forEach(function (c, i) { op(c, P(3, .35 + i * .05, .4)); });
       up(lb2, 6, P(3, .9, .4));
       up(a, 8, P(5, .1, .5));
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
     };
   };
 
@@ -847,7 +847,7 @@ MATHFILM.anims(function (K) {
       op(no, P(4, .1, .5));
       up(a, 8, P(4, .35, .5));
       
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
     };
   };
 
@@ -933,7 +933,7 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       P = capP(P, x);
       storyDraw(AR, t, P);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(sea, P(0, .15, .5));
       op(arab, P(0, .3, .6)); op(kb, P(0, .45, .4)); up(lArab, 6, P(0, .5, .4));
@@ -987,7 +987,7 @@ MATHFILM.anims(function (K) {
     return function (t, P, x) {
       P = capP(P, x);
       storyDraw(AR, t, P);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(valleyBack, P(0, .1, .6)); op(v2, P(0, .2, .6)); op(v3, P(0, .3, .6));
       op(ground, P(0, .4, .5));
@@ -1036,7 +1036,7 @@ MATHFILM.anims(function (K) {
       up(q2, 8, P(2, .2, .5)); up(a2, 8, P(3, .1, .6)); op(ck2, P(3, .7, .4));
       up(sum, 8, P(5, .1, .5));
       spark.forEach(function (s, i) { op(s, P(5, .4 + i * .06, .4)); });
-          life(t);
+          life(x && x.clk != null ? x.clk : t);
     };
   };
 

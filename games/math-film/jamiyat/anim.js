@@ -84,7 +84,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       var p=P(1,.05,1); shrink(art,t,P,1,x,.05);
       pop(title,382,365,P(0,.2,.7)); op(route,P(1,.1,.9));
       nodes.forEach(function(n,i){var q=P(1,.05+i*.14,.45);pop(n,[105,242,379,516,653][i],431+Math.sin(x.clk+i)*2,q);});
@@ -105,7 +105,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,2,x,.04);op(line,P(2,.02,.7));
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,2,x,.04);op(line,P(2,.02,.7));
       people.forEach(function(p,i){var q=P(2,.05+i*.045,.45);op(p,q);at(p,215+(i%5)*63,166+Math.floor(i/5)*68-(1-q)*12,.7);});
       pop(cloud,360,318,P(3,.03,.8));
     };
@@ -126,7 +126,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,1,x,.1); var p=P(1,.08,.8);
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,1,x,.1); var p=P(1,.08,.8);
       desks.forEach(function(d,i){var v=cl(p*8-i);pop(d,229+(i%4)*96,296+Math.floor(i/4)*64,v);});
       op(scan,p); if(p>.05) scan.setAttribute('transform','translate('+(230+Math.sin(x.clk*1.8)*170).toFixed(1)+' 0)');
       pop(board,374,300,P(2,.05,.8)); pop(tally,374,438,P(2,.35,.65));
@@ -149,7 +149,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,1,x,.05);var r=P(1,.05,.8);
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,1,x,.05);var r=P(1,.05,.8);
       cards.forEach(function(c,i){var v=cl(r*6-i);pop(c,94+i*114,266-(1-v)*12,v);});
       plus.forEach(function(p,i){op(p,cl(r*6-i-1));});
       pop(total,380,411,P(2,.08,.75));pop(source,380,468,P(3,.02,.65));
@@ -167,7 +167,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,1,x,.05);var p=P(2,.05,.8);pop(l,234,298,p);pop(r,526,298,p);pop(q1,234,363,P(2,.2,.6));pop(q2,526,363,P(2,.35,.6));
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,1,x,.05);var p=P(2,.05,.8);pop(l,234,298,p);pop(r,526,298,p);pop(q1,234,363,P(2,.2,.6));pop(q2,526,363,P(2,.35,.6));
       op(rail,P(2,.25,.7));op(rail2,P(2,.35,.7));pop(greater,380,430,P(3,.04,.7));pop(condition,380,475,P(3,.35,.7));
     };
   };
@@ -189,7 +189,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,1,x,.05);var r=P(2,.03,1.1);
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,1,x,.05);var r=P(2,.03,1.1);
       bars.forEach(function(b,i){var v=cl(r*6-i*.8);op(b,v);});
       pop(board,380,300,P(2,.08,.8));pop(note,380,438,P(3,.05,.7));pop(top,380,478,P(3,.35,.7));
     };
@@ -210,7 +210,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,1,x,.1);var p=P(1,.05,.8);pop(map,380,285,p);houses.forEach(function(h,i){op(h,cl(p*4-i*.6));});pop(pin,380+Math.sin(x.clk*1.4)*7,280,p);pop(approx,380,418,P(2,.05,.65));pop(source,380,466,P(2,.35,.65));};
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,1,x,.1);var p=P(1,.05,.8);pop(map,380,285,p);houses.forEach(function(h,i){op(h,cl(p*4-i*.6));});pop(pin,380+Math.sin(x.clk*1.4)*7,280,p);pop(approx,380,418,P(2,.05,.65));pop(source,380,466,P(2,.35,.65));};
   };
 
   A.birth_death = function (sv,cx) {
@@ -224,7 +224,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,1,x,.08);var p=P(1,.04,.8);pop(left,222,285,p);pop(right,538,285,p);pop(plus,222,277,P(2,.05,.6));pop(minus,538,277,P(2,.05,.6));
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,1,x,.08);var p=P(1,.04,.8);pop(left,222,285,p);pop(right,538,285,p);pop(plus,222,277,P(2,.05,.6));pop(minus,538,277,P(2,.05,.6));
       pop(infant,222,380,P(2,.12,.6));pop(older,538,380,P(2,.3,.6));op(arrow,P(2,.35,.7));pop(rule,380,434,P(2,.55,.7));
     };
   };
@@ -237,7 +237,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,1,x,.05);cards.forEach(function(c,i){var p=P(1,.05+i*.16,.6);pop(c,114+i*177,306,p);});pop(note,380,454,P(3,.05,.7));};
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,1,x,.05);cards.forEach(function(c,i){var p=P(1,.05+i*.16,.6);pop(c,114+i*177,306,p);});pop(note,380,454,P(3,.05,.7));};
   };
 
   A.history_chart = function (sv,cx) {
@@ -259,7 +259,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(source,t,P,1,x,.15);var p=P(3,0,2.6);
+      life(x && x.clk != null ? x.clk : t);shrink(source,t,P,1,x,.15);var p=P(3,0,2.6);
       bars.forEach(function(b,i){var q=cl(p*9-i*.68),h=b.h*q;b.r.setAttribute('y',(b.y0-h).toFixed(1));b.r.setAttribute('height',h.toFixed(1));op(b.r,q);op(b.v,q);op(b.yr,p);});
       pop(foot,380,467,P(6,.04,.7));
     };
@@ -277,7 +277,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(map,t,P,2,x,.05);var starts=[3,4,6,5];cards.forEach(function(c,i){var p=P(starts[i],.04,.7);pop(c,zones[i].x,zones[i].y,p);});};
+      life(x && x.clk != null ? x.clk : t);shrink(map,t,P,2,x,.05);var starts=[3,4,6,5];cards.forEach(function(c,i){var p=P(starts[i],.04,.7);pop(c,zones[i].x,zones[i].y,p);});};
   };
 
   A.map_cities = function (sv,cx) {
@@ -289,7 +289,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(map,t,P,0,x,.15);var p=P(1,.05,.85);pop(r2,208,303,p);pop(r3,550,303,P(2,.05,.8));op(line,P(1,.2,.7));};
+      life(x && x.clk != null ? x.clk : t);shrink(map,t,P,0,x,.15);var p=P(1,.05,.85);pop(r2,208,303,p);pop(r3,550,303,P(2,.05,.8));op(line,P(1,.2,.7));};
   };
 
   A.home_region = function (sv,cx) {
@@ -301,7 +301,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(map,t,P,0,x,.1);op(ring,P(1,.15,.8));var p=P(1,.25,.8);op(pulse,p);pulse.setAttribute('r',(14+6*Math.sin(x.clk*2.5)*p).toFixed(1));pop(target,380,425,P(2,.05,.8));pop(local,380,474,P(2,.35,.7));};
+      life(x && x.clk != null ? x.clk : t);shrink(map,t,P,0,x,.1);op(ring,P(1,.15,.8));var p=P(1,.25,.8);op(pulse,p);pulse.setAttribute('r',(14+6*Math.sin(x.clk*2.5)*p).toFixed(1));pop(target,380,425,P(2,.05,.8));pop(local,380,474,P(2,.35,.7));};
   };
 
   A.foothill_growth = function (sv,cx) {
@@ -316,7 +316,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,2,x,.08);var p=P(2,.03,.85);pop(valley,180,300,p);pop(hills,580,300,p);op(water,P(3,.05,.9));
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,2,x,.08);var p=P(2,.03,.85);pop(valley,180,300,p);pop(hills,580,300,p);op(water,P(3,.05,.9));
       trees.forEach(function(tr,i){var q=P(4,.1+i*.12,.6);op(tr,q);at(tr,500+i*24,277-(1-q)*12);});factors.forEach(function(c,i){op(c,P(3,.35+i*.12,.6));});
     };
   };
@@ -333,7 +333,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,0,x,.12);var r=P(3,.02,.9);pop(from,202,302,r);pop(dest,610,302,P(3,.2,.8));tags.forEach(function(c,i){pop(c,202+(i%2)*92-46,255+Math.floor(i/2)*66,P(4,.03+i*.1,.55));});op(flow,P(4,.15,.9));walkers.forEach(function(p,i){var q=P(4,.28+i*.15,.55);op(p,q);at(p,414+i*37+q*52,370+i*19,.48);});pop(note,380,466,P(4,.45,.65));};
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,0,x,.12);var r=P(3,.02,.9);pop(from,202,302,r);pop(dest,610,302,P(3,.2,.8));tags.forEach(function(c,i){pop(c,202+(i%2)*92-46,255+Math.floor(i/2)*66,P(4,.03+i*.1,.55));});op(flow,P(4,.15,.9));walkers.forEach(function(p,i){var q=P(4,.28+i*.15,.55);op(p,q);at(p,414+i*37+q*52,370+i*19,.48);});pop(note,380,466,P(4,.45,.65));};
   };
 
   A.migration_pull = function (sv,cx) {
@@ -347,7 +347,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,0,x,.1);var r=P(1,.05,.8);pop(source,160,303,r);cards.forEach(function(c,i){var q=P(1,.1+i*.1,.5);pop(c,552+((i%2)*122)-61,250+Math.floor(i/2)*72,q);});op(arrow,P(1,.35,.8));var q=P(2,.05,.9);op(person,q);at(person,lerp(273,466,q),343,.54);};
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,0,x,.1);var r=P(1,.05,.8);pop(source,160,303,r);cards.forEach(function(c,i){var q=P(1,.1+i*.1,.5);pop(c,552+((i%2)*122)-61,250+Math.floor(i/2)*72,q);});op(arrow,P(1,.35,.8));var q=P(2,.05,.9);op(person,q);at(person,lerp(273,466,q),343,.54);};
   };
 
   A.solutions = function (sv,cx) {
@@ -360,7 +360,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,0,x,.08);pop(home,380,280,P(2,.05,.8));pop(jobs,258,300,P(3,.05,.7));pop(water,502,300,P(4,.05,.7));var r=P(4,.15,1);tree.forEach(function(tr,i){var q=cl(r*5-i*.5);op(tr,q);at(tr,273+i*28,420-(1-q)*12);});pop(note,380,454,P(4,.55,.65));};
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,0,x,.08);pop(home,380,280,P(2,.05,.8));pop(jobs,258,300,P(3,.05,.7));pop(water,502,300,P(4,.05,.7));var r=P(4,.15,1);tree.forEach(function(tr,i){var q=cl(r*5-i*.5);op(tr,q);at(tr,273+i*28,420-(1-q)*12);});pop(note,380,454,P(4,.55,.65));};
   };
 
   A.family_interview = function (sv,cx) {
@@ -372,7 +372,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,0,x,.12);var p=P(2,.03,.8);cards.forEach(function(c,i){pop(c,steps[i][1],300,cl(p*3-i*.65));});op(line1,p);pop(quote,380,432,P(3,.05,.75));};
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,0,x,.12);var p=P(2,.03,.8);cards.forEach(function(c,i){pop(c,steps[i][1],300,cl(p*3-i*.65));});op(line1,p);pop(quote,380,432,P(3,.05,.75));};
   };
 
   A.answer_deck = function (sv,cx) {
@@ -393,7 +393,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       var active=Math.max(0,Math.min(items.length-1,(x.k||0)-1)),page=Math.floor(active/4),start=page*4;
       pageLabel.textContent='بخش '+K.fa(page+1)+' از '+K.fa(Math.ceil(items.length/4));
       for(var j=0;j<4;j++){
@@ -419,7 +419,7 @@ return function(t,P,x){
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
 return function(t,P,x){
-      life(t);shrink(art,t,P,0,x,.04);cards.forEach(function(c,i){var p=P(i,.04,.7);pop(c,154+i*226,308,p);});op(trail,P(2,.05,.8));var q=P(3,.05,.7);pop(finish,380,454,q);burst.set(380,290,cl(P(4,.05,.8)));};
+      life(x && x.clk != null ? x.clk : t);shrink(art,t,P,0,x,.04);cards.forEach(function(c,i){var p=P(i,.04,.7);pop(c,154+i*226,308,p);});op(trail,P(2,.05,.8));var q=P(3,.05,.7);pop(finish,380,454,q);burst.set(380,290,cl(P(4,.05,.8)));};
   };
 
   return A;

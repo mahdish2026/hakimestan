@@ -359,7 +359,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'عماد از سفر زیارتی کربلا خبر آورد', 13.5, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(wall, P(0, .1, .7)); op(win, P(1, .2, .5)); op(pic, P(1, .3, .4));
@@ -391,7 +391,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#fff8e6'); return function (t) { d(t, .24); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(stageD, P(0, .2, .5)); op(steps, P(0, .3, .5)); op(plat, P(0, .5, .5));
       pop(rob, 380, 246, P(1, .2, .7));
@@ -424,7 +424,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(map, P(0, .2, .7));
       pop(iran, 250, 200, P(1, .2, .6)); pop(iraq, 430, 244, P(1, .45, .6));
@@ -461,7 +461,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(map, P(0, .2, .7));
       pop(iq, 380, 240, P(1, .15, .7));
@@ -492,7 +492,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 14, 60, 120, 640, 300, '#eaf5fd'); return function (t) { d(t, .22); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(sky, P(0, .18, .7));
       op(mount, P(1, .2, .5));
@@ -525,7 +525,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 14, 60, 150, 640, 270, '#fff3d4'); return function (t) { d(t, .26); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(ground, P(0, .2, .5));
       pop(sun, 620, 172, P(1, .15, .7));
@@ -558,7 +558,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'عراق نفت‌خیز است و نخلستان‌های زیادی دارد', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sand, P(0, .2, .5));
@@ -593,7 +593,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(floor, P(0, .2, .5));
       pop(domeA, 190, 236, P(0, .35, .6)); op(minA, P(0, .6, .5)); op(minB, P(0, .7, .5));
@@ -632,7 +632,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#eef2f8'); return function (t) { d(t, .22); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(line, P(0, .2, .6));
       marks.forEach(function (m, i) { pop(m, 380 + [-220, -70, 80, 230][i], 260, P(1, .15 + i * .2, .5)); });
@@ -671,7 +671,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'زیگورات و بناهای کهن، یادگار آن تمدّن‌هاست', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sand, P(0, .2, .5));
@@ -709,7 +709,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'حفظ این آثار، وظیفهٔ همهٔ ماست', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sand, P(0, .2, .5));
@@ -747,7 +747,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'غذای مشهور عراق «اَلمُطَبَّک» است', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(tablec, P(0, .2, .5));
@@ -780,7 +780,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       pop(sheet, 380, 250, P(0, .2, .7));
       op(line1, P(1, .2, .4)); op(box1, P(1, .4, .4)); op(chk1, P(1, .7, .4));
@@ -817,7 +817,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#eef2f8'); return function (t) { d(t, .22); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(room, P(0, .2, .7));
       pop(cal, 210, 210, P(1, .2, .7));
@@ -856,7 +856,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'رضا صبر کرد تا در خانه سؤال‌هایش را بپرسد', 12.8, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(hall, P(0, .2, .7)); op(glass, P(0, .45, .5)); op(tagArr, P(0, .7, .4));
@@ -894,7 +894,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'عماد برای رضا و خواهرانش سوغاتی آورده بود', 12.8, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(floor, P(0, .2, .5));
@@ -932,7 +932,7 @@ MATHFILM.anims(function (K) {
     text(ans2, 0, 0, 'بعد از نجف، راهی کربلا شدند', 12.6, '#5a5140', 800);
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(map, P(0, .2, .7));
@@ -966,7 +966,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'آرامگاه حضرت علی در شهر نجف است', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(floor, P(0, .2, .5));

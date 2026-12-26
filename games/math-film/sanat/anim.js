@@ -115,7 +115,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(t1, 250, 150, P(0, .05, .8));
       rows.forEach(function (r, i) { up(r, 16, P(1, .1 + i * .12, .7)); });
       op(rows[3], P(2, .1, .6));
@@ -147,7 +147,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hub, 300, 150, P(0, .06, .8));
       items.forEach(function (c, i) { up(c, 14, P(1, .08 + i * .1, .6)); });
       boxes.forEach(function (b, i) { pop(b, [150, 300, 450][i], 320, P(3, .05 + i * .18, .6)); });
@@ -175,7 +175,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 150, P(0, .05, .8));
       rows.forEach(function (r, i) { up(r, 14, P(1, .06 + i * .1, .6)); });
       op(last, P(4, .1, .7));
@@ -201,7 +201,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(plant, 170, 200, P(2, .05, .7)); pop(sheep, 430, 200, P(3, .05, .7));
       op(a1, P(3, .3, .5)); op(a2, P(3, .35, .5));
       pop(yarn, 300, 344, P(3, .45, .6));
@@ -230,7 +230,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       op(top, P(2, .05, .6));
       pop(shield, 150, 230, P(2, .2, .7));
       rows.forEach(function (r, i) { up(r, 14, P(2, .35 + i * .18, .6)); });
@@ -255,7 +255,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 142, P(0, .05, .7));
       rows.forEach(function (r, i) { up(r, 12, P(3, .06 + i * .1, .55)); });
       op(note, P(4, .15, .7));
@@ -282,7 +282,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       op(past, P(0, .1, .6)); op(now, P(1, .2, .6));
       pop(l, 160, 210, P(3, .05, .7)); op(mid, P(3, .3, .5)); pop(r, 440, 210, P(3, .4, .7));
       op(bot, P(4, .2, .7));
@@ -308,7 +308,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hub, 300, 210, P(0, .05, .8));
       chips.forEach(function (c, i) { pop(c, 96 + (i % 3) * 204, 330 + Math.floor(i / 3) * 62, P(2 + (i > 2 ? 1 : 0), .1 + (i % 3) * .12, .6)); });
       op(tip, P(4, .2, .7));
@@ -340,7 +340,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(L, 170, 180, P(1, .05, .7)); pop(R, 438, 180, P(3, .05, .7));
       op(a, P(2, .1, .5)); op(b, P(3, .3, .5));
       boxes.forEach(function (bx, i) { pop(bx, chain[i][1], 384, P(2, .2 + i * .2, .6)); });
@@ -367,7 +367,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       op(head, P(0, .05, .6));
       cards.forEach(function (c, i) { up(c, 14, P(1, .06 + i * .16, .6)); });
       op(bot, P(2, .15, .7));
@@ -393,7 +393,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(boxes[0], 110, 226, P(1, .05, .6)); op(ico[0], P(1, .2, .4));
       op(first, P(1, .4, .6));
       pop(boxes[1], 268, 226, P(2, .1, .6)); op(ico[1], P(2, .3, .4)); op(arr[0], P(2, .35, .4));
@@ -424,7 +424,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(src, 150, 190, P(0, .05, .7));
       pop(mid, 330, 190, P(0, .5, .6)); op(a1, P(0, .4, .4));
       cs.forEach(function (c, i) { pop(c, 88 + i * 108, 314, P(1, .08 + i * .1, .6)); });
@@ -451,7 +451,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       op(head, P(0, .05, .6));
       cards.forEach(function (c, i) { pop(c, 122 + (i % 2) * 200, 196 + Math.floor(i / 2) * 96, P(1, .06 + i * .14, .6)); });
       op(mat, P(2, .1, .7)); op(bot, P(3, .1, .7));
@@ -479,7 +479,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(mapC, 292, 268, P(0, .05, .7));
       if (art) art.set(P(0, .2, .8), .9);
       marks.forEach(function (m, i) { pop(m, dots[i][1], dots[i][2], P(2, .06 + i * .1, .5)); op(labels[i], P(2, .12 + i * .1, .5)); });
@@ -504,7 +504,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       op(head, P(0, .05, .6));
       cards.forEach(function (c, i) { pop(c, 300, 200 + i * 96, P(2 + i, .06, .6)); });
       op(badge, P(3, .3, .7)); op(use, P(0, .4, .6));
@@ -529,7 +529,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(chart, 300, 288, P(0, .05, .7)); op(axis, P(0, .4, .4));
       op(note, P(0, .1, .6)); op(note2, P(0, .3, .6));
       cols.forEach(function (c, i) { op(c, P(2, .08 + i * .1, .5)); op(labs[i], P(2, .1 + i * .1, .5)); });
@@ -555,7 +555,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       op(q, P(0, .05, .6));
       op(city, P(2, .1, .6)); op(emp, P(2, .3, .5));
       cs.forEach(function (c, i) { pop(c, 420, 168 + i * 58, P(2, .2 + i * .2, .6)); });
@@ -582,7 +582,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       op(q, P(0, .05, .6)); op(L, P(1, .05, .5)); op(R, P(2, .05, .5));
       m1.forEach(function (c, i) { pop(c, 170, 218 + i * 52, P(1, .15 + i * .15, .6)); });
       c1.forEach(function (c, i) { pop(c, 430, 218 + i * 52, P(2, .12 + i * .12, .6)); });
@@ -608,7 +608,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       op(cities, P(1, .1, .6));
       pop(head, 300, 140, P(0, .05, .6));
       rows.forEach(function (r, i) { up(r, 12, P(2, .05 + i * .1, .55)); });
@@ -632,7 +632,7 @@ MATHFILM.anims(function (K) {
         var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
     var life = function (t) { __dust(t, .2); };
     return function (t, P) {
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 128, P(0, .05, .7));
       rows.forEach(function (r, i) { up(r, 14, P(0, .2 + i * .2, .6)); });
       op(sig, P(2, .3, .7));
@@ -676,7 +676,7 @@ MATHFILM.anims(function (K) {
       var shift = 0, lastCue = cue.length - 1;
       return function (t, P, x) {
         if (art) art.set(cl(1 - (t - .5) / 1.7), x.clk);
-        life(t);
+        life(x && x.clk != null ? x.clk : t);
         return run(t, function (i, f, d) {
           var c = cue[Math.min(i + shift, Math.max(0, lastCue))];
           var ff = art ? Math.min(1, (f || 0) + .22) : f;

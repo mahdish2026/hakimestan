@@ -349,7 +349,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'پیامبر در غدیر خُم، جانشین خود را معرّفی کرد');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       op(floor, P(0, .2, .5));
@@ -375,7 +375,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'بیعت یعنی پیمان پیروی از دستورات');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(sc, 380, 208, P(0, .25, .7)); op(hand, P(0, .6, .5));
@@ -399,7 +399,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hd, 380, 62, P(0, .04, .8));
       op(map, P(0, .2, .5));
       pop(arab, 470, 250, P(0, .35, .6)); op(tagA, P(0, .6, .4));
@@ -424,7 +424,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#eef2f8'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hd, 380, 62, P(0, .04, .8));
       op(ten, P(0, .2, .5));
       ten.children && null;
@@ -453,7 +453,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hd, 380, 62, P(0, .04, .8));
       op(gov, P(0, .2, .6));
       op(people, P(1, .2, .6));
@@ -477,7 +477,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 14, 60, 130, 640, 280, '#fff0cf'); return function (t) { d(t, .26); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(h, 380, 300, P(0, .25, .7));
       op(ring, P(0, .6, .5)); op(c, P(0, .8, .5));
@@ -501,7 +501,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'مسلمانان با حضرت علی (ع) بیعت کردند', 'کوفه، در عراق، مرکز خلافت شد');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(m, 380, 220, P(0, .2, .7));
@@ -527,7 +527,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'زندگی ساده، عدالت و بستن دست ستمگران از بیت‌المال');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(sc, 300, 250, P(0, .25, .7));
@@ -554,7 +554,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hd, 380, 62, P(0, .04, .8));
       pills.forEach(function (p, i) { pop(p, 140 + i * 160, 240, P(0, .2 + i * .16, .55)); });
       op(line, P(1, .2, .5));
@@ -580,7 +580,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'معاویه از فرمان امام علی (ع) سرپیچی کرد', 'و میان آن دو جنگ درگرفت');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(m, 380, 200, P(0, .2, .7));
@@ -615,7 +615,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hd, 380, 62, P(0, .04, .8));
       spears.forEach(function (s, i) { pop(s, 200 + i * 112, 200, P(1, .15 + i * .15, .5)); });
       pop(shout, 380, 350, P(1, .8, .5));
@@ -640,7 +640,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(p1, 250, 300, P(0, .2, .6)); op(t1, P(0, .45, .4));
       pop(p2, 512, 300, P(1, .2, .6)); op(t2, P(1, .45, .4));
@@ -667,7 +667,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 130, 640, 280, '#eef2f8'); return function (t) { d(t, .22); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hd, 380, 62, P(0, .04, .8));
       op(main, P(0, .2, .55));
       op(arr, P(1, .25, .5)); op(outc1, P(1, .45, .5)); op(outc2, P(1, .6, .5));
@@ -697,7 +697,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'امام علی (ع) در جنگ نَهروان پیروز شد', 'و در پنج سال، عدالت را در جامعه برقرار کرد');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(sc, 250, 230, P(0, .25, .7));
@@ -723,7 +723,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'در محراب مسجد کوفه، در ماه رمضان', '۱۹ رمضان مجروح و ۲۱ رمضان به شهادت رسید');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(mh, 380, 258, P(0, .2, .7)); op(lampG, P(0, .5, .5));
@@ -747,7 +747,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hd, 380, 62, P(0, .04, .8));
       op(c, P(0, .2, .55)); pop(bayat, 300, 176, P(0, .5, .6));
       op(flag, P(1, .2, .5)); op(march, P(1, .4, .5)); op(arr, P(1, .55, .5));
@@ -768,7 +768,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(sc, 380, 230, P(0, .2, .7)); op(seal, P(0, .6, .55));
       op(broken, P(1, .3, .5));
@@ -794,7 +794,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'دربار باشکوه از بیت‌المال، جانشینی یزید', 'و تأسیس حکومت بنی‌امیه (امویان)');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(palace, 380, 250, P(0, .2, .7));

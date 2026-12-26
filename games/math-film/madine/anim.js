@@ -273,7 +273,7 @@ MATHFILM.anims(function (K) {
     var life = function (t) { d(t, .22); st(t); };
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(floor, P(0, .15, .5)); op(skirting, P(0, .2, .5)); op(rugEl, P(0, .3, .5));
       op(frame, P(0, .38, .5)); op(lampG, P(0, .5, .4));
@@ -310,7 +310,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(panel, P(0, .15, .5)); op(base, P(0, .3, .5));
       op(msq, P(1, .05, .5)); pop(dm, 330, 242, P(1, .2, .6));
@@ -355,7 +355,7 @@ MATHFILM.anims(function (K) {
     text(a, 0, 0, 'پیامبر در همین مسجد نماز می‌خواند و به مردم آموزش می‌داد', 13, '#1f7a33', 900);
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sky, P(0, .15, .5)); op(ground, P(0, .25, .5));
@@ -396,7 +396,7 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 446, 'یثرب ← مدینةالنّبی (شهر پیامبر)', '#f2fbf4', '#1f7a33', 13.5, '#c8e2cf');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(ground, P(0, .2, .5));
@@ -431,7 +431,7 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 446, 'هجرت: از مکّه به مدینه', '#fdf1e3', '#a9531a', 13.5, '#f0d3b4');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(panel, P(0, .15, .5)); op(dune, P(0, .3, .5));
@@ -485,7 +485,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#dfe8f6'); return function (t) { d(t, .22); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(night, P(0, .15, .5)); op(moon, P(0, .3, .4)); op(moon2, P(0, .34, .4));
       stars.forEach(function (s, i) { op(s, P(0, .4 + i * .06, .4)); });
@@ -532,7 +532,7 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 446, 'علی (ع) در بستر؛ پیامبر در راه مدینه', '#f2fbf4', '#1f7a33', 13, '#c8e2cf');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(room, P(0, .15, .5)); op(floor, P(0, .3, .5)); op(win, P(0, .45, .4));
@@ -571,7 +571,7 @@ MATHFILM.anims(function (K) {
     var life = function (t) { pt(t); };
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(sky, P(0, .15, .5)); op(sun, P(0, .3, .4)); op(ground, P(0, .35, .5));
       op(bt, P(0, .5, .5)); pop(gate, 380, 300, P(0, .65, .6));
@@ -613,7 +613,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       pop(cal, 250, 226, P(1, .1, .8));
       pop(pin, 250, 156, P(1, .5, .5));
@@ -655,7 +655,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       pop(qs[0], 214, 152, P(1, .1, .6));
       blocks.forEach(function (b, i) { pop(b, 424 + (i % 7) * 38, 168 + Math.floor(i / 7) * 48, P(2, .05 + i * .05, .4)); });
@@ -701,7 +701,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'مسجد، مرکز زندگی مسلمانان شد', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       pop(step1, 210, 250, P(0, .2, .7)); op(msq1, P(0, .5, .5)); pop(dm1, 210, 252, P(0, .65, .5));
@@ -749,7 +749,7 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 452, 'عبادت · آموزش · داوری · مشورت', '#ffffff', '#33413c', 13.5, '#e2ddd2');
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       pop(center, 380, 268, P(0, .2, .7)); op(msq, P(0, .5, .5)); pop(dm, 380, 262, P(0, .65, .5));
@@ -799,7 +799,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 14, 60, 200, 640, 230, '#fff3d4'); return function (t) { d(t, .3); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       pop(cards[0], 168, 268, P(1, .1, .6)); op(mt1, P(1, .35, .5));
       pop(cards[1], 380, 268, P(2, .1, .6)); op(mt2, P(2, .35, .5));
@@ -830,7 +830,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 14, 60, 200, 640, 230, '#fff3d4'); return function (t) { d(t, .3); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       pop(shield, 300, 282, P(0, .2, .8)); pop(dm, 300, 268, P(0, .6, .5));
       fam.forEach(function (f, i) { pop(f, 512 + i * 50, 356, P(1, .15 + i * .12, .5)); });
@@ -869,7 +869,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 14, 60, 180, 640, 250, '#fff3d4'); return function (t) { d(t, .3); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(panel, P(0, .15, .5)); op(dune, P(0, .3, .5));
       pop(gate, 600, 300, P(0, .5, .6)); op(kb, P(0, .7, .5)); up(kmk, 6, P(0, .85, .4));
@@ -910,7 +910,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 140, 640, 280, '#fff6e2'); return function (t) { d(t, .26); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(panel, P(0, .15, .5)); op(ground, P(0, .3, .5));
       pop(kb, 380, 300, P(0, .45, .8));
@@ -946,7 +946,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 12, 60, 130, 640, 290, '#eef2f8'); return function (t) { d(t, .24); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(panel, P(0, .15, .5)); pop(glow, 380, 360, P(0, .3, .6));
       op(msq, P(0, .4, .5)); pop(dm, 380, 276, P(0, .55, .6));
@@ -985,7 +985,7 @@ MATHFILM.anims(function (K) {
     var life = (function () { var d = dust(sv, 14, 60, 120, 640, 300, '#fff6e0'); return function (t) { d(t, .26); }; })();
     return function (t, P, x) {
       P = capP(P, x);
-      life(t);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(halo, P(0, .15, .6)); op(ring, P(0, .3, .6)); pop(fig, 200, 268, P(0, .45, .8));
       pop(traits[0], 470, 176, P(1, .1, .6));
