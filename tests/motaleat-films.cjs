@@ -8,7 +8,7 @@ const sw = read('sw.js'), teacher = read('panels/teacher.html');
 const ctx = {self:{registration:{scope:'https://example.org/'},addEventListener(){}}, URL, Request, Response, console, setTimeout, clearTimeout, Map, caches:{}, fetch:async()=>new Response('')};
 vm.createContext(ctx);vm.runInContext(sw,ctx);
 for (const file of fs.readdirSync(path.join(root,'tools/motaleat-film')).filter(f=>f.endsWith('.json'))) {
-  const L = JSON.parse(read('tools/motaleat-film/'+file)), id=L.id, gid=L.gameId, page='games/'+gid+'.html', total={ertebat:20,ehsasat:25,hamdeli:9,goruh:21,jamiyat:17,ab:20,sanat:18,rah:14,rahn:15,hokumat:11,qova:11,hamsaye1:20,harkat:19,navahi:17,hajj:18,madine:18,karbala:18}[id];
+  const L = JSON.parse(read('tools/motaleat-film/'+file)), id=L.id, gid=L.gameId, page='games/'+gid+'.html', total={ertebat:20,ehsasat:25,hamdeli:9,goruh:21,jamiyat:17,ab:20,sanat:18,rah:14,rahn:15,hokumat:11,qova:11,hamsaye1:20,harkat:19,navahi:17,hajj:18,madine:18,karbala:18,jamee:18}[id];
   assert.ok(total, 'add an explicit expected question count for '+id);
   assert.equal(gid,'motaleat-film-'+id); const html=read(page);
   for(const x of ['riazi5/engine.css','math-film/engine.css','math-film/engine.js','hakim-companion.js','hakim-visit.js','../motaleat.html',`math-film/${id}/data.js`]) assert.ok(html.includes(x),x);
