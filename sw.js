@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.653';
+const VERSION = 'hakim-v1.5.654';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -842,6 +842,12 @@ const PREFETCH_PAGES = [
   './games/math-film/hajj/art/homecoming.jpg',
   './games/math-film/hajj/art/qibla-compass.jpg',
   './games/math-film/hajj/art/shaab-valley.jpg',
+  './games/math-film/hajj/art/class-qibla-map.jpg',
+  './games/math-film/hajj/art/desert-road.jpg',
+  './games/math-film/hajj/art/habasha-voyage.jpg',
+  './games/math-film/hajj/art/pilgrimage-gifts.jpg',
+  './games/math-film/hajj/art/tawaf-kaaba.jpg',
+  './games/math-film/hajj/art/trade-caravan.jpg',
   './games/math-film/hajj/img/m01.jpg',
   './games/math-film/hajj/img/m02.jpg',
   './games/math-film/hajj/img/m03.jpg',

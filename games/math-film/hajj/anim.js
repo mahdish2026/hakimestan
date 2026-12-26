@@ -35,6 +35,15 @@ MATHFILM.anims(function (K) {
     if (!n) return P;
     return function (i, f, d) { return P(Math.min(i, n - 1), f, d); };
   }
+  function story(sv, o, box) {
+    if (!o || !o.art) return null;
+    return K.art(sv, o.art, box || { top: 22, small: { x: 588, y: 96, w: 156 } });
+  }
+  function storyDraw(AR, t, P) {
+    if (!AR) return;
+    AR.set(Math.max(0, 1 - P(0, .12, .62)), t);
+    op(AR.g, 1 - P(2, .12, .5));
+  }
   function host(sv) { return (sv && sv.__v) || sv; }
   function Sg(sv, tag, a) { return S(host(sv), tag, a); }
   function G(sv) { return g(host(sv)); }
@@ -190,8 +199,9 @@ MATHFILM.anims(function (K) {
   }
 
   /* ── ۱. بازگشت مسافران ── */
-  A.homecoming = function (sv) {
+  A.homecoming = function (sv, o) {
     bg(sv); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 610, 42, '#fdf1e3', '#f0d3b4');
     text(head, 0, 0, 'عصر پنجشنبه؛ خانهٔ سارا پر از جنب‌وجوش', 16, '#a9531a', 900);
     var street = K.rr(host(sv), 46, 424, 668, 58, 12, K.grad(sv, [['#e9e2d4', 0], ['#d7cdba', 1]], { vertical: 1 }), '#cbbfa8', 1.4);
@@ -220,6 +230,7 @@ MATHFILM.anims(function (K) {
     });
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(street, P(1, .05, .5));
       up(h1, 10, P(1, .1, .5)); up(h2, 10, P(1, .18, .5));
@@ -236,8 +247,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۲. روز سوم ── */
-  A.thirdday = function (sv) {
+  A.thirdday = function (sv, o) {
     bg(sv); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 586, y: 100, w: 150 } });
     var head = card(sv, 380, 62, 560, 42, '#eef4fb', '#cbdcf0');
     text(head, 0, 0, 'روز سوم؛ بچّه‌ها دور پدر و مادر جمع شدند', 15.5, '#1c4b78', 900);
     var sofa = K.rr(host(sv), 74, 250, 612, 78, 18, K.grad(sv, [['#f3dcb9', 0], ['#e2c79c', 1]], { vertical: 1 }), '#c8ab7f', 2);
@@ -278,6 +290,7 @@ MATHFILM.anims(function (K) {
     });
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .05, .8));
       op(sofa, P(0, .2, .5)); op(backR, P(0, .25, .5));
       days.forEach(function (d, i) { pop(d, 150 + i * 78, 448, P(0, .35 + i * .15, .5)); });
@@ -291,8 +304,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۳. از جدّه تا مکّه ── */
-  A.journey = function (sv) {
+  A.journey = function (sv, o) {
     bg(sv, '#fbf7ee'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 56, y: 100, w: 150 } });
     var head = card(sv, 380, 62, 560, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'از فرودگاه جدّه تا مکّه: تمام راه بیابان', 15.5, '#8a5a12', 900);
     var sand = K.rr(host(sv), 40, 356, 680, 116, 16, K.grad(sv, [['#f8e6bf', 0], ['#eed6a6', 1]], { vertical: 1 }), '#dfc48f', 1.6);
@@ -316,6 +330,7 @@ MATHFILM.anims(function (K) {
     });
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .05, .8));
       op(sand, P(0, .2, .5));
       [d1, d2, d3].forEach(function (d, i) { op(d, P(0, .3 + i * .1, .5)); });
@@ -333,8 +348,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۴. کعبه و مسجدالحرام ── */
-  A.kaaba = function (sv) {
+  A.kaaba = function (sv, o) {
     bg(sv, '#f0f6f8'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 592, y: 96, w: 148 } });
     var head = card(sv, 380, 62, 600, 42, '#eef7f9', '#bfdde6');
     text(head, 0, 0, 'خانهٔ کعبه در مسجدالحرام؛ قبلهٔ مسلمانان', 15.5, '#12556e', 900);
     var ground = K.rr(host(sv), 60, 372, 640, 92, 14, K.grad(sv, [['#f1ece0', 0], ['#e3dbc9', 1]], { vertical: 1 }), '#cdc3ab', 1.4);
@@ -358,6 +374,7 @@ MATHFILM.anims(function (K) {
     var lt = pill(sv, 380, 452, 'طواف: گردیدن به دور کعبه', '#f1eeff', '#4b2fa8', 13, '#d6cdf7');
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(ground, P(1, .05, .5));
       rows.forEach(function (e, i) { op(e, P(1, .15 + (i % 8) * .04, .4)); });
@@ -442,8 +459,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۷. مکّه و کاروان‌ها ── */
-  A.caravan = function (sv) {
+  A.caravan = function (sv, o) {
     bg(sv, '#fbf7ee'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 56, y: 96, w: 150 } });
     var head = card(sv, 380, 62, 580, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'چرا مکّه مهم‌ترین شهر عربستان بود؟', 15.5, '#8a5a12', 900);
     var sand = K.rr(host(sv), 40, 300, 680, 168, 16, K.grad(sv, [['#f8e6bf', 0], ['#eed6a6', 1]], { vertical: 1 }), '#dfc48f', 1.6);
@@ -459,6 +477,7 @@ MATHFILM.anims(function (K) {
     text(a, 0, 0, 'این شهر بر سر راه کاروان‌های بازرگانی بود و خانهٔ کعبه در آن‌جا قرار داشت', 13, '#1f7a33', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sand, P(0, .15, .5));
       op(path, P(1, .1, .9));
@@ -506,8 +525,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۹. قبله‌نما ── */
-  A.compass = function (sv) {
+  A.compass = function (sv, o) {
     bg(sv, '#fbf6ea'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 56, y: 96, w: 148 } });
     var head = card(sv, 380, 62, 600, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'قبله‌نما: یافتن جهت قبله در هر جا', 15.5, '#8a5a12', 900);
     var prayer = K.rr(host(sv), 66, 112, 628, 300, 18, K.grad(sv, [['#f7f1e0', 0], ['#efe6cf', 1]], { vertical: 1 }), '#d9cba7', 1.6);
@@ -523,6 +543,7 @@ MATHFILM.anims(function (K) {
     text(a, 0, 0, 'در ایران عقربهٔ قبله‌نما سمت جنوب غربی را نشان می‌دهد', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(prayer, P(0, .15, .5));
       op(cp.g, P(0, .3, .7));
@@ -537,8 +558,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۰. فعّالیت ۳ ── */
-  A.act3map = function (sv) {
+  A.act3map = function (sv, o) {
     bg(sv, '#f2f8fb'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 56, y: 100, w: 142 } });
     var head = card(sv, 380, 62, 600, 42, '#eef7f9', '#bfdde6');
     text(head, 0, 0, 'فعّالیت ۳: پیکان قبله در سه شهر', 15.5, '#12556e', 900);
     var sea = K.rr(host(sv), 46, 108, 668, 300, 18, K.grad(sv, [['#dceff8', 0], ['#c3e2f2', 1]], { vertical: 1 }), '#a8d2e6', 1.6);
@@ -561,6 +583,7 @@ MATHFILM.anims(function (K) {
     text(a, 0, 0, 'پیکان هر سه شهر به سمت جنوب غربی است؛ همان سمت مکّه', 13, '#8f1f1f', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sea, P(0, .15, .5));
       op(iran, P(1, .1, .7));
@@ -572,8 +595,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۱. غار حرا ── */
-  A.hara = function (sv) {
+  A.hara = function (sv, o) {
     bg(sv, '#eef2f7'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 592, y: 96, w: 148 } });
     var head = card(sv, 380, 62, 580, 42, '#eef7f9', '#bfdde6');
     text(head, 0, 0, 'غار حرا در نزدیکی مکّه؛ جایگاه بعثت', 15.5, '#12556e', 900);
     var sky = Sg(sv, 'rect', { x: 60, y: 106, width: 640, height: 288, rx: 16, fill: K.grad(sv, [['#cfe4f2', 0], ['#eef2f7', 1]], { vertical: 1 }) });
@@ -600,6 +624,7 @@ MATHFILM.anims(function (K) {
     text(a, 0, 0, 'پیامبر در همین غار به پیامبری مبعوث شد', 13, '#1f7a33', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sky, P(0, .15, .5));
       stars.forEach(function (s, i) { op(s, P(0, .3 + i * .05, .4)); });
@@ -740,8 +765,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۵. هجرت به حبشه ── */
-  A.habasha = function (sv) {
+  A.habasha = function (sv, o) {
     bg(sv, '#fbf7ee'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 56, y: 96, w: 148 } });
     var head = card(sv, 380, 62, 600, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'هجرت گروهی از مسلمانان به حبشه', 15.5, '#8a5a12', 900);
     var sea = K.rr(host(sv), 46, 108, 668, 292, 18, K.grad(sv, [['#dceff8', 0], ['#c3e2f2', 1]], { vertical: 1 }), '#a8d2e6', 1.6);
@@ -766,6 +792,7 @@ MATHFILM.anims(function (K) {
     text(a, 0, 0, 'مسلمانان در حبشه آزادانه زندگی می‌کردند', 13, '#1f7a33', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sea, P(0, .15, .5));
       op(arab, P(0, .3, .6)); op(kb, P(0, .45, .4)); up(lArab, 6, P(0, .5, .4));
@@ -779,8 +806,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۶. شِعب ابی‌طالب ── */
-  A.shaab = function (sv) {
+  A.shaab = function (sv, o) {
     bg(sv, '#fbf7ee'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 592, y: 96, w: 148 } });
     var head = card(sv, 380, 62, 620, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'شِعب ابی‌طالب: سه سال در سختی', 15.5, '#8a5a12', 900);
     var valleyBack = Sg(sv, 'path', { d: 'M70,364 L200,150 L330,364 Z', fill: K.grad(sv, [['#a89a86', 0], ['#8d7b6a', 1]], { vertical: 1 }) });
@@ -814,6 +842,7 @@ MATHFILM.anims(function (K) {
     text(a, 0, 0, 'پیمان شکست و مسلمانان دوباره به مکّه بازگشتند', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(valleyBack, P(0, .1, .6)); op(v2, P(0, .2, .6)); op(v3, P(0, .3, .6));
       op(ground, P(0, .4, .5));
