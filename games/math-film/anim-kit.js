@@ -202,6 +202,12 @@
       sheen = S(holder, 'rect', { x: 0, y: -70, width: 190, height: 540, fill: 'url(#' + sid + ')', opacity: '.16' });
     }
     var small = o.small || { x: 14, y: 14, w: 168 };
+    /* روی نمایشگر باریک (موبایل) کارت گوشه کمی بزرگ‌تر می‌شود تا دیده شود،
+       و لبهٔ راستش سر جایش می‌ماند (کارت‌های سمت راست به چپ کشیده می‌شوند). */
+    if (!o.book && (G.innerWidth || 1024) < 620) {
+      var w2 = Math.min(238, Math.round(small.w * 1.34)), dx2 = w2 - small.w;
+      small = { x: small.x - (small.x > 380 ? dx2 : 0), y: small.y, w: w2 };
+    }
     return { g: c, set: function (big, t) {
       big = cl(big);
       var x = lerp(small.x, 30, big), y = lerp(small.y, o.top != null ? o.top : 20, big), s = lerp(small.w / 700, 1, big);

@@ -42,7 +42,7 @@ MATHFILM.anims(function (K) {
   }
   function storyDraw(AR, t, P) {
     if (!AR) return;
-    AR.set(Math.max(0, 1 - P(0, .12, .62)), t);
+    AR.set(Math.max(0, 1 - P(0, .18, 1.1)), t);   /* تصویر تمام‌بوم کمی بیشتر می‌ماند، بعد نرم جمع می‌شود */
     op(AR.g, 1 - P(2, .12, .5));
   }
   /* ── جانِ صحنه: غبار معلق، برگ، بخار ── */
