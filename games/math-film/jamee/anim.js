@@ -508,7 +508,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱۰. جنگ صِفّین ── */
   A.siffin = function (sv, o) {
     bg(sv, '#f6f3ee'); stage(sv);
-    var AR = story(sv, o, { top: 22, small: { x: 566, y: 300, w: 168 } });
+    var AR = story(sv, o, { top: 22, small: { x: 46, y: 302, w: 118 } });
     var hd = head(sv, 'جنگ صِفّین', '#f3ece1', '#dcc9ae', '#7b5320');
     var m = mapSham(sv, 380, 200, 560, 180);
     var sham = pill(sv, 520, 220, 'شام (سوریه)', '#fff7e6', '#8a5a12', 12.5, '#ecd3a6');
