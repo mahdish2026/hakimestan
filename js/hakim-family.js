@@ -155,6 +155,7 @@
     { id: 'motaleat-film-hamsaye1', title: 'فیلم مطالعات: کشورهای همسایه (۱)', cat: 'مطالعات اجتماعی', icon: '🌍', href: 'games/motaleat-film-hamsaye1.html', keys: ['hakim.mathfilm.v1'], film: 'hamsaye1' },
     { id: 'motaleat-film-harkat', title: 'فیلم مطالعات: حرکت‌های زمین', cat: 'مطالعات اجتماعی', icon: '🌍', href: 'games/motaleat-film-harkat.html', keys: ['hakim.mathfilm.v1'], film: 'harkat' },
     { id: 'motaleat-film-navahi', title: 'فیلم مطالعات: زندگی در نواحی مختلف جهان', cat: 'مطالعات اجتماعی', icon: '🗺️', href: 'games/motaleat-film-navahi.html', keys: ['hakim.mathfilm.v1'], film: 'navahi' },
+    { id: 'motaleat-film-hajj', title: 'فیلم مطالعات: بازگشت از سفر حج', cat: 'مطالعات اجتماعی', icon: '🕋', href: 'games/motaleat-film-hajj.html', keys: ['hakim.mathfilm.v1'], film: 'hajj' },
     { id: 'mahalle-hamdeli', title: 'محلهٔ همدلی (زندگی با دیگران)', cat: 'مطالعات اجتماعی', icon: '🚲', href: 'games/mahalle-hamdeli.html', keys: ['hakim.hamdeli.v1'] },
     { id: 'shahr-ghesseha', title: 'شهر قصه‌ها (فارسی پنجم)', cat: 'فارسی و نگارش', icon: '🪄', href: 'games/shahr-ghesseha.html', keys: ['hakim.ghesseha.v1'] },
     { id: 'iran-geography', title: 'ایران‌گرد کوچک (جغرافیای ایران)', cat: 'مطالعات اجتماعی', icon: '🧭', href: 'games/iran-geography.html', keys: ['hakim.irangeo.v1'] },

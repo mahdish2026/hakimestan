@@ -1549,22 +1549,33 @@ body[data-theme="yalda"] .library-head{background:
           </a>
         </div>
         <div class="soon-card">
-          <p>ایستگاه‌های پایان فصل ۴ و ۵ و فیلم درس‌های بعدی در راه‌اند؛ تا آن موقع، سفر «جهان‌گرد کوچک» اقلیم‌ها و زندگی مردم جهان را با مأموریت و بازی پوشش می‌دهد.</p>
+          <p>ایستگاه پایان فصل ۵ و فیلم درس‌های ۱۶ تا ۲۱ در راه‌اند؛ تا آن موقع، سفر «جهان‌گرد کوچک» اقلیم‌ها و زندگی مردم جهان را با مأموریت و بازی پوشش می‌دهد.</p>
           <a class="soon-link" href="games/jahan-gard.html">رفتن به جهان‌گرد کوچک ←</a>
         </div>
       </article>
 
-      <article class="chapter-block is-soon" id="chapter-4" style="--acc:#7c3aed;--acc-soft:#f1eafd">
+      <article class="chapter-block" id="chapter-4" style="--acc:#7c3aed;--acc-soft:#f1eafd">
         <header class="chapter-head">
           <span class="chapter-num" aria-hidden="true">۴</span>
           <div class="chapter-copy">
-            <h3>فصل ۴ · سفر زیارتی</h3>
-            <p>درس ۱۴ تا ۱۷ · فیلم درس هنوز آماده نیست</p>
+            <h3>فصل ۴ · زیارت مکان‌های مقدّس</h3>
+            <p>درس ۱۵ تا ۱۸ · صفحه‌های ۹۲ تا ۱۰۳</p>
           </div>
-          <span class="soon-chip">در راه</span>
+          <div class="chapter-side">
+            <span class="chapter-count">۱ فیلم</span>
+            <span class="chapter-bar" aria-hidden="true"><i id="chapterBar4"></i></span>
+          </div>
         </header>
+        <div class="lesson-grid">
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-hajj.html" data-film="hajj" data-total="18" style="--tile:#6d28d9">
+            <span class="tile-top"><span class="tile-num">درس ۱۵</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/><path d="M4 13h16"/></svg></span></span>
+            <strong class="tile-title">بازگشت از سفر حج</strong>
+            <span class="tile-meta">صفحه‌های ۹۲ تا ۹۶ · ۱۸ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+        </div>
         <div class="soon-card">
-          <p>تا آماده شدن فیلم‌ها، سفر «سفر زیارتی» حج، مدینه، نجف و کربلا را با مأموریت و بازی پیش می‌برد.</p>
+          <p>ایستگاه پایان فصل ۴ و فیلم درس‌های ۱۶ تا ۱۸ در راه‌اند؛ تا آن موقع، سفر «سفر زیارتی» حج و مدینه و نجف و کربلا را با مأموریت و بازی پیش می‌برد.</p>
           <a class="soon-link" href="games/safar-ziarati.html">رفتن به سفر زیارتی ←</a>
         </div>
       </article>
@@ -1629,7 +1640,7 @@ body[data-theme="yalda"] .library-head{background:
 
         var a = document.getElementById('libFilmsSeen'); if (a) a.textContent = fa(seen);
         var bf = document.getElementById('lmBarFilms');
-        if (bf) requestAnimationFrame(function () { bf.style.width = Math.round(seen / 11 * 100) + '%'; });
+        if (bf) requestAnimationFrame(function () { bf.style.width = Math.round(seen / 12 * 100) + '%'; });
         var bs = document.getElementById('lmBarStations');
         if (bs) requestAnimationFrame(function () { bs.style.width = Math.round(stations / 2 * 100) + '%'; });
         var b = document.getElementById('libStationsDone'); if (b) b.textContent = fa(stations);
@@ -1638,7 +1649,7 @@ body[data-theme="yalda"] .library-head{background:
           ? '✅ پیشرفت تا همین حالا از این دستگاه خوانده شد.'
           : 'هر فیلم یا ایستگاهی را که شروع کنی، پیشرفتش همین‌جا ثبت می‌شود.';
 
-        var bars2 = { 'chapterBar1': ['chapter-1', 5], 'chapterBar2': ['chapter-2', 8], 'chapterBar3': ['chapter-3', 1] };
+        var bars2 = { 'chapterBar1': ['chapter-1', 5], 'chapterBar2': ['chapter-2', 8], 'chapterBar3': ['chapter-3', 1], 'chapterBar4': ['chapter-4', 1] };
         Object.keys(bars2).forEach(function (id) {
           var bar = document.getElementById(id);
           if (!bar) return;
