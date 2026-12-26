@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.646';
+const VERSION = 'hakim-v1.5.647';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -980,6 +980,14 @@ const PREFETCH_PAGES = [
   './games/math-film/jamee/img/m17.jpg',
   './games/math-film/jamee/img/m18.jpg',
   './games/math-film/jamee/img/m19.jpg',
+  './games/math-film/jamee/art/bayat-pact.jpg',
+  './games/math-film/jamee/art/beit-ol-mal.jpg',
+  './games/math-film/jamee/art/kufa-city.jpg',
+  './games/math-film/jamee/art/madinah-courtyard.jpg',
+  './games/math-film/jamee/art/mihrab-dawn.jpg',
+  './games/math-film/jamee/art/omavi-court.jpg',
+  './games/math-film/jamee/art/orphan-care.jpg',
+  './games/math-film/jamee/art/siffin-desert.jpg',
   './games/motaleat-film-jamiyat.html',
   './games/math-film/jamiyat/data.js',
   './games/math-film/jamiyat/a/s00.mp3',
