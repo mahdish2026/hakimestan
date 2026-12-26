@@ -35,6 +35,16 @@ MATHFILM.anims(function (K) {
     if (!n) return P;
     return function (i, f, d) { return P(Math.min(i, n - 1), f, d); };
   }
+  /* قاب تصویر داستانی: در جملهٔ اوّل تمام بوم، بعد کارت گوشه، و با آمدن پاسخ محو می‌شود */
+  function story(sv, o, box) {
+    if (!o || !o.art) return null;
+    return K.art(sv, o.art, box || { top: 22, small: { x: 588, y: 96, w: 156 } });
+  }
+  function storyDraw(AR, t, P) {
+    if (!AR) return;
+    AR.set(Math.max(0, 1 - P(0, .12, .62)), t);
+    op(AR.g, 1 - P(2, .12, .5));
+  }
   function host(sv) { return (sv && sv.__v) || sv; }
   function Sg(sv, tag, a) { return S(host(sv), tag, a); }
   function G(sv) { return g(host(sv)); }
@@ -290,8 +300,9 @@ MATHFILM.anims(function (K) {
   }
 
   /* ── ۱. خبر خوش عماد ── */
-  A.news = function (sv) {
+  A.news = function (sv, o) {
     bg(sv, '#fdf6ea'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'خبر خوش در خانهٔ عماد', 15.5, '#8a5a12', 900);
     var wall = G(sv); K.rr(wall, 60, 108, 640, 226, 18, '#fbf3e2', '#e6d8b6', 2);
@@ -308,6 +319,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'عماد از سفر زیارتی کربلا خبر آورد', 13.5, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(wall, P(0, .1, .7)); op(win, P(1, .2, .5)); op(pic, P(1, .3, .4));
       op(rugWide, P(1, .45, .5));
@@ -474,8 +486,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۷. نفت و نخلستان ── */
-  A.oil = function (sv) {
+  A.oil = function (sv, o) {
     bg(sv, '#f7f4ea'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'نفت، بندر بصره و نخلستان', 15.5, '#8a5a12', 900);
     var sand = G(sv); S(sand, 'path', { d: 'M-320,60 q160,-26 320,0 q160,26 320,0 v80 h-640 Z', fill: '#e9d7ad' }); at(sand, 380, 300);
@@ -493,6 +506,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'عراق نفت‌خیز است و نخلستان‌های زیادی دارد', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sand, P(0, .2, .5));
       pop(der, 180, 250, P(0, .3, .7)); op(tank, P(0, .6, .5)); op(pipe, P(0, .8, .4));
@@ -776,8 +790,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۶. سوغاتی‌ها ── */
-  A.gifts = function (sv) {
+  A.gifts = function (sv, o) {
     bg(sv, '#fdf8f0'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 556, y: 96, w: 160 } });
     var head = card(sv, 380, 62, 620, 42, '#fdf3e4', '#ecd9bd');
     text(head, 0, 0, 'سوغاتی‌های سفر', 15.5, '#8a5a12', 900);
     var floor = G(sv); S(floor, 'path', { d: 'M-320,58 q160,-24 320,0 q160,24 320,0 v82 h-640 Z', fill: '#eee0c8' }); at(floor, 380, 302);
@@ -798,6 +813,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'عماد برای رضا و خواهرانش سوغاتی آورده بود', 12.8, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(floor, P(0, .2, .5));
       pop(suit, 380, 288, P(0, .3, .7)); op(open, P(0, .7, .5));
