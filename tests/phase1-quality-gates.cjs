@@ -144,7 +144,7 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
   // adding a lesson does not require weakening the page-coverage assertion.
   const negareshFilms = htmlFiles.filter((f) => /^games\/negaresh5-(?:d\d\d|c\d\d)\.html$/.test(f)).length;
   assert.equal(chapterEndStations, 7, 'one end-of-chapter station per mathematics chapter');
-  assert.equal(motaleatStations, 2, 'the two end-of-chapter social-studies stations');
+  assert.equal(motaleatStations, 3, 'the three end-of-chapter social-studies stations');
   assert.equal(certificatePages, 1, 'the A4 certificate sample page');
   assert.equal(unlistedMathPreviews, 13, 'all chapter-two, chapter-three and reading-page previews remain unlisted');
   assert.equal(htmlFiles.length, 62 + oloomLessons + mathFilms + mathPrograms.length + farsiFilms + motaleatFilms + motaleatPrograms.length + chapterEndStations + motaleatStations + certificatePages + unlistedMathPreviews + negareshFilms, 'expected the existing pages, the math and social-studies chapter-end stations, the A4 certificate sample, thirteen unlisted math previews and all Negaresh lesson and chapter pages');

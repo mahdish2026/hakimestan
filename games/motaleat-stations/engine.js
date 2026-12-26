@@ -670,10 +670,11 @@
   }
 
   /* ---------- بازی‌ها ---------- */
+  function faCount(n) { return ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت'][n] || fa(n); }
   function renderGames() {
     var st = state(), box = el('div');
     var hero = el('div', 'st-hero');
-    hero.innerHTML = '<h2>چهار بازی فصل ' + fa(D.chapter) + '</h2><p>' + esc(D.gamesIntro) + '</p>' +
+    hero.innerHTML = '<h2>' + faCount(D.games.length) + ' بازی فصل ' + fa(D.chapter) + '</h2><p>' + esc(D.gamesIntro) + '</p>' +
       '<div class="st-meter"><span class="st-pill">' + esc(D.chapterName) + '</span><span class="st-pill">صفحه‌های ' + esc(D.pages) + '</span>' +
       '<span class="st-pill gold">' + fa(D.quiz.length) + ' سؤال آزمون · قبولی از ۷۰٪</span></div>';
     box.appendChild(hero);

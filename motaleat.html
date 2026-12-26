@@ -891,6 +891,10 @@ body[data-theme="yalda"] .library-head{background:
   border:1.5px solid color-mix(in srgb,var(--tile) 20%,var(--surface-line));
   background:linear-gradient(174deg,var(--surface) 40%,color-mix(in srgb,var(--tile) 7%,var(--surface)));
   transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.station-soon{flex:1 1 320px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px 18px;border:1.5px dashed color-mix(in srgb,var(--acc) 38%,#fff);border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc-soft) 65%,#fff),#fff)}
+.station-soon .station-title{font-size:.95rem;line-height:1.7;color:#1e293b}
+.station-soon .station-meta{font-size:.8rem;color:#475569;line-height:1.9}
+.station-soon .soon-link{align-self:flex-start}
 .lesson-tile::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;height:4px;
   background:linear-gradient(90deg,var(--tile),color-mix(in srgb,var(--tile) 18%,transparent))}
 .social-film-card.lesson-tile:hover,.social-film-card.lesson-tile:focus-visible{transform:translateY(-4px);
@@ -1502,32 +1506,76 @@ body[data-theme="yalda"] .library-head{background:
       </article>
 
       <!-- فصل‌های در راه -->
-      <article class="chapter-block is-soon" id="chapter-3" style="--acc:#1d4ed8;--acc-soft:#e6efff">
+      <article class="chapter-block" id="chapter-3" style="--acc:#1d4ed8;--acc-soft:#e6efff">
         <header class="chapter-head">
           <span class="chapter-num" aria-hidden="true">۳</span>
           <div class="chapter-copy">
-            <h3>فصل ۳ · حرکت‌های زمین و زندگی در نواحی مختلف جهان</h3>
-            <p>درس ۱۲ و ۱۳ · فیلم درس هنوز آماده نیست</p>
+            <h3>فصل ۳ · زندگی در نواحی دیگر جهان</h3>
+            <p>درس ۱۲ تا ۱۴ · صفحه‌های ۶۶ تا ۸۷</p>
           </div>
-          <span class="soon-chip">در راه</span>
+          <div class="chapter-side">
+            <span class="chapter-count">۳ فیلم + ۱ ایستگاه</span>
+            <span class="chapter-bar" aria-hidden="true"><i id="chapterBar3"></i></span>
+          </div>
         </header>
+        <div class="lesson-grid">
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-hamsaye1.html" data-film="hamsaye1" data-total="20" style="--tile:#0e7490">
+            <span class="tile-top"><span class="tile-num">درس ۱۲</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3.2 2.6 4.8 5.6 4.8 9s-1.6 6.4-4.8 9c-3.2-2.6-4.8-5.6-4.8-9S8.8 5.6 12 3z"/></svg></span></span>
+            <strong class="tile-title">کشورهای همسایه (۱)</strong>
+            <span class="tile-meta">صفحه‌های ۶۶ تا ۷۱ · ۲۰ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-harkat.html" data-film="harkat" data-total="19" style="--tile:#b45309">
+            <span class="tile-top"><span class="tile-num">درس ۱۳</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span></span>
+            <strong class="tile-title">حرکت‌های زمین</strong>
+            <span class="tile-meta">صفحه‌های ۷۶ تا ۸۰ · ۱۹ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-navahi.html" data-film="navahi" data-total="17" style="--tile:#0f766e">
+            <span class="tile-top"><span class="tile-num">درس ۱۴</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span></span>
+            <strong class="tile-title">زندگی در نواحی مختلف جهان</strong>
+            <span class="tile-meta">صفحه‌های ۸۱ تا ۸۷ · ۱۷ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+          <a class="social-film-card station-card station-tile" href="games/motaleat-chapter3-end.html" data-station="ch3">
+            <span class="station-body">
+              <span class="station-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 21V3.6"/><path d="M6.5 4.6h10.8l-2 3.6 2 3.6H6.5z"/></svg> ایستگاه پایان فصل ۳</span>
+              <strong class="station-title">۶ بازی کوتاه + آزمون ۳۰ سؤالی</strong>
+              <span class="station-meta">همسایه‌ها، حرکت‌های زمین و نواحی جهان (درس ۱۲ تا ۱۴) · قبولی از ۷۰٪ با گواهی‌نامه</span>
+              <span class="station-chips" aria-hidden="true"><span>نقشه‌خوانی</span><span>ساعت آفتابی</span><span>سه ناحیهٔ جهان</span></span>
+            </span>
+            <span class="station-cta"><span class="station-star" aria-hidden="true">★</span><span class="social-film-progress" aria-live="polite">شروع ایستگاه <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+        </div>
         <div class="soon-card">
-          <p>تا آماده شدن فیلم این دو درس، سفر «جهان‌گرد کوچک» همین مطالب را با مأموریت و بازی پوشش می‌دهد.</p>
+          <p>ایستگاه پایان فصل ۵ و فیلم درس‌های ۱۶ تا ۲۱ در راه‌اند؛ تا آن موقع، سفر «جهان‌گرد کوچک» اقلیم‌ها و زندگی مردم جهان را با مأموریت و بازی پوشش می‌دهد.</p>
           <a class="soon-link" href="games/jahan-gard.html">رفتن به جهان‌گرد کوچک ←</a>
         </div>
       </article>
 
-      <article class="chapter-block is-soon" id="chapter-4" style="--acc:#7c3aed;--acc-soft:#f1eafd">
+      <article class="chapter-block" id="chapter-4" style="--acc:#7c3aed;--acc-soft:#f1eafd">
         <header class="chapter-head">
           <span class="chapter-num" aria-hidden="true">۴</span>
           <div class="chapter-copy">
-            <h3>فصل ۴ · سفر زیارتی</h3>
-            <p>درس ۱۴ تا ۱۷ · فیلم درس هنوز آماده نیست</p>
+            <h3>فصل ۴ · زیارت مکان‌های مقدّس</h3>
+            <p>درس ۱۵ تا ۱۸ · صفحه‌های ۹۲ تا ۱۰۳</p>
           </div>
-          <span class="soon-chip">در راه</span>
+          <div class="chapter-side">
+            <span class="chapter-count">۱ فیلم</span>
+            <span class="chapter-bar" aria-hidden="true"><i id="chapterBar4"></i></span>
+          </div>
         </header>
+        <div class="lesson-grid">
+          <a class="social-film-card lesson-tile" href="games/motaleat-film-hajj.html" data-film="hajj" data-total="18" style="--tile:#6d28d9">
+            <span class="tile-top"><span class="tile-num">درس ۱۵</span><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/><path d="M4 13h16"/></svg></span></span>
+            <strong class="tile-title">بازگشت از سفر حج</strong>
+            <span class="tile-meta">صفحه‌های ۹۲ تا ۹۶ · ۱۸ پرسش</span>
+            <span class="tile-foot"><span class="social-film-progress" aria-live="polite">شروع فیلم <span class="tile-arw" aria-hidden="true">←</span></span><span class="tile-play" aria-hidden="true">▶</span></span>
+          </a>
+        </div>
         <div class="soon-card">
-          <p>تا آماده شدن فیلم‌ها، سفر «سفر زیارتی» حج، مدینه، نجف و کربلا را با مأموریت و بازی پیش می‌برد.</p>
+          <p>ایستگاه پایان فصل ۴ و فیلم درس‌های ۱۶ تا ۱۸ در راه‌اند؛ تا آن موقع، سفر «سفر زیارتی» حج و مدینه و نجف و کربلا را با مأموریت و بازی پیش می‌برد.</p>
           <a class="soon-link" href="games/safar-ziarati.html">رفتن به سفر زیارتی ←</a>
         </div>
       </article>
@@ -1592,7 +1640,7 @@ body[data-theme="yalda"] .library-head{background:
 
         var a = document.getElementById('libFilmsSeen'); if (a) a.textContent = fa(seen);
         var bf = document.getElementById('lmBarFilms');
-        if (bf) requestAnimationFrame(function () { bf.style.width = Math.round(seen / 11 * 100) + '%'; });
+        if (bf) requestAnimationFrame(function () { bf.style.width = Math.round(seen / 12 * 100) + '%'; });
         var bs = document.getElementById('lmBarStations');
         if (bs) requestAnimationFrame(function () { bs.style.width = Math.round(stations / 2 * 100) + '%'; });
         var b = document.getElementById('libStationsDone'); if (b) b.textContent = fa(stations);
@@ -1601,7 +1649,7 @@ body[data-theme="yalda"] .library-head{background:
           ? '✅ پیشرفت تا همین حالا از این دستگاه خوانده شد.'
           : 'هر فیلم یا ایستگاهی را که شروع کنی، پیشرفتش همین‌جا ثبت می‌شود.';
 
-        var bars2 = { 'chapterBar1': ['chapter-1', 5], 'chapterBar2': ['chapter-2', 8] };
+        var bars2 = { 'chapterBar1': ['chapter-1', 5], 'chapterBar2': ['chapter-2', 8], 'chapterBar3': ['chapter-3', 1], 'chapterBar4': ['chapter-4', 1] };
         Object.keys(bars2).forEach(function (id) {
           var bar = document.getElementById(id);
           if (!bar) return;
