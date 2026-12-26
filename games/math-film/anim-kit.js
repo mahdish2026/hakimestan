@@ -192,12 +192,22 @@
     rr(holder, 0, 0, 700, 391, 24, o.book ? '#fff' : '#eef6ff');
     var im = S(holder, 'image', { width: 700, height: 391, preserveAspectRatio: o.book ? 'xMidYMid meet' : 'xMidYMid slice' });   /* o.book: برش صفحهٔ کتاب، کامل و بی‌برش */
     if (src) { im.addEventListener('error', function () { im.style.display = 'none'; }); im.setAttribute('href', src); im.setAttributeNS(XL, 'xlink:href', src); }   /* تصویر نرسید: قاب آبی ساده بماند، نه نماد شکسته */
+    var sheen = null;   /* درخشش آرام نور روی تصویر */
+    if (!o.book) {
+      var sid = 'mfs' + uid;
+      var lg = S(defs(sv), 'linearGradient', { id: sid, x1: '0', y1: '0', x2: '1', y2: '0' });
+      S(lg, 'stop', { offset: '0', 'stop-color': '#fff', 'stop-opacity': '0' });
+      S(lg, 'stop', { offset: '.5', 'stop-color': '#fff', 'stop-opacity': '.55' });
+      S(lg, 'stop', { offset: '1', 'stop-color': '#fff', 'stop-opacity': '0' });
+      sheen = S(holder, 'rect', { x: 0, y: -70, width: 190, height: 540, fill: 'url(#' + sid + ')', opacity: '.16' });
+    }
     var small = o.small || { x: 14, y: 14, w: 168 };
     return { g: c, set: function (big, t) {
       big = cl(big);
       var x = lerp(small.x, 30, big), y = lerp(small.y, o.top != null ? o.top : 20, big), s = lerp(small.w / 700, 1, big);
       at(c, x, y, s);
-      var z = 1.04 + .05 * Math.sin((t || 0) * .12);      /* زوم و جابه‌جایی آرام تصویر */
+      if (sheen) { var sx = -240 + (((t || 0) * 62) % 1180); sheen.setAttribute('transform', 'translate(' + sx.toFixed(1) + ' 0) skewX(-15)'); }
+      var z = 1.05 + .07 * Math.sin((t || 0) * .1);      /* زوم و جابه‌جایی آرام تصویر */
       if (!o.book) im.setAttribute('transform', 'translate(350 195) scale(' + z.toFixed(4) + ') translate(' + (-350 + 8 * Math.sin((t || 0) * .17)).toFixed(2) + ' -195)');
       op(c, o.hide != null ? 1 - o.hide : 1);
     } };
