@@ -305,6 +305,20 @@ MATHFILM.anims(function (K) {
   }
 
   /* ── ۱. شروع ── */
+  /* ── جانِ صحنه: غبار معلق ── */
+  function dust(sv, n, x, y, w, h, col) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: S(sv, 'circle', { r: .9 + (i % 4) * .5, fill: col || '#fff6e0' }),
+      x: x + (i * 137 % w), y: y + (i * 83 % h), vy: 5 + (i % 5) * 4, ph: i * 1.9, amp: 5 + (i % 3) * 6 });
+    return function (t, a) {
+      ps.forEach(function (q) {
+        var yy = y + (((q.y - y) - t * q.vy) % h + h) % h;
+        at(q.el, q.x + Math.sin(t * .55 + q.ph) * q.amp, yy);
+        q.el.setAttribute('opacity', ((a == null ? .45 : a) * (.3 + .7 * Math.abs(Math.sin(t * .6 + q.ph)))).toFixed(3));
+      });
+    };
+  }
+
   A.intro = function (sv) {
     bg(sv, '#f7fafc');
     var t1 = card(sv, 300, 132, 470, 76, '#fdfdfb', '#e2ddd2');
@@ -322,7 +336,10 @@ MATHFILM.anims(function (K) {
     var tr1 = tree(sv, 66, 448, .7), tr2 = tree(sv, 196, 448, .55, true);
     var kids = [person(sv, { s: .42, shirt: '#7aa7d9' }), person(sv, { s: .42, shirt: '#d98b8b' }), person(sv, { s: .42, shirt: '#8fbf9a' })];
     kids.forEach(function (k, i) { k.set(0, { x: 250 + i * 46, y: 452 }); });
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(t1, 300, 132, P(0, .05, .8));
       rows.forEach(function (r, i) { up(r, 16, P(1, .1 + i * .12, .7)); });
       op(ground, P(1, .12, .5));
@@ -350,7 +367,10 @@ MATHFILM.anims(function (K) {
       return c;
     });
     var head = chip(sv, 210, 104, 'مقرّرات اردو', '#ffffff', '#6d5330', 15);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       op(ground, P(0, .04, .5)); op(river, P(0, .12, .6)); op(river2, P(0, .26, .6));
       pop(ldg, 176, 348, P(0, .18, .7)); pop(tnt, 306, 366, P(0, .3, .7));
       op(tr1, P(1, .06, .5)); op(tr2, P(1, .14, .5));
@@ -379,7 +399,10 @@ MATHFILM.anims(function (K) {
     text(tail, 0, -9, 'کارهای دانش‌آموزان', 13, '#8a6a34', 800);
     text(tail, 0, 14, 'حضور و غیاب · توزیع خوراکی · جمع‌کردن زباله', 15, C.ink, 800);
     var box = [l1, l2, l3], sub = [s1, s2, s3];
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(top, 380, 118, P(0, .06, .7));
       lines.forEach(function (l) { op(l, P(0, .3, .5)); });
       box.forEach(function (b, i) { up(b, 14, P(1, .06 + i * .12, .6)); });
@@ -403,7 +426,10 @@ MATHFILM.anims(function (K) {
     var kids = [person(sv, { s: .44, shirt: '#d98b8b' }), person(sv, { s: .44, shirt: '#7aa7d9' }), person(sv, { s: .44, shirt: '#c8b07a' })];
     var base = [[612, 322], [666, 404], [520, 432]];
     kids.forEach(function (k, i) { k.set(0, { x: base[i][0], y: base[i][1] }); });
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(empty, 380, 132, P(0, .06, .7));
       rows.forEach(function (r, i) { up(r, 14, P(2, .06 + i * .16, .6)); });
       tags.forEach(function (r, i) { op(r, P(2, .12 + i * .16, .4)); });
@@ -428,7 +454,10 @@ MATHFILM.anims(function (K) {
     var def = card(sv, 380, 372, 620, 74, '#fffdf6', '#e8dcc2', 1.6);
     text(def, 0, -11, 'حکومت', 14, '#8a6a34', 900);
     text(def, 0, 14, 'افرادی که ادارهٔ امور مردم یک کشور را به عهده می‌گیرند', 15, C.ink, 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(small, 150, 226, P(0, .06, .7));
       kids.forEach(function (k, i) {
         op(k.g, P(0, .1 + i * .1, .4));
@@ -460,7 +489,10 @@ MATHFILM.anims(function (K) {
       return c;
     });
     var marks = [tick(sv, 604, 182, .8), tick(sv, 604, 236, .8), tick(sv, 604, 290, .8), tick(sv, 604, 344, .8), tick(sv, 604, 398, .8)];
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 112, P(0, .05, .7));
       rows.forEach(function (r, i) { up(r, 14, P(i < 4 ? 1 : 3, .08 + (i % 4) * .14, .6)); });
       marks.forEach(function (m, i) { op(m, P(i < 4 ? 1 : 3, .3 + (i % 4) * .14, .4)); });
@@ -480,7 +512,10 @@ MATHFILM.anims(function (K) {
     var arms = pairs.map(function (p, i) { return arrow(sv, 346, 200 + i * 78, 414, 200 + i * 78, '#b3c4b8', 2.6); });
     var tail = card(sv, 380, 442, 520, 46, '#ffffff', '#e8e2d4', 1.4);
     text(tail, 0, 0, 'همان کارها، یک‌بار در گروه کوچک و یک‌بار در کشور', 14, C.ink, 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(h1, 190, 120, P(0, .05, .7)); pop(h2, 570, 120, P(0, .16, .7));
       left.forEach(function (c, i) { up(c, 12, P(1, .06 + i * .16, .6)); });
       arms.forEach(function (a, i) { op(a, P(2, .06 + i * .16, .5)); });
@@ -501,7 +536,10 @@ MATHFILM.anims(function (K) {
     var bk = book(sv, 386, 322, 1.15);
     var pr = person(sv, { s: .58, shirt: '#2f7d5c' }); pr.set(0, { x: 566, y: 344 });
     var labels = [chip(sv, 200, 396, 'صندوق رأی', '#ffffff', '#4a4a4a', 13), chip(sv, 386, 396, 'قانون اساسی', '#ffffff', '#4a4a4a', 13), chip(sv, 566, 396, 'انتخاب افراد شایسته', '#ffffff', '#4a4a4a', 12)];
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(title, 380, 126, P(0, .05, .7));
       up(def, 14, P(1, .1, .7));
       pop(bx, 200, 322, P(2, .06, .6)); pop(bk, 386, 322, P(2, .2, .6));
@@ -529,7 +567,10 @@ MATHFILM.anims(function (K) {
     people.forEach(function (p, i) { p.set(0, { x: 470 + i * 62, y: 392 }); });
     var lab = chip(sv, 190, 330, 'حکومت پهلوی سرنگون شد', '#fbeaea', '#a35555', 14);
     var lab2 = chip(sv, 570, 330, 'مردم آن را انتخاب نکرده بودند', '#ffffff', '#4a4a4a', 13);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       op(line, P(0, .06, .5));
       pop(d1, 190, 266, P(0, .16, .6)); pop(d2, 570, 266, P(0, .34, .6));
       pop(crown, 190, 210, P(1, .08, .6));
@@ -556,7 +597,10 @@ MATHFILM.anims(function (K) {
     hands.forEach(function (p, i) { p.set(0, { x: 96 + i * 0, y: 400 }); });
     var slips = [g(sv), g(sv)];
     slips.forEach(function (s2) { S(s2, 'rect', { x: -7, y: -9, width: 14, height: 18, rx: 2, fill: '#fdfdf7', stroke: '#c9bda0', 'stroke-width': 1.4 }); });
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(bx, 190, 316, P(0, .06, .7));
       hands.forEach(function (p, i) { op(p.g, P(0, .2, .5)); p.set(t, { x: 96, y: 400 + Math.sin(t * 2) * 2, arm: -52 }); });
       op(bar, P(2, .06, .5));
@@ -582,7 +626,10 @@ MATHFILM.anims(function (K) {
     var tail = card(sv, 380, 412, 560, 50, '#ffffff', '#e2ddd2', 1.4);
     text(tail, 0, 0, 'یک اشتباه در قانون اساسی به همهٔ قانون‌ها سرایت می‌کند', 14, C.ink, 800);
     var marks = [tick(sv, 306, 168, .8), tick(sv, 306, 238, .8), tick(sv, 306, 308, .8)];
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(bk, 230, 268, P(0, .06, .7));
       rows.forEach(function (c, i) { up(c, 12, P(1, .06 + i * .18, .6)); });
       marks.forEach(function (m, i) { op(m, P(1, .3 + i * .18, .4)); });
@@ -610,7 +657,10 @@ MATHFILM.anims(function (K) {
     var up1 = arrow(sv, 380, 344, 380, 370, '#d9c39a', 2.4);
     var note = card(sv, 380, 452, 560, 42, '#ffffff', '#e8e2d4', 1.2);
     text(note, 0, 0, 'کارهای سه قوّه زیر نظر رهبری و با پشتوانهٔ مردم است', 13, C.ink, 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(top, 380, 112, P(0, .05, .7));
       [l1, l2, l3].forEach(function (l) { op(l, P(0, .3, .5)); });
       q.forEach(function (b, i) { up(b, 14, P(1, .05 + i * .1, .6)); });
@@ -641,7 +691,10 @@ MATHFILM.anims(function (K) {
     });
     var sig = card(sv, 300, 432, 360, 40, '#fdfaf3', '#e6dcc8', 1.2);
     text(sig, 0, 0, 'آموزگار: مهدی شریفیان', 14, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(head, 300, 108, P(0, .05, .8));
       rows.forEach(function (r, i) { up(r, 14, P(i < 4 ? 1 : 3, .06 + i * .1, .6)); });
       rows.forEach(function (r) { op(r, P(3, .1, .5)); });

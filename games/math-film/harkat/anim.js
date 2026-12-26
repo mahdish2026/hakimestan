@@ -34,6 +34,42 @@ MATHFILM.anims(function (K) {
     V.setAttribute('transform', 'translate(380 264) scale(1.14) translate(-380 -264)');
     sv.__v = V; return V;
   }
+  /* ── جانِ صحنه: غبار معلق، برگ، بخار ── */
+  function dust(sv, n, x, y, w, h, col) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'circle', { r: .9 + (i % 4) * .5, fill: col || '#fff6e0' }),
+      x: x + (i * 137 % w), y: y + (i * 83 % h), vy: 5 + (i % 5) * 4, ph: i * 1.9, amp: 5 + (i % 3) * 6 });
+    return function (t, a) {
+      ps.forEach(function (q) {
+        var yy = y + (((q.y - y) - t * q.vy) % h + h) % h;
+        at(q.el, q.x + Math.sin(t * .55 + q.ph) * q.amp, yy);
+        q.el.setAttribute('opacity', ((a == null ? .45 : a) * (.3 + .7 * Math.abs(Math.sin(t * .6 + q.ph)))).toFixed(3));
+      });
+    };
+  }
+  function petals(sv, n, x, y, w, h) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'ellipse', { rx: 3.2, ry: 1.8, fill: ['#f3d9a8', '#dfeccf', '#f7e3ea'][i % 3] }),
+      x: x + (i * 79 % w), y: y + (i * 53 % h), sp: 12 + (i % 4) * 7, ph: i * .8 });
+    return function (t) {
+      ps.forEach(function (q, i) {
+        var yy = y + (((q.y - y) + t * q.sp) % h);
+        at(q.el, q.x + Math.sin(t * 1.1 + q.ph) * 16, yy, 1, 18 + Math.sin(t + i) * 40);
+        q.el.setAttribute('opacity', (.8 * Math.sin(Math.PI * ((yy - y) / h))).toFixed(3));
+      });
+    };
+  }
+  function steam(sv, n, x, y, h) {
+    var es = [];
+    for (var i = 0; i < n; i++) es.push(Sg(sv, 'path', { d: 'M0,0 q-6,-12 1,-22 q7,-10 1,-22', fill: 'none', stroke: '#e2d7c2', 'stroke-width': 1.9, 'stroke-linecap': 'round' }));
+    return function (t) {
+      es.forEach(function (e, i) {
+        var k = ((((t * .45) + i * .33) % 1) + 1) % 1;
+        at(e, x + Math.sin(t * .8 + i * 1.7) * 7, y - k * h);
+        e.setAttribute('opacity', (.6 * Math.sin(Math.PI * k)).toFixed(3));
+      });
+    };
+  }
   function host(sv) { return (sv && sv.__v) || sv; }
   function Sg(sv, tag, a) { return S(host(sv), tag, a); }
   function G(sv) { return g(host(sv)); }
@@ -140,7 +176,10 @@ MATHFILM.anims(function (K) {
     var lbl = card(sv, 380, 452, 520, 46, '#0f2344', '#2b4468', 1.6);
     text(lbl, 0, 0, 'زمین: یک سیّاره از منظومهٔ شمسی', 15, '#dbe7ff', 900);
     var two = [chip(sv, 240, 400, 'حرکت چرخشی', '#12304f', '#bfe0ff', 14), chip(sv, 430, 400, 'حرکت انتقالی', '#12304f', '#ffd9a8', 14)];
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(s, 150, 264, P(0, .05, .9));
       op(planets[0], P(0, .35, .4)); op(planets[1], P(0, .45, .4)); op(planets[2], P(0, .55, .4)); op(planets[3], P(1, .1, .4)); op(planets[4], P(1, .2, .4)); op(planets[5], P(1, .3, .4));
       op(earth, P(1, .05, .6));
@@ -160,7 +199,10 @@ MATHFILM.anims(function (K) {
     var night = pill(sv, 300, 410, 'شب', '#132c50', '#bfd4f2', 15, '#2b4468');
     var note = card(sv, 380, 452, 540, 46, '#132c50', '#2b4468', 1.6);
     text(note, 0, 0, 'نیمهٔ رو به خورشید: روز · نیمهٔ پشت: شب', 14, '#dbe7ff', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 92, P(0, .05, .8));
       pop(gl, 300, 268, P(0, .35, .8));
       pop(s, 616, 268, P(1, .05, .7));
@@ -180,7 +222,10 @@ MATHFILM.anims(function (K) {
     var lbls = [pill(sv, 150, 392, 'مشرق · طلوع', '#fff6e5', '#8a5a12', 13, '#e6cf9f'), pill(sv, 470, 158, 'ظهر', '#eef2f8', '#2f4f8a', 13, '#c9d6e6'), pill(sv, 610, 392, 'مغرب · غروب', '#fdf3e2', '#8a5a12', 13, '#e8d3ae')];
     var note = card(sv, 380, 462, 560, 46, '#ffffff', '#e6e2d8', 1.4);
     text(note, 0, 0, 'ما چرخش زمین را حس نمی‌کنیم؛ خورشید را در حال حرکت می‌بینیم', 12.5, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 94, P(0, .05, .8));
       op(arc, P(0, .4, .6));
       op(gl, P(0, .3, .6));
@@ -208,7 +253,10 @@ MATHFILM.anims(function (K) {
     });
     var note = card(sv, 380, 430, 560, 46, '#fff6e5', '#e6cf9f');
     text(note, 0, 0, 'شبانه‌روزِ ما، همان یک دور چرخش زمین است', 15, '#8a5a12', 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 96, P(0, .05, .8));
       pop(gl, 240, 250, P(0, .35, .7));
       op(ring, P(1, .05, .6));
@@ -238,7 +286,10 @@ MATHFILM.anims(function (K) {
     });
     var note = card(sv, 380, 408, 560, 50, '#eef7f9', '#bfdde6');
     text(note, 0, 0, 'ساعت آفتابی با سایهٔ خورشید، گذر زمان را نشان می‌دهد', 14, '#1c6070', 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 90, P(0, .05, .8));
       cards.forEach(function (c, i) { up(c, 14, P(1, .05 + i * .18, .6)); });
       up(note, 10, P(5, .05, .7));
@@ -257,7 +308,10 @@ MATHFILM.anims(function (K) {
     var arcs = [e1, e2, e3, e4].map(function () { return null; });
     var label = card(sv, 380, 452, 520, 46, '#0f2344', '#2b4468', 1.5);
     text(label, 0, 0, 'یک دور کامل: ۳۶۵ روز = یک سال', 15, '#ffe9a8', 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 92, P(0, .05, .8));
       op(e1, P(0, .3, .6));
       pop(s, 380, 276, P(1, .05, .7));
@@ -288,7 +342,10 @@ MATHFILM.anims(function (K) {
     });
     var note = card(sv, 380, 458, 520, 44, '#ffffff', '#e6e2d8', 1.4);
     text(note, 0, 0, 'بهار · تابستان · پاییز · زمستان، هر سال به همین ترتیب', 12.5, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 90, P(0, .05, .8));
       op(s, P(0, .35, .6));
       items.forEach(function (it, i) { var q = seasons[i]; pop(it, q[1], q[2], P(1, .1 + i * .2, .6)); });
@@ -311,7 +368,10 @@ MATHFILM.anims(function (K) {
     text(right, 0, 30, 'فصل‌ها', 18, '#8a5a12', 900);
     var note = card(sv, 380, 392, 560, 52, '#ffffff', '#e6e2d8', 1.5);
     text(note, 0, 0, 'هر دو حرکت با هم، زندگی ما را روی زمین نظم می‌دهند', 14, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 92, P(0, .05, .8));
       up(left, 14, P(1, .05, .7));
       up(right, 14, P(2, .05, .7));
@@ -339,7 +399,10 @@ MATHFILM.anims(function (K) {
     });
     var note = card(sv, 380, 408, 560, 50, '#eefaf1', '#c3e3cf');
     text(note, 0, 0, 'هر سال یک دور؛ پس سال‌های عمرت را بشمار', 14, '#1c6045', 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 90, P(0, .05, .8));
       cards.forEach(function (c, i) { up(c, 14, P(1, .05 + i * .18, .6)); });
       up(note, 10, P(4, .05, .7));
@@ -360,7 +423,10 @@ MATHFILM.anims(function (K) {
     text(c2, 0, 12, 'تعیین دقیق مکان‌ها', 13, '#1c6070', 900);
     var note = card(sv, 380, 440, 540, 46, '#ffffff', '#e6e2d8', 1.4);
     text(note, 0, 0, 'جغرافی‌دان‌ها با این خط‌ها زمین را بهتر مطالعه می‌کنند', 13, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 92, P(0, .05, .8));
       pop(gl, 300, 272, P(0, .35, .8));
       up(c1, 12, P(2, .05, .7));
@@ -386,7 +452,10 @@ MATHFILM.anims(function (K) {
     text(side, 0, 26, 'دو نیمکره روی هم = کرهٔ کامل', 12, '#6b7280', 800);
     var note = card(sv, 380, 420, 560, 50, '#fff6e5', '#e6cf9f');
     text(note, 0, 0, 'مثل نصف کردن هندوانه: دو نیمکره', 14, '#8a5a12', 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 92, P(0, .05, .8));
       pop(top, 286, 196, P(1, .05, .6)); up(t2, 10, P(1, .1, .6));
       pop(bot, 286, 352, P(2, .05, .6)); up(b2, 10, P(2, .1, .6));
@@ -408,7 +477,10 @@ MATHFILM.anims(function (K) {
     var s = pill(sv, 380, 386, 'نیمکرهٔ جنوبی', '#fff6e5', '#8a5a12', 13, '#e6cf9f');
     var note = card(sv, 380, 446, 520, 44, '#ffffff', '#e6e2d8', 1.4);
     text(note, 0, 0, 'ایران، بالای خطّ استوا: نیمکرهٔ شمالی', 13, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 92, P(0, .05, .8));
       pop(g1, 380, 276, P(0, .35, .8));
       op(belt, P(1, .05, .6)); up(lbl, 10, P(1, .2, .6));
@@ -429,7 +501,10 @@ MATHFILM.anims(function (K) {
     var note = card(sv, 596, 200, 240, 74, '#ffffff', '#e6e2d8', 1.4);
     text(note, 0, -14, 'مدار = خطّ موازی استوا', 12, '#4b5563', 900);
     text(note, 0, 10, 'تا ۹۰ درجه در قطب‌ها', 12, '#6b7280', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 88, P(0, .05, .8));
       pop(gl, 300, 274, P(1, .05, .7));
       nums.forEach(function (n, i) { op(n, P(2, .04 + i * .07, .4)); });
@@ -452,7 +527,10 @@ MATHFILM.anims(function (K) {
     var w = text(sv, 566, 274, 'غرب تا ۱۸۰', 12, '#8a5a12', 900, { a: 'middle' });
     var note = card(sv, 380, 452, 520, 44, '#ffffff', '#e6e2d8', 1.4);
     text(note, 0, 0, 'از مبدأ به شرق و غرب، هر طرف تا ۱۸۰ درجه', 12, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 88, P(0, .05, .8));
       pop(gl, 380, 274, P(1, .05, .7));
       up(N, 10, P(2, .05, .6)); up(Sp, 10, P(2, .25, .6));
@@ -474,7 +552,10 @@ MATHFILM.anims(function (K) {
     var gw = card(sv, 380, 430, 520, 54, '#ffffff', '#e6e2d8', 1.5);
     text(gw, 0, -10, 'کشور ایران در نیمکرهٔ شرقی', 13, '#4b5563', 800);
     text(gw, 0, 14, 'نصف‌النّهار مبدأ از دهکدهٔ گرینویچ، نزدیک لندن می‌گذرد', 13, C.ink, 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 90, P(0, .05, .8));
       pop(gl, 380, 276, P(0, .35, .8));
       op(line, P(1, .05, .6));
@@ -518,7 +599,10 @@ MATHFILM.anims(function (K) {
     var lab2 = pill(sv, 624, 232, 'پارک: (الف ۲ و ۳)', '#eefaf1', '#2f7d4f', 13, '#c3e3cf');
     var note = card(sv, 380, 452, 560, 44, '#ffffff', '#e6e2d8', 1.4);
     text(note, 0, 0, 'ستون + سطر = نشانی یکتای هر خانه', 12.5, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 84, P(0, .05, .8));
       op(table, P(0, .35, .7));
       op(hl, P(1, .05, .6));
@@ -545,7 +629,10 @@ MATHFILM.anims(function (K) {
     });
     var note = card(sv, 380, 400, 540, 50, '#ffffff', '#e6e2d8', 1.4);
     text(note, 0, 0, 'ستون‌ها از راست: الف، ب، ج، د · سطرها از بالا: ۱ تا ۵', 12, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 86, P(0, .05, .8));
       cards.forEach(function (c, i) { up(c, 14, P(1, .05 + i * .2, .6)); });
       up(note, 10, P(4, .05, .7));
@@ -570,7 +657,10 @@ MATHFILM.anims(function (K) {
     text(c2, 0, 12, 'نیمکرهٔ شرقی', 14, '#8a5a12', 900);
     var note = card(sv, 380, 446, 540, 44, '#ffffff', '#e6e2d8', 1.4);
     text(note, 0, 0, 'پس ایران در نیمکرهٔ شمالی و شرقی است', 13, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 88, P(0, .05, .8));
       op(gl, P(1, .05, .7)); op(eq, P(1, .2, .6)); op(pm, P(1, .35, .6));
       pop(fl, 336, 236, P(2, .05, .6)); up(lab, 10, P(2, .1, .6));
@@ -593,7 +683,10 @@ MATHFILM.anims(function (K) {
     var mku = pill(sv, 566, 300, 'مکان الف', '#fff6e5', '#8a5a12', 12.5, '#e6cf9f');
     var note = card(sv, 380, 442, 590, 44, '#ffffff', '#e6e2d8', 1.4);
     text(note, 0, 0, 'کشتی‌ها و هواپیماها با همین دو عدد مسیر را می‌یابند', 12, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(t);
       pop(head, 380, 84, P(0, .05, .8));
       op(gl, P(0, .35, .7));
       op(par, P(1, .05, .6)); up(aLbl, 10, P(1, .15, .6));

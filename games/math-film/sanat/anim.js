@@ -86,6 +86,20 @@ MATHFILM.anims(function (K) {
   }
 
   /* ── ۱. شروع ── */
+  /* ── جانِ صحنه: غبار معلق ── */
+  function dust(sv, n, x, y, w, h, col) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: S(sv, 'circle', { r: .9 + (i % 4) * .5, fill: col || '#fff6e0' }),
+      x: x + (i * 137 % w), y: y + (i * 83 % h), vy: 5 + (i % 5) * 4, ph: i * 1.9, amp: 5 + (i % 3) * 6 });
+    return function (t, a) {
+      ps.forEach(function (q) {
+        var yy = y + (((q.y - y) - t * q.vy) % h + h) % h;
+        at(q.el, q.x + Math.sin(t * .55 + q.ph) * q.amp, yy);
+        q.el.setAttribute('opacity', ((a == null ? .45 : a) * (.3 + .7 * Math.abs(Math.sin(t * .6 + q.ph)))).toFixed(3));
+      });
+    };
+  }
+
   A.intro = function (sv, cx) {
     bg(sv, '#fbf7ee');
     var t1 = card(sv, 250, 150, 420, 74, '#fffdf7', '#e8dcc2');
@@ -98,7 +112,10 @@ MATHFILM.anims(function (K) {
       text(c, 14, 0, r[1], 18, C.ink, 800);
       return c;
     });
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(t1, 250, 150, P(0, .05, .8));
       rows.forEach(function (r, i) { up(r, 16, P(1, .1 + i * .12, .7)); });
       op(rows[3], P(2, .1, .6));
@@ -127,7 +144,10 @@ MATHFILM.anims(function (K) {
     });
     var arr = [arrow(sv, 212, 320, 238, 320), arrow(sv, 362, 320, 388, 320)];
     var tail = chip(sv, 300, 396, 'صنعت: تبدیل موادّ اوّلیه به کالا', '#fff7e6', '#8a5a12', 16);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(hub, 300, 150, P(0, .06, .8));
       items.forEach(function (c, i) { up(c, 14, P(1, .08 + i * .1, .6)); });
       boxes.forEach(function (b, i) { pop(b, [150, 300, 450][i], 320, P(3, .05 + i * .18, .6)); });
@@ -152,7 +172,10 @@ MATHFILM.anims(function (K) {
       return c;
     });
     var last = chip(sv, 300, 448, 'یک کالا می‌تواند چند مادّهٔ اوّلیه داشته باشد', '#fff7e6', '#8a5a12', 16);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(head, 300, 150, P(0, .05, .8));
       rows.forEach(function (r, i) { up(r, 14, P(1, .06 + i * .1, .6)); });
       op(last, P(4, .1, .7));
@@ -175,7 +198,10 @@ MATHFILM.anims(function (K) {
     var a1 = arrow(sv, 200, 252, 262, 322, '#b98b3f'), a2 = arrow(sv, 400, 252, 338, 322, '#b98b3f');
     var ans = chip(sv, 300, 424, 'پاسخ: گیاهان و جانوران', '#eef7e6', '#3f6b2a', 18);
     var more = chip(sv, 300, 464, 'ابریشم و کتان هم درست است', '#f7f7f7', '#5a5a5a', 15);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(plant, 170, 200, P(2, .05, .7)); pop(sheep, 430, 200, P(3, .05, .7));
       op(a1, P(3, .3, .5)); op(a2, P(3, .35, .5));
       pop(yarn, 300, 344, P(3, .45, .6));
@@ -201,7 +227,10 @@ MATHFILM.anims(function (K) {
     });
     var top = chip(sv, 300, 120, 'بیمه: قراردادی برای پشتیبانی از کارگر', '#eef4fb', '#26456e', 17);
     var bot = chip(sv, 300, 430, 'کارخانهٔ کارگرانِ بیمه‌شده امن‌تر است', '#eef7e6', '#3f6b2a', 16);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       op(top, P(2, .05, .6));
       pop(shield, 150, 230, P(2, .2, .7));
       rows.forEach(function (r, i) { up(r, 14, P(2, .35 + i * .18, .6)); });
@@ -223,7 +252,10 @@ MATHFILM.anims(function (K) {
       return c;
     });
     var note = chip(sv, 300, 462, 'بازدید ممکن نشد؟ از یک کارخانهٔ نزدیک بپرس', '#f2f0ea', '#5a5a5a', 15);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(head, 300, 142, P(0, .05, .7));
       rows.forEach(function (r, i) { up(r, 12, P(3, .06 + i * .1, .55)); });
       op(note, P(4, .15, .7));
@@ -247,7 +279,10 @@ MATHFILM.anims(function (K) {
     var past = chip(sv, 160, 120, 'گذشته: تولید در خانه و کارگاه', '#f7f1e6', '#6d5330', 16);
     var now = chip(sv, 440, 120, 'امروز: تولید انبوه در کارخانه', '#eef4fb', '#26456e', 16);
     var bot = chip(sv, 300, 372, 'کارخانه نیاز جمعیت زیاد را برطرف می‌کند', '#eef7e6', '#3f6b2a', 17);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       op(past, P(0, .1, .6)); op(now, P(1, .2, .6));
       pop(l, 160, 210, P(3, .05, .7)); op(mid, P(3, .3, .5)); pop(r, 440, 210, P(3, .4, .7));
       op(bot, P(4, .2, .7));
@@ -270,7 +305,10 @@ MATHFILM.anims(function (K) {
       return chip(sv, x, y, n, cols[i], inks[i], 16);
     });
     var tip = chip(sv, 300, 452, 'بدون هر کدام، تولید سخت یا ناممکن می‌شود', '#f2f0ea', '#5a5a5a', 15);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(hub, 300, 210, P(0, .05, .8));
       chips.forEach(function (c, i) { pop(c, 96 + (i % 3) * 204, 330 + Math.floor(i / 3) * 62, P(2 + (i > 2 ? 1 : 0), .1 + (i % 3) * .12, .6)); });
       op(tip, P(4, .2, .7));
@@ -299,7 +337,10 @@ MATHFILM.anims(function (K) {
     });
     var arr = [arrow(sv, 226, 384, 246, 384, '#cbb78a'), arrow(sv, 396, 384, 416, 384, '#cbb78a')];
     var ans = chip(sv, 300, 456, 'پاسخ: لوازم خانگی صنعت مصرفی است', '#eef7e6', '#3f6b2a', 17);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(L, 170, 180, P(1, .05, .7)); pop(R, 438, 180, P(3, .05, .7));
       op(a, P(2, .1, .5)); op(b, P(3, .3, .5));
       boxes.forEach(function (bx, i) { pop(bx, chain[i][1], 384, P(2, .2 + i * .2, .6)); });
@@ -323,7 +364,10 @@ MATHFILM.anims(function (K) {
       return c;
     });
     var bot = chip(sv, 300, 470, 'هر سه به کارخانه‌های دیگر کالا می‌دهند', '#f2f0ea', '#5a5a5a', 15);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       op(head, P(0, .05, .6));
       cards.forEach(function (c, i) { up(c, 14, P(1, .06 + i * .16, .6)); });
       op(bot, P(2, .15, .7));
@@ -346,7 +390,10 @@ MATHFILM.anims(function (K) {
     var first = chip(sv, 240, 132, 'اولین کارخانهٔ ذوب آهن ایران: نزدیک اصفهان', '#fdf7ea', '#8a5a12', 16);
     var bot = chip(sv, 300, 344, 'سنگ آهن در کوره‌های بسیار داغ ذوب می‌شود', '#fdece7', '#9c3b1e', 16);
     var ans = chip(sv, 300, 392, 'آهن به کارخانه‌های دیگر می‌رود', '#eef7e6', '#2f6b45', 17);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(boxes[0], 110, 226, P(1, .05, .6)); op(ico[0], P(1, .2, .4));
       op(first, P(1, .4, .6));
       pop(boxes[1], 268, 226, P(2, .1, .6)); op(ico[1], P(2, .3, .4)); op(arr[0], P(2, .35, .4));
@@ -374,7 +421,10 @@ MATHFILM.anims(function (K) {
     });
     var arr2 = prods.map(function (p, i) { return arrow(sv, 340 + (i - 2) * 34, 240, 88 + i * 108, 292, '#d9b7c4'); });
     var bot = chip(sv, 300, 396, 'پتروشیمی مادر است؛ محصولش به کارخانه‌های دیگر می‌رود', '#fff7e6', '#8a5a12', 16);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(src, 150, 190, P(0, .05, .7));
       pop(mid, 330, 190, P(0, .5, .6)); op(a1, P(0, .4, .4));
       cs.forEach(function (c, i) { pop(c, 88 + i * 108, 314, P(1, .08 + i * .1, .6)); });
@@ -398,7 +448,10 @@ MATHFILM.anims(function (K) {
     });
     var mat = chip(sv, 300, 400, 'موادّ اوّلیه از معادن آهن، سرب، روی و مس', '#f7f1e6', '#6d5330', 16);
     var bot = chip(sv, 300, 448, 'این‌ها کالای مصرفی خانه نیستند', '#f2f0ea', '#5a5a5a', 15);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       op(head, P(0, .05, .6));
       cards.forEach(function (c, i) { pop(c, 122 + (i % 2) * 200, 196 + Math.floor(i / 2) * 96, P(1, .06 + i * .14, .6)); });
       op(mat, P(2, .1, .7)); op(bot, P(3, .1, .7));
@@ -423,7 +476,10 @@ MATHFILM.anims(function (K) {
     });
     var why = chip(sv, 560, 430, 'نزدیک معدن، آب و انرژی، راه‌ها', '#eef7e6', '#2f6b45', 15);
     var note = chip(sv, 560, 132, 'نقشهٔ پراکندگی صنایع مادر', '#fdf7ea', '#8a5a12', 16);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(mapC, 292, 268, P(0, .05, .7));
       if (art) art.set(P(0, .2, .8), .9);
       marks.forEach(function (m, i) { pop(m, dots[i][1], dots[i][2], P(2, .06 + i * .1, .5)); op(labels[i], P(2, .12 + i * .1, .5)); });
@@ -445,7 +501,10 @@ MATHFILM.anims(function (K) {
     });
     var badge = chip(sv, 300, 372, 'سرچشمه: یکی از بزرگ‌ترین معادن مس دنیا', '#fdece7', '#9c3b1e', 17);
     var use = chip(sv, 300, 430, 'موادّ اوّلیهٔ صنایع مادر از همین‌جا می‌آید', '#eef7e6', '#2f6b45', 16);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       op(head, P(0, .05, .6));
       cards.forEach(function (c, i) { pop(c, 300, 200 + i * 96, P(2 + i, .06, .6)); });
       op(badge, P(3, .3, .7)); op(use, P(0, .4, .6));
@@ -467,7 +526,10 @@ MATHFILM.anims(function (K) {
     var note = chip(sv, 380, 132, 'تعداد کارگاه‌های صنعتی ۱۰ نفر و بیشتر', '#eef4fb', '#26456e', 16);
     var note2 = chip(sv, 380, 168, 'سال‌های ۱۳۹۰ و ۱۳۹۱', '#f7f7f7', '#5a5a5a', 14);
     var ans = chip(sv, 380, 452, 'بیشترین: تهران، اصفهان، خوزستان', '#eef7e6', '#2f6b45', 17);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(chart, 300, 288, P(0, .05, .7)); op(axis, P(0, .4, .4));
       op(note, P(0, .1, .6)); op(note2, P(0, .3, .6));
       cols.forEach(function (c, i) { op(c, P(2, .08 + i * .1, .5)); op(labs[i], P(2, .1 + i * .1, .5)); });
@@ -490,7 +552,10 @@ MATHFILM.anims(function (K) {
     var q = chip(sv, 300, 118, 'چرا صنایع مصرفی اطراف شهرهای بزرگ؟', '#fff7e6', '#8a5a12', 18);
     var emp = chip(sv, 150, 366, 'کارخانه', '#f2f6fd', '#26456e', 16);
     var bot = chip(sv, 300, 452, 'کالا زودتر به دست خریدار می‌رسد', '#f2f0ea', '#5a5a5a', 15);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       op(q, P(0, .05, .6));
       op(city, P(2, .1, .6)); op(emp, P(2, .3, .5));
       cs.forEach(function (c, i) { pop(c, 420, 168 + i * 58, P(2, .2 + i * .2, .6)); });
@@ -514,7 +579,10 @@ MATHFILM.anims(function (K) {
     var q = chip(sv, 300, 104, 'کدام مادر، کدام مصرفی؟', '#fff7e6', '#8a5a12', 17);
     var whyM = chip(sv, 170, 344, 'محصولش به کارخانه‌ها می‌رود', '#f2f9f4', '#3f6b2a', 14);
     var whyC = chip(sv, 430, 404, 'مردم آن را می‌خرند', '#f4f8fd', '#26456e', 14);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       op(q, P(0, .05, .6)); op(L, P(1, .05, .5)); op(R, P(2, .05, .5));
       m1.forEach(function (c, i) { pop(c, 170, 218 + i * 52, P(1, .15 + i * .15, .6)); });
       c1.forEach(function (c, i) { pop(c, 430, 218 + i * 52, P(2, .12 + i * .12, .6)); });
@@ -537,7 +605,10 @@ MATHFILM.anims(function (K) {
     });
     var note = chip(sv, 300, 452, 'منبع گزارش را هم بنویس', '#eef4fb', '#26456e', 16);
     var cities = chip(sv, 300, 106, 'نمونهٔ شهرها: اصفهان · اهواز · اراک · تبریز', '#f7f7f7', '#5a5a5a', 14);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       op(cities, P(1, .1, .6));
       pop(head, 300, 140, P(0, .05, .6));
       rows.forEach(function (r, i) { up(r, 12, P(2, .05 + i * .1, .55)); });
@@ -558,7 +629,10 @@ MATHFILM.anims(function (K) {
       return c;
     });
     var sig = chip(sv, 300, 468, 'خسته نباشی!', '#fdf7ea', '#8a5a12', 17);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(t);
       pop(head, 300, 128, P(0, .05, .7));
       rows.forEach(function (r, i) { up(r, 14, P(0, .2 + i * .2, .6)); });
       op(sig, P(2, .3, .7));

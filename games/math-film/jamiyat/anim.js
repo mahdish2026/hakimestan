@@ -58,6 +58,20 @@ MATHFILM.anims(function (K) {
     return b;
   }
 
+  /* ── جانِ صحنه: غبار معلق ── */
+  function dust(sv, n, x, y, w, h, col) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: S(sv, 'circle', { r: .9 + (i % 4) * .5, fill: col || '#fff6e0' }),
+      x: x + (i * 137 % w), y: y + (i * 83 % h), vy: 5 + (i % 5) * 4, ph: i * 1.9, amp: 5 + (i % 3) * 6 });
+    return function (t, a) {
+      ps.forEach(function (q) {
+        var yy = y + (((q.y - y) - t * q.vy) % h + h) % h;
+        at(q.el, q.x + Math.sin(t * .55 + q.ph) * q.amp, yy);
+        q.el.setAttribute('opacity', ((a == null ? .45 : a) * (.3 + .7 * Math.abs(Math.sin(t * .6 + q.ph)))).toFixed(3));
+      });
+    };
+  }
+
   A.intro = function (sv, cx) {
     bg(sv, '#f0f8f4');
     var art = storyArt(sv,cx,{x:548,y:16,w:192});
@@ -67,7 +81,10 @@ MATHFILM.anims(function (K) {
     var route = path(sv,'M105 431 C195 466 276 414 363 432 S535 461 655 419','#65b99e',5,'3 11');
     var nodes = [105,242,379,516,653].map(function(x,i){return dot(sv,x,431,8,['#f08c00','#1c7ed6','#2f9e44','#e8599d','#7758c4'][i]);});
     var labels = [chip(sv,105,455,'کلاس','#fff1cf','#8a5a00',15),chip(sv,242,455,'نمودار','#e7f5ff','#175d88',15),chip(sv,379,455,'نقشه','#e8f7ee','#267449',15),chip(sv,516,455,'مهاجرت','#fff0f4','#a83660',15)];
-    return function(t,P,x){
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);
       var p=P(1,.05,1); shrink(art,t,P,1,x,.05);
       pop(title,382,365,P(0,.2,.7)); op(route,P(1,.1,.9));
       nodes.forEach(function(n,i){var q=P(1,.05+i*.14,.45);pop(n,[105,242,379,516,653][i],431+Math.sin(x.clk+i)*2,q);});
@@ -85,7 +102,10 @@ MATHFILM.anims(function (K) {
     var people=[];
     for(var i=0;i<15;i++) people.push(personMark(sv,215+(i%5)*63,166+Math.floor(i/5)*68,.7,['#3186b7','#6bb88a','#e7a34e'][i%3]));
     var line=path(sv,'M174 148 C232 102 483 99 548 152','#62ad91',3,'3 9');
-    return function(t,P,x){shrink(art,t,P,2,x,.04);op(line,P(2,.02,.7));
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,2,x,.04);op(line,P(2,.02,.7));
       people.forEach(function(p,i){var q=P(2,.05+i*.045,.45);op(p,q);at(p,215+(i%5)*63,166+Math.floor(i/5)*68-(1-q)*12,.7);});
       pop(cloud,360,318,P(3,.03,.8));
     };
@@ -103,7 +123,10 @@ MATHFILM.anims(function (K) {
     }
     var scan=path(sv,'M230 230 V374','#f08c00',4,'5 8');
     var tally=card(sv,374,438,202,48,'#fff4d6','#edc866'); text(tally,0,0,'تعداد واقعی = ؟',19,'#805900',900);
-    return function(t,P,x){shrink(art,t,P,1,x,.1); var p=P(1,.08,.8);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,1,x,.1); var p=P(1,.08,.8);
       desks.forEach(function(d,i){var v=cl(p*8-i);pop(d,229+(i%4)*96,296+Math.floor(i/4)*64,v);});
       op(scan,p); if(p>.05) scan.setAttribute('transform','translate('+(230+Math.sin(x.clk*1.8)*170).toFixed(1)+' 0)');
       pop(board,374,300,P(2,.05,.8)); pop(tally,374,438,P(2,.35,.65));
@@ -123,7 +146,10 @@ MATHFILM.anims(function (K) {
     var total=card(sv,380,411,394,76,'#eaf7ef','#75bd8c');
     text(total,0,0,'جمع همهٔ کلاس‌ها = جمعیت مدرسه',20,'#267449',900);
     var source=chip(sv,380,468,'آمار را از دفتر مدرسه بگیر','#fff4d6','#805900',15);
-    return function(t,P,x){shrink(art,t,P,1,x,.05);var r=P(1,.05,.8);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,1,x,.05);var r=P(1,.05,.8);
       cards.forEach(function(c,i){var v=cl(r*6-i);pop(c,94+i*114,266-(1-v)*12,v);});
       plus.forEach(function(p,i){op(p,cl(r*6-i-1));});
       pop(total,380,411,P(2,.08,.75));pop(source,380,468,P(3,.02,.65));
@@ -138,7 +164,10 @@ MATHFILM.anims(function (K) {
     var q1=chip(sv,234,363,'؟','#fff','#1764a0',24), q2=chip(sv,526,363,'؟','#fff','#9b5d17',24);
     var greater=card(sv,380,430,432,66,'#fff','#dbcdf1'); text(greater,0,0,'عدد بزرگ‌تر یعنی جمعیت بیشتر',20,'#6541a5',900);
     var condition=chip(sv,380,475,'پاسخ را با آمار واقعی بسنج','#f2edff','#6541a5',15);
-    return function(t,P,x){shrink(art,t,P,1,x,.05);var p=P(2,.05,.8);pop(l,234,298,p);pop(r,526,298,p);pop(q1,234,363,P(2,.2,.6));pop(q2,526,363,P(2,.35,.6));
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,1,x,.05);var p=P(2,.05,.8);pop(l,234,298,p);pop(r,526,298,p);pop(q1,234,363,P(2,.2,.6));pop(q2,526,363,P(2,.35,.6));
       op(rail,P(2,.25,.7));op(rail2,P(2,.35,.7));pop(greater,380,430,P(3,.04,.7));pop(condition,380,475,P(3,.35,.7));
     };
   };
@@ -157,7 +186,10 @@ MATHFILM.anims(function (K) {
     }
     var note=chip(sv,380,438,'ستون‌ها را با آمار واقعی مدرسه کامل کن','#fff4d6','#805900',16);
     var top=chip(sv,380,478,'بیشترین و کمترین پایه را پس از تکمیل پیدا کن','#eaf7ef','#267449',15);
-    return function(t,P,x){shrink(art,t,P,1,x,.05);var r=P(2,.03,1.1);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,1,x,.05);var r=P(2,.03,1.1);
       bars.forEach(function(b,i){var v=cl(r*6-i*.8);op(b,v);});
       pop(board,380,300,P(2,.08,.8));pop(note,380,438,P(3,.05,.7));pop(top,380,478,P(3,.35,.7));
     };
@@ -175,7 +207,10 @@ MATHFILM.anims(function (K) {
     });
     var approx=chip(sv,380,418,'عدد تقریبی','#fff4d6','#805900',17);
     var source=chip(sv,380,466,'منبع اطلاعات را هم بنویس','#e8f5ff','#176b99',16);
-    return function(t,P,x){shrink(art,t,P,1,x,.1);var p=P(1,.05,.8);pop(map,380,285,p);houses.forEach(function(h,i){op(h,cl(p*4-i*.6));});pop(pin,380+Math.sin(x.clk*1.4)*7,280,p);pop(approx,380,418,P(2,.05,.65));pop(source,380,466,P(2,.35,.65));};
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,1,x,.1);var p=P(1,.05,.8);pop(map,380,285,p);houses.forEach(function(h,i){op(h,cl(p*4-i*.6));});pop(pin,380+Math.sin(x.clk*1.4)*7,280,p);pop(approx,380,418,P(2,.05,.65));pop(source,380,466,P(2,.35,.65));};
   };
 
   A.birth_death = function (sv,cx) {
@@ -186,7 +221,10 @@ MATHFILM.anims(function (K) {
     var infant=dot(sv,222,380,12,'#82c8a1'), older=dot(sv,538,380,12,'#aebbc1');
     var arrow=path(sv,'M312 330 C370 290 405 290 448 330','#2f9e44',6,'4 10');
     var rule=card(sv,380,434,452,62,'#fff4d6','#e5c36b');text(rule,0,0,'اگر تولدها از مرگ‌ها بیشتر باشند، جمعیت زیاد می‌شود',17,'#785800',900);
-    return function(t,P,x){shrink(art,t,P,1,x,.08);var p=P(1,.04,.8);pop(left,222,285,p);pop(right,538,285,p);pop(plus,222,277,P(2,.05,.6));pop(minus,538,277,P(2,.05,.6));
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,1,x,.08);var p=P(1,.04,.8);pop(left,222,285,p);pop(right,538,285,p);pop(plus,222,277,P(2,.05,.6));pop(minus,538,277,P(2,.05,.6));
       pop(infant,222,380,P(2,.12,.6));pop(older,538,380,P(2,.3,.6));op(arrow,P(2,.35,.7));pop(rule,380,434,P(2,.55,.7));
     };
   };
@@ -196,7 +234,10 @@ MATHFILM.anims(function (K) {
     var items=[['نیروی کار','#e7f5ff','#3585b6','⚒'],['تلاش و پیشرفت','#eaf7ec','#3c9258','↗'],['دفاع از کشور','#fff0e2','#d98a38','⬟'],['همراهی خانواده','#fff0f4','#ca6686','♡']], cards=[];
     items.forEach(function(it,i){var x=114+i*177,c=card(sv,x,306,154,190,it[1],it[2]);text(c,0,-48,it[3],34,it[2],900,{raw:true});text(c,0,26,it[0],17,C.ink,900);cards.push(c);});
     var note=chip(sv,380,454,'این‌ها دیدگاه‌هایی‌اند که کتاب مطرح می‌کند','#fff','#725e45',15);
-    return function(t,P,x){shrink(art,t,P,1,x,.05);cards.forEach(function(c,i){var p=P(1,.05+i*.16,.6);pop(c,114+i*177,306,p);});pop(note,380,454,P(3,.05,.7));};
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,1,x,.05);cards.forEach(function(c,i){var p=P(1,.05+i*.16,.6);pop(c,114+i*177,306,p);});pop(note,380,454,P(3,.05,.7));};
   };
 
   A.history_chart = function (sv,cx) {
@@ -215,7 +256,10 @@ MATHFILM.anims(function (K) {
       bars.push({r:r,h:h,y0:base,v:v,yr:y,x:x});
     }
     var foot=chip(sv,380,467,'ستون ۱۴۰۰ آخرین دادهٔ همین نمودار است؛ نه آمار امروز','#fff4d6','#805900',14);
-    return function(t,P,x){shrink(source,t,P,1,x,.15);var p=P(3,0,2.6);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(source,t,P,1,x,.15);var p=P(3,0,2.6);
       bars.forEach(function(b,i){var q=cl(p*9-i*.68),h=b.h*q;b.r.setAttribute('y',(b.y0-h).toFixed(1));b.r.setAttribute('height',h.toFixed(1));op(b.r,q);op(b.v,q);op(b.yr,p);});
       pop(foot,380,467,P(6,.04,.7));
     };
@@ -230,7 +274,10 @@ MATHFILM.anims(function (K) {
       {x:568,y:367,t:'ناحیه‌های داخلی',s:'کم‌بارانی و خاک نامناسب یا شور',c:'#7f9aa6',f:'#f0f5f7'}
     ], cards=[];
     zones.forEach(function(z){var c=card(sv,z.x,z.y,340,112,z.f,z.c);text(c,0,-19,z.t,18,z.c,900);text(c,0,20,z.s,14,C.ink,800);cards.push(c);});
-    return function(t,P,x){shrink(map,t,P,2,x,.05);var starts=[3,4,6,5];cards.forEach(function(c,i){var p=P(starts[i],.04,.7);pop(c,zones[i].x,zones[i].y,p);});};
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(map,t,P,2,x,.05);var starts=[3,4,6,5];cards.forEach(function(c,i){var p=P(starts[i],.04,.7);pop(c,zones[i].x,zones[i].y,p);});};
   };
 
   A.map_cities = function (sv,cx) {
@@ -239,7 +286,10 @@ MATHFILM.anims(function (K) {
     text(r2,0,-28,'ناحیهٔ ۲ · کنارهٔ خزر',18,'#176b99',900);text(r2,0,16,'گرگان و ساری',21,C.ink,900);
     text(r3,0,-28,'ناحیهٔ ۳ · کوهپایه‌ها',18,'#287449',900);text(r3,0,16,'تبریز و مشهد',21,C.ink,900);
     var line=path(sv,'M359 303 C388 261 408 261 435 303','#8b82d1',4,'4 9');
-    return function(t,P,x){shrink(map,t,P,0,x,.15);var p=P(1,.05,.85);pop(r2,208,303,p);pop(r3,550,303,P(2,.05,.8));op(line,P(1,.2,.7));};
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(map,t,P,0,x,.15);var p=P(1,.05,.85);pop(r2,208,303,p);pop(r3,550,303,P(2,.05,.8));op(line,P(1,.2,.7));};
   };
 
   A.home_region = function (sv,cx) {
@@ -248,7 +298,10 @@ MATHFILM.anims(function (K) {
     var pulse=S(sv,'circle',{cx:381,cy:282,r:14,fill:'#e8599d',stroke:'#fff','stroke-width':4});
     var target=card(sv,380,425,430,72,'#fff','#e6c7d5');text(target,0,0,'محل زندگی خودت را روی نقشه پیدا کن',20,'#a63c6b',900);
     var local=chip(sv,380,474,'پاسخ هر دانش‌آموز متفاوت است','#f7edf3','#8e4668',15);
-    return function(t,P,x){shrink(map,t,P,0,x,.1);op(ring,P(1,.15,.8));var p=P(1,.25,.8);op(pulse,p);pulse.setAttribute('r',(14+6*Math.sin(x.clk*2.5)*p).toFixed(1));pop(target,380,425,P(2,.05,.8));pop(local,380,474,P(2,.35,.7));};
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(map,t,P,0,x,.1);op(ring,P(1,.15,.8));var p=P(1,.25,.8);op(pulse,p);pulse.setAttribute('r',(14+6*Math.sin(x.clk*2.5)*p).toFixed(1));pop(target,380,425,P(2,.05,.8));pop(local,380,474,P(2,.35,.7));};
   };
 
   A.foothill_growth = function (sv,cx) {
@@ -260,7 +313,10 @@ MATHFILM.anims(function (K) {
     var water=path(sv,'M283 334 C352 304 406 305 470 335','#4fa7ce',5,'3 9');
     var trees=[];for(var i=0;i<5;i++){var tr=g(sv);path(tr,'M0 12 V-11 M0 -2 Q-12 -9 -13 -18 M0 2 Q12 -8 13 -18','#45885c',3);dot(tr,0,-18,5,'#5ba76d');at(tr,500+i*24,277);trees.push(tr);}
     var factors=[chip(sv,380,409,'آب','#e7f5ff','#176b99',15),chip(sv,276,459,'هوای معتدل','#eaf7ec','#287449',14),chip(sv,485,459,'خاک آبرفتی · معدن','#fff4df','#8b621d',14)];
-    return function(t,P,x){shrink(art,t,P,2,x,.08);var p=P(2,.03,.85);pop(valley,180,300,p);pop(hills,580,300,p);op(water,P(3,.05,.9));
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,2,x,.08);var p=P(2,.03,.85);pop(valley,180,300,p);pop(hills,580,300,p);op(water,P(3,.05,.9));
       trees.forEach(function(tr,i){var q=P(4,.1+i*.12,.6);op(tr,q);at(tr,500+i*24,277-(1-q)*12);});factors.forEach(function(c,i){op(c,P(3,.35+i*.12,.6));});
     };
   };
@@ -274,7 +330,10 @@ MATHFILM.anims(function (K) {
     var flow=path(sv,'M333 389 C398 345 459 345 515 386','#d16b5e',7,'4 11');
     var walkers=[personMark(sv,414,370,.48,'#9b7880'),personMark(sv,451,389,.44,'#8e737c')];
     var note=chip(sv,380,466,'نمونه‌های عامل‌های دورکننده در کتاب','#fff','#88565a',14);
-    return function(t,P,x){shrink(art,t,P,0,x,.12);var r=P(3,.02,.9);pop(from,202,302,r);pop(dest,610,302,P(3,.2,.8));tags.forEach(function(c,i){pop(c,202+(i%2)*92-46,255+Math.floor(i/2)*66,P(4,.03+i*.1,.55));});op(flow,P(4,.15,.9));walkers.forEach(function(p,i){var q=P(4,.28+i*.15,.55);op(p,q);at(p,414+i*37+q*52,370+i*19,.48);});pop(note,380,466,P(4,.45,.65));};
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,0,x,.12);var r=P(3,.02,.9);pop(from,202,302,r);pop(dest,610,302,P(3,.2,.8));tags.forEach(function(c,i){pop(c,202+(i%2)*92-46,255+Math.floor(i/2)*66,P(4,.03+i*.1,.55));});op(flow,P(4,.15,.9));walkers.forEach(function(p,i){var q=P(4,.28+i*.15,.55);op(p,q);at(p,414+i*37+q*52,370+i*19,.48);});pop(note,380,466,P(4,.45,.65));};
   };
 
   A.migration_pull = function (sv,cx) {
@@ -285,7 +344,10 @@ MATHFILM.anims(function (K) {
     var source=card(sv,160,303,180,140,'#fff4e6','#dfb275');text(source,0,-25,'ناحیهٔ الف',18,'#926119',900);text(source,0,16,'فرصت‌ها مردم را',15,C.ink,800);text(source,0,41,'جذب می‌کنند',15,C.ink,800);
     var arrow=path(sv,'M254 340 C346 284 407 284 464 336','#48a477',7,'4 10');
     var person=personMark(sv,273,343,.54,'#358665');
-    return function(t,P,x){shrink(art,t,P,0,x,.1);var r=P(1,.05,.8);pop(source,160,303,r);cards.forEach(function(c,i){var q=P(1,.1+i*.1,.5);pop(c,552+((i%2)*122)-61,250+Math.floor(i/2)*72,q);});op(arrow,P(1,.35,.8));var q=P(2,.05,.9);op(person,q);at(person,lerp(273,466,q),343,.54);};
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,0,x,.1);var r=P(1,.05,.8);pop(source,160,303,r);cards.forEach(function(c,i){var q=P(1,.1+i*.1,.5);pop(c,552+((i%2)*122)-61,250+Math.floor(i/2)*72,q);});op(arrow,P(1,.35,.8));var q=P(2,.05,.9);op(person,q);at(person,lerp(273,466,q),343,.54);};
   };
 
   A.solutions = function (sv,cx) {
@@ -295,7 +357,10 @@ MATHFILM.anims(function (K) {
     var water=card(sv,502,300,180,94,'#eaf7ef','#77b78b');text(water,0,-13,'آب‌رسانی بهتر',17,'#287449',900);text(water,0,20,'مدیریت درست آب',15,C.ink,800);
     var tree=[];for(var i=0;i<5;i++){var tr=g(sv);path(tr,'M0 8 V-6 M0 -1 Q-8 -7 -10 -14 M0 2 Q8 -6 10 -14','#43895b',2);dot(tr,0,-14,4,'#59ad72');at(tr,273+i*28,420);tree.push(tr);}
     var note=chip(sv,380,454,'دو پیشنهاد نمونه؛ راهکارهای دیگر هم ممکن‌اند','#fff','#596b65',14);
-    return function(t,P,x){shrink(art,t,P,0,x,.08);pop(home,380,280,P(2,.05,.8));pop(jobs,258,300,P(3,.05,.7));pop(water,502,300,P(4,.05,.7));var r=P(4,.15,1);tree.forEach(function(tr,i){var q=cl(r*5-i*.5);op(tr,q);at(tr,273+i*28,420-(1-q)*12);});pop(note,380,454,P(4,.55,.65));};
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,0,x,.08);pop(home,380,280,P(2,.05,.8));pop(jobs,258,300,P(3,.05,.7));pop(water,502,300,P(4,.05,.7));var r=P(4,.15,1);tree.forEach(function(tr,i){var q=cl(r*5-i*.5);op(tr,q);at(tr,273+i*28,420-(1-q)*12);});pop(note,380,454,P(4,.55,.65));};
   };
 
   A.family_interview = function (sv,cx) {
@@ -304,7 +369,10 @@ MATHFILM.anims(function (K) {
     steps.forEach(function(it,i){var c=card(sv,it[1],300,182,132,['#e9f5fa','#edf8ef','#fff3e5'][i],it[2]);text(c,0,-32,['؟','♡','✎'][i],29,it[2],900,{raw:true});text(c,0,25,it[0],16,C.ink,900);cards.push(c);});
     var line1=path(sv,'M236 300 H282 M478 300 H524','#92b4b5',4,'3 8');
     var quote=card(sv,380,432,432,76,'#fff','#e7d2bf');text(quote,0,-15,'پاسخ واقعی خانواده',20,'#7c5d4a',900);text(quote,0,18,'هر خانواده داستان خودش را دارد',16,C.ink,800);
-    return function(t,P,x){shrink(art,t,P,0,x,.12);var p=P(2,.03,.8);cards.forEach(function(c,i){pop(c,steps[i][1],300,cl(p*3-i*.65));});op(line1,p);pop(quote,380,432,P(3,.05,.75));};
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,0,x,.12);var p=P(2,.03,.8);cards.forEach(function(c,i){pop(c,steps[i][1],300,cl(p*3-i*.65));});op(line1,p);pop(quote,380,432,P(3,.05,.75));};
   };
 
   A.answer_deck = function (sv,cx) {
@@ -322,7 +390,10 @@ MATHFILM.anims(function (K) {
     }
     var progress=K.rr(sv,86,478,588,6,3,'#dce5ed'), fill=K.rr(sv,86,478,0,6,3,C.teal);
     function wrap(s,max){var words=String(s).split(/\s+/),out=[],line='';words.forEach(function(w){var next=line?line+' '+w:w;if(next.length>max&&line){out.push(line);line=w;}else line=next;});if(line)out.push(line);return out.slice(0,4);}
-    return function(t,P,x){
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);
       var active=Math.max(0,Math.min(items.length-1,(x.k||0)-1)),page=Math.floor(active/4),start=page*4;
       pageLabel.textContent='بخش '+K.fa(page+1)+' از '+K.fa(Math.ceil(items.length/4));
       for(var j=0;j<4;j++){
@@ -345,7 +416,10 @@ MATHFILM.anims(function (K) {
     items.forEach(function(it,i){var c=card(sv,154+i*226,308,192,174,it[1],it[2]);text(c,0,-38,it[3],36,it[2],900,{raw:true});text(c,0,26,it[0],17,C.ink,900);cards.push(c);});
     var trail=path(sv,'M246 308 H300 M472 308 H526','#8eb0ad',4,'4 9');
     var finish=chip(sv,380,454,'خسته نباشی!','#fff4d6','#805900',17), burst=K.burst(sv,16);
-    return function(t,P,x){shrink(art,t,P,0,x,.04);cards.forEach(function(c,i){var p=P(i,.04,.7);pop(c,154+i*226,308,p);});op(trail,P(2,.05,.8));var q=P(3,.05,.7);pop(finish,380,454,q);burst.set(380,290,cl(P(4,.05,.8)));};
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
+return function(t,P,x){
+      life(t);shrink(art,t,P,0,x,.04);cards.forEach(function(c,i){var p=P(i,.04,.7);pop(c,154+i*226,308,p);});op(trail,P(2,.05,.8));var q=P(3,.05,.7);pop(finish,380,454,q);burst.set(380,290,cl(P(4,.05,.8)));};
   };
 
   return A;
