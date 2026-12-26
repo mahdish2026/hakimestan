@@ -481,6 +481,117 @@
         '<g stroke="#8a9a93" stroke-width="2" fill="none" stroke-linecap="round"><path d="M64 66 q8 -8 16 0 M84 58 q8 -8 16 0"/></g>' +
         ground();
     }
+    else if (kind === 'iraq') {
+      bg = sky({ noSun: true });
+      art = '<rect y="0" width="360" height="230" fill="#eef3ea"/>' +
+        '<path d="M60 20 q70 -8 138 4 q58 12 104 -2 q30 -6 50 10 v126 q-44 14 -98 2 q-60 -12 -108 2 q-52 12 -86 -6z" fill="#e6dcbc" stroke="#d6caa4" stroke-width="2"/>' +
+        '<path d="M0 176 h360 v54 H0z" fill="#cfe4ee"/>' +
+        '<path d="M0 178 h360" stroke="#a9c8d9" stroke-width="2"/>' +
+        '<path d="M136 22 q26 40 16 84 q-8 40 16 70" stroke="#7fb2d9" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+        '<path d="M196 46 q22 32 12 68 q-8 34 12 62" stroke="#7fb2d9" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+        '<g transform="translate(152,62)"><circle r="6" fill="#c9584b"/><text y="-12" text-anchor="middle" font-size="11" font-weight="700" fill="#5b4a33" font-family="Tahoma">بغداد</text></g>' +
+        '<g transform="translate(102,106)"><circle r="6" fill="#c9584b"/><text y="-12" text-anchor="middle" font-size="11" font-weight="700" fill="#5b4a33" font-family="Tahoma">کربلا</text></g>' +
+        '<g transform="translate(102,140)"><circle r="6" fill="#c9584b"/><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#5b4a33" font-family="Tahoma">نجف</text></g>' +
+        '<g transform="translate(238,190)"><circle r="6" fill="#c9584b"/><text x="24" y="5" text-anchor="middle" font-size="11" font-weight="700" fill="#2f5568" font-family="Tahoma">بصره</text></g>' +
+        '<g transform="translate(296,86)"><path d="M-16 26 q-12 -30 16 -34 q28 4 16 34 q-16 8 -32 0z" fill="#dfeae0" stroke="#b9cfbd" stroke-width="2"/>' +
+        '<text y="8" text-anchor="middle" font-size="11" font-weight="700" fill="#3d8a72" font-family="Tahoma">ایران</text></g>' +
+        '<text x="180" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="#4a6b7d" font-family="Tahoma">خلیج فارس</text>';
+    }
+    else if (kind === 'haram') {
+      bg = sky({ noSun: true });
+      art = '<rect y="0" width="360" height="230" fill="#f4f0e4"/>' +
+        '<g transform="translate(180,168)"><path d="M-104 0 h208 v26 h-208z" fill="#efe3cb" stroke="#dccfae" stroke-width="2"/>' +
+        '<rect x="-78" y="-64" width="156" height="64" fill="#fbf3e2" stroke="#e0d3b8" stroke-width="2"/>' +
+        '<path d="M-64 -6 v-24 a11 11 0 0 1 22 0 v24z M-11 -6 v-24 a11 11 0 0 1 22 0 v24z M42 -6 v-24 a11 11 0 0 1 22 0 v24z" fill="#eadfc6" stroke="#d8c8a6" stroke-width="1.6"/>' +
+        '<path d="M-74 -64 q0 -52 74 -52 q74 0 74 52z" fill="#e7c07a" stroke="#c9a233" stroke-width="2.4"/>' +
+        '<path d="M-2 -116 q4 -14 2 -22 q6 8 10 22z" fill="#c9a233"/>' +
+        '<g fill="#5aa88b"><rect x="-102" y="-96" width="16" height="96" rx="4"/><rect x="86" y="-96" width="16" height="96" rx="4"/></g>' +
+        '<g fill="#e7c07a"><path d="M-102 -96 q8 -22 16 0z"/><path d="M86 -96 q8 -22 16 0z"/></g>' +
+        '<path d="M-6 -64 v-14" stroke="#c9a233" stroke-width="2"/></g>' +
+        ground('#eae2cf') + palm(44, 196, .85) + palm(316, 194, .8) +
+        [0, 1, 2, 3, 4].map(function (i) { return person(118 + i * 32, 204, .74, SHIRT[i % 4]); }).join('');
+    }
+    else if (kind === 'rashidin') {
+      bg = sky({ noSun: true });
+      art = '<rect y="0" width="360" height="230" fill="#f6f1e6"/>' +
+        ['ابوبکر', 'عمر', 'عثمان', 'علی'].map(function (n, i) {
+          var x = 18 + i * 84;
+          return '<g transform="translate(' + x + ',58)"><rect width="74" height="100" rx="12" fill="#fffdf8" stroke="#d9c9a8" stroke-width="2.4"/>' +
+            '<circle cx="37" cy="32" r="19" fill="' + SHIRT[i % 4] + '" opacity=".28"/>' +
+            '<text x="37" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#5b4a33" font-family="Tahoma">' + fa(i + 1) + '</text>' +
+            '<text x="37" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a6a4f" font-family="Tahoma">' + n + '</text></g>';
+        }).join('') +
+        '<path d="M60 176 h240" stroke="#c9b48a" stroke-width="3" stroke-dasharray="7 6"/>' +
+        ground('#eae2cf');
+    }
+    else if (kind === 'palms') {
+      bg = sky();
+      art = '<path d="M0 178 q90 -22 180 0 q96 22 180 -6 v58 H0z" fill="#e2cfa4"/>' +
+        [72, 132, 196, 268].map(function (x, i) { return palm(x, 186 - (i % 2) * 6, .95 + (i % 2) * .12); }).join('') +
+        '<g transform="translate(300,168)"><ellipse rx="20" ry="8" fill="#c9a06a"/><ellipse cy="-6" rx="20" ry="8" fill="#d9b078"/>' +
+        '<circle cx="-6" cy="-14" r="6" fill="#8a5a3c"/><circle cx="8" cy="-12" r="6" fill="#8a5a3c"/></g>' +
+        '<text x="180" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#7a6a4f" font-family="Tahoma">نخلستان‌های خرما</text>' +
+        ground('#e6d8b6');
+    }
+    else if (kind === 'scale') {
+      bg = sky({ noSun: true });
+      art = '<rect y="0" width="360" height="230" fill="#f2f6f2"/>' +
+        '<g transform="translate(150,110)"><path d="M0 66 v-12" stroke="#8a6b45" stroke-width="6"/>' +
+        '<path d="M-52 -34 h104" stroke="#8a6b45" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M0 58 v-92" stroke="#8a6b45" stroke-width="5"/>' +
+        '<circle cx="0" cy="-40" r="6" fill="#c9a233"/>' +
+        '<path d="M-52 -34 v10 M52 -34 v10" stroke="#8a6b45" stroke-width="3"/>' +
+        '<path d="M-78 10 q26 18 52 0" stroke="#8a6b45" stroke-width="3" fill="none"/>' +
+        '<path d="M26 10 q26 18 52 0" stroke="#8a6b45" stroke-width="3" fill="none"/>' +
+        '<path d="M-70 -34 l-8 44 M-34 -34 l-8 44 M34 -34 l-8 44 M70 -34 l-8 44" stroke="#c3b493" stroke-width="1.6"/>' +
+        '<ellipse cx="0" cy="68" rx="34" ry="7" fill="#d9cdb6"/></g>' +
+        '<g transform="translate(270,150)"><ellipse rx="26" ry="10" fill="#e7c07a" stroke="#c08b32" stroke-width="2"/>' +
+        '<ellipse cy="-8" rx="26" ry="10" fill="#f0d79a" stroke="#c08b32" stroke-width="2"/>' +
+        '<path d="M-12 20 q12 8 24 0" stroke="#c08b32" stroke-width="2" fill="none"/></g>' +
+        '<g transform="translate(66,152)"><rect x="-22" y="-18" width="44" height="34" rx="5" fill="#f6e2bd" stroke="#c08b32" stroke-width="2"/>' +
+        '<path d="M-22 -8 h44" stroke="#c08b32" stroke-width="2"/><circle cy="-2" r="3" fill="#c08b32"/></g>' +
+        ground('#dfe8da');
+    }
+    else if (kind === 'mihrab') {
+      bg = sky({ noSun: true });
+      art = '<rect y="0" width="360" height="230" fill="#eef1f4"/>' +
+        '<g transform="translate(180,180)"><path d="M-96 0 v-96 q0 -60 96 -60 q96 0 96 60 V0z" fill="#2f5c4c" opacity=".16"/>' +
+        '<path d="M-70 0 v-82 q0 -50 70 -50 q70 0 70 50 V0z" fill="#efe6d2" stroke="#c9b48a" stroke-width="3"/>' +
+        '<path d="M-54 0 v-70 q0 -38 54 -38 q54 0 54 38 V0z" fill="#fbf6ea" stroke="#d9c9a8" stroke-width="2"/>' +
+        '<path d="M-38 0 v-56 q0 -28 38 -28 q38 0 38 28 v56z" fill="#e7f1ea" stroke="#cfe0d6" stroke-width="2"/>' +
+        '<path d="M0 -84 v-8" stroke="#8a6b45" stroke-width="2.4"/>' +
+        '<g transform="translate(0,-66)"><path d="M-12 0 q12 12 24 0 l-4 14 h-16z" fill="#e7c07a" stroke="#c9a233" stroke-width="1.8"/>' +
+        '<circle cy="6" r="4" fill="#f7d98c"/></g>' +
+        '<ellipse cx="0" cy="4" rx="112" ry="8" fill="#d9cdb6" opacity=".7"/></g>' +
+        '<text x="180" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#7a6a4f" font-family="Tahoma">مسجد کوفه</text>' +
+        ground('#e7dfcd');
+    }
+    else if (kind === 'quranSpear') {
+      bg = sky();
+      art = '<path d="M0 178 q90 -22 180 0 q96 22 180 -6 v58 H0z" fill="#e7dcc0"/>' +
+        [0, 1, 2, 3].map(function (i) {
+          var x = 90 + i * 60, h = 104 - i * 6;
+          return '<g transform="translate(' + x + ',182)"><path d="M0 0 v-' + h + '" stroke="#a8814d" stroke-width="4" stroke-linecap="round"/>' +
+            '<path d="M0 -' + (h + 8) + ' l6 12 h-12z" fill="#c9a233"/>' +
+            '<g transform="translate(0,-' + (h - 6) + ')"><rect x="-13" y="-20" width="26" height="30" rx="3" fill="#fffdf8" stroke="#c9a233" stroke-width="2"/>' +
+            '<path d="M-6 -12 h12 M-6 -5 h12 M-6 2 h8" stroke="#c9a233" stroke-width="1.6" stroke-linecap="round"/></g></g>';
+        }).join('') +
+        ground('#e8d7ad') + [0, 1, 2, 3, 4].map(function (i) { return person(94 + i * 40, 206, .82, SHIRT[i % 4]); }).join('');
+    }
+    else if (kind === 'omavi') {
+      bg = sky({ noSun: true });
+      art = '<rect y="0" width="360" height="230" fill="#f6f0e6"/>' +
+        '<g transform="translate(180,168)"><rect x="-104" y="-12" width="208" height="12" rx="4" fill="#c9b48a"/>' +
+        '<rect x="-96" y="-64" width="192" height="52" fill="#fbf3e2" stroke="#e0d3b8" stroke-width="2"/>' +
+        '<path d="M-64 -14 v-30 a11 11 0 0 1 22 0 v30z M-11 -14 v-30 a11 11 0 0 1 22 0 v30z M42 -14 v-30 a11 11 0 0 1 22 0 v30z" fill="#eadfc6" stroke="#d8c8a6" stroke-width="1.6"/>' +
+        '<path d="M-50 -64 q0 -26 50 -26 q50 0 50 26z" fill="#c9a233" stroke="#a8862a" stroke-width="2"/>' +
+        '<path d="M-24 0 v-26 q0 -16 24 -16 q24 0 24 16 v26z" fill="#8a6b45" opacity=".3"/></g>' +
+        '<g transform="translate(286,64)"><path d="M-22 14 q0 -18 22 -18 q22 0 22 18z" fill="#e7c07a" stroke="#c9a233" stroke-width="2"/>' +
+        '<circle cy="-8" r="4" fill="#c9a233"/><circle cx="-10" cy="-2" r="3.4" fill="#c9a233"/><circle cx="10" cy="-2" r="3.4" fill="#c9a233"/></g>' +
+        '<g transform="translate(70,168)"><ellipse rx="18" ry="7" fill="#e7c07a" stroke="#c08b32" stroke-width="1.8"/><ellipse cy="-6" rx="18" ry="7" fill="#f0d79a" stroke="#c08b32" stroke-width="1.8"/></g>' +
+        '<text x="180" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#7a6a4f" font-family="Tahoma">دربار بنی‌امیه</text>' +
+        ground('#eae2cf');
+    }
     else if (kind === 'caravan') {
       bg = sky();
       art = '<path d="M0 176 q60 -26 130 -4 q70 22 130 -12 q50 -18 100 4 v66 H0z" fill="#efdfb8"/>' +
@@ -623,6 +734,14 @@
   }
   function sceneKind(t) {
     t = String(t || '');
+    if (/دجله|فرات|بین‌النّهرین|بصره|بغداد|عراق|خلیج فارس/.test(t)) return 'iraq';
+    if (/حرم|گنبد|گلدسته|نجف/.test(t)) return 'haram';
+    if (/نخلستان|خرما|نخل/.test(t)) return 'palms';
+    if (/خلفای راشدین|ابوبکر|بیعت|سقیفه|غدیر/.test(t)) return 'rashidin';
+    if (/ترازو|عدالت|بیت‌المال|ساده‌زیستی/.test(t)) return 'scale';
+    if (/محراب|مسجد کوفه|نماز صبح|ابن‌ملجم/.test(t)) return 'mihrab';
+    if (/نیزه|قرآن‌ها/.test(t)) return 'quranSpear';
+    if (/بنی‌امیه|معاویه|یزید|دربار|کاخ/.test(t)) return 'omavi';
     if (/حیاط مدرسه|شیر آب|قطره|سرایدار/.test(t)) return 'tap';
     if (/مسواک|دستشویی|سینک/.test(t)) return 'brush';
     if (/لباس|ماشین لباسشویی|شویید/.test(t)) return 'laundry';
