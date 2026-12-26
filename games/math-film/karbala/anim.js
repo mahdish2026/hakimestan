@@ -45,6 +45,45 @@ MATHFILM.anims(function (K) {
     AR.set(Math.max(0, 1 - P(0, .12, .62)), t);
     op(AR.g, 1 - P(2, .12, .5));
   }
+  /* ── جانِ صحنه: غبار معلق، برگ، بخار ── */
+  function dust(sv, n, x, y, w, h, col) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'circle', { r: .9 + (i % 4) * .5, fill: col || '#fff6e0' }),
+      x: x + (i * 137 % w), y: y + (i * 83 % h), vy: 5 + (i % 5) * 4, ph: i * 1.9, amp: 5 + (i % 3) * 6 });
+    return function (t, a) {
+      ps.forEach(function (q) {
+        var yy = y + (((q.y - y) - t * q.vy) % h + h) % h;
+        at(q.el, q.x + Math.sin(t * .55 + q.ph) * q.amp, yy);
+        q.el.setAttribute('opacity', ((a == null ? .45 : a) * (.3 + .7 * Math.abs(Math.sin(t * .6 + q.ph)))).toFixed(3));
+      });
+    };
+  }
+  function petals(sv, n, x, y, w, h) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'ellipse', { rx: 3.2, ry: 1.8, fill: ['#f3d9a8', '#dfeccf', '#f7e3ea'][i % 3] }),
+      x: x + (i * 79 % w), y: y + (i * 53 % h), sp: 12 + (i % 4) * 7, ph: i * .8 });
+    return function (t) {
+      ps.forEach(function (q, i) {
+        var yy = y + (((q.y - y) + t * q.sp) % h);
+        at(q.el, q.x + Math.sin(t * 1.1 + q.ph) * 16, yy, 1, 18 + Math.sin(t + i) * 40);
+        q.el.setAttribute('opacity', (.8 * Math.sin(Math.PI * ((yy - y) / h))).toFixed(3));
+      });
+    };
+  }
+  function steam(sv, n, x, y, h, col) {
+    var es = [];
+    for (var i = 0; i < n; i++) es.push(Sg(sv, 'path', { d: 'M0,0 q-6,-12 1,-22 q7,-10 1,-22', fill: 'none', stroke: col || '#e2d7c2', 'stroke-width': 1.9, 'stroke-linecap': 'round' }));
+    return function (t) {
+      es.forEach(function (e, i) {
+        var k = ((((t * .45) + i * .33) % 1) + 1) % 1;
+        at(e, x + Math.sin(t * .8 + i * 1.7) * 7, y - k * h);
+        e.setAttribute('opacity', (.6 * Math.sin(Math.PI * k)).toFixed(3));
+      });
+    };
+  }
+  function waveX(els, t, amp, sp) {
+    els.forEach(function (e, i) { e.setAttribute('transform', 'translate(' + (Math.sin(t * (sp || .8) + i * .7) * (amp || 6)).toFixed(2) + ' 0)'); });
+  }
   function host(sv) { return (sv && sv.__v) || sv; }
   function Sg(sv, tag, a) { return S(host(sv), tag, a); }
   function G(sv) { return g(host(sv)); }
@@ -302,6 +341,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱. خبر خوش عماد ── */
   A.news = function (sv, o) {
     bg(sv, '#fdf6ea'); stage(sv);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#fff8e6'); return function (t) { d(t, .24); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'خبر خوش در خانهٔ عماد', 15.5, '#8a5a12', 900);
@@ -319,6 +359,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'عماد از سفر زیارتی کربلا خبر آورد', 13.5, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(wall, P(0, .1, .7)); op(win, P(1, .2, .5)); op(pic, P(1, .3, .4));
@@ -347,8 +388,10 @@ MATHFILM.anims(function (K) {
     var arr = arrow(sv, 306, 220, 330, 244, '#8fb7d6', 3, '7 6');
     var ans = card(sv, 380, 428, 620, 46, '#ffffff', '#e2ddd2');
     text(ans, 0, 0, 'روبات کلاس، جایزهٔ سفر زیارتی را آورد', 13.5, '#33413c', 900);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#fff8e6'); return function (t) { d(t, .24); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(head, 380, 62, P(0, .04, .8));
       op(stageD, P(0, .2, .5)); op(steps, P(0, .3, .5)); op(plat, P(0, .5, .5));
       pop(rob, 380, 246, P(1, .2, .7));
@@ -378,8 +421,10 @@ MATHFILM.anims(function (K) {
     var tagRoad = pill(sv, 596, 300, 'راه زمینی', '#fff7e6', '#8a5a12', 12.5, '#ecd6ac');
     var ans = card(sv, 380, 424, 620, 48, '#ffffff', '#e2ddd2');
     text(ans, 0, 0, 'کربلا در عراق است؛ هم با هواپیما، هم با زمین', 13.5, '#33413c', 900);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(head, 380, 62, P(0, .04, .8));
       op(map, P(0, .2, .7));
       pop(iran, 250, 200, P(1, .2, .6)); pop(iraq, 430, 244, P(1, .45, .6));
@@ -413,8 +458,10 @@ MATHFILM.anims(function (K) {
     text(note, 0, 0, 'بیشتر خاک عراق جلگهٔ پست است؛ فقط شمالش کوهستانی است', 12.5, '#5a5140', 800);
     var ans = card(sv, 380, 452, 620, 44, '#ffffff', '#e2ddd2');
     text(ans, 0, 0, 'عراق در غرب ایران قرار دارد', 13.5, '#33413c', 900);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(head, 380, 62, P(0, .04, .8));
       op(map, P(0, .2, .7));
       pop(iq, 380, 240, P(1, .15, .7));
@@ -442,8 +489,10 @@ MATHFILM.anims(function (K) {
     text(note, 0, 0, 'آبرفت این دو رود، جلگهٔ پهناور عراق را ساخته است', 12.5, '#3c5a60', 800);
     var ans = card(sv, 380, 460, 620, 40, '#ffffff', '#e2ddd2');
     text(ans, 0, 0, 'دو رود مهمّ عراق: دجله و فرات', 13, '#33413c', 900);
+    var life = (function () { var d = dust(sv, 14, 60, 120, 640, 300, '#eaf5fd'); return function (t) { d(t, .22); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(head, 380, 62, P(0, .04, .8));
       op(sky, P(0, .18, .7));
       op(mount, P(1, .2, .5));
@@ -473,8 +522,10 @@ MATHFILM.anims(function (K) {
     text(note, 0, 0, 'کنار دریا هوا گرم و مرطوب است', 12.5, '#8a5a12', 800);
     var ans = card(sv, 380, 448, 620, 42, '#ffffff', '#e2ddd2');
     text(ans, 0, 0, 'تابستان عراق بسیار گرم است؛ گاهی بیش از ۴۰ درجه', 13, '#33413c', 900);
+    var life = (function () { var d = dust(sv, 14, 60, 150, 640, 270, '#fff3d4'); return function (t) { d(t, .26); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(head, 380, 62, P(0, .04, .8));
       op(ground, P(0, .2, .5));
       pop(sun, 620, 172, P(1, .15, .7));
@@ -488,6 +539,7 @@ MATHFILM.anims(function (K) {
   /* ── ۷. نفت و نخلستان ── */
   A.oil = function (sv, o) {
     bg(sv, '#f7f4ea'); stage(sv);
+    var life = (function () { var d = dust(sv, 16, 60, 130, 640, 290, '#fff3d0'); return function (t) { d(t, .28); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'نفت، بندر بصره و نخلستان', 15.5, '#8a5a12', 900);
@@ -506,6 +558,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'عراق نفت‌خیز است و نخلستان‌های زیادی دارد', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sand, P(0, .2, .5));
@@ -537,8 +590,10 @@ MATHFILM.anims(function (K) {
     text(note, 0, 0, 'نجف و کربلا، شهرهای زیارتی مهمّ شیعیان', 12.5, '#5a5140', 800);
     var ans = card(sv, 380, 468, 620, 38, '#ffffff', '#e2ddd2');
     text(ans, 0, 0, 'بیشتر مردم مسلمان‌اند و عربی صحبت می‌کنند', 12.8, '#33413c', 900);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(head, 380, 62, P(0, .04, .8));
       op(floor, P(0, .2, .5));
       pop(domeA, 190, 236, P(0, .35, .6)); op(minA, P(0, .6, .5)); op(minB, P(0, .7, .5));
@@ -574,8 +629,10 @@ MATHFILM.anims(function (K) {
     text(note, 0, 0, 'جنگ هشت سال طول کشید و برای دو ملت رنج آورد', 12.5, '#4b3a63', 800);
     var ans = card(sv, 380, 452, 620, 40, '#ffffff', '#e2ddd2');
     text(ans, 0, 0, 'حملهٔ صدام به ایران در سال ۱۳۵۹ بود', 13, '#33413c', 900);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#eef2f8'); return function (t) { d(t, .22); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(head, 380, 62, P(0, .04, .8));
       op(line, P(0, .2, .6));
       marks.forEach(function (m, i) { pop(m, 380 + [-220, -70, 80, 230][i], 260, P(1, .15 + i * .2, .5)); });
@@ -588,6 +645,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱۰. تمدّن‌های کهن ── */
   A.civilizations = function (sv, o) {
     bg(sv, '#fbf5e8'); stage(sv);
+    var life = (function () { var d = dust(sv, 16, 60, 150, 640, 270, '#fff0cf'); return function (t) { d(t, .28); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#f7eddb', '#e6d3ae');
     text(head, 0, 0, 'تمدن‌های کهن بین‌النّهرین', 15.5, '#8a5a12', 900);
@@ -613,6 +671,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'زیگورات و بناهای کهن، یادگار آن تمدّن‌هاست', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sand, P(0, .2, .5));
@@ -628,6 +687,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱۱. آثار باستانی ── */
   A.ruins = function (sv, o) {
     bg(sv, '#f6f2e8'); stage(sv);
+    var life = (function () { var d = dust(sv, 16, 60, 140, 640, 280, '#fff0cf'); return function (t) { d(t, .28); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#f2ece0', '#ddd0b2');
     text(head, 0, 0, 'آثار باستانی: شهر نمرود', 15.5, '#6b5636', 900);
@@ -649,6 +709,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'حفظ این آثار، وظیفهٔ همهٔ ماست', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sand, P(0, .2, .5));
@@ -662,6 +723,9 @@ MATHFILM.anims(function (K) {
   /* ── ۱۲. غذا و شیرینی عراق ── */
   A.food = function (sv, o) {
     bg(sv, '#fdf7ef'); stage(sv);
+    var st = steam(sv, 3, 300, 330, 46);
+    var d2 = dust(sv, 10, 60, 120, 640, 300, '#fff8e6');
+    var life = function (t) { st(t); d2(t, .18); };
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#fdeee2', '#eccdb4');
     text(head, 0, 0, 'غذا و شیرینی عراق', 15.5, '#8a4a12', 900);
@@ -683,6 +747,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'غذای مشهور عراق «اَلمُطَبَّک» است', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(tablec, P(0, .2, .5));
@@ -712,8 +777,10 @@ MATHFILM.anims(function (K) {
     var wg = G(sv); K.rr(wg, -120, -22, 240, 44, 10, '#fff7e6', '#ecd6ac', 1.8); text(wg, 0, 0, 'کاربرگهٔ شمارهٔ ۱۳', 15, '#8a5a12', 900, { anchor: 'middle' }); at(wg, 380, 412);
     var ans = card(sv, 380, 462, 620, 40, '#ffffff', '#e2ddd2');
     text(ans, 0, 0, 'کاربرگهٔ این فعّالیت شمارهٔ ۱۳ است', 13, '#33413c', 900);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(head, 380, 62, P(0, .04, .8));
       pop(sheet, 380, 250, P(0, .2, .7));
       op(line1, P(1, .2, .4)); op(box1, P(1, .4, .4)); op(chk1, P(1, .7, .4));
@@ -747,8 +814,10 @@ MATHFILM.anims(function (K) {
     text(note, 0, 0, 'رضا و خواهرانش منتظر شنیدن خاطرات سفر بودند', 12.4, '#5a5140', 800);
     var ans = card(sv, 380, 450, 620, 42, '#ffffff', '#e2ddd2');
     text(ans, 0, 0, 'یک هفته از سفر عماد گذشته بود', 13, '#33413c', 900);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#eef2f8'); return function (t) { d(t, .22); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(head, 380, 62, P(0, .04, .8));
       op(room, P(0, .2, .7));
       pop(cal, 210, 210, P(1, .2, .7));
@@ -764,6 +833,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱۵. استقبال در فرودگاه ── */
   A.airport = function (sv, o) {
     bg(sv, '#eef3f8'); stage(sv);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#e8eef7', '#c6d4e4');
     text(head, 0, 0, 'استقبال در فرودگاه', 15.5, '#2f4a63', 900);
@@ -786,6 +856,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'رضا صبر کرد تا در خانه سؤال‌هایش را بپرسد', 12.8, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(hall, P(0, .2, .7)); op(glass, P(0, .45, .5)); op(tagArr, P(0, .7, .4));
@@ -800,6 +871,8 @@ MATHFILM.anims(function (K) {
   /* ── ۱۶. سوغاتی‌ها ── */
   A.gifts = function (sv, o) {
     bg(sv, '#fdf8f0'); stage(sv);
+    var pt = petals(sv, 14, 80, 120, 600, 250);
+    var life = function (t) { pt(t); };
     var AR = story(sv, o, { top: 22, small: { x: 556, y: 96, w: 160 } });
     var head = card(sv, 380, 62, 620, 42, '#fdf3e4', '#ecd9bd');
     text(head, 0, 0, 'سوغاتی‌های سفر', 15.5, '#8a5a12', 900);
@@ -821,6 +894,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'عماد برای رضا و خواهرانش سوغاتی آورده بود', 12.8, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(floor, P(0, .2, .5));
@@ -837,6 +911,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱۷. از فرودگاه نجف ── */
   A.najaf = function (sv, o) {
     bg(sv, '#f4f7f4'); stage(sv);
+    var life = (function () { var d = dust(sv, 16, 60, 120, 640, 300, '#ffe9b0'); return function (t) { d(t, .3); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#eaf6f1', '#bfe0d5');
     text(head, 0, 0, 'از فرودگاه نجف، نه بغداد', 15.5, '#0f6e5f', 900);
@@ -857,6 +932,7 @@ MATHFILM.anims(function (K) {
     text(ans2, 0, 0, 'بعد از نجف، راهی کربلا شدند', 12.6, '#5a5140', 800);
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(map, P(0, .2, .7));
@@ -872,6 +948,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱۸. حرم امام علی (ع) ── */
   A.shrine = function (sv, o) {
     bg(sv, '#f7f5ee'); stage(sv);
+    var life = (function () { var d = dust(sv, 18, 60, 110, 640, 310, '#ffe9b0'); return function (t) { d(t, .32); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 556, y: 372, w: 168 } });
     var head = card(sv, 380, 62, 620, 42, '#fff3dc', '#ecd3a6');
     text(head, 0, 0, 'حرم حضرت علی در نجف', 15.5, '#8a5a12', 900);
@@ -889,6 +966,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'آرامگاه حضرت علی در شهر نجف است', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(floor, P(0, .2, .5));
