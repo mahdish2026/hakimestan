@@ -46,6 +46,46 @@ MATHFILM.anims(function (K) {
     AR.set(Math.max(0, 1 - P(0, .12, .62)), t);   /* اوّل تمام‌قد، بعد کارت گوشه */
     op(AR.g, 1 - P(2, .12, .5));                  /* با آمدن پاسخ، محو می‌شود */
   }
+  /* ── جانِ صحنه: غبار معلق، برگ، بخار، موج ── */
+  function dust(sv, n, x, y, w, h, col) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'circle', { r: .9 + (i % 4) * .5, fill: col || '#fff6e0' }),
+      x: x + (i * 137 % w), y: y + (i * 83 % h), vy: 5 + (i % 5) * 4, ph: i * 1.9, amp: 5 + (i % 3) * 6 });
+    return function (t, a) {
+      ps.forEach(function (q) {
+        var yy = y + (((q.y - y) - t * q.vy) % h + h) % h;
+        at(q.el, q.x + Math.sin(t * .55 + q.ph) * q.amp, yy);
+        q.el.setAttribute('opacity', ((a == null ? .45 : a) * (.3 + .7 * Math.abs(Math.sin(t * .6 + q.ph)))).toFixed(3));
+      });
+    };
+  }
+  function petals(sv, n, x, y, w, h) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'ellipse', { rx: 3.2, ry: 1.8, fill: ['#f3d9a8', '#dfeccf', '#f7e3ea'][i % 3] }),
+      x: x + (i * 79 % w), y: y + (i * 53 % h), sp: 12 + (i % 4) * 7, ph: i * .8 });
+    return function (t) {
+      ps.forEach(function (q, i) {
+        var yy = y + (((q.y - y) + t * q.sp) % h);
+        at(q.el, q.x + Math.sin(t * 1.1 + q.ph) * 16, yy, 1, 18 + Math.sin(t + i) * 40);
+        q.el.setAttribute('opacity', (.8 * Math.sin(Math.PI * ((yy - y) / h))).toFixed(3));
+      });
+    };
+  }
+  function steam(sv, n, x, y, h, col) {
+    var es = [];
+    for (var i = 0; i < n; i++) es.push(Sg(sv, 'path', { d: 'M0,0 q-6,-12 1,-22 q7,-10 1,-22', fill: 'none', stroke: col || '#e2d7c2', 'stroke-width': 1.9, 'stroke-linecap': 'round' }));
+    return function (t) {
+      es.forEach(function (e, i) {
+        var k = ((((t * .45) + i * .33) % 1) + 1) % 1;
+        at(e, x + Math.sin(t * .8 + i * 1.7) * 7, y - k * h);
+        e.setAttribute('opacity', (.6 * Math.sin(Math.PI * k)).toFixed(3));
+      });
+    };
+  }
+  function flame(el, t, x, y) {
+    at(el, x, y, 1, Math.sin(t * 6) * 3);
+    el.setAttribute('opacity', (.55 + .45 * Math.abs(Math.sin(t * 7 + 1))).toFixed(3));
+  }
   function host(sv) { return (sv && sv.__v) || sv; }
   function Sg(sv, tag, a) { return S(host(sv), tag, a); }
   function G(sv) { return g(host(sv)); }
@@ -297,6 +337,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱. اختلاف بر سر جانشینی ── */
   A.succession = function (sv, o) {
     bg(sv, '#f6f4ff'); stage(sv);
+    var life = (function () { var d = dust(sv, 14, 60, 130, 640, 290, '#fff3d0'); return function (t) { d(t, .26); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var hd = head(sv, 'اختلاف بر سر جانشینی پیامبر', '#efeafc', '#cfc2ea', '#463393');
     var floor = G(sv); S(floor, 'path', { d: 'M-320,60 q160,-24 320,0 q160,24 320,0 v80 h-640 Z', fill: '#ece7f8' }); op(floor, 1); at(floor, 380, 300);
@@ -308,6 +349,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'پیامبر در غدیر خُم، جانشین خود را معرّفی کرد');
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       op(floor, P(0, .2, .5));
@@ -321,6 +363,7 @@ MATHFILM.anims(function (K) {
   /* ── ۲. بیعت با ابوبکر ── */
   A.bayat = function (sv, o) {
     bg(sv, '#f3f8f4'); stage(sv);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffeec6'); return function (t) { d(t, .22); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 150 } });
     var hd = head(sv, 'بیعت با ابوبکر', '#eaf6ee', '#bfe0cf', '#1f6b45');
     var sc = scroll(sv, 380, 208, 1.15, 240);
@@ -332,6 +375,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'بیعت یعنی پیمان پیروی از دستورات');
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(sc, 380, 208, P(0, .25, .7)); op(hand, P(0, .6, .5));
@@ -352,8 +396,10 @@ MATHFILM.anims(function (K) {
     var tagA = pill(sv, 470, 314, 'قلمرو اسلام', '#fff7e6', '#8a5a12', 12.5, '#ecd3a6');
     var bn = banner(sv, 660, 300, 1.0, '#2f7d5a');
     var ans = answer(sv, 'ایران در زمان عمر به قلمرو اسلام افزوده شد', 'دومین خلیفه، ده سال خلافت کرد');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(hd, 380, 62, P(0, .04, .8));
       op(map, P(0, .2, .5));
       pop(arab, 470, 250, P(0, .35, .6)); op(tagA, P(0, .6, .4));
@@ -375,8 +421,10 @@ MATHFILM.anims(function (K) {
     var cand = lamp(sv, 300, 320, .9);
     var rose = G(sv); S(rose, 'circle', { cx: 0, cy: 0, r: 10, fill: '#e88fa4' }); S(rose, 'path', { d: 'M0,0 v30', stroke: '#6c9a72', 'stroke-width': 3 }); at(rose, 470, 320);
     var ans = answer(sv, 'عمر پس از ده سال خلافت مجروح شد و درگذشت');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#eef2f8'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(hd, 380, 62, P(0, .04, .8));
       op(ten, P(0, .2, .5));
       ten.children && null;
@@ -402,8 +450,10 @@ MATHFILM.anims(function (K) {
     var ask = G(sv); K.rr(ask, -170, -22, 340, 44, 22, '#fffdf6', '#e6d3ae', 1.6); text(ask, 0, 0, 'مردم: حاکمان ستمگر را برکنار کن', 11.8, '#8a5a12', 800, { anchor: 'middle' }); at(ask, 380, 246);
     var no = G(sv); S(no, 'path', { d: 'M-12,-12 l24,24 M12,-12 l-24,24', stroke: '#c9584b', 'stroke-width': 4, 'stroke-linecap': 'round' }); at(no, 640, 200);
     var ans = answer(sv, 'خلیفه به خواستهٔ مردم توجّهی نکرد');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(hd, 380, 62, P(0, .04, .8));
       op(gov, P(0, .2, .6));
       op(people, P(1, .2, .6));
@@ -424,8 +474,10 @@ MATHFILM.anims(function (K) {
     var c = crowd(sv, 380, 330, 7, .9, 38);
     var calm = G(sv); K.rr(calm, -150, -20, 300, 40, 20, '#eaf6ee', '#bfe0cf', 1.6); text(calm, 0, 0, 'تلاش حضرت علی (ع) برای آرام‌کردن', 11.8, '#1f6b45', 800, { anchor: 'middle' }); at(calm, 380, 178);
     var ans = answer(sv, 'نارضایتی و حمله به خانهٔ عثمان', 'ستم حاکمان، آرامش جامعه را از بین برد');
+    var life = (function () { var d = dust(sv, 14, 60, 130, 640, 280, '#fff0cf'); return function (t) { d(t, .26); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(h, 380, 300, P(0, .25, .7));
       op(ring, P(0, .6, .5)); op(c, P(0, .8, .5));
@@ -438,6 +490,7 @@ MATHFILM.anims(function (K) {
   /* ── ۷. خلافت حضرت علی (ع) ── */
   A.aliCaliph = function (sv, o) {
     bg(sv, '#f4f8f6'); stage(sv);
+    var life = (function () { var d = dust(sv, 14, 60, 130, 640, 290, '#fff3d0'); return function (t) { d(t, .26); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 552, y: 372, w: 168 } });
     var hd = head(sv, 'خلافت حضرت علی (ع) و شهر کوفه', '#eaf6f1', '#bfe0d5', '#0f6e5f');
     var m = mapSham(sv, 380, 220, 600, 230);
@@ -448,6 +501,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'مسلمانان با حضرت علی (ع) بیعت کردند', 'کوفه، در عراق، مرکز خلافت شد');
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(m, 380, 220, P(0, .2, .7));
@@ -462,6 +516,7 @@ MATHFILM.anims(function (K) {
   /* ── ۸. عدالت و ساده‌زیستی ── */
   A.justice = function (sv, o) {
     bg(sv, '#fdfaf3'); stage(sv);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#fff6e0'); return function (t) { d(t, .22); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var hd = head(sv, 'عدالت و ساده‌زیستی', '#fdf3e4', '#ecd9bd', '#8a5a12');
     var sc = scales(sv, 300, 250, 1.2);
@@ -472,6 +527,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'زندگی ساده، عدالت و بستن دست ستمگران از بیت‌المال');
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(sc, 300, 250, P(0, .25, .7));
@@ -495,8 +551,10 @@ MATHFILM.anims(function (K) {
     });
     var line = G(sv); S(line, 'line', { x1: 60, y1: 0, x2: 560, y2: 0, stroke: '#c7cee6', 'stroke-width': 3, 'stroke-dasharray': '8 8' }); at(line, 380, 300);
     var ans = answer(sv, 'ابوبکر، عمر، عثمان و حضرت علی (ع)', 'به این چهار نفر، خلفای راشدین می‌گویند');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(hd, 380, 62, P(0, .04, .8));
       pills.forEach(function (p, i) { pop(p, 140 + i * 160, 240, P(0, .2 + i * .16, .55)); });
       op(line, P(1, .2, .5));
@@ -508,6 +566,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱۰. جنگ صِفّین ── */
   A.siffin = function (sv, o) {
     bg(sv, '#f6f3ee'); stage(sv);
+    var life = (function () { var d = dust(sv, 18, 60, 170, 640, 250, '#fff0cf'); return function (t) { d(t, .3); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 46, y: 302, w: 118 } });
     var hd = head(sv, 'جنگ صِفّین', '#f3ece1', '#dcc9ae', '#7b5320');
     var m = mapSham(sv, 380, 200, 560, 180);
@@ -521,6 +580,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'معاویه از فرمان امام علی (ع) سرپیچی کرد', 'و میان آن دو جنگ درگرفت');
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(m, 380, 200, P(0, .2, .7));
@@ -552,8 +612,10 @@ MATHFILM.anims(function (K) {
     at(shout, 380, 350);
     var stopped = crowd(sv, 380, 300, 5, .85, 44);
     var ans = answer(sv, 'برخی از سپاهیان از جنگ دست کشیدند', 'امام علی (ع) تلاش کرد آنان را آگاه کند، امّا نشد');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(hd, 380, 62, P(0, .04, .8));
       spears.forEach(function (s, i) { pop(s, 200 + i * 112, 200, P(1, .15 + i * .15, .5)); });
       pop(shout, 380, 350, P(1, .8, .5));
@@ -575,8 +637,10 @@ MATHFILM.anims(function (K) {
     var trick = G(sv); S(trick, 'path', { d: 'M-24,-14 q24,28 48,0', fill: 'none', stroke: '#c9a233', 'stroke-width': 4 }); at(trick, 424, 286);
     var cross = G(sv); S(cross, 'path', { d: 'M-40,-26 l80,52 M40,-26 l-80,52', stroke: '#c9584b', 'stroke-width': 3, 'stroke-dasharray': '7 6' }); at(cross, 380, 372);
     var ans = answer(sv, 'ابوموسیٰ فریب خورد و معاویه خلیفه اعلام شد', 'حکمیت به سود معاویه تمام شد');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(p1, 250, 300, P(0, .2, .6)); op(t1, P(0, .45, .4));
       pop(p2, 512, 300, P(1, .2, .6)); op(t2, P(1, .45, .4));
@@ -600,8 +664,10 @@ MATHFILM.anims(function (K) {
     var warn = G(sv); S(warn, 'path', { d: 'M0,-24 L24,20 H-24 Z', fill: '#fdecea', stroke: '#c9584b', 'stroke-width': 2.2 }); S(warn, 'path', { d: 'M0,-12 v14', stroke: '#c9584b', 'stroke-width': 3 }); S(warn, 'circle', { cx: 0, cy: 12, r: 2.4, fill: '#c9584b' }); at(warn, 380, 170);
     var lbl = pill(sv, 380, 216, 'سرپیچی از امام و آزار مسلمانان', '#fdecea', '#8f2f24', 11.6, '#e6b8b0');
     var ans = answer(sv, 'خوارج به جای پذیرش اشتباه، با امام خود دشمن شدند');
+    var life = (function () { var d = dust(sv, 12, 60, 130, 640, 280, '#eef2f8'); return function (t) { d(t, .22); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(hd, 380, 62, P(0, .04, .8));
       op(main, P(0, .2, .55));
       op(arr, P(1, .25, .5)); op(outc1, P(1, .45, .5)); op(outc2, P(1, .6, .5));
@@ -614,6 +680,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱۴. نَهروان و عدالت ── */
   A.nahrawan = function (sv, o) {
     bg(sv, '#f5f7f2'); stage(sv);
+    var life = (function () { var d = dust(sv, 14, 60, 150, 640, 270, '#fff0cf'); return function (t) { d(t, .26); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var hd = head(sv, 'جنگ نَهروان و پنج سال عدالت', '#eef6ec', '#c8e0c4', '#2f6b3a');
     var sc = scales(sv, 250, 230, 1.1);
@@ -630,6 +697,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'امام علی (ع) در جنگ نَهروان پیروز شد', 'و در پنج سال، عدالت را در جامعه برقرار کرد');
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(sc, 250, 230, P(0, .25, .7));
@@ -643,6 +711,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱۵. شهادت امام علی (ع) ── */
   A.mihrab = function (sv, o) {
     bg(sv, '#f4f7f4'); stage(sv);
+    var life = (function () { var d = dust(sv, 14, 60, 120, 640, 300, '#ffeec6'); return function (t) { d(t, .26); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 150 } });
     var hd = head(sv, 'شهادت امام علی (ع) در محراب', '#eef4ef', '#c8dcc9', '#2f6b3a');
     var mh = mihrab(sv, 380, 258, 1.35);
@@ -654,6 +723,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'در محراب مسجد کوفه، در ماه رمضان', '۱۹ رمضان مجروح و ۲۱ رمضان به شهادت رسید');
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(mh, 380, 258, P(0, .2, .7)); op(lampG, P(0, .5, .5));
@@ -674,8 +744,10 @@ MATHFILM.anims(function (K) {
     var flag = banner(sv, 640, 280, .9, '#8f4a3a');
     var split = G(sv); S(split, 'path', { d: 'M0,-26 v52', stroke: '#c9a233', 'stroke-width': 3, 'stroke-dasharray': '7 6' }); at(split, 570, 250);
     var ans = answer(sv, 'معاویه با سپاه به عراق آمد', 'سپاه امام حسن (ع) از هم پاشید');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(hd, 380, 62, P(0, .04, .8));
       op(c, P(0, .2, .55)); pop(bayat, 300, 176, P(0, .5, .6));
       op(flag, P(1, .2, .5)); op(march, P(1, .4, .5)); op(arr, P(1, .55, .5));
@@ -693,8 +765,10 @@ MATHFILM.anims(function (K) {
     var seal = G(sv); S(seal, 'circle', { cx: 0, cy: 0, r: 20, fill: '#f6e2b8', stroke: '#c9a233', 'stroke-width': 2 }); S(seal, 'path', { d: 'M-8,0 l6,8 l12,-16', fill: 'none', stroke: '#2f9e44', 'stroke-width': 4, 'stroke-linecap': 'round' }); at(seal, 470, 268);
     var broken = G(sv); S(broken, 'path', { d: 'M-30,-14 q30,20 0,28', fill: 'none', stroke: '#c9584b', 'stroke-width': 4 }); at(broken, 300, 268);
     var ans = answer(sv, 'امام حسن (ع) برای مصلحت مسلمانان صلح کرد', 'امّا معاویه به شرایط صلح‌نامه عمل نکرد');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(sc, 380, 230, P(0, .2, .7)); op(seal, P(0, .6, .55));
       op(broken, P(1, .3, .5));
@@ -706,6 +780,7 @@ MATHFILM.anims(function (K) {
   /* ── ۱۸. حکومت بنی‌امیه ── */
   A.omavi = function (sv, o) {
     bg(sv, '#f7f3ee'); stage(sv);
+    var life = (function () { var d = dust(sv, 14, 60, 120, 640, 300, '#ffeec6'); return function (t) { d(t, .26); }; })();
     var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var hd = head(sv, 'تأسیس حکومت بنی‌امیه', '#f4ece0', '#ddc9a8', '#7b5320');
     var palace = G(sv);
@@ -719,6 +794,7 @@ MATHFILM.anims(function (K) {
     var ans = answer(sv, 'دربار باشکوه از بیت‌المال، جانشینی یزید', 'و تأسیس حکومت بنی‌امیه (امویان)');
     return function (t, P, x) {
       P = capP(P, x);
+      life(t);
       storyDraw(AR, t, P);
       pop(hd, 380, 62, P(0, .04, .8));
       pop(palace, 380, 250, P(0, .2, .7));
