@@ -35,6 +35,16 @@ MATHFILM.anims(function (K) {
     if (!n) return P;
     return function (i, f, d) { return P(Math.min(i, n - 1), f, d); };
   }
+  /* قاب تصویر داستانی: در جملهٔ اوّل تمام بوم، بعد کارت گوشه، و با آمدن پاسخ محو می‌شود */
+  function story(sv, o, box) {
+    if (!o || !o.art) return null;
+    return K.art(sv, o.art, box || { top: 22, small: { x: 588, y: 96, w: 156 } });
+  }
+  function storyDraw(AR, t, P) {
+    if (!AR) return;
+    AR.set(Math.max(0, 1 - P(0, .12, .62)), t);
+    op(AR.g, 1 - P(2, .12, .5));
+  }
   function host(sv) { return (sv && sv.__v) || sv; }
   function Sg(sv, tag, a) { return S(host(sv), tag, a); }
   function G(sv) { return g(host(sv)); }
@@ -272,8 +282,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۳. مسجدالنّبی، بیرون و درون ── */
-  A.prophetmosque = function (sv) {
+  A.prophetmosque = function (sv, o) {
     bg(sv, '#f2f8fb'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#eef7f9', '#bfdde6');
     text(head, 0, 0, 'مسجدالنّبی: گنبد سبز و مناره‌های بلند', 15.5, '#12556e', 900);
     var sky = K.rr(host(sv), 60, 108, 300, 250, 18, K.grad(sv, [['#d6ecf7', 0], ['#eef7fb', 1]], { vertical: 1 }), '#bcd9e6', 1.6);
@@ -301,6 +312,7 @@ MATHFILM.anims(function (K) {
     text(a, 0, 0, 'پیامبر در همین مسجد نماز می‌خواند و به مردم آموزش می‌داد', 13, '#1f7a33', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sky, P(0, .15, .5)); op(ground, P(0, .25, .5));
       op(msq, P(1, .05, .5)); pop(dm, 210, 262, P(1, .2, .6)); pop(mn1, 120, 316, P(1, .4, .5)); pop(mn2, 300, 316, P(1, .5, .5));
@@ -314,8 +326,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۴. یثرب، نام قدیم مدینه ── */
-  A.yathreb = function (sv) {
+  A.yathreb = function (sv, o) {
     bg(sv, '#fdf8ec'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 600, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'نام قدیم مدینه: یثرب', 15.5, '#8a5a12', 900);
     var ground = Sg(sv, 'path', { d: 'M60,340 q160,-16 320,0 q160,16 320,0 l0,80 l-640,0 Z', fill: '#f0dda8' });
@@ -338,6 +351,7 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 446, 'یثرب ← مدینةالنّبی (شهر پیامبر)', '#f2fbf4', '#1f7a33', 13.5, '#c8e2cf');
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(ground, P(0, .2, .5));
       pop(h1, 150, 316, P(0, .35, .5)); pop(h2, 236, 322, P(0, .45, .5)); pop(h3, 604, 318, P(0, .55, .5));
@@ -352,8 +366,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۵. هجرت یعنی چه؟ ── */
-  A.hijra = function (sv) {
+  A.hijra = function (sv, o) {
     bg(sv, '#f2f8fb'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#eef7f9', '#bfdde6');
     text(head, 0, 0, 'هجرت: سفر پیامبر از مکّه به مدینه', 15.5, '#12556e', 900);
     var panel = K.rr(host(sv), 60, 108, 640, 292, 20, K.grad(sv, [['#fdf6e6', 0], ['#f4ead2', 1]], { vertical: 1 }), '#ddcba6', 2);
@@ -369,6 +384,7 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 446, 'هجرت: از مکّه به مدینه', '#fdf1e3', '#a9531a', 13.5, '#f0d3b4');
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(panel, P(0, .15, .5)); op(dune, P(0, .3, .5));
       op(sun, P(0, .4, .4));
@@ -432,8 +448,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۷. علی (ع) در بستر پیامبر ── */
-  A.bed = function (sv) {
+  A.bed = function (sv, o) {
     bg(sv, '#eef1f8'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 640, 42, '#eef2fa', '#c8d4ea');
     text(head, 0, 0, 'حضرت علی (ع) در بستر پیامبر خوابید', 15.5, '#2b4a7d', 900);
     var room = K.rr(host(sv), 60, 108, 640, 300, 20, K.grad(sv, [['#f7f3ea', 0], ['#efe9dc', 1]], { vertical: 1 }), '#ddd3bf', 2);
@@ -464,6 +481,7 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 446, 'علی (ع) در بستر؛ پیامبر در راه مدینه', '#f2fbf4', '#1f7a33', 13, '#c8e2cf');
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(room, P(0, .15, .5)); op(floor, P(0, .3, .5)); op(win, P(0, .45, .4));
       up(bed, 8, P(0, .6, .5));
@@ -591,8 +609,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۱. نخستین کار در مدینه ── */
-  A.firstworks = function (sv) {
+  A.firstworks = function (sv, o) {
     bg(sv, '#eef7f1'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#eaf6f1', '#bfe0d5');
     text(head, 0, 0, 'نخستین کار پیامبر در مدینه', 15.5, '#0f6e5f', 900);
     var step1 = G(sv);
@@ -622,6 +641,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'مسجد، مرکز زندگی مسلمانان شد', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       pop(step1, 210, 250, P(0, .2, .7)); op(msq1, P(0, .5, .5)); pop(dm1, 210, 252, P(0, .65, .5));
       up(lb1, 6, P(0, .8, .4));
@@ -634,8 +654,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۲. مسجد، خانهٔ همهٔ کارها ── */
-  A.mosqueworks = function (sv) {
+  A.mosqueworks = function (sv, o) {
     bg(sv, '#fbf7ee'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'مسجد در آن روزگار، خانهٔ همهٔ کارها بود', 15.5, '#8a5a12', 900);
     var center = G(sv);
@@ -666,6 +687,7 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 452, 'عبادت · آموزش · داوری · مشورت', '#ffffff', '#33413c', 13.5, '#e2ddd2');
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       pop(center, 380, 268, P(0, .2, .7)); op(msq, P(0, .5, .5)); pop(dm, 380, 262, P(0, .65, .5));
       pop(boxes[0], 168, 168, P(1, .1, .6)); op(bk, P(2, .1, .4));

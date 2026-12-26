@@ -586,8 +586,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۰. تمدّن‌های کهن ── */
-  A.civilizations = function (sv) {
+  A.civilizations = function (sv, o) {
     bg(sv, '#fbf5e8'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#f7eddb', '#e6d3ae');
     text(head, 0, 0, 'تمدن‌های کهن بین‌النّهرین', 15.5, '#8a5a12', 900);
     var sand = G(sv); S(sand, 'path', { d: 'M-320,60 q160,-26 320,0 q160,26 320,0 v80 h-640 Z', fill: '#efdfb8' }); at(sand, 380, 300);
@@ -612,6 +613,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'زیگورات و بناهای کهن، یادگار آن تمدّن‌هاست', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sand, P(0, .2, .5));
       pop(zig, 190, 250, P(0, .3, .7));
@@ -624,8 +626,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۱. آثار باستانی ── */
-  A.ruins = function (sv) {
+  A.ruins = function (sv, o) {
     bg(sv, '#f6f2e8'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#f2ece0', '#ddd0b2');
     text(head, 0, 0, 'آثار باستانی: شهر نمرود', 15.5, '#6b5636', 900);
     var sand = G(sv); S(sand, 'path', { d: 'M-320,58 q160,-24 320,0 q160,24 320,0 v82 h-640 Z', fill: '#e8d9b4' }); at(sand, 380, 300);
@@ -646,6 +649,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'حفظ این آثار، وظیفهٔ همهٔ ماست', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sand, P(0, .2, .5));
       pop(ruin, 344, 262, P(0, .3, .7)); op(tagN, P(1, .2, .4));
@@ -656,8 +660,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۲. غذا و شیرینی عراق ── */
-  A.food = function (sv) {
+  A.food = function (sv, o) {
     bg(sv, '#fdf7ef'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#fdeee2', '#eccdb4');
     text(head, 0, 0, 'غذا و شیرینی عراق', 15.5, '#8a4a12', 900);
     var tablec = G(sv); K.rr(tablec, -280, 40, 560, 76, 14, '#e8d3ae', '#cdb48a', 2); at(tablec, 380, 300);
@@ -678,6 +683,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'غذای مشهور عراق «اَلمُطَبَّک» است', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(tablec, P(0, .2, .5));
       pop(pl, 300, 288, P(0, .3, .7)); op(tagP, P(1, .3, .4));
@@ -756,8 +762,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۵. استقبال در فرودگاه ── */
-  A.airport = function (sv) {
+  A.airport = function (sv, o) {
     bg(sv, '#eef3f8'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#e8eef7', '#c6d4e4');
     text(head, 0, 0, 'استقبال در فرودگاه', 15.5, '#2f4a63', 900);
     var hall = G(sv); K.rr(hall, 40, 104, 680, 250, 18, '#f7fafd', '#d4e0ec', 2);
@@ -779,6 +786,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'رضا صبر کرد تا در خانه سؤال‌هایش را بپرسد', 12.8, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(hall, P(0, .2, .7)); op(glass, P(0, .45, .5)); op(tagArr, P(0, .7, .4));
       op(pl, P(1, .2, .5));
@@ -827,8 +835,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۷. از فرودگاه نجف ── */
-  A.najaf = function (sv) {
+  A.najaf = function (sv, o) {
     bg(sv, '#f4f7f4'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#eaf6f1', '#bfe0d5');
     text(head, 0, 0, 'از فرودگاه نجف، نه بغداد', 15.5, '#0f6e5f', 900);
     var map = G(sv); K.rr(map, 66, 112, 560, 244, 18, '#fffdf6', '#dfd8c2', 2);
@@ -848,6 +857,7 @@ MATHFILM.anims(function (K) {
     text(ans2, 0, 0, 'بعد از نجف، راهی کربلا شدند', 12.6, '#5a5140', 800);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(map, P(0, .2, .7));
       pop(iq, 360, 238, P(1, .2, .6));
@@ -860,8 +870,9 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۸. حرم امام علی (ع) ── */
-  A.shrine = function (sv) {
+  A.shrine = function (sv, o) {
     bg(sv, '#f7f5ee'); stage(sv);
+    var AR = story(sv, o, { top: 22, small: { x: 556, y: 372, w: 168 } });
     var head = card(sv, 380, 62, 620, 42, '#fff3dc', '#ecd3a6');
     text(head, 0, 0, 'حرم حضرت علی در نجف', 15.5, '#8a5a12', 900);
     var floor = G(sv); S(floor, 'path', { d: 'M-320,60 q160,-24 320,0 q160,24 320,0 v80 h-640 Z', fill: '#ece2cb' }); at(floor, 380, 300);
@@ -878,6 +889,7 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'آرامگاه حضرت علی در شهر نجف است', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(floor, P(0, .2, .5));
       op(glow, P(0, .35, .6));
