@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.637';
+const VERSION = 'hakim-v1.5.638';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -651,6 +651,7 @@ const PREFETCH_PAGES = [
   './games/math-film/hokumat/art/parliament-hall.jpg',
   './games/motaleat-film-qova.html',
   './games/motaleat-film-hamsaye1.html',
+  './games/motaleat-film-harkat.html',
   './games/math-film/qova/data.js',
   './games/math-film/qova/anim.js',
   './games/math-film/qova/a/s00.mp3',
@@ -722,6 +723,53 @@ const PREFETCH_PAGES = [
   './games/math-film/hamsaye1/img/q12.jpg',
   './games/math-film/hamsaye1/img/q13.jpg',
   './games/math-film/hamsaye1/img/q14.jpg',
+  './games/math-film/harkat/anim.js',
+  './games/math-film/harkat/data.js',
+  './games/math-film/harkat/a/s00.mp3',
+  './games/math-film/harkat/a/s01.mp3',
+  './games/math-film/harkat/a/s02.mp3',
+  './games/math-film/harkat/a/s03.mp3',
+  './games/math-film/harkat/a/s04.mp3',
+  './games/math-film/harkat/a/s05.mp3',
+  './games/math-film/harkat/a/s06.mp3',
+  './games/math-film/harkat/a/s07.mp3',
+  './games/math-film/harkat/a/s08.mp3',
+  './games/math-film/harkat/a/s09.mp3',
+  './games/math-film/harkat/a/s10.mp3',
+  './games/math-film/harkat/a/s11.mp3',
+  './games/math-film/harkat/a/s12.mp3',
+  './games/math-film/harkat/a/s13.mp3',
+  './games/math-film/harkat/a/s14.mp3',
+  './games/math-film/harkat/a/s15.mp3',
+  './games/math-film/harkat/a/s16.mp3',
+  './games/math-film/harkat/a/s17.mp3',
+  './games/math-film/harkat/a/s18.mp3',
+  './games/math-film/harkat/a/s19.mp3',
+  './games/math-film/harkat/a/s20.mp3',
+  './games/math-film/harkat/art/globe-class.jpg',
+  './games/math-film/harkat/art/sundial.jpg',
+  './games/math-film/harkat/art/ship.jpg',
+  './games/math-film/harkat/art/sunset-city.jpg',
+  './games/math-film/harkat/img/h01.jpg',
+  './games/math-film/harkat/img/h02.jpg',
+  './games/math-film/harkat/img/h04.jpg',
+  './games/math-film/harkat/img/h05.jpg',
+  './games/math-film/harkat/img/h06.jpg',
+  './games/math-film/harkat/img/h07.jpg',
+  './games/math-film/harkat/img/h08.jpg',
+  './games/math-film/harkat/img/h09.jpg',
+  './games/math-film/harkat/img/h10.jpg',
+  './games/math-film/harkat/img/h11.jpg',
+  './games/math-film/harkat/img/h12.jpg',
+  './games/math-film/harkat/img/h13.jpg',
+  './games/math-film/harkat/img/h14.jpg',
+  './games/math-film/harkat/img/h17.jpg',
+  './games/math-film/harkat/img/h18.jpg',
+  './games/math-film/harkat/img/h20.jpg',
+  './games/math-film/harkat/img/h22.jpg',
+  './games/math-film/harkat/img/h23.jpg',
+  './games/math-film/harkat/img/h25.jpg',
+  './games/math-film/harkat/img/h26.jpg',
   './games/motaleat-film-jamiyat.html',
   './games/math-film/jamiyat/data.js',
   './games/math-film/jamiyat/a/s00.mp3',
@@ -2593,7 +2641,7 @@ function isPhase5Audio(url) {
   const scope = new URL(self.registration.scope);
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return false;
   const rel = url.pathname.slice(scope.pathname.length);
-  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/v-(?:ch[1-6]-p\d|f[1-6]-[1-9])\.mp3$/.test(rel) || /^games\/audio\/read\/[0-9a-f]{8}\.mp3$/.test(rel) || /^games\/audio\/read\/num\/(?:v?n\d{1,2}|v?h[1-9]|hz)\.mp3$/.test(rel) || /^games\/math-measurement\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-stats\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-adad\/audio\/(?:L\d\d-[sw]|t-[a-z]+-[a-z]+-\d|num-\d{6,12})\.mp3$/.test(rel) || /^games\/hediyeh5-mehr\/audio\/s(?:0\d|1[0-6])-\d\.mp3$/.test(rel) || /^games\/mahalle-hamdeli\/audio\/s(?:0\d|1[01])-(?:\d-\d|l-\d)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/s(?:0\d|1[0-7])-(?:learn|\d{1,2}-\d{1,2}|g\d-(?:b\d{1,2}(?:-2)?|about)|(?:t\d|g\dq\d)(?:-w)?)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/real\/(?:anthem|ey-iran)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/suno\/[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel) || /^games\/oloom5\/(?:audio\/(?:ok|no)|d(?:0[1-9]|1[0-2])\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/riazi5\/(?:audio\/(?:ok|no)|d(?:86|88|90)\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/math-film\/(?:kasr40|jam51|zarb53|taqsim59|makhlut66|morur2|nesbat78|nesbat80|nesbat82|nesbat84|reading38|reading102|reading156|darsad|morur3|taqaron|markazi|zavieh|chandzeli|morur4|ashari|jamashari|tafriq|zarbashari|morur5|lozi|mohit|hajm|ganjayesh|morur6|dadasara|miangin|ehtemal|morur7|yadavari|miliard|markab|tarkib95|p185-forest|morakab|morakab27|morakab28|morakab29|olgo30|olgo32|olgo34|morur135|morur137|ertebat|ehsasat|hamdeli|goruh|jamiyat|ab|sanat|rah|rahn|hokumat|qova|hamsaye1)\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/farsi-film\/d\d{2}\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/negaresh5\/d01\/a\/(?:intro|summary|a[1-6]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/negaresh5\/d02\/a\/(?:intro|summary|a[1-9]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/negaresh5\/d0[3-5]\/a\/(?:intro|summary|a[1-9]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/audio\/suno\/(?:board-win|board-next|quest-win|game-end|bed-journey|bed-play|bed-kohan|hakimestan-anthem|lobby-bed|daily-stamp|year-end|hamdeli-song|mehr-song|treasure-win|oloom5-d(?:0[1-9]|1[0-2])-song)\.mp3$/.test(rel);
+  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/v-(?:ch[1-6]-p\d|f[1-6]-[1-9])\.mp3$/.test(rel) || /^games\/audio\/read\/[0-9a-f]{8}\.mp3$/.test(rel) || /^games\/audio\/read\/num\/(?:v?n\d{1,2}|v?h[1-9]|hz)\.mp3$/.test(rel) || /^games\/math-measurement\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-stats\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-adad\/audio\/(?:L\d\d-[sw]|t-[a-z]+-[a-z]+-\d|num-\d{6,12})\.mp3$/.test(rel) || /^games\/hediyeh5-mehr\/audio\/s(?:0\d|1[0-6])-\d\.mp3$/.test(rel) || /^games\/mahalle-hamdeli\/audio\/s(?:0\d|1[01])-(?:\d-\d|l-\d)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/s(?:0\d|1[0-7])-(?:learn|\d{1,2}-\d{1,2}|g\d-(?:b\d{1,2}(?:-2)?|about)|(?:t\d|g\dq\d)(?:-w)?)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/real\/(?:anthem|ey-iran)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/suno\/[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel) || /^games\/oloom5\/(?:audio\/(?:ok|no)|d(?:0[1-9]|1[0-2])\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/riazi5\/(?:audio\/(?:ok|no)|d(?:86|88|90)\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/math-film\/(?:kasr40|jam51|zarb53|taqsim59|makhlut66|morur2|nesbat78|nesbat80|nesbat82|nesbat84|reading38|reading102|reading156|darsad|morur3|taqaron|markazi|zavieh|chandzeli|morur4|ashari|jamashari|tafriq|zarbashari|morur5|lozi|mohit|hajm|ganjayesh|morur6|dadasara|miangin|ehtemal|morur7|yadavari|miliard|markab|tarkib95|p185-forest|morakab|morakab27|morakab28|morakab29|olgo30|olgo32|olgo34|morur135|morur137|ertebat|ehsasat|hamdeli|goruh|jamiyat|ab|sanat|rah|rahn|hokumat|qova|hamsaye1|harkat)\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/farsi-film\/d\d{2}\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/negaresh5\/d01\/a\/(?:intro|summary|a[1-6]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/negaresh5\/d02\/a\/(?:intro|summary|a[1-9]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/negaresh5\/d0[3-5]\/a\/(?:intro|summary|a[1-9]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/audio\/suno\/(?:board-win|board-next|quest-win|game-end|bed-journey|bed-play|bed-kohan|hakimestan-anthem|lobby-bed|daily-stamp|year-end|hamdeli-song|mehr-song|treasure-win|oloom5-d(?:0[1-9]|1[0-2])-song)\.mp3$/.test(rel);
 }
 // پرکردن کش صدا در پس‌زمینه (هر فایل فقط یک بار هم‌زمان دانلود می‌شود)
 const audioFills = new Map();
