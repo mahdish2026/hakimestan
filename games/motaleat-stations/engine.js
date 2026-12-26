@@ -897,109 +897,263 @@
     return '<g transform="translate(70,26)"><circle r="17" fill="#eef8f4" stroke="#9db8ae" stroke-width="2.2"/>' +
       '<path d="M0 -8 L8 0 L0 8 L-8 0 Z" fill="#cfe3d9" stroke="#9db8ae" stroke-width="1.8"/></g>';
   }
+  var BPN = 0;
+  /* نشانهٔ تصویری هر دسته: صحنهٔ کوچک با آسمان، زمین، سایه و جزئیات */
   function bucketPict(t) {
     t = String(t || '');
-    if (/اوّلیه|اولیه|خام|طبیعت|معدن/.test(t))
-      return '<g transform="translate(70,26)"><path d="M-26 14 L-16 -10 L6 -16 L24 -4 L20 14 Z" fill="#c9bda0" stroke="#a89880" stroke-width="2.2"/>' +
-        '<path d="M-8 8 q8 -6 16 0" stroke="#a89880" stroke-width="2" fill="none"/>' +
-        '<circle cx="8" cy="-4" r="4" fill="#e7c07a" stroke="#c08b32" stroke-width="1.6"/></g>';
-    if (/ساخته|کالا|آماده|محصول|فروشگاه/.test(t))
-      return '<g transform="translate(70,26)"><rect x="-24" y="-12" width="48" height="30" rx="4" fill="#f3ece0" stroke="#c9bda0" stroke-width="2.2"/>' +
-        '<path d="M-24 -2 H24" stroke="#c08b32" stroke-width="2.4"/><path d="M0 -12 V18" stroke="#c08b32" stroke-width="2.4"/>' +
-        '<path d="M-8 -16 h16 v6 h-16z" fill="#e7c07a"/><path d="M-2 22 l4 6 6 -8" stroke="#3d8a72" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>';
-    if (/گروه/.test(t))
-      return '<g transform="translate(70,26)"><circle cx="-14" cy="-4" r="8" fill="#3d8a72"/><circle cx="12" cy="-6" r="7" fill="#c08b32"/><circle cx="0" cy="12" r="7" fill="#6a86b8"/>' +
-        '<path d="M-6 0 q6 6 12 0" stroke="#8a9a93" stroke-width="2" fill="none" stroke-dasharray="3 3"/></g>';
-    if (/کنار/.test(t))
-      return '<g transform="translate(70,26)"><circle cx="-24" cy="0" r="7" fill="#b9c6c0"/><circle cx="0" cy="0" r="7" fill="#b9c6c0"/><circle cx="24" cy="0" r="7" fill="#b9c6c0"/>' +
-        '<path d="M-30 16 h60" stroke="#cdd8d3" stroke-width="2" stroke-dasharray="6 6"/></g>';
-    if (/راشدین/.test(t))
-      return '<g transform="translate(70,24)"><path d="M0 -18 V16" stroke="#c08b32" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<path d="M-22 -14 H22" stroke="#c08b32" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<path d="M-22 -14 v7 M22 -14 v7" stroke="#8a9a93" stroke-width="1.6"/>' +
-        '<path d="M-30 2 a8 9 0 0 0 16 0z" fill="#e7c07a" stroke="#c08b32" stroke-width="1.8"/>' +
-        '<path d="M14 2 a8 9 0 0 0 16 0z" fill="#e7c07a" stroke="#c08b32" stroke-width="1.8"/>' +
-        '<path d="M-28 20 h56" stroke="#c9bda0" stroke-width="2.2" stroke-linecap="round"/>' +
-        '<circle cx="0" cy="-18" r="2.6" fill="#3d8a72"/></g>';
-    if (/بنی\s*امیه|بنی‌امیه/.test(t))
-      return '<g transform="translate(70,24)"><path d="M-34 18 h68" stroke="#c9bda0" stroke-width="2.2"/>' +
-        '<rect x="-24" y="-2" width="48" height="20" rx="2" fill="#f3ece0" stroke="#c9bda0" stroke-width="1.8"/>' +
-        '<path d="M-17 6 a17 14 0 0 1 34 0z" fill="#e7c07a" stroke="#c08b32" stroke-width="1.8"/>' +
-        '<path d="M0 -8 v-5" stroke="#c08b32" stroke-width="2"/>' +
-        '<path d="M-14 18 v-6 a5 5 0 0 1 10 0 v6 M4 18 v-6 a5 5 0 0 1 10 0 v6" fill="#c9bda0"/>' +
-        '<rect x="-32" y="-12" width="7" height="30" rx="2" fill="#d8c9a6" stroke="#a89880" stroke-width="1.4"/>' +
-        '<rect x="25" y="-12" width="7" height="30" rx="2" fill="#d8c9a6" stroke="#a89880" stroke-width="1.4"/>' +
-        '<path d="M-32 -12 l3.5 -6 3.5 6 M25 -12 l3.5 -6 3.5 6" fill="#c08b32"/></g>';
-    if (/آذربایجان/.test(t))
-      return '<g transform="translate(70,24)"><path d="M-40 18 L-18 -10 L-6 4 L2 -4 L14 10 L22 2 L40 18 Z" fill="#cfe3d9" stroke="#8a9a93" stroke-width="1.7"/>' +
-        '<path d="M-18 -10 l-6 9 h12z" fill="#fffdf8"/>' +
-        '<path d="M-6 2 l-4 5 h8z" fill="#eef5f1"/>' +
-        '<path d="M-40 18 h80" stroke="#c9bda0" stroke-width="2.2"/>' +
-        '<path d="M30 18 q-7 -7 -2 -15 q3 5 6 5 q-2 -8 4 -10 q4 9 -1 15 q-3 5 -7 5z" fill="#e8913f" stroke="#c06a2a" stroke-width="1.2"/>' +
-        '<path d="M31 15 q-3 -4 0 -8 q3 3 3 5 q-1 3 -3 3z" fill="#f2c96b"/>' +
-        '<path d="M23 18 h15" stroke="#c06a2a" stroke-width="2.2" stroke-linecap="round"/></g>';
-    if (/ارمنستان/.test(t))
-      return '<g transform="translate(70,24)"><path d="M-40 18 L-22 -2 L-8 18 Z" fill="#e2e9e4" stroke="#a8b5ae" stroke-width="1.6"/>' +
-        '<path d="M10 18 L26 -4 L40 18 Z" fill="#e2e9e4" stroke="#a8b5ae" stroke-width="1.6"/>' +
-        '<path d="M-40 18 h80" stroke="#c9bda0" stroke-width="2.2"/>' +
-        '<rect x="-12" y="0" width="24" height="18" fill="#f6f0e4" stroke="#b9a888" stroke-width="1.8"/>' +
-        '<path d="M-14 0 L0 -16 L14 0 Z" fill="#b9c6c0" stroke="#8a9a93" stroke-width="1.8"/>' +
-        '<path d="M0 -16 v-5" stroke="#8a9a93" stroke-width="2.2" stroke-linecap="round"/>' +
-        '<path d="M-4 18 v-8 a4 4 0 0 1 8 0 v8" fill="#c9bda0"/>' +
-        '<circle cx="0" cy="-8" r="2.4" fill="#8fa79d"/></g>';
-    if (/مکّه|مکه/.test(t))
-      return '<g transform="translate(70,24)"><path d="M-40 18 h80" stroke="#c9bda0" stroke-width="2.2"/>' +
-        '<rect x="-19" y="-14" width="38" height="32" rx="2.5" fill="#4a4944" stroke="#3a3935" stroke-width="1.6"/>' +
-        '<path d="M-19 -6 h38" stroke="#d9a648" stroke-width="6"/>' +
-        '<path d="M-19 -6 h38" stroke="#e7c07a" stroke-width="1.8"/>' +
-        '<path d="M-19 -14 h38" stroke="#e7c07a" stroke-width="2.2"/>' +
-        '<path d="M-8 18 v-9 a8 6 0 0 1 16 0 v9" fill="#5c5a52"/>' +
-        '<path d="M-27 5 v13 M27 5 v13" stroke="#c9bda0" stroke-width="2.2"/>' +
-        '<path d="M-29 5 a2.5 2.5 0 0 1 5 0 M25 5 a2.5 2.5 0 0 1 5 0" fill="#e7c07a"/></g>';
-    if (/مدینه/.test(t))
-      return '<g transform="translate(70,24)"><path d="M-40 18 h80" stroke="#c9bda0" stroke-width="2.2"/>' +
-        '<rect x="-26" y="-2" width="52" height="20" rx="2" fill="#f3ece0" stroke="#c9bda0" stroke-width="1.8"/>' +
-        '<path d="M-18 -2 a18 14 0 0 1 36 0z" fill="#3d8a72" stroke="#2f6f5c" stroke-width="1.8"/>' +
-        '<path d="M0 -16 v-6" stroke="#c08b32" stroke-width="2"/><circle cx="0" cy="-24" r="2.2" fill="#e7c07a"/>' +
-        '<rect x="-30" y="-6" width="4" height="24" fill="#eef8f4" stroke="#c9bda0" stroke-width="1.4"/>' +
-        '<rect x="26" y="-6" width="4" height="24" fill="#eef8f4" stroke="#c9bda0" stroke-width="1.4"/>' +
-        '<path d="M-6 18 v-9 a6 6 0 0 1 12 0 v9" fill="#c9bda0"/>' +
-        '<path d="M-34 18 v-10 M-38 -2 h8" stroke="#c9bda0" stroke-width="1.8" stroke-linecap="round"/>' +
-        '<circle cx="-34" cy="-5" r="2.6" fill="#e7c07a" stroke="#c08b32" stroke-width="1.2"/></g>';
-    if (/پیش از هجرت/.test(t))
-      return '<g transform="translate(70,24)"><path d="M-40 18 h80" stroke="#c9bda0" stroke-width="2.2"/>' +
-        '<path d="M-40 18 L-16 -12 L2 10 L16 -2 L40 18 Z" fill="#b7c4be" stroke="#8a9a93" stroke-width="1.8"/>' +
-        '<path d="M28 -18 a12 12 0 1 0 0 19 a9.4 9.4 0 1 1 0 -19z" fill="#e7c07a"/>' +
-        '<circle cx="-26" cy="-17" r="1.8" fill="#c08b32"/><circle cx="6" cy="-21" r="1.6" fill="#c08b32"/>' +
-        '<path d="M-30 8 l6 -6 l6 6" stroke="#8a9a93" stroke-width="1.6" fill="none"/></g>';
-    if (/پس از هجرت/.test(t))
-      return '<g transform="translate(70,24)"><path d="M-40 18 h80" stroke="#c9bda0" stroke-width="2.2"/>' +
-        '<rect x="-24" y="0" width="48" height="18" rx="2" fill="#f3ece0" stroke="#c9bda0" stroke-width="1.8"/>' +
-        '<path d="M-17 0 a17 13 0 0 1 34 0z" fill="#e7c07a" stroke="#c08b32" stroke-width="1.8"/>' +
-        '<path d="M-6 18 v-8 a6 6 0 0 1 12 0 v8" fill="#c9bda0"/>' +
-        '<path d="M-28 4 v14 M28 4 v14" stroke="#c08b32" stroke-width="2.2"/>' +
-        '<circle cx="-34" cy="-14" r="6" fill="#f2c96b"/>' +
-        '<path d="M-34 -24 v-4 M-44 -14 h-4 M-41 -21 l-3 -3 M-27 -21 l3 -3" stroke="#e0a93e" stroke-width="2" stroke-linecap="round"/></g>';
-    if (/نجف/.test(t))
-      return '<g transform="translate(70,24)"><path d="M-40 18 h80" stroke="#c9bda0" stroke-width="2.2"/>' +
-        '<rect x="-24" y="-2" width="48" height="20" rx="2" fill="#fdf7e8" stroke="#c9bda0" stroke-width="1.8"/>' +
-        '<path d="M-17 -2 a17 15 0 0 1 34 0z" fill="#e7c07a" stroke="#c08b32" stroke-width="1.8"/>' +
-        '<path d="M0 -17 v-7" stroke="#c08b32" stroke-width="2.4"/><circle cx="0" cy="-26" r="2.4" fill="#e7c07a" stroke="#c08b32" stroke-width="1.2"/>' +
-        '<rect x="-32" y="-10" width="5" height="28" rx="1" fill="#3d8a72" stroke="#2f6f5c" stroke-width="1.4"/>' +
-        '<rect x="27" y="-10" width="5" height="28" rx="1" fill="#3d8a72" stroke="#2f6f5c" stroke-width="1.4"/>' +
-        '<path d="M-32 -10 l2.5 -5 2.5 5 M27 -10 l2.5 -5 2.5 5" fill="#e7c07a"/>' +
-        '<path d="M-5 18 v-8 a5 5 0 0 1 10 0 v8" fill="#c9bda0"/></g>';
-    if (/کربلا/.test(t))
-      return '<g transform="translate(70,24)"><path d="M-40 18 h80" stroke="#c9bda0" stroke-width="2.2"/>' +
-        '<rect x="-17" y="-2" width="34" height="18" rx="2" fill="#fdf7e8" stroke="#c9bda0" stroke-width="1.8"/>' +
-        '<path d="M-15 -2 a15 14 0 0 1 30 0z" fill="#e7c07a" stroke="#c08b32" stroke-width="1.8"/>' +
-        '<path d="M0 -16 v-9" stroke="#8a9a93" stroke-width="2.2"/>' +
-        '<path d="M0 -25 q10 -3 13 1 q-9 2 -13 5z" fill="#b8443c" stroke="#9a342e" stroke-width="1.2"/>' +
-        '<rect x="-26" y="4" width="4.5" height="14" rx="1" fill="#3d8a72" stroke="#2f6f5c" stroke-width="1.2"/>' +
-        '<rect x="21.5" y="4" width="4.5" height="14" rx="1" fill="#3d8a72" stroke="#2f6f5c" stroke-width="1.2"/>' +
-        '<path d="M-26 4 l2.25 -4 2.25 4 M21.5 4 l2.25 -4 2.25 4" fill="#e7c07a"/>' +
-        '<path d="M-30 21 q7 -4 14 0 q7 4 14 0 q7 -4 14 0" stroke="#6a86b8" stroke-width="2" fill="none"/>' +
-        '<path d="M-30 26 q7 -4 14 0 q7 4 14 0 q7 -4 14 0" stroke="#a9bedd" stroke-width="1.6" fill="none"/></g>';
+    var id = 'bk' + (++BPN);
+    function u(k) { return 'url(#' + id + k + ')'; }
+    var DEF = '<defs>' +
+      '<linearGradient id="' + id + 's" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="SKY1"/><stop offset="1" stop-color="SKY2"/></linearGradient>' +
+      '<linearGradient id="' + id + 'n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="GND1"/><stop offset="1" stop-color="GND2"/></linearGradient>' +
+      '<linearGradient id="' + id + 'o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="GOLD1"/><stop offset=".55" stop-color="GOLD2"/><stop offset="1" stop-color="GOLD3"/></linearGradient>' +
+      '<linearGradient id="' + id + 't" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc0a2"/><stop offset="1" stop-color="#2b7a61"/></linearGradient>' +
+      '<linearGradient id="' + id + 'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeaf6"/><stop offset="1" stop-color="#8ec9e4"/></linearGradient>' +
+      '<radialGradient id="' + id + 'h"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="' + id + 'l"><stop offset="0" stop-color="#fff3cf" stop-opacity=".95"/><stop offset="1" stop-color="#ffe7ad" stop-opacity="0"/></radialGradient>' +
+      '</defs>';
+    function paint(d) {
+      return DEF.replace('SKY1', d[0]).replace('SKY2', d[1]).replace('GND1', d[2]).replace('GND2', d[3])
+        .replace('GOLD1', d[4] || '#fdf1cf').replace('GOLD2', d[5] || '#e9c47c').replace('GOLD3', d[6] || '#c79a4c');
+    }
+    function frame(d, inner, o) {
+      o = o || {};
+      var sky = '<rect width="140" height="52" rx="9" fill="' + u('s') + '"/>';
+      var glow = o.glow === false ? '' : '<circle cx="' + (o.gx == null ? 108 : o.gx) + '" cy="' + (o.gy == null ? 12 : o.gy) + '" r="26" fill="' + u('l') + '"/>';
+      var ground = '<path d="M0 35 q35 -6 70 0 q35 6 70 -2 V52 H0Z" fill="' + u('n') + '"/>' +
+        '<path d="M0 35 q35 -6 70 0 q35 6 70 -2" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/>';
+      return paint(d) + sky + glow + ground + inner;
+    }
+    function shadow(cx, rx) {
+      return '<ellipse cx="' + cx + '" cy="42.5" rx="' + rx + '" ry="3.4" fill="#7d6a4a" opacity=".16"/>';
+    }
+    /* ردیف طاق‌های کوچک رواق مسجد در افق */
+    function arcade(y, x0, x1, step, col) {
+      var out = '', x;
+      for (x = x0; x <= x1; x += step) out += '<path d="M' + (x - 3.6) + ' ' + y + ' v-3 a3.6 3.6 0 0 1 7.2 0 v3z" fill="' + col + '"/>';
+      return out;
+    }
+    /* گنبد ترک‌دار */
+    function dome(cx, base, r, h, fill, rib, finial) {
+      var out = '<path d="M' + (cx - r) + ' ' + base + ' a' + r + ' ' + h + ' 0 0 1 ' + (2 * r) + ' 0z" fill="' + fill + '"/>';
+      for (var i = -2; i <= 2; i++) out += '<path d="M' + cx + ' ' + (base - h) + ' q' + (i * r / 3) + ' ' + (h * .45) + ' ' + (i * r / 2.2) + ' ' + h + '" stroke="' + rib + '" stroke-width="1.1" fill="none" opacity=".55"/>';
+      out += '<path d="M' + (cx - r) + ' ' + base + ' a' + r + ' ' + h + ' 0 0 1 ' + (2 * r) + ' 0" fill="none" stroke="#b8a075" stroke-width="1.1"/>';
+      if (finial) out += '<path d="M' + cx + ' ' + (base - h) + ' v-4.4" stroke="#c79a4c" stroke-width="1.6" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + (base - h - 5.6) + '" r="1.9" fill="url(#' + id + 'o)" stroke="#b08b45" stroke-width=".9"/>';
+      return out;
+    }
+    /* گلدسته */
+    function tower(x, top, base, w, body, cap) {
+      return '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="' + (base - top) + '" rx="1.4" fill="' + body + '" stroke="#a89272" stroke-width=".9"/>' +
+        '<rect x="' + (x - 1.6) + '" y="' + (top + (base - top) * .5) + '" width="' + (w + 3.2) + '" height="2.2" rx="1.1" fill="' + cap + '" stroke="#a89272" stroke-width=".6"/>' +
+        '<path d="M' + (x - 1.8) + ' ' + top + ' q' + ((w + 3.6) / 2) + ' -6.4 ' + (w + 3.6) + ' 0z" fill="' + cap + '" stroke="#a89272" stroke-width=".8"/>' +
+        '<circle cx="' + (x + w / 2) + '" cy="' + (top - 6.4) + '" r="1.5" fill="#f7dfa4" stroke="#b08b45" stroke-width=".7"/>';
+    }
+    function star(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff7dc" opacity=".9"/>'; }
+    function bird(x, y) { return '<path d="M' + (x - 3) + ' ' + y + ' q3 -2.6 6 0" fill="none" stroke="#7b8b93" stroke-width="1.1" stroke-linecap="round"/>'; }
+
+    /* ── مکّه: کعبه در مسجدالحرام ── */
+    if (/مکّه|مکه/.test(t)) {
+      return frame(['#d9eef8', '#fdf6e5', '#f4ecd9', '#e6d9bd'], 
+        arcade(35, 14, 126, 8, '#e3d8c0') +
+        tower(20, 13, 38, 4, '#f8f2e4', 'url(#' + id + 'o)') + tower(116, 13, 38, 4, '#f8f2e4', 'url(#' + id + 'o)') +
+        shadow(70, 31) +
+        '<rect x="41" y="35" width="58" height="6.4" rx="1.8" fill="#f7f0e0" stroke="#cfbf9f" stroke-width="1"/>' +
+        '<rect x="41" y="35" width="58" height="1.6" rx=".8" fill="#fffaf0"/>' +
+        '<rect x="50" y="11" width="40" height="24" rx="1.4" fill="#4d4b43" stroke="#33322c" stroke-width="1.1"/>' +
+        '<rect x="50" y="11" width="40" height="5" rx="1.4" fill="#5a5850"/>' +
+        '<rect x="50" y="15.4" width="40" height="4.2" fill="url(#' + id + 'o)"/>' +
+        '<path d="M50 15.4h40M50 19.6h40" stroke="#a9813d" stroke-width=".8"/>' +
+        '<circle cx="59" cy="17.5" r=".9" fill="#fff6dd"/><circle cx="70" cy="17.5" r=".9" fill="#fff6dd"/><circle cx="81" cy="17.5" r=".9" fill="#fff6dd"/>' +
+        '<path d="M66 35 v-7.6 a4 4 0 0 1 8 0 V35z" fill="url(#' + id + 'o)" stroke="#a9813d" stroke-width=".9"/>' +
+        '<path d="M70 28.4 v6.4" stroke="#a9813d" stroke-width=".6"/>' +
+        bird(96, 12) + bird(88, 16));
+    }
+    /* ── مدینه: مسجدالنّبی ── */
+    if (/مدینه/.test(t)) {
+      return frame(['#d7eef2', '#fdf7e6', '#f3ecd9', '#e4d8bd'],
+        tower(36, 14, 36, 4.4, '#f8f3e7', 'url(#' + id + 't)') + tower(100, 14, 36, 4.4, '#f8f3e7', 'url(#' + id + 't)') +
+        '<path d="M124 43 v-9.6" stroke="#a98b5f" stroke-width="1.9" stroke-linecap="round"/>' +
+        '<path d="M124 33.4 q-7 -1 -9.4 -4.4 q7 .4 9.4 2.8z" fill="#4f9c76"/>' +
+        '<path d="M124 33.4 q7 -1 9.4 -4.4 q-7 .4 -9.4 2.8z" fill="#3f8a67"/>' +
+        '<path d="M124 33.4 q-4.6 -4.2 -3.6 -8.6 q4 3.4 5 7.6z" fill="#57a880"/>' +
+        '<path d="M124 33.4 q4.6 -4.2 3.6 -8.6 q-4 3.4 -5 7.6z" fill="#468f6d"/>' +
+
+        shadow(70, 28) +
+        '<rect x="41" y="24" width="58" height="14" rx="1.6" fill="#fbf6e8" stroke="#cebd9d" stroke-width="1"/>' +
+        dome(70, 24, 21, 12, u('t'), '#1f6b53', true) +
+        '<rect x="41" y="31" width="58" height="2" fill="url(#' + id + 'o)" opacity=".9"/>' +
+        '<path d="M64 38 v-5 a6 6 0 0 1 12 0 v5z" fill="url(#' + id + 'o)" stroke="#a9813d" stroke-width=".9"/>' +
+        '<path d="M49 38 v-4 a3.4 3.4 0 0 1 6.8 0 v4z" fill="#d8c8ab"/><path d="M84 38 v-4 a3.4 3.4 0 0 1 6.8 0 v4z" fill="#d8c8ab"/>' +
+        bird(90, 11));
+    }
+    /* ── پیش از هجرت: شب مکّه ── */
+    if (/پیش از هجرت/.test(t)) {
+      return frame(['#222b44', '#5c6b88', '#39415a', '#252b3d'],
+        star(18, 11, .9) + star(38, 7, .7) + star(56, 15, .8) + star(78, 8, .7) + star(92, 19, .6) + star(126, 16, .8) +
+        '<circle cx="104" cy="15" r="11" fill="#f7dd9f" opacity=".18"/>' +
+        '<circle cx="104" cy="15" r="7.6" fill="#f7dd9f"/><circle cx="107.8" cy="12.6" r="7.2" fill="#243049"/>' +
+        '<path d="M-6 40 L24 17 L50 40z" fill="#414b60" stroke="#8b98ad" stroke-width="1"/>' +
+        '<path d="M24 17 l-6.6 8 h13.2z" fill="#c2cddb" opacity=".85"/>' +
+        '<path d="M34 40 L68 21 L102 40z" fill="#374054" stroke="#8b98ad" stroke-width="1"/>' +
+        '<path d="M68 21 l-6 7.6 h12z" fill="#c2cddb" opacity=".7"/>' +
+        '<circle cx="70" cy="36" r="20" fill="' + u('l') + '" opacity=".5"/>' +
+        '<ellipse cx="70" cy="41.4" rx="17" ry="2.6" fill="#12161d" opacity=".55"/>' +
+        '<rect x="59" y="30" width="22" height="11" rx="1.4" fill="#1d2330" stroke="#0f131a" stroke-width=".9"/>' +
+        '<rect x="59" y="33" width="22" height="3" fill="#d9ae61"/>' +
+        '<rect x="59" y="30" width="22" height="1.4" fill="#e9c98b"/>' +
+        '<path d="M65 41 v-3.4 a2.8 2.8 0 0 1 5.6 0 V41z" fill="#c69a4e"/>' +
+        '<g><path d="M104 0 v13" stroke="#8f8064" stroke-width=".9"/>' +
+        '<circle cx="104" cy="20" r="8" fill="' + u('l') + '"/>' +
+        '<path d="M101.4 14.6 h5.2 l.6 2.4 h-6.4z" fill="#c79a4c" stroke="#a9813d" stroke-width=".7"/>' +
+        '<path d="M100.8 17.4 h6.4 l1.4 4.4 q0 4.4 -4.6 4.4 q-4.6 0 -4.6 -4.4z" fill="#f7d493" stroke="#c79a4c" stroke-width=".9"/>' +
+        '<path d="M104 17.8 v8.2 M100.4 21 h7.2" stroke="#c79a4c" stroke-width=".7"/>' +
+        '<path d="M102 26.6 h4 l-.8 2 h-2.4z" fill="#c79a4c"/></g>' +
+        '<path d="M120 40 L134 30 L140 40z" fill="#2e3648"/>' +
+        '<path d="M22 40 L36 32 L44 40z" fill="#2b3346"/>');
+    }
+    /* ── پس از هجرت: مسجد و آفتاب ── */
+    if (/پس از هجرت/.test(t)) {
+      return frame(['#ffe6bd', '#fff9ec', '#f6edd6', '#e8d9ba'],
+        '<circle cx="30" cy="16" r="17" fill="' + u('l') + '"/>' +
+        '<circle cx="30" cy="16" r="7.6" fill="#f7c46a" stroke="#e2a544" stroke-width="1"/>' +
+        '<g stroke="#e8b25c" stroke-width="1.3" stroke-linecap="round">' +
+        '<path d="M30 4.4v-3"/><path d="M30 27.6v3"/><path d="M18.4 16h-3"/><path d="M41.6 16h3"/>' +
+        '<path d="M21.6 7.6l-2.1-2.1"/><path d="M38.4 24.4l2.1 2.1"/><path d="M38.4 7.6l2.1-2.1"/><path d="M21.6 24.4l-2.1 2.1"/></g>' +
+        bird(50, 10) + bird(58, 14) +
+        tower(58, 20, 38, 4, '#fbf5e6', 'url(#' + id + 'o)') + tower(110, 20, 38, 4, '#fbf5e6', 'url(#' + id + 'o)') +
+        shadow(85, 27) +
+        '<rect x="62" y="28" width="46" height="11" rx="1.4" fill="#fdf8ea" stroke="#cdbb9a" stroke-width="1"/>' +
+        dome(85, 28, 18, 11, u('o'), '#b08b45', true) +
+        '<path d="M80 39 v-5 a5 5 0 0 1 10 0 v5z" fill="url(#' + id + 't)" stroke="#2b7a61" stroke-width=".9"/>' +
+        '<path d="M67 39 v-4 a3 3 0 0 1 6 0 v4z" fill="#d8c8ab"/><path d="M97 39 v-4 a3 3 0 0 1 6 0 v4z" fill="#d8c8ab"/>');
+    }
+    /* ── خلفای راشدین: ترازوی عدالت بر قرآن ── */
+    if (/راشدین/.test(t)) {
+      return frame(['#fbeecf', '#fffdf6', '#f2e6c9', '#e4d4b2'],
+        '<circle cx="70" cy="22" r="27" fill="' + u('l') + '"/>' +
+        '<ellipse cx="70" cy="44" rx="30" ry="3" fill="#7d6a4a" opacity=".13"/>' +
+        '<path d="M70 36 V13" stroke="#b9945a" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M45 15.6 H95" stroke="#c79a4c" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="70" cy="11" r="2.6" fill="url(#' + id + 'o)" stroke="#b08b45" stroke-width=".8"/>' +
+        '<path d="M46.4 16 v7.4 M93.6 16 v7.4" stroke="#b9945a" stroke-width=".9"/>' +
+        '<path d="M46.4 22 L40 22 M46.4 22 L52.8 22" stroke="#c79a4c" stroke-width=".8"/>' +
+        '<path d="M93.6 22 L87.2 22 M93.6 22 L100 22" stroke="#c79a4c" stroke-width=".8"/>' +
+        '<path d="M36.4 22 a10 9 0 0 0 20 0z" fill="url(#' + id + 'o)" stroke="#b08b45" stroke-width="1"/>' +
+        '<path d="M83.6 22 a10 9 0 0 0 20 0z" fill="url(#' + id + 'o)" stroke="#b08b45" stroke-width="1"/>' +
+        '<path d="M70 26 l3.4 3.4 h-6.8z" fill="#c79a4c"/>' +
+        '<path d="M70 34.2 L44 31.4 v7.2 L70 42z" fill="#fffdf6" stroke="#c3ae88" stroke-width="1.2"/>' +
+        '<path d="M70 34.2 L96 31.4 v7.2 L70 42z" fill="#fffdf6" stroke="#c3ae88" stroke-width="1.2"/>' +
+        '<path d="M44 31.4 q13 -1.4 26 2.8 q13 -4.2 26 -2.8" fill="none" stroke="#c3ae88" stroke-width="1.2"/>' +
+        '<path d="M70 34.2 V42" stroke="#b8a480" stroke-width="1.1"/>' +
+        '<path d="M48 35.6 h16 M48 37.6 h16 M48 39.4 h11 M76 35.6 h16 M76 37.6 h16 M82 39.4 h10" stroke="#e4d3b2" stroke-width=".95"/>' +
+        '<path d="M41.4 39.4 q28.6 4.6 57.2 0" fill="none" stroke="#d6c4a2" stroke-width="1"/>');
+    }
+    /* ── بنی‌امیه: دربار ── */
+    if (/بنی\s*امیه|بنی‌امیه/.test(t)) {
+      return frame(['#f8dcc4', '#fff7e8', '#f1e3cb', '#e1d0b0'],
+        '<circle cx="112" cy="13" r="22" fill="' + u('l') + '"/>' +
+        '<ellipse cx="70" cy="43" rx="36" ry="3.2" fill="#7d6a4a" opacity=".13"/>' +
+        '<rect x="27" y="16" width="9.4" height="23" rx="1.2" fill="#efe2c6" stroke="#bfa87f" stroke-width="1"/>' +
+        '<rect x="103.6" y="16" width="9.4" height="23" rx="1.2" fill="#efe2c6" stroke="#bfa87f" stroke-width="1"/>' +
+        '<rect x="27" y="12.2" width="9.4" height="3.8" fill="#ddcaa4" stroke="#bfa87f" stroke-width=".8"/>' +
+        '<rect x="103.6" y="12.2" width="9.4" height="3.8" fill="#ddcaa4" stroke="#bfa87f" stroke-width=".8"/>' +
+        '<circle cx="31.7" cy="10.2" r="1.7" fill="url(#' + id + 'o)" stroke="#b08b45" stroke-width=".7"/>' +
+        '<circle cx="108.3" cy="10.2" r="1.7" fill="url(#' + id + 'o)" stroke="#b08b45" stroke-width=".7"/>' +
+        '<path d="M29.6 30 v-3 a2.4 2.4 0 0 1 4.8 0 v3z" fill="#e8c48a" stroke="#c79a4c" stroke-width=".6"/>' +
+        '<path d="M105.6 30 v-3 a2.4 2.4 0 0 1 4.8 0 v3z" fill="#e8c48a" stroke="#c79a4c" stroke-width=".6"/>' +
+        '<rect x="27.6" y="24" width="8.4" height="1.6" fill="url(#' + id + 'o)"/>' +
+        '<rect x="103.6" y="24" width="9.4" height="1.6" fill="url(#' + id + 'o)"/>' +
+        '<rect x="60" y="18" width="20" height="9" rx="1" fill="#f3e8d2" stroke="#bfa87f" stroke-width=".9"/>' +
+        '<rect x="60" y="22.2" width="20" height="1.8" fill="url(#' + id + 'o)"/>' +
+        dome(70, 18, 18, 11, u('o'), '#b08b45', true) +
+        '<rect x="42" y="26" width="56" height="14" rx="1.2" fill="#fbf5e6" stroke="#c6b28b" stroke-width="1"/>' +
+        '<g fill="#e8b96a" stroke="#c79a4c" stroke-width=".7">' +
+        '<path d="M48 39 v-6 a3.4 3.4 0 0 1 6.8 0 v6z"/><path d="M66.6 39 v-6 a3.4 3.4 0 0 1 6.8 0 v6z"/><path d="M85.2 39 v-6 a3.4 3.4 0 0 1 6.8 0 v6z"/></g>' +
+        '<rect x="38" y="40" width="64" height="3" rx="1" fill="#f3e7d0" stroke="#c6b28b" stroke-width=".9"/>' +
+        bird(90, 9));
+    }
+    /* ── نجف: حرم امام علی (ع) ── */
+    if (/نجف/.test(t)) {
+      return frame(['#cfe8ea', '#fdf6e6', '#f2ead6', '#e0d3b6'],
+        '<circle cx="70" cy="18" r="30" fill="' + u('l') + '"/>' +
+        tower(34, 16, 38, 4.6, '#f8f3e6', 'url(#' + id + 't)') + tower(101, 16, 38, 4.6, '#f8f3e6', 'url(#' + id + 't)') +
+        shadow(70, 30) +
+        '<rect x="44" y="26" width="52" height="13" rx="1.6" fill="#fdf8ea" stroke="#c8b591" stroke-width="1"/>' +
+        dome(70, 26, 20, 13, u('o'), '#b08b45', true) +
+        '<rect x="44" y="32.6" width="52" height="1.8" fill="url(#' + id + 'o)"/>' +
+        '<path d="M62 39 v-6 a8 8 0 0 1 16 0 v6z" fill="url(#' + id + 'o)" stroke="#a9813d" stroke-width="1"/>' +
+        '<path d="M70 32 v7" stroke="#a9813d" stroke-width=".8"/>' +
+        '<circle cx="70" cy="35.6" r="4.6" fill="#fff6da" opacity=".5"/>' +
+        '<path d="M50 39 v-4 a3 3 0 0 1 6 0 v4z" fill="#d8c8ab"/><path d="M84 39 v-4 a3 3 0 0 1 6 0 v4z" fill="#d8c8ab"/>');
+    }
+    /* ── کربلا: حرم و فرات ── */
+    if (/کربلا/.test(t)) {
+      return frame(['#ffd9b6', '#fff2e0', '#f3e6c9', '#e2d0ac'],
+        '<circle cx="118" cy="14" r="24" fill="' + u('l') + '"/>' +
+        tower(38, 18, 37, 4.2, '#f7f1e4', 'url(#' + id + 't)') + tower(98, 18, 37, 4.2, '#f7f1e4', 'url(#' + id + 't)') +
+        shadow(70, 26) +
+        '<rect x="48" y="26" width="44" height="12" rx="1.4" fill="#fdf8ea" stroke="#c8b591" stroke-width="1"/>' +
+        dome(70, 26, 17, 11, u('o'), '#b08b45', false) +
+        '<path d="M70 15 v-5" stroke="#9c8a6b" stroke-width="1.4"/>' +
+        '<path d="M70 10 q7 -2 9 1 q-6 1 -9 3z" fill="#c0443c" stroke="#9c332d" stroke-width=".9"/>' +
+        '<path d="M64 38 v-5 a6 6 0 0 1 12 0 v5z" fill="url(#' + id + 'o)" stroke="#a9813d" stroke-width=".9"/>' +
+        '<path d="M0 44 q8 -3 17 0 q9 3 18 0 q9 -3 18 0 q9 3 18 0 q9 -3 18 0 q9 3 18 0 q9 -3 17 0 V52 H0Z" fill="' + u('w') + '" opacity=".95"/>' +
+        '<path d="M0 44 q8 -3 17 0 q9 3 18 0 q9 -3 18 0 q9 3 18 0 q9 -3 18 0 q9 3 18 0 q9 -3 17 0" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.1"/>' +
+        '<path d="M52 47.4 h10 M78 48.6 h8 M96 47 h9" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>' +
+        bird(86, 9 + 0) + bird(94, 12));
+    }
+    /* ── آذربایجان: سهند و آتش ── */
+    if (/آذربایجان/.test(t)) {
+      return frame(['#dceef3', '#fbf8ec', '#eee6d2', '#ddd0b4'],
+        '<path d="M-8 38 L28 12 L56 38z" fill="#b9cbc6" stroke="#8fa7a0" stroke-width="1"/>' +
+        '<path d="M28 12 l-6.6 8.6 h13.2z" fill="#f4f8f6" stroke="#8fa7a0" stroke-width=".8"/>' +
+        '<path d="M28 12 l3 22" stroke="#a3b7b1" stroke-width="1" opacity=".55"/>' +
+        '<path d="M34 38 L74 22 L104 38z" fill="#cfe0d5" stroke="#8fa7a0" stroke-width="1"/>' +
+        '<path d="M74 22 l-5.2 6.6 h10.4z" fill="#f2f7f2" stroke="#8fa7a0" stroke-width=".7"/>' +
+        '<path d="M96 38 L120 26 L140 38z" fill="#dbe8de" stroke="#9cb0a6" stroke-width="1"/>' +
+        '<ellipse cx="112" cy="42" rx="15" ry="3" fill="#7d6a4a" opacity=".14"/>' +
+        '<path d="M105 40 h14 l-2 3 h-10z" fill="#c9bda0" stroke="#a8987e" stroke-width=".9"/>' +
+        '<path d="M112 39 q-7 -7 -3 -14 q3 4 5 4 q-2 -7 3 -9 q4 8 0 14 q-2 4 -5 5z" fill="#e8913f" stroke="#c06a2a" stroke-width="1"/>' +
+        '<path d="M112 36 q-3 -4 0 -8 q3 3 3 5 q0 3 -3 3z" fill="#fbdc8f"/>' +
+        '<path d="M120 39 v-4 M124 38 v-3" stroke="#8fa7a0" stroke-width=".9"/>');
+    }
+    /* ── ارمنستان: کلیسای سنگی و دریاچه ── */
+    if (/ارمنستان/.test(t)) {
+      return frame(['#e9f2f1', '#fcfaf0', '#eee8d8', '#ded4bd'],
+        '<path d="M-6 38 L22 16 L50 38z" fill="#dfe8e5" stroke="#a7b6b0" stroke-width="1"/>' +
+        '<path d="M22 16 l6.4 22" stroke="#f7faf9" stroke-width="1.2" opacity=".8"/>' +
+        '<path d="M92 38 L118 18 L140 38z" fill="#dfe8e5" stroke="#a7b6b0" stroke-width="1"/>' +
+        '<path d="M118 18 l-5.4 20" stroke="#f7faf9" stroke-width="1.2" opacity=".8"/>' +
+        '<path d="M0 45 q35 -3 70 0 q35 3 70 -1 V52 H0Z" fill="' + u('w') + '" opacity=".8"/>' +
+        '<path d="M12 47.5 h16 M40 48.5 h12 M96 47 h14" stroke="#ffffff" stroke-opacity=".6" stroke-width="1" stroke-linecap="round"/>' +
+        shadow(70, 20) +
+        '<rect x="56" y="24" width="28" height="14" rx="1.4" fill="#f5efe1" stroke="#b7a686" stroke-width="1"/>' +
+        '<path d="M56 24 v-3.6 h28 v3.6" fill="#e2dbcb" stroke="#b7a686" stroke-width="1"/>' +
+        '<path d="M53 20.4 L70 8 L87 20.4z" fill="#c3cfcb" stroke="#8fa09a" stroke-width="1.1"/>' +
+        '<path d="M70 8 v-3.4" stroke="#8fa09a" stroke-width="1.4"/><circle cx="70" cy="3.6" r="1.4" fill="#c79a4c"/>' +
+        '<path d="M66 38 v-6 a4 4 0 0 1 8 0 v6z" fill="#8a7b62" stroke="#6f6350" stroke-width=".9"/>' +
+        '<path d="M61 29 v-3.4 a2.6 2.6 0 0 1 5.2 0 v3.4z" fill="#cfc4ae"/><path d="M74 29 v-3.4 a2.6 2.6 0 0 1 5.2 0 v3.4z" fill="#cfc4ae"/>');
+    }
+    /* ── گروه است / فقط کنار هم ── */
+    if (/گروه/.test(t)) {
+      return frame(['#eaf5f1', '#fdfaf0', '#eee7d6', '#ddd1b6'],
+        '<circle cx="52" cy="26" r="6.4" fill="url(#' + id + 't)" stroke="#2b7a61" stroke-width="1"/>' +
+        '<circle cx="72" cy="22" r="6.4" fill="url(#' + id + 'o)" stroke="#b08b45" stroke-width="1"/>' +
+        '<circle cx="88" cy="29" r="6.4" fill="#f3dfc4" stroke="#c3a97e" stroke-width="1"/>' +
+        '<path d="M58 28 q8 6 10 1 M77 26 q6 5 7 -1" stroke="#8fa79d" stroke-width="1.4" fill="none" stroke-dasharray="3 2.4"/>' +
+        '<path d="M46 20 q6 -6 12 0" stroke="#8fa79d" stroke-width="1.4" fill="none" stroke-dasharray="3 2.4"/>' +
+        '<ellipse cx="70" cy="40" rx="26" ry="3.2" fill="#7d6a4a" opacity=".12"/>' +
+        '<path d="M40 40 h60" stroke="#cdbf9f" stroke-width="1.2" stroke-dasharray="5 4"/>');
+    }
+    if (/کنار/.test(t)) {
+      return frame(['#f1f5f3', '#fdfbf3', '#eee7d6', '#ddd1b6'],
+        '<circle cx="42" cy="27" r="6" fill="#dfe6e2" stroke="#b5c1bc" stroke-width="1"/>' +
+        '<circle cx="62" cy="27" r="6" fill="#dfe6e2" stroke="#b5c1bc" stroke-width="1"/>' +
+        '<circle cx="82" cy="27" r="6" fill="#dfe6e2" stroke="#b5c1bc" stroke-width="1"/>' +
+        '<circle cx="102" cy="27" r="6" fill="#dfe6e2" stroke="#b5c1bc" stroke-width="1"/>' +
+        '<ellipse cx="72" cy="40" rx="34" ry="3.2" fill="#7d6a4a" opacity=".12"/>' +
+        '<path d="M36 40 h72" stroke="#cdbf9f" stroke-width="1.2" stroke-dasharray="5 4"/>');
+    }
     return '';
   }
 
