@@ -14,7 +14,7 @@
 
 'use strict';
 
-const VERSION = 'hakim-v1.5.666';
+const VERSION = 'hakim-v1.5.667';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const ASSETS_CACHE = `${VERSION}-assets`;
@@ -1004,6 +1004,34 @@ const PREFETCH_PAGES = [
   './games/math-film/jamee/art/omavi-court.jpg',
   './games/math-film/jamee/art/orphan-care.jpg',
   './games/math-film/jamee/art/siffin-desert.jpg',
+  './games/motaleat-film-moghul.html',
+  './games/math-film/moghul/data.js',
+  './games/math-film/moghul/a/s00.mp3',
+  './games/math-film/moghul/a/s01.mp3',
+  './games/math-film/moghul/a/s02.mp3',
+  './games/math-film/moghul/a/s03.mp3',
+  './games/math-film/moghul/a/s04.mp3',
+  './games/math-film/moghul/a/s05.mp3',
+  './games/math-film/moghul/a/s06.mp3',
+  './games/math-film/moghul/a/s07.mp3',
+  './games/math-film/moghul/a/s08.mp3',
+  './games/math-film/moghul/a/s09.mp3',
+  './games/math-film/moghul/img/m01.jpg',
+  './games/math-film/moghul/img/m02.jpg',
+  './games/math-film/moghul/img/m03.jpg',
+  './games/math-film/moghul/img/m04.jpg',
+  './games/math-film/moghul/img/m05.jpg',
+  './games/math-film/moghul/img/m06.jpg',
+  './games/math-film/moghul/img/m07.jpg',
+  './games/math-film/moghul/img/m08.jpg',
+  './games/math-film/moghul/art/goharshad-mosque.jpg',
+  './games/math-film/moghul/art/invasion.jpg',
+  './games/math-film/moghul/art/maragheh-observatory.jpg',
+  './games/math-film/moghul/art/mongol-steppe.jpg',
+  './games/math-film/moghul/art/otar-caravan.jpg',
+  './games/math-film/moghul/art/rebuilding.jpg',
+  './games/math-film/moghul/art/resistance.jpg',
+  './games/math-film/moghul/art/timur-cavalry.jpg',
   './games/motaleat-film-vozara.html',
   './games/math-film/vozara/data.js',
   './games/math-film/vozara/a/s00.mp3',
@@ -2929,7 +2957,7 @@ function isPhase5Audio(url) {
   const scope = new URL(self.registration.scope);
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return false;
   const rel = url.pathname.slice(scope.pathname.length);
-  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/v-(?:ch[1-6]-p\d|f[1-6]-[1-9])\.mp3$/.test(rel) || /^games\/audio\/read\/[0-9a-f]{8}\.mp3$/.test(rel) || /^games\/audio\/read\/num\/(?:v?n\d{1,2}|v?h[1-9]|hz)\.mp3$/.test(rel) || /^games\/math-measurement\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-stats\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-adad\/audio\/(?:L\d\d-[sw]|t-[a-z]+-[a-z]+-\d|num-\d{6,12})\.mp3$/.test(rel) || /^games\/hediyeh5-mehr\/audio\/s(?:0\d|1[0-6])-\d\.mp3$/.test(rel) || /^games\/mahalle-hamdeli\/audio\/s(?:0\d|1[01])-(?:\d-\d|l-\d)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/s(?:0\d|1[0-7])-(?:learn|\d{1,2}-\d{1,2}|g\d-(?:b\d{1,2}(?:-2)?|about)|(?:t\d|g\dq\d)(?:-w)?)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/real\/(?:anthem|ey-iran)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/suno\/[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel) || /^games\/oloom5\/(?:audio\/(?:ok|no)|d(?:0[1-9]|1[0-2])\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/riazi5\/(?:audio\/(?:ok|no)|d(?:86|88|90)\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/math-film\/(?:kasr40|jam51|zarb53|taqsim59|makhlut66|morur2|nesbat78|nesbat80|nesbat82|nesbat84|reading38|reading102|reading156|darsad|morur3|taqaron|markazi|zavieh|chandzeli|morur4|ashari|jamashari|tafriq|zarbashari|morur5|lozi|mohit|hajm|ganjayesh|morur6|dadasara|miangin|ehtemal|morur7|yadavari|miliard|markab|tarkib95|p185-forest|morakab|morakab27|morakab28|morakab29|olgo30|olgo32|olgo34|morur135|morur137|ertebat|ehsasat|hamdeli|goruh|jamiyat|ab|sanat|rah|rahn|hokumat|qova|hamsaye1|harkat|navahi|hajj|madine|karbala|jamee|iranian|vozara)\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/farsi-film\/d\d{2}\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/negaresh5\/d01\/a\/(?:intro|summary|a[1-6]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/negaresh5\/d02\/a\/(?:intro|summary|a[1-9]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/negaresh5\/d0[3-5]\/a\/(?:intro|summary|a[1-9]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/audio\/suno\/(?:board-win|board-next|quest-win|game-end|bed-journey|bed-play|bed-kohan|hakimestan-anthem|lobby-bed|daily-stamp|year-end|hamdeli-song|mehr-song|treasure-win|oloom5-d(?:0[1-9]|1[0-2])-song)\.mp3$/.test(rel);
+  return /^games\/iran-geography\/audio\/m[1-6]-[a-z]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/ch[1-6]-[a-z-]+\.mp3$/.test(rel) || /^games\/farsi5-hamava\/audio\/v-(?:ch[1-6]-p\d|f[1-6]-[1-9])\.mp3$/.test(rel) || /^games\/audio\/read\/[0-9a-f]{8}\.mp3$/.test(rel) || /^games\/audio\/read\/num\/(?:v?n\d{1,2}|v?h[1-9]|hz)\.mp3$/.test(rel) || /^games\/math-measurement\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-stats\/audio\/(?:L\d\d-[sw]|t-[a-z0-9]+-[a-z]+-\d+)\.mp3$/.test(rel) || /^games\/math-adad\/audio\/(?:L\d\d-[sw]|t-[a-z]+-[a-z]+-\d|num-\d{6,12})\.mp3$/.test(rel) || /^games\/hediyeh5-mehr\/audio\/s(?:0\d|1[0-6])-\d\.mp3$/.test(rel) || /^games\/mahalle-hamdeli\/audio\/s(?:0\d|1[01])-(?:\d-\d|l-\d)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/s(?:0\d|1[0-7])-(?:learn|\d{1,2}-\d{1,2}|g\d-(?:b\d{1,2}(?:-2)?|about)|(?:t\d|g\dq\d)(?:-w)?)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/real\/(?:anthem|ey-iran)\.mp3$/.test(rel) || /^games\/shahr-ghesseha\/audio\/suno\/[a-z-]+\.mp3$/.test(rel) || /^games\/quran5-bagh\/audio\/(?:afasy|husary|minshawi|abdulbaset)\/(?:L(?:0[1-9]|1[0-2])-(?:[0-9]|1[0-9]|m|d[0-9])|S[1-3]-(?:[0-9]|1[0-9]|2[0-4]))\.mp3$/.test(rel) || /^games\/oloom5\/(?:audio\/(?:ok|no)|d(?:0[1-9]|1[0-2])\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/riazi5\/(?:audio\/(?:ok|no)|d(?:86|88|90)\/a\/s\d{1,2})\.mp3$/.test(rel) || /^games\/math-film\/(?:kasr40|jam51|zarb53|taqsim59|makhlut66|morur2|nesbat78|nesbat80|nesbat82|nesbat84|reading38|reading102|reading156|darsad|morur3|taqaron|markazi|zavieh|chandzeli|morur4|ashari|jamashari|tafriq|zarbashari|morur5|lozi|mohit|hajm|ganjayesh|morur6|dadasara|miangin|ehtemal|morur7|yadavari|miliard|markab|tarkib95|p185-forest|morakab|morakab27|morakab28|morakab29|olgo30|olgo32|olgo34|morur135|morur137|ertebat|ehsasat|hamdeli|goruh|jamiyat|ab|sanat|rah|rahn|hokumat|qova|hamsaye1|harkat|navahi|hajj|madine|karbala|jamee|iranian|vozara|moghul)\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/farsi-film\/d\d{2}\/a\/s\d{2}\.mp3$/.test(rel) || /^games\/negaresh5\/d01\/a\/(?:intro|summary|a[1-6]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/negaresh5\/d02\/a\/(?:intro|summary|a[1-9]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/negaresh5\/d0[3-5]\/a\/(?:intro|summary|a[1-9]-(?:concept|answer|reason))\.mp3$/.test(rel) || /^games\/audio\/suno\/(?:board-win|board-next|quest-win|game-end|bed-journey|bed-play|bed-kohan|hakimestan-anthem|lobby-bed|daily-stamp|year-end|hamdeli-song|mehr-song|treasure-win|oloom5-d(?:0[1-9]|1[0-2])-song)\.mp3$/.test(rel);
 }
 // پرکردن کش صدا در پس‌زمینه (هر فایل فقط یک بار هم‌زمان دانلود می‌شود)
 const audioFills = new Map();
