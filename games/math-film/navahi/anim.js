@@ -28,6 +28,42 @@ MATHFILM.anims(function (K) {
     V.setAttribute('transform', 'translate(380 264) scale(1.14) translate(-380 -264)');
     sv.__v = V; return V;
   }
+  /* ── جانِ صحنه: غبار معلق، برگ، بخار ── */
+  function dust(sv, n, x, y, w, h, col) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'circle', { r: .9 + (i % 4) * .5, fill: col || '#fff6e0' }),
+      x: x + (i * 137 % w), y: y + (i * 83 % h), vy: 5 + (i % 5) * 4, ph: i * 1.9, amp: 5 + (i % 3) * 6 });
+    return function (t, a) {
+      ps.forEach(function (q) {
+        var yy = y + (((q.y - y) - t * q.vy) % h + h) % h;
+        at(q.el, q.x + Math.sin(t * .55 + q.ph) * q.amp, yy);
+        q.el.setAttribute('opacity', ((a == null ? .45 : a) * (.3 + .7 * Math.abs(Math.sin(t * .6 + q.ph)))).toFixed(3));
+      });
+    };
+  }
+  function petals(sv, n, x, y, w, h) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'ellipse', { rx: 3.2, ry: 1.8, fill: ['#f3d9a8', '#dfeccf', '#f7e3ea'][i % 3] }),
+      x: x + (i * 79 % w), y: y + (i * 53 % h), sp: 12 + (i % 4) * 7, ph: i * .8 });
+    return function (t) {
+      ps.forEach(function (q, i) {
+        var yy = y + (((q.y - y) + t * q.sp) % h);
+        at(q.el, q.x + Math.sin(t * 1.1 + q.ph) * 16, yy, 1, 18 + Math.sin(t + i) * 40);
+        q.el.setAttribute('opacity', (.8 * Math.sin(Math.PI * ((yy - y) / h))).toFixed(3));
+      });
+    };
+  }
+  function steam(sv, n, x, y, h) {
+    var es = [];
+    for (var i = 0; i < n; i++) es.push(Sg(sv, 'path', { d: 'M0,0 q-6,-12 1,-22 q7,-10 1,-22', fill: 'none', stroke: '#e2d7c2', 'stroke-width': 1.9, 'stroke-linecap': 'round' }));
+    return function (t) {
+      es.forEach(function (e, i) {
+        var k = ((((t * .45) + i * .33) % 1) + 1) % 1;
+        at(e, x + Math.sin(t * .8 + i * 1.7) * 7, y - k * h);
+        e.setAttribute('opacity', (.6 * Math.sin(Math.PI * k)).toFixed(3));
+      });
+    };
+  }
   function host(sv) { return (sv && sv.__v) || sv; }
   function Sg(sv, tag, a) { return S(host(sv), tag, a); }
   function G(sv) { return g(host(sv)); }
@@ -186,7 +222,10 @@ MATHFILM.anims(function (K) {
       return Sg(sv, 'path', { d: 'M110,' + (128 + i * 22) + ' q26,-10 52,0 q26,10 52,0 q26,-10 52,0 q26,10 52,0 q26,-10 52,0 q26,10 52,0', fill: 'none', stroke: '#9fcfe6', 'stroke-width': 2, opacity: .8 });
     });
     var def = pill(sv, 380, 404, 'قارّه = خشکی بسیار بزرگ میان آب‌ها', '#eef7f9', '#1c6070', 13, '#bfdde6');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 64, P(0, .05, .8));
       op(sea, P(0, .15, .5));
       op(stat, P(0, .5, .6));
@@ -223,7 +262,10 @@ MATHFILM.anims(function (K) {
     var gl = earth(sv, 620, 420, 40);
     var blue = pill(sv, 420, 420, 'زمین = سیّارهٔ آبی', '#eaf6fd', '#12556e', 13, '#bcd9e9');
     var south = pill(sv, 190, 400, 'بیشتر آب‌ها در نیم‌کرهٔ جنوبی', '#f4f9fb', '#2f4f8a', 12, '#cfdcea');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .05, .8));
       chips.forEach(function (c, i) { up(c, 8, P(0, .1 + i * .06, .5)); });
       op(bowl, P(1, .05, .5)); op(water, P(1, .2, .5)); op(bowlLbl, P(1, .45, .6));
@@ -261,7 +303,10 @@ MATHFILM.anims(function (K) {
     });
     var next = card(sv, 380, 462, 420, 42, '#fff7e6', '#e8d3ae');
     text(next, 0, 0, 'فعّالیت ۳ و ۴ در صحنه‌های بعد', 13, '#8a5a12', 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(h1, 520, 108, P(0, .05, .8)); op(p1, P(0, .1, .5));
       rs.forEach(function (r, i) { up(r, 8, P(1, .05 + i * .11, .45)); });
       op(given, P(1, .65, .5));
@@ -300,7 +345,10 @@ MATHFILM.anims(function (K) {
     S(ship, 'path', { d: 'M-2,6 L-2,-20 L22,-14 L-2,-8 Z', fill: '#f2f8ec', stroke: '#cfe3c0', 'stroke-width': 1.4 });
     at(ship, 512, 424);
     var shipLbl = pill(sv, 512, 452, 'دریانوردی و کشف سرزمین‌ها', '#f7fbfd', '#1c6070', 11, '#cadbe6');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .05, .8));
       op(oldBox, P(0, .2, .6));
       farm.forEach(function (f, i) { op(f, P(0, .4 + i * .12, .5)); });
@@ -341,7 +389,10 @@ MATHFILM.anims(function (K) {
     var g6 = card(sv, 190, 390, 300, 34, '#eef2f8', '#cfdcea');
     text(g6, 0, 0, 'استرالیا: استرالیا · نیوزیلند', 12, '#2f4f8a', 900);
     var ask = pill(sv, 190, 272, 'از هر قارّه دو کشور', '#fff7e6', '#8a5a12', 12, '#e8d3ae');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 560, 62, P(0, .05, .8));
       op(ring, P(0, .2, .5)); op(ir, P(0, .3, .6));
       pills.forEach(function (c, i) { up(c, 8, P(0, .4 + i * .08, .45)); });
@@ -372,7 +423,10 @@ MATHFILM.anims(function (K) {
     text(paperLbl, 0, -12, 'کاغذ را دور توپ بپیچان؛', 12.5, '#4b5563', 800);
     text(paperLbl, 0, 12, 'دو سرِ کاغذ به هم می‌رسند', 12.5, '#1c6070', 900);
     var ans = pill(sv, 380, 300, 'نه! فقط یک اقیانوس آرام داریم', '#eef7f9', '#12556e', 13, '#bfdde6');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .05, .8));
       op(map, P(1, .05, .5));
       op(aL, P(1, .3, .5)); op(aR, P(1, .45, .5));
@@ -413,7 +467,10 @@ MATHFILM.anims(function (K) {
     var top2 = pill(sv, 560, 428, 'پرجمعیت‌ترین قارّه: آسیا', '#eef7f9', '#12556e', 12, '#bfdde6');
     var order = card(sv, 250, 428, 320, 38, '#ffffff', '#e2ddd2');
     text(order, 0, 0, 'سپس آفریقا · اروپا · آمریکا', 12, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .05, .8));
       op(axis, P(1, .05, .5));
       var g = P(1, .1, .85);
@@ -454,7 +511,10 @@ MATHFILM.anims(function (K) {
     var mid = card(sv, 274, 300, 84, 34, '#f4f1e8', '#e0d8c4');
     text(mid, 0, 0, 'نیازها', 11, '#7a6a4a', 900);
     var note = pill(sv, 560, 432, 'برنامه‌ریزی برای محیط زیست', '#f2f8ec', '#2f5223', 12, '#cfe3c0');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .05, .8));
       op(base, P(0, .3, .5));
       var g = P(1, .05, .8);
@@ -503,7 +563,10 @@ MATHFILM.anims(function (K) {
       return pill(sv, 268 + i * 112, 404, 'ناحیهٔ ' + r[0], r[1], '#33413c', 12, '#d5d0c4');
     });
     var ex = pill(sv, 380, 452, 'نمونه‌هایی از قارّهٔ آسیا', '#eef7f9', '#12556e', 12.5, '#bfdde6');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .05, .8));
       fs.forEach(function (c, i) { up(c, 8, P(0, .15 + i * .12, .5)); });
       op(hub, P(1, .05, .6));
@@ -539,7 +602,10 @@ MATHFILM.anims(function (K) {
     var cn = card(sv, 530, 200, 130, 32, '#eef7f9', '#bfdde6', 1.2, 12);
     text(cn, 0, 0, 'چین · هند: پرجمعیت', 11, '#12556e', 900);
     var note = pill(sv, 380, 436, 'ایران در غرب آسیا، با ۷ کشور همسایه', '#f2f8ec', '#2f5223', 12.5, '#cfe3c0');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .05, .8));
       op(asia, P(0, .15, .6));
       op(ir, P(2, .05, .6));
@@ -575,7 +641,10 @@ MATHFILM.anims(function (K) {
     var a4 = pill(sv, 604, 296, 'د: بله، ساعت را می‌خوانیم', '#eef7f9', '#12556e', 11.5, '#bfdde6');
     var cardLbl = pill(sv, 330, 404, 'مقوّا + چوب ۳۰ سانتی‌متری عمود', '#ffffff', '#7a6a4a', 11.5, '#e0d8c4');
     var noon = pill(sv, 330, 436, 'ظهر: سایه کوتاه، خورشید بالای سر', '#fff7e6', '#8a5a12', 11, '#e8d3ae');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 58, P(0, .05, .8));
       op(board, P(1, .05, .6)); op(stick, P(1, .25, .5));
       op(arc, P(1, .4, .5)); op(sunA, P(1, .5, .55));
@@ -607,7 +676,10 @@ MATHFILM.anims(function (K) {
     var band = card(sv, 380, 462, 600, 40, '#fff7e6', '#e8d3ae');
     text(band, 0, 0, 'زمین خانهٔ همهٔ ماست؛ باید از آن مراقبت کنیم', 13, '#8a5a12', 900);
     var grp = pill(sv, 208, 400, 'گروه محیط زیستی کلاس', '#eef7f9', '#12556e', 11.5, '#bfdde6');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 60, P(0, .05, .8));
       op(ea, P(1, .05, .7));
       up(grp, 8, P(1, .45, .5));
@@ -644,7 +716,10 @@ MATHFILM.anims(function (K) {
     var l3 = pill(sv, 214, 214, 'لباس از پوست خز، شکار', '#ffffff', '#7a6a4a', 11.5, '#e0d8c4');
     var l4 = pill(sv, 470, 268, 'سورتمه با سگ‌های قطبی', '#e6f2fb', '#12556e', 11.5, '#bcd9e9');
     var l5 = pill(sv, 380, 446, 'درختان سوزنی‌برگ · گوزن و خرس و روباه قطبی', '#ffffff', '#37502f', 11.5, '#cfe3c0');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 58, P(0, .05, .8));
       op(ground, P(0, .15, .6)); op(cl, P(0, .2, .5)); op(cl2, P(0, .3, .5)); op(sn, P(0, .35, .5));
       op(ig, P(1, .05, .7)); up(l1, 8, P(1, .25, .5));
@@ -683,7 +758,10 @@ MATHFILM.anims(function (K) {
     var l3 = pill(sv, 540, 258, 'دام‌پروری: غذا، پوشاک، چادر', '#fff7e6', '#8a5a12', 11, '#e8d3ae');
     var l4 = pill(sv, 380, 436, 'پوشش گیاهی فقیر · شتر، موش صحرایی، خزندگان', '#ffffff', '#7a6a4a', 11, '#e8e0cc');
     var l5 = pill(sv, 380, 462, 'زندگی هماهنگ با شرایط سخت بیابان', '#f2f8ec', '#2f5223', 11.5, '#cfe3c0');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 58, P(0, .05, .8));
       op(sky, P(0, .1, .5)); op(cl1, P(0, .16, .5)); op(cl2, P(0, .22, .5)); op(sn, P(0, .28, .5));
       op(d1, P(0, .35, .6)); op(d2, P(0, .45, .6));
@@ -731,7 +809,10 @@ MATHFILM.anims(function (K) {
     var l3 = pill(sv, 190, 300, 'بومیان مالزی و اندونزی: قبیله‌ای', '#ffffff', '#7a6a4a', 11, '#e0d8c4');
     var l4 = pill(sv, 380, 430, 'شکار و جمع‌آوری میوه و سبزیجات', '#f2f8ec', '#2f5223', 11.5, '#cfe3c0');
     var l5 = pill(sv, 380, 458, 'مزرعه‌های موز و نارگیل و آناناس', '#fff7e6', '#8a5a12', 11.5, '#e8d3ae');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 58, P(0, .05, .8));
       op(eq, P(0, .2, .5)); up(eqLbl, 8, P(0, .35, .5)); up(l1, 8, P(0, .5, .5));
       op(ground, P(0, .55, .5));
@@ -773,7 +854,10 @@ MATHFILM.anims(function (K) {
     var marks = [markCold, markHot, markWet];
     var note = pill(sv, 380, 436, 'هر ناحیه: آب و هوا، گیاهان و شیوهٔ زندگی خود', '#ffffff', '#4b5563', 12, '#e2ddd2');
     var wk = pill(sv, 380, 462, 'فعّالیت ص ۸۷ + کاربرگهٔ ۱۲', '#fff7e6', '#8a5a12', 12, '#e8d3ae');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 58, P(0, .05, .8));
       op(asia, P(0, .15, .6));
       up(top, 8, P(1, .05, .5)); op(a1, P(1, .2, .5));
@@ -817,7 +901,10 @@ MATHFILM.anims(function (K) {
     var s3 = pill(sv, 176, 410, 'استوا: شکار و کشت', '#f2f8ec', '#2f5223', 11, '#cfe3c0');
     var fin = card(sv, 380, 452, 520, 38, '#ffffff', '#e2ddd2', 1.4);
     text(fin, 0, 0, 'مردم هر ناحیه ابزار و خانه را با محیط هماهنگ می‌کنند', 11.5, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 58, P(0, .05, .8));
       hs.forEach(function (h, i) { up(h, 8, P(1, .05 + i * .1, .5)); });
       cells.forEach(function (c) {

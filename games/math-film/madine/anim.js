@@ -35,6 +35,52 @@ MATHFILM.anims(function (K) {
     if (!n) return P;
     return function (i, f, d) { return P(Math.min(i, n - 1), f, d); };
   }
+  /* قاب تصویر داستانی: در جملهٔ اوّل تمام بوم، بعد کارت گوشه، و با آمدن پاسخ محو می‌شود */
+  function story(sv, o, box) {
+    if (!o || !o.art) return null;
+    return K.art(sv, o.art, box || { top: 22, small: { x: 588, y: 96, w: 156 } });
+  }
+  function storyDraw(AR, t, P) {
+    if (!AR) return;
+    AR.set(Math.max(0, 1 - P(0, .18, 1.1)), t);   /* تصویر تمام‌بوم کمی بیشتر می‌ماند، بعد نرم جمع می‌شود */
+    op(AR.g, 1 - P(2, .12, .5));
+  }
+  /* ── جانِ صحنه: غبار معلق، برگ، بخار ── */
+  function dust(sv, n, x, y, w, h, col) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'circle', { r: .9 + (i % 4) * .5, fill: col || '#fff6e0' }),
+      x: x + (i * 137 % w), y: y + (i * 83 % h), vy: 5 + (i % 5) * 4, ph: i * 1.9, amp: 5 + (i % 3) * 6 });
+    return function (t, a) {
+      ps.forEach(function (q) {
+        var yy = y + (((q.y - y) - t * q.vy) % h + h) % h;
+        at(q.el, q.x + Math.sin(t * .55 + q.ph) * q.amp, yy);
+        q.el.setAttribute('opacity', ((a == null ? .45 : a) * (.3 + .7 * Math.abs(Math.sin(t * .6 + q.ph)))).toFixed(3));
+      });
+    };
+  }
+  function petals(sv, n, x, y, w, h) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'ellipse', { rx: 3.2, ry: 1.8, fill: ['#f3d9a8', '#dfeccf', '#f7e3ea'][i % 3] }),
+      x: x + (i * 79 % w), y: y + (i * 53 % h), sp: 12 + (i % 4) * 7, ph: i * .8 });
+    return function (t) {
+      ps.forEach(function (q, i) {
+        var yy = y + (((q.y - y) + t * q.sp) % h);
+        at(q.el, q.x + Math.sin(t * 1.1 + q.ph) * 16, yy, 1, 18 + Math.sin(t + i) * 40);
+        q.el.setAttribute('opacity', (.8 * Math.sin(Math.PI * ((yy - y) / h))).toFixed(3));
+      });
+    };
+  }
+  function steam(sv, n, x, y, h, col) {
+    var es = [];
+    for (var i = 0; i < n; i++) es.push(Sg(sv, 'path', { d: 'M0,0 q-6,-12 1,-22 q7,-10 1,-22', fill: 'none', stroke: col || '#e2d7c2', 'stroke-width': 1.9, 'stroke-linecap': 'round' }));
+    return function (t) {
+      es.forEach(function (e, i) {
+        var k = ((((t * .45) + i * .33) % 1) + 1) % 1;
+        at(e, x + Math.sin(t * .8 + i * 1.7) * 7, y - k * h);
+        e.setAttribute('opacity', (.6 * Math.sin(Math.PI * k)).toFixed(3));
+      });
+    };
+  }
   function host(sv) { return (sv && sv.__v) || sv; }
   function Sg(sv, tag, a) { return S(host(sv), tag, a); }
   function G(sv) { return g(host(sv)); }
@@ -222,8 +268,12 @@ MATHFILM.anims(function (K) {
     var bubble = speech(sv, 316, 254, 210, 'اینجا کجاست؟', '#ffffff', '#8a5a12', '#f0c14b');
     var lampG = lamp(sv, 640, 214, .8);
     var ans = pill(sv, 380, 466, 'تابلو: مسجدالنّبی', '#f2fbf4', '#1f7a33', 13.5, '#c8e2cf');
+    var d = dust(sv, 12, 60, 120, 640, 300, '#fff8e6');
+    var st = steam(sv, 3, 250, 344, 46);
+    var life = function (t) { d(t, .22); st(t); };
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(floor, P(0, .15, .5)); op(skirting, P(0, .2, .5)); op(rugEl, P(0, .3, .5));
       op(frame, P(0, .38, .5)); op(lampG, P(0, .5, .4));
@@ -257,8 +307,10 @@ MATHFILM.anims(function (K) {
     at(mapG, 578, 178);
     var mapLb = pill(sv, 578, 236, 'شهر مدینه', '#fff7e6', '#8a5a12', 11.5, '#e8d3ae');
     var second = pill(sv, 380, 440, 'دومین مسجد مهمّ مسلمانان', '#eef7f9', '#12556e', 13, '#bfdde6');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(panel, P(0, .15, .5)); op(base, P(0, .3, .5));
       op(msq, P(1, .05, .5)); pop(dm, 330, 242, P(1, .2, .6));
@@ -272,8 +324,10 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۳. مسجدالنّبی، بیرون و درون ── */
-  A.prophetmosque = function (sv) {
+  A.prophetmosque = function (sv, o) {
     bg(sv, '#f2f8fb'); stage(sv);
+    var life = (function () { var d = dust(sv, 18, 70, 110, 620, 310, '#fff3d0'); return function (t) { d(t, .3); }; })();
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#eef7f9', '#bfdde6');
     text(head, 0, 0, 'مسجدالنّبی: گنبد سبز و مناره‌های بلند', 15.5, '#12556e', 900);
     var sky = K.rr(host(sv), 60, 108, 300, 250, 18, K.grad(sv, [['#d6ecf7', 0], ['#eef7fb', 1]], { vertical: 1 }), '#bcd9e6', 1.6);
@@ -301,6 +355,8 @@ MATHFILM.anims(function (K) {
     text(a, 0, 0, 'پیامبر در همین مسجد نماز می‌خواند و به مردم آموزش می‌داد', 13, '#1f7a33', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(sky, P(0, .15, .5)); op(ground, P(0, .25, .5));
       op(msq, P(1, .05, .5)); pop(dm, 210, 262, P(1, .2, .6)); pop(mn1, 120, 316, P(1, .4, .5)); pop(mn2, 300, 316, P(1, .5, .5));
@@ -314,8 +370,10 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۴. یثرب، نام قدیم مدینه ── */
-  A.yathreb = function (sv) {
+  A.yathreb = function (sv, o) {
     bg(sv, '#fdf8ec'); stage(sv);
+    var life = (function () { var d = dust(sv, 16, 70, 120, 620, 300, '#fff6e2'); return function (t) { d(t, .28); }; })();
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 600, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'نام قدیم مدینه: یثرب', 15.5, '#8a5a12', 900);
     var ground = Sg(sv, 'path', { d: 'M60,340 q160,-16 320,0 q160,16 320,0 l0,80 l-640,0 Z', fill: '#f0dda8' });
@@ -338,6 +396,8 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 446, 'یثرب ← مدینةالنّبی (شهر پیامبر)', '#f2fbf4', '#1f7a33', 13.5, '#c8e2cf');
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(ground, P(0, .2, .5));
       pop(h1, 150, 316, P(0, .35, .5)); pop(h2, 236, 322, P(0, .45, .5)); pop(h3, 604, 318, P(0, .55, .5));
@@ -352,8 +412,10 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۵. هجرت یعنی چه؟ ── */
-  A.hijra = function (sv) {
+  A.hijra = function (sv, o) {
     bg(sv, '#f2f8fb'); stage(sv);
+    var life = (function () { var d = dust(sv, 18, 60, 110, 640, 320, '#ffe9b0'); return function (t) { d(t, .32); }; })();
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#eef7f9', '#bfdde6');
     text(head, 0, 0, 'هجرت: سفر پیامبر از مکّه به مدینه', 15.5, '#12556e', 900);
     var panel = K.rr(host(sv), 60, 108, 640, 292, 20, K.grad(sv, [['#fdf6e6', 0], ['#f4ead2', 1]], { vertical: 1 }), '#ddcba6', 2);
@@ -369,6 +431,8 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 446, 'هجرت: از مکّه به مدینه', '#fdf1e3', '#a9531a', 13.5, '#f0d3b4');
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(panel, P(0, .15, .5)); op(dune, P(0, .3, .5));
       op(sun, P(0, .4, .4));
@@ -418,8 +482,10 @@ MATHFILM.anims(function (K) {
     S(shield, 'path', { d: 'M-11,2 l8,9 l16,-19', fill: 'none', stroke: '#2f9e44', 'stroke-width': 4, 'stroke-linecap': 'round' });
     at(shield, 380, 230);
     var ans = pill(sv, 380, 446, 'نقشهٔ کافران، نقش بر آب شد', '#fdf1e3', '#a9531a', 13.5, '#f0d3b4');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#dfe8f6'); return function (t) { d(t, .22); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(night, P(0, .15, .5)); op(moon, P(0, .3, .4)); op(moon2, P(0, .34, .4));
       stars.forEach(function (s, i) { op(s, P(0, .4 + i * .06, .4)); });
@@ -432,8 +498,10 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۷. علی (ع) در بستر پیامبر ── */
-  A.bed = function (sv) {
+  A.bed = function (sv, o) {
     bg(sv, '#eef1f8'); stage(sv);
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#dfe8f6'); return function (t) { d(t, .22); }; })();
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 640, 42, '#eef2fa', '#c8d4ea');
     text(head, 0, 0, 'حضرت علی (ع) در بستر پیامبر خوابید', 15.5, '#2b4a7d', 900);
     var room = K.rr(host(sv), 60, 108, 640, 300, 20, K.grad(sv, [['#f7f3ea', 0], ['#efe9dc', 1]], { vertical: 1 }), '#ddd3bf', 2);
@@ -464,6 +532,8 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 446, 'علی (ع) در بستر؛ پیامبر در راه مدینه', '#f2fbf4', '#1f7a33', 13, '#c8e2cf');
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       op(room, P(0, .15, .5)); op(floor, P(0, .3, .5)); op(win, P(0, .45, .4));
       up(bed, 8, P(0, .6, .5));
@@ -497,8 +567,11 @@ MATHFILM.anims(function (K) {
     var cm = camelMini(sv, 604, 396, .8);
     var sun = Sg(sv, 'circle', { cx: 130, cy: 168, r: 22, fill: K.grad(sv, [['#ffe08a', 0], ['#f0a41d', 1]], { radial: 1 }) });
     var ans = pill(sv, 380, 462, 'مدینه: شهر پیامبر و پناهگاه مسلمانان', '#f2fbf4', '#1f7a33', 13, '#c8e2cf');
+    var pt = petals(sv, 16, 80, 112, 600, 262);
+    var life = function (t) { pt(t); };
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(sky, P(0, .15, .5)); op(sun, P(0, .3, .4)); op(ground, P(0, .35, .5));
       op(bt, P(0, .5, .5)); pop(gate, 380, 300, P(0, .65, .6));
@@ -537,8 +610,10 @@ MATHFILM.anims(function (K) {
       return Sg(sv, 'line', { x1: 112 + i * 107, y1: 356, x2: 112 + i * 107, y2: 380, stroke: '#bcd4cb', 'stroke-width': 2 });
     });
     var ans = pill(sv, 380, 448, 'سال هجری = چند سال از هجرت پیامبر', '#f2fbf4', '#1f7a33', 13, '#c8e2cf');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       pop(cal, 250, 226, P(1, .1, .8));
       pop(pin, 250, 156, P(1, .5, .5));
@@ -577,8 +652,10 @@ MATHFILM.anims(function (K) {
     var note = card(sv, 380, 378, 630, 52, '#ffffff', '#e2ddd2');
     text(note, 0, 0, 'یک قرن صد سال است؛ پس حدود ۱۴ قرن از هجرت پیامبر گذشته است', 12.5, '#33413c', 900);
     var ans = pill(sv, 380, 448, 'هر قرن = ۱۰۰ سال', '#eef7f9', '#12556e', 12.5, '#bfdde6');
+    var life = (function () { var d = dust(sv, 12, 60, 120, 640, 300, '#ffffff'); return function (t) { d(t, .2); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       pop(qs[0], 214, 152, P(1, .1, .6));
       blocks.forEach(function (b, i) { pop(b, 424 + (i % 7) * 38, 168 + Math.floor(i / 7) * 48, P(2, .05 + i * .05, .4)); });
@@ -591,8 +668,10 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۱. نخستین کار در مدینه ── */
-  A.firstworks = function (sv) {
+  A.firstworks = function (sv, o) {
     bg(sv, '#eef7f1'); stage(sv);
+    var life = (function () { var d = dust(sv, 16, 70, 120, 620, 300, '#fff3d0'); return function (t) { d(t, .28); }; })();
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#eaf6f1', '#bfe0d5');
     text(head, 0, 0, 'نخستین کار پیامبر در مدینه', 15.5, '#0f6e5f', 900);
     var step1 = G(sv);
@@ -622,6 +701,8 @@ MATHFILM.anims(function (K) {
     text(ans, 0, 0, 'مسجد، مرکز زندگی مسلمانان شد', 13, '#33413c', 900);
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       pop(step1, 210, 250, P(0, .2, .7)); op(msq1, P(0, .5, .5)); pop(dm1, 210, 252, P(0, .65, .5));
       up(lb1, 6, P(0, .8, .4));
@@ -634,8 +715,10 @@ MATHFILM.anims(function (K) {
   };
 
   /* ── ۱۲. مسجد، خانهٔ همهٔ کارها ── */
-  A.mosqueworks = function (sv) {
+  A.mosqueworks = function (sv, o) {
     bg(sv, '#fbf7ee'); stage(sv);
+    var life = (function () { var d = dust(sv, 16, 70, 120, 620, 300, '#fff3d0'); return function (t) { d(t, .28); }; })();
+    var AR = story(sv, o, { top: 22, small: { x: 588, y: 96, w: 156 } });
     var head = card(sv, 380, 62, 620, 42, '#fff6e5', '#ecd6ac');
     text(head, 0, 0, 'مسجد در آن روزگار، خانهٔ همهٔ کارها بود', 15.5, '#8a5a12', 900);
     var center = G(sv);
@@ -666,6 +749,8 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 452, 'عبادت · آموزش · داوری · مشورت', '#ffffff', '#33413c', 13.5, '#e2ddd2');
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
+      storyDraw(AR, t, P);
       pop(head, 380, 62, P(0, .04, .8));
       pop(center, 380, 268, P(0, .2, .7)); op(msq, P(0, .5, .5)); pop(dm, 380, 262, P(0, .65, .5));
       pop(boxes[0], 168, 168, P(1, .1, .6)); op(bk, P(2, .1, .4));
@@ -711,8 +796,10 @@ MATHFILM.anims(function (K) {
     var note = pill(sv, 380, 388, 'دفاع از دین و مسلمانان', '#ffffff', '#2b4a7d', 12.5, '#c8d4ea');
     var ans = card(sv, 380, 440, 620, 48, '#ffffff', '#e2ddd2');
     text(ans, 0, 0, 'جنگ‌های پیامبر برای دفاع بود، نه کشورگشایی', 12.5, '#33413c', 900);
+    var life = (function () { var d = dust(sv, 14, 60, 200, 640, 230, '#fff3d4'); return function (t) { d(t, .3); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       pop(cards[0], 168, 268, P(1, .1, .6)); op(mt1, P(1, .35, .5));
       pop(cards[1], 380, 268, P(2, .1, .6)); op(mt2, P(2, .35, .5));
@@ -740,8 +827,10 @@ MATHFILM.anims(function (K) {
     text(no, 0, 0, 'جنگ برای دفاع از خود، دین و خانواده بود', 13, '#33413c', 900);
     var ans = pill(sv, 380, 452, 'جهاد: دفاع، نه کشورگشایی', '#eef7f9', '#12556e', 12.5, '#bfdde6');
     var arr = arrow(sv, 386, 300, 474, 320, '#c9a233', 2.6, '7 6');
+    var life = (function () { var d = dust(sv, 14, 60, 200, 640, 230, '#fff3d4'); return function (t) { d(t, .3); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       pop(shield, 300, 282, P(0, .2, .8)); pop(dm, 300, 268, P(0, .6, .5));
       fam.forEach(function (f, i) { pop(f, 512 + i * 50, 356, P(1, .15 + i * .12, .5)); });
@@ -777,8 +866,10 @@ MATHFILM.anims(function (K) {
     at(flag, 482, 186);
     var wave = [0, 1, 2].map(function (i) { return Sg(sv, 'path', { d: 'M-16,' + (-14 + i * 12) + ' q16,-10 32,0', fill: 'none', stroke: '#c9a233', 'stroke-width': 2.4 }); });
     var ans = pill(sv, 380, 424, 'فتح مکّه: بدون جنگ و کشتار', '#f2fbf4', '#1f7a33', 13, '#c8e2cf');
+    var life = (function () { var d = dust(sv, 14, 60, 180, 640, 250, '#fff3d4'); return function (t) { d(t, .3); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(panel, P(0, .15, .5)); op(dune, P(0, .3, .5));
       pop(gate, 600, 300, P(0, .5, .6)); op(kb, P(0, .7, .5)); up(kmk, 6, P(0, .85, .4));
@@ -816,8 +907,10 @@ MATHFILM.anims(function (K) {
     var ans = pill(sv, 380, 424, 'بت‌ها شکست؛ اذان بر بام کعبه', '#f2fbf4', '#1f7a33', 13, '#c8e2cf');
     var note = card(sv, 380, 460, 600, 34, '#ffffff', '#e2ddd2', 1.4, 12);
     text(note, 0, 0, 'خانهٔ خدا از بت‌ها پاک شد', 11.5, '#33413c', 800);
+    var life = (function () { var d = dust(sv, 12, 60, 140, 640, 280, '#fff6e2'); return function (t) { d(t, .26); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(panel, P(0, .15, .5)); op(ground, P(0, .3, .5));
       pop(kb, 380, 300, P(0, .45, .8));
@@ -850,8 +943,10 @@ MATHFILM.anims(function (K) {
     var tomb = pill(sv, 380, 388, 'آرامگاه: مسجدالنّبی', '#ffffff', '#2b4a7d', 12.5, '#c8d4ea');
     var ans = pill(sv, 380, 440, 'رحلت در ۶۳ سالگی؛ آرامگاه در مسجدالنّبی', '#eef7f9', '#12556e', 12.5, '#bfdde6');
     var glow = Sg(sv, 'ellipse', { cx: 380, cy: 360, rx: 150, ry: 40, fill: '#fff3c4', opacity: .5 });
+    var life = (function () { var d = dust(sv, 12, 60, 130, 640, 290, '#eef2f8'); return function (t) { d(t, .24); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(panel, P(0, .15, .5)); pop(glow, 380, 360, P(0, .3, .6));
       op(msq, P(0, .4, .5)); pop(dm, 380, 276, P(0, .55, .6));
@@ -887,8 +982,10 @@ MATHFILM.anims(function (K) {
     text(hum, 0, 6, 'خود را برتر از دیگران نمی‌دانست', 11.5, '#33413c', 800, { anchor: 'middle' });
     at(hum, 200, 392);
     var ans = pill(sv, 380, 448, 'ساده‌زیستی · مهربانی · اخلاق خوش', '#ffffff', '#8a5a12', 13, '#e8d3ae');
+    var life = (function () { var d = dust(sv, 14, 60, 120, 640, 300, '#fff6e0'); return function (t) { d(t, .26); }; })();
     return function (t, P, x) {
       P = capP(P, x);
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 62, P(0, .04, .8));
       op(halo, P(0, .15, .6)); op(ring, P(0, .3, .6)); pop(fig, 200, 268, P(0, .45, .8));
       pop(traits[0], 470, 176, P(1, .1, .6));

@@ -29,6 +29,42 @@ MATHFILM.anims(function (K) {
     V.setAttribute('transform', 'translate(380 264) scale(1.16) translate(-380 -264)');
     sv.__v = V; return V;
   }
+  /* ── جانِ صحنه: غبار معلق، برگ، بخار ── */
+  function dust(sv, n, x, y, w, h, col) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'circle', { r: .9 + (i % 4) * .5, fill: col || '#fff6e0' }),
+      x: x + (i * 137 % w), y: y + (i * 83 % h), vy: 5 + (i % 5) * 4, ph: i * 1.9, amp: 5 + (i % 3) * 6 });
+    return function (t, a) {
+      ps.forEach(function (q) {
+        var yy = y + (((q.y - y) - t * q.vy) % h + h) % h;
+        at(q.el, q.x + Math.sin(t * .55 + q.ph) * q.amp, yy);
+        q.el.setAttribute('opacity', ((a == null ? .45 : a) * (.3 + .7 * Math.abs(Math.sin(t * .6 + q.ph)))).toFixed(3));
+      });
+    };
+  }
+  function petals(sv, n, x, y, w, h) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: Sg(sv, 'ellipse', { rx: 3.2, ry: 1.8, fill: ['#f3d9a8', '#dfeccf', '#f7e3ea'][i % 3] }),
+      x: x + (i * 79 % w), y: y + (i * 53 % h), sp: 12 + (i % 4) * 7, ph: i * .8 });
+    return function (t) {
+      ps.forEach(function (q, i) {
+        var yy = y + (((q.y - y) + t * q.sp) % h);
+        at(q.el, q.x + Math.sin(t * 1.1 + q.ph) * 16, yy, 1, 18 + Math.sin(t + i) * 40);
+        q.el.setAttribute('opacity', (.8 * Math.sin(Math.PI * ((yy - y) / h))).toFixed(3));
+      });
+    };
+  }
+  function steam(sv, n, x, y, h) {
+    var es = [];
+    for (var i = 0; i < n; i++) es.push(Sg(sv, 'path', { d: 'M0,0 q-6,-12 1,-22 q7,-10 1,-22', fill: 'none', stroke: '#e2d7c2', 'stroke-width': 1.9, 'stroke-linecap': 'round' }));
+    return function (t) {
+      es.forEach(function (e, i) {
+        var k = ((((t * .45) + i * .33) % 1) + 1) % 1;
+        at(e, x + Math.sin(t * .8 + i * 1.7) * 7, y - k * h);
+        e.setAttribute('opacity', (.6 * Math.sin(Math.PI * k)).toFixed(3));
+      });
+    };
+  }
   function host(sv) { return (sv && sv.__v) || sv; }
   function text(p, x, y, v, size, fill, weight, more) {
     var o = Object.assign({ size: size || 22, fill: fill || C.ink, w: weight || 800 }, more || {});
@@ -187,7 +223,10 @@ MATHFILM.anims(function (K) {
     var near = pill(sv, 470, 404, 'کشورهای همسایه', '#eef7f9', '#1c6070', 16, '#bfdde6');
     var note = card(sv, 380, 462, 520, 48, '#ffffff', '#e6e2d8', 1.5);
     text(note, 0, 0, 'مرز مشترک، همسایگی می‌سازد؛ مثل خانه‌های یک کوچه', 15, '#4a5568', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 320, 112, P(0, .05, .8));
       hs.forEach(function (h, i) { up(h, 18, P(1, .06 + i * .12, .7)); });
       op(fence, P(1, .35, .5));
@@ -215,7 +254,10 @@ MATHFILM.anims(function (K) {
     var count = card(sv, 380, 66, 300, 44, '#eaf6f1', '#c5e0d5');
     text(count, 0, 0, 'هفت همسایهٔ خشکی', 16, '#17614f', 900);
     var wide = chip(sv, 380, 452, 'ایران از همهٔ همسایه‌ها پهناورتر است', '#fff6e5', '#8a5a12', 15);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       op(land, P(0, .05, .7));
       pop(count, 380, 66, P(0, .1, .8));
       lines.forEach(function (l, i) { op(l, P(1, .05 + i * .06, .5)); });
@@ -245,7 +287,10 @@ MATHFILM.anims(function (K) {
     var note = card(sv, 380, 418, 560, 52, '#ffffff', '#e6e2d8', 1.5);
     text(note, 0, -8, 'سه کشور در شمال ایران', 14, '#6b7280', 800);
     text(note, 0, 14, 'آذربایجان · ارمنستان · ترکمنستان', 17, C.ink, 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 104, P(0, .05, .8));
       op(iran, P(1, .05, .7));
       op(arc, P(1, .35, .6));
@@ -268,7 +313,10 @@ MATHFILM.anims(function (K) {
     var note = card(sv, 380, 420, 540, 54, '#ffffff', '#e6e2d8', 1.5);
     text(note, 0, -8, 'همسایگان شرقی ایران', 14, '#6b7280', 800);
     text(note, 0, 14, 'افغانستان و پاکستان', 18, C.ink, 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 104, P(0, .05, .8));
       op(iran, P(0, .4, .6));
       op(a1, P(1, .1, .6)); up(afg, 14, P(2, .05, .7));
@@ -289,7 +337,10 @@ MATHFILM.anims(function (K) {
     var a1 = arrow(sv, 340, 292, 250, 300, '#cbbfa8', 2.2), a2 = arrow(sv, 344, 240, 258, 214, '#cbbfa8', 2.2);
     var yes = card(sv, 380, 420, 480, 52, '#eaf6f1', '#c5e0d5');
     text(yes, 0, 0, 'بله · ترکیه و عراق همسایگان غربی‌اند', 17, '#17614f', 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 104, P(0, .05, .8));
       op(iran, P(0, .4, .6));
       op(a1, P(1, .1, .6)); up(iraq, 14, P(1, .4, .7));
@@ -317,7 +368,10 @@ MATHFILM.anims(function (K) {
     var call = card(sv, 380, 462, 560, 50, '#fff6e5', '#e6cf9f');
     text(call, -150, 0, 'کوچک‌ترین:', 15, '#8a5a12', 900);
     text(call, 70, 0, 'ارمنستان · ۲۹٬۸۰۰ کیلومتر مربّع', 16, C.ink, 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 380, 104, P(0, .05, .8));
       bars.forEach(function (b, i) { op(b, P(1, .04 + i * .06, .5)); });
       up(call, 10, P(3, .05, .7));
@@ -338,7 +392,10 @@ MATHFILM.anims(function (K) {
     var note = card(sv, 380, 408, 540, 52, '#eef7f9', '#bfdde6');
     text(note, 0, -8, 'مانند ایران به دریای خزر راه دارند', 14, '#1c6070', 800);
     text(note, 0, 14, 'جمهوری آذربایجان و ترکمنستان', 17, C.ink, 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 100, P(0, .05, .8));
       pop(s, 380, 176, P(1, .05, .7));
       op(iran, P(1, .35, .6));
@@ -359,7 +416,10 @@ MATHFILM.anims(function (K) {
     var a1 = arrow(sv, 320, 272, 330, 292, '#9ec9b6', 2.4), a2 = arrow(sv, 545, 232, 500, 296, '#9ec9b6', 2.4);
     var note = card(sv, 380, 426, 520, 50, '#ffffff', '#e6e2d8', 1.5);
     text(note, 0, 0, 'پاکستان، مانند ایران، به دریای عمان راه دارد', 16, C.ink, 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 100, P(0, .05, .8));
       op(iran, P(0, .4, .6));
       up(pak, 12, P(1, .1, .7)); op(a2, P(1, .45, .5));
@@ -389,7 +449,10 @@ MATHFILM.anims(function (K) {
     var note = card(sv, 380, 412, 560, 56, '#eaf6f1', '#c5e0d5');
     text(note, 0, -10, 'پرجمعیت‌ترین: پاکستان ۲۳۱٫۴ میلیون', 15, '#17614f', 900);
     text(note, 0, 12, 'کم‌جمعیت‌ترین: ارمنستان ۲٫۷ میلیون', 14, '#3d6b58', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 96, P(0, .05, .8));
       pop(hdr, 380, 152, P(0, .4, .6));
       rows.forEach(function (r, i) { up(r, 12, P(1, .05 + i * .1, .6)); });
@@ -414,7 +477,10 @@ MATHFILM.anims(function (K) {
     var q = card(sv, 380, 152, 520, 60, '#ffffff', '#e6e2d8', 1.5);
     text(q, 0, -8, 'پرسش شخصی', 13, '#a8446a', 900);
     text(q, 0, 14, 'تو به کدام کشور همسایه سفر کرده‌ای؟', 17, C.ink, 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 100, P(0, .05, .8));
       up(q, 12, P(0, .4, .6));
       op(path, P(1, .05, .7));
@@ -438,7 +504,10 @@ MATHFILM.anims(function (K) {
     var tar = arrow(sv, 480, 292, 380, 350, '#cbbfa8', 2.2);
     var note = card(sv, 380, 446, 560, 48, '#ffffff', '#e6e2d8', 1.5);
     text(note, 0, 0, 'کوهستان در بیشتر جاها؛ جلگهٔ پست در نواحی داخلی و شرقی', 14, '#4b5563', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 98, P(0, .05, .8));
       up(big, 14, P(1, .1, .7));
       up(arm, 14, P(2, .1, .7));
@@ -464,7 +533,10 @@ MATHFILM.anims(function (K) {
     var l2 = pill(sv, 176, 356, 'کوه‌های تالش', '#ffffff', '#4b5563', 12, '#e2ddd2');
     var legend = card(sv, 150, 446, 220, 44, '#fdfbf5', '#e6e2d8', 1.2, 10);
     text(legend, 0, 0, 'راهنما: شهر · پایتخت · رود · کوه', 11, '#6b7280', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 96, P(0, .05, .8));
       op(shape, P(1, .05, .6)); op(nax, P(1, .05, .6));
       pop(seaC, 520, 216, P(1, .3, .6));
@@ -501,7 +573,10 @@ MATHFILM.anims(function (K) {
     var fLbl = text(sv, 380, 386, 'ماهیگیری در دریای خزر', 14, '#2c6c86', 900, { a: 'middle' });
     var note = card(sv, 380, 436, 520, 48, '#fff6e5', '#e6cf9f');
     text(note, 0, 0, 'کشور ثروتمند: کشاورزی پربازده + نفت و گاز', 15, '#8a5a12', 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 96, P(0, .05, .8));
       boxes.forEach(function (b, i) { up(b, 16, P(1, .05 + i * .12, .6)); });
       labels.forEach(function (l, i) { op(l, P(1, .15 + i * .12, .5)); });
@@ -531,7 +606,10 @@ MATHFILM.anims(function (K) {
     text(people, 0, 14, 'کنده‌کاری روی اشیا هم رونق دارد', 13, '#4b5563', 800);
     var noruz = card(sv, 380, 432, 380, 48, '#eefaf1', '#c3e3d0');
     text(noruz, 0, 0, 'جشن نوروز، همه‌ساله با شکوه', 15, '#17614f', 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 96, P(0, .05, .8));
       op(rug1, P(1, .05, .6)); op(pot, P(1, .2, .6)); op(met, P(1, .35, .6));
       lbls.forEach(function (l, i) { op(l, P(1, .45 + i * .1, .5)); });
@@ -563,7 +641,10 @@ MATHFILM.anims(function (K) {
     text(food, -60, 0, 'پیتی · دلمه', 14, '#8a5a12', 900);
     text(food, 78, 0, 'باقلوا', 13, '#a9703f', 800);
     var drink = text(sv, 470, 386, 'چای سیاه در چایخانه', 12, '#8f3a28', 800, { a: 'middle' });
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 92, P(0, .05, .8));
       op(mt, P(1, .05, .6)); pop(seaBox, 420, 216, P(1, .25, .6));
       up(sights, 10, P(1, .5, .6));
@@ -588,7 +669,10 @@ MATHFILM.anims(function (K) {
     var lkLbl = text(sv, 240, 410, 'دریاچهٔ سوان · آب شیرین', 13, '#2c6c86', 900, { a: 'middle' });
     var wint = chip(sv, 480, 340, 'زمستان: سرد و پربرف', '#eef7f9', '#1c6070', 13);
     var summ = chip(sv, 480, 384, 'تابستان: معتدل و خشک', '#fff6e5', '#8a5a12', 13);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 94, P(0, .05, .8));
       op(m1, P(1, .05, .6)); op(m2, P(1, .18, .6)); op(m3, P(1, .3, .6));
       up(h4000, 10, P(1, .45, .6));
@@ -610,7 +694,10 @@ MATHFILM.anims(function (K) {
     var lkLbl = pill(sv, 500, 168, 'دریاچهٔ سوان', '#eef7f9', '#1c6070', 12, '#bfdde6');
     var roads = S(sv, 'path', { d: 'M372,284 L300,330 M372,284 L330,340 M372,284 L420,360 M372,284 L440,320', fill: 'none', stroke: '#9fc3cf', 'stroke-width': 2, 'stroke-dasharray': '5 5' });
     var nb = pill(sv, 200, 168, 'ارمنستان', '#fdeff3', '#a8446a', 13, '#ecc9d6');
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 96, P(0, .05, .8));
       op(shape, P(0, .35, .6));
       pop(lk, 430, 210, P(1, .05, .6)); up(lkLbl, 10, P(1, .2, .6));
@@ -639,7 +726,10 @@ MATHFILM.anims(function (K) {
     text(crafts, 0, 0, 'منبّت‌کاری · عروسک چوبی · فرش و گلیم · جواهرسازی', 14, C.ink, 800);
     var note = card(sv, 380, 420, 560, 50, '#eaf6f1', '#c5e0d5');
     text(note, 0, 0, 'کم‌وسعت و فقیر از نظر منابع معدنی', 15, '#17614f', 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 94, P(0, .05, .8));
       op(fac, P(1, .05, .6)); op(lbl1, P(1, .2, .5));
       op(a, P(2, .05, .5)); op(imp, P(2, .1, .6)); op(lbl2, P(2, .25, .5));
@@ -665,7 +755,10 @@ MATHFILM.anims(function (K) {
     text(ppl, 0, 0, 'زبان ارمنی · ۹۸٪ مسیحی ارمنی', 15, '#2f4f8a', 900);
     var fd = card(sv, 380, 418, 560, 50, '#fff6e5', '#e6cf9f');
     text(fd, 0, 0, 'کباب · دلمه · آش با ادویهٔ تند · ماهی ایشخان', 13, '#8a5a12', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 92, P(0, .05, .8));
       op(ch, P(1, .05, .6)); op(ski, P(1, .25, .6)); op(c2, P(1, .45, .6));
       lbls.forEach(function (l, i) { op(l, P(1, .55 + i * .08, .4)); });
@@ -695,7 +788,10 @@ MATHFILM.anims(function (K) {
     text(steps, 0, 14, 'پاسخ را از متن درس بردار، نه از حافظه', 14, C.ink, 900);
     var note = card(sv, 380, 430, 520, 46, '#eefaf1', '#c3e3d0');
     text(note, 0, 0, 'آذربایجان و ارمنستان، همسایه‌های شمال غربی', 14, '#17614f', 900);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .22); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 96, P(0, .05, .8));
       op(bk, P(0, .4, .6));
       op(map, P(1, .05, .6)); op(tab, P(1, .25, .6));

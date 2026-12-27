@@ -23,6 +23,11 @@ def weight(t, kp=3.0):
     return ch + kp * len(re.findall(r'[.!؟?:؛…]', t)) + kp * 0.5 * len(re.findall(r'[،,]', t))
 
 
+def min_sil_cs():
+    """کوتاه‌ترین سکوت قابل‌قبول برای برش (سانتی‌ثانیه). بعضی صداها مکث بندها را کوتاه می‌خوانند."""
+    return max(1, int(round(float(os.environ.get('MIN_SIL', '0.18')) * 100)))
+
+
 def cuts_for(wav, texts):
     a, sr = sf.read(wav)
     if a.ndim > 1: a = a.mean(1)
@@ -36,7 +41,7 @@ def cuts_for(wav, texts):
     if s is not None: runs.append((s, n))
     start = runs[0][1] if runs and runs[0][0] == 0 else 0
     end = runs[-1][0] if runs and runs[-1][1] == n else n
-    inner = [(s, e) for s, e in runs if s > start and e < end and e - s >= 18]
+    inner = [(s, e) for s, e in runs if s > start and e < end and e - s >= min_sil_cs()]
     w = np.array([weight(t) for t in texts]); N = len(w)
     L = np.array([(e - s) / 100 for s, e in inner]); P = np.array([(s + e) / 2 for s, e in inner]); M = len(inner)
     r0 = (end - start) / 100 / w.sum()

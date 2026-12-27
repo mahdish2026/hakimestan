@@ -29,7 +29,14 @@ for (const file of datas) {
   const D = caught[0];
   const tag = 'فصل ' + D.chapter;
   assert.ok(D.key && D.gameId && D.chapterName && D.pages, tag + ': شناسه و عنوان کامل');
-  assert.equal(D.games.length, 4, tag + ': چهار بازی کوتاه');
+  assert.ok(D.games.length >= 4, tag + ': دست‌کم چهار بازی کوتاه');
+  const engineKinds = new Set([...engine.matchAll(/kind === '([a-zA-Z]+)'/g)].map((m) => m[1]));
+  engineKinds.add('book'); /* صحنهٔ پیش‌فرض کتاب */
+  if (D.key === 'ch4') {
+    assert.ok(D.games.length >= 9, 'فصل ۴: نه بازی برای چهار درس (۱۵ تا ۱۸)');
+    assert.ok(D.quiz.length >= 45, 'فصل ۴: آزمون دست‌کم ۴۵ سؤالی');
+    assert.match(D.chapterName, /۱۸/, 'فصل ۴: عنوان فصل درس ۱۸ را هم پوشش می‌دهد');
+  }
   const ids = new Set();
   for (const gm of D.games) {
     assert.ok(gm.id && !ids.has(gm.id), tag + ': شناسهٔ یکتا برای هر بازی'); ids.add(gm.id);
@@ -40,7 +47,10 @@ for (const file of datas) {
       assert.ok(Array.isArray(r.options) && r.options.length >= 2, tag + '/' + gm.id + ': گزینه‌ها');
       assert.ok(Number.isInteger(r.a) && r.a >= 0 && r.a < r.options.length, tag + '/' + gm.id + ': پاسخ درست معتبر');
       assert.ok(r.why && r.why.length > 12, tag + '/' + gm.id + ': دلیل پاسخ برای یادگیری');
-      if (r.art !== undefined) assert.ok(typeof r.art === 'string' && r.art.trim().length >= 2, tag + '/' + gm.id + ': صحنهٔ تصویری معتبر');
+      if (r.art !== undefined) {
+        assert.ok(typeof r.art === 'string' && r.art.trim().length >= 2, tag + '/' + gm.id + ': صحنهٔ تصویری معتبر');
+        assert.ok(engineKinds.has(r.art), tag + '/' + gm.id + ': صحنهٔ «' + r.art + '» در موتور ساخته شده است');
+      }
     }
   }
   assert.ok(D.quiz.length >= 20, tag + ': آزمون دست‌کم ۲۰ سؤال');
@@ -71,4 +81,4 @@ for (const file of datas) {
   assert.ok(read('motaleat.html').includes('games/' + D.gameId + '.html'), 'کارت ایستگاه در قفسهٔ مطالعات');
   assert.ok(read('AGENTS.md').includes('motaleat-chapter1-end'), 'AGENTS.md وضعیت ایستگاه را ثبت کند');
 }
-console.log('PASS: studies chapter-end stations (4 games, 20+ questions, 0.7 threshold, certificate) and all site wiring');
+console.log('PASS: studies chapter-end stations (4+ games per chapter, 20+ questions, 0.7 threshold, certificate, every scene art built) and all site wiring');

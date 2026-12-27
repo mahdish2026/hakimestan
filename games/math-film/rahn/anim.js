@@ -218,6 +218,20 @@ MATHFILM.anims(function (K) {
   }
 
   /* ── ۱. شروع ── */
+  /* ── جانِ صحنه: غبار معلق ── */
+  function dust(sv, n, x, y, w, h, col) {
+    var ps = [];
+    for (var i = 0; i < n; i++) ps.push({ el: S(sv, 'circle', { r: .9 + (i % 4) * .5, fill: col || '#fff6e0' }),
+      x: x + (i * 137 % w), y: y + (i * 83 % h), vy: 5 + (i % 5) * 4, ph: i * 1.9, amp: 5 + (i % 3) * 6 });
+    return function (t, a) {
+      ps.forEach(function (q) {
+        var yy = y + (((q.y - y) - t * q.vy) % h + h) % h;
+        at(q.el, q.x + Math.sin(t * .55 + q.ph) * q.amp, yy);
+        q.el.setAttribute('opacity', ((a == null ? .45 : a) * (.3 + .7 * Math.abs(Math.sin(t * .6 + q.ph)))).toFixed(3));
+      });
+    };
+  }
+
   A.intro = function (sv) {
     bg(sv, '#f7fafc');
     var t1 = card(sv, 320, 148, 470, 78, '#fdfdfb', '#e2ddd2');
@@ -232,7 +246,10 @@ MATHFILM.anims(function (K) {
     });
     var r1 = rail(sv, 'M60 452 L700 452', '#b9c6d6', 7);
     var tr = loco(sv, 130, 442, .8);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(t1, 320, 148, P(0, .05, .8));
       rows.forEach(function (r, i) { up(r, 16, P(1, .1 + i * .12, .7)); });
       op(r1, P(1, .1, .5));
@@ -260,7 +277,10 @@ MATHFILM.anims(function (K) {
     var tail = chip(sv, 350, 330, 'هر دو با راهبر حرکت می‌کنند', '#ffffff', '#4a4a4a', 16);
     var tail2 = card(sv, 350, 400, 470, 44, '#fffdf6', '#e8dcc2', 1.4);
     text(tail2, 0, 0, 'سفر با قطار: آرام · جای باز · تماشای راه', 16, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(left, 200, 176, P(0, .06, .7)); pop(right, 500, 176, P(0, .2, .7));
       op(railA, P(0, .3, .5)); op(railB, P(0, .4, .5));
       pop(coach, 200, 196, P(1, .1, .7));
@@ -292,7 +312,10 @@ MATHFILM.anims(function (K) {
     var one = chip(sv, 500, 388, 'مسیر کوتاه: یک راهبر', '#eefaf1', '#1c6045', 14);
     var tail = card(sv, 350, 440, 470, 42, '#fdfaf3', '#e6dcc8', 1.2);
     text(tail, 0, 0, 'راهبر مسیر را از مرکز تماس می‌گیرد', 15, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(cab, 210, 214, P(0, .06, .7)); pop(person, 210, 232, P(0, .2, .7));
       pop(dashb, 500, 176, P(1, .1, .7));
       wavesE.forEach(function (w2, i) { op(w2, P(1, .35 + i * .1, .5)); });
@@ -316,7 +339,10 @@ MATHFILM.anims(function (K) {
     text(stop, 0, 0, 'ایستادن قطار زمان می‌برد', 18, '#a23636', 900);
     var tail = card(sv, 350, 438, 500, 44, '#fdfaf3', '#e6dcc8', 1.4);
     text(tail, 0, 0, 'هیچ‌گاه در مسیر قطار حرکت نکنیم', 16, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       op(line, P(0, .05, .5)); pop(tr, 250, 288, P(0, .12, .7));
       pop(stop, 300, 176, P(1, .1, .7));
       op(bar, P(1, .4, .4)); op(fillBar, P(2, .05, .8));
@@ -338,7 +364,10 @@ MATHFILM.anims(function (K) {
     var bar2 = K.rr(sv, 420, 386, 120, 14, 7, '#e8cfa6');
     var tail = card(sv, 350, 452, 460, 40, '#fdfaf3', '#e6dcc8', 1.2);
     text(tail, 0, 0, 'هزینهٔ حمل هر تن بار با قطار کمتر است', 14, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(tr, 170, 236, P(0, .05, .7));
       wa.forEach(function (w, i) { pop(w, [270, 360, 450][i], 240, P(0, .2 + i * .1, .6)); });
       op(capA, P(1, .05, .6)); op(bar1, P(1, .25, .5));
@@ -365,7 +394,10 @@ MATHFILM.anims(function (K) {
     var hub = chip(sv, 300, 214, 'تهران', '#ffffff', '#1f2a44', 13);
     var tail = card(sv, 350, 452, 520, 40, '#fdfaf3', '#e6dcc8', 1.2);
     text(tail, 0, 0, 'خط آهن، بندرهای شمال و جنوب را به مرکز وصل می‌کند', 14, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       op(map, P(0, .05, .6));
       [l1, l2, l3, l4].forEach(function (l, i) { op(l, P(0, .2 + i * .1, .5)); });
       op(hub, P(1, .05, .5));
@@ -385,7 +417,10 @@ MATHFILM.anims(function (K) {
     });
     var tail = card(sv, 350, 452, 500, 40, '#ffffff', '#cfe0ea', 1.2);
     text(tail, 0, 0, 'کشتی: فضای زیاد · هزینهٔ کم · سرعت کم', 14, '#2f5f8a', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       op(sea, P(0, .05, .6)); wv.forEach(function (w, i) { op(w, P(0, .2 + i * .1, .5)); });
       chipsA.forEach(function (c, i) { up(c, 12, P(1, .06 + i * .12, .6)); });
       op(sp, P(2, .1, .6));
@@ -410,7 +445,10 @@ MATHFILM.anims(function (K) {
     });
     var tail = card(sv, 350, 452, 500, 40, '#ffffff', '#cfe0ea', 1.2);
     text(tail, 0, 0, 'کالا از کشتی به قطار و کامیون می‌رسد', 14, '#2f5f8a', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       op(sea, P(0, .05, .5)); op(sp, P(0, .2, .6));
       op(quay, P(1, .05, .5)); pop(cr, 220, 320, P(1, .15, .7));
       boxes.forEach(function (b, i) { pop(b, [90, 150, 120][i], [300, 300, 258][i], P(1, .3 + i * .1, .5)); });
@@ -447,7 +485,10 @@ MATHFILM.anims(function (K) {
     text(duty, 0, 6, 'نجات سرنشینان', 14, '#2b6b46', 700);
     var tail = card(sv, 350, 452, 500, 40, '#fdfaf3', '#e6dcc8', 1.2);
     text(tail, 0, 0, 'ناخدا یا کاپیتان، کشتی را هدایت می‌کند', 14, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       op(helm, P(0, .04, .5));
       pop(wh, 300, 300, P(0, .1, .7));
       cap.set(t, { x: 180, y: 300, talk: true, arm: -46, arm2: 8, look: 6 });
@@ -474,7 +515,10 @@ MATHFILM.anims(function (K) {
     var lab = chip(sv, 360, 214, 'جی‌پی‌اس: مسیر و فاصله', '#eef4fb', '#2f4f8a', 15);
     var tail = card(sv, 350, 452, 500, 40, '#fdfaf3', '#e6dcc8', 1.2);
     text(tail, 0, 0, 'در گذشته مسیر‌یابی سخت بود؛ امروز با رایانه آسان است', 13, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       op(grid, P(0, .05, .5)); pop(sat, 580, 118, P(0, .2, .7));
       op(pathD, P(1, .1, .7)); pop(sp, 360, 320, P(1, .2, .6));
       var k = cl((t - 20) / 12);
@@ -501,7 +545,10 @@ MATHFILM.anims(function (K) {
     text(hub, 0, 0, 'بندر و گمرک', 17, C.ink, 900);
     var tail = card(sv, 350, 420, 500, 44, '#fdfaf3', '#e6dcc8', 1.4);
     text(tail, 0, 0, 'هر کشور در ساختن بعضی کالاها توانمندتر است', 15, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(a, 200, 176, P(0, .06, .7)); op(more1, P(0, .3, .5));
       pop(b, 500, 176, P(0, .45, .7)); op(more2, P(0, .65, .5));
       op(arr1, P(1, .1, .5)); op(arr2, P(1, .3, .5));
@@ -520,7 +567,10 @@ MATHFILM.anims(function (K) {
     });
     var tail = card(sv, 350, 424, 500, 44, '#fdfaf3', '#e6dcc8', 1.4);
     text(tail, 0, 0, 'مسافت طولانی در مدّت کم، ولی گران', 15, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       op(sky, P(0, .05, .5)); pop(pl, 220, 226, P(0, .15, .7));
       var k = cl((t - 10) / 18);
       pl.setAttribute('transform', 'translate(' + (200 + k * 380).toFixed(0) + ',' + (226 - k * 24).toFixed(0) + ') scale(1.15)');
@@ -548,7 +598,10 @@ MATHFILM.anims(function (K) {
     var pl = plane(sv, 520, 330, .8);
     var tail = card(sv, 350, 424, 520, 44, '#fdfaf3', '#e6dcc8', 1.4);
     text(tail, 0, 0, 'خلبان + کمک‌خلبان + فهرست بررسی', 15, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(panel, 210, 210, P(0, .06, .7));
       items.forEach(function (it, i) { pop(it[0], 210 + [-40, 60, -40, 60][i], 210 + [-6, -6, 60, 60][i], P(1, .08 + i * .12, .5)); op(it[1], P(1, .12 + i * .12, .4)); });
       pop(tower, 520, 200, P(2, .1, .7)); pop(pl, 520, 330, P(2, .4, .6));
@@ -567,7 +620,10 @@ MATHFILM.anims(function (K) {
     var b = card(sv, 450, 350, 190, 62, '#fff7e6', '#ecd9b4'); text(b, 0, 0, 'بار بیمه', 15, '#8a5a12', 900);
     var tail = card(sv, 300, 440, 520, 42, '#fdfaf3', '#e6dcc8', 1.2);
     text(tail, 0, 0, 'بیمه، خسارت حادثه را جبران می‌کند', 15, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(shield, 300, 220, P(0, .06, .8));
       pop(a, 150, 350, P(1, .1, .7)); pop(b, 450, 350, P(1, .3, .7));
       op(tail, P(2, .1, .6));
@@ -590,7 +646,10 @@ MATHFILM.anims(function (K) {
     text(key, 10, 14, 'داخلی', 11, '#4a5568', 700);
     var tail = card(sv, 320, 452, 470, 40, '#fdfaf3', '#e6dcc8', 1.2);
     text(tail, 0, 0, 'با هواپیما از شهری به شهر دیگر یا خارج از کشور', 13, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       op(map, P(0, .05, .6));
       pts.forEach(function (p, i) { pop(p[0], [306, 428, 344, 214, 320, 268, 380][i], [206, 168, 348, 162, 274, 318, 396][i], P(1, .05 + i * .08, .6)); op(p[1], P(1, .08 + i * .08, .5)); });
       op(key, P(2, .1, .6));
@@ -620,7 +679,10 @@ MATHFILM.anims(function (K) {
     });
     var net = card(sv, 300, 430, 480, 42, '#eefaf1', '#bfe0cb');
     text(net, 0, 0, 'مسیر تازه: فرستادن اطلاعات با اینترنت', 14, '#1c6045', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 150, P(0, .06, .7));
       cols.forEach(function (c, i) { up(c, 10, P(1, .06 + i * .1, .5)); });
       rows.forEach(function (r, i) { up(r, 12, P(1, .2 + i * .1, .5)); });
@@ -648,7 +710,10 @@ MATHFILM.anims(function (K) {
     });
     var sig = card(sv, 300, 462, 360, 40, '#fdfaf3', '#e6dcc8', 1.2);
     text(sig, 0, 0, 'آموزگار: مهدی شریفیان', 14, '#6d5330', 800);
+        var __dust = dust(sv, 14, 40, 100, 690, 340, '#fff3d0');
+    var life = function (t) { __dust(t, .2); };
     return function (t, P) {
+      life(x && x.clk != null ? x.clk : t);
       pop(head, 300, 124, P(0, .05, .8));
       rows.forEach(function (r, i) { up(r, 14, P(1, .06 + i * .1, .6)); op(r, P(2, .04 + i * .08, .4)); });
       op(sig, P(3, .15, .6));
@@ -678,7 +743,7 @@ MATHFILM.anims(function (K) {
       var lastCue = cue.length - 1;
       return function (t, P, x) {
         if (art) art.set(cl(1 - (t - .5) / 1.7), x.clk);
-        life(t);
+        life(x && x.clk != null ? x.clk : t);
         return run(t, function (i, f, d) {
           var c = cue[Math.min(i, Math.max(0, lastCue))];
           var ff = art ? Math.min(1, (f || 0) + .22) : f;
